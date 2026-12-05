@@ -25,7 +25,6 @@ def skill(repository: str, path: str, sha: str = "a", **fields: object) -> Skill
         skill_md_hash=sha * 40,
         name="x",
         first_seen_at=DAY,
-        last_seen_at=DAY,
         **fields,
     )
 

@@ -260,11 +260,19 @@ def test_tool_news_run_touches_only_its_own_files(
     save_state(context.state, paths.state)
     # 스킬 수집이 아직 새 형식으로 저장하지 않은 파일도 그대로 남아야 한다.
     (paths.state / "classifications.json").write_text('{"classifications": {}}', encoding="utf-8")
-    before = {path.name: path.read_bytes() for path in paths.state.iterdir()}
+    before = {
+        str(path.relative_to(paths.state)): path.read_bytes()
+        for path in paths.state.rglob("*")
+        if path.is_file()
+    }
 
     run_tool_news(context, ScriptedWriter(), [release()], paths)
 
-    after = {path.name: path.read_bytes() for path in paths.state.iterdir()}
+    after = {
+        str(path.relative_to(paths.state)): path.read_bytes()
+        for path in paths.state.rglob("*")
+        if path.is_file()
+    }
     changed = {name for name in after if after[name] != before.get(name)}
     assert changed == {"tool_updates.json"}
     assert (tmp_path / "tool-updates.json").exists()

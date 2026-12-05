@@ -341,9 +341,7 @@ def _record_skill(context: CollectContext, record: RepositoryRecord, file: Skill
     known = state.skills.get(skill_id)
 
     if known is not None and known.skill_md_hash == file.sha:
-        state.skills[skill_id] = known.model_copy(
-            update={"last_seen_at": context.today, "bundled_files": file.bundled_files}
-        )
+        state.skills[skill_id] = known.model_copy(update={"bundled_files": file.bundled_files})
         return True
 
     text = context.content.read(record, file.path, file.sha)
@@ -364,7 +362,6 @@ def _record_skill(context: CollectContext, record: RepositoryRecord, file: Skill
         skill_md_hash=file.sha,
         name=document.name or _fallback_name(record, file.path),
         first_seen_at=known.first_seen_at if known else context.today,
-        last_seen_at=context.today,
         license=document.license,
         exclusion=exclusion,
         bundled_files=file.bundled_files,

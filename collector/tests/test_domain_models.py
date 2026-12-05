@@ -39,7 +39,6 @@ def test_skill_hash_must_be_a_git_blob_sha() -> None:
             skill_md_hash="not-a-sha",
             name="x",
             first_seen_at=date(2026, 1, 1),
-            last_seen_at=date(2026, 1, 1),
         )
 
 
@@ -55,7 +54,6 @@ def test_state_round_trips_through_json() -> None:
         skill_md_hash=BLOB,
         name="pdf",
         first_seen_at=date(2026, 1, 1),
-        last_seen_at=date(2026, 1, 2),
     )
     state = CollectorState(
         repositories={repository_key(record.full_name): record},

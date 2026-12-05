@@ -29,6 +29,7 @@ Claude Code / Codex / Cursor 등에서 쓰는 SKILL.md 기반 스킬을 한국�
   - 흐름: 수집 → 품질 필터 → Claude API 한국어 요약 → `site/src/data/skills.json` export
   - 수집 상태(알려진 저장소, pushed_at, SKILL.md 해시, 프롬프트 버전)는 `collector/state/`에 JSON으로 저장하고
     `skills.json`과 함께 커밋한다. GitHub Actions는 실행마다 환경이 초기화되기 때문이다.
+    스킬·요약 상태는 16개 파일로 나눠 쓴다. GitHub는 100MB가 넘는 파일을 거부한다 (ADR-0024).
 - `site/`: Astro + `@astrojs/cloudflare` 어댑터
   - 페이지는 기본 정적(prerender)
   - 동적 기능은 Astro 엔드포인트(`src/pages/api/*`, `prerender=false`)로만 만든다.
@@ -53,7 +54,7 @@ Claude Code / Codex / Cursor 등에서 쓰는 SKILL.md 기반 스킬을 한국�
 
 ## 도메인 모델
 
-- `Repository`(owner/name, 스타, pushed_at, 라이선스) 1:N `Skill`(경로, SKILL.md 해시, firstSeenAt, lastSeenAt)
+- `Repository`(owner/name, 스타, pushed_at, 라이선스) 1:N `Skill`(경로, SKILL.md 해시, firstSeenAt)
 - 스타는 저장소 단위이므로 정렬 시 저장소당 노출 상한을 고려한다.
 
 ## 코드 원칙

@@ -100,6 +100,8 @@ def run_collection(
     settings: Settings, github: GitHubClient, paths: Paths, options: RunOptions
 ) -> tuple[CollectContext, Mode]:
     state = load_state(paths.state)
+    # 한 실행에서 스킬이 절반 넘게 사라질 일은 없다. 그렇다면 읽기가 잘못된 것이라 저장하지 않는다.
+    min_skills = len(state.skills) // 2
     mode = choose_mode(settings, state, options)
     metrics = RunMetrics(mode=mode)
     context = CollectContext(
@@ -109,7 +111,7 @@ def run_collection(
         settings=settings,
         today=options.today,
         metrics=metrics,
-        checkpoint=lambda: save_state(state, paths.state),
+        checkpoint=lambda: save_state(state, paths.state, min_skills=min_skills),
     )
     budget = settings.run.max_minutes * 60
     context.deadline = time.monotonic() + budget
@@ -143,7 +145,7 @@ def run_collection(
             },
             options.today,
         )
-        save_state(state, paths.state)
+        context.checkpoint()
     return context, mode
 
 
@@ -161,10 +163,10 @@ def run_summaries(
     keys = collect.catalog_keys(context, limit or context.settings.ranking.catalog_limit)
 
     summarize_skills(context, summarizer, keys, refresh_prompt=refresh_prompt)
-    save_state(state, paths.state)
+    context.checkpoint()
     if classifier is not None:
         classify_skills(context, classifier, keys)
-        save_state(state, paths.state)
+        context.checkpoint()
     if limit is not None:
         write_samples(state, keys, context.content, paths.samples)
 

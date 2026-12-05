@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import httpx
+import pytest
 
 from collector.config import Settings
 from collector.domain.identity import git_blob_sha, repository_key, skill_key
@@ -26,7 +27,7 @@ from collector.pipeline.collect import (
 )
 from collector.pipeline.run import Mode, Paths, RunOptions, run_collection
 from collector.sources.github import GitHubClient, parse_repository
-from collector.store import load_state, save_state
+from collector.store import StateError, load_state, save_state
 from tests.conftest import TODAY, FakeClock, fixture_bytes, fixture_json, make_client
 
 SAMPLE = fixture_bytes("skill_sample.md")
@@ -133,14 +134,12 @@ def test_unchanged_hash_keeps_first_seen_and_skips_download(
         skill_md_hash=SAMPLE_SHA,
         name="kept",
         first_seen_at=date(2026, 1, 1),
-        last_seen_at=date(2026, 1, 1),
     )
 
     scan_repositories(context, None)
 
     skill = context.state.skills["acme/kit:SKILL.md"]
     assert skill.first_seen_at == date(2026, 1, 1)
-    assert skill.last_seen_at == TODAY
 
 
 def test_removed_skill_is_forgotten(make_context: ContextFactory) -> None:
@@ -152,7 +151,6 @@ def test_removed_skill_is_forgotten(make_context: ContextFactory) -> None:
         skill_md_hash=SAMPLE_SHA,
         name="gone",
         first_seen_at=TODAY,
-        last_seen_at=TODAY,
     )
 
     scan_repositories(context, None)
@@ -262,7 +260,6 @@ def test_deleted_repository_takes_its_skills(make_context: ContextFactory) -> No
         skill_md_hash=SAMPLE_SHA,
         name="x",
         first_seen_at=TODAY,
-        last_seen_at=TODAY,
     )
 
     refresh_known_repositories(context)
@@ -281,7 +278,6 @@ def test_renamed_repository_keeps_skill_history(make_context: ContextFactory) ->
         skill_md_hash=SAMPLE_SHA,
         name="x",
         first_seen_at=date(2026, 1, 1),
-        last_seen_at=date(2026, 1, 1),
     )
 
     refresh_known_repositories(context)
@@ -335,9 +331,17 @@ def test_second_run_is_idempotent(tmp_path: Path, settings: Settings) -> None:
     client = make_client(fake_github(requests))
 
     run_collection(settings, client, paths, options)
-    first = {path.name: path.read_bytes() for path in paths.state.iterdir()}
+    first = {
+        str(path.relative_to(paths.state)): path.read_bytes()
+        for path in paths.state.rglob("*")
+        if path.is_file()
+    }
     run_collection(settings, client, paths, options)
-    second = {path.name: path.read_bytes() for path in paths.state.iterdir()}
+    second = {
+        str(path.relative_to(paths.state)): path.read_bytes()
+        for path in paths.state.rglob("*")
+        if path.is_file()
+    }
 
     assert first == second
     assert sum("/git/trees/" in path for path in requests) == 1
@@ -689,3 +693,31 @@ def test_daily_refreshes_known_repositories_missing_from_search(
     assert requests.count("/repos/anthropics/skills") == 1
     assert "/repos/acme/other" not in requests
     assert "acme/other" in context.state.repositories
+
+
+def test_collection_refuses_to_save_after_losing_most_skills(
+    tmp_path: Path, settings: Settings
+) -> None:
+    paths = run_twice_paths(tmp_path)
+    state = CollectorState(bootstrapped_on=TODAY - timedelta(days=1), last_full_scan_on=TODAY)
+    for index in range(10):
+        state.skills[f"gone/repo:s{index}/SKILL.md"] = SkillRecord(
+            repository="gone/repo",
+            path=f"s{index}/SKILL.md",
+            skill_md_hash=SAMPLE_SHA,
+            name=f"s{index}",
+            first_seen_at=TODAY,
+        )
+    state.repositories["gone/repo"] = record("gone/repo")
+    seed_state(paths, state)
+    base = fake_github([])
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/repos/gone/repo":
+            return httpx.Response(404, json={})
+        return base(request)
+
+    with pytest.raises(StateError):
+        run_collection(settings, make_client(handler), paths, RunOptions(None, None, TODAY))
+
+    assert len(load_state(paths.state).skills) == 10

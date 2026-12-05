@@ -1,6 +1,7 @@
 import production from '../data/skills.json';
 import sample from '../data/skills.sample.json';
 import { isNewSkill } from './freshness';
+import { rankedSkills } from './site-data';
 import type { SiteData, Skill } from './types';
 
 /** 샘플 요약은 사람이 쓴 개발용 데이터다. 명시적으로 켠 빌드에서만 쓴다. */
@@ -12,7 +13,8 @@ export const bootstrappedOn = data.bootstrappedOn;
 
 const repositories = new Map(data.repositories.map((repository) => [repository.fullName, repository]));
 
-export const skills: Skill[] = data.skills.flatMap((skill) => {
+/** 순위 순서다. 앞에서 자르는 곳(첫 화면, AI 찾기, 관련 스킬)이 이 순서에 기댄다. */
+export const skills: Skill[] = rankedSkills(data).flatMap((skill) => {
   const repository = repositories.get(skill.repository);
   if (!repository) return [];
   return [{

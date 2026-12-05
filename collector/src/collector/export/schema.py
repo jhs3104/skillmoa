@@ -21,7 +21,8 @@ from collector.domain.models import (
 )
 from collector.domain.tree import ScriptPresence
 
-SITE_SCHEMA_VERSION = 1
+# 2: 스킬마다 있던 rank를 빼고 순위를 ranking 하나로 옮겼다 (ADR-0024).
+SITE_SCHEMA_VERSION = 2
 SCHEMA_PATH = Path(__file__).resolve().parents[4] / "site/src/data/skills.schema.json"
 TAXONOMY_PATH = SCHEMA_PATH.with_name("taxonomy.json")
 
@@ -76,7 +77,6 @@ class SiteTags(_CamelModel):
 
 class SiteSkill(_CamelModel):
     slug: str
-    rank: int
     name: str
     repository: str
     path: str
@@ -100,7 +100,10 @@ class SiteData(_CamelModel):
     schema_version: int = SITE_SCHEMA_VERSION
     bootstrapped_on: date | None = None
     repositories: tuple[SiteRepository, ...] = ()
+    # slug 순서다. 순위가 바뀌어도 레코드가 움직이지 않게 순위는 ranking에 따로 둔다.
     skills: tuple[SiteSkill, ...] = ()
+    # 1위부터 차례로 나열한 slug. 순위는 이 목록의 위치에서 계산한다.
+    ranking: tuple[str, ...] = ()
 
 
 def render_schema() -> str:

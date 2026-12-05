@@ -81,7 +81,6 @@ def skill(**fields: Any) -> SkillRecord:
         "skill_md_hash": HASH_A,
         "name": "x",
         "first_seen_at": DAY,
-        "last_seen_at": DAY,
     }
     return SkillRecord(**(values | fields))
 
@@ -680,7 +679,7 @@ def test_export_contains_only_summarized_skills_with_fresh_hash() -> None:
 
     assert [item.path for item in data.skills] == ["a/SKILL.md"]
     exported = data.skills[0]
-    assert exported.rank == 1
+    assert data.ranking == (exported.slug,)
     assert exported.license == "Apache-2.0"
     assert data.repositories[0].full_name == "acme/kit"
 
@@ -735,3 +734,29 @@ def test_summaries_stop_when_the_run_is_out_of_time(
 
     assert summarizer.calls == []
     assert context.metrics.stopped_by_time
+
+
+def test_export_keeps_skills_in_slug_order_and_rank_in_a_separate_list() -> None:
+    """순위가 바뀌어도 레코드가 제자리에 있어야 파일 전체가 다시 쓰이지 않는다 (ADR-0024)."""
+    state = CollectorState(bootstrapped_on=DAY)
+    for owner, stars in (("zeta", 900), ("alpha", 10), ("mid", 300)):
+        state.repositories[f"{owner}/kit"] = RepositoryRecord(
+            github_id=len(owner),
+            owner=owner,
+            name="kit",
+            stars=stars,
+            pushed_at="2026-10-01T00:00:00Z",
+            license="MIT",
+            default_branch="main",
+            first_seen_at=DAY,
+        )
+        key = f"{owner}/kit:SKILL.md"
+        state.skills[key] = skill(repository=f"{owner}/kit", path="SKILL.md")
+        state.summaries[key] = summary_record()
+
+    data = build_site_data(state, RANKING)
+
+    slugs = [item.slug for item in data.skills]
+    assert slugs == sorted(slugs)
+    assert [slug.split("--")[0] for slug in data.ranking] == ["zeta", "mid", "alpha"]
+    assert sorted(data.ranking) == slugs

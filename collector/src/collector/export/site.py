@@ -36,7 +36,7 @@ def build_site_data(
 
     skills: list[SiteSkill] = []
     repositories: dict[str, SiteRepository] = {}
-    for rank, item in enumerate(exported, start=1):
+    for item in exported:
         skill = state.skills[item.key]
         record = state.repositories[repository_key(skill.repository)]
         summary_record = state.summaries[item.key]
@@ -52,7 +52,6 @@ def build_site_data(
         skills.append(
             SiteSkill(
                 slug=skill_slug(skill.repository, skill.path),
-                rank=rank,
                 name=skill.name,
                 repository=skill.repository,
                 path=skill.path,
@@ -77,7 +76,8 @@ def build_site_data(
     return SiteData(
         bootstrapped_on=state.bootstrapped_on,
         repositories=tuple(sorted(repositories.values(), key=lambda repo: repo.full_name.lower())),
-        skills=tuple(skills),
+        skills=tuple(sorted(skills, key=lambda skill: skill.slug)),
+        ranking=tuple(skill.slug for skill in skills),
     )
 
 

@@ -19,7 +19,8 @@
 | 번호 | 결정 | 상태 |
 |---|---|---|
 | [0001](0001-serverless-architecture.md) | 상시 서버 없이 GitHub Actions와 Cloudflare Workers로 구성한다 | 채택 |
-| [0002](0002-json-commit-and-state-files.md) | 결과와 수집 상태를 JSON으로 Git에 커밋한다 | 채택 |
+| [0002](0002-json-commit-and-state-files.md) | 결과와 수집 상태를 JSON으로 Git에 커밋한다 | 채택. 상태 파일 배치와 lastSeenAt 갱신은 ADR-0024로 대체 |
+| [0024](0024-shard-state-and-stop-rewriting-unchanged-data.md) | 상태 파일을 나누고, 바뀌지 않은 내용은 다시 쓰지 않는다 | 채택 |
 
 ### 수집과 순위
 
