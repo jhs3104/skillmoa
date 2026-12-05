@@ -31,7 +31,7 @@ export interface Dependencies {
 }
 
 /** 후보를 고르는 방식이 바뀌면 올린다. 예전 방식으로 만든 캐시 답을 다시 쓰지 않게 한다. */
-export const CACHE_VERSION = 'v2';
+export const CACHE_VERSION = 'v3';
 
 export function normalizeQuestion(question: string): string {
   return question

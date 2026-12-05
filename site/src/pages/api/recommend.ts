@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { ClaudeRecommender } from '../../recommend/claude';
 import { vectorizeSearch, workersAiEmbedder } from '../../recommend/cloudflare';
-import { retrieveCandidates } from '../../recommend/retrieve';
+import { SKILL_QUERY_INSTRUCTION, retrieveCandidates } from '../../recommend/retrieve';
 import {
   answerQuestion,
   isValidQuestion,
@@ -31,7 +31,7 @@ async function loadCatalog(question: string, url: URL): Promise<CatalogEntry[]> 
   const { RECOMMEND_RETRIEVAL: retrieval, AI: ai, SKILL_INDEX: index, EMBEDDING_MODEL: model } = env;
   if (retrieval === 'vector' && ai && index && model) {
     try {
-      const candidates = await retrieveCandidates(question, workersAiEmbedder(ai, model), vectorizeSearch(index));
+      const candidates = await retrieveCandidates(question, workersAiEmbedder(ai, model, SKILL_QUERY_INSTRUCTION), vectorizeSearch(index));
       if (candidates.length > 0) return candidates;
     } catch (error) {
       console.error('vector retrieval failed', error);
