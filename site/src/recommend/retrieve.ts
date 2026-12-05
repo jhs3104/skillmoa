@@ -9,6 +9,12 @@ import type { CatalogEntry } from './types';
 export const EMBEDDING_DIMENSIONS = 256;
 /** Claude에 넘길 후보 수. 300개를 통째로 넘기던 것보다 입력이 열 배 작다. */
 export const CANDIDATE_COUNT = 30;
+/**
+ * Qwen3 임베딩은 질의 앞에 과제 설명(instruction)을 붙여 쓴다. 기본값은 웹 검색용이라
+ * "~하는 스킬"처럼 스킬이라는 말이 들어간 질문이 스킬 만들기 스킬로 끌려갔다 (ADR-0026).
+ */
+export const SKILL_QUERY_INSTRUCTION =
+  'Given a request describing a task a user wants an AI agent to do, retrieve the agent skills that perform that task';
 
 export interface QuestionEmbedder {
   /** 모델이 돌려준 벡터를 그대로 돌려준다. 자르기와 정규화는 retrieveCandidates가 한다. */
