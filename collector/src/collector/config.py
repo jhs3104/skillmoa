@@ -1,10 +1,11 @@
 """config.toml 로딩. 모델 ID와 한도는 코드가 아니라 이 설정값으로 관리한다."""
 
+import re
 import tomllib
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[2] / "config.toml"
 # Cloudflare 무료 플랜은 Worker 버전당 정적 파일이 2만 개다. 스킬 상세 외 파일을 위해 여유를 둔다.
@@ -113,10 +114,26 @@ class ExcludeSettings(_Section):
 
     # 빈 안내 페이지만 모아 둔 저장소처럼 통째로 뺄 저장소. 대소문자는 가리지 않는다.
     repositories: tuple[str, ...] = ()
+    # 이름 규칙으로 찍어 낸 저장소 묶음 (ADR-0028). "owner/repo"에 맞추는 정규식, 대소문자 무시.
+    repository_patterns: tuple[str, ...] = ()
     # 뺄 스킬. 키는 "owner/repo:path"다.
     skills: tuple[str, ...] = ()
     # 분류 호출이 빼자고 판단했지만 사이트에 남길 스킬.
     keep: tuple[str, ...] = ()
+
+    @field_validator("repository_patterns")
+    @classmethod
+    def _compiles(cls, patterns: tuple[str, ...]) -> tuple[str, ...]:
+        for pattern in patterns:
+            try:
+                re.compile(pattern)
+            except re.error as error:
+                raise ValueError(f"정규식이 아닙니다: {pattern}: {error}") from error
+        return patterns
+
+    def matches_repository(self, full_name: str) -> bool:
+        patterns = self.repository_patterns
+        return any(re.search(pattern, full_name, re.IGNORECASE) for pattern in patterns)
 
 
 class RunSettings(_Section):

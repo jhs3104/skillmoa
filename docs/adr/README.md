@@ -39,6 +39,7 @@
 | [0006](0006-license-aware-install-and-no-logos.md) | 라이선스에 따라 설치 안내를 나누고 저장소 로고를 쓰지 않는다 | 채택 |
 | [0017](0017-exclude-chinese-and-japanese-skills.md) | 본문이 중국어·일본어 위주인 스킬은 싣지 않는다 | 채택 |
 | [0021](0021-drop-skills-for-one-foreign-country.md) | 한국 밖 한 나라 전용 스킬과 유럽 언어 본문을 뺀다 | 채택 |
+| [0028](0028-exclude-generated-mirror-repositories.md) | 이름 규칙으로 찍어 낸 미러 저장소 묶음을 사이트에서 뺀다 | 채택 |
 
 ### Claude 요약과 분류
 

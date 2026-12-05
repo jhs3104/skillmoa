@@ -93,6 +93,8 @@ def _is_excluded(state: CollectorState, key: str, exclude: ExcludeSettings) -> b
     repository = state.skills[key].repository.lower()
     if key in exclude.skills or repository in {name.lower() for name in exclude.repositories}:
         return True
+    if exclude.matches_repository(state.skills[key].repository):
+        return True
     classification = state.classifications.get(key)
     return (
         is_current_classification(classification, state.summaries[key])

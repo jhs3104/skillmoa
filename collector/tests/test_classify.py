@@ -2,6 +2,7 @@ import hashlib
 from collections.abc import Callable
 from typing import Any
 
+import pydantic
 import pytest
 
 from collector.config import ExcludeSettings, Settings
@@ -348,3 +349,24 @@ def test_classification_stops_when_the_run_is_out_of_time(
 
     assert classifier.requests == []
     assert context.metrics.stopped_by_time
+
+
+def test_repository_patterns_exclude_matching_repositories_only() -> None:
+    state = site_state()
+    for owner, name in (("SpamOwner", "r02-acme-claude-skills-seo"), ("real", "r2-tools")):
+        state.repositories[f"{owner}/{name}".lower()] = state.repositories["acme/kit"].model_copy(
+            update={"owner": owner, "name": name, "github_id": len(owner)}
+        )
+        key = f"{owner}/{name}:a/SKILL.md".lower()
+        state.skills[key] = skill(repository=f"{owner}/{name}", path="a/SKILL.md")
+        state.summaries[key] = summary_record()
+    exclude = ExcludeSettings(repository_patterns=(r"^[^/]+/r\d{2}-",))
+
+    exported = {item.repository for item in build_site_data(state, RANKING, exclude).skills}
+
+    assert exported == {"acme/kit", "real/r2-tools"}
+
+
+def test_repository_patterns_must_be_valid_regular_expressions() -> None:
+    with pytest.raises(pydantic.ValidationError):
+        ExcludeSettings(repository_patterns=("(",))
