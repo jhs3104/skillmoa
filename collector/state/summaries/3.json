@@ -13294,32 +13294,31 @@
     "heshamfs/materials-simulation-skills:skills/core-numerical/linear-solvers/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b7593c8b7055d5e02ccfd50fe0a76ff980f9e5ef",
+      "skill_md_hash": "4c76019b869d52b502a504cb563602ea1c414194",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "data",
+        "category": "development",
         "code_evidence": "python3 scripts/convergence_diagnostics.py --residuals 1,0.1,0.01,0.005,0.003,0.002,0.002,0.002 --json",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "machine-learning",
-        "summary_ko": "수치 시뮬레이션에서 나온 Ax=b 선형 방정식을 풀 때, 행렬의 대칭성과 정부호성, 희소성을 바탕으로 직접법이나 반복법 솔버를 골라 줍니다. 행렬 분석과 스케일링 결과, 잔차 이력을 함께 살펴 수렴이 멈추는 원인을 진단하고 전처리기 선택 방향을 제안합니다. 확인할 항목 목록도 함께 제공합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Ax=b 형태의 선형 시스템을 풀 때 행렬의 대칭성, 정부호성, 희소성을 바탕으로 LU·Cholesky 같은 직접법과 CG·GMRES 같은 반복법 중 무엇을 쓸지 골라 줍니다. 전처리기 선택과 행·열 스케일링 방법을 제안하고, 잔차 이력을 분석해 수렴이 멈췄는지와 그 원인을 진단합니다. FEM·FVM 시뮬레이션에서 풀이가 느리거나 정체될 때 해결 방향을 잡는 데 도움을 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher",
-            "developer"
+            "developer",
+            "researcher"
           ],
           "use_cases": [
-            "선형 솔버 선택",
-            "전처리기 추천",
+            "선형 시스템 풀이",
             "수렴 진단",
-            "행렬 스케일링",
-            "수치 시뮬레이션"
+            "전처리기 선택",
+            "행렬 스케일링"
           ]
         },
-        "use_when": "FEM·FVM 조립 후 얻은 큰 희소 행렬의 선형 솔버를 설정해야 하거나, GMRES나 CG 반복이 느리거나 수렴하지 않을 때"
+        "use_when": "FEM·FVM 조립 후 얻은 희소 행렬의 Krylov 반복이 느리거나 GMRES 잔차가 특정 값에서 멈춰 있을 때"
       }
     },
     "heshengtao/super-agent-party:skills/officeCLI/SKILL.md": {
@@ -33994,6 +33993,64 @@
           ]
         },
         "use_when": "버그나 장애의 원인 조사 결과를 팀이 보는 Confluence 페이지로 공유해야 할 때"
+      }
+    },
+    "testland/qa-skills:testland-ai/skills/data-quality-conventions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "60219a06a76f663c9b36cca5af053d7cf4cf2ecd",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": null,
+        "network_evidence": "| Python ELT, programmatic suite generation, runtime data connectors | Great Expectations | First-class Pandas / SQL / Spark batches; suites composable in Python. |",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "data-analysis",
+        "summary_ko": "데이터 제품의 품질 검사를 어떤 엔진으로, 어느 수준(컬럼·테이블)에서, 어떤 심각도로 설계할지 정하는 기준을 정리합니다. 키와 필수 값 같은 컬럼 검사부터 시작해 행 수와 최신성 같은 테이블 검사를 더하는 순서를 안내하고, 실패 시 파이프라인을 막을지 경고만 할지 나누는 방법과 흔한 잘못된 설계 패턴을 알려 줍니다. 실제 검사 코드를 작성하는 방법은 각 엔진별 스킬에서 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "data",
+            "developer"
+          ],
+          "use_cases": [
+            "데이터 품질 검사 설계",
+            "dbt 테스트 선택",
+            "데이터 검증 기준 정리"
+          ]
+        },
+        "use_when": "새 데이터 제품의 품질 검사 범위를 정하거나 기존 파이프라인의 검사 구성을 점검해야 할 때"
+      }
+    },
+    "testland/qa:plugins/qa-accessibility/skills/aria-authoring-patterns/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "12dbb48e26d5d4c0cb7f9b0c9ead1bd644b72dd1",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "qa",
+        "summary_ko": "직접 만든 웹 위젯이 APG의 역할, 상태, 키보드 조작 규칙을 따르도록 점검하고 고쳐 줍니다. 콤보박스, 탭, disclosure, 토글 버튼, 라이브 리전의 필수 ARIA 속성과 흔한 실수를 짚어 주며, 사이트 내비게이션에 메뉴 역할을 쓰지 말아야 하는 이유도 설명합니다. 각 패턴마다 키보드로 확인할 테스트 절차도 함께 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "ARIA 마크업 점검",
+            "접근성 위젯 구현",
+            "키보드 탐색 검증"
+          ]
+        },
+        "use_when": "직접 만든 드롭다운이나 탭 위젯의 접근성 마크업을 검토하거나 고쳐야 할 때"
       }
     },
     "tfriedel/claude-office-skills:public/xlsx/SKILL.md": {

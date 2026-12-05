@@ -820,6 +820,64 @@
         "use_when": "반복해서 쓸 기능이 없어 새 스킬을 만들고 버전별 성능을 비교하며 관리해야 할 때"
       }
     },
+    "aels/redcat:library/ad-attacks/account-persistence--t1136.002_domain-account/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5b5390ab728534a95c65787a29dc200b53913456",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "net user \"#{username}\" \"#{password}\" /add /domain",
+        "network_evidence": "ldapadd -H ldap://#{domain}.#{top_level_domain}:389 -x -D #{admin_user} -w #{admin_password} -f tempadmin.ldif",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Active Directory 도메인에 새 계정을 만들어 침투 후에도 접근이 유지되는지 점검하는 절차입니다. Windows와 Linux 환경에서 도메인 계정 생성 시나리오를 재현하는 테스트 예시를 제공하고, 탐지 체계와 완화 조치가 제대로 적용되어 있는지 확인하는 체크리스트를 함께 담고 있습니다. 보안 담당자가 방어 체계를 검증할 때 활용할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "AD 지속성 점검",
+            "침투 테스트",
+            "보안 통제 검증"
+          ]
+        },
+        "use_when": "도메인 관리자 권한이 탈취된 뒤 공격자가 계정을 만들어 지속 접근을 유지할 수 있는지 점검해야 할 때"
+      }
+    },
+    "aels/redcat:skills/redcat/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4a7bb9d01d89838c4cfd62abc8507023eac02db1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "case_ledger.py verify <case>",
+        "network_evidence": "Use the platform package manager (`apt`, `brew`, `pip`, `go install`, `cargo install`, `npm i -g`, or equivalent).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "redcat은 명시적으로 허가된 대상에 대해 공격 가설을 세우고 근거로 검증하는 레드팀 점검 틀입니다. 정찰, 웹, 권한 상승 등 기법별 가이드 중 상황에 맞는 것을 골라 순서대로 진행하며, 발견한 내용은 증거 원장에 기록합니다. 확인된 결과만 점검 보고서로 정리하고, 반증된 가설도 재검토 조건과 함께 남깁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "침투 테스트",
+            "취약점 검증",
+            "레드팀 점검",
+            "보안 보고서 작성"
+          ]
+        },
+        "use_when": "허가된 침투 테스트 범위에서 여러 공격 경로의 가설을 검증하고 점검 보고서를 작성해야 할 때"
+      }
+    },
     "affaan-m/ecc:skills/agent-payment-x402/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20005,34 +20063,6 @@
         "use_when": "ACE-Step이나 YuE2 모델로 부를 노래의 가사와 스타일을 새로 쓰거나 고쳐 작품에 반영해야 할 때"
       }
     },
-    "legalquants/lq-skills:skills/action-items-from-client-alert/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "bba515b1c493aacdbe076c56e268eb984224e39c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "legal",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "compliance",
-        "summary_ko": "법률 고객 알림이나 규제 공지를 바탕으로 해야 할 일과 마감일을 기한 순서대로 정리한 체크리스트를 만들어 줍니다. 의무 사항, 권장 사항, 참고용 정보를 구분하고, 각 항목에 출처 문서의 섹션 인용과 추출 신뢰도를 붙입니다. 사내 검토용 초안이며, 조직의 상황에 따라 적용 여부를 가려 볼 수 있습니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "규제 마감일 정리",
-            "고객 알림 분석",
-            "컴플라이언스 체크리스트"
-          ]
-        },
-        "use_when": "고객 알림이나 규제 공지를 받고 사내에서 대응해야 할 기한과 업무를 빠르게 정리해야 할 때"
-      }
-    },
     "legalrabbit-ai/legalrabbit-docx-mcp:plugins/docx/skills/legalrabbit-docx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23862,7 +23892,7 @@
     "mocasus/unprompted:skills/unprompted-a11y/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d2da3c1a067bfa9658b63895ce57b64c3d1dde4e",
+      "skill_md_hash": "b9daf319fc4f9a0b30f660f0ec6a8d7a52eff791",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -23872,21 +23902,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "accessibility",
-        "summary_ko": "웹 화면의 색 대비, 키보드 조작, 포커스 표시, 폼 레이블과 오류 연결, 터치 영역과 모션 설정을 WCAG 2.2 기준으로 점검하고 고치는 방법을 정리합니다. 색상 쌍은 함께 배포된 스크립트로 대비 비율을 측정해 확인하고, 화면 상태별 기록과 증거 목록까지 남기도록 안내합니다.",
+        "summary_ko": "웹 화면의 색 대비, 키보드 탐색, 포커스 표시, 폼 레이블과 오류 연결, 터치 영역과 모션 설정을 WCAG 2.2 기준으로 점검하는 방법을 안내합니다. 색 조합은 대비 계산 스크립트로 수치를 확인하고, 점검 결과를 상태별로 남기는 절차를 따릅니다. 화면을 만들거나 감사할 때 접근성 기준을 처음부터 적용하도록 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "색 대비 점검",
-            "키보드 접근성",
-            "폼 레이블 연결",
-            "WCAG 2.2 준수"
+            "키보드 접근성 검사",
+            "폼 레이블 점검",
+            "WCAG 2.2 준수 확인"
           ]
         },
-        "use_when": "디자인 토큰의 색 조합이 접근성 기준을 충족하는지 확인하거나, 폼과 대화상자를 만들면서 키보드와 스크린리더 사용성을 점검해야 할 때"
+        "use_when": "웹 화면의 색상 조합을 정하거나 폼과 모달을 만든 뒤 접근성 기준을 충족하는지 확인해야 할 때"
       }
     },
     "modimihir07/agentic-os:skills/content-draft/SKILL.md": {
