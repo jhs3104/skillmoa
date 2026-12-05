@@ -25,6 +25,8 @@ logger = logging.getLogger(__name__)
 # 한 요청에 담는 벡터 수. Vectorize HTTP API 한도보다 작게 잡았다.
 INDEX_BATCH_SIZE = 500
 CHECKPOINT_EVERY_EMBEDDINGS = 1000
+# 반영했다고 기록된 벡터 중 실제로 있는지 확인하는 표본 수
+SYNC_SAMPLE_SIZE = 20
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,10 @@ def sync_embeddings(
     state.usage.roll_over(context.today)
 
     by_key = {item.key: item for item in items}
+    try:
+        _resync_if_missing(context, index)
+    except EmbeddingUnavailableError as error:
+        logger.warning("Vectorize 확인을 건너뜁니다: %s", error)
     plan = plan_embeddings(
         {item.key: text_hash(item.text) for item in items}, state.embeddings, settings.version
     )
@@ -95,6 +101,32 @@ def sync_embeddings(
         logger.warning("임베딩을 멈춥니다. 다음 실행이 이어서 합니다: %s", error)
         metrics.embedding_unavailable = True
     context.checkpoint()
+
+
+def _resync_if_missing(context: CollectContext, index: VectorIndex) -> None:
+    """반영했다고 기록된 벡터를 표본으로 확인한다. 절반 넘게 없으면 모두 다시 보낸다.
+
+    Vectorize 넣기는 비동기라 성공 응답이 반영을 보장하지 않는다. 요청 형식이 틀렸을 때
+    성공으로 응답하고도 아무것도 넣지 않은 일이 있었다 (ADR-0025).
+    """
+    embeddings = context.state.embeddings
+    synced = sorted(key for key, record in embeddings.items() if record.synced)
+    if not synced:
+        return
+    step = max(len(synced) // SYNC_SAMPLE_SIZE, 1)
+    sample = synced[::step][:SYNC_SAMPLE_SIZE]
+    found = index.existing([vector_id(key) for key in sample])
+    if len(found) * 2 >= len(sample):
+        return
+    logger.warning(
+        "반영했다고 기록된 벡터 표본 %d개 중 %d개만 있습니다. %d개를 다시 보냅니다",
+        len(sample),
+        len(found),
+        len(synced),
+    )
+    for key in synced:
+        embeddings[key] = embeddings[key].model_copy(update={"synced": False})
+    context.metrics.vectors_resynced = len(synced)
 
 
 def _delete(context: CollectContext, index: VectorIndex, keys: list[str]) -> None:

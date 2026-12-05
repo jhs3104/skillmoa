@@ -153,6 +153,11 @@ class FakeIndex:
         for vector in ids:
             self.vectors.pop(vector, None)
 
+    def existing(self, ids: list[str]) -> set[str]:
+        if self.fail:
+            raise EmbeddingUnavailableError("down")
+        return {vector for vector in ids if vector in self.vectors}
+
 
 def items(*names: str) -> list[EmbeddingItem]:
     return [
@@ -196,14 +201,17 @@ def test_first_run_embeds_and_syncs_every_skill(context: CollectContext) -> None
 
 
 def test_second_run_with_nothing_changed_calls_nothing(context: CollectContext) -> None:
-    sync_embeddings(context, items("a", "b"), FakeEmbedder(), FakeIndex())
-    embedder, index = FakeEmbedder(), FakeIndex()
+    index = FakeIndex()
+    sync_embeddings(context, items("a", "b"), FakeEmbedder(), index)
+    before = dict(index.vectors)
+    embedder = FakeEmbedder()
 
     sync_embeddings(context, items("a", "b"), embedder, index)
 
     assert embedder.batches == []
-    assert index.vectors == {}
+    assert index.vectors == before
     assert index.deleted == []
+    assert context.metrics.vectors_upserted == 2
 
 
 def test_skill_leaving_the_site_is_deleted_before_new_ones_are_added(
@@ -326,10 +334,12 @@ def test_index_upserts_ndjson_and_deletes_by_id() -> None:
 
     upsert, delete = seen
     assert upsert.url.path.endswith("/vectorize/v2/indexes/skillmoa-skills/upsert")
-    assert upsert.headers["content-type"] == "application/x-ndjson"
-    assert [json.loads(line) for line in upsert.content.decode().splitlines()] == [
-        {"id": "v1", "values": [0.6, 0.8], "metadata": {"slug": "s"}}
-    ]
+    # 문서의 예시와 wrangler처럼 NDJSON을 vectors 파일 필드로 보낸다.
+    assert upsert.headers["content-type"].startswith("multipart/form-data")
+    body = upsert.content.decode()
+    assert 'name="vectors"' in body
+    line = next(line for line in body.splitlines() if line.startswith("{"))
+    assert json.loads(line) == {"id": "v1", "values": [0.6, 0.8], "metadata": {"slug": "s"}}
     assert delete.url.path.endswith("/vectorize/v2/indexes/skillmoa-skills/delete_by_ids")
     assert json.loads(delete.content) == {"ids": ["v2"]}
 
@@ -365,3 +375,30 @@ def test_run_embeddings_sends_exactly_the_skills_on_the_site(context: CollectCon
     assert set(vector.metadata) == {"slug", "name", "summary", "category"}
     assert vector.metadata["slug"] == "acme--kit--a"
     assert vector.metadata["category"] in {category.value for category in Category}
+
+
+def test_index_reports_which_ids_exist() -> None:
+    seen: list[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        return ok([{"id": "v1", "values": [0.6, 0.8]}])
+
+    _, index = cloudflare(handler)
+
+    assert index.existing(["v1", "v2"]) == {"v1"}
+    assert seen[0].url.path.endswith("/vectorize/v2/indexes/skillmoa-skills/get_by_ids")
+    assert json.loads(seen[0].content) == {"ids": ["v1", "v2"]}
+
+
+def test_vectors_recorded_as_synced_but_missing_are_sent_again(context: CollectContext) -> None:
+    sync_embeddings(context, items("a", "b", "c"), FakeEmbedder(), FakeIndex())
+    empty = FakeIndex()  # 넣기가 성공으로 응답했지만 실제로는 들어가지 않은 경우
+    embedder = FakeEmbedder()
+
+    sync_embeddings(context, items("a", "b", "c"), embedder, empty)
+
+    assert embedder.batches == []
+    assert len(empty.vectors) == 3
+    assert context.metrics.vectors_resynced == 3
+    assert all(record.synced for record in context.state.embeddings.values())

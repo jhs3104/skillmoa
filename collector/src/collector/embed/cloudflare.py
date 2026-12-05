@@ -96,14 +96,25 @@ class CloudflareVectorIndex(_CloudflareClient):
             )
             for vector in vectors
         )
-        self._post(
+        # 문서의 HTTP 예시와 wrangler는 NDJSON을 vectors 파일 필드로 보낸다. 본문에 그대로 넣으면
+        # 성공으로 응답하고도 벡터가 들어가지 않았다 (2026-12-05).
+        ndjson = "\n".join(lines).encode("utf-8")
+        result = self._post(
             self._index_path("upsert"),
-            content="\n".join(lines).encode("utf-8"),
-            headers={"Content-Type": "application/x-ndjson"},
+            files={"vectors": ("vectors.ndjson", ndjson, "application/x-ndjson")},
+        )
+        logger.info(
+            "Vectorize 넣기 %d개, mutation %s", len(vectors), (result or {}).get("mutationId")
         )
 
     def delete(self, ids: list[str]) -> None:
         self._post(self._index_path("delete_by_ids"), json={"ids": ids})
+
+    def existing(self, ids: list[str]) -> set[str]:
+        result = self._post(self._index_path("get_by_ids"), json={"ids": ids})
+        return {
+            vector["id"] for vector in result or [] if isinstance(vector, dict) and "id" in vector
+        }
 
     def _index_path(self, action: str) -> str:
         return f"vectorize/v2/indexes/{self._settings.index_name}/{action}"

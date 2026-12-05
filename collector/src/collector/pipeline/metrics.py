@@ -35,6 +35,7 @@ class RunMetrics(BaseModel):
     embedding_skipped_by_cap: int = 0
     vectors_upserted: int = 0
     vectors_deleted: int = 0
+    vectors_resynced: int = 0
     embedding_unavailable: bool = False
     news_summarized: int = 0
     news_failed: int = 0
