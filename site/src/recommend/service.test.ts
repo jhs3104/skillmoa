@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   answerQuestion,
   DAILY_LIMIT_PER_IP,
+  CACHE_VERSION,
   DAILY_LIMIT_TOTAL,
   isValidQuestion,
   normalizeQuestion,
@@ -60,7 +61,7 @@ describe('answerQuestion', () => {
     store = new MemoryStore();
     deps = {
       store,
-      catalog,
+      loadCatalog: vi.fn().mockResolvedValue(catalog),
       today: '2026-11-01',
       recommender: recommenderReturning({ slug: 'pdf', reason: ' 맞습니다 ' }),
     };
@@ -90,6 +91,7 @@ describe('answerQuestion', () => {
     const answer = await answerQuestion(' pdf  합치기? ', '2.2.2.2', deps);
     expect(answer).toMatchObject({ status: 'ok', cached: true });
     expect(deps.recommender.recommend).toHaveBeenCalledTimes(1);
+    expect(deps.loadCatalog).toHaveBeenCalledTimes(1);
   });
 
   it('does not count cache hits against the client limit', async () => {
@@ -111,6 +113,14 @@ describe('answerQuestion', () => {
     store.values.set('total:2026-11-01', String(DAILY_LIMIT_TOTAL));
     expect((await answerQuestion('질문', '1.1.1.1', deps)).status).toBe('budget_exhausted');
     expect(deps.recommender.recommend).not.toHaveBeenCalled();
+    expect(deps.loadCatalog).not.toHaveBeenCalled();
+  });
+
+  it('does not reuse answers cached before the catalog source changed', async () => {
+    store.values.set('cache:legacy', JSON.stringify([{ slug: 'pdf', reason: 'old' }]));
+    await answerQuestion('질문', '1.1.1.1', deps);
+    const keys = [...store.values.keys()].filter((key) => key.startsWith('cache:'));
+    expect(keys.some((key) => key.startsWith(`cache:${CACHE_VERSION}:`))).toBe(true);
   });
 
   it('stays inside the KV free write quota at the daily budget', async () => {

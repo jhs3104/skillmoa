@@ -25,9 +25,13 @@ export type Answer =
 export interface Dependencies {
   recommender: Recommender;
   store: KeyValueStore;
-  catalog: CatalogEntry[];
+  /** 캐시에 없고 한도 안일 때만 부른다. 후보 검색에도 비용과 한도가 있다 (ADR-0026). */
+  loadCatalog: () => Promise<CatalogEntry[]>;
   today: string;
 }
+
+/** 후보를 고르는 방식이 바뀌면 올린다. 예전 방식으로 만든 캐시 답을 다시 쓰지 않게 한다. */
+export const CACHE_VERSION = 'v2';
 
 export function normalizeQuestion(question: string): string {
   return question
@@ -50,10 +54,10 @@ export async function sha256(text: string): Promise<string> {
 export async function answerQuestion(
   question: string,
   clientAddress: string,
-  { recommender, store, catalog, today }: Dependencies,
+  { recommender, store, loadCatalog, today }: Dependencies,
 ): Promise<Answer> {
   const normalized = normalizeQuestion(question);
-  const cacheKey = `cache:${await sha256(normalized)}`;
+  const cacheKey = `cache:${CACHE_VERSION}:${await sha256(normalized)}`;
   const cached = await store.get(cacheKey);
   if (cached) {
     return { status: 'ok', suggestions: JSON.parse(cached) as Suggestion[], cached: true };
@@ -69,6 +73,7 @@ export async function answerQuestion(
   await store.put(clientKey, String(clientCalls + 1), { expirationTtl: CLIENT_COUNTER_TTL_SECONDS });
   await store.put(totalKey, String(totalCalls + 1), { expirationTtl: TOTAL_COUNTER_TTL_SECONDS });
 
+  const catalog = await loadCatalog();
   const suggestions = sanitize(await recommender.recommend(normalized, catalog), catalog);
   if (suggestions.length > 0) {
     await store.put(cacheKey, JSON.stringify(suggestions), { expirationTtl: CACHE_TTL_SECONDS });

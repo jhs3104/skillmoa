@@ -1,0 +1,41 @@
+name: Evaluate AI search
+
+# 손으로만 실행한다. Claude 호출 비용이 든다 (질문 60개 × 2회, ADR-0026).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Evaluate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: npx --yes tsx@4 scripts/eval-recommend.ts
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: eval-recommend
+          path: site/eval-results/
+          if-no-files-found: ignore

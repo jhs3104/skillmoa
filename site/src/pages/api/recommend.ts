@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
 import { ClaudeRecommender } from '../../recommend/claude';
+import { vectorizeSearch, workersAiEmbedder } from '../../recommend/cloudflare';
+import { retrieveCandidates } from '../../recommend/retrieve';
 import {
   answerQuestion,
   isValidQuestion,
@@ -18,10 +20,24 @@ function json(body: object, status = 200): Response {
   });
 }
 
-async function loadCatalog(url: URL): Promise<CatalogEntry[]> {
+async function loadTopCatalog(url: URL): Promise<CatalogEntry[]> {
   const response = await env.ASSETS.fetch(new URL('/catalog-ai.json', url));
   if (!response.ok) throw new Error(`catalog: ${response.status}`);
   return (await response.json()) as CatalogEntry[];
+}
+
+/** 질문과 가까운 스킬 30개를 찾는다. 검색이 실패하거나 비면 순위 상위 300개로 돌아간다. */
+async function loadCatalog(question: string, url: URL): Promise<CatalogEntry[]> {
+  const { RECOMMEND_RETRIEVAL: retrieval, AI: ai, SKILL_INDEX: index, EMBEDDING_MODEL: model } = env;
+  if (retrieval === 'vector' && ai && index && model) {
+    try {
+      const candidates = await retrieveCandidates(question, workersAiEmbedder(ai, model), vectorizeSearch(index));
+      if (candidates.length > 0) return candidates;
+    } catch (error) {
+      console.error('vector retrieval failed', error);
+    }
+  }
+  return loadTopCatalog(url);
 }
 
 export const POST: APIRoute = async ({ request, url }) => {
@@ -41,7 +57,7 @@ export const POST: APIRoute = async ({ request, url }) => {
     const answer = await answerQuestion(question, request.headers.get('cf-connecting-ip') ?? 'unknown', {
       recommender: new ClaudeRecommender({ apiKey, model, baseURL: env.ANTHROPIC_BASE_URL }),
       store,
-      catalog: await loadCatalog(url),
+      loadCatalog: () => loadCatalog(normalizeQuestion(question), url),
       today: new Date().toISOString().slice(0, 10),
     });
     if (answer.status === 'ip_limited') return json({ error: 'rate_limited' }, 429);

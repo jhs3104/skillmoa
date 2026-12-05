@@ -22,6 +22,8 @@ export interface ClaudeOptions {
   apiKey: string;
   model: string;
   baseURL?: string;
+  /** 평가 스크립트가 호출당 토큰을 잴 때 쓴다. */
+  onUsage?: (usage: { inputTokens: number; outputTokens: number }) => void;
 }
 
 function renderCatalog(catalog: CatalogEntry[]): string {
@@ -31,10 +33,12 @@ function renderCatalog(catalog: CatalogEntry[]): string {
 export class ClaudeRecommender implements Recommender {
   private readonly client: Anthropic;
   private readonly model: string;
+  private readonly onUsage?: ClaudeOptions['onUsage'];
 
-  constructor({ apiKey, model, baseURL }: ClaudeOptions) {
+  constructor({ apiKey, model, baseURL, onUsage }: ClaudeOptions) {
     this.client = new Anthropic({ apiKey, baseURL, timeout: TIMEOUT_MS, maxRetries: 1 });
     this.model = model;
+    this.onUsage = onUsage;
   }
 
   async recommend(question: string, catalog: CatalogEntry[]): Promise<Suggestion[]> {
@@ -49,6 +53,10 @@ export class ClaudeRecommender implements Recommender {
         },
       ],
       output_config: { format: zodOutputFormat(RecommendationList), effort: 'low' },
+    });
+    this.onUsage?.({
+      inputTokens: response.usage.input_tokens,
+      outputTokens: response.usage.output_tokens,
     });
     if (response.stop_reason !== 'end_turn') return [];
     return response.parsed_output?.recommendations ?? [];
