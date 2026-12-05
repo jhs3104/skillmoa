@@ -4,12 +4,15 @@
  * 세 방식을 collector/eval/recommend_queries.json의 같은 질문으로 비교한다.
  * - top300: 지금 방식. 순위 상위 300개를 통째로 Claude에 넘긴다.
  * - vector: 질문 임베딩으로 Vectorize에서 가까운 5개를 그대로 쓴다. Claude를 부르지 않는다.
- * - vector+claude: 가까운 30개를 찾아 Claude가 5개를 고른다 (RAG).
+ * - vector+claude: 가까운 30개를 찾아 Claude가 slug로 5개를 고른다 (RAG).
+ * - vector+claude#number: 같은 후보에 번호를 붙여 Claude가 번호로 고른다.
+ *
+ * EVAL_METHODS(쉼표로 구분)로 돌릴 방식을 고른다. 없으면 모두 돌린다.
  *
  * Worker와 같은 코드(ClaudeRecommender, retrieveCandidates)를 써서, 배포될 동작을 그대로 잰다.
  */
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { ClaudeRecommender } from '../src/recommend/claude';
+import { ClaudeRecommender, type ClaudeResponseInfo, type IdStyle } from '../src/recommend/claude';
 import { CANDIDATE_COUNT, retrieveCandidates, type QuestionEmbedder, type SkillSearch } from '../src/recommend/retrieve';
 import type { CatalogEntry } from '../src/recommend/types';
 import { rankedSkills } from '../src/lib/site-data';
@@ -32,7 +35,7 @@ interface Query {
   also_correct: Labeled[];
   partial: Labeled[];
 }
-type Method = 'top300' | 'vector' | 'vector+claude';
+type Method = 'top300' | 'vector' | 'vector+claude' | 'vector+claude#number';
 interface Outcome {
   id: string;
   method: Method;
@@ -44,8 +47,19 @@ interface Outcome {
   recalled?: boolean;
   inputTokens?: number;
   outputTokens?: number;
+  stopReason?: string | null;
+  /** 목록과 대조하기 전의 Claude 답 */
+  raw?: unknown[];
   error?: string;
 }
+
+const ALL_METHODS: Method[] = ['top300', 'vector', 'vector+claude', 'vector+claude#number'];
+const selected = new Set(
+  (process.env.EVAL_METHODS ?? ALL_METHODS.join(','))
+    .split(',')
+    .map((method) => method.trim())
+    .filter(Boolean) as Method[],
+);
 
 function required(name: string): string {
   const value = process.env[name];
@@ -120,34 +134,69 @@ function score(query: Query, method: Method, shown: string[], extra: Partial<Out
   };
 }
 
-async function evaluate(query: Query): Promise<Outcome[]> {
-  const outcomes: Outcome[] = [];
-  let usage = { inputTokens: 0, outputTokens: 0 };
+async function ask(
+  question: string,
+  catalog: CatalogEntry[],
+  idStyle: IdStyle,
+): Promise<{ slugs: string[]; info: ClaudeResponseInfo | undefined }> {
+  let info: ClaudeResponseInfo | undefined;
   const recommender = new ClaudeRecommender({
     apiKey: required('ANTHROPIC_API_KEY'),
     model,
-    onUsage: (value) => (usage = value),
+    idStyle,
+    onResponse: (value) => (info = value),
   });
+  const known = new Set(catalog.map(({ slug }) => slug));
+  // 사이트의 service.ts처럼 목록에 없는 slug는 버린다.
+  const slugs = (await recommender.recommend(question, catalog))
+    .map(({ slug }) => slug)
+    .filter((slug) => known.has(slug))
+    .slice(0, SHOWN);
+  return { slugs, info };
+}
+
+function claudeFields(info: ClaudeResponseInfo | undefined): Partial<Outcome> {
+  return info
+    ? { inputTokens: info.inputTokens, outputTokens: info.outputTokens, stopReason: info.stopReason, raw: info.raw }
+    : {};
+}
+
+async function evaluate(query: Query): Promise<Outcome[]> {
+  const outcomes: Outcome[] = [];
   const correct = new Set([...query.answers, ...query.also_correct].map(({ slug }) => slug));
 
-  try {
-    const picked = await recommender.recommend(query.question, topCatalog);
-    outcomes.push(score(query, 'top300', picked.slice(0, SHOWN).map(({ slug }) => slug), { ...usage }));
-  } catch (error) {
-    outcomes.push(score(query, 'top300', [], { error: String(error) }));
+  if (selected.has('top300')) {
+    try {
+      const { slugs, info } = await ask(query.question, topCatalog, 'slug');
+      outcomes.push(score(query, 'top300', slugs, claudeFields(info)));
+    } catch (error) {
+      outcomes.push(score(query, 'top300', [], { error: String(error) }));
+    }
   }
 
+  const vectorMethods = (['vector', 'vector+claude', 'vector+claude#number'] as Method[]).filter((method) =>
+    selected.has(method),
+  );
+  if (vectorMethods.length === 0) return outcomes;
+  let candidates: CatalogEntry[];
   try {
-    const candidates = await retrieveCandidates(query.question, embedder, search, CANDIDATE_COUNT);
-    const recalled = candidates.some(({ slug }) => correct.has(slug));
-    outcomes.push(score(query, 'vector', candidates.slice(0, SHOWN).map(({ slug }) => slug), { recalled }));
-    const picked = await recommender.recommend(query.question, candidates);
-    const known = new Set(candidates.map(({ slug }) => slug));
-    const shown = picked.map(({ slug }) => slug).filter((slug) => known.has(slug)).slice(0, SHOWN);
-    outcomes.push(score(query, 'vector+claude', shown, { recalled, ...usage }));
+    candidates = await retrieveCandidates(query.question, embedder, search, CANDIDATE_COUNT);
   } catch (error) {
-    outcomes.push(score(query, 'vector', [], { error: String(error) }));
-    outcomes.push(score(query, 'vector+claude', [], { error: String(error) }));
+    return [...outcomes, ...vectorMethods.map((method) => score(query, method, [], { error: String(error) }))];
+  }
+  const recalled = candidates.some(({ slug }) => correct.has(slug));
+  for (const method of vectorMethods) {
+    try {
+      if (method === 'vector') {
+        outcomes.push(score(query, method, candidates.slice(0, SHOWN).map(({ slug }) => slug), { recalled }));
+        continue;
+      }
+      const idStyle: IdStyle = method === 'vector+claude#number' ? 'number' : 'slug';
+      const { slugs, info } = await ask(query.question, candidates, idStyle);
+      outcomes.push(score(query, method, slugs, { recalled, ...claudeFields(info) }));
+    } catch (error) {
+      outcomes.push(score(query, method, [], { recalled, error: String(error) }));
+    }
   }
   return outcomes;
 }
@@ -173,7 +222,7 @@ const scorable = queries.filter((query) =>
 );
 const outcomes = (await pool(scorable, CONCURRENCY, evaluate)).flat();
 
-const methods: Method[] = ['top300', 'vector', 'vector+claude'];
+const methods = ALL_METHODS.filter((method) => selected.has(method));
 function summarize(filter: (outcome: Outcome) => boolean) {
   return methods.map((method) => {
     const rows = outcomes.filter((outcome) => outcome.method === method && filter(outcome));
@@ -188,6 +237,7 @@ function summarize(filter: (outcome: Outcome) => boolean) {
       recallAt30: method === 'top300' ? null : mean(rows.map((row) => Number(row.recalled ?? false))),
       meanInputTokens: withTokens.length ? Math.round(mean(withTokens.map((row) => row.inputTokens ?? 0))) : null,
       errors: rows.filter((row) => row.error).length,
+      emptyAnswers: rows.filter((row) => row.shown.length === 0).length,
     };
   });
 }
@@ -211,11 +261,11 @@ writeFileSync(new URL('recommend.json', output), JSON.stringify(report, null, 2)
 const percent = (value: number | null) => (value === null ? '-' : `${(value * 100).toFixed(1)}%`);
 const table = (rows: ReturnType<typeof summarize>) =>
   [
-    '| 방식 | 질문 | 정답 포함 @5 | 부분 포함 @5 | MRR@5 | 후보 30개 안 정답 | 호출당 입력 토큰 | 오류 |',
-    '|---|---|---|---|---|---|---|---|',
+    '| 방식 | 질문 | 정답 포함 @5 | 부분 포함 @5 | MRR@5 | 후보 30개 안 정답 | 호출당 입력 토큰 | 빈 답 | 오류 |',
+    '|---|---|---|---|---|---|---|---|---|',
     ...rows.map(
       (row) =>
-        `| ${row.method} | ${row.questions} | ${percent(row.hitAt5)} | ${percent(row.hitAt5WithPartial)} | ${row.mrrAt5.toFixed(3)} | ${percent(row.recallAt30)} | ${row.meanInputTokens ?? '-'} | ${row.errors} |`,
+        `| ${row.method} | ${row.questions} | ${percent(row.hitAt5)} | ${percent(row.hitAt5WithPartial)} | ${row.mrrAt5.toFixed(3)} | ${percent(row.recallAt30)} | ${row.meanInputTokens ?? '-'} | ${row.emptyAnswers} | ${row.errors} |`,
     ),
   ].join('\n');
 const markdown = `## AI 찾기 평가\n\n모델 ${model}, 임베딩 ${embeddingModel}, 채점 가능한 질문 ${scorable.length}/${queries.length}\n\n### 전체\n\n${table(report.all)}\n\n### 카탈로그에 없는 질문 4개 제외\n\n${table(report.withoutCatalogGaps)}\n`;
