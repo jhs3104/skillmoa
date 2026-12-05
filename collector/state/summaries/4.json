@@ -5330,33 +5330,31 @@
     "blotato/contentskills:skills/make-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "624e120a4326c27470124d30140e52cf3901c4e9",
+      "skill_md_hash": "50fa14b28f1d4b960a9d778c3468c3d22979f8c9",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "npm run check <name>      # every piece, effect, transition exists; prints the running order and sections",
-        "network_evidence": "npm run voice <name>      # free local narration with real word timings (only changed lines are redone)",
+        "category": "design",
+        "code_evidence": "`ffmpeg -i ref.mp4 -vf \"fps=2,scale=270:-1,tile=6x4\" ref-sheet-%02d.jpg`, and add",
+        "network_evidence": "(or, for a public link, `\"url\": \"<link>\"` in place of",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "이 프로젝트에서 세로형 짧은 영상을 처음부터 만드는 절차를 안내합니다. 주제나 대본으로 쇼트 스토리보드를 쓰고 로컬에서 내레이션을 입히거나, 녹화된 인물 영상을 자르고 자막과 그래픽을 얹는 편집을 진행합니다. 스토리보드는 검토용 링크로 보내 승인을 받은 뒤 영상으로 만들며, 사용자가 남긴 검토 메모도 구간별로 반영합니다.",
+        "subcategory": "video",
+        "summary_ko": "ContentSkills 서비스에서 세로형 짧은 영상을 처음부터 만들거나, 말하는 영상 클립을 자막과 그래픽이 들어간 완성본으로 다듬습니다. 장면별 스토리보드를 쓰고 어울리는 테마와 그래픽을 골라 프로젝트 페이지에서 검토하게 한 뒤, 승인된 내용을 영상으로 만듭니다. 검토 메모가 달리면 해당 장면만 고쳐 다시 만듭니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "beginner",
           "roles": [
             "marketer",
-            "designer",
-            "writer"
+            "designer"
           ],
           "use_cases": [
             "숏폼 영상 제작",
+            "말하는 영상 편집",
             "스토리보드 작성",
-            "talking-head 편집",
-            "자막과 그래픽 추가",
-            "검토 메모 반영"
+            "영상 자막과 그래픽"
           ]
         },
-        "use_when": "주제나 대본으로 세로형 숏폼 영상을 만들거나 녹화한 말하기 영상을 편집하고, 검토 메모를 반영해야 할 때"
+        "use_when": "짧은 세로 영상의 대본을 장면별로 나누고 그래픽과 자막을 입혀 완성해야 할 때"
       }
     },
     "bluebagai/skills:skills/algorithmic-art/SKILL.md": {
@@ -13562,30 +13560,29 @@
     "getstream/agents:.claude/skills/connectors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "572707226bb01612963df8ef09f9e13eb01a1b90",
+      "skill_md_hash": "7837d39006c7f471195c835133e72103ff5da427",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Connections pinned to an earlier revision get the reads without a reconnect.",
+        "account_evidence": "1. **A Slack app.** Create it. In **OAuth & Permissions › Redirect URLs**, add the router's",
         "category": "ai-agents",
-        "code_evidence": "Other SDKs: unverified, check `git grep connectors sdks/js/src plugins/stream` before relying on it.",
-        "network_evidence": "name: connectors",
+        "code_evidence": "`go run ./cmd/phone hooks -url <ROUTER_PUBLIC_URL> -remove <ROUTER_PUBLIC_URL> [-app <stream app id>]`",
+        "network_evidence": "| Check it | `POST /v1/agents/connections/{id}/validate`, then `GET /v1/agents/connections/{id}/tools` |",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "GitHub, Linear, Slack 같은 외부 서비스 계정을 에이전트에 연결해, 에이전트가 허용한 도구로 그 서비스의 작업을 수행하도록 설정하는 절차를 안내합니다. 라우터에서 커넥터를 켜고, 앱 공용 계정이나 사용자 각자의 계정을 연결한 뒤, 에이전트에 쓸 도구를 골라 줍니다. 필요하면 Slack 봇 채널 설정과 동작하지 않을 때 확인할 항목도 다룹니다.",
+        "summary_ko": "에이전트가 GitHub, Linear, Slack 같은 외부 서비스의 도구를 쓸 수 있도록 커넥터를 연결하는 전 과정을 정리합니다. 용어의 뜻, 라우터에서 커넥터를 켜는 설정, 계정 연결, 에이전트마다 도구를 고르는 방법, Slack 봇 채널 구성, 연결이 조용히 멈출 때 확인할 항목을 차례로 다룹니다. 앱 하나의 계정을 쓸지 사용자마다 자기 계정을 쓸지도 함께 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "커넥터 설정",
-            "외부 서비스 계정 연결",
-            "에이전트 도구 권한 설정",
-            "Slack 봇 연동"
+            "에이전트 외부 도구 연결",
+            "OAuth 계정 연결",
+            "Slack 봇 채널 설정"
           ]
         },
-        "use_when": "에이전트가 GitHub이나 Linear 같은 외부 서비스의 도구를 쓰게 해야 하는데 계정 연결과 권한 설정이 막힐 때"
+        "use_when": "외부 서비스 계정을 에이전트에 연결해 도구를 쓰게 하거나 Slack 봇을 채널에 붙여야 할 때"
       }
     },
     "ghost-in-the-droid/android-agent:skillhub/ghost/antimine/SKILL.md": {
@@ -13678,7 +13675,7 @@
     "github/gh-aw:.github/skills/cracktro/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b7e7e71947d8822a6381c0bd513eabf20ff842ff",
+      "skill_md_hash": "e0758218d016d09a84bd3687f18105a97466f5a7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -13688,21 +13685,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "저장소의 문서 사이트에 넣을 독립형 인터랙티브 발표 덱을 만들고 고칩니다. 슬라이드, 다이어그램, 화면 전환, 효과음, 발표자 노트를 다루며, 편집한 뒤 미리 보기로 화면을 확인하고 테스트로 검증하는 순서를 안내합니다. 저장소에 처음 적용하면 문서 구조를 파악해 덱 설정을 작성하고, 원하면 저장소의 에이전트 워크플로를 소개하는 기본 발표 자료를 만듭니다.",
+        "summary_ko": "이 스킬은 독립형 인터랙티브 발표 덱을 편집하고 미리 보고 검증하도록 돕습니다. 슬라이드, SVG 다이어그램, 화면 전환, 사운드, 테마, 음성 트랙, 발표자 노트를 다룹니다. 처음 쓰는 저장소에서는 문서 구조를 먼저 살펴보고 덱을 시작하며, 필요하면 저장소의 에이전트 워크플로를 소개하는 기본 발표 자료도 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "designer"
           ],
           "use_cases": [
             "발표 자료 제작",
             "인터랙티브 슬라이드",
-            "발표자 노트 작성",
-            "저장소 소개 덱"
+            "발표 음성 트랙",
+            "발표자 노트 작성"
           ]
         },
-        "use_when": "문서 사이트에 올릴 발표 자료를 슬라이드 단위로 만들거나 고쳐야 하고, 화면을 미리 보며 확인하고 싶을 때"
+        "use_when": "브라우저에서 넘기는 기술 발표 자료를 새로 만들거나 고쳐 미리 보고 공개해야 할 때"
       }
     },
     "github/gh-aw:.github/skills/create-connector/SKILL.md": {
@@ -14615,31 +14612,29 @@
     "graphify-labs/graphify:skills/graphify/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a06fddb7287b95e6f0eb673dfe347a7aecc3c2f4",
+      "skill_md_hash": "d11ff2ae9a08fc06dc12ba175f8501884d802f7b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "result = extract(code_files, cache_root=Path(INPUT_PATH), root=Path(INPUT_PATH))",
+        "code_evidence": "uv tool install --upgrade graphifyy -q 2>&1 | tail -3",
         "network_evidence": "uv tool install --upgrade graphifyy -q 2>&1 | tail -3",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "graphify는 코드, 문서, 논문, 이미지, 영상이 담긴 폴더를 파일 사이의 연결을 따라 탐색할 수 있는 지식 그래프로 정리해 줍니다. 연관성이 큰 묶음(커뮤니티)과 핵심 노드를 찾아 HTML 시각화, 그래프 JSON, 요약 보고서로 제공하며, 두 개념 사이의 경로나 특정 노드의 설명을 질의로 바로 확인할 수 있습니다. 만들어진 그래프는 세션이 끝나도 남아 같은 자료를 여러 번 물을 때 다시 활용됩니다.",
+        "summary_ko": "폴더 안의 코드, 문서, 논문, 이미지를 읽어 파일과 개념 사이의 관계를 담은 지식 그래프를 만듭니다. 서로 엮인 항목을 묶고 핵심 허브 노드와 예상 밖의 연결을 정리한 보고서와 브라우저에서 볼 수 있는 시각화를 제공합니다. 완성된 그래프로 정의 위치, 호출 관계, 두 개념 사이의 경로를 찾을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
             "코드베이스 구조 파악",
-            "문서 간 연결 찾기",
-            "지식 그래프 생성",
-            "의존 관계 질의"
+            "파일 간 관계 탐색",
+            "아키텍처 분석"
           ]
         },
-        "use_when": "여러 파일과 문서에 흩어진 구조를 반복해서 물어봐야 하는 큰 코드베이스나 자료 묶음을 이해해야 할 때"
+        "use_when": "여러 파일과 문서에 걸친 구조를 한 번 정리해 두고 반복해서 질문해야 할 때"
       }
     },
     "grasmash/drupal-claude-skills:skills/acquia-source/SKILL.md": {
@@ -31511,59 +31506,61 @@
     "reticlehq/reticle:skills/design-system-compliance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "78fe2765de6bafb91302ca84cc6116da4a87fe55",
+      "skill_md_hash": "3e8a65408cbba92e6957e3c78706b14cd9cb1593",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "`curl https://docs.reticle.sh/llms.txt`",
-        "network_evidence": "`curl https://docs.reticle.sh/llms.txt`",
+        "code_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`.",
+        "network_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "Reticle로 실행 중인 앱의 실제 렌더링 결과를 확인해, 컴포넌트가 프로젝트의 디자인 토큰을 따르는지 점검합니다. 팔레트에 없는 하드코딩 색상과 배경색, 가려져 있거나 0×0 크기라 누를 수 없는 컨트롤, 재생되지 않은 애니메이션을 찾아내고, 위반 항목을 파일과 줄 번호와 함께 정리합니다. 디자인 토큰이 하나도 없으면 그 사실을 먼저 알려 주어 점검이 통과된 것으로 오해하지 않게 합니다.",
+        "summary_ko": "Reticle로 실행 중인 앱에서 실제로 적용된 색상과 스타일을 읽어, 프로젝트의 디자인 토큰과 맞는지 확인해 줍니다. 토큰에 없는 하드코딩 색상, 클릭할 수 없게 가려진 버튼, 실행되지 않은 애니메이션을 찾아 파일과 줄 번호와 함께 알려 줍니다. 토큰이 하나도 없는 프로젝트에서는 준수 여부를 판단하지 않고 그 사실을 그대로 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "디자인 시스템 준수 점검",
-            "UI 색상 토큰 검사",
-            "디자인 리뷰"
+            "computed style 검증",
+            "하드코딩 색상 찾기",
+            "애니메이션 동작 확인"
           ]
         },
-        "use_when": "직접 만들거나 바꾼 컴포넌트가 프로젝트의 디자인 시스템을 따르는지 디자인 리뷰 전에 확인해야 할 때"
+        "use_when": "컴포넌트를 만들거나 스타일을 바꾼 뒤, 화면이 디자인 시스템을 따르는지 실행 중인 앱에서 확인해야 할 때"
       }
     },
     "reticlehq/reticle:skills/false-green-tests/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0e4b8fc795568e04175bfa6b33f01e4fe77a4eea",
+      "skill_md_hash": "e82e9035ae43c5c73d24bf42fef4a48ef724e654",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
-        "network_evidence": "curl https://docs.reticle.sh/llms.txt",
+        "network_evidence": "Reticle observes the running app from the inside: DOM, network, console, routing, and framework state.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "Reticle로 실행 중인 앱을 직접 관찰해, 테스트가 통과했지만 실제로는 동작하지 않는 거짓 통과를 찾아냅니다. 클릭해도 아무 일도 없는 버튼, 실제 API 대신 쓰인 목 데이터, 항상 참이 되는 단언, 화면과 상태가 어긋난 경우를 점검합니다. 확인된 항목은 테스트 단언을 결과 기준으로 고치는 방향으로 정리합니다.",
+        "summary_ko": "Reticle로 실행 중인 앱을 직접 관찰해, 테스트는 통과하는데 실제 기능은 깨진 경우를 찾아냅니다. 클릭해도 아무 일도 없는 버튼, 실제 API 대신 쓰인 목 데이터, 앱 동작과 무관하게 항상 참인 단언, 화면과 상태 저장소가 어긋나는 문제를 점검합니다. 확인된 허위 통과는 테스트의 단언을 실제 결과(요청 상태, 신호, 상태 경로)를 확인하도록 고치는 방향으로 정리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
-            "거짓 통과 테스트 찾기",
+            "허위 통과 테스트 찾기",
             "테스트 단언 점검",
             "E2E 검증",
-            "앱 동작 확인"
+            "테스트 커버리지 확인"
           ]
         },
-        "use_when": "테스트는 모두 통과하는데 사용자가 기능이 깨졌다고 말하거나, 버그가 계속 배포될 때"
+        "use_when": "테스트 스위트는 모두 통과하는데 사용자가 기능이 깨졌다고 말하거나 버그가 계속 배포될 때"
       }
     },
     "rhiever/evident-charts:skills/evident-charts/SKILL.md": {
@@ -33763,17 +33760,17 @@
     "seo-skills/seo-audit-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "81d0753121b762bb35a05a83b0d1a457d93a6f53",
+      "skill_md_hash": "404ad5f953a276bce8ff0e389e4a19d635e3eeea",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
+        "category": "marketing",
         "code_evidence": "seomator audit https://example.com --format llm",
-        "network_evidence": "seomator audit https://example.com --crawl -m 50 --format llm",
+        "network_evidence": "seomator audit https://example.com --format llm",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "웹사이트 주소를 넣으면 페이지를 점검해 SEO, 기술 설정, 보안, 접근성, 구조화 데이터 등 398개 규칙 기준으로 문제를 찾아 줍니다. 각 문제에는 심각도, 해당 URL, 수정 방법이 함께 표시되며, 두 번의 점검 결과를 비교해 배포 전후 무엇이 달라졌는지도 확인할 수 있습니다. 사이트 전체를 크롤링해 여러 페이지를 함께 볼 수도 있습니다.",
+        "subcategory": "seo",
+        "summary_ko": "사이트 주소를 넣으면 페이지를 점검해 398개 규칙 기준의 점수와 등급을 매기고, 문제마다 심각도와 해당 URL, 수정 방법을 정리해 줍니다. 여러 페이지를 크롤링하거나 배포 전후 두 결과를 비교해 무엇이 바뀌었는지도 보여 줍니다. 결과는 AI가 바로 읽고 고칠 수 있는 형식으로 제공됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33782,12 +33779,12 @@
           ],
           "use_cases": [
             "SEO 점검",
-            "웹사이트 상태 진단",
-            "배포 전후 비교",
-            "접근성 점검"
+            "기술 SEO 진단",
+            "깨진 링크 확인",
+            "배포 전후 비교"
           ]
         },
-        "use_when": "검색 노출이 떨어진 웹사이트의 원인을 찾거나 배포 전후의 사이트 상태를 비교해야 할 때"
+        "use_when": "검색 노출이 떨어진 사이트의 원인을 찾거나 배포 전후로 사이트 상태가 어떻게 달라졌는지 확인해야 할 때"
       }
     },
     "serejaris/telegram-skills:skills/tg-markdown-to-rich/SKILL.md": {
@@ -40690,17 +40687,17 @@
     "yonatangross/orchestkit:src/skills/accessibility/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d65cb37e3c4fb9b3253fdb57d22722b58c168778",
+      "skill_md_hash": "43a0629f9487f4fd79a4d4f9b2d1a7df94779fe2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh",
-        "network_evidence": null,
+        "code_evidence": null,
+        "network_evidence": "allowed-tools에 WebFetch와 WebSearch가 있고, 상위 자료 링크를 참조하라는 본문이 있습니다. 실제 호출 지시는 없어 근거는 null로 둡니다.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "accessibility",
-        "summary_ko": "웹 화면을 WCAG 2.2 AA 기준에 맞게 만들 때 쓰는 접근성 가이드입니다. 색 대비, 시맨틱 HTML, 키보드 포커스 이동, React Aria 기반 컴포넌트와 폼, 사용자 설정 존중 항목을 점검 기준과 함께 정리해 줍니다. 모달 포커스 처리와 폼 템플릿도 함께 제공되며, 세부 명세는 공식 문서를 참조하도록 안내합니다.",
+        "summary_ko": "웹 화면을 WCAG 2.2 AA 기준에 맞게 만들 때 쓰는 접근성 지침 모음입니다. 색 대비, 시맨틱 HTML, 키보드 포커스 이동, React Aria 기반 컴포넌트와 폼, 모션과 고대비 같은 사용자 설정 대응을 다룹니다. 스크린 리더와 키보드만으로도 화면을 쓸 수 있는지 점검하는 기준과, 흔한 접근성 문제를 찾는 목록도 함께 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40710,11 +40707,11 @@
           "use_cases": [
             "웹 접근성 점검",
             "키보드 탐색 구현",
-            "React Aria 컴포넌트 작성",
-            "WCAG 2.2 AA 대응"
+            "ARIA 컴포넌트 작성",
+            "WCAG 2.2 AA 준수"
           ]
         },
-        "use_when": "스크린 리더 지원이나 키보드 탐색을 웹 화면에 넣어야 하고 접근성 기준을 맞춰야 할 때"
+        "use_when": "웹 화면에 키보드 탐색, 스크린 리더 지원, 모달 포커스 처리를 넣어야 할 때"
       }
     },
     "yonkoo11/hermes-dojo:SKILL.md": {

@@ -1082,6 +1082,36 @@
         "use_when": "사내 AD에 인증 기관(CA)이 운영 중이고 취약한 인증서 템플릿이나 CA 설정이 있는지 점검해야 할 때"
       }
     },
+    "aels/redcat:library/ad-attacks/acl-abuse--ad-acl-abuse/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "96d07bf0a685c2730b8b485745298d9a87249e14",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "ldapsearch -LLL -H ldap://<DC_FQDN> -D '<DOMAIN>\\<USER>' -W \\",
+        "network_evidence": "ldapsearch -LLL -H ldap://<DC_FQDN> -D '<DOMAIN>\\<USER>' -W \\",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Active Directory에서 객체 접근 권한(ACL/ACE)을 열거하고, 승인된 내부 점검 범위 안에서 권한 남용 가능성을 검증하는 절차를 안내합니다. 대상 객체와 권한을 먼저 확인하고, 그룹 멤버십이나 임시 ACE처럼 되돌릴 수 있는 방식으로 증명한 뒤 원래 상태를 복구하는 흐름이며, 증적 정리와 방어 권고 작성까지 포함합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "AD ACL 권한 검증",
+            "BloodHound 경로 확인",
+            "AD 권한 남용 점검",
+            "보안 감사 증적 정리"
+          ]
+        },
+        "use_when": "승인된 내부 모의 점검에서 BloodHound가 찾은 AD 객체 권한 경로가 실제로 악용 가능한지 검증하고 정리해야 할 때"
+      }
+    },
     "aeonfun/aeon:skills/anatomy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17558,17 +17588,17 @@
     "jaakla/openmapstack-skills:skills/open-map-stack/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8245fab140ab839ff164c64d8ef9776844fd5311",
+      "skill_md_hash": "19cdd2808e6350d1906120bf3f4980cbc197919d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "data",
-        "code_evidence": "Run `openmapstack validate` and the canonical `openmapstack run` path, then `openmapstack verify project.yaml --rerun`",
+        "category": "development",
+        "code_evidence": "Run `openmapstack validate`, the canonical `openmapstack run` path",
         "network_evidence": "Discovery first: check STAC catalogs (Microsoft Planetary Computer, Earth Search, Overture STAC) before downloading anything.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "위성 영상, 건물 윤곽, 도로망 같은 공간 데이터를 가져와 분석하고 지도로 보여 주는 전 과정을 설계하고 실행하도록 돕습니다. 데이터 출처, 처리 방식, 저장 형식, 웹 지도 전달 방식을 함께 정하고, 같은 입력으로 다시 실행해도 결과가 재현되는 프로젝트 구조로 정리합니다. 단순한 장소 검색이나 일반 길찾기, 공간과 무관한 코딩에는 맞지 않습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "지도 데이터를 찾고 분석해 결과를 웹 지도나 보고서로 만드는 전 과정을 설계하고 실행합니다. 데이터 출처, 계산 방식, 저장 형식, 전달 방법을 함께 정하고, 분석 과정을 다시 실행해도 같은 결과가 나오도록 프로젝트 단위로 정리합니다. 단순한 좌표 변환이나 장소 검색에는 맞지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -17577,12 +17607,12 @@
           ],
           "use_cases": [
             "GIS 분석",
-            "공간 데이터 처리",
-            "웹 지도 배포",
+            "공간 데이터 파이프라인",
+            "웹 지도 구축",
             "재현 가능한 분석 프로젝트"
           ]
         },
-        "use_when": "여러 단계로 이어지는 GIS 분석을 데이터 출처부터 웹 지도 배포까지 재현 가능하게 설계해야 할 때"
+        "use_when": "여러 단계를 거치는 GIS 분석을 원천 데이터부터 웹 지도 결과물까지 한 번에 구성해야 할 때"
       }
     },
     "jackson-video-resources/markov-hedge-fund-method:skills/regime/SKILL.md": {
@@ -38843,7 +38873,7 @@
     "yonatangross/orchestkit:src/skills/animation-motion-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "650b98790453bb62a544d66e6c97034b75eaa741",
+      "skill_md_hash": "949b6d000a0e62500adc666e00c22efca6d32b0e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -38853,7 +38883,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "ui-ux",
-        "summary_ko": "React 화면에서 컴포넌트 등장·퇴장, 페이지 전환, 드래그와 호버 같은 제스처 애니메이션을 Motion 라이브러리와 View Transitions API로 구현하는 방법을 안내합니다. 스프링 기반 자연스러운 움직임과 사용자의 모션 감소 설정을 지키는 대체 동작을 함께 다룹니다. 레이아웃 변화, 종료 애니메이션, 60fps 유지를 위한 속성 선택 기준도 포함합니다.",
+        "summary_ko": "React 같은 웹 화면에서 컴포넌트가 나타나고 사라질 때, 페이지가 전환될 때, 드래그나 탭 같은 제스처에 반응할 때 쓸 애니메이션 패턴을 정리해 줍니다. Motion 라이브러리와 View Transitions API를 상황에 맞게 고르는 기준, 레이아웃 전환과 종료 애니메이션 작성법, 동작 줄이기 설정(prefers-reduced-motion) 대응, 60fps를 유지하는 속도 기준을 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38861,31 +38891,31 @@
             "designer"
           ],
           "use_cases": [
-            "React 애니메이션 구현",
+            "컴포넌트 애니메이션",
             "페이지 전환 효과",
             "제스처 인터랙션",
-            "모션 접근성 대응"
+            "동작 줄이기 대응"
           ]
         },
-        "use_when": "React 프론트엔드에서 목록 항목이 추가·제거될 때 부드러운 전환 효과를 넣어야 할 때"
+        "use_when": "React 화면에 카드 목록 추가·삭제, 페이지 전환, 드래그 정렬 같은 움직임을 넣고 싶은데 어떤 방식을 써야 할지 정해야 할 때"
       }
     },
     "yonatangross/orchestkit:src/skills/architecture-decision-record/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b462bb01ecb9099c88d8b45071345c638370f4b4",
+      "skill_md_hash": "59484c51402e9e47a997aea5103b2ae47e75f9da",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": null,
+        "category": "writing",
+        "code_evidence": "Run `/create-adr [number] [title]` to generate ADR with auto-filled context",
         "network_evidence": "- [ ] Link ADR in implementation PR",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "misc",
-        "summary_ko": "아키텍처 결정을 맥락, 결정 내용, 결과, 검토한 대안으로 나누어 기록하는 ADR 문서를 쓰는 방법을 안내합니다. 번호 부여, 상태 관리, 대안 비교 기준을 정리해 두어 팀이 나중에 왜 그렇게 정했는지 다시 확인할 수 있게 돕습니다. 결정 문장을 구체적으로 쓰는 법과 결과의 장단점을 균형 있게 적는 요령도 함께 다룹니다.",
+        "runs_external_code": true,
+        "subcategory": "drafting",
+        "summary_ko": "아키텍처 결정을 맥락, 결정 내용, 결과, 검토한 대안으로 나누어 기록하는 ADR 문서를 작성하도록 돕습니다. 템플릿과 예시를 바탕으로 결정 제목과 상태를 정하고, 대안별 장단점과 이유를 빠뜨리지 않도록 정리하는 방법을 안내합니다. 기록된 결정은 이후 팀원이 배경을 이해하고 같은 논쟁을 반복하지 않게 하는 데 쓰입니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer",
             "product"
@@ -38896,7 +38926,7 @@
             "기술 선택 문서화"
           ]
         },
-        "use_when": "데이터베이스나 프레임워크를 고른 이유를 팀이 나중에도 알 수 있도록 문서로 남겨야 할 때"
+        "use_when": "기술 스택이나 데이터베이스를 바꾸기 전에 결정 배경과 검토한 대안을 팀에 남겨야 할 때"
       }
     },
     "yorkeccak/scientific-skills:skills/biomedical-search/SKILL.md": {
