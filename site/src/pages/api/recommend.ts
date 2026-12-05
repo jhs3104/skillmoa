@@ -55,7 +55,14 @@ export const POST: APIRoute = async ({ request, url }) => {
 
   try {
     const answer = await answerQuestion(question, request.headers.get('cf-connecting-ip') ?? 'unknown', {
-      recommender: new ClaudeRecommender({ apiKey, model, baseURL: env.ANTHROPIC_BASE_URL }),
+      // 후보에 번호를 붙여 번호로 답하게 한다. slug로 답하게 하면 후보 30개에서 Claude가
+      // 이름 칸을 옮겨 적어 60문항 중 33문항이 빈 답이 됐다 (ADR-0026).
+      recommender: new ClaudeRecommender({
+        apiKey,
+        model,
+        baseURL: env.ANTHROPIC_BASE_URL,
+        idStyle: env.RECOMMEND_RETRIEVAL === 'vector' ? 'number' : 'slug',
+      }),
       store,
       loadCatalog: () => loadCatalog(normalizeQuestion(question), url),
       today: new Date().toISOString().slice(0, 10),

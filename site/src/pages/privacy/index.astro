@@ -2,7 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import { CONTACT_EMAIL, SITE_NAME } from '../../lib/labels';
 
-const EFFECTIVE_DATE = '2026년 11월 4일';
+const FIRST_EFFECTIVE_DATE = '2026년 11월 4일';
+const EFFECTIVE_DATE = '2026년 12월 5일';
 const description = `${SITE_NAME}가 어떤 정보를 왜 처리하고 언제 지우는지, 광고 쿠키를 어떻게 끌 수 있는지 안내합니다.`;
 const mail = `mailto:${CONTACT_EMAIL}`;
 
@@ -39,8 +40,8 @@ const recipients = [
     name: 'Cloudflare, Inc.',
     rows: [
       ['국가', '미국(전 세계 데이터센터에서 처리)'],
-      ['보내는 정보', '접속 정보, AI 찾기 질문과 IP 주소의 해시, 하루 이용 횟수, 문의 메일'],
-      ['목적', '사이트 전송, 보안, AI 찾기 이용 횟수 저장, 문의 메일을 운영자 메일함으로 전달(Email Routing)'],
+      ['보내는 정보', '접속 정보, AI 찾기 질문 문장, 질문과 IP 주소의 해시, 하루 이용 횟수, 문의 메일'],
+      ['목적', '사이트 전송, 보안, AI 찾기 질문과 뜻이 가까운 스킬 찾기(Workers AI), AI 찾기 이용 횟수 저장, 문의 메일을 운영자 메일함으로 전달(Email Routing)'],
       ['시기와 방법', '페이지를 열 때와 문의 메일을 보낼 때마다 네트워크로 전송'],
       ['보관 기간', '질문 해시는 7일, IP 주소 해시는 2일 뒤 삭제. 접속 정보와 메일 전달 기록은 Cloudflare의 방침에 따름'],
     ],
@@ -80,7 +81,7 @@ const recipients = [
             <tr><th scope="col">정보</th><th scope="col">보관</th><th scope="col">보내는 곳</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">AI 찾기 질문</th><td>원문은 저장 안 함, 해시 7일</td><td>Anthropic, Cloudflare(해시)</td></tr>
+            <tr><th scope="row">AI 찾기 질문</th><td>원문은 저장 안 함, 해시 7일</td><td>Anthropic, Cloudflare(원문은 검색에만 쓰고 저장 안 함, 해시)</td></tr>
             <tr><th scope="row">AI 찾기 IP 주소</th><td>해시 2일</td><td>Cloudflare(미국)</td></tr>
             <tr><th scope="row">문의 메일</th><td>처리 후 삭제</td><td>Cloudflare, Google(미국)</td></tr>
             <tr><th scope="row">접속 정보</th><td>각 업체 방침</td><td>Cloudflare, Google(미국)</td></tr>
@@ -102,7 +103,7 @@ const recipients = [
       <dl class="policy__items">
         <div>
           <dt><a href="/ask/">AI 찾기</a>에 적은 질문</dt>
-          <dd>맞는 스킬을 골라 드리려고 처리합니다. AI 찾기는 하고 싶은 일을 문장으로 적으면 AI가 스킬을 골라 주는 기능입니다. 적은 문장은 그대로 Anthropic에 전송되므로 이름, 연락처 같은 개인정보는 적지 마세요. 질문 원문은 서버에 저장하지 않고, 같은 질문에 다시 답하려고 질문의 해시와 추천 결과만 보관합니다. 추천 결과의 이유 문장에는 질문 내용이 담길 수 있습니다.</dd>
+          <dd>맞는 스킬을 골라 드리려고 처리합니다. AI 찾기는 하고 싶은 일을 문장으로 적으면 AI가 스킬을 골라 주는 기능입니다. 적은 문장은 뜻이 가까운 스킬을 찾으려고 Cloudflare Workers AI에, 그중에서 고르려고 Anthropic에 그대로 전송되므로 이름, 연락처 같은 개인정보는 적지 마세요. 질문 원문은 서버에 저장하지 않고, 같은 질문에 다시 답하려고 질문의 해시와 추천 결과만 보관합니다. 추천 결과의 이유 문장에는 질문 내용이 담길 수 있습니다.</dd>
         </div>
         <div>
           <dt>AI 찾기를 쓸 때의 IP 주소</dt>
@@ -194,7 +195,12 @@ const recipients = [
 
     <section id="changes">
       <h2>{heading('changes')}</h2>
-      <p>내용이 바뀌면 이 페이지에 시행일과 함께 알립니다. 지금 방침은 {SITE_NAME}의 첫 방침이며 {EFFECTIVE_DATE}부터 적용합니다. 궁금한 점은 언제든 <a href={mail}>{CONTACT_EMAIL}</a>으로 물어봐 주세요.</p>
+      <p>내용이 바뀌면 이 페이지에 시행일과 함께 알립니다. 지금 방침은 {EFFECTIVE_DATE}부터 적용합니다. 궁금한 점은 언제든 <a href={mail}>{CONTACT_EMAIL}</a>으로 물어봐 주세요.</p>
+      <ul>
+        <li>{EFFECTIVE_DATE}: AI 찾기 질문 문장을 뜻이 가까운 스킬을 찾는 데 쓰려고 Cloudflare Workers AI에 보냅니다. 원문은 저장하지 않습니다.</li>
+        <li>2026년 11월 8일: 사이트 전체의 하루 AI 찾기 횟수를 90일 동안 보관합니다. 누가 썼는지 알 수 없는 합계입니다.</li>
+        <li>{FIRST_EFFECTIVE_DATE}: 첫 방침을 시행했습니다.</li>
+      </ul>
     </section>
   </article>
 </Layout>

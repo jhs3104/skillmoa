@@ -46,7 +46,7 @@ flowchart TD
 | 경로 | 쓰는 쪽 | 읽는 쪽 | 커밋 |
 |---|---|---|---|
 | `collector/state/*.json`, `collector/state/skills/`, `collector/state/summaries/`, `collector/state/embeddings/` | collector | collector | O |
-| Vectorize `skillmoa-skills` | collector (넣기·지우기) | AI 찾기 (예정) | X |
+| Vectorize `skillmoa-skills` | collector (넣기·지우기) | AI 찾기 (질문과 가까운 30개, ADR-0026) | X |
 | `site/src/data/skills.json` | collector export | site | O |
 | `site/src/data/news.json` | collector export | site | O |
 | `collector/state/tool_updates.json` | 도구 소식 워크플로 | 도구 소식 워크플로 | O |
