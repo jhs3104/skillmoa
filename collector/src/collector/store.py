@@ -34,6 +34,7 @@ _FILES = {
 _SHARDED = {
     "skills": ("skills",),
     "summaries": ("summaries", "summary_failures", "summary_redo"),
+    "embeddings": ("embeddings",),
 }
 
 SHARD_NAMES = tuple("0123456789abcdef")

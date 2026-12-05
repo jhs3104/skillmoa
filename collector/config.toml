@@ -79,6 +79,19 @@ validation_attempts = 2
 window_days = 30
 keep_days = 60
 
+# 스킬 요약 임베딩 (ADR-0025). 사이트에 실린 스킬만 Vectorize에 맞춘다.
+[embedding]
+model = "@cf/qwen/qwen3-embedding-0.6b"
+dimensions = 256
+version = "e1"
+index_name = "skillmoa-skills"
+batch_size = 32
+# Workers AI 무료 한도는 계정 전체 하루 1만 뉴런이다. 1만 9천 개 전체가 약 4,100뉴런으로 추정되어
+# 처음 채우기를 이틀에 나눈다.
+max_per_run = 10000
+max_per_day = 10000
+timeout_seconds = 60
+
 # 사이트에서 뺄 스킬을 사람이 정한다 (ADR-0020). 수집과 요약은 그대로 하고 내보낼 때만 뺀다.
 [exclude]
 repositories = [

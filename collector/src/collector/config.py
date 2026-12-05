@@ -75,6 +75,21 @@ class ClassifySettings(_Section):
     concurrency: int = Field(ge=1, le=16)
 
 
+class EmbeddingSettings(_Section):
+    """스킬 요약 임베딩과 Vectorize 동기화 (ADR-0025)."""
+
+    model: str
+    # Vectorize 무료 저장 한도(500만 차원)에 1만 9천 개를 넣으려면 256 이하여야 한다.
+    dimensions: int = Field(gt=0, le=256)
+    # 입력 형식, 모델, 차원을 바꾸면 올린다. 다음 실행이 전체를 다시 임베딩한다.
+    version: str
+    index_name: str
+    batch_size: int = Field(ge=1, le=32)
+    max_per_run: int
+    max_per_day: int
+    timeout_seconds: float
+
+
 class NewsSettings(_Section):
     """소식 페이지의 도구 업데이트 요약 (ADR-0022)."""
 
@@ -116,6 +131,7 @@ class Settings(_Section):
     summary: SummarySettings
     classify: ClassifySettings
     news: NewsSettings
+    embedding: EmbeddingSettings
     run: RunSettings
     exclude: ExcludeSettings = ExcludeSettings()
 

@@ -31,6 +31,11 @@ class RunMetrics(BaseModel):
     classify_skipped_by_cap: int = 0
     classify_changed: int = 0
     classify_excluded: int = 0
+    embedded: int = 0
+    embedding_skipped_by_cap: int = 0
+    vectors_upserted: int = 0
+    vectors_deleted: int = 0
+    embedding_unavailable: bool = False
     news_summarized: int = 0
     news_failed: int = 0
     stopped_by_rate_limit: bool = False

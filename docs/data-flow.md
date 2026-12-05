@@ -19,6 +19,9 @@ flowchart TD
     rank --> summarize["Claude 한국어 요약<br/>해시가 바뀐 스킬만, 4개씩 동시에"]
     summarize --> classify["세부 분류와 제외 판단<br/>요약문만 읽음, ADR-0018·0020"]
     classify --> state
+    classify --> embed["임베딩<br/>Workers AI Qwen, 256차원, 바뀐 스킬만, ADR-0025"]
+    embed --> state
+    embed --> vectorize[("Vectorize<br/>skillmoa-skills")]
     metadata --> stars["스타 기록<br/>하루 한 번, 35일 보관, ADR-0022"]
     stars --> state
     state --> export["skills.json export"]
@@ -42,7 +45,8 @@ flowchart TD
 
 | 경로 | 쓰는 쪽 | 읽는 쪽 | 커밋 |
 |---|---|---|---|
-| `collector/state/*.json`, `collector/state/skills/`, `collector/state/summaries/` | collector | collector | O |
+| `collector/state/*.json`, `collector/state/skills/`, `collector/state/summaries/`, `collector/state/embeddings/` | collector | collector | O |
+| Vectorize `skillmoa-skills` | collector (넣기·지우기) | AI 찾기 (예정) | X |
 | `site/src/data/skills.json` | collector export | site | O |
 | `site/src/data/news.json` | collector export | site | O |
 | `collector/state/tool_updates.json` | 도구 소식 워크플로 | 도구 소식 워크플로 | O |

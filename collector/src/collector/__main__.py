@@ -11,6 +11,7 @@ from pathlib import Path
 import httpx
 
 from collector.config import Settings, load_settings
+from collector.embed.cloudflare import CloudflareEmbedder, CloudflareVectorIndex
 from collector.pipeline.run import (
     Mode,
     Paths,
@@ -18,6 +19,7 @@ from collector.pipeline.run import (
     export_site,
     reset_small_run,
     run_collection,
+    run_embeddings,
     run_summaries,
     run_tool_news_only,
     write_metrics,
@@ -79,6 +81,23 @@ def build_classifier(arguments: argparse.Namespace, settings: Settings) -> Class
     return ClaudeClassifier(settings.classify)
 
 
+def build_vector_clients(
+    arguments: argparse.Namespace, settings: Settings
+) -> tuple[CloudflareEmbedder, CloudflareVectorIndex] | None:
+    """운영 실행에서만 Vectorize를 건드린다. 소규모·mock 실행이 운영 인덱스를 바꾸면 안 된다."""
+    if arguments.limit is not None or arguments.mock_summary or arguments.skip_summary:
+        return None
+    account = os.environ.get("CF_ACCOUNT_ID")
+    token = os.environ.get("CF_API_TOKEN")
+    if not (account and token):
+        logging.warning("CF_ACCOUNT_ID나 CF_API_TOKEN이 없어 임베딩을 건너뜁니다")
+        return None
+    return (
+        CloudflareEmbedder(account, token, settings.embedding),
+        CloudflareVectorIndex(account, token, settings.embedding),
+    )
+
+
 def main() -> int:
     arguments = parse_arguments()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stderr)
@@ -94,6 +113,7 @@ def main() -> int:
         return EXIT_USAGE
     summarizer = build_summarizer(arguments, settings)
     classifier = build_classifier(arguments, settings)
+    vectors = build_vector_clients(arguments, settings)
 
     small = arguments.limit is not None
     paths = Paths.small(COLLECTOR_ROOT) if small else Paths.production(COLLECTOR_ROOT)
@@ -127,10 +147,14 @@ def main() -> int:
                 classifier=classifier,
                 refresh_prompt=arguments.refresh_prompt,
             )
+        if vectors is not None:
+            run_embeddings(context, *vectors)
         export_site(context, paths)
     finally:
         github.close()
         feeds.close()
+        for client in vectors or ():
+            client.close()
         if "context" in locals():
             write_metrics(context.metrics, paths, started_at)
     return 0

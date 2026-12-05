@@ -25,6 +25,7 @@ Claude Code / Codex / Cursor 등에서 쓰는 SKILL.md 기반 스킬을 한국�
   - `src/collector/sources/`: GitHub·awesome 리스트 등 어댑터
   - `src/collector/pipeline/`: 수집·필터·요약 흐름
   - `src/collector/summarize/`: Claude API
+  - `src/collector/embed/`: Workers AI 임베딩, Vectorize (ADR-0025)
   - `src/collector/export/`: JSON 출력
   - 흐름: 수집 → 품질 필터 → Claude API 한국어 요약 → `site/src/data/skills.json` export
   - 수집 상태(알려진 저장소, pushed_at, SKILL.md 해시, 프롬프트 버전)는 `collector/state/`에 JSON으로 저장하고
@@ -60,13 +61,14 @@ Claude Code / Codex / Cursor 등에서 쓰는 SKILL.md 기반 스킬을 한국�
 ## 코드 원칙
 
 - 타입 힌트 필수.
-- 외부 호출은 `sources/`·`summarize/`에만 둔다.
+- 외부 호출은 `sources/`·`summarize/`·`embed/`에만 둔다.
 - `domain/`은 순수 함수 위주로 테스트한다.
 
 ## 비밀값
 
 - GitHub 검색용 토큰은 `GH_SEARCH_TOKEN`. GitHub Secrets 이름은 `GITHUB_`로 시작할 수 없다. fine-grained PAT, 공개 저장소 읽기만 허용한다.
 - `ANTHROPIC_API_KEY`는 GitHub Secrets / Cloudflare 환경변수(secret)에만 둔다.
+- `CF_API_TOKEN`(Workers AI Read, Vectorize Edit 권한만)과 `CF_ACCOUNT_ID`는 GitHub Secrets에 둔다. 수집기가 임베딩에 쓴다 (ADR-0025).
 - 비밀값은 환경변수로만 읽는다. 코드·프론트에 하드코딩 금지. `.env`는 읽지 말 것.
 
 ## Claude API

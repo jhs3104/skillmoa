@@ -55,6 +55,7 @@
 |---|---|---|
 | [0004](0004-natural-language-recommendation.md) | 자연어 추천은 전체 목록을 Claude에 넘기고, KV로 비용을 묶는다 | 채택 |
 | [0005](0005-separate-ai-search-page.md) | AI 찾기를 홈 맨 위에서 별도 페이지로 옮긴다 | 채택. 초록 띠 유지는 ADR-0009로 대체 |
+| [0025](0025-embed-skills-in-the-collector.md) | 스킬 임베딩을 수집기에서 만들어 상태에 커밋하고 Vectorize에 맞춘다 | 채택 |
 
 ### 화면
 

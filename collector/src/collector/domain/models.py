@@ -324,6 +324,7 @@ class DailyUsage(BaseModel):
     day: date | None = None
     summary_calls: int = 0
     classify_calls: int = 0
+    embedding_texts: int = 0
 
     def roll_over(self, today: date) -> None:
         """날짜가 바뀌면 하루 호출 수를 0부터 다시 센다."""
@@ -331,6 +332,21 @@ class DailyUsage(BaseModel):
             self.day = today
             self.summary_calls = 0
             self.classify_calls = 0
+            self.embedding_texts = 0
+
+
+class EmbeddingRecord(BaseModel):
+    """사이트에 실린 스킬 하나의 임베딩 (ADR-0025)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    # 임베딩한 입력 텍스트의 해시. 요약이 바뀌면 달라져 다시 임베딩한다.
+    text_hash: str
+    version: str
+    # 256차원을 8비트 정수로 줄여 base64로 담았다. 비슷한 스킬 계산에 쓴다.
+    vector: str
+    # Vectorize에 반영했는지. 실패하면 False로 남아 다음 실행이 다시 보낸다.
+    synced: bool = False
 
 
 class ClassificationRecord(BaseModel):
@@ -399,6 +415,7 @@ class CollectorState(BaseModel):
     # 검수에서 걸린 요약. 키는 스킬, 값은 사유. 다시 만들 때까지 기존 요약은 그대로 보여 준다.
     summary_redo: dict[str, str] = {}
     classifications: dict[str, ClassificationRecord] = {}
+    embeddings: dict[str, EmbeddingRecord] = {}
     # 저장소 키마다 날짜별 스타. 급상승 계산에 쓰고 35일만 보관한다 (ADR-0022).
     star_history: dict[str, dict[date, int]] = {}
     # 키는 "도구:날짜" (ADR-0022). 도구 소식 워크플로만 고친다.

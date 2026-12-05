@@ -11,10 +11,13 @@ from pathlib import Path
 import httpx
 
 from collector.config import Settings
+from collector.domain.embedding import embedding_text, first_sentence
+from collector.domain.identity import skill_key
 from collector.domain.models import CollectorState
 from collector.domain.schedule import full_scan_due
 from collector.domain.tool_news import ToolRelease
 from collector.domain.trends import record_stars
+from collector.embed.base import Embedder, VectorIndex
 from collector.export.news import build_news_data, build_tool_updates_data
 from collector.export.samples import write_samples
 from collector.export.site import build_site_data
@@ -22,6 +25,7 @@ from collector.pipeline import collect
 from collector.pipeline.classify import classify_skills
 from collector.pipeline.collect import CollectContext
 from collector.pipeline.content import SkillContentStore
+from collector.pipeline.embed import EmbeddingItem, sync_embeddings
 from collector.pipeline.metrics import RunMetrics
 from collector.pipeline.summarize import summarize_skills
 from collector.pipeline.tool_news import update_tool_news
@@ -205,6 +209,30 @@ def run_tool_news_only(
     )
     run_tool_news(context, writer, fetch_tool_releases(github, feeds), paths)
     return context
+
+
+def run_embeddings(context: CollectContext, embedder: Embedder, index: VectorIndex) -> None:
+    """사이트에 실릴 스킬과 같은 목록으로 임베딩한다. 그래야 Vectorize가 사이트와 맞는다."""
+    data = build_site_data(context.state, context.settings.ranking, context.settings.exclude)
+    by_slug = {skill.slug: skill for skill in data.skills}
+    items = []
+    for slug in data.ranking:
+        skill = by_slug[slug]
+        items.append(
+            EmbeddingItem(
+                key=skill_key(skill.repository, skill.path),
+                text=embedding_text(
+                    skill.name, skill.summary, skill.use_when, skill.tags.use_cases
+                ),
+                metadata={
+                    "slug": slug,
+                    "name": skill.name,
+                    "summary": first_sentence(skill.summary),
+                    "category": str(skill.category),
+                },
+            )
+        )
+    sync_embeddings(context, items, embedder, index)
 
 
 def export_site(context: CollectContext, paths: Paths) -> None:
