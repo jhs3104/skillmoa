@@ -24,8 +24,8 @@ function record(slug: string, extra: Partial<SiteSkill> = {}): SiteSkill {
   };
 }
 
-function data(skills: SiteSkill[], ranking?: string[]): SiteData {
-  return { schemaVersion: ranking ? 2 : 1, bootstrappedOn: '2026-11-02', repositories: [], skills, ranking };
+function data(skills: SiteSkill[], ranking: string[]): SiteData {
+  return { schemaVersion: 2, bootstrappedOn: '2026-11-02', repositories: [], skills, ranking };
 }
 
 describe('rankedSkills', () => {
@@ -36,15 +36,6 @@ describe('rankedSkills', () => {
       ['zeta', 1],
       ['alpha', 2],
       ['mid', 3],
-    ]);
-  });
-
-  it('still reads the old format with a rank on each record', () => {
-    const skills = rankedSkills(data([record('b', { rank: 2 }), record('a', { rank: 1 })]));
-
-    expect(skills.map((skill) => [skill.slug, skill.rank])).toEqual([
-      ['a', 1],
-      ['b', 2],
     ]);
   });
 

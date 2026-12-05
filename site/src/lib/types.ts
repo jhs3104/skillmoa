@@ -93,8 +93,6 @@ export type ScriptFiles = 'none' | 'present' | 'unknown';
 
 export interface SiteSkill {
   slug: string;
-  /** 스키마 1에만 있다. 스키마 2부터는 SiteData.ranking에서 계산한다. */
-  rank?: number;
   name: string;
   repository: string;
   path: string;
@@ -118,10 +116,10 @@ export interface SiteData {
   schemaVersion: number;
   bootstrappedOn: string | null;
   repositories: SiteRepository[];
-  /** 스키마 2부터 slug 순서다. 순위는 ranking을 쓴다. */
+  /** slug 순서다. 순위는 ranking을 쓴다. */
   skills: SiteSkill[];
-  /** 1위부터 나열한 slug. 스키마 2부터 있다. */
-  ranking?: string[];
+  /** 1위부터 나열한 slug. */
+  ranking: string[];
 }
 
 export interface Skill extends SiteSkill {

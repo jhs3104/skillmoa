@@ -23,8 +23,12 @@ def test_committed_taxonomy_matches_models() -> None:
 
 
 def test_committed_site_data_matches_contract() -> None:
-    raw = (SITE_DATA_DIR / "skills.json").read_text(encoding="utf-8")
-    SiteData.model_validate(json.loads(raw))
+    raw = json.loads((SITE_DATA_DIR / "skills.json").read_text(encoding="utf-8"))
+    data = SiteData.model_validate(raw)
+    slugs = [skill.slug for skill in data.skills]
+    assert "rank" not in raw["skills"][0]
+    assert slugs == sorted(slugs)
+    assert sorted(data.ranking) == slugs
 
 
 def test_sample_site_data_matches_contract() -> None:
