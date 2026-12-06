@@ -10064,6 +10064,35 @@
         "use_when": "받은 PDF나 PPTX, 엑셀 파일 내용을 AI에게 전달하기 좋은 Markdown 문서로 바꿔야 할 때"
       }
     },
+    "drcintas/quantum-safe:skills/quantum-safe/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "621ea71801b3233b3af133420005152edbbb856d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "python3 <skill-dir>/scripts/pqc_scan.py . --format markdown",
+        "network_evidence": "- TLS: `scripts/check_tls.sh host[:port]` confirms the negotiated group is a PQ hybrid (needs OpenSSL 3.5+ locally) and",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "기존 코드베이스에서 RSA, ECDSA, X25519 같은 공개키 암호를 쓰는 곳을 찾아 정리하고, 키 교환은 ML-KEM 하이브리드로, 서명은 ML-DSA나 SLH-DSA로 옮기는 순서를 정합니다. 앱이 계속 동작하도록 작은 단위로 바꾸고, 실제 키는 건드리지 않은 채 남은 작업과 외부 설정 항목을 QUANTUM_SAFE.md로 정리합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "양자내성 암호 전환",
+            "암호 사용처 인벤토리",
+            "TLS 하이브리드 키 교환",
+            "암호 전환 보고서 작성"
+          ]
+        },
+        "use_when": "기존 서비스의 TLS, 암호화, 토큰 서명을 양자내성 암호로 옮겨야 하는데 어디부터 손대야 할지 모를 때"
+      }
+    },
     "droidrun/mobile-harness:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11602,6 +11631,35 @@
           ]
         },
         "use_when": "팀원이 올린 GitHub PR을 보안과 버그 위주로 체계적으로 검토해야 할 때"
+      }
+    },
+    "fathurwithyou/indonesia-eyd-writing-skill:skills/indonesia-eyd-audit-perbaiki/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e120f34a37c6315c2d73cd863eabfd9065af9fb6",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "editing",
+        "summary_ko": "indonesia-eyd 플러그인의 스킬로, 완성된 인도네시아어 논문·보고서·기사를 구성부터 철자까지 단계별로 점검하고 바로 고쳐 줍니다. 원고 안의 내용만으로 고칠 수 있는 항목은 수정하고, 외부 자료가 필요한 부분은 표시해 목록으로 남깁니다. 결과로 수정된 원고, 단계별 변경 요약, 작성자가 정해야 할 사항 목록을 받을 수 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "writer",
+            "researcher"
+          ],
+          "use_cases": [
+            "인도네시아어 문서 교정",
+            "논문·보고서 점검",
+            "제출 전 원고 다듬기"
+          ]
+        },
+        "use_when": "완성한 인도네시아어 논문이나 보고서를 제출 전에 맞춤법과 문장을 한꺼번에 고쳐야 할 때"
       }
     },
     "fayzan123/claude-workflow-composer:src/skills/cwc-generate-workflow/SKILL.md": {
@@ -21624,31 +21682,30 @@
     "loom-fun/loom-skills:skills/loom-benchmark/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "37ddb1598786632c08f2f23437d74891eb43adf5",
+      "skill_md_hash": "569771b624b214327b7d27b911cf1408cd2fc9e7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "data",
-        "code_evidence": "\"$S/golden.py\" $P golden.json --llama http://127.0.0.1:8130 --long 1000,2000,16000,32000",
-        "network_evidence": "$T \"$S/compare.py\" $P golden.json --alt golden2.json --url http://127.0.0.1:8160",
+        "category": "testing",
+        "code_evidence": "S=\"${LOOM_SKILL_DIR}/scripts\"; P=~/work/mymodel/pkg; T=~/loom/.tools/bin/python; mkdir -p ~/work/mymodel/bench && cd ~/work/mymodel/bench",
+        "network_evidence": "$T \"$S/golden.py\" $P golden.json --llama http://127.0.0.1:8130 --long 1000,2000,16000,32000",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "machine-learning",
-        "summary_ko": "Loom 모델을 llama.cpp ROCm과 비교해 정확성과 성능을 검증하는 절차입니다. 토큰 단위 골든 비교와 로그 확률 기반 근접 동점 분석으로 포팅이 맞는지 확인하고, 다중 턴 도구 호출, 네이티브 컨텍스트 수용 여부, 배칭 일관성을 점검합니다. 디코드, 프리필, 긴 문맥, 동시 요청 처리량을 실제 텍스트 문서로 측정하고, 결과를 표와 보고서로 정리하는 방법도 안내합니다.",
+        "subcategory": "qa",
+        "summary_ko": "Loom 모델을 llama.cpp ROCm 기준선과 비교해 정확성과 성능을 검증하는 방법론입니다. 토큰 단위 골든 비교와 확률 근접 동점 분석, 다중 턴 도구 호출 점검, 컨텍스트 수용 확인, 처리량 측정을 거쳐 표와 요약 보고서를 만드는 과정을 안내합니다. Loom 포팅 결과의 정확성과 속도를 근거와 함께 보고하려는 개발자에게 맞습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
             "모델 정확성 검증",
             "llama.cpp 성능 비교",
-            "추론 벤치마크 보고서",
-            "도구 호출 회귀 테스트"
+            "처리량 벤치마크",
+            "성능 보고서 작성"
           ]
         },
-        "use_when": "직접 포팅한 Loom 모델이 llama.cpp와 같은 답을 내는지, 속도가 얼마나 차이 나는지 근거를 갖춰 보고해야 할 때"
+        "use_when": "Loom으로 포팅한 모델이 llama.cpp와 같은 답을 내는지, 그리고 속도가 얼마나 나오는지 수치로 정리해 보고해야 할 때"
       }
     },
     "louisfb01/obsidian-agent-vault-template:Skills/scheduled-runs/SKILL.md": {
@@ -27765,35 +27822,6 @@
         "use_when": "웹 미리보기가 아니라 실제 데스크톱 앱에서 AO 프런트엔드 변경을 직접 띄워 확인해야 할 때"
       }
     },
-    "oscabriel/skills:herd-flow/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "91722adbee1a6e92eaa658b4de0c5f89324bbd83",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "`pi --model openai-codex/gpt-5.6-sol:low --no-session -p \"<self-contained prompt>\"`",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "herdr와 pi(gpt-5.6-sol)를 함께 쓰는 위임 작업의 절차를 정리한 스킬입니다. 한 번 실행하는 pi 호출과 워크플로 서브에이전트에 같은 규칙을 적용하여, 자기완결적인 작업 지시문 작성법, 패널 배치, 보고서 수집, 막혔을 때 대응 방법을 안내합니다. 여러 워커가 낸 결과를 점검할 수 있는 형태로 모으는 데 쓸 수 있습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "서브에이전트 작업 위임",
-            "병렬 코드 구현",
-            "에이전트 결과 수집",
-            "에이전트 실패 대응"
-          ]
-        },
-        "use_when": "여러 작업을 pi 워커에 나눠 맡기고 각 결과 보고서를 모아 검토해야 할 때"
-      }
-    },
     "oscaner/skills:packages/kairos/skills/cdd-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -29711,6 +29739,36 @@
           ]
         },
         "use_when": "완성한 게임 모드를 Nexus Mods나 Steam Workshop 같은 곳에 처음 공개하려고 할 때"
+      }
+    },
+    "remi-kailli/blender-procedural-animation-skill:skills/three-d-body-animation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "336e6d569db1cea6a6ec777a1a4d64034fd08f50",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "visual-design",
+        "summary_ko": "Blender 같은 3D 장면에서 캐릭터 몸의 동작과 연기를 설계하고 다듬는 스킬입니다. 각 장면의 의도를 자세와 움직임 변화로 나누고, 무게 이동과 지지점, 궤적을 검토해 재생 속도에서 읽히는 몸짓을 만드는 과정을 안내합니다. 리그 구성과 손가락 작업은 각각 담당자가 맡고, 이 스킬은 몸통과 팔다리의 흐름에 집중합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "3D 캐릭터 동작",
+            "걷기 사이클",
+            "몸짓 연기",
+            "애니메이션 궤적 점검"
+          ]
+        },
+        "use_when": "3D 캐릭터의 걷기나 달리기 같은 반복 동작, 또는 감정이 드러나는 몸짓의 무게감과 리듬을 고쳐야 할 때"
       }
     },
     "remvisual/claude-handoff:skills/handoff/SKILL.md": {

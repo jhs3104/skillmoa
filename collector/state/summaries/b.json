@@ -3679,6 +3679,35 @@
         "use_when": "구현 중인 인증 로직에 대해 다른 관점의 수정안과 누락된 테스트를 Claude에게 받아 보고 싶을 때"
       }
     },
+    "appleweiping/oneiros:skills/auto-review-loop/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d9e025f624ebdc0a43a4345420c0c1701a90d5fd",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "oneiros review <run_id> --rounds 3",
+        "network_evidence": "Every round must open a fresh stateless thread (`cold_thread_nonce`) in a model family distinct from the executor.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "연구 논문 초안을 매 라운드 새 리뷰어 세션으로 평가해 약점을 찾고, NeurIPS·ICLR 기준의 7개 항목 점수와 리뷰 이력을 기록하는 반복 검토 워크플로입니다. 수행할 보완 작업은 GPU 4시간 한도 안에서 고르며, 넘는 항목은 한계점에 적어 둡니다. 중단되어도 상태 파일로 이어서 진행할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher"
+          ],
+          "use_cases": [
+            "논문 리뷰",
+            "학회 투고 준비",
+            "반복 검토",
+            "연구 약점 점검"
+          ]
+        },
+        "use_when": "학회 투고 전에 논문 초안을 여러 차례 독립적으로 검토받고 점수 변화를 추적해야 할 때"
+      }
+    },
     "ar9av/paperorchestra:skills/agent-research-aggregator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32632,17 +32661,17 @@
     "skilltoai/skillto-ai-studio:skills/skillto-ai-studio-qwen38-media-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "613ec121e29809cf53a3aa67ee8d330697d5158f",
+      "skill_md_hash": "068129997aac03bb4d727abae24045d8d8edbc6c",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Supply credentials through `QWEN38_API_KEY`, never in this skill or source files.",
-        "category": "design",
+        "category": "ai-agents",
         "code_evidence": "python3 \"$skill_root/scripts/qwen38_cli.py\" status",
-        "network_evidence": "The Python entrypoints use only the standard library for HTTP and image requests.",
+        "network_evidence": "Use the fixed internal AMD-PAD OpenAI-compatible Responses endpoint `http://192.168.3.188:8080/v1` with model `qwen3.8-35b-a3b-q6`.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Qwen3.8 모델로 이미지나 영상 프레임의 장면, 화면 속 글자, 인물과 행동을 읽고 분류 결과를 JSON으로 받을 수 있습니다. 영상은 일정 간격이나 장면 전환 기준으로 프레임을 뽑아 샷별 시간 범위, 화면 크기, 카메라 움직임, 서사 역할을 표로 정리합니다. 샘플링 범위와 불확실한 부분을 함께 표시해 전체 영상을 본 것처럼 단정하지 않도록 돕습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "사내 AMD-PAD에 있는 Qwen3.8 모델로 이미지와 영상 프레임을 분석해, 장면 설명, 화면 속 글자 추출(OCR), 분류 결과를 얻을 수 있습니다. 영상은 일정 간격이나 장면 전환 기준으로 프레임을 뽑아 컷 단위로 나누어 정리하며, 결과는 JSON이나 표로 받을 수 있습니다. 각 설명은 시간 구간과 프레임 파일명에 연결되고, 샘플링하지 않은 구간은 불확실하다고 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32650,13 +32679,14 @@
             "researcher"
           ],
           "use_cases": [
-            "영상 샷 분석",
-            "프레임 추출",
-            "화면 속 글자 인식",
-            "미디어 분류"
+            "이미지 분석",
+            "영상 컷 분석",
+            "OCR",
+            "미디어 분류",
+            "프레임 추출"
           ]
         },
-        "use_when": "영상의 샷 구성을 장면별로 나누어 편집 참고 자료가 필요할 때"
+        "use_when": "로컬에 있는 영상의 컷 구성을 시간 구간별 표로 정리하거나 이미지 묶음을 카테고리별로 분류해야 할 때"
       }
     },
     "skindhu/skind-skills:skills/us-stock-researcher/SKILL.md": {
@@ -35370,6 +35400,36 @@
         "use_when": "일반 자동화가 차단되는 사이트에서 스텔스 브라우징으로 로그인 없이 폼 입력과 클릭을 이어가야 할 때"
       }
     },
+    "tmlr-group/alphaapollo:.agents/skills/0-propose-action/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3279ac2db7185a4ab9b9a0ff16d44973e39ab09b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Read the target repository's `AGENTS.md` and relevant roadmap or project guidance.",
+        "network_evidence": "Inspect enough current roadmap, relevant open/closed issues, PR discussions, branches, code, and experiment evidence to identify real opportunities.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "AlphaApollo 저장소의 로드맵, 열린 이슈, 브랜치와 실험 기록을 훑어 기여할 만한 작업 선택지 3~5개를 제시합니다. 각 선택지의 가치와 근거, 겹치는 작업 여부, 필요한 노력과 자원, 완료 기준을 정리해 보여 주며, 사용자가 고르기 전에는 아무 작업도 시작하지 않습니다. 선택이 끝나면 그 선택을 실행 가능한 작업, 이슈 초안, 또는 평가 계획으로 바꿔 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "기여 작업 선정",
+            "로드맵 기반 과제 탐색",
+            "이슈 중복 확인",
+            "실험 계획 수립"
+          ]
+        },
+        "use_when": "AlphaApollo에 기여하고 싶은데 어떤 작업을 맡을지 정하지 못했을 때"
+      }
+    },
     "tobihagemann/turbo:claude/skills/commit-staged/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37401,17 +37461,17 @@
     "vstorm-co/agenticos:.claude/skills/channel-bot/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1bef2dea1f0c3102007d857751340495f4fbc426",
+      "skill_md_hash": "9a5cdacbaef7f943e0ccce574efc263e2ccf1a1b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "    --platform telegram --name \"Support\" --token <token> --mode jwt_linked",
-        "category": "development",
-        "code_evidence": "uv run agenticos cmd channel-webhook-register --bot-id <uuid>",
-        "network_evidence": "- **Polling (dev)** — the adapter long-polls; no public URL needed.",
+        "account_evidence": "uv run agenticos cmd channel-add-bot \\ --platform telegram --name \"Support\" --token <token> --mode jwt_linked",
+        "category": "ai-agents",
+        "code_evidence": "uv run agenticos cmd channel-add-bot \\",
+        "network_evidence": "uv run agenticos cmd channel-webhook-register --bot-id <uuid>",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "AgenticOS의 메신저 채널 봇 코드를 다룰 때, 봇 등록부터 받은 메시지를 에이전트 실행으로 연결해 답장하게 하는 라우터, 웹훅과 폴링 중 선택, @slug 멘션을 사용자 권한으로 처리하는 규칙, 새 플랫폼 어댑터 추가까지 단계별로 안내합니다. 텔레그램, 슬랙, 매터모스트, 팀즈, 디스코드의 구현 위치와 지켜야 할 제약도 함께 정리해 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "메신저 플랫폼(텔레그램, 슬랙, 매터모스트, 팀즈, 구글 챗, 디스코드, 매트릭스)에 봇을 등록해 채팅 메시지를 에이전트에 연결하는 방법을 정리한 스킬입니다. 웹 채팅과 같은 에이전트 파이프라인으로 메시지를 전달하고, 웹훅과 폴링 방식 선택, @slug 멘션 처리, 사용자 신원 연결, 새 채널 어댑터 추가 방법을 안내합니다. 봇은 항상 메시지를 보낸 사용자의 권한으로 실행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -37420,11 +37480,11 @@
           "use_cases": [
             "메신저 봇 연동",
             "웹훅 설정",
-            "채널 어댑터 추가",
-            "@slug 멘션 처리"
+            "채널 어댑터 개발",
+            "봇 멘션 처리"
           ]
         },
-        "use_when": "메신저 플랫폼에 에이전트를 연결하는 봇을 새로 등록하거나, 봇 답장이 전달되지 않거나 봇이 자기 자신의 권한으로 응답하는 문제를 디버깅할 때"
+        "use_when": "팀 메신저에 에이전트 봇을 붙이거나 봇 응답이 잘못된 신원으로 나올 때"
       }
     },
     "vstorm-co/agenticos:.claude/skills/dev-agent/SKILL.md": {
@@ -40308,11 +40368,6 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "25d57938f69eabf5d2d69424de1a30f09efd4f8e"
-    },
-    "vstorm-co/agenticos:.claude/skills/channel-bot/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "aafbac68d038968b83857420005020c5d0873d00"
     },
     "wycmochi/cn-academic-spark:skills/CN_Spark_paper2ppt/SKILL.md": {
       "prompt_version": "v6",
