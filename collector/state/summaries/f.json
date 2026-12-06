@@ -917,31 +917,30 @@
     "adrianpunk/punk-posters:skills/punk-cover/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "238d3579845f2734ff0043a4b3773b5b55ca2d6b",
+      "skill_md_hash": "40ad3a5179b1cd9c5786ad7fab75f3e9a5f453e0",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "marketing",
-        "code_evidence": "Generate an image by default after saving the prompt when a usable image-generation tool is available, such as `image_gen`.",
+        "category": "design",
+        "code_evidence": "If image generation is unavailable, return the prompt file path and the full prompt content.",
         "network_evidence": "Generate an image by default after saving the prompt when a usable image-generation tool is available, such as `image_gen`.",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "social-media",
-        "summary_ko": "글의 제목과 핵심 내용을 바탕으로 SNS나 블로그에 쓸 커버 이미지용 프롬프트를 만들고, 공유 스타일 라이브러리에서 고른 하나의 스타일로 커버를 구성합니다. 플랫폼과 비율을 정하면 해당 비율로 맞춰 프롬프트를 저장하고, 이미지 생성 도구가 있으면 커버 이미지까지 만듭니다. 지원되지 않는 비율은 가장 가까운 생성 비율로 바꿔 적용합니다.",
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "글의 제목과 핵심 내용을 바탕으로 한 장짜리 커버 이미지를 만들고, 그 이미지를 만들 프롬프트도 함께 저장합니다. 여러 플랫폼 비율을 지원하며 X 5:2처럼 지원하지 않는 비율은 가장 가까운 생성 비율로 맞춰 줍니다. 스타일 라이브러리에서 하나의 스타일을 골라 제목 배치, 시각 은유, 질감을 한 프롬프트에 엮습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "marketer",
             "designer",
-            "writer"
+            "marketer"
           ],
           "use_cases": [
             "커버 이미지 제작",
             "SNS 썸네일",
-            "이미지 생성 프롬프트"
+            "포스터 프롬프트"
           ]
         },
-        "use_when": "긴 글을 샤오훙수나 블로그 커버 이미지로 바꿔 여러 플랫폼에 올려야 할 때"
+        "use_when": "긴 글을 쓰고 X나 샤오훙수에 올릴 커버 이미지가 필요할 때"
       }
     },
     "adscanpro/claude-ad:skills/ad-methodology/SKILL.md": {
@@ -1413,17 +1412,17 @@
     "agnogad/ohmyrust:skills/ohmyrust/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4c9ced1dba021f7661234d9f30a33a8d28e15c2",
+      "skill_md_hash": "5b7dbe2a2a47b69a310e77c52f5aabd901af2ef9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Match the user's intent to a command and run its script before editing Rust code:",
+        "code_evidence": "Run `clean.mjs` or wrap Cargo with `cargo gc` / `cargo steward` in long autonomous loops.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Rust 프로젝트를 새로 만들거나 기존 저장소를 점검할 때 쓰는 워크플로입니다. 프로젝트 종류별 뼈대를 엄격한 린트 설정과 함께 만들고, 빌드 캐시 충돌과 unwrap·unsafe 같은 위험 패턴을 찾아 점수로 보여 줍니다. 마지막으로 포맷, 린트, 테스트 점검을 묶어 완료 여부를 판단하게 합니다.",
+        "summary_ko": "Rust 프로젝트를 CLI, 라이브러리, 웹 서비스 형태로 새로 시작할 때 린트와 기본 설정을 미리 갖춰 줍니다. 기존 저장소에서는 설치된 도구와 빌드 캐시 설정 충돌을 점검하고, 안티패턴을 찾아 점수로 보여 줍니다. 또한 target 디렉터리 용량을 정리하고, 작업을 마치기 전 포맷과 린트, 테스트 검사를 차례로 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1431,12 +1430,12 @@
           ],
           "use_cases": [
             "Rust 프로젝트 생성",
-            "Rust 코드 감사",
-            "빌드 캐시 정리",
-            "Rust 포팅"
+            "빌드 환경 점검",
+            "코드 품질 검사",
+            "target 디렉터리 정리"
           ]
         },
-        "use_when": "기존 Rust 저장소에 린트와 CI를 갖추거나 배포 전 품질 점검이 필요할 때"
+        "use_when": "기존 Rust 저장소에서 빌드 캐시 충돌이나 target 디렉터리 과다 사용을 정리하고 커밋 전 품질을 확인하고 싶을 때"
       }
     },
     "agodianel/esp32-claude-workbench:skills/esp32-build-fix/SKILL.md": {
@@ -3880,6 +3879,34 @@
           ]
         },
         "use_when": "여러 광고 훅과 시각 형식을 비교해 어떤 소재가 CPA를 낮추는지 A/B 테스트를 설계해야 할 때"
+      }
+    },
+    "appleweiping/euporia:skills/engineering/deepseek-mcp/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a28efeaa268cacadec23f699d115a7e8d4b2ae3c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "`DEEPSEEK_API_KEY` is read strictly from the environment",
+        "category": "ai-agents",
+        "code_evidence": "python3 skills/engineering/deepseek-mcp/deepseek_mcp.py --self-test",
+        "network_evidence": "`DEEPSEEK_BASE_URL`",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "Claude Code, Codex 같은 주 코딩 에이전트 옆에 붙여 쓰는 DeepSeek 보조 MCP 서버입니다. 요약, 번역, 분류, 여러 문장 초안 같은 텍스트 작업을 DeepSeek에 맡기고, 저장소 읽기·수정과 셸 실행은 주 에이전트가 계속 맡습니다. 주 모델은 그대로 두고 대량 텍스트 작업만 나눌 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "MCP 서버 연동",
+            "텍스트 요약·번역",
+            "DeepSeek 보조 모델"
+          ]
+        },
+        "use_when": "주 코딩 모델은 바꾸지 않고 대량의 요약이나 번역 작업만 DeepSeek에 나눠 맡기고 싶을 때"
       }
     },
     "appleweiping/oneiros:skills/idea-discovery/SKILL.md": {
@@ -9906,17 +9933,17 @@
     "deadinternetstudios/100x-engineer-skill:skills/100x-mockup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1237ca5c7fa6804185c544de7b5314e8b9d8c8fa",
+      "skill_md_hash": "6c9f9582853f547a65b5badad0ea7ea72064dc95",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Then one more run with `--steps` that does the key moment (click, wait, shot) and look at that too.",
+        "code_evidence": "Run `100x shots index.html` to read the file.",
         "network_evidence": "Browser checks use Playwright, which `100x browsers` installs.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "아이디어의 핵심 장면 하나만 실제로 작동하는 목업으로 빠르게 만들어 줍니다. 나머지는 가짜 데이터와 정적 화면으로 채우고, 약 15분 안에 스크린샷으로 장면을 확인한 뒤 아이디어가 성립하는지 판정을 MOCKUP.md에 적습니다. 심사 없이 끝나며 결과에 미검토 표시가 붙고, 나중에 정식으로 만들 때 교체할 항목도 함께 정리됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "아이디어를 빠르게 눈으로 확인할 수 있도록 핵심 순간 하나만 실제로 동작하는 목업 화면을 만들어 줍니다. 나머지 데이터와 기능은 고정값이나 가짜로 두고, 스크린샷으로 확인한 뒤 아이디어가 성립하는지 판정을 MOCKUP.md에 정리합니다. 이 결과물은 검토를 거치지 않은 상태로 표시되며, 정식 구현 전에 대체해야 할 항목도 함께 적어 둡니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9925,12 +9952,12 @@
             "product"
           ],
           "use_cases": [
-            "아이디어 목업",
-            "빠른 프로토타입",
-            "핵심 장면 검증"
+            "아이디어 목업 제작",
+            "핵심 화면 프로토타입",
+            "UI 빠른 검증"
           ]
         },
-        "use_when": "아이디어가 실제로 통할지 정식 개발 전에 화면과 클릭 흐름으로 먼저 보고 싶을 때"
+        "use_when": "아이디어를 정식으로 만들기 전에 화면에서 클릭해 보고 느낌부터 확인하고 싶을 때"
       }
     },
     "deadinternetstudios/100x-engineer-skill:standalone/prove-it/SKILL.md": {
@@ -11280,6 +11307,35 @@
         "use_when": "기존 웹 화면이 어색해 보여 시각 문제를 찾아 고치고 싶을 때"
       }
     },
+    "eduardo-de-bastiani/slideshow-skill:skills/slideshow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a24e6c83938353a7c1696da5f95badb1bb46cf6e",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "- Use a surgical patch with current context. Avoid a full rewrite or formatter pass for a localized edit. For literal",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "준비된 자료나 승인된 개요를 바탕으로 무대 발표와 파일 편집을 함께 고려한 단일 HTML 슬라이드 덱을 만듭니다. 장면마다 하나의 핵심 요소를 두고, 키보드와 클리커로 빌드 단계를 넘기며, 글자 크기는 먼 좌석에서도 읽히도록 맞춥니다. 기존 덱을 고칠 때는 요청한 슬라이드만 바꾸고 나머지 내용과 순서는 그대로 유지합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "발표 자료 제작",
+            "슬라이드 HTML 작성",
+            "기존 슬라이드 부분 수정"
+          ]
+        },
+        "use_when": "발표 내용을 정리한 자료로 브라우저에서 열리는 HTML 슬라이드를 새로 만들거나, 기존 덱의 특정 장면만 고쳐야 할 때"
+      }
+    },
     "egonex-ai/understand-anything:understand-anything-plugin/skills/understand-dashboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11861,31 +11917,31 @@
     "erkamyaman/unslop-anything:skills/unslop-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "54ddc1379dd3247cac6c9d55f1712768526656b1",
+      "skill_md_hash": "708f411d426d08ecfd63da40bfbcc4445ae98f4d",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node <skill-dir>/scripts/detect.js <source dirs> --json",
-        "network_evidence": null,
+        "category": "design",
+        "code_evidence": "7. **Run the detector.** `node <skill-dir>/scripts/detect.js <source dirs> --json`.",
+        "network_evidence": "12. **Record the visit.** Save the report to `.unslop-anything/visits/<YYYY-MM-DD-HHmm>-<scope>.md` unless the chart says `Visits: off`. Mention the path in one line. After a `treat` or `style` in Cla",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "모바일 앱과 웹사이트 화면에서 AI가 만든 듯한 템플릿 느낌의 UI를 찾아 고치는 도구입니다. 느린 목록, 사용자 작업을 막는 팝업, 레이아웃 흔들림, 거짓 수치처럼 이탈을 부르는 문제를 먼저 짚고, 화면별 점수가 담긴 진단 보고서를 만듭니다. treat와 style 명령을 쓰면 방향을 먼저 합의한 뒤 토큰과 공용 컴포넌트부터 고치고 전후 화면을 확인합니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "모바일 앱과 웹사이트 화면에서 AI가 만든 듯한 템플릿풍 UI와 사용 흐름의 문제를 찾아 점수와 함께 보고서로 정리합니다. 느린 목록, 자리가 바뀐 버튼, 과업 중에 뜨는 팝업처럼 작업을 방해하는 문제를 먼저 짚고, 원하면 디자인 방향을 합의한 뒤 토큰과 공용 컴포넌트부터 고쳐 전후 화면을 비교해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "UI 진단",
-            "화면 개선",
-            "모바일 앱 디자인 점검",
-            "웹 UX 감사"
+            "모바일 UI 점검",
+            "웹 UX 개선",
+            "AI 생성 디자인 개선",
+            "화면 스타일 통일"
           ]
         },
-        "use_when": "앱이나 사이트가 일반적이고 AI가 만든 것처럼 보여 화면을 진단하고 고쳐야 할 때"
+        "use_when": "AI로 만든 앱이나 사이트 화면이 어디서 본 템플릿처럼 보여 고치거나 사용성을 점검해야 할 때"
       }
     },
     "ertugrul-dmr/clean-code-skills:skills/python/clean-tests/SKILL.md": {
@@ -16176,6 +16232,36 @@
         "use_when": "그라데이션이나 노이즈로 움직이는 웹 배경을 만들거나 이미지 전환 효과를 셰이더로 구현해야 할 때"
       }
     },
+    "ibelick/skills:skills/fixing-motion-performance/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7d22f2ecdd3305f73cf202cb9b5a0e4c1d3700e5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "/fixing-motion-performance <file>",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "CSS와 JS 애니메이션의 버벅임 원인을 점검하고 고치는 기준을 제공합니다. 파일을 지정하면 레이아웃 스래싱, 스크롤 연동 모션, 블러 효과 등 규칙 위반 줄을 찾아 이유와 코드 수정안을 보고하며, 지정하지 않으면 이 대화의 UI 애니메이션 작업에 같은 제약을 적용합니다. 기존 애니메이션 라이브러리는 요청이 없으면 바꾸지 않고 현재 구조 안에서 조정합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "애니메이션 성능 점검",
+            "레이아웃 스래싱 수정",
+            "스크롤 연동 모션 개선",
+            "블러 효과 최적화"
+          ]
+        },
+        "use_when": "애니메이션이 끊기거나 전환이 버벅일 때 CSS나 JS 코드의 성능 문제를 점검해야 할 때"
+      }
+    },
     "ifiokjr/monopi:packages/monopi__skills/skills/nushell/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16262,6 +16348,35 @@
           ]
         },
         "use_when": "로그인된 사이트에서 화면에 보이는 정보를 찾아 정리하거나 특정 페이지의 렌더링 결과를 스크린샷으로 남겨야 할 때"
+      }
+    },
+    "iliaal/whetstone:.agents/skills/announce/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ed97d52092bd3fc02678f235a9762df750a7dfb5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "Read the [Codex adaptation](../claude-command-compatibility.md), then read the complete [maintained workflow](../../../.claude/commands/announce.md) before acting.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "Whetstone 릴리스의 변경 내용을 바탕으로 X(트위터)에 올릴 공지 글 초안을 작성합니다. 공지 작성 절차는 저장소에 있는 기존 워크플로 문서를 따라 진행되며, 범위와 승인 절차는 그 문서의 규칙을 그대로 지킵니다. 정해지지 않은 항목은 워크플로의 누락 인자 처리 방식에 따릅니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "developer"
+          ],
+          "use_cases": [
+            "릴리스 공지 작성",
+            "X 게시글 초안",
+            "SNS 홍보"
+          ]
+        },
+        "use_when": "Whetstone 새 버전을 출시한 뒤 X에 올릴 릴리스 공지 초안이 필요할 때"
       }
     },
     "illusionaireal/oh-my-patent:src/skills/prior-art-search/SKILL.md": {
@@ -27349,6 +27464,36 @@
         "use_when": "8개 이상의 GPU로 Llama나 자체 모델을 처음부터 사전학습하면서 분산 병렬화와 체크포인트를 설정해야 할 때"
       }
     },
+    "orchestratorinc/agent-orchestrator:integrations/grok-bot/published/ao-actions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "384df4b12ec8275ef86626cb5e5db31572e6cdee",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "| Start Orchestrator's reviewer on a session's PR | `ao review trigger <id>` | Yes | Local |",
+        "network_evidence": "| Start Orchestrator's reviewer on a session's PR | `ao review trigger <id>` | Yes | Local |",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Orchestrator 세션 하나와 그 PR을 채팅에서 직접 다룹니다. 실행 중인 작업을 멈추거나 세션을 종료했다가 다시 재개할 수 있고, PR의 체크와 리뷰 상태를 확인한 뒤 머지하거나 리뷰를 시작할 수 있습니다. 세션 브라우저 화면을 캡처하고 산출물 파일을 보내며, 밤새 작업할 때는 호스트가 잠들지 않도록 유지하고 반복 작업은 자동화 일정으로 등록합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "세션 중지와 재개",
+            "PR 머지",
+            "세션 브라우저 캡처",
+            "호스트 깨우기",
+            "반복 작업 자동화"
+          ]
+        },
+        "use_when": "진행 중인 Orchestrator 세션을 멈추거나 그 PR을 확인한 뒤 머지해야 할 때"
+      }
+    },
     "orchestratorinc/agent-orchestrator:integrations/grok-bot/skills/ao-orchestrator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30393,6 +30538,35 @@
         "use_when": "AI 에이전트 관련 최신 글을 일주일치 모아 읽을 만한 것만 한국어로 추려 보고 싶을 때"
       }
     },
+    "royaloakai/warmcode:packages/plugins/figma/skills/figma-create-new-file/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c677ee36984a5f66683e1bd5a17c7dbb7bfb9668",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Otherwise, call `whoami` and inspect the returned plans.",
+        "category": "design",
+        "code_evidence": "Call the `create_new_file` tool with all three required arguments:",
+        "network_evidence": "Call the `create_new_file` tool with all three required arguments:",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "Figma에서 새 디자인 파일, 피그잼(FigJam) 파일, 슬라이드 파일을 만들어 주는 절차입니다. 사용 가능한 플랜을 확인해 계정을 정하고, 파일 종류와 이름을 맞춘 뒤 파일을 생성합니다. 슬라이드 파일은 처음에 비어 있으므로 첫 슬라이드를 추가하는 방법도 함께 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "Figma 파일 생성",
+            "디자인 시작",
+            "슬라이드 파일 준비"
+          ]
+        },
+        "use_when": "Figma에서 새 디자인, 피그잼, 슬라이드 파일을 만들어 작업을 시작해야 할 때"
+      }
+    },
     "rrezartprebreza/spring-boot-skills:skills/spring-boot-3/container-native-deployment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32561,31 +32735,32 @@
     "smixs/visual-skills:video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f764ae5e7c749aca504cbcf8618a88689611e325",
+      "skill_md_hash": "012c3fb0a18bb90e76d198a85c57fcbc96b4c42d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "visual-design",
-        "summary_ko": "AI 영상 생성기(Seedance, Kling, Veo 등)에 넣을 프롬프트를 만들거나 기존 프롬프트를 진단하고 고쳐 줍니다. 장면의 목적, 카메라 방향, 조명, 인물 연속성, 대사와 소리를 함께 설계해 한 컷 또는 여러 컷의 프롬프트와 스토리보드를 얻을 수 있습니다. 모델별 문법에 맞춘 영어 프롬프트가 기본으로 나오며, 필요하면 감독 처리안이나 프롬프트 점검 결과도 받을 수 있습니다.",
+        "subcategory": "persona",
+        "summary_ko": "AI 영상 생성기에 넣을 프롬프트를 장면 단위로 설계해 줍니다. 장면의 목적과 감정, 카메라 위치와 움직임, 조명, 인물 연속성을 정리하고, 여러 클립을 이어 붙일 때 시청자가 중간에 이탈하는 지점도 점검합니다. 사용하는 모델에 맞는 문법으로 프롬프트를 다듬거나 스토리보드와 샷 리스트를 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "AI 영상 프롬프트 작성",
-            "스토리보드 제작",
-            "영상 프롬프트 점검",
-            "멀티 클립 연속성 설계"
+            "스토리보드 작성",
+            "영상 프롬프트 개선",
+            "멀티 클립 연속성 점검"
           ]
         },
-        "use_when": "완성된 장면 대본을 AI 영상용 클립 프롬프트와 컷별 스토리보드로 나눠야 할 때"
+        "use_when": "AI 영상용 대본 장면을 여러 클립으로 나누어 프롬프트로 옮겨야 할 때"
       }
     },
     "smnandre/symfony-ux-skills:skills/ux-icons/SKILL.md": {
@@ -38030,17 +38205,17 @@
     "wenyuchiou/academic-writing-skills:skills/academic-writing-skills/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cc490858087f72efb6be33c39379705f584db97f",
+      "skill_md_hash": "7fb4d27931b278aaac232d90f5672d32f55ca961",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "python scripts/audit_candidate_text.py",
+        "code_evidence": "scripts/audit_citations.py: run bidirectional in-text citation vs. References reconciliation across `.docx` and `.md` manuscripts",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "editing",
-        "summary_ko": "학술 논문의 서론, 방법, 결과, 논의, 초록, 보충 자료, 심사자 답변을 단계별로 점검하고 고쳐 줍니다. 주장과 근거가 어긋나는 부분을 찾아 문단 흐름과 용어를 맞추며, 연구자가 정한 표현과 연구 목표는 유지합니다. 범위는 문장 하나부터 제출 패키지 전체까지 요청에 맞게 조절됩니다.",
+        "subcategory": "drafting",
+        "summary_ko": "학술 논문의 서론, 방법, 결과, 논의, 초록, 보충 자료, 참고문헌, 심사위원 응답문까지 원고 전체의 주장과 근거가 서로 맞는지 점검하고 다듬는 데 도움을 줍니다. 요청한 문단이나 섹션 범위에 맞춰 초안을 짜거나 교정하고, 필요할 때는 여러 파일 사이의 수치와 인용을 대조하도록 안내합니다. 저자가 정한 연구 목적과 용어, 추론의 한계를 유지하면서 논문의 논리를 정리하는 작업입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38048,13 +38223,13 @@
             "writer"
           ],
           "use_cases": [
-            "논문 교정",
-            "심사 답변 작성",
-            "초록 정리",
-            "논문 구조 점검"
+            "학술 논문 초안 작성",
+            "논문 구조 점검",
+            "초록과 결과 정합성 확인",
+            "심사위원 응답문 작성"
           ]
         },
-        "use_when": "심사 의견에 답변하려고 수정 논문의 여러 섹션에서 주장과 근거를 다시 맞춰야 할 때"
+        "use_when": "심사 전 논문의 서론과 결과, 초록이 서로 다른 주장을 하고 있어 전체 원고의 정합성을 맞춰야 할 때"
       }
     },
     "will-hxw/drawio-diagram-builder:skills/drawio-diagram-builder/SKILL.md": {

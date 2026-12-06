@@ -648,6 +648,35 @@
         "use_when": "팀원이 예전에 정리해 둔 결정이나 작업 내용을 개인 메모와 함께 찾아야 할 때"
       }
     },
+    "actual-software/actual-plugin:skills/adr-bootstrap/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d615a0182b587efb7848523fb508e94b577eb26e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "command -v actual && actual --version",
+        "network_evidence": "npx skills add actual-software/actual-plugin",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "저장소에 이미 있는 ADR을 actual CLI로 정리하고, 빠진 설계 결정을 찾아 초안으로 만들어 주는 스킬입니다. 먼저 CLI가 바로 변환할 수 있는 ADR을 옮기고 변환하며, 남은 항목은 질문을 통해 사용자와 함께 확인합니다. 이어서 코드와 최근 커밋에서 문서화되지 않은 결정을 찾아 목록으로 보여 주고, 사용자가 고른 항목만 ADR로 만듭니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "ADR 정리",
+            "아키텍처 결정 기록",
+            "설계 결정 초안 작성",
+            "ADR 형식 변환"
+          ]
+        },
+        "use_when": "기존 docs/adr/ 폴더의 결정 기록을 actual CLI가 읽는 형식으로 바꾸고 빠진 결정도 채우고 싶을 때"
+      }
+    },
     "adamholter/hive-mind-landing-page:skills/frontend-from-generated-image/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -6307,17 +6336,17 @@
     "blotato/contentskills:skills/generate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0848d2b833c049fd2ecdcf96f5733db972c9e56f",
+      "skill_md_hash": "5122cd37461a1de13b371f1ed6487594af8d5488",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "KIE_API_KEY=your_kie_key_here",
+        "account_evidence": "kie.ai is the only key needed to start; fal.ai and WaveSpeed are optional fallbacks.",
         "category": "ai-agents",
-        "code_evidence": "draft-image.sh <model> <resolution> <basename> <prompt>",
-        "network_evidence": "animate.sh <still.png> [motion_prompt] [model_key: pro|lite|2.5] [duration]",
+        "code_evidence": "python3 — \"`draft-image.sh <model> <resolution> <basename> <prompt>` drafts a still\"",
+        "network_evidence": "Fetch this skill's files with `contentskills_get_skill_file {id: \"generate\", path}`",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "한 장의 정지 이미지를 저렴하게 먼저 만들어 확인한 뒤, 승인된 이미지만 영상으로 움직이게 해 세로형 짧은 클립을 만듭니다. 사용 금액 상한과 기록을 함께 관리하고, 프리셋으로 같은 캐릭터와 화풍을 시리즈 전체에 유지합니다. 완성된 클립은 ContentSkills 프로젝트나 브랜드 작업 공간에 올리고 예약 발행 정보를 함께 남깁니다.",
+        "summary_ko": "한 장의 정지 이미지를 먼저 저렴하게 만든 뒤, 품질 점검을 통과한 그림만 짧은 세로형(9:16) 영상으로 바꿔 주는 스킬입니다. 사용자의 컴퓨터에서 kie.ai를 통해 실행되며 누적 지출 한도를 추적하고, 프리셋으로 채널의 화면 스타일을 일관되게 유지합니다. 완성된 클립은 ContentSkills 프로젝트나 브랜드 작업 공간에 올릴 수 있고, 예약 발행 도구와 이어서 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -6325,12 +6354,13 @@
             "designer"
           ],
           "use_cases": [
-            "AI 영상 생성",
-            "숏폼 영상 제작",
-            "영상 생산 비용 관리"
+            "AI 숏폼 영상 제작",
+            "정지 이미지 영상 변환",
+            "채널 스타일 일관성 유지",
+            "생성 비용 관리"
           ]
         },
-        "use_when": "POV 형식의 세로 숏폼 영상을 여러 편 같은 분위기로 저렴하게 만들어야 할 때"
+        "use_when": "얼굴 없는 숏폼 영상을 여러 편 만들면서 한 채널의 분위기를 맞추고 예산을 넘기지 않으려 할 때"
       }
     },
     "boom5426/nature-paper-skills:skills/core/anti-defensive-writing/SKILL.md": {
@@ -9486,31 +9516,30 @@
     "deadinternetstudios/100x-engineer-skill:skills/100x-wrapup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f3c286122b92c1add26e7b99516b0dc89bab36d",
+      "skill_md_hash": "d86ccfc22168da91525f66a76cfa3ce6ce671a97",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Run the project's own tests once and keep the output.",
-        "network_evidence": "For a visual project add `100x shots <url> --label wrapup --viewports 390x844@3,1440x900@1` and look.",
+        "category": "devops",
+        "code_evidence": "100x clock set \"<deadline>\"",
+        "network_evidence": "Browser checks use Playwright, which `100x browsers` installs.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "마감이 가까운 프로젝트를 한 가지 핵심 흐름이 처음부터 끝까지 돌아가도록 정리합니다. 미완성 기능은 숨기거나 깔끔하게 제거하고, 작업 상태와 되돌리는 방법을 담은 WRAPUP.md를 남깁니다. 새 기능은 추가하지 않으며, 깨끗한 임시 작업 공간에서 실행을 확인한 뒤 커밋과 태그를 붙입니다.",
+        "subcategory": "release",
+        "summary_ko": "마감이 임박한 프로젝트를 실행 가능한 상태로 정리합니다. 깨끗한 상태에서 핵심 경로 하나가 끝까지 동작하도록 고치고, 미완성 기능은 숨기거나 제거해 막다른 길이 없게 합니다. 실행 명령과 잘린 기능 목록, 알려진 문제를 WRAPUP.md에 정리하고 태그까지 남깁니다. 새 기능은 추가하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "마감 대응 정리",
+            "마감 전 프로젝트 정리",
             "미완성 기능 숨기기",
-            "실행 검증",
-            "작업 인계 문서"
+            "실행 검증과 인수 메모"
           ]
         },
-        "use_when": "마감 전까지 데모나 제출용으로 프로젝트가 반드시 동작해야 하고 남은 시간이 얼마 없을 때"
+        "use_when": "마감이 몇 시간 남았는데 프로젝트 핵심 흐름이 한 번이라도 끝까지 돌아가게 만들어야 할 때"
       }
     },
     "decebals/claude-code-java:skills/issue-triage/SKILL.md": {
@@ -12683,6 +12712,34 @@
           ]
         },
         "use_when": "아직 명확하지 않은 기능 아이디어를 구현 계획 전에 여러 방향으로 비교하고 싶을 때"
+      }
+    },
+    "flam-ing/korean-business-pg-skills:korean-business-registration-hometax/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8501000078cd07f50b47089bdea5e36b3d29f2ac",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "우측 상단 [로그인] 클릭 ➔ 간편인증(카카오톡, 토스, 네이버 등) 또는 공동·금융인증서로 대표자 본인 인증 로그인.",
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": "국세청 홈택스 공식 사이트 접속: https://www.hometax.go.kr",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "business-ops",
+        "summary_ko": "홈택스에서 무재고 디지털 판매를 위한 개인 사업자등록을 신청할 때 거치는 메뉴 경로와 화면별 입력 항목을 순서대로 안내합니다. 인적사항, 주소지, 업종코드, 과세 유형, 첨부 서류까지 각 칸에 무엇을 넣을지 단계별로 확인할 수 있습니다. 본문에 제시된 업종코드와 과세 기준은 신청 시점의 화면과 다를 수 있어 실제 입력 전 홈택스 안내를 함께 확인하는 것이 좋습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "사업자등록 신청",
+            "홈택스 이용",
+            "간이과세자 등록"
+          ]
+        },
+        "use_when": "온라인 강의나 디지털 상품을 판매하려고 홈택스에서 개인 사업자등록을 처음 신청해야 할 때"
       }
     },
     "flaqai/backlink_skills:submit-product-directories-v2-quality/SKILL.md": {
@@ -24103,31 +24160,30 @@
     "miqdadbadjuber/anti-slop:skills/antislop-pixel/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8ab50fbdec89aaf71e3be82c26566686b46eb0e3",
+      "skill_md_hash": "21f0e6936bf122c72f9c3ef9eb7bb0fda94424aa",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python \"<skill_dir>/scripts/shots.py\" <folder_or_img1> [img2 ...] --work <target>/.antislop-pixel",
-        "network_evidence": "Live Link (`https://...`) | `capture.py` (1×) → `freeze.py --states` (1×) → `gate.py --link` (max 3 passes/state) |",
+        "network_evidence": "python \"<skill_dir>/scripts/capture.py\" <url> <target>/.antislop-pixel [--states .antislop-pixel/states.json]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "웹 화면의 스크린샷, 라이브 링크, 화면 녹화를 분석해 실제 HTML과 CSS로 재현하거나, 측정한 값을 바탕으로 design.md 디자인 시스템 명세를 만듭니다. 결과물은 기존 페이지를 대체하지 않는 새 페이지나 섹션 기준으로 정리되며, 원본과의 픽셀 차이와 구조 차이를 검사합니다. 디버그 파일은 별도 폴더에 두고 대상 폴더에는 최종 산출물만 남깁니다.",
+        "summary_ko": "스크린샷, 라이브 링크, 화면 녹화를 바탕으로 웹 화면을 원본과 최대한 같은 모습의 HTML과 CSS로 재현하거나, 색상, 글꼴, 간격 같은 값을 측정해 design.md 디자인 명세로 정리합니다. 작업 중 생기는 중간 파일은 별도 폴더에 두고, 결과 폴더에는 index.html과 styles.css 또는 design.md만 남깁니다. 픽셀 차이와 확대 시 레이아웃을 검사해 기준을 넘지 못하면 실패로 보고합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "designer"
           ],
           "use_cases": [
-            "웹 화면 재현",
-            "HTML/CSS 제작",
+            "웹 UI 재현",
             "디자인 시스템 명세",
-            "픽셀 비교 검증"
+            "화면 픽셀 비교"
           ]
         },
-        "use_when": "기존 웹사이트의 스크린샷이나 링크를 보고 같은 모습의 새 랜딩 페이지를 HTML/CSS로 만들어야 할 때"
+        "use_when": "기존 화면을 같은 모습의 새 페이지로 옮기거나 디자인 명세가 필요한데 참고할 스크린샷, 링크, 녹화 파일이 있을 때"
       }
     },
     "mitchstares/drawio-design:skills/drawio-design/SKILL.md": {
@@ -27266,30 +27322,29 @@
     "openqodex/openqodex:plugins/claude-code/skills/openqodex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4b5ac9186aac0585b3ad860b79ba1c23661f8c57",
+      "skill_md_hash": "abe621be2c73390e1026ad8714423daef0f2c495",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npx -y openqodex@0.27.0 review",
-        "network_evidence": "Four scanners go online, and none sends code. semgrep downloads its rule packs from the Semgrep registry on each run.",
+        "network_evidence": "semgrep downloads its rule packs from the Semgrep registry on each run.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "커밋하지 않은 변경과 아직 푸시하지 않은 커밋을 보안·비밀값·의존성·린트 스캐너로 점검하고, 별도의 리뷰어가 스캐너 결과와 변경된 모든 줄을 검토합니다. 결과는 판정과 항목 목록이 담긴 짧은 영수증으로 보여 주며, 전체 내용은 report.html 같은 리포트 파일로 확인할 수 있습니다. 개발자가 어떤 항목을 고칠지 정한 뒤에만 수정이 이루어집니다.",
+        "summary_ko": "OpenQodex는 git push 전에 현재 변경 사항을 검토해 보안 취약점, 노출된 비밀값, 의존성 문제, 린트 문제를 찾아 줍니다. 스캐너가 찾은 항목은 별도의 리뷰어가 하나씩 확인해 판정과 발견 사항 목록을 짧게 보여 주며, 자세한 내용은 파일별로 정리된 HTML 보고서에서 볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 리뷰",
+            "push 전 코드 리뷰",
             "보안 점검",
-            "푸시 전 검사",
-            "의존성 취약점 확인"
+            "변경 사항 검토"
           ]
         },
-        "use_when": "git push 하기 전에 내 변경 사항에 보안 문제나 버그가 없는지 검토해야 할 때"
+        "use_when": "push 전에 내가 바꾼 코드에 보안 문제나 노출된 비밀값이 없는지 점검해야 할 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-experiment/SKILL.md": {
@@ -37518,17 +37573,17 @@
     "tw93/waza:plugins/waza/skills/think/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "26f5324fb54436df4d14ccd432b2cd4014a15ccf",
+      "skill_md_hash": "8ca2204107ae9189593a15b03690b659d961fe93",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run the verification or test commands you discover in the repo",
-        "network_evidence": "Check for official solutions first ... use the environment's doc-lookup tools when available",
+        "code_evidence": "- Verification commands and manual acceptance checks covering the happy path, errors, and edge cases.",
+        "network_evidence": "Before proposing custom implementations, check framework built-ins, official patterns, and ecosystem standards against live docs (use the environment's doc-lookup tools when available).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "거친 아이디어를 구현 전에 검토해 결정이 끝난 계획으로 정리합니다. 현재 저장소 상태와 공식 문서를 확인하고, 추천 방향과 기각한 대안, 검증 절차, 인계 단계를 담은 설계 요약을 만듭니다. 사용자가 계획을 승인하기 전까지는 코드나 스캐폴딩을 만들지 않습니다. 값어치나 존재 필요성에 대한 판단도 같은 흐름에서 다룹니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "아직 코드를 쓰기 전에 거친 아이디어를 실행 가능한 계획으로 다듬어 줍니다. 현재 저장소 상태와 공식 문서를 확인하고, 목표와 제약, 선택한 접근법과 버린 대안을 정리한 뒤 사용자 승인을 받습니다. 단순한 최소안을 함께 비교하고, 가정이 무너질 때의 영향과 롤백 방법도 짚어 줍니다. 승인된 계획은 다른 사람이나 에이전트가 방향을 다시 정하지 않고 바로 실행할 수 있도록 검증 명령과 인수 기준까지 포함합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -37536,13 +37591,12 @@
             "product"
           ],
           "use_cases": [
-            "설계 검토",
-            "구현 계획 수립",
-            "기능 타당성 판단",
-            "구현 인계 문서 작성"
+            "구현 전 설계 검토",
+            "아키텍처 방향 결정",
+            "실행 계획 작성"
           ]
         },
-        "use_when": "새 기능의 구조를 구현 전에 정해야 하거나 이 기능을 만들 가치가 있는지 판단해야 할 때"
+        "use_when": "새 기능이나 아키텍처를 구현하기 전에 여러 방안 중 어떤 설계가 맞는지 정하고 싶을 때"
       }
     },
     "typesafe-ai/skills:skills/typesafe-ai/SKILL.md": {
@@ -37664,31 +37718,32 @@
     "udecode/ustack:skills/clip/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d0dced0a203eddaf98462a378c6377635fe30c8f",
+      "skill_md_hash": "cb6435c4dc28647a62124a34bb153f5b987f4b52",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "`scripts/clip.ts` (in `<skill dir>`) records 60 fps demos with a 60 Hz drawn cursor and checks each take before rendering.",
-        "network_evidence": "await openClip('http://localhost:3000/editor')",
+        "category": "documents",
+        "code_evidence": "scripts/clip.ts (in `<skill dir>`) records 60 fps demos with a 60 Hz drawn cursor and checks each take before rendering.",
+        "network_evidence": "Run `bun install --cwd <skill dir>/scripts` (and `bunx --cwd <skill dir>/scripts playwright-core install chromium` if Chromium fails to launch).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "앱 화면을 60fps로 녹화해 데모 클립을 만들고, 렌더링 전에 각 녹화본의 자막과 커서 움직임을 점검해 줍니다. 변경 전후를 나란히 보여 주는 클립이나 이미지도 만들 수 있어 팀 채팅이나 버그 재현 자료를 정리할 때 씁니다. 완성된 클립은 로컬에 두고, 공유 전에 프레임을 직접 확인하도록 안내합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "Playwright 기반으로 웹 앱 화면을 녹화해 60fps 데모 클립을 만들고, 자막과 제목을 붙여 SNS나 팀 채팅에 올릴 수 있는 영상으로 렌더링합니다. 변경 전후를 나란히 보여 주는 클립이나 한 장짜리 비교 이미지, 버그 재현 영상도 만들 수 있으며, 렌더 전에 각 촬영본을 검사하고 정지 화면을 정리합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer"
+            "designer",
+            "product"
           ],
           "use_cases": [
-            "데모 영상 녹화",
+            "데모 영상 제작",
             "변경 전후 비교",
-            "버그 재현 클립",
+            "버그 재현 영상",
             "화면 캡처 정리"
           ]
         },
-        "use_when": "앱 화면 변경 전후를 팀 채팅이나 버그 재현 자료로 보여 줘야 할 때"
+        "use_when": "앱 기능 시연 영상을 X나 팀 채팅에 올리거나 변경 전후 화면을 나란히 보여 줘야 할 때"
       }
     },
     "ultimatile/arxiv-skills:skills/arxiv-doc-builder/SKILL.md": {
@@ -39701,6 +39756,36 @@
         "use_when": "한 저장소를 Claude와 Codex 양쪽에서 쓰는데 지침 파일이나 스킬 폴더 한쪽만 있어 맞춰야 할 때"
       }
     },
+    "wrencanfly/research-loop-skills:skills/research-frame/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "07a463b592cb86ef3af592591ae8e2358ecd17b3",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "web-research",
+        "summary_ko": "연구 목표를 답할 수 있는 질문으로 좁히고, 범위와 근거 기준, 제한된 첫 실행 계획을 한 장의 브리프로 정리해 줍니다. 무엇이 답이 되는지, 어떤 근거가 결론을 바꿀지, 언제 멈출지를 함께 적어 조사 방향을 잡는 데 도움을 줍니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "연구 질문 정리",
+            "조사 범위 설정",
+            "근거 기준 수립",
+            "조사 계획 수립"
+          ]
+        },
+        "use_when": "연구를 시작하기 전에 넓은 조사 주제를 답할 수 있는 질문과 범위로 좁혀야 할 때"
+      }
+    },
     "wubing2023/paperspine:paperspine5/core/01_PaperSpine4/src/skill-editions/paper-spine-followwriting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -41047,32 +41132,31 @@
     "zichenwang114514/chemdraw-skill:skill/chemdraw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c498c75f2a5358577f784a856aba73c242bd472",
+      "skill_md_hash": "d4c11800c7a6a3d9cd2bfa5c82f27dca926d96e0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "development",
         "code_evidence": "cdx.py draw --name aspirin out.cdxml --render # molecule (no JSON)",
         "network_evidence": "cdx.py resolve aspirin Cs2CO3 --offline    # names/CAS -> SMILES",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "ChemDraw에서 편집 가능한 CDXML 파일로 화학 구조식과 반응식을 그리고, 이름이나 SMILES에서 구조를 만들며, 기존 CDXML/CDX/MOL/SDF 파일과 Office 문서 속 화학 그림을 읽고 점검하는 스킬입니다. 실제 ChemDraw가 설치된 환경에서 렌더링 결과를 PNG로 확인하도록 안내하며, 분자 식량, 분자량, 질량 같은 보고서 값도 함께 정리합니다. 이미지에서 구조를 복원하는 작업이나 Markush 구조도 다룹니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "화학 구조식과 반응식을 편집 가능한 ChemDraw 파일(CDXML)로 그리고, 이름이나 SMILES에서 구조를 만들며, 기존 파일과 문서 속 ChemDraw 개체를 읽어 검토하는 도구 모음입니다. 분자 이름을 구조로 바꾸어 그린 뒤 렌더링된 PNG로 결과를 확인할 수 있습니다. 시험 자료나 논문용 ACS 1996 스타일 그림, HRMS와 NMR 보고서 정리에도 쓰입니다. 화학적 정체, 파일 호환성, 시각적 완성도를 각각 나누어 보고합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
-            "developer"
+            "designer"
           ],
           "use_cases": [
             "화학 구조식 그리기",
             "반응식 작성",
             "CDXML 파일 편집",
-            "화학 그림 점검",
-            "Office 문서 화학 그림"
+            "NMR·HRMS 보고서 정리"
           ]
         },
-        "use_when": "시험지나 논문에 들어갈 반응식을 ChemDraw 파일로 그려야 하는데 화합물 이름만 있을 때"
+        "use_when": "논문 제출용 반응식을 편집 가능한 ChemDraw 파일로 그려야 할 때"
       }
     },
     "zjunlp/skillnet:experiments/src/skills/alfworld/alfworld-device-operator/SKILL.md": {
@@ -41653,6 +41737,11 @@
       "prompt_version": "v6",
       "reason": "han characters outside brackets",
       "skill_md_hash": "9b655a6ede2e3b25eda7f17c38cc6afeb8327e64"
+    },
+    "nexu-io/opengame:skills/openmotion-game/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "d442fea9fb2daad9c005357e540f9c326cb5a153"
     },
     "openai/skills:skills/.curated/aspnet-core/SKILL.md": {
       "prompt_version": "v6",

@@ -272,29 +272,29 @@
     "2giosangmitom/dotfiles:dot_agents/skills/2giosangmitom-create-pr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9b59d89d98ba245b73b15e01b9b86abd038ae68",
+      "skill_md_hash": "ede93c37262023fbd526c0c4d7fa24119fb331f1",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "If `gh` is missing or not authenticated, give the user this compare URL to open:",
         "category": "development",
-        "code_evidence": "git rev-parse --is-inside-work-tree",
-        "network_evidence": "gh repo view --json defaultBranchRef --jq .defaultBranchRef.name",
+        "code_evidence": "allowed-tools: Bash(git *), Bash(gh auth status *), Bash(gh repo view *), Bash(gh pr list *), Bash(gh pr view *), Bash(gh issue view *), Bash(gh pr create *), Read, Glob, Grep",
+        "network_evidence": "gh pr create --base <base> --title \"<title>\" --body-file - <<'EOF'",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "현재 브랜치의 커밋 기록과 저장소의 PR 템플릿을 바탕으로 PR 제목과 설명 초안을 만들어 보여 줍니다. 사용자가 승인하기 전에는 아무것도 푸시하거나 PR을 만들지 않으며, 수정 요청이 있으면 초안을 다시 씁니다. 승인 후에는 기본 브랜치를 대상으로 PR을 열고 결과 링크와 요약을 보고합니다.",
+        "summary_ko": "현재 브랜치의 커밋 내역과 저장소의 PR 템플릿을 바탕으로 풀 리퀘스트 제목과 설명 초안을 만들어 보여 줍니다. 사용자가 승인하기 전에는 푸시나 PR 생성을 하지 않으며, 승인하면 기본 브랜치 대상으로 PR을 올리고 결과 URL을 알려 줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "PR 작성",
-            "커밋 요약",
-            "풀 리퀘스트 생성"
+            "커밋 정리",
+            "PR 생성"
           ]
         },
-        "use_when": "현재 작업 브랜치의 변경 사항을 저장소 양식에 맞춘 풀 리퀘스트로 올리고 싶을 때"
+        "use_when": "여러 커밋으로 된 기능 브랜치를 PR로 올리기 전에 제목과 설명을 정리하고 싶을 때"
       }
     },
     "2p1c/comsol-skills:skills/comsol/SKILL.md": {
@@ -4459,7 +4459,7 @@
     "bbuf/ai-infra-auto-driven-skills:model-pr-optimization-history/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cb6097546fcff5c079a06c85a09c32c4c4733ac8",
+      "skill_md_hash": "8b2c1c89d4a4160ab5aeba2fd38a82c65fd12a06",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -4469,20 +4469,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "SGLang, vLLM, TensorRT-LLM, TokenSpeed의 모델별 최적화 PR 이력을 모아 둔 지식 베이스를 검색해 관련 문서를 찾아 줍니다. 모델 계열별로 구현 파일, 핫 패스를 건드린 PR, 융합과 양자화 변경, 회귀 위험과 검증 범위를 정리해 읽을 수 있습니다. 패치를 짜기 전에 기존 빠른 경로와 변경 이력을 확인하는 데 쓰이며, 결과는 실행 메모에 경로와 PR 번호로 남깁니다.",
+        "summary_ko": "SGLang, vLLM, TensorRT-LLM, TokenSpeed의 모델 최적화 작업 전에 모델 계열별 PR 이력 문서를 검색하고 읽어 관련 구현 파일, 빠른 경로, 커널 융합 아이디어, 회귀 위험, 검증 범위를 정리해 주는 지식 베이스입니다. 모델 이름으로 문서 경로를 찾고, 기존 PR 근거를 실행 노트에 남기는 순서로 진행합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
-            "모델 서빙 최적화 이력 조회",
-            "PR 기반 회귀 위험 확인",
-            "경쟁 프레임워크 빠른 경로 비교"
+            "모델 서빙 최적화",
+            "PR 이력 조사",
+            "커널 융합 검토",
+            "회귀 위험 확인"
           ]
         },
-        "use_when": "특정 모델의 서빙 최적화 패치를 작성하기 전에 같은 모델 계열의 기존 PR 변경 이력과 회귀 위험을 확인해야 할 때"
+        "use_when": "SGLang이나 vLLM에서 특정 모델의 추론 속도를 올리기 전에 이전에 같은 모델 경로에서 바뀐 PR이 있는지 확인해야 할 때"
       }
     },
     "bbuf/ai-infra-auto-driven-skills:skills/model-compute-simulation/SKILL.md": {
@@ -6974,17 +6974,17 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8116c59e6cf5a684b776bdcb280313696cc2deb7",
+      "skill_md_hash": "4f2e7c99a8c9d5eb41d145f127a977880950c2ac",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "npx -y kordoc@4.25.47 <command> ...",
-        "network_evidence": "첫 호출만 패키지 다운로드로 느리고 이후는 캐시.",
+        "code_evidence": "npx -y kordoc@4.25.50 <command> ...",
+        "network_evidence": "첫 호출만 패키지 다운로드로 느리고 이후는 캐시. 상시 사용 환경이면 MCP 서버로 붙일 수도 있다",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "kordoc은 한글 문서(HWP·HWPX)와 PDF, DOCX, 엑셀 문서를 Markdown으로 읽어 내용을 확인할 수 있게 하고, Markdown으로 쓴 원고를 기안문·보고서·회의록 같은 공문서 형식의 HWPX 파일로 만들어 줍니다. 서식 파일의 빈칸을 채우거나 기존 문서의 글만 고쳐 글꼴과 표를 유지하는 작업도 지원하며, 결과 파일의 구조 검증과 조판 미리보기까지 이어집니다.",
+        "summary_ko": "한국 관공서 문서인 HWP, HWPX, HWPML, PDF, DOCX, XLS/XLSX를 Markdown으로 읽고, 기안문·보고서 같은 공문서를 HWPX로 만들며, 서식의 빈칸을 채우고 원본 서식을 유지한 채 글을 고쳐 쓸 수 있습니다. 완성한 HWPX는 구조 검증과 조판 미리보기로 확인하고, 도장 이미지를 앵커 문구 옆에 배치하거나 두 문서를 조문 단위로 비교하는 작업도 맡습니다. 한컴오피스 없이 Node.js로 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6992,14 +6992,14 @@
             "writer"
           ],
           "use_cases": [
-            "한글 문서 읽기",
+            "HWP 문서 변환",
             "공문서 생성",
             "서식 채우기",
-            "HWPX 검증",
+            "HWPX 편집",
             "문서 비교"
           ]
         },
-        "use_when": "기관에서 받은 HWP 공문을 읽기 쉬운 Markdown으로 바꾸거나, 보고서 초안을 결재용 공문서 HWPX로 만들어야 할 때"
+        "use_when": "관공서에서 받은 HWP 문서의 내용을 Markdown으로 옮겨 검토해야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-actions/SKILL.md": {
@@ -21346,30 +21346,29 @@
     "limczhh/miuix-skill:miuix-components/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a2442729d622e7cf07b725ce7dcefd4b88e71ae2",
+      "skill_md_hash": "8de030cb5243b538d258a4b6841aec07e11b4890",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "- Local checkout: `git show v0.9.5-rc03:<path>` (or `git show 9620ddbad3d8d23e25eb3bfc314545ba7bad595e:<path>`)",
-        "network_evidence": "Remote raw URL: `https://raw.githubusercontent.com/compose-miuix-ui/miuix/9620ddbad3d8d23e25eb3bfc314545ba7bad595e/<path>`",
+        "code_evidence": "Local checkout: `git show v0.9.5-rc05:<path>` (or `git show a5e9370f2d553ff5c5c2c559df088a4312b0eced:<path>`)",
+        "network_evidence": "`https://raw.githubusercontent.com/compose-miuix-ui/miuix/a5e9370f2d553ff5c5c2c559df088a4312b0eced/<path>`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "Miuix 0.9.5-rc03 Compose 기반 Android·Desktop UI를 구현하거나 마이그레이션할 때 정확한 모듈 import, 테마 토큰, 오버레이와 창 호스트, 설정 행과 메뉴 같은 컴포넌트 시그니처를 확인하도록 돕습니다. Material 3에서 옮길 때 생기는 파라미터 불일치와 컴파일 오류를 찾아 고치는 방법을 알려 줍니다. 필요한 참조 문서를 골라 열어 보고, 검증 수준을 구분해 코드를 제시합니다.",
+        "subcategory": "mobile",
+        "summary_ko": "Miuix 0.9.5-rc05 Compose UI 라이브러리를 Android, Compose Multiplatform, Desktop 화면에 적용할 때 정확한 import 경로, MiuixTheme 색상과 텍스트 스타일, 팝업과 창 호스트, 버튼·입력·메뉴 파라미터를 확인해 줍니다. Material 3 코드를 옮길 때 생기는 파라미터 차이와 컴파일 오류의 원인을 찾아 고칠 수 있게 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Miuix UI 구현",
-            "Material 3 마이그레이션",
-            "Compose 컴파일 오류 수정",
-            "Android UI 개발"
+            "Compose UI 구현",
+            "Miuix 마이그레이션",
+            "컴파일 오류 해결"
           ]
         },
-        "use_when": "Material 3 기반 Compose 앱을 Miuix 0.9.5-rc03으로 옮기다가 TextField나 Checkbox 파라미터 오류가 날 때"
+        "use_when": "Material 3 기반 Compose 화면을 Miuix 0.9.5-rc05로 옮기거나 Miuix 컴포넌트에서 컴파일 오류를 고쳐야 할 때"
       }
     },
     "limelights-amsterdam/mckinsey-strategy-team:SKILL.md": {
@@ -24123,17 +24122,17 @@
     "miqdadbadjuber/anti-slop:skills/antislop-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f1d5b3bbcf8b640f1642eb6b6c65a4634b8dc719",
+      "skill_md_hash": "3b8245bd194f86d1bf0185b2314a447ec5dbe22e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": null,
+        "code_evidence": "**Never force `antislop-pixel`.** It only runs when the user provides a reference and agrees to it.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "antislop-ui는 antislop 핵심 규칙과 함께 읽는 UI·시각 디자인 부품입니다. 웹 화면을 만들거나 고칠 때 색, 레이아웃, 컴포넌트, 장식 요소, 움직임에서 AI 에이전트가 기본값으로 만드는 패턴을 찾아내고, 제품의 방향에 맞는 대안을 제시합니다. 대시보드 같은 앱 화면의 내비게이션, 빈 상태, 가짜 수치도 함께 점검합니다.",
+        "summary_ko": "antislop 규칙 체계의 UI·시각 편 스킬로, 웹 화면을 만들거나 고칠 때 색, 배치, 장식 요소, 움직임, 페이지 성능에서 AI가 기본값처럼 내놓는 패턴을 찾아 대체할 방향을 알려 줍니다. 핵심 규칙 문서와 함께 읽으며, 디자인 방향 문서(DESIGN.md)가 있으면 그에 맞춰 걸러 내고, 없으면 방향이 없는 초안으로 표시합니다. 마지막 점검 목록으로 결과를 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24141,12 +24140,13 @@
             "developer"
           ],
           "use_cases": [
-            "UI 디자인 점검",
+            "웹 UI 디자인 점검",
             "랜딩 페이지 개선",
-            "대시보드 화면 설계"
+            "대시보드 화면 설계",
+            "페이지 성능 점검"
           ]
         },
-        "use_when": "AI 에이전트에게 랜딩 페이지나 대시보드를 만들게 했는데 어디서 본 듯한 템플릿처럼 보일 때"
+        "use_when": "웹 사이트나 앱 화면의 색, 배치, 카드 구성을 새로 만들거나 고치면서 AI가 만든 듯한 기본 디자인을 걷어내야 할 때"
       }
     },
     "mirage-hq/tesseract:skills/tesseract-design/SKILL.md": {
@@ -36242,7 +36242,7 @@
     "tradermonty/claude-trading-skills:skills/crypto-regime-analyzer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a4b38716104c6ea3c2134a8e31ff2b5ff3ec3b86",
+      "skill_md_hash": "f9e9f2b62b3f12aa8af87827a0ea4dd5b5691bd3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -36252,7 +36252,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "market-research",
-        "summary_ko": "CoinGecko와 Binance 공개 데이터로 암호화폐 시장의 국면을 0~100점 종합 점수로 나누어 보여 줍니다. BTC 추세, 알트코인 참여 폭, BTC 도미넌스, 펀딩 비율, 낙폭과 변동성, 단기 모멘텀의 여섯 항목을 계산하고, 위험 선호에 가까운지 위험 회피에 가까운지 구간과 참고 자세를 함께 제시합니다. 결과는 JSON과 마크다운 보고서로 저장됩니다.",
+        "summary_ko": "CoinGecko와 Binance 공개 데이터로 암호화폐 시장의 위험선호 상태를 0~100점으로 수치화합니다. BTC 추세, 알트코인 참여 폭, BTC 도미넌스, 선물 펀딩비, 낙폭과 변동성, 30일 모멘텀 등 여섯 가지 구성 요소를 합산해 RISK_ON, NEUTRAL, RISK_OFF 구간과 함께 요약 보고서를 만듭니다. 결과는 참고용 설명이며 종목 추천이나 매매 신호는 제공하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -36260,13 +36260,13 @@
             "general"
           ],
           "use_cases": [
-            "암호화폐 시장 국면 점검",
-            "BTC 도미넌스 확인",
-            "펀딩 비율 과열 점검",
-            "알트코인 참여 폭 분석"
+            "암호화폐 시장 상태 점검",
+            "BTC 도미넌스 분석",
+            "알트 시즌 판단",
+            "펀딩비 과열 확인"
           ]
         },
-        "use_when": "암호화폐 비중을 늘릴지 줄일지 판단하기 전에 시장 전체의 국면을 점검해야 할 때"
+        "use_when": "알트코인 장세인지, 암호화폐 비중을 줄여야 할지 종목을 보기 전에 시장 전체 상태를 점검하고 싶을 때"
       }
     },
     "trailofbits/brotli-checker:skills/brotli-checker/SKILL.md": {
@@ -40179,11 +40179,6 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "3ed94aa73009350383044c817273b2920b2b5ff4"
-    },
-    "limczhh/miuix-skill:miuix-components/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "49ed99acdb744f746b163d8c7eab05b12b2456fe"
     },
     "littleben/awesomeagentskills:shipany/SKILL.md": {
       "prompt_version": "v6",

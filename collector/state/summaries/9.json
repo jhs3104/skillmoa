@@ -5512,17 +5512,17 @@
     "bbuf/ai-infra-auto-driven-skills:skills/llm-serving-capacity-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ef114d4699cc7c46ccc46b5bc496bc026b660f7",
+      "skill_md_hash": "7d06abc52e189faee0205f1b35e669fafc7277a3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "data",
+        "category": "ai-agents",
         "code_evidence": "python3 skills/llm-serving-capacity-planner/scripts/capacity_analyzer.py \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "SGLang이나 vLLM 시작 로그에서 GPU 메모리 배분을 풀어 보여 주는 도구입니다. 가중치, KV 캐시 풀, CUDA 그래프, 프레임워크 오버헤드별 사용량을 표로 정리하고, 토큰 길이별로 동시에 처리 가능한 요청 수를 추정합니다. 메모리 부족 원인을 찾거나 mem-fraction-static 값을 바꿨을 때 용량이 어떻게 달라지는지 비교할 때 쓸 수 있습니다. 로그에 없는 값은 추측하지 않고 알 수 없음으로 표시합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "SGLang이나 vLLM 시작 로그를 분석해 GPU 메모리가 가중치, KV 캐시 풀, CUDA 그래프, 프레임워크 오버헤드에 어떻게 나뉘는지 표로 정리합니다. 입력 토큰 길이별로 동시에 처리할 수 있는 요청 수도 추정합니다. 로그에 없는 값은 추정하지 않고 알 수 없음으로 표시하며, nvidia-smi 출력이 있으면 TP 랭크별 메모리를 비교합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -5530,13 +5530,13 @@
             "data"
           ],
           "use_cases": [
-            "GPU 메모리 분석",
-            "KV 캐시 용량 추정",
-            "동시 요청 수 계산",
-            "OOM 원인 분석"
+            "LLM 서빙 메모리 분석",
+            "KV 캐시 용량 계산",
+            "OOM 원인 확인",
+            "동시 요청 수 추정"
           ]
         },
-        "use_when": "GPU 서빙 로그에서 KV 캐시 용량과 동시 요청 수를 알아보고 싶을 때"
+        "use_when": "서빙 인스턴스의 OOM이 났거나 mem-fraction-static을 바꿨을 때 KV 캐시 여유와 동시 요청 수가 얼마나 달라지는지 확인해야 할 때"
       }
     },
     "beita6969/scienceclaw:skills/article-writing/SKILL.md": {
@@ -8263,17 +8263,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff6f77c652eaca04252e71f8cef1d615d8ba431d",
+      "skill_md_hash": "d2aea0c54471ba4f669a41bbee87ffd6aac50dc1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's uci CLI",
-        "network_evidence": "Use `websearch` and `webfetch` to verify the official repository or registry entry",
+        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's `uci` CLI:",
+        "network_evidence": "Remote marketplaces are not in config.yaml: they are declared in `${CODDY_HOME}/marketplaces.json`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자체의 설정을 바꿔 주는 스킬입니다. 모델, 제공자, 로깅, 권한, 스킬 폴더, MCP 서버 항목을 찾아보고 수정안을 먼저 쌓은 뒤, 사용자가 저장에 동의하면 config.yaml에 반영합니다. 잘못 바꾼 설정은 이전 버전으로 되돌릴 수 있습니다. 일반 코딩 작업에는 불러오지 않습니다.",
+        "summary_ko": "Coddy 자신의 설정을 바꿔 줍니다. 모델, 제공자, 로그, 권한 같은 항목을 조회하고 변경 명령을 먼저 준비한 뒤, 사용자가 저장에 동의하면 적용합니다. MCP 서버와 스킬을 찾아 설치하거나 업데이트, 삭제하는 일도 다룹니다. 잘못 적용된 설정은 이전 버전으로 되돌릴 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8287,7 +8287,7 @@
             "설정 롤백"
           ]
         },
-        "use_when": "Coddy의 모델을 바꾸거나 MCP 서버나 스킬을 추가·삭제하고, 설정을 이전 상태로 되돌려야 할 때"
+        "use_when": "Coddy의 모델이나 제공자를 바꾸거나 MCP 서버, 스킬을 추가하거나 제거하고 싶을 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -9892,6 +9892,35 @@
           ]
         },
         "use_when": "워크플로가 독립 검토를 지정했거나, 방금 만든 결과물을 만든 사람과 분리된 시선으로 점검받고 싶을 때"
+      }
+    },
+    "dannymac180/skills:earn-your-tokens/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f3ffafe4bd4b73c311b4e33431a0972d9761b9bb",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "저장소 안의 에이전트용 문서를 점검해 코드, 린터, 테스트로 바꿀 수 있는 규칙은 자동 검사로 옮기고, 남은 문장은 블라인드 비교 평가로 유지 여부를 가립니다. 작업은 별도 브랜치에서 진행하며 삭제 기준은 평가 전에 미리 정합니다. 최종적으로 무엇을 지우고 무엇을 남겼는지 점수표로 정리해 줍니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "에이전트 지침 정리",
+            "AGENTS.md 점검",
+            "컨텍스트 최적화",
+            "블라인드 평가"
+          ]
+        },
+        "use_when": "AGENTS.md나 CLAUDE.md 같은 에이전트 지침이 길어져 어떤 줄이 실제로 도움이 되는지 확인하고 정리해야 할 때"
       }
     },
     "dannystuart/sketch-to-3d:SKILL.md": {
@@ -12368,7 +12397,7 @@
     "enjalot/moonshine:plugins/moonshine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9345cd6c26e0bbd06c1a6b928276272c17959f22",
+      "skill_md_hash": "bf297190e5b5c4e9ecd5cd99ba0fcc4fa5090939",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -12378,7 +12407,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "복잡한 기술 개념을 독자가 직접 만져 보며 이해하는 웹 글로 풀어내도록 돕습니다. 먼저 설명 대상과 독자, 핵심 통찰을 대화로 정한 뒤 글의 구성과 인터랙티브 그림을 설계하고, 그림을 하나씩 만들어 검수하는 순서로 진행합니다. 글은 기사처럼 쓰이며, 그림과 설명이 한 흐름으로 이어지도록 구성합니다. Vite와 React 프로젝트 방식과 단일 HTML 파일 방식 중 어느 쪽으로 만들지도 함께 고릅니다.",
+        "summary_ko": "복잡한 기술 개념을 한국어 설명 글로 풀어내도록 돕는 스킬입니다. 먼저 설명 대상과 독자, 핵심 통찰을 함께 정리한 뒤 개념의 순서에 맞춰 글과 인터랙티브 그림을 배치합니다. 결과물은 단일 HTML 파일(shine)이나 Vite와 React 프로젝트(still) 중 하나로 만들어지며, 글을 쓴 뒤에는 브라우저에서 그림이 실제로 동작하는지 확인하는 절차를 거칩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12388,10 +12417,10 @@
           "use_cases": [
             "기술 개념 설명글",
             "인터랙티브 그림 제작",
-            "설명형 웹 아티클 작성"
+            "탐색형 웹 글 작성"
           ]
         },
-        "use_when": "기술 개념을 인터랙티브 웹 글로 설명해야 하고, 독자가 슬라이더나 그림을 조작하며 이해하도록 만들고 싶을 때"
+        "use_when": "기술 개념을 인터랙티브 웹 글이나 탐색형 설명으로 만들어 독자에게 보여 줘야 할 때"
       }
     },
     "erfnzdeh/arvancloud-agent-skill:skills/arvancloud-api/SKILL.md": {
@@ -16035,6 +16064,35 @@
         "use_when": "주간 또는 월간 마케팅 성과를 KPI와 ROI 기준으로 정리해 보고서로 만들어야 할 때"
       }
     },
+    "hashgraph-online/awesome-codex-plugins:plugins/FeraTerra/quant-execution-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "97efed225e782bf6014570f8eacb041a104f9d65",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "feraterra benchmark --pack polymarket_news_shock --bot <bot.py> --cancel-latency-ms 140 --json-out audit.json",
+        "network_evidence": "pip install feraterra",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "finance",
+        "summary_ko": "FeraTerra 플러그인의 이 스킬은 마켓메이킹과 차익거래 전략이 백테스트에서만 잘 보이는 이유를 찾아 줍니다. 미래 정보를 쓰는 편향, 호가가 닿기만 하면 체결된다고 보는 가정, 취소 지연 동안의 역선택, Polymarket 담보 회계, Hyperliquid ALO 주문 문제를 다섯 가지 점검표로 확인합니다. 발견한 항목마다 실거래와 어디서 어긋나는지 설명합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "백테스트 감사",
+            "마켓메이킹 전략 점검",
+            "예측 시장 봇 검토"
+          ]
+        },
+        "use_when": "직접 만든 호가 기반 전략을 백테스트 결과 그대로 실거래에 올리기 전에 체결 가정을 점검해야 할 때"
+      }
+    },
     "hashgraph-online/awesome-codex-plugins:plugins/liuyewang/skill-sync-publisher/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17244,7 +17302,7 @@
     "ilang-ai/imprint:skills/imprint/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b14eb3c0dce390da84c9138f2863e521efe36ff6",
+      "skill_md_hash": "0b6b9e85917ca1e93cde188da8af0f6f0fbc702b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17254,21 +17312,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "대화에서 사용자의 작업 방식을 배워 여러 AI 도구에서 함께 쓸 수 있는 프로필 파일로 정리합니다. 이후 코딩, 코드 리뷰, 디버깅, 계획 수립, 커밋 작업에서 그 방식을 반영하고, 바로 실행할지 먼저 확인할지도 사용자에 맞춰 조정합니다.",
+        "summary_ko": "사용자의 작업 방식을 대화에서 파악해 여러 AI 도구에서 함께 쓸 수 있는 .dna.md 프로필로 정리합니다. 이 프로필을 바탕으로 바로 실행할지, 먼저 확인할지, 프로젝트 규칙을 우선할지 판단해 코딩, 코드 리뷰, 디버깅, 계획, 커밋 작업을 사용자 방식에 맞춰 진행합니다. 프로필 파일은 사용자가 언제든 전체 내용을 보고 수정하거나 되돌릴 수 있습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "작업 방식 기억",
+            "작업 방식 프로필 관리",
             "코드 리뷰",
+            "디버깅",
             "커밋 작성",
-            "디버깅 순서 조정"
+            "작업 판단 조정"
           ]
         },
-        "use_when": "여러 AI 도구를 오가며 코드 리뷰와 커밋 스타일을 매번 다시 설명하기 싫을 때"
+        "use_when": "여러 AI 도구에서 같은 작업 방식과 선호를 유지하고 싶을 때"
       }
     },
     "illusionaireal/oh-my-patent:skills/oh-my-patent/SKILL.md": {
@@ -20494,6 +20552,35 @@
         "use_when": "특정 분야의 이번 주 신규 논문을 빠르게 훑어 읽을 논문을 고르고 싶을 때"
       }
     },
+    "kodekateam/superior-skills:skills/superior-architecture/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd16d7e0cf93107b077ee5ca8a8bd55d0c48528e",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Verify affected behavior using existing targeted tests and the project's relevant discovery, type, lint, or build checks.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "프로젝트의 폴더 구조, 모듈 책임, 의존 경계를 점검하거나 설계합니다. 기능이 어느 모듈에 속해야 하는지, 파일을 나눌지 판단하고, 이동 전에는 import와 간접 참조를 추적해 영향 범위를 확인합니다. 읽기 전용 평가를 요청하면 파일을 수정하지 않고 구조 판단과 근거를 정리합니다. 변경 후에는 기존 테스트와 빌드 점검으로 동작을 확인하고, 선택한 구조와 남은 위험을 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "프로젝트 구조 설계",
+            "모듈 경계 정리",
+            "아키텍처 점검",
+            "파일 분리 판단"
+          ]
+        },
+        "use_when": "프로젝트 폴더 구조를 새로 잡거나 기능을 어느 모듈에 둘지 정해야 할 때"
+      }
+    },
     "kosta4a/tactile-design:skills/tactile-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20587,32 +20674,30 @@
     "krisyangdev/motionboard:skills/motionboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cac3151559e8af00a382d69d69c84a011779fabb",
+      "skill_md_hash": "069f1993907831ce324dbbdb98d3c9fa3b80c132",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": "npm run render -- --quality draft    # MP4 into renders/<project>_<timestamp>.mp4",
-        "network_evidence": "npx --yes hyperframes@<version from the recipe's package.json> --version",
+        "network_evidence": "curl -o preview.mp4 https://media.motionboard.app/<video>.mp4",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "제품 소개 영상이나 모션 그래픽을 코드로 만드는 스킬입니다. Apple, Linear, Figma 등의 런칭 영상에서 가져온 100개 샷 레시피 중 맞는 장면을 골라 HTML과 GSAP으로 재현하고 MP4로 렌더링합니다. 제품 URL이나 저장소를 주면 샷 선정부터 여러 장면을 이어 붙인 런칭 영상까지 한 번에 만들 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "모션보드(Motionboard)는 HyperFrames(HTML과 GSAP로 만든 영상을 MP4로 렌더링)로 제품 소개 영상의 한 장면을 코드로 만들어 줍니다. 제품 이름이나 저장소를 주면 장면을 골라 브랜드 색과 글꼴을 맞춘 짧은 발표 영상을 구성하고, 장면 하나만 필요하면 그 장면만 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer",
-            "developer"
+            "marketer"
           ],
           "use_cases": [
-            "제품 런칭 영상",
-            "모션 그래픽",
-            "전환 효과",
-            "웹사이트 히어로 애니메이션"
+            "제품 소개 영상 제작",
+            "모션 그래픽 제작",
+            "히어로 애니메이션 제작"
           ]
         },
-        "use_when": "제품 소개 영상이나 앱 트레일러를 Apple 스타일 모션으로 짧게 만들어야 할 때"
+        "use_when": "제품 소개 영상이나 앱 예고편을 코드로 짧게 만들어야 할 때"
       }
     },
     "kulaxyz/token-diet:SKILL.md": {
@@ -27318,17 +27403,17 @@
     "obendidi/trackflow:skills/trackflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "521a89b2db4ffa93a97cb2a50c6b224f46ceca76",
+      "skill_md_hash": "ab9c1d2ce8a84c821f5b0fb5e78029f1b82ca516",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "uvx trackflow-python run street.mp4                  # CPU / macOS (auto-pins Apple P-cores)",
-        "network_evidence": "uvx trackflow-python run street.mp4                  # CPU / macOS (auto-pins Apple P-cores)",
+        "code_evidence": "trackflow run street.mp4",
+        "network_evidence": "uvx trackflow-python run street.mp4",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visualization",
-        "summary_ko": "로컬 컴퓨터에서 영상, 이미지 폴더, 스트림 속 사람과 사물을 추적하고 결과를 Parquet, JSONL, MOT 형식으로 내보냅니다. 선을 넘는 방향별 통과 횟수를 세거나, 추적 결과를 텍스트로 검색하고, 얼굴이나 사람 영역을 흐리게 처리하는 작업도 할 수 있습니다. 실행 결과는 폴더에 저장되어 나중에 다시 조회할 수 있습니다.",
+        "summary_ko": "동영상, 이미지 폴더, 스트림에서 사람과 물체를 추적해 결과를 Parquet, JSONL, MOTChallenge 형식으로 내보내는 로컬 도구입니다. 출입구 선을 넘는 방향별 통과 횟수를 세고, 추적 결과를 텍스트로 검색하며, 바닥도면에 투영하거나 얼굴을 흐리게 처리할 수 있습니다. 추적 결과는 실행 폴더에 저장되어 나중에 다시 조회할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27336,13 +27421,13 @@
             "developer"
           ],
           "use_cases": [
-            "객체 추적",
-            "통과 횟수 집계",
-            "영상 분석",
-            "영상 익명화"
+            "영상 객체 추적",
+            "출입 인원 계수",
+            "추적 결과 내보내기",
+            "얼굴 가리기"
           ]
         },
-        "use_when": "CCTV나 매장 영상에서 사람이 출입구를 몇 명 통과했는지 세고 결과를 표로 정리해야 할 때"
+        "use_when": "CCTV나 영상에서 사람 통과 횟수를 세고 그 결과를 표와 보고서로 정리해야 할 때"
       }
     },
     "obsidianmd/obsidian-skills:plugins/obsidian/skills/json-canvas/SKILL.md": {
@@ -35798,17 +35883,17 @@
     "takechanman1228/claude-persona:skills/persona/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e1bedbae0fe602d9585d5a414ca552e400fb098d",
+      "skill_md_hash": "1268b13f286a3108aca4a0da8fe2d88c55b6acf9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "each call needs the network and the CLI's own sign-in",
         "category": "research",
-        "code_evidence": "python scripts/simulate_survey.py --config {config-path} --analyze",
-        "network_evidence": "python scripts/simulate_survey.py --config {config-path} --backend claude-cli",
-        "requires_external_account": false,
+        "code_evidence": "python3 <skill-dir>/scripts/simulate_survey.py --config <config-path> --analyze",
+        "network_evidence": "The engine starts that CLI as a subprocess, and each call needs the network",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "market-research",
-        "summary_ko": "가상의 페르소나 패널을 만들어 고객의 동기와 장벽을 열린 질문으로 물어보고, 답변을 주제별로 정리한 리서치 보고서를 만들어 줍니다. 여러 제품 컨셉이나 메시지를 비교하는 구조화된 평가도 지원하며, 패널은 재사용할 수 있습니다. 결과는 방향성을 보는 참고 자료로 활용하는 것이 적절합니다.",
+        "summary_ko": "AI 페르소나 패널을 만들어 시장 고객처럼 답하게 하고, 여러 컨셉·문구 중 어느 쪽에 반응이 좋은지 비교하거나 특정 질문에 대한 고객 반응을 모아 보고서로 정리합니다. 각 페르소나는 독립된 호출로 답해 서로의 답에 영향을 받지 않으며, 결과는 본격적인 조사 전에 방향을 좁히는 참고 자료로 제시됩니다. 패널은 재사용할 수 있게 저장되고, 응답 수와 분포는 분석 스크립트가 계산한 값을 씁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35817,13 +35902,13 @@
             "researcher"
           ],
           "use_cases": [
-            "고객 동기 조사",
             "컨셉 테스트",
-            "메시지 검증",
-            "가상 패널 설문"
+            "광고 문구 A/B 비교",
+            "고객 반응 사전 조사",
+            "가상 포커스 그룹"
           ]
         },
-        "use_when": "신제품을 출시하기 전에 잠재 고객이 망설이는 이유와 기대하는 조건을 빠르게 확인해야 할 때"
+        "use_when": "실제 설문을 돌리기 전에 광고 문구나 상품 컨셉 두세 개 중 고객 반응이 좋을 것 같은 쪽을 가려 보고 싶을 때"
       }
     },
     "talkstream/ru-text:skills/ru-text/SKILL.md": {
@@ -36787,32 +36872,32 @@
     "thinkinaixyz/deepchat:resources/skills/deepchat-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "75135ddc1e21d6695e409307280967dda552823a",
+      "skill_md_hash": "74e31cfb9d9e64b67edfced7c8ba51203da95aef",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "OCR is local and does not require a provider.",
         "category": "ai-agents",
-        "code_evidence": "deepchat <domain> <verb>",
+        "code_evidence": "deepchat system status --json",
         "network_evidence": "deepchat skill install --url <https-url> --json",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "DeepChat 앱이 실행 중일 때 내장 deepchat 명령으로 모델 호출, 이미지·영상·음성 생성, 음성 받아쓰기, OCR, 산출물 확인, 공개 설정, 스킬과 MCP 관리를 처리하게 합니다. 명령은 한 번에 하나씩 실행되며, 제공자나 인증 정보는 앱 메인 프로세스가 관리합니다. 설정 변경이나 스킬 설치처럼 민감한 작업은 DeepChat 화면의 승인을 거쳐야 진행됩니다.",
+        "summary_ko": "DeepChat이 가진 모델 호출, 이미지·영상·음성 생성, 음성 전사, OCR, 아티팩트 조회, 공개 설정, 스킬과 MCP 관리 기능을 한곳에서 다룹니다. 모델 비교나 벤치마크처럼 여러 번 실행하고 결과를 기록해야 하는 작업을 구조화된 출력으로 정리할 수 있습니다. 생성된 미디어는 DeepChat 안의 아티팩트로 남아 앱에서 바로 보거나 재사용할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "researcher"
           ],
           "use_cases": [
             "모델 비교",
-            "모델 호출",
-            "OCR 추출",
-            "DeepChat 설정 관리",
-            "MCP 관리"
+            "벤치마크",
+            "이미지·영상 생성",
+            "OCR",
+            "DeepChat 설정 관리"
           ]
         },
-        "use_when": "DeepChat에서 여러 모델의 답변을 같은 조건으로 비교하거나 OCR 속도를 측정해야 할 때"
+        "use_when": "여러 모델의 응답을 같은 조건에서 비교하거나 DeepChat의 이미지·음성 생성 기능을 호출해야 할 때"
       }
     },
     "thoughtbot/the-process:skills/diff-explainer/SKILL.md": {
@@ -39350,6 +39435,36 @@
           ]
         },
         "use_when": "레거시 모듈을 리팩터링하기 전에 이 부분을 건드려도 안전한지 판단해야 할 때"
+      }
+    },
+    "wedsamuel1230/embedded-engineering-skills:skills/analog-front-end-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bce931c1ecec42ff9ac3249ff47cb5f1e4df0e4c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 scripts/error_budget.py --example",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "센서 신호가 ADC에 들어가기 전까지의 아날로그 증폭 회로를 설계하는 스킬입니다. 브리지, RTD, 열전대, 전류 션트 등 센서별 적합한 연산 증폭기 구성과 PGA 이득, 여기 방식을 고르는 기준을 정리합니다. 오프셋, 이득 오차, CMRR, 드리프트, 잡음을 합산한 오차 예산을 계산하는 스크립트를 제공해 주된 오차 원인을 짚어 주며, 배선과 기준 전압 배치 원칙도 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "아날로그 프론트엔드 설계",
+            "센서 신호 증폭",
+            "오차 예산 계산",
+            "ADC 기준 전압 설계"
+          ]
+        },
+        "use_when": "작은 센서 신호가 ADC 분해능에 비해 너무 약하거나 잡음이 많아 측정 정확도를 설명할 근거가 필요할 때"
       }
     },
     "wei18/upkeep:skills/upkeep-audit/SKILL.md": {

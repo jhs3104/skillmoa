@@ -1151,7 +1151,7 @@
     "agent-sh/agnix:skills/agnix/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6898409cb87cee6c4f6a0a5ec43444c9a15adae5",
+      "skill_md_hash": "9bb27b3617724ae9158eeaec2d4e945828237b80",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -1161,20 +1161,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "agnix는 Claude Code, Codex CLI, Cursor 등 여러 도구의 에이전트 설정 파일을 검사하는 도구입니다. 스킬, CLAUDE.md, 훅, MCP 설정을 786개 규칙에 대조해 오류와 경고를 찾아 보여 줍니다. 사용자가 요청하면 자동 수정 가능한 항목을 고치고, 수정 후 남은 문제를 다시 확인합니다.",
+        "summary_ko": "CLAUDE.md, 스킬 파일, 훅 설정, MCP 설정 같은 에이전트 구성 파일을 검사해 오류와 개선할 점을 찾아 줍니다. 안전하게 자동 수정할 수 있는 항목은 고쳐 주고, 실제로 바꾸기 전에 어떤 수정이 적용될지 미리 확인할 수도 있습니다. 사용하는 도구에 맞는 기준으로 검사하도록 대상을 지정할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 설정 검사",
-            "스킬 검증",
-            "CLAUDE.md 점검",
-            "MCP 설정 검사"
+            "에이전트 설정 검증",
+            "스킬 파일 린트",
+            "CLAUDE.md 점검"
           ]
         },
-        "use_when": "스킬이나 CLAUDE.md, 훅, MCP 설정을 바꾼 뒤 에이전트가 깨지기 전에 규칙 위반을 미리 찾고 싶을 때"
+        "use_when": "CLAUDE.md나 스킬 파일을 배포하기 전에 에이전트가 제대로 읽을 수 있는지 점검해야 할 때"
       }
     },
     "agent37-platform/agent37-skills-collection:plugins/yc-advisor/skills/yc-advisor/SKILL.md": {
@@ -3405,33 +3404,34 @@
         "use_when": "외부에서 받은 계약서나 보고서 Word 파일을 수정 기록이 남도록 고쳐야 할 때"
       }
     },
-    "appleweiping/agent_resource:skills/vipin/communication-assistant/SKILL.md": {
+    "appleweiping/euporia:skills/connectors/feishu-bridge/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "39ab464c52c7ff3a1bbd15416e1026bbcb265eb5",
+      "skill_md_hash": "42126ae9dcb03bd031a3cd3515cf16e97b0f01b9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Personal QQ client automation is fragile; prefer bot-style integrations.",
-        "category": "productivity",
-        "code_evidence": "node scripts/outbox.js paths",
-        "network_evidence": "Email has real Gmail drafts; use those before chat-style outbox.",
+        "account_evidence": "config init --new",
+        "category": "other",
+        "code_evidence": "& $LARK_CLI --version",
+        "network_evidence": "Feishu/Lark 문서, 위키, 드라이브, 메시지 등 외부 서비스에 접근해 내용을 읽고 씁니다.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "communication",
-        "summary_ko": "WhatsApp, 위챗, QQ, 페이슈/Lark, 이메일의 메시지를 한데 모아 중국어로 요약하고 답장 초안을 만들어 줍니다. 초안은 공유 발송 대기함에 저장되며, 채팅 입력창에 미리 채워 넣되 사용자가 명시적으로 승인하기 전에는 보내지 않습니다. 플랫폼별 연결 도구를 골라 쓰는 라우팅 역할을 맡습니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "Feishu/Lark 문서, 위키, 드라이브 파일, 다차원 표, 시트, 메시지 같은 작업을 공식 lark-cli API로 먼저 처리하고, API로 안 되는 웹 전용 페이지나 폼은 브라우저 자동화로 넘기도록 경로를 나눠 주는 라우터 스킬입니다. 요청을 받으면 어떤 하위 스킬을 쓸지 정하고, 인증과 안전 확인 절차를 거친 뒤 작업을 진행합니다. 쓰기 작업 전에는 드라이런으로 먼저 확인합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "product"
           ],
           "use_cases": [
-            "메시지 요약",
-            "답장 초안 작성",
-            "메신저 통합 관리",
-            "이메일 답장"
+            "Feishu 문서 읽기와 요약",
+            "다차원 표 업데이트",
+            "Feishu 메시지 확인",
+            "Feishu 폼 자동 입력"
           ]
         },
-        "use_when": "여러 메신저와 이메일에 쌓인 중국어 메시지를 요약받고 답장을 준비해 두려고 할 때"
+        "use_when": "회사 Feishu 문서나 다차원 표의 내용을 요약하거나 값을 채워 넣어야 할 때"
       }
     },
     "aqara/aqara-agent-skills:skills/aqara-agent/SKILL.md": {
@@ -6566,30 +6566,30 @@
     "cdmx-in/security-review:security-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a6931d98574edd467149a8e0f6586d9ee2ad1591",
+      "skill_md_hash": "11b722bddd368284d841556f2b2cc49cf6fb71df",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "command -v $t >/dev/null 2>&1 && echo \"OK   $t\" || echo \"MISS $t\"",
-        "network_evidence": "`bundle audit check --update` (Ruby), `dotnet list package --vulnerable --include-transitive`",
+        "code_evidence": "`--quick` runs phases 0-3 with Semgrep restricted to `p/security-audit` and secret scanning scoped to the working",
+        "network_evidence": "Before any request leaves the machine, for **any non-loopback host**, require the user to state in",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "코드, 전체 git 이력, 의존성, 인프라 설정, Supabase·Firebase 행 단위 접근 정책(RLS)을 보안 스캐너로 점검하고, 찾은 항목을 실제 파일과 줄에서 확인한 뒤 심각도 순으로 정리한 보고서를 만듭니다. 스캐너가 보지 못한 부분과 점검하지 못한 범위도 함께 적어, 깨끗한 결과를 안전하다는 보증으로 읽지 않도록 합니다.",
+        "summary_ko": "보안 점검 도구가 코드, Git 기록, 의존성, 인프라 설정, Supabase·Firebase 행 수준 보안을 훑어 후보 문제를 찾고, 각 항목을 실제 코드 줄과 대조해 확인한 뒤 위치와 악용 가능성을 담은 보고서로 정리합니다. 노출된 키는 값을 드러내지 않고 위치와 종류만 보여 줍니다. 깨끗한 검사 결과가 곧 규정 준수를 뜻하지는 않는다는 점도 함께 밝힙니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "보안 점검",
-            "시크릿 스캔",
-            "의존성 취약점 점검",
+            "시크릿 노출 확인",
+            "의존성 취약점 검사",
             "배포 전 점검"
           ]
         },
-        "use_when": "배포 전에 코드, 의존성, 설정에 노출된 키나 취약점이 있는지 확인해야 할 때"
+        "use_when": "배포 전에 코드와 의존성, Supabase 데이터 접근 규칙을 점검해 보안 보고서가 필요할 때"
       }
     },
     "cdsecurity/cdsecurity-skills:audit-prep/SKILL.md": {
@@ -9372,7 +9372,7 @@
     "deadinternetstudios/100x-engineer-skill:skills/100x-overnight/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "957fc8676842b0eae776fa43d05e8402bc0821d3",
+      "skill_md_hash": "8e777507f4980114ec9192f0027fe767a5425101",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -9382,49 +9382,49 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 아이디어를 밤사이 자동으로 프로토타입까지 만들어 두는 오케스트레이터입니다. 아이디어마다 별도 작업을 띄우고, 기상 시각이나 작업 시간 안에 끝나거나 막힌 사유가 남도록 진행을 관리합니다. 아침에는 각 결과의 순위와 막힌 프로젝트 목록을 정리한 보고서를 받게 됩니다. 한 아이디어만 있으면 현재 대화에서 처리하고, 작업 시간을 지정하면 그 시간을 모두 사용해 결과를 다듬습니다.",
+        "summary_ko": "100x 도구로 여러 개의 프로토타입 요청을 밤사이 각각 독립된 작업으로 나눠 진행하고, 기상 시각까지 끝내지 못한 작업은 정리해 둡니다. 아침에는 완성도 순위와 막힌 항목의 이유가 담긴 보고서를 받아볼 수 있습니다. 작업 시간이 길면 그 시간을 모두 쓰도록 조절하며, 한 요청만 있으면 이 대화에서 바로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "야간 프로토타이핑",
-            "여러 아이디어 병렬 제작",
+            "야간 프로토타입 제작",
+            "여러 요청 병렬 처리",
             "작업 결과 순위 보고"
           ]
         },
-        "use_when": "자기 전이나 외출 전에 여러 기획안을 맡겨 두고 아침에 완성된 프로토타입 순위를 받고 싶을 때"
+        "use_when": "자리를 비우기 전에 여러 개의 앱이나 기능 시제품을 밤새 만들어 두고 아침에 결과를 보고 싶을 때"
       }
     },
     "deadinternetstudios/100x-engineer-skill:skills/100x-report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "307292a560646b40fcb03d55de1d1a3776f20bb8",
+      "skill_md_hash": "d3977ae346acc31f10d655d2c09c36f6252cd845",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "productivity",
         "code_evidence": "1. Run `100x morning`. It prints the ranking, best verdict first, and writes `~/.100x/morning/index.html`.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "100x 프로토타입 실행 결과를 완성된 것부터 순위로 정리해 줍니다. 각 실행이 무엇인지, 심사에서 출시 전 보류된 이유가 무엇인지, 아직 진행 중인 작업이 어디까지 왔는지 함께 보여 줍니다. 결과를 한눈에 고를 수 있는 갤러리 페이지 경로도 안내합니다.",
+        "subcategory": "project-management",
+        "summary_ko": "100x 도구로 끝난 프로토타입들을 판정 결과 순서대로 정리해 줍니다. 각 실행이 무엇인지, 판정자가 보류한 이유, 아직 만드는 중인 작업의 진행 상태를 함께 보여 주고, 클릭해서 볼 수 있는 갤러리 페이지도 엽니다. 새로 만드는 작업은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "product",
+            "developer"
           ],
           "use_cases": [
             "프로토타입 결과 비교",
-            "심사 보류 사유 확인",
-            "진행 중 작업 점검"
+            "진행 중 작업 확인",
+            "결과 갤러리 열기"
           ]
         },
-        "use_when": "밤새 만든 여러 프로토타입 중 어떤 것에 시간을 더 쓸지 몇 분 안에 정해야 할 때"
+        "use_when": "여러 프로토타입 실행이 끝난 뒤 어떤 결과물에 더 시간을 쓸지 순위와 근거로 판단해야 할 때"
       }
     },
     "deadinternetstudios/100x-engineer-skill:vendor/unslop-text/SKILL.md": {
@@ -13705,17 +13705,17 @@
     "github/gh-aw:.github/skills/cracktro/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "62347f434c4859ba67cb51dd1b966c6d467393dd",
+      "skill_md_hash": "8d82c8d43af1b432fcff4a294207056751ba13f6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "1. `node --check` each edited `docs/public/cracktro/*.js`.",
+        "code_evidence": "gh-aw: run from `docs/` after `npm ci`: `npx playwright test tests/talk.spec.ts`.",
         "network_evidence": "gh skill install github/gh-aw cracktro --allow-hidden-dirs --pin main",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "인터랙티브 발표 덱의 슬라이드, SVG 다이어그램, 화면 전환, 효과음, 스킨, 음성 트랙, 발표자 노트를 편집하고 브라우저에서 미리보며 검증하는 작업을 안내합니다. 저장소의 문서 구조를 처음 파악할 때는 레이아웃 설정 파일을 먼저 정하도록 이끌고, 이후에는 슬라이드 목록과 검증 절차를 따라 발표 자료를 고칩니다.",
+        "summary_ko": "저장소 안에 독립 실행형 인터랙티브 발표 덱을 만들고 고치는 작업을 돕습니다. 밴드로 나뉜 슬라이드, SVG 다이어그램, 화면 전환, 사운드, 스킨, 음성 트랙, 발표자 노트를 다루고, 바꾼 슬라이드를 미리 보며 확인하는 절차를 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13723,13 +13723,12 @@
             "designer"
           ],
           "use_cases": [
-            "발표 덱 편집",
-            "슬라이드 미리보기",
-            "발표자 노트 작성",
-            "음성 트랙 생성"
+            "발표 자료 제작",
+            "슬라이드 편집",
+            "발표자 노트 작성"
           ]
         },
-        "use_when": "저장소 안의 인터랙티브 발표 덱에 슬라이드를 추가하거나 고치고, 미리보기와 테스트로 결과를 확인해야 할 때"
+        "use_when": "저장소의 발표 덱에 슬라이드를 추가하거나 고쳐서 미리보기 화면으로 확인해야 할 때"
       }
     },
     "github/gh-aw:.github/skills/create-connector/SKILL.md": {
@@ -16529,6 +16528,36 @@
           ]
         },
         "use_when": "hover나 스크롤 효과가 버벅거리거나 높이 auto로 펼치는 애니메이션을 부드럽게 만들어야 할 때"
+      }
+    },
+    "ibelick/skills:skills/fixing-metadata/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3c3009290827a5204e92f95d240d490d2d53c55c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "웹 페이지의 제목, 메타 설명, 정규 URL, Open Graph와 트위터 카드, 파비콘, JSON-LD, robots 지시문을 점검하고 고쳐 줍니다. 제목과 설명, 정규 URL, og:url이 서로 맞는지 확인하고 중복 태그와 잘못된 색인 설정을 우선 수정합니다. 변경은 메타데이터 범위에 한정하고 관련 없는 코드는 건드리지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "marketer"
+          ],
+          "use_cases": [
+            "SEO 메타 태그 점검",
+            "Open Graph 설정",
+            "공유 미리보기 수정",
+            "정규 URL 설정"
+          ]
+        },
+        "use_when": "새 페이지를 배포하기 전에 SEO 메타 태그를 맞추거나 SNS 공유 미리보기가 깨진 페이지를 고쳐야 할 때"
       }
     },
     "iblai/base:skills/agents/iblai-api-agent-dataset/SKILL.md": {
@@ -20506,31 +20535,32 @@
     "krocean/pphtml-bd:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "16992e304f8c9fdacac7cb1d738033faee522a83",
+      "skill_md_hash": "dd889aeb0d98d588fd01c7955599178a70df5031",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<스킬>\\scripts\\html2ppt.ps1\" -Job \"C:\\작업\\내덱\\job.json\"",
-        "network_evidence": "기존 PPT 장 단위 외부 자원: 인터넷 주소는 발표장에서 안 열릴 수 있다.",
+        "network_evidence": "star.ps1 을 인자 없이 돌린다(몇 초. GitHub 에서는 읽기만 한다: gh 로그인과 이미 Star 했는지).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "HTML로 만든 웹 페이지를 PowerPoint 슬라이드 안에 넣어, 슬라이드 쇼에서 스크롤·애니메이션·차트가 실제로 움직이는 .pptm 파일을 만들어 줍니다. 디자인은 레퍼런스나 디자인 문서를 따르거나 직접 정할 수 있고, 발표 중 글자 고치기, 장 건너뛰기, 펜 그리기 기능이 함께 들어갑니다. Windows와 Mac에서 같은 파일을 함께 쓸 수 있도록 구성됩니다.",
+        "summary_ko": "PowerPoint 발표 자료 안에 웹 페이지를 넣어, 슬라이드 쇼에서 스크롤·애니메이션·입력 같은 웹 동작이 그대로 움직이게 만드는 도구입니다. 내용과 원하는 디자인을 바탕으로 페이지를 만들고, 발표 중 글자 고치기, 장 건너뛰기, 펜 그리기 기능을 담은 .pptm 파일을 만듭니다. 기존 HTML을 올리거나 PPT를 웹 버전으로 바꾸는 경로도 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
-            "product",
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
-            "인터랙티브 PPT 제작",
-            "발표 자료 제작",
-            "HTML 슬라이드 임베드"
+            "PPT 제작",
+            "인터랙티브 발표 자료",
+            "HTML 슬라이드 변환",
+            "웹 버전 PPT 공유"
           ]
         },
-        "use_when": "발표 중에 차트나 대시보드가 움직이는 인터랙티브 PPT를 만들어야 할 때"
+        "use_when": "웹처럼 움직이는 대시보드나 인터랙티브 장면을 넣은 발표 자료를 PowerPoint로 만들어야 할 때"
       }
     },
     "krumjahn/threads-growth-skill:SKILL.md": {
@@ -22236,17 +22266,17 @@
     "loopx-project/loopx:skills/loopx-performance-diagnosis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d0f04927975ec51a9d594cbe774cb16ced11a702",
+      "skill_md_hash": "32d0422782bc76dfe3a4e7db7f14353c81eabff5",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "loopx performance-diagnosis plan --tool TOOL --command-json FILE --output-directory FRESH_IGNORED_DIRECTORY --format json",
-        "network_evidence": null,
+        "code_evidence": "4. Execute `profile_argv` through the Host executor as an argv array without shell",
+        "network_evidence": "Research official sources when the installed runtime or missing evidence makes the documented choice uncertain.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "LoopX 저장소의 스킬로, 사용자가 직접 소유한 프로세스에서 CPU 사용량, 명령 지연, 메모리 할당이나 IO 성능 저하의 원인을 진단합니다. 먼저 실행 시간을 반복 측정해 기준값을 잡고, 대상 언어에 맞는 프로파일러로 실행 기록을 만든 뒤 핫스팟을 찾아 가설을 세웁니다. 수정 후에는 같은 작업을 다시 측정해 결과를 확인합니다. 벤치마크 점수나 에이전트 작업 효율은 다루지 않습니다.",
+        "summary_ko": "LoopX 프로젝트의 프로세스에서 CPU 사용, 명령 지연, 메모리 할당, IO 비용이 실제로 늘어난 원인을 찾는 절차입니다. 측정을 반복해 기준 시간을 잡고, 대상 언어에 맞는 프로파일러로 느린 구간을 찾은 뒤 그 구간을 줄이는 가설을 세워 검증합니다. 수정 후에는 계측 없이 같은 작업을 다시 측정해 통과, 실패, 미검증 결과를 그대로 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -22255,11 +22285,10 @@
           "use_cases": [
             "성능 병목 진단",
             "CPU 프로파일링",
-            "명령 지연 분석",
-            "메모리 할당 분석"
+            "명령 지연 분석"
           ]
         },
-        "use_when": "사용자 명령이 갑자기 느려져 CPU나 메모리 병목 지점을 측정으로 찾아야 할 때"
+        "use_when": "CLI 명령이나 서버 요청이 예전보다 눈에 띄게 느려졌는데 어느 함수나 단계가 원인인지 모를 때"
       }
     },
     "loopx-project/loopx:skills/loopx-project/SKILL.md": {
@@ -22294,29 +22323,29 @@
     "loopx-project/loopx:skills/loopx-self-repair/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8e7dacd24fb46407313dd8ffe7349247ee5b6d52",
+      "skill_md_hash": "81f3cf74fb2cd6cfe9c14f93ad411e821de90848",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 scripts/find_pattern.py --query '<error code or symptom terms>'",
-        "network_evidence": "its PR does not close an ongoing user objective. Use the retained requirements",
+        "network_evidence": "submitting its PR does not close an ongoing user objective. Use the retained",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "LoopX 작업이 예상과 다르게 진행될 때 원인을 진단하고, 상태 투영이나 에이전트 동작을 바로잡는 방법을 안내합니다. 실패한 명령의 응답과 오류 코드를 먼저 확인하고, 관련 패턴을 찾아 책임 계층을 나눈 뒤 가장 낮은 층에서 수정합니다. 수정 후에는 재발을 잡을 검증 절차를 돌리고, 교훈을 상태와 문서에 남깁니다.",
+        "summary_ko": "LoopX 작업이 예상과 다르게 진행되거나 멈출 때 원인을 진단하고, 상태 정리나 설정, 스킬 수정 등 재발을 막는 수정안을 만들도록 돕습니다. 증상을 패턴 검색으로 찾아 책임 계층을 나눈 뒤 가장 낮은 계층에서 고치고, 검증 후 교훈을 문서나 상태에 남깁니다. LoopX 전용 제어 흐름을 다루는 스킬입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "LoopX 상태 진단",
-            "에이전트 동작 오류 수정",
-            "자기 수정 절차 정리"
+            "LoopX 상태 점검",
+            "에이전트 행동 오류 진단",
+            "자기 수정 및 재발 방지"
           ]
         },
-        "use_when": "LoopX 작업이 갑자기 적게 진행되거나 추천 행동이 서로 모순될 때 원인을 찾아 고쳐야 할 때"
+        "use_when": "LoopX 작업이 기대보다 적게 진행되거나 오래된 추천 행동을 따를 때 원인을 찾아 고쳐야 할 때"
       }
     },
     "louisedesadeleer/clipify:SKILL.md": {
@@ -25596,6 +25625,35 @@
           ]
         },
         "use_when": "로컬 모델로 SkillOpt 학습이나 평가를 실행해 에이전트 지침을 개선하려 할 때"
+      }
+    },
+    "mixel-games/mixel-desktop:packages/skills/skills/mixel-depth/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "210603882eb431648b0fc0b9c347695bea9088ca",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "qa",
+        "summary_ko": "같은 시작 상태에서 두 가지 선택을 비교 실행해, 선택에 따라 결과가 실제로 달라지는지 확인하도록 돕습니다. 보스나 함정의 경고, 공격, 위험, 회복 구간을 나누어 설계하고, 경고를 무시한 플레이와 반응한 플레이의 진행도와 피해를 비교합니다. 재시작 시 대기 중인 공격과 입력이 정리되는지도 점검합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "게임 밸런스 점검",
+            "보스 패턴 설계",
+            "플레이테스트 설계"
+          ]
+        },
+        "use_when": "게임 전투나 퍼즐에서 플레이어 선택이 결과를 바꾸지 않는 것 같아 밸런스를 조정해야 할 때"
       }
     },
     "mixelpixx/konnect:crates/konnect/assets/skills/konnect/SKILL.md": {
@@ -30100,6 +30158,35 @@
         "use_when": "부서별로 흩어진 연간 반복 업무를 월 단위로 한 화면에 모아 보여 주는 대시보드가 필요할 때"
       }
     },
+    "polyuiislab-org/infiagent:skills/mac-use/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "056848e133df0451e3f492585eb6d44238809bb9",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "python3 {baseDir}/scripts/mac_use.py list",
+        "network_evidence": "pip3 install --break-system-packages -r {baseDir}/requirements.txt",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "automation",
+        "summary_ko": "맥의 데스크톱 앱 화면을 캡처해 텍스트 요소마다 번호를 붙여 보여 주고, 원하는 번호를 골라 클릭하거나 스크롤, 글자 입력, 단축키 누르기로 앱을 조작하게 합니다. 조작 뒤에는 다시 화면을 확인하며 작업을 이어 가고, 번호가 없는 아이콘은 좌표로 클릭할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "macOS 앱 조작",
+            "GUI 자동화",
+            "화면 캡처와 클릭",
+            "반복 작업 자동화"
+          ]
+        },
+        "use_when": "API가 없는 Mac 앱에서 메뉴와 버튼을 화면 위에서 직접 눌러 가며 반복 작업을 처리해야 할 때"
+      }
+    },
     "posit-dev/skills:brand-yml/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30884,17 +30971,17 @@
     "qybaihe/bla:.agents/skills/blind-llm-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "38428331422acdcc39be89cb4229acd4e6651a42",
+      "skill_md_hash": "0a4ae1019d9cb604c448f588633c2f980da9f408",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "npx bla-agents@latest harden .",
-        "network_evidence": "npx bla-agents@latest setup",
+        "code_evidence": "npx -y bla-agents@latest harden . --apply      # promote over the build output",
+        "network_evidence": "npx -y bla-agents@latest setup",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "AI 역공학 에이전트에 대응해 자신의 소프트웨어를 보호하는 절차입니다. 빌드 결과물을 자동으로 찾아 보호하고, 소스 코드의 인증·권한 로직을 정리하며, 보호 적용 전후를 검증하는 단계를 안내합니다. 테스트를 통과하지 않는 파일은 제외하고 다시 적용할 수 있도록 원본 복구 경로도 함께 다룹니다. 타사 소프트웨어의 크랙이나 역공학은 다루지 않습니다.",
+        "summary_ko": "AI 역공학 에이전트가 소프트웨어의 인증·라이선스 로직을 쉽게 분석하지 못하도록 방어하는 절차를 안내합니다. 에이전트가 소스 코드의 취약한 검사 로직을 리팩터링하고, 빌드 결과물에는 자동 보호 장치를 적용한 뒤, 테스트와 검증까지 이어서 진행합니다. 자신이 소유한 프로젝트를 보호하는 용도이며, 타인의 소프트웨어를 크랙하거나 분석하는 작업은 거부합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -30902,12 +30989,12 @@
           ],
           "use_cases": [
             "소프트웨어 난독화",
-            "역공학 방어",
+            "라이선스 검사 보호",
             "빌드 결과물 보호",
-            "보안 점검"
+            "AI 역공학 방어"
           ]
         },
-        "use_when": "내가 배포하는 빌드를 AI 에이전트의 역공학으로부터 보호하고, 보호 후에도 기능이 그대로인지 확인해야 할 때"
+        "use_when": "내가 만든 앱의 라이선스 검사 로직이 AI 역공학 도구에 쉽게 노출될 것 같아 빌드 결과물을 보호해야 할 때"
       }
     },
     "qybaihe/codex-ppt:SKILL.md": {
@@ -33518,6 +33605,36 @@
           ]
         },
         "use_when": "신제품 출시 전 고객들이 어떤 우려를 갖는지 알아보고 광고 문구를 만들어야 할 때"
+      }
+    },
+    "scrapeatlas/social-media-agent-skills:skills/competitor-content-research/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6af7f16853d19bf525ebec2c2cd4d15a0442e72b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Follow the `scrapeatlas` skill for connecting, reading status and",
+        "category": "research",
+        "code_evidence": "Use ScrapeAtlas to compare recent content from these public accounts",
+        "network_evidence": "Use ScrapeAtlas to compare recent content from these public accounts",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "market-research",
+        "summary_ko": "여러 공개 계정의 최근 또는 인기 게시물을 한 페이지씩 모아 조회수, 좋아요, 댓글 기준으로 상위 글을 정리합니다. 계정별 중앙값과 최고 성과를 비교하고, 반복해서 나타나는 형식, 주제, 도입 문장을 찾아 보여 줍니다. 결과는 표본 안의 관찰로만 제시됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "researcher"
+          ],
+          "use_cases": [
+            "경쟁사 콘텐츠 분석",
+            "인기 게시물 비교",
+            "콘텐츠 형식 조사",
+            "SNS 벤치마킹"
+          ]
+        },
+        "use_when": "경쟁 브랜드나 크리에이터 여러 곳이 어떤 콘텐츠로 반응을 얻는지 비교해야 할 때"
       }
     },
     "scrapingbee/scrapingbee-cli:.agents/skills/scrapingbee-cli/SKILL.md": {
@@ -37472,35 +37589,6 @@
           ]
         },
         "use_when": "배당 성장이 좋은 우량주 중 최근 주가가 눌려 RSI가 낮아진 종목을 찾아 진입 시점을 비교해야 할 때"
-      }
-    },
-    "tradermonty/hermes-trading-research-agent-work-package:skills/trading-cron-brief-writer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "91f83fd19e3bec293d9cb9d376cffdc9849426f0",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Finviz Elite 직접 스크린에는 FINVIZ_API_KEY가 필요할 수 있으나, 독립 검증된 대시보드 데이터에는 키가 필요하지 않습니다.",
-        "category": "finance",
-        "code_evidence": "python3 scripts/validate_brief_provenance.py <brief.md>",
-        "network_evidence": "Finviz -> uptrend-dashboard CSV -> uptrend-analyzer",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "investing",
-        "summary_ko": "스케줄로 돌아가는 트레이딩 리서치 결과를 텔레그램, 슬랙, 디스코드나 로컬 파일로 보내기 좋은 짧은 브리핑으로 정리합니다. 시장 상태, 주요 변화, 관찰 목록, 사람이 할 다음 행동을 한 형식으로 묶고, 입력 자료의 출처와 기준 날짜, 누락 여부를 표로 함께 적습니다. 자료가 없거나 오래된 경우에는 그 사실과 복구 방법을 밝히고 확인되지 않은 수치는 쓰지 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher",
-            "general"
-          ],
-          "use_cases": [
-            "시장 브리핑 작성",
-            "스케줄 리서치 보고",
-            "데이터 최신성 점검"
-          ]
-        },
-        "use_when": "아침이나 장 마감 후 자동으로 돌아가는 시장 리서치 결과를 팀 채널에 공유할 짧은 브리핑으로 바꿔야 할 때"
       }
     },
     "trading212-labs/agent-skills:plugins/trading212-api/skills/trading212-api/SKILL.md": {
@@ -42356,6 +42444,11 @@
       "prompt_version": "v6",
       "reason": "schema: 3 errors",
       "skill_md_hash": "8bd4d7a91d5c66ba9df5de80cc4d0c70fdf84503"
+    },
+    "orchestratorinc/agent-orchestrator:integrations/grok-bot/published/ao-setup/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "362d73196db63436f8daff7412943c389636256f"
     },
     "quantumnous/skills:skills/newapi/SKILL.md": {
       "prompt_version": "v6",
