@@ -13332,7 +13332,7 @@
     "garethmanning/education-agent-skills:skills/ai-learning-science/individual-spacing-algorithm-explainer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "53e29e07af0f21f4c4bb201091871fd1c9fb2f1d",
+      "skill_md_hash": "6b455f8b172b9b052ba25296981d7fd86c7f5d43",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -13342,7 +13342,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "learning",
-        "summary_ko": "교사가 학생의 기억 상태 자료를 넣으면, 학습 내용별로 언제 다시 복습할지 주차별 복습 일정을 짜 줍니다. 잊기 쉬운 항목을 우선순위로 올리고, 맞힌 횟수에 따라 복습 간격을 늘리거나 줄이는 규칙도 함께 정리해 줍니다. 교사가 이해할 수 있는 평이한 말로 일정의 근거도 설명합니다.",
+        "summary_ko": "교사가 학생의 현재 기억 상태를 바탕으로 특정 지식 항목의 복습 일정을 짜 줍니다. 잊을 위험이 큰 항목을 먼저 짧은 간격으로 다시 떠올리게 하고, 잘 기억하는 항목은 간격을 점점 늘리는 방식입니다. 각 복습 시점마다 어떤 형식으로 무엇을 다룰지와 그 이유를 쉬운 말로 설명하며, 일정 실행은 교사가 직접 하거나 별도 도구에 맡기는 구조입니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -13351,11 +13351,10 @@
           "use_cases": [
             "복습 일정 설계",
             "간격 반복 학습",
-            "학습 기억 유지",
             "교사 수업 계획"
           ]
         },
-        "use_when": "시험 전까지 학생들이 배운 내용을 오래 기억하도록 복습 간격을 짜야 할 때"
+        "use_when": "중간고사나 기말고사 전까지 학생들이 배운 개념을 오래 기억하도록 복습 계획을 짜야 할 때"
       }
     },
     "garrettjsmith/localseoskills:skills/ahrefs-tool/SKILL.md": {
@@ -14760,17 +14759,17 @@
     "google-labs-code/stitch-skills:plugins/stitch-build/skills/react-components/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "68f62d23fd12f29d938c4a22e2d68acbe6a01eda",
+      "skill_md_hash": "a9dd7af45455e0bf654aaaa3059a322f739fef5c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Stitch MCP 서버 접근이 필요하며 STITCH_API_KEY를 설정하는 경로가 있지만 한쪽 경로만 쓰는 것은 아니므로 계정 필수 여부는 명확하지 않습니다.",
+        "account_evidence": "Stitch MCP 연결이 필요하며 Stitch API 키를 사용할 수 있습니다.",
         "category": "development",
-        "code_evidence": "Run `npm run validate <file_path>` for **EVERY** `.tsx` file in `src/components/` and `src/pages/` to report component validity.",
-        "network_evidence": "Call `[prefix]:get_screen` with `{\"name\": \"projects/{projectId}/screens/{screenId}\"}` for **EVERY** screen in the project to retrieve the design JSON with file resource names",
-        "requires_external_account": false,
+        "code_evidence": "npm run validate <file_path>",
+        "network_evidence": "[prefix]:file_get on /mcp/v2",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Stitch로 만든 디자인을 Vite와 React 컴포넌트 구조로 바꾸고, 이미 만든 React 컴포넌트를 최신 Stitch 디자인에 맞게 갱신합니다. 화면별 HTML과 스크린샷을 내려받아 Tailwind 테마 토큰을 추출하고, 카드·배지 같은 UI를 독립 컴포넌트와 데이터 파일로 나눠 정리합니다. 페이지 사이 링크는 React Router로 연결하며, 검증 스크립트 실행과 개발 서버 확인은 사용자 승인을 받은 뒤 진행합니다.",
+        "summary_ko": "Stitch 디자인 프로젝트를 가져와 Vite와 React 컴포넌트로 바꿔 줍니다. 디자인의 색상과 글꼴 같은 스타일 토큰을 프로젝트 설정에 맞춰 옮기고, 카드나 내비게이션 같은 UI를 독립된 컴포넌트와 데이터 파일로 나눕니다. 이미 만든 React 컴포넌트를 최신 Stitch 디자인에 맞춰 갱신하는 데에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14778,13 +14777,12 @@
             "designer"
           ],
           "use_cases": [
-            "Stitch 디자인을 React 컴포넌트로 변환",
-            "React 컴포넌트 디자인 동기화",
-            "Tailwind 테마 토큰 추출",
-            "React Router 페이지 연결"
+            "Stitch 디자인을 React 변환",
+            "React 컴포넌트 동기화",
+            "디자인 토큰 적용"
           ]
         },
-        "use_when": "Stitch 프로젝트의 여러 화면을 React 앱 구조로 옮기거나, 디자인이 바뀐 뒤 기존 React 컴포넌트를 맞춰야 할 때"
+        "use_when": "Stitch에서 만든 화면을 유지보수 가능한 React 컴포넌트 구조로 옮겨야 할 때"
       }
     },
     "google/skills:skills/ads/data-manager-api-event-ingestion/SKILL.md": {
@@ -36168,35 +36166,6 @@
         "use_when": "Bevy로 만든 3D 게임에서 기둥과 바닥 같은 블록을 배치하고 조명과 안개를 맞춰 레벨 뼈대를 짜야 할 때"
       }
     },
-    "thegoat395/codex-skills:skills/accessibility-performance-polish/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "da75e1f03f8a43c51d1428dc59f11641122f91c8",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Apply only the requested surface; review-only work reports findings, while authorized changes continue through implementation and relevant verification.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "웹사이트의 접근성과 성능을 마무리 단계에서 다듬는 스킬입니다. 고품격 사이트가 누구나 읽고 쓸 수 있고, 빠르며, 안정적으로 동작하도록 세부 항목을 점검하고 수정합니다. 요청된 화면 범위 안에서만 작업하며, 검토만 요청된 경우에는 발견한 문제를 보고합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "designer"
-          ],
-          "use_cases": [
-            "웹 접근성 개선",
-            "웹 성능 최적화",
-            "출시 전 UI 점검"
-          ]
-        },
-        "use_when": "완성된 웹 화면의 읽기 편의성, 키보드 조작, 로딩 속도 같은 세부 항목을 출시 전에 다듬어야 할 때"
-      }
-    },
     "thehotwireclub/hotwire_club-skills:skills/hwc-forms-validation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39998,31 +39967,31 @@
     "xikhar/pixelcore:skills/pixelcore/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ade5cf80fdbc4558cb436016d1cc197d12dea9d0",
+      "skill_md_hash": "5c18d5cf43e8949678b116e92de43bd0e451a3e5",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "node $S/scripts/round.mjs --start --budget 45                # the clock, before anything else (min)",
-        "network_evidence": null,
+        "category": "development",
+        "code_evidence": "node $S/scripts/round.mjs --start --budget 45 --kind still",
+        "network_evidence": "node $S/scripts/refkit.mjs plan ref/input.png --size 480x270 --out plan.json --sheet shots/plan.png",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "말, 사진, 그림, 스케치 등 어떤 입력에서든 조명과 층이 살아 있는 픽셀 아트 장면, 게임 화면, 애니메이션 캐릭터, 반복 루프를 만드는 방법을 안내합니다. 장면을 평면, 형태, 재질, 빛, 움직임으로 나누어 계획을 세운 뒤 큰 형태와 빛부터 단계적으로 그리고 확인하며 다듬습니다. 최종 결과는 크기와 비율에 맞춰 출력되며, 같은 설정이면 같은 결과가 나오도록 구성됩니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "픽셀아트 장면, 게임 화면, 루프 애니메이션, 포스터, UI 화면을 조명과 깊이 층을 살려 만들어 주는 스킬입니다. 원하는 결과물 종류에 맞는 시작 페이지를 골라 장면을 구성하고, 참고 이미지가 있으면 그것을 계획으로 바꿔 줍니다. 에이전트는 계획, 미리보기 캡처, 조명 점검을 반복하며 화면을 다듬고, 마지막에는 시간 예산에 맞춰 결과물과 작업 메모를 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "픽셀 아트 장면",
-            "2D 게임 화면",
+            "픽셀아트 제작",
+            "2D 조명 효과",
             "픽셀 애니메이션",
-            "UI 메뉴 디자인"
+            "게임 배경 제작"
           ]
         },
-        "use_when": "레트로 16비트 풍 2D 게임 장면이나 픽셀 애니메이션 루프를 처음부터 조명 있게 만들어야 할 때"
+        "use_when": "레트로 16비트 풍 장면이나 횡스크롤 게임의 배경을 조명과 패럴랙스가 있게 만들어야 할 때"
       }
     },
     "ximilalaxiang/delive:skills/delive-transcript-analyzer/SKILL.md": {
@@ -41079,17 +41048,17 @@
     "zichenwang114514/chemdraw-skill:skill/chemdraw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "233f3906a4d494e6726bfea4e0bb19b674a34ad5",
+      "skill_md_hash": "8c498c75f2a5358577f784a856aba73c242bd472",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "other",
         "code_evidence": "cdx.py draw --name aspirin out.cdxml --render # molecule (no JSON)",
-        "network_evidence": "cdx.py decimer IMAGE",
+        "network_evidence": "cdx.py resolve aspirin Cs2CO3 --offline    # names/CAS -> SMILES",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "cdxml-toolkit으로 화학 구조식과 반응식을 편집 가능한 ChemDraw 파일로 그려 줍니다. 물질 이름이나 SMILES에서 구조를 만들고, 기존 CDXML·CDX·MOL 파일을 읽어 확인하며, 이미지 속 구조를 CDXML로 옮기는 작업까지 다룹니다. 결과물은 PNG로 확인한 뒤 구조, 입체화학, 렌더링을 나눠서 검증 결과를 보고합니다.",
+        "subcategory": "misc",
+        "summary_ko": "ChemDraw에서 편집 가능한 CDXML 파일로 화학 구조식과 반응식을 그리고, 이름이나 SMILES에서 구조를 만들며, 기존 CDXML/CDX/MOL/SDF 파일과 Office 문서 속 화학 그림을 읽고 점검하는 스킬입니다. 실제 ChemDraw가 설치된 환경에서 렌더링 결과를 PNG로 확인하도록 안내하며, 분자 식량, 분자량, 질량 같은 보고서 값도 함께 정리합니다. 이미지에서 구조를 복원하는 작업이나 Markush 구조도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41099,11 +41068,12 @@
           "use_cases": [
             "화학 구조식 그리기",
             "반응식 작성",
-            "CDXML 파일 변환",
-            "ChemDraw 파일 검사"
+            "CDXML 파일 편집",
+            "화학 그림 점검",
+            "Office 문서 화학 그림"
           ]
         },
-        "use_when": "이름이나 SMILES로 받은 반응식을 ChemDraw에서 고칠 수 있는 파일로 그려야 할 때"
+        "use_when": "시험지나 논문에 들어갈 반응식을 ChemDraw 파일로 그려야 하는데 화합물 이름만 있을 때"
       }
     },
     "zjunlp/skillnet:experiments/src/skills/alfworld/alfworld-device-operator/SKILL.md": {

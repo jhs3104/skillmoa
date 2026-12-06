@@ -14121,17 +14121,17 @@
     "google-labs-code/stitch-skills:plugins/stitch-build/skills/react-native/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6ecbb10c324208f5973e081b82a4e04a7d9b1ba0",
+      "skill_md_hash": "f2c814b31a250bfab723d2d7ff922c8575a7148e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Stitch MCP",
-        "category": "design",
+        "account_evidence": "STITCH_API_KEY=... bash scripts/fetch-stitch.sh",
+        "category": "development",
         "code_evidence": "npm run validate <file_path>",
-        "network_evidence": "Call `[prefix]:get_screen` with `{\"name\": \"projects/{projectId}/screens/{screenId}\"}` for **EVERY screen** in the project",
+        "network_evidence": "Call `[prefix]:file_get` with `{\"project_id\": \"<projectId>\", \"paths\": [\"<node1.sourceUri>\", ...]}` (1–50 files per batch)",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "Stitch로 만든 HTML 디자인을 React Native 컴포넌트 코드로 바꾸고, 이미 만든 네이티브 컴포넌트도 최신 디자인에 맞게 갱신해 줍니다. 디자인의 색상과 글꼴을 테마 파일로 옮기고, 화면을 원자 단위 컴포넌트와 데이터 파일로 나누어 StyleSheet 기반 코드로 정리합니다. 컴포넌트마다 Props 타입과 접근성 속성을 갖추도록 안내합니다.",
+        "subcategory": "mobile",
+        "summary_ko": "Stitch로 만든 HTML 디자인을 React Native 컴포넌트 코드로 옮기고, 이미 만든 네이티브 컴포넌트도 최신 디자인에 맞춰 갱신합니다. 디자인의 색과 글꼴을 테마 파일로 정리하고, 화면을 원자·분자·유기체 단위로 나누며, StyleSheet 기반의 스타일과 Props 인터페이스를 갖춘 코드를 만듭니다. 검증 스크립트와 타입 검사는 사용자 허락을 받은 뒤에 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14139,12 +14139,12 @@
             "designer"
           ],
           "use_cases": [
-            "HTML 디자인 변환",
-            "React Native 화면 개발",
-            "디자인 토큰 동기화"
+            "디자인을 React Native 코드로 변환",
+            "네이티브 컴포넌트 디자인 동기화",
+            "테마 토큰 추출"
           ]
         },
-        "use_when": "Stitch에서 만든 웹 화면 디자인을 iOS·Android 앱 화면 코드로 옮기거나 기존 앱 화면을 최신 디자인에 맞춰야 할 때"
+        "use_when": "Stitch에서 만든 웹 화면 디자인을 모바일 앱의 React Native 화면 코드로 옮겨야 할 때"
       }
     },
     "google/agents-cli:skills/google-agents-cli-publish/SKILL.md": {
@@ -14678,17 +14678,17 @@
     "hamsanders/soundbox:server/skills/soundbox-sfx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f8094999140d1ae1b8be010ff67d310cd88ca394",
+      "skill_md_hash": "2fe6c1609d408454b61e0ebf609bec8b263288f2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "audio",
-        "code_evidence": "uv run soundbox",
-        "network_evidence": "description: Generate sound effects, foley and ambience locally through the Mirli (formerly Soundbox) MCP server (soundbox.generate / list_sounds / list_models). Use whenever the user wants a sound ef",
+        "code_evidence": "Generate sound effects, foley and ambience locally through the Mirli (formerly Soundbox) MCP server",
+        "network_evidence": "Generate sound effects, foley and ambience locally through the Mirli (formerly Soundbox) MCP server",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "sound",
-        "summary_ko": "로컬 Mirli 서버를 통해 효과음, 폴리 사운드, 앰비언스 배경음을 만들어 WAV 파일로 저장해 줍니다. 먼저 기존 라이브러리에서 맞는 소리를 찾고, 없으면 상황에 맞게 프롬프트를 짜서 생성한 뒤 절대 경로와 길이를 정리해 전달합니다. 게임이나 UI에 넣을 짧은 소리, 여러 변형이 필요한 소리에 쓰기 좋습니다. 말소리는 이 스킬이 아니라 음성 관련 스킬을 씁니다.",
+        "summary_ko": "Mirli 서버를 통해 로컬에서 효과음, 폴리 사운드, 환경음을 생성하는 스킬입니다. 기존 라이브러리에서 먼저 찾아보고, 없으면 물체와 동작, 공간을 묘사한 프롬프트로 WAV 파일을 만들어 절대 경로와 함께 돌려줍니다. 이벤트 길이에 맞춘 길이 설정과 여러 변형 생성, 결과가 어긋날 때 프롬프트를 다듬는 방법도 안내합니다. 말이 들어가는 음성은 다루지 않고 음성 도구 스킬로 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14697,12 +14697,12 @@
           ],
           "use_cases": [
             "효과음 생성",
+            "게임 사운드",
             "UI 사운드",
-            "게임 SFX",
-            "앰비언스 배경음"
+            "환경음 제작"
           ]
         },
-        "use_when": "게임이나 앱 UI에 넣을 문 닫히는 소리, 클릭음, 충돌음 같은 효과음이 필요할 때"
+        "use_when": "게임이나 UI에 넣을 충돌음, 클릭음, 휙 하는 효과음을 여러 개 만들어 프로젝트 파일로 써야 할 때"
       }
     },
     "hamzaabduljabbar/construction-drawing-analyzer:SKILL.md": {
@@ -34657,34 +34657,33 @@
         "use_when": "Bevy로 만든 2D 게임에서 캐릭터 스프라이트에 걷기나 대기 같은 프레임 애니메이션을 넣어야 할 때"
       }
     },
-    "thegoat395/codex-skills:skills/agent-memory-provenance/SKILL.md": {
+    "thegoat395/agent-skills:skills/animation-jank-qa/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a056d6a6dd917ddf30a4f9c72bf09c9d54eb0965",
+      "skill_md_hash": "cde05c0dee9aaccea716a1d8a53a6cfce9762641",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
+        "category": "testing",
+        "code_evidence": "Run the narrowest meaningful trace or rendered check for the symptom; inspect frame timing, long tasks, forced layout, paint/compositing, asset decode, observers, timers, and RAF loops as applicable.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "에이전트가 쓰는 메모리를 실행 상태, 대화 기록, 근거 저장소, 결정, 검색 색인으로 나누어 설계하도록 돕습니다. 각 기록에 출처, 수집 시점, 열람 권한, 보존 기간, 삭제 경로를 정하고, 고객이나 테넌트별로 자료가 섞이지 않도록 검색을 거르는 방법을 정리합니다. 설계 후에는 교차 세션 회상, 출처 인용, 민감 기록 제외, 테넌트 격리 같은 동작을 시험하는 절차를 함께 따릅니다.",
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "애니메이션이 끊기거나 버벅이는 증상을 실제 재현 경로에서 확인하고, 메인 스레드 작업, 레이아웃과 페인트, 에셋 로딩, 스크롤 연동, 중복 애니메이션, 정리되지 않은 리소스 중 원인을 좁혀 줍니다. 범위 안의 문제는 고치고 그렇지 않으면 근거와 남은 위험을 기록합니다. 마지막에 수정 후 원래 증상을 다시 확인하고 실행한 명령, 확인한 화면, 수정한 파일, 확인하지 못한 항목을 정리해 전달합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "designer"
           ],
           "use_cases": [
-            "에이전트 메모리 설계",
-            "출처 추적",
-            "테넌트 격리",
-            "보존 정책 설계"
+            "애니메이션 끊김 진단",
+            "렌더링 성능 점검",
+            "프레임 드롭 원인 분석"
           ]
         },
-        "use_when": "여러 고객의 자료를 다루는 에이전트에 장기 메모리와 출처 추적을 붙여야 할 때"
+        "use_when": "웹 화면의 특정 페이지나 동작에서 애니메이션이 끊기는 현상의 원인을 찾고 재확인해야 할 때"
       }
     },
     "thegreatgildo/nerv-ui:SKILL.md": {

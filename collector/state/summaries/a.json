@@ -4185,17 +4185,17 @@
     "backnotprop/plannotator:apps/skills/core/plannotator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f8478b5f6dc1c1268b20cca852db6580b6765faf",
+      "skill_md_hash": "ea1a46ec4eba341a3e5b467624db383c243b4568",
       "summary": {
         "accesses_network": true,
         "account_evidence": "PR review (`plannotator review https://github.com/owner/repo/pull/123`, GitLab MR, Bitbucket Cloud and Forgejo / Gitea PR URLs too) needs an authenticated `gh` or `glab` CLI;",
         "category": "ai-agents",
-        "code_evidence": "plannotator annotate <file> --gate --json",
-        "network_evidence": "plannotator review <PR_URL>",
+        "code_evidence": "`plannotator review` ",
+        "network_evidence": "Review a GitHub PR, GitLab MR or Bitbucket Cloud PR | `plannotator review <PR_URL>` |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Plannotator는 계획서, 코드 변경, 문서, 웹 페이지, 실행 중인 로컬 앱을 브라우저의 주석 화면에 띄워 사람이 표시한 피드백을 에이전트에게 돌려주는 도구입니다. 사용자는 파일이나 PR 등을 검토하고 승인 또는 수정 의견을 남기며, 에이전트는 그 결과를 받아 다음 작업에 반영합니다. 지난 계획 결정 기록을 살펴보거나 가이드 리뷰를 내보내는 기능도 포함됩니다.",
+        "summary_ko": "플랜노테이터(Plannotator)는 계획서, 코드 변경, 문서, 웹 페이지를 브라우저의 주석 화면에 열어 사람이 직접 표시한 피드백을 에이전트에게 돌려주는 도구입니다. 계획 승인, 코드 리뷰, 파일과 URL 주석, 마지막 답변 주석, 가이드 리뷰 내보내기와 공유, 지난 계획 결정 보기 등 여러 방식을 다룹니다. 이 스킬은 상황에 맞는 명령과 옵션을 고르는 참조 자료로, 어떤 명령을 어떻게 실행할지 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4209,7 +4209,7 @@
             "에이전트 결과 검토"
           ]
         },
-        "use_when": "에이전트가 만든 계획서나 문서를 승인 전에 브라우저에서 표시하며 검토하고 싶을 때"
+        "use_when": "계획서나 코드 변경을 사람이 검토하고 피드백이나 승인을 받아야 할 때"
       }
     },
     "bacoco/bmad-skills:.claude/skills/bmad-discovery-research/SKILL.md": {
@@ -13888,31 +13888,31 @@
     "google-labs-code/stitch-skills:plugins/stitch-build/skills/react-vite-dashboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "486fcf5d7a9dcabffcd8715a77ca33b83acb0183",
+      "skill_md_hash": "b04a44c3dab21a4d63aa0837d382899b8a68233f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "- Stitch MCP configured ([setup guide](https://stitch.withgoogle.com/docs/mcp/setup/))",
         "category": "development",
-        "code_evidence": "Run the design.md linter locally before shipping UI:",
-        "network_evidence": "call `[prefix]:download_file` with `htmlCode.name` (and `screenshot.name` when present, base64-decoding `image`) to persist HTML/PNG under `.stitch/designs/{screen}.html` and `.png`.",
+        "code_evidence": "npx @google/design.md lint DESIGN.md",
+        "network_evidence": "call `[prefix]:canvas_list` (`{\"project_id\": \"<projectId>\"}`) or `[prefix]:canvas_show` to get each node's `sourceUri`",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Stitch에서 만든 화면 디자인을 React 18과 Vite 기반의 TypeScript 대시보드 프로젝트로 옮겨 줍니다. 화면의 HTML과 스크린샷을 내려받아 컴포넌트, 페이지, 훅으로 나누고, DESIGN.md의 색상과 글꼴 토큰을 CSS 변수로 연결합니다. 데이터 조회에는 TanStack Query를 쓰며, 온체인 데이터를 읽는 지갑 연동 구조도 함께 만들 수 있습니다.",
+        "summary_ko": "Stitch에서 만든 화면 디자인을 React와 Vite 기반의 데이터 중심 대시보드 코드로 바꿔 줍니다. DESIGN.md의 색상, 글꼴, 간격 토큰을 CSS 변수로 옮기고, TanStack Query로 데이터를 불러오는 구조를 잡아 줍니다. 표는 시맨틱 table로, 입력 폼은 label과 연결해 접근성을 고려합니다. 온체인 데이터를 읽는 화면이 필요하면 viem이나 ethers 기반의 읽기 전용 호출 패턴도 함께 다룹니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "designer"
           ],
           "use_cases": [
-            "React 대시보드 구현",
+            "대시보드 구현",
             "Stitch 디자인 변환",
-            "디자인 토큰 적용",
-            "TanStack Query 데이터 연동"
+            "React 컴포넌트 생성",
+            "블록체인 데이터 조회 화면"
           ]
         },
-        "use_when": "Stitch로 디자인한 데이터 대시보드를 실제 React + Vite 프로젝트로 구현해야 할 때"
+        "use_when": "Stitch로 만든 대시보드 화면을 실제 React 프로젝트 코드로 옮겨야 할 때"
       }
     },
     "google/elephant-goldfish-model:openai/skills/egm-in-chat/SKILL.md": {
@@ -18963,17 +18963,17 @@
     "kortix-ai/companyos:.agents/skills/billing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7208ce1853a060cbea40c479f346c99a25919494",
+      "skill_md_hash": "729aa3efc83deabc8a1ee217222d5f1b8f45d2b2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "other",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "Kortix 플랫폼의 요금제, 크레딧과 지갑, 컴퓨트·모델 가격, 체험판, 엔터프라이즈 계약, 권한 예외와 결제 관리 권한을 다루는 작업 기준서입니다. 결제 코드나 관리자 결제 라우트, 요금 안내 화면을 바꾸기 전에 읽으면 요금제 정책과 코드를 함께 맞춰 고칠 수 있습니다. 요금 항목이 어디서 정해지고 어떤 경로로만 바뀌는지 정리해 줍니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "Kortix 플랫폼의 요금제(Free, Credits, Enterprise), 크레딧과 지갑, 컴퓨트·모델 요금, 체험 기간, 기업 계약, 권한 예외와 청구 관리 권한을 다루는 스킬입니다. billing 코드, 관리자 계정 청구 경로, 웹 요금 화면을 바꾸기 전에 요금제 명세를 읽고 코드와 명세를 함께 고치는 순서를 안내합니다. 요금이나 상태를 바꿀 때 지켜야 할 규칙과 각 기능이 들어 있는 파일 위치도 함께 정리해 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -18981,13 +18981,13 @@
             "product"
           ],
           "use_cases": [
-            "결제 로직 수정",
-            "요금제 정책 관리",
-            "크레딧 가격 변경",
-            "엔터프라이즈 계약 처리"
+            "요금제 코드 수정",
+            "크레딧 가격 관리",
+            "기업 계약 처리",
+            "청구 권한 설정"
           ]
         },
-        "use_when": "Kortix 요금제 로직이나 크레딧 가격, 엔터프라이즈 계약 처리 코드를 수정해야 할 때"
+        "use_when": "Kortix 요금제, 크레딧 가격, 기업 계약 관련 청구 코드를 수정하거나 요금 화면 문구를 바꿔야 할 때"
       }
     },
     "kortix-ai/companyos:.agents/skills/contributing/SKILL.md": {
@@ -23062,7 +23062,7 @@
     "morluto/rea:.agents/skills/reverse-engineer-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3aa007afd37d2c896743106b9eebb339ce85b103",
+      "skill_md_hash": "c53c906f9e15f797d5c2ecd3bb895b0c20a0bd32",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -23072,7 +23072,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "REA로 배포된 네이티브 바이너리, 패키지, 펌웨어, Electron·자바스크립트 앱을 분석해 각 기능이 어떻게 구현되었는지 근거와 함께 설명합니다. 두 버전의 차이를 비교하거나 디컴파일 결과를 바탕으로 재구현 방향을 잡는 데도 쓸 수 있습니다. 답변에는 확인된 사실, 추론, 미확인 항목이 구분되어 담깁니다.",
+        "summary_ko": "REA 도구로 배포된 네이티브 바이너리, 패키지, JavaScript·Electron 앱, 펌웨어, 브라우저 대상의 기능 동작을 역분석해 정리합니다. 버전 간 차이를 비교하고 디컴파일 결과를 근거와 함께 제시하며, 필요하면 웹 앱의 에이전트 환경을 만드는 작업도 돕습니다. 관찰된 사실, 추론, 확인되지 않은 부분을 구분해 보고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -23080,13 +23080,14 @@
             "researcher"
           ],
           "use_cases": [
-            "바이너리 분석",
-            "디컴파일",
+            "바이너리 역분석",
+            "앱 기능 분석",
             "버전 비교",
-            "앱 기능 분석"
+            "디컴파일",
+            "웹 앱 환경 구축"
           ]
         },
-        "use_when": "배포된 앱의 바이너리나 패키지가 실제로 어떤 기능을 하는지 확인하거나 두 버전의 차이를 비교해야 할 때"
+        "use_when": "배포된 앱 바이너리에서 특정 기능이 실제로 어떻게 동작하는지 근거와 함께 확인해야 할 때"
       }
     },
     "motiful/product-shots:skills/product-shots-main-image/SKILL.md": {
@@ -30361,29 +30362,32 @@
     "senpi-ai/senpi-skills:senpi-improve-trades/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "89cf8cd5b6eb95166ace5edebbafe6afd1725576",
+      "skill_md_hash": "8e518a0823da5a84a2d5d234f64d4dec951a6992",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Requires a USER-scoped Senpi token.",
-        "category": "productivity",
+        "category": "research",
         "code_evidence": "python3 scripts/review.py timing       # 1. fetch closed trades + prices → trades[] + timing_summary (FAST slice, narrate first)",
-        "network_evidence": "Closed strategies are recovered ON-CHAIN — the engine handles the trap for you.",
+        "network_evidence": "python3 scripts/review.py timing       # 1. fetch closed trades + prices → trades[] + timing_summary (FAST slice, narrate first)",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "learning",
-        "summary_ko": "Senpi에서 실행한 거래를 되돌아보고 개선점을 짚어 줍니다. 닫힌 거래의 청산 시점과 이익 반납, 놓친 신호와 수수료를 포지션 전체 손익 기준으로 정리하며, 전략 설정 단위의 개선 방향을 제시합니다. 실제 개선 작업은 사용자가 깊이를 고른 뒤에만 진행합니다.",
+        "subcategory": "market-research",
+        "summary_ko": "Senpi 전략과 직접 거래하는 지갑의 닫힌 거래를 되짚어 보고, 전체 손익과 시장 대비 놓친 움직임, 청산 방식을 정리해 줍니다. 결과는 개별 거래보다 전체 흐름을 먼저 보여 주고, 개선이 필요하면 전략 설정 단위로 제안합니다. 실제 수정은 사용자가 고른 깊이에 따라서만 진행됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
+            "researcher",
             "general"
           ],
           "use_cases": [
             "거래 복기",
-            "청산 타이밍 분석",
-            "전략 개선 점검"
+            "청산 시점 점검",
+            "시장 대비 성과 비교",
+            "전략 개선 제안"
           ]
         },
-        "use_when": "Senpi 전략으로 닫은 거래가 너무 일찍 나왔는지 늦었는지 궁금하고, 지난 N건을 복기하고 싶을 때"
+        "use_when": "최근 청산한 거래들이 너무 일찍 또는 늦게 닫혔는지 확인하고 전략 설정을 어디서 손볼지 고민될 때"
       }
     },
     "sequenzia/agent-alchemy:claude/claude-tools/skills/claude-code-teams/SKILL.md": {
@@ -32810,31 +32814,31 @@
     "sugarforever/boring-video-studio:skills/boring-video/record-narration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0b12b874a390b4b232842d8803e673e7ec054346",
+      "skill_md_hash": "6f152961c2910eff213c358e38cf995e3e97c75b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "audio",
         "code_evidence": "python3 scripts/recorder.py --script /absolute/path/NARRATION.md \\",
-        "network_evidence": "Tell the user that first use may download model weights; audio processing and transcription run locally.",
+        "network_evidence": "Tell the user that first use may download model weights; audio processing runs locally, and so does transcription unless the user chose a Provider for it in the app.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "speech",
-        "summary_ko": "웹캠으로 스크립트를 보며 내레이션을 녹음하고, 녹음된 음성을 기준으로 정리한 시간 맞춤 자막을 만들어 줍니다. 녹음 파일은 노이즈 제거와 음량 맞춤을 거친 뒤 음성 인식으로 텍스트를 얻고, 스크립트와 대조해 인식 오류를 고칩니다. 여러 번 녹음한 테이크 중 버려진 재시도는 정리하되 원래 테이크는 보존합니다. 최종 WAV, SRT 자막, 전사 파일, 검토 기록을 함께 전달하며 카메라 영상을 동기화해 내보낼 수도 있습니다.",
+        "summary_ko": "웹캠 화면에서 대본을 보며 사람 목소리로 나레이션을 녹음하고, 녹음본을 정리해 시간이 맞는 자막과 최종 음성 파일을 만들어 줍니다. 녹음 중 잘못된 시도는 정리하고 자연스러운 말투와 속도는 살립니다. 처리 결과는 사용자가 검토하고 승인한 뒤에 다음 작업으로 넘어갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "내레이션 녹음",
-            "자막 만들기",
-            "음성 전사",
-            "영상 음성 정리"
+            "나레이션 녹음",
+            "자막 생성",
+            "녹음본 정리",
+            "음성 편집"
           ]
         },
-        "use_when": "스크립트를 보며 직접 녹음한 내레이션에 맞춰 자막과 음성 파일을 정리해야 할 때"
+        "use_when": "대본을 보면서 직접 녹음한 나레이션을 자막과 함께 깔끔한 음성 파일로 정리해야 할 때"
       }
     },
     "superagents-lab/xcode27-skills:audit-xcode-security-settings/SKILL.md": {
@@ -34087,66 +34091,6 @@
           ]
         },
         "use_when": "리뷰 코멘트와 CI 실패가 남아 있는 PR을 머지 가능한 상태까지 끝까지 지켜봐야 할 때"
-      }
-    },
-    "thegoat395/codex-skills:skills/animation-easing-language/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "678548c10a127a037f62c4102a8952db2c09e9b1",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "ui-ux",
-        "summary_ko": "웹 화면에서 움직임의 지속 시간, 지연, 이징 곡선을 정해 여러 애니메이션이 같은 리듬으로 이어지도록 돕습니다. 요소마다 제각각 움직이지 않도록 전환의 속도와 간격에 일관된 규칙을 세울 수 있습니다. 작업 전에 참고 가이드를 확인하고 기존 화면에서 이미 정해진 결정을 따르도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "UI 애니메이션 타이밍",
-            "이징 곡선 정의",
-            "모션 리듬 설계"
-          ]
-        },
-        "use_when": "여러 화면 요소의 전환 속도와 간격이 제각각이라 움직임에 통일된 리듬을 주어야 할 때"
-      }
-    },
-    "thegoat395/codex-skills:skills/brand-voice-to-ui-copy/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "aa82c7dd00fb897811fbcb46101166047bbb8c5d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "editing",
-        "summary_ko": "브랜드의 말투를 화면 안의 짧은 문구에 맞게 옮겨 주는 스킬입니다. 제목, 버튼, 라벨, 메타데이터 문구를 실제 제품 사실과 사용자 작업에 근거해 다시 쓰고, 모호하거나 과장된 표현은 구체적인 말로 바꾸거나 뺍니다. 문구를 실제 화면에 반영하는 경우에는 데스크톱과 모바일에서 줄바꿈과 가독성도 확인합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "writer",
-            "designer",
-            "marketer"
-          ],
-          "use_cases": [
-            "UI 문구 작성",
-            "버튼 문구 다듬기",
-            "브랜드 톤 맞추기",
-            "메타데이터 작성"
-          ]
-        },
-        "use_when": "브랜드 톤은 살리면서도 버튼과 안내 문구가 사용자에게 명확하게 읽혀야 할 때"
       }
     },
     "theguysudo/enzo:skills-bundled/architecture-designer/SKILL.md": {

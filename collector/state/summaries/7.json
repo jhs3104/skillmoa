@@ -6888,30 +6888,31 @@
     "chrisbanes/skills:skills/deliver-issue/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e1982f3766c23683c75197db64899e8b2eeb354f",
+      "skill_md_hash": "944b18c92f0e94824774dab7dfb56645bbfd0b6c",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Requires a supported tracker/code-host binding and the installed implement-with-subagents skill for implementation and repair.",
-        "category": "development",
-        "code_evidence": "Name `implement-with-subagents` as the executor",
-        "network_evidence": "Name `shepherd` for CI, PR feedback and the verified repair push.",
+        "category": "productivity",
+        "code_evidence": "Use `implement-with-subagents` as the executor for each approved outcome.",
+        "network_evidence": "Requires a supported tracker/code-host binding and the installed implement-with-subagents skill for implementation and repair.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "이슈 트래커에 등록된 작업을 명확화, 계획, 구현, 검토를 거쳐 PR까지 끝까지 진행하도록 돕는 스킬입니다. 하위 이슈를 포함한 이슈 트리의 범위와 의존 관계를 확인한 뒤, 구현은 implement-with-subagents에 맡기고 CI와 PR 피드백은 shepherd가 처리합니다. 병합과 종료 권한이 확인될 때까지 작업은 대기 상태로 남습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "트래커에 등록된 이슈와 하위 이슈를 명확화, 계획, 구현, 검토를 거쳐 전달까지 한 흐름으로 이끄는 스킬입니다. 구현은 구현 전용 서브에이전트에 맡기고, 각 변경 후보는 독립 검토와 최신 커밋 기준 확인을 거친 뒤 올립니다. 실패한 CI나 PR 피드백은 수정과 재검토로 다루며, 병합과 종료는 명시적 승인이 있을 때만 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "이슈 구현",
-            "PR 작성",
-            "코드 리뷰",
-            "이슈 트리 전달"
+            "이슈 전달",
+            "구현 계획 관리",
+            "PR 검토와 병합 관리",
+            "하위 이슈 조율"
           ]
         },
-        "use_when": "승인된 트래커 이슈와 그 하위 이슈를 명시적으로 구현하고 검토까지 끝내야 할 때"
+        "use_when": "승인된 트래커 이슈와 그 하위 이슈를 계획 검토부터 PR 병합 직전까지 한 번에 끝내야 할 때"
       }
     },
     "chrisryugj/kordoc:plugins/chatgpt/kordoc/skills/kordoc/SKILL.md": {
@@ -14333,30 +14334,30 @@
     "github/gh-aw:.github/skills/agentic-workflows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "90880b1a61c93ff8312a9fff093621d8ae0bda1c",
+      "skill_md_hash": "5146e6a58043ad3d8a9f3bf26aadebed8513f423",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "If GitHub API, `gh api`, or GitHub MCP downloads return HTTP 403 (including a token SAML-authorized for a different organization), do not retry with the same token. Fetch the public file without authe",
-        "network_evidence": "curl --fail --silent --show-error --location 'https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/create-agentic-workflow.md'",
+        "code_evidence": "human-validated, prefer `gh aw run` over `gh workflow run`. Bash is enabled by",
+        "network_evidence": "`https://raw.githubusercontent.com/github/gh-aw/main/.github/aw/debug-bootstrap.md`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "gh-aw 저장소의 에이전틱 워크플로를 설계, 생성, 수정, 업그레이드하거나 디버깅할 때 요청 종류에 맞는 가이드 문서를 찾아 연결해 주는 라우터입니다. 실행 실패 분석, 모델 설정 오류, 워크플로 정리, 로컬에서 진행하는 SDLC 이슈 준비 등 여러 경로 중 하나를 골라 그 절차를 따르도록 안내합니다. 필요한 문서만 읽으며, 경로가 불분명하면 먼저 질문합니다.",
+        "summary_ko": "gh-aw(GitHub Agentic Workflows) 워크플로를 설계, 생성, 수정, 진단, 업그레이드할 때 요청 내용에 맞는 안내 문서를 골라 따라가도록 돕는 라우터입니다. 실패한 실행 기록을 원인별로 묶어 범위를 좁히고, 워크플로 파일은 요청이 있을 때만 만들거나 고치도록 순서를 잡아 줍니다. 로컬에서 진행하는 SDLC 이슈 처리 경로도 함께 안내합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전틱 워크플로 생성",
+            "에이전트 워크플로 설계",
             "워크플로 디버깅",
             "워크플로 업그레이드",
-            "에이전트 설정 관리"
+            "워크플로 수정"
           ]
         },
-        "use_when": "gh-aw 워크플로가 실패해 원인을 찾거나 새 워크플로를 설계해야 할 때"
+        "use_when": "GitHub Actions에서 도는 AI 에이전트 워크플로가 반복해서 실패해 원인을 찾거나 새 워크플로를 설계해야 할 때"
       }
     },
     "github/lever:skills/brief/SKILL.md": {
@@ -14772,17 +14773,17 @@
     "google-labs-code/stitch-skills:plugins/stitch-design/skills/manage-design-system/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8cf366dab32e4e54c29970b29111c10ce6338606",
+      "skill_md_hash": "70036d056935298a2f8741467f0eb8cbaef86d00",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use `list_projects` to find the target `projectId`.",
+        "account_evidence": "Manage design systems in Stitch using MCP tools.",
         "category": "design",
-        "code_evidence": "python3 <UPLOAD_TO_STITCH_SKILL_DIR>/scripts/upload_to_stitch.py \\",
-        "network_evidence": "Call the `download_file` MCP tool with `name` set to",
+        "code_evidence": "`curl`.",
+        "network_evidence": "Call `project_list` to find the target `project_id`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "Stitch 프로젝트에 디자인 시스템을 만들고 관리하는 스킬입니다. 기존 화면에서 색상, 폰트, 둥근 정도 같은 디자인 기준을 추출하거나 사용자가 말한 분위기를 구체적인 값으로 바꾸어 DESIGN.md를 만든 뒤, 이를 Stitch의 디자인 시스템으로 등록합니다. 등록한 디자인 시스템은 기존 화면에 적용할 수 있고, 프로젝트 정보 파일도 함께 갱신합니다.",
+        "summary_ko": "Stitch 프로젝트의 디자인 언어를 DESIGN.md로 정리하고, 색상·글꼴·모서리 둥글기 같은 값을 정해 Stitch 디자인 시스템으로 등록합니다. 이미 있는 화면에서 기준을 추출하거나 설명을 바탕으로 새로 만들 수 있고, 등록 전에 사용자 확인을 거칩니다. 등록한 디자인 시스템은 기존 화면에 적용할 수 있어 이후 화면들의 일관성을 맞추는 데 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14795,7 +14796,7 @@
             "Stitch 화면 스타일 통일"
           ]
         },
-        "use_when": "여러 화면의 색과 글꼴을 하나의 기준으로 맞추고 싶어 Stitch에 디자인 시스템을 새로 만들거나 바꿔야 할 때"
+        "use_when": "여러 화면에 같은 색상과 글꼴을 유지하려고 Stitch 프로젝트의 디자인 기준을 한 번 정해 등록해야 할 때"
       }
     },
     "google/agents-cli:skills/google-agents-cli-adk-code/SKILL.md": {
@@ -18143,7 +18144,7 @@
     "jeffallan/claude-skills:plugin/skills/atlassian-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "40cbd965c32b746b0d6368e883d6d17cdc8e81dd",
+      "skill_md_hash": "c37f206d8c7801220de0e194a1f5ca6c9d4cd29f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Atlassian Cloud: connect to the hosted Atlassian Rovo MCP Server, then run `/mcp` to sign in with OAuth.",
@@ -18153,7 +18154,7 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Jira 이슈와 Confluence 페이지를 MCP로 연결해 JQL·CQL로 조건에 맞는 항목을 찾고, 티켓 생성과 수정, 스프린트와 백로그 정리, 문서 동기화를 돕습니다. 서버 연결 설정과 인증 방식 선택, 권한 확인 절차도 함께 안내합니다. 대량 변경 전에는 소량으로 먼저 검증하고 확인을 받는 순서로 진행합니다.",
+        "summary_ko": "Jira 이슈와 Confluence 페이지를 MCP로 조회하고 만들고 고치는 방법을 안내합니다. JQL과 CQL 검색식을 작성하고 스프린트와 백로그를 관리하며, 문서를 이슈 데이터로부터 만들거나 회의록을 티켓으로 옮기는 작업을 도와줍니다. 서버 설정과 인증 방식을 고르는 순서도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18164,10 +18165,10 @@
             "Jira 이슈 조회",
             "Confluence 문서 검색",
             "스프린트 관리",
-            "MCP 서버 연결"
+            "MCP 서버 설정"
           ]
         },
-        "use_when": "Jira 이슈를 JQL 조건으로 걸러 스프린트 현황을 정리하거나 Confluence 문서와 티켓을 연결해야 할 때"
+        "use_when": "Jira 이슈를 필터로 뽑아 스프린트 현황을 정리하거나 Confluence 문서를 검색해 갱신해야 할 때"
       }
     },
     "jerrywu001/cc-sessions-viewer:.agents/skills/openspec-explore/SKILL.md": {
@@ -27039,7 +27040,7 @@
     "orwa-mahmoud/nightshift:plugins/nightshift/skills/customize/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "39fc8614693e3a8bc716d70ae2bc41b0327bea43",
+      "skill_md_hash": "a86c086685bd974e5a114766c472e88fa011706b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -27049,19 +27050,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Nightshift 플러그인의 금지 명령, 보호 폴더, 복구와 감시, 증거, 템플릿, 카탈로그 설정을 한 화면에 모아 보여 주고, 사용자가 말한 항목만 고쳐 줍니다. 각 항목의 현재 값과 기본값, 한 줄 설명을 함께 보여 주며, 야간 작업이 진행 중이면 설정을 바꾸지 않고 끝난 뒤 바꾸도록 안내합니다. 설정 파일을 직접 고쳐도 같은 결과를 얻을 수 있다는 점도 함께 알려 줍니다.",
+        "summary_ko": "Nightshift 플러그인의 설정, 템플릿, 카탈로그 항목을 한 화면에 모아 보여 주고, 소유자가 말한 항목만 바꿔 줍니다. 금지 명령과 보호 디렉터리, 감시 시간, 작업 기본값, 워커 모델처럼 흩어진 설정을 한 번에 확인할 수 있습니다. 설정 파일을 직접 고치거나 평소 대화에서 바꿔 달라고 해도 같은 결과가 나옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "야간 작업 설정 변경",
-            "에이전트 규칙 관리",
+            "야간 자동화 설정",
+            "작업 규칙 변경",
             "템플릿 관리"
           ]
         },
-        "use_when": "야간 작업의 금지 명령, 작업 시간, 템플릿 같은 설정을 한눈에 확인하고 필요한 항목만 바꾸고 싶을 때"
+        "use_when": "야간 작업의 금지 명령, 실행 시간, 워커 모델 같은 설정을 한눈에 확인하고 일부만 바꾸고 싶을 때"
       }
     },
     "osaurus-ai/osaurus:docs/examples/osaurus-bundle-example/skills/triage-ticket/SKILL.md": {
@@ -27213,30 +27214,29 @@
     "outsystems/outsystems11-mcp:servicestudio-mcp-oml/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "864b6527d7057b09245cc67f8d8aa66ff8ec8b6c",
+      "skill_md_hash": "9694413bff815f30a771b61debdd5da47e718a46",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "searches the environment Service Studio is logged in to, grouped by",
         "category": "development",
-        "code_evidence": "{ \"input\": { \"eSpaceName\": \"MyModule\", \"code\": \"eSpace => { … }\", \"imports\": [] }, \"sessionToken\": \"<token>\" }",
-        "network_evidence": "Service Studio MCP Server",
-        "requires_external_account": false,
+        "code_evidence": "`applyModelApiCode` runs caller-authored C#. Code executes out of process and",
+        "network_evidence": "all optional) searches the environment Service Studio is logged in to, grouped by",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "OutSystems Service Studio에서 열린 모듈의 엔티티, 속성, 화면, 액션, 구조, 역할을 C# Model API 코드로 읽고 수정하는 방법을 안내합니다. 수정 전에 모듈 구조를 확인하고, 편집 세션 안에서 변경을 적용한 뒤 Service Studio에서 병합하는 순서로 진행합니다. 여러 모듈을 다루는 작업이나 흐름 레이아웃 정리에도 쓸 수 있습니다.",
+        "summary_ko": "OutSystems Service Studio에서 열어 둔 O11 모듈의 엔티티, 속성, 화면, 서버·클라이언트 액션을 C# Model API 코드로 추가하거나 고치는 방법을 안내합니다. 수정 전에 모듈 구조를 먼저 읽어 현재 상태를 확인하고, 변경 후 검증 메시지를 점검해 Studio에 반영하도록 돕습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "OutSystems 모듈 수정",
-            "엔티티와 속성 추가",
+            "OutSystems 모듈 편집",
             "Model API 코드 작성",
-            "Service Studio 병합"
+            "O11 모듈 구조 조회"
           ]
         },
-        "use_when": "Service Studio에 열린 OutSystems 모듈에 엔티티나 속성을 추가하거나 화면과 액션을 고쳐야 할 때"
+        "use_when": "Service Studio에서 열린 O11 모듈에 엔티티나 화면을 코드로 추가하거나 기존 액션을 고쳐야 할 때"
       }
     },
     "owainlewis/blueprint:skills/requirements/SKILL.md": {
