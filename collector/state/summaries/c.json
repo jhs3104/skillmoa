@@ -3660,6 +3660,35 @@
         "use_when": "해외 고객의 DM 문의가 늘어나 답장 순서와 고객 등록 방법을 정해야 할 때"
       }
     },
+    "arpitg1304/robotics-agent-skills:skills/failure-repair/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3f66d57206075d816f587841bbb6b10b42dbd0cc",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "로봇 프로그램이 실패하거나 기대와 다르게 움직일 때, 추측 대신 기록을 따라 원인을 찾는 방법을 안내합니다. 실패가 처음 생긴 단계를 찾고, 위치 오차를 물체와 목표 기준으로 바꿔 보고, 인식 문제인지 동작 문제인지 나눕니다. 한 번에 한 가지만 바꾸고 결과를 기록해, 효과가 없는 수정은 되돌리게 됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "로봇 프로그램 디버깅",
+            "실패 원인 분석",
+            "시뮬레이션 결과 점검"
+          ]
+        },
+        "use_when": "로봇 실행이 실패하거나 잡은 블록을 자꾸 떨어뜨려 원인을 찾아야 할 때"
+      }
+    },
     "arpitg1304/robotics-agent-skills:skills/ros2/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9980,19 +10009,19 @@
     "deusyu/translate-book:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "45690bedb237398bed5c2badae3906e158b11484",
+      "skill_md_hash": "60b1d57743ea3dd8f691d365864f275061fdcfda",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": "python3 \"{baseDir}/scripts/convert.py\" --request translate-book-request.json",
-        "network_evidence": "Agent or Task tool sub-agents translate each chunk; sub-agent spawning is required",
+        "network_evidence": "Agent or Task tool sub-agents translate each chunk in parallel",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "PDF, DOCX, EPUB 책을 여러 조각으로 나눠 병렬 하위 에이전트가 번역하고, 용어 통일 사전을 거쳐 HTML, DOCX, EPUB, PDF 형식으로 다시 묶어 주는 도구입니다. 번역 중 수정이 필요한 부분은 해당 조각만 골라 다시 번역할 수 있습니다. 실행에는 Calibre와 pandoc 같은 변환 도구가 필요합니다.",
+        "summary_ko": "PDF, DOCX, EPUB 책을 지정한 언어로 번역해 HTML, DOCX, EPUB, PDF 파일로 만들어 줍니다. 책을 장 단위 조각으로 나눠 각 조각을 따로 번역한 뒤 하나로 합치며, 번역 중 등장하는 고유명사는 용어집으로 통일합니다. 번역 결과는 임시 폴더에 남아 특정 문장만 고치거나 일부 조각만 다시 번역할 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "writer",
             "general"
@@ -10000,11 +10029,11 @@
           "use_cases": [
             "책 번역",
             "전자책 변환",
-            "EPUB 생성",
+            "EPUB 제작",
             "PDF 번역"
           ]
         },
-        "use_when": "영문 전자책을 한국어 등 다른 언어 번역본으로 여러 형식의 파일로 만들어야 할 때"
+        "use_when": "영문 전자책이나 PDF를 한국어 등 다른 언어 판으로 옮겨 EPUB이나 PDF로 읽고 싶을 때"
       }
     },
     "dev-toolings/superpowers-symfony:content/skills/api-platform-resources/SKILL.md": {
@@ -11441,17 +11470,17 @@
     "eas00000n/persona-loop:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9bfed5deda493ff4d0fd6657f3a2a42a6eef35d",
+      "skill_md_hash": "004b56e72dedae62fbbb1c6f0ef2f68b8b9c3e89",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 scripts/make_scenarios.py --lang zh --custom custom.txt --n 240 --round 1 --out r1/scenarios.jsonl",
-        "network_evidence": "The API key stays in an environment variable; never write it into a file or print it.",
+        "network_evidence": "setup (any OpenAI-compatible endpoint, or any shell command such as `claude -p` or `ollama run`).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "persona",
-        "summary_ko": "AI 캐릭터의 페르소나(시스템 프롬프트)를 실제 답변을 보면서 반복해 고치는 방법입니다. 캐릭터가 여러 상황에서 보낸 수백 개의 답변을 사람이 실제로 할 법한 말인지 기준으로 검토하고, 반복되는 말버릇이 페르소나의 어느 줄에서 왔는지 찾아 고칩니다. 마지막에는 조정에 쓰지 않은 상황으로 다시 점검한 결과와 신뢰 구간을 함께 얻습니다.",
+        "summary_ko": "AI 캐릭터의 페르소나(시스템 프롬프트)를 실제 사람이 쓴 말처럼 들리고 캐릭터를 유지하도록 반복해서 다듬는 스킬입니다. 모델이 생성한 답변 수백 개를 '사람이 이렇게 말할까?' 기준으로 검토하고, 반복되는 말버릇의 원인이 된 페르소나 문장을 찾아 고칩니다. 기준을 통과하면 아직 쓰지 않은 시나리오로 최종 점검해 결과를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11459,12 +11488,13 @@
             "developer"
           ],
           "use_cases": [
-            "AI 캐릭터 페르소나 작성",
+            "캐릭터 페르소나 설계",
             "챗봇 말투 개선",
-            "롤플레이 캐릭터 설정"
+            "롤플레이 캐릭터 조정",
+            "AI 응답 품질 평가"
           ]
         },
-        "use_when": "챗봇이나 롤플레이 캐릭터의 답변이 AI처럼 들리거나 말투와 설정이 자꾸 흔들려 페르소나를 고쳐야 할 때"
+        "use_when": "챗봇이나 롤플레이 캐릭터가 AI처럼 들리거나 같은 말버릇을 반복해 페르소나를 체계적으로 고쳐야 할 때"
       }
     },
     "easycode-obsidian/workflow-architect:claude/skills/deep-interview/SKILL.md": {
@@ -19934,7 +19964,7 @@
     "khasky/awesome-agent-skills:skills/awesome-accessibility-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1a762c7afee3b54f74b832eac5a8c10ad4da64be",
+      "skill_md_hash": "637a9c41cf5406a5ae18e0d4112c6885eafb537f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -19944,7 +19974,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "accessibility",
-        "summary_ko": "UI와 마크업을 WCAG 기준으로 점검해 키보드 조작, 레이블, 색 대비, 동적 콘텐츠 등 영역별 문제를 찾습니다. 각 문제마다 위치, 해당 기준, 영향, 수정 방법, 심각도를 정리한 보고서를 만들며, 코드는 직접 고치지 않고 수정안만 제시합니다. 보고서 끝에는 자동 점검 도구와 스크린 리더 테스트 등 남은 확인 방법도 안내합니다.",
+        "summary_ko": "화면과 마크업을 WCAG 기준으로 점검해, 발견한 문제마다 위치, 해당 기준, 영향, 수정 코드와 심각도(Critical·High·Medium)를 정리한 보고서를 만듭니다. 시맨틱 구조, 키보드 조작, 라벨과 이름, 색 대비, 동적 콘텐츠, 움직임 등 영역별 체크리스트로 점검하며 코드는 직접 고치지 않고 제안만 합니다. 자동 도구로 확인되지 않는 항목은 미확인으로 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19953,12 +19983,12 @@
           ],
           "use_cases": [
             "접근성 점검",
-            "WCAG 기준 검토",
-            "키보드 및 스크린 리더 점검",
-            "색 대비 확인"
+            "WCAG 감사",
+            "키보드 접근성 확인",
+            "색 대비 점검"
           ]
         },
-        "use_when": "배포 전 로그인 폼이나 모달처럼 상호작용이 많은 화면의 접근성 문제를 찾아 담당 개발자에게 넘겨야 할 때"
+        "use_when": "배포 전 로그인 폼이나 모달 같은 화면 컴포넌트가 키보드와 스크린리더에서 쓸 수 있는지 WCAG 기준으로 점검하고 수정안을 받고 싶을 때"
       }
     },
     "khendzel/skills-janitor:skills/janitor-discover/SKILL.md": {
@@ -21065,30 +21095,30 @@
     "leemysw/yovoice:internal/assistant/skills/yovoice-music/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "04f5b4f47908445a040bde6bac56c60a19b677e8",
+      "skill_md_hash": "fe25fdf0d1905fc4d3c554cc148f9f3081cf1a63",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "audio",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "ai-engineering",
-        "summary_ko": "YuE2로 가사와 스타일에 맞는 노래나 연주곡을 만들 때, 멜로디 악보를 먼저 작성해 검토하고 필요하면 화성이나 스타일, 가사를 바꾸면서 선율은 유지하도록 돕습니다. 악보를 확인한 뒤 생성하고, 악보 없이 바로 생성하는 방식도 선택할 수 있습니다.",
+        "subcategory": "audio",
+        "summary_ko": "yovoice 앱에서 YuE2 모델로 노래나 연주곡을 만들 때 쓰는 스킬입니다. 스타일 설명과 가사를 바탕으로 두 성부 멜로디 악보를 먼저 써서 보여 주고, 사용자가 확인한 뒤 곡을 생성하는 순서로 진행합니다. 악보를 유지한 채 편곡, 조성 변경, 템포 조정, 남성·여성 음역 전환, 연주곡 전환도 도와줍니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "음악 생성",
+            "YuE2 노래 생성",
             "멜로디 악보 작성",
-            "연주곡 만들기",
-            "편곡"
+            "편곡과 조성 변경",
+            "연주곡 만들기"
           ]
         },
-        "use_when": "YuE2로 만든 곡의 멜로디를 유지한 채 편곡이나 가사를 바꾸고 싶을 때"
+        "use_when": "직접 쓴 가사와 스타일로 YuE2 노래를 만들고 멜로디 악보를 검토한 뒤 편곡이나 조성을 바꾸고 싶을 때"
       }
     },
     "legionkyomanacle/r10-wshobson-commands-datascience:SKILL.md": {
@@ -21890,17 +21920,17 @@
     "loopx-project/loopx:skills/loopx-pr-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "99536354f99edc790225910930bb5513ee485e23",
+      "skill_md_hash": "e06f9e70b9f0834b9ec967e414ef5fc4d673c6a8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Publish the checked `review_body`; recheck after edits.",
         "category": "development",
-        "code_evidence": "loopx --format json pr-review --check-result review-result.json --packet review-packet.json",
-        "network_evidence": "5. Re-read the remote head immediately before verdict and publication; restart evidence if it changed.",
-        "requires_external_account": false,
+        "code_evidence": "Run `loopx pr-review` first, execute the capability-owned review plan for each selected exact head",
+        "network_evidence": "Publish the checked `review_body`; recheck after edits.",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "LoopX 저장소의 PR 리뷰 스킬로, 열린 PR이나 지정한 PR의 현재 head 커밋을 기준으로 근거를 모아 리뷰를 작성합니다. 한국어 중심의 본문에 기술 용어는 영어 원어를 살리고, 검증된 발견 사항에 맞춘 영문 한 줄 결론을 붙입니다. 작성한 리뷰는 점검을 거쳐 게시되며, 승인이나 병합은 별도 스킬로 넘어갑니다.",
+        "subcategory": "git",
+        "summary_ko": "LoopX CLI가 만든 리뷰 패킷을 기준으로 PR 큐를 검토하고, 각 PR의 정확한 head 커밋에 대해 근거를 확인한 전체 리뷰를 작성해 게시합니다. 리뷰 본문은 한국어로 쓰고 영문 기술 용어와 영문 결론을 함께 담으며, 게시 전후에 본문을 다시 읽어 확인합니다. 승인이나 머지는 이 스킬이 맡지 않고 별도 머지 워크플로로 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -21909,10 +21939,11 @@
           "use_cases": [
             "PR 리뷰",
             "코드 리뷰",
-            "병합 전 점검"
+            "리뷰 큐 관리",
+            "리뷰 결과 게시"
           ]
         },
-        "use_when": "여러 개의 열린 PR을 한꺼번에 검토해 근거가 붙은 리뷰 결과를 남겨야 할 때"
+        "use_when": "여러 GitHub PR의 리뷰 큐를 근거 기반으로 한꺼번에 검토하고 한국어 리뷰를 남겨야 할 때"
       }
     },
     "lukapiskorec/craftbot:skills/modular-grids-and-panelization/SKILL.md": {
@@ -22613,6 +22644,36 @@
           ]
         },
         "use_when": "새 기능 계획을 프로젝트의 용어와 기존 설계 결정에 맞춰 검증하고 싶을 때"
+      }
+    },
+    "masudurui/joy-dashboards-skill:skills/joy-dashboards/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d9c0dad6ba7376fac89e6f4f3a6a91eacec71510",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "헬스, 금융, B2B SaaS, 이커머스처럼 업종이 다른 제품 대시보드를 설계할 때 쓰는 가이드입니다. 화면의 핵심 업무와 처음 3초 안에 전달할 내용을 먼저 정한 뒤, 그에 맞춰 레이아웃, 헤더 형식, 색과 서체, 간격, 호버와 로딩 같은 상태를 구성해 줍니다. 같은 구조를 여러 업종에 반복하지 않도록 화면 구성을 달리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "product"
+          ],
+          "use_cases": [
+            "대시보드 디자인",
+            "업종별 화면 구성",
+            "UI 상태 설계",
+            "디자인 토큰 정의"
+          ]
+        },
+        "use_when": "헬스 앱이나 SaaS 관리 화면처럼 업종에 맞는 대시보드를 새로 설계하거나 기존 화면의 구성을 다듬어야 할 때"
       }
     },
     "mathbullet/skills:plugins/documenting-with-sources/skills/documenting-with-sources/SKILL.md": {
@@ -30955,17 +31016,17 @@
     "remotion-dev/skills:skills/remotion-best-practices/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4db5680c980da6b9ba6e100b376de7ecac1a277c",
+      "skill_md_hash": "7a6609b04990a00902f25584e95c60e26afc18a1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": "npx remotion studio",
-        "network_evidence": "npx remotion studio",
+        "network_evidence": "Publish the resulting `build/` directory to a static host.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Remotion으로 영상을 만들거나 편집할 때 참고할 라우터 스킬입니다. 작업 내용에 맞춰 새 영상 생성, 프로젝트 설정, 요소 설치, 지도, 캡션, 인터랙션, 렌더링, 라이선스, 문서 조회 등 하위 가이드를 찾아 불러오고, 필요하면 Studio 미리보기를 열어 결과를 확인하도록 안내합니다. 사용자는 상황에 맞는 절차를 따라 Remotion 영상 작업을 이어갈 수 있습니다.",
+        "subcategory": "video",
+        "summary_ko": "Remotion으로 React 코드를 영상으로 만들 때 작업 종류에 맞는 Remotion 세부 스킬을 찾아 연결해 주는 안내 스킬입니다. 새 영상이나 프로젝트 설정, 요소와 지도, 자막, 인터랙션, 라이선스, 문서 조회처럼 요청에 해당하는 참조 문서로 이어 줍니다. 영상을 만들거나 고칠 때는 Studio 미리보기를 열어 결과를 바로 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30974,13 +31035,11 @@
           ],
           "use_cases": [
             "Remotion 영상 제작",
-            "영상 컴포지션 생성",
-            "Studio 미리보기",
-            "캡션 추가",
-            "지도 애니메이션"
+            "React 기반 영상 컴포지션",
+            "Remotion Studio 미리보기"
           ]
         },
-        "use_when": "React 기반 Remotion으로 영상이나 컴포지션을 새로 만들고 미리보기로 확인하며 다듬어야 할 때"
+        "use_when": "React 코드로 프로그래밍 방식의 영상을 새로 만들거나 기존 Remotion 프로젝트의 영상을 수정해야 할 때"
       }
     },
     "resciencelab/opc-skills:skills/logo-creator/SKILL.md": {
@@ -34743,29 +34802,30 @@
     "taracodlabs/aiden:skills/claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bbf8b0c880aebef174df38ec0ed19a918d38511a",
+      "skill_md_hash": "91c957664cac0e1b47c8d5cf196ce5f4a3e02075",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Authenticate (requires Anthropic API key)",
-        "category": "ai-agents",
-        "code_evidence": "npm install -g @anthropic-ai/claude-code",
+        "account_evidence": "$env:ANTHROPIC_API_KEY = \"sk-ant-...\"",
+        "category": "development",
+        "code_evidence": "claude \"Refactor the authentication module to use JWT tokens instead of sessions\"",
         "network_evidence": "npm install -g @anthropic-ai/claude-code",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "복잡한 여러 파일 코딩 작업, 대규모 리팩터링, 코드 리뷰를 Claude Code CLI에 맡겨 진행하는 방법을 안내합니다. 프로젝트 폴더에서 작업을 지시하면 파일을 직접 수정하고, 출력 전용 모드로 수정 없이 리뷰만 받을 수도 있습니다. 수정 후에는 변경 내용을 직접 확인하고, 큰 작업 전에는 변경 사항을 커밋하거나 보관해 두는 것이 좋습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Anthropic의 Claude Code CLI에 여러 파일에 걸친 코드 작성, 리팩터링, 코드 리뷰를 맡기는 방법을 안내합니다. 프로젝트 폴더에서 자연어로 작업을 지시하면 관련 파일을 찾아 직접 수정하고, 출력만 받아 보는 방식으로 리뷰를 받을 수도 있습니다. 수정 전후를 git diff로 확인하며 진행하는 것이 권장됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "대규모 리팩터링",
+            "코드 리팩터링",
             "코드 리뷰",
-            "다중 파일 코딩"
+            "다중 파일 수정",
+            "TypeScript 타입 생성"
           ]
         },
-        "use_when": "여러 파일에 걸친 리팩터링이나 기존 API를 async/await로 바꾸는 작업을 한 번에 맡기고 싶을 때"
+        "use_when": "여러 파일에 걸친 코드 리팩터링이나 기존 코드베이스 전체의 수정을 AI에게 맡기고 싶을 때"
       }
     },
     "tayaintelligence/skills:prd-review/SKILL.md": {

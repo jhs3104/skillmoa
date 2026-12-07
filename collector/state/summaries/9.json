@@ -5541,31 +5541,30 @@
     "bbuf/ai-infra-auto-driven-skills:skills/llm-serving-capacity-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7d06abc52e189faee0205f1b35e669fafc7277a3",
+      "skill_md_hash": "8805d55a4282060aeccbff8ced738b89496878eb",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "devops",
         "code_evidence": "python3 skills/llm-serving-capacity-planner/scripts/capacity_analyzer.py \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "SGLang이나 vLLM 시작 로그를 분석해 GPU 메모리가 가중치, KV 캐시 풀, CUDA 그래프, 프레임워크 오버헤드에 어떻게 나뉘는지 표로 정리합니다. 입력 토큰 길이별로 동시에 처리할 수 있는 요청 수도 추정합니다. 로그에 없는 값은 추정하지 않고 알 수 없음으로 표시하며, nvidia-smi 출력이 있으면 TP 랭크별 메모리를 비교합니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "SGLang과 vLLM 서빙 시작 로그를 읽어 GPU 메모리를 가중치, KV 풀, CUDA 그래프, 프레임워크 오버헤드 등으로 나누어 보여 줍니다. 이 분해를 바탕으로 입력 토큰 길이별 동시 처리 가능 요청 수를 추정하고, mem-fraction-static 같은 설정을 바꿨을 때 KV 용량이 어떻게 달라지는지 비교하는 데 도움을 줍니다. 필요하면 nvidia-smi 값과 대조해 GPU별 차이도 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
             "LLM 서빙 메모리 분석",
-            "KV 캐시 용량 계산",
-            "OOM 원인 확인",
-            "동시 요청 수 추정"
+            "KV 캐시 용량 산정",
+            "동시 요청 수 추정",
+            "OOM 원인 분석"
           ]
         },
-        "use_when": "서빙 인스턴스의 OOM이 났거나 mem-fraction-static을 바꿨을 때 KV 캐시 여유와 동시 요청 수가 얼마나 달라지는지 확인해야 할 때"
+        "use_when": "LLM 서빙 인스턴스의 시작 로그로 GPU 메모리가 어디에 쓰이는지 파악하고 동시 요청 수를 가늠해야 할 때"
       }
     },
     "beita6969/scienceclaw:skills/article-writing/SKILL.md": {
@@ -6247,31 +6246,29 @@
     "brave/brave-search-skills:skills/llm-context/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d5c79aa9bd9b31bb74a5999a439f14e443cc5161",
+      "skill_md_hash": "e189fc60f07f5fcf16cbc7f202aa10ae06bedcf5",
       "summary": {
         "accesses_network": true,
         "account_evidence": "> **Requires API Key**: Get one at https://api.search.brave.com",
-        "category": "research",
+        "category": "ai-agents",
         "code_evidence": "curl -s \"https://api.search.brave.com/res/v1/llm/context?q=tallest+mountains+in+the+world\" \\",
         "network_evidence": "curl -s \"https://api.search.brave.com/res/v1/llm/context?q=tallest+mountains+in+the+world\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "Brave 검색 결과에서 웹 페이지 본문을 미리 추출해, 질의와 관련성이 높은 텍스트 조각과 표, 코드 블록을 모아 줍니다. 받은 내용을 LLM이 바로 근거로 삼아 답하도록 구성할 수 있고, 결과 개수와 토큰 분량을 질문 난이도에 맞춰 조절합니다. 도메인 필터인 Goggles로 신뢰할 출처만 남기거나, 위치 정보를 넣어 지역 결과를 받을 수도 있습니다.",
+        "subcategory": "ai-engineering",
+        "summary_ko": "Brave 검색 엔진에서 질문과 관련된 웹 페이지를 찾아 본문 일부를 추출해 돌려줍니다. 텍스트 조각, 표, 코드 블록 같은 내용을 LLM이 바로 읽을 수 있는 형태로 받아 답변의 근거로 쓸 수 있습니다. 검색 결과 개수, 토큰 예산, 신뢰할 출처 제한 같은 조건을 맞출 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
-            "RAG 근거 자료 수집",
-            "웹 검색 도구 연동",
-            "최신 정보 조회",
-            "사실 확인"
+            "RAG 근거 검색",
+            "웹 콘텐츠 추출",
+            "AI 에이전트 검색 도구"
           ]
         },
-        "use_when": "최신 웹 정보를 근거로 LLM 답변이나 RAG 파이프라인을 만들어야 할 때"
+        "use_when": "AI 에이전트나 RAG 파이프라인이 실시간 웹 내용을 근거로 답변해야 할 때"
       }
     },
     "brewed-ops/talking-explainer:skills/spatial-film/SKILL.md": {
@@ -8292,17 +8289,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d2aea0c54471ba4f669a41bbee87ffd6aac50dc1",
+      "skill_md_hash": "3b1618c9e5c5e5dad4d8d09c6013fbaacd41adb9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's `uci` CLI:",
-        "network_evidence": "Remote marketplaces are not in config.yaml: they are declared in `${CODDY_HOME}/marketplaces.json`",
+        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's uci CLI",
+        "network_evidence": "Use `websearch` and `webfetch` to verify the official repository or registry entry",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자신의 설정을 바꿔 줍니다. 모델, 제공자, 로그, 권한 같은 항목을 조회하고 변경 명령을 먼저 준비한 뒤, 사용자가 저장에 동의하면 적용합니다. MCP 서버와 스킬을 찾아 설치하거나 업데이트, 삭제하는 일도 다룹니다. 잘못 적용된 설정은 이전 버전으로 되돌릴 수 있습니다.",
+        "summary_ko": "Coddy 자체의 설정을 바꿔 주는 스킬입니다. 모델, 제공자, 권한, 로그 수준 같은 설정을 조회하고 변경안을 먼저 준비한 뒤, 사용자가 저장에 동의하면 config.yaml에 반영합니다. MCP 서버와 스킬을 찾아 설치하거나 제거하는 절차도 함께 안내하며, 설정 되돌리기도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8311,12 +8308,12 @@
           ],
           "use_cases": [
             "Coddy 설정 변경",
-            "MCP 서버 관리",
-            "스킬 설치",
+            "MCP 서버 설치",
+            "스킬 추가",
             "설정 롤백"
           ]
         },
-        "use_when": "Coddy의 모델이나 제공자를 바꾸거나 MCP 서버, 스킬을 추가하거나 제거하고 싶을 때"
+        "use_when": "Coddy의 사용 모델을 바꾸거나 MCP 서버나 스킬을 새로 설치하고 싶을 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -10938,6 +10935,35 @@
         "use_when": "웹이나 앱 화면의 그룹 간격과 정렬이 어수선해 보이고, 번역이나 좌우 반전 후에도 버튼과 글이 깨지지 않게 하고 싶을 때"
       }
     },
+    "dimon94/skills:skills/create-formal-verification-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "43e99fe1da13a7214442afc921ba6f2db6ac91a7",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "Follow the generated skill once, as the next agent would, on a scratch change that breaks the property in the real code.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "코드에서 버그가 나면 피해가 가장 크고 테스트가 잘 닿지 않는 부분을 찾아, 그 부분이 지켜야 할 성질을 형식 검증으로 확인합니다. 검증이 어떤 범위와 가정 아래에서 참인지 함께 정리하고, 반례가 나오면 코드의 용어로 단계별로 풀어 보여 줍니다. 이후 변경도 같은 기준으로 다시 검사할 수 있도록 프로젝트 안에 검증용 스킬을 만들어 둡니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "형식 검증",
+            "모델 검사",
+            "동시성 버그 점검",
+            "불변 조건 증명"
+          ]
+        },
+        "use_when": "동시성, 재시도, 상태 기계처럼 테스트로 모든 실행 순서를 확인하기 어려운 코드의 핵심 성질을 증명하거나 모델 검사해야 할 때"
+      }
+    },
     "dioptx/weft:skills/ev-query/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -12337,17 +12363,17 @@
     "encidxvii/claude-reverse-engineering-skill:skills/reverse-engineering/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "221c10d467339f02bf7aff31a36801a7cd31db9e",
+      "skill_md_hash": "4616362209d37d1df7f60c45c78bdcbdd3e4464f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python3 -I \"${CLAUDE_SKILL_DIR}/scripts/triage.py\" <file-or-dir>",
-        "network_evidence": "4. **Prefer an RE MCP server if one is connected.** If the session exposes",
+        "network_evidence": "(No `-I` here: it reads no sample, and `-I` would hide `pip install --user`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "바이너리, 안드로이드 APK, iOS 앱, .NET·Java 바이트코드, JS·WASM 번들, 펌웨어 등 컴파일된 소프트웨어를 분석해 동작 방식을 파악하도록 돕습니다. 파일 종류와 구조를 먼저 훑은 뒤 디컴파일 결과와 네트워크 엔드포인트를 정리하고, 찾은 내용은 주소나 오프셋 같은 근거와 함께 보고합니다. 악성코드 분석, CTF, 호환성 연구, 디버깅 상황에서 쓸 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "컴파일된 바이너리, 앱 패키지, 펌웨어, 번들 등을 분석해 동작 방식을 밝혀 줍니다. 파일 종류와 구조를 먼저 파악한 뒤 필요한 도구를 확인하고, 디컴파일 결과를 파일로 내보내 부분씩 읽으며 주소나 오프셋 같은 근거와 함께 답을 정리합니다. 대상 종류별 분석 안내도 함께 제공합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -12358,11 +12384,11 @@
             "바이너리 디컴파일",
             "APK 분석",
             "펌웨어 분석",
-            "앱 API 파악",
-            "악성코드 분석"
+            "앱 API 추출",
+            "CTF 리버싱"
           ]
         },
-        "use_when": "내가 가진 앱이나 바이너리가 내부에서 무엇을 하는지 알아내야 하는데 소스 코드가 없을 때"
+        "use_when": "배포된 앱 바이너리가 어떤 API를 호출하는지 알고 싶거나 CTF 문제의 실행 파일을 분석해야 할 때"
       }
     },
     "encod3d-sec/torch:skills/disclosure/SKILL.md": {
@@ -13336,17 +13362,17 @@
     "fatihaydost/brand-identity-skill:skills/brand-identity/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "21ebeac313d5187857d155efa7f4ef5e776eb5fc",
+      "skill_md_hash": "56528fabbf8cec17814c30f6d1f2c2bace2e04c9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
         "code_evidence": "python3 <skill>/scripts/brand.py <command>",
-        "network_evidence": "site extract first and site competitors WORK url… when there are competitors",
+        "network_evidence": "site extract WORK URL",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "하나의 브리프로 로고, 서체, 색상 팔레트를 함께 설계한 브랜드 아이덴티티 세트를 여러 개 만들어 비교하게 해 줍니다. 대비, 색각 이상 대응, 글리프 지원, 폰트 라이선스, 작은 크기 로고 렌더링을 측정해 카드로 나란히 보여 주고, 선택한 세트에는 PDF 가이드라인 키트와 로고 파일, 디자인 토큰을 만들어 줍니다. 새 브랜드 전체나 일부, 기존 아이덴티티 개선이나 검토에 쓸 수 있습니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "하나의 브리프에서 로고, 서체, 색 팔레트를 함께 만든 브랜드 정체성 세트를 여러 개 제안하고, 대비와 색각 이상 대응, 글리프 지원, 작은 크기 로고 렌더링 같은 항목을 측정해 카드로 나란히 비교해 줍니다. 선택한 세트는 PDF 가이드라인, 로고 파일, 디자인 토큰이 담긴 키트로 정리됩니다. 기존 정체성을 점검하거나 일부만 바꾸는 흐름도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13354,14 +13380,13 @@
             "marketer"
           ],
           "use_cases": [
-            "브랜드 아이덴티티 설계",
-            "로고 디자인",
-            "타이포그래피 선택",
-            "컬러 팔레트 설계",
+            "브랜드 정체성 설계",
+            "로고 제작",
+            "서체 및 색 팔레트 선정",
             "브랜드 가이드라인 제작"
           ]
         },
-        "use_when": "새 브랜드의 로고, 서체, 색을 한꺼번에 정하고 여러 안을 비교한 뒤 가이드라인 파일을 받고 싶을 때"
+        "use_when": "새 브랜드의 로고와 서체, 색을 한꺼번에 정하거나 기존 브랜드 정체성 일부를 새로 다듬어야 할 때"
       }
     },
     "fatonh/symfony-skills:skills/api-platform-resources/SKILL.md": {
@@ -15392,17 +15417,17 @@
     "google-gemini/gemini-skills:skills/gemini-api-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "37bec61d497a5027888bff8e1272b592370ada44",
+      "skill_md_hash": "0dd9fc315bb7f39767a1d7a980d9e8f5e5f74290",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Before writing any code, you MUST fetch the relevant documentation page",
+        "account_evidence": "client = genai.Client()",
         "category": "development",
-        "code_evidence": "pip install -U google-genai",
-        "network_evidence": "Fetch the relevant documentation page from the list below that matches the user's task.",
+        "code_evidence": "npm install @google/genai",
+        "network_evidence": "Fetch the [Decisions API guide](https://aistudio.google.com/docs/decisions-api.md) and [Gemini Decision 1 model page]",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Gemini API로 텍스트 생성, 여러 턴 대화, 이미지·영상 이해와 생성, 음성 합성, 스트리밍, 함수 호출, 구조화된 출력을 구현하는 코드를 작성할 때 참고하는 스킬입니다. 최신 모델 이름과 Python·TypeScript SDK 사용법, 그리고 구버전 generateContent API에서 옮기는 절차를 함께 안내합니다. 실제 코드를 쓰기 전에 공식 문서 페이지를 먼저 확인하도록 되어 있습니다.",
+        "summary_ko": "Gemini API로 텍스트 생성, 멀티턴 대화, 이미지·영상·음성 생성, 함수 호출, 구조화 출력, 딥 리서치 에이전트 등을 구현하는 코드를 작성할 때 참고할 수 있는 개발 가이드입니다. 최신 모델 이름과 Python·TypeScript SDK 사용법, 스트리밍과 대화 상태 관리 예시를 제공하며, 코드 작성 전에 공식 문서 페이지를 먼저 확인하도록 안내합니다. 구 모델을 쓰는 경우 최신 모델로 바꾸는 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15410,12 +15435,12 @@
           ],
           "use_cases": [
             "Gemini API 연동",
-            "LLM 앱 개발",
-            "generateContent 마이그레이션",
-            "스트리밍 응답 구현"
+            "멀티모달 생성 코드",
+            "에이전트 구현",
+            "SDK 마이그레이션"
           ]
         },
-        "use_when": "Gemini API를 호출하는 Python이나 TypeScript 애플리케이션을 만들거나 기존 generateContent 코드를 최신 SDK로 옮겨야 할 때"
+        "use_when": "Gemini API를 호출하는 앱이나 스크립트를 새로 만들거나, 기존 generateContent 코드를 최신 Interactions API로 옮겨야 할 때"
       }
     },
     "google/elephant-goldfish-model:skills/egm-review-loop/SKILL.md": {
@@ -21458,7 +21483,7 @@
     "lemonface0309/charles-skills:skills/design/charles-create-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c7322349cfac2fdc6ddffdebd97dfdd5ba995748",
+      "skill_md_hash": "681a264ef577b0b9a8b808698455ec0ee8d9325a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -21468,7 +21493,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "한 장의 포스터나 우표를 botanical, 우주 시대, 네오 스위스 등 정해진 룩 하나로 만들어 줍니다. 형식과 마감을 먼저 정하고, 요청에 맞는 룩의 참고 문서만 읽어 사진, 색, 글자를 차례로 정합니다. 두 룩을 섞은 포스터나 요청한 마감(포일, 유리 등)도 같은 절차로 처리합니다. 로고나 화면, 한 가지 아이디어의 브랜드 포스터는 만들지 않습니다.",
+        "summary_ko": "복고 식물 도감, 우주 시대, 일본 스위스 양식 등 정해진 룩 가운데 하나로 포스터나 우표를 만들어 주는 스킬입니다. 요청에서 룩을 먼저 정하고, 그 룩의 참고 문서에 따라 형식과 사진, 색, 타이포그래피를 차례로 정해 완성본을 만듭니다. 로고나 화면 디자인, 단일 아이디어의 브랜드 포스터는 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -21478,11 +21503,11 @@
           "use_cases": [
             "포스터 제작",
             "우표 디자인",
-            "그래픽 디자인",
-            "시각 스타일 적용"
+            "타이포그래피 구성",
+            "레트로 그래픽"
           ]
         },
-        "use_when": "여러 룩 중 하나로 지정한 포스터나 우표 한 장을 만들어야 할 때"
+        "use_when": "특정 미학의 포스터나 우표를 실물처럼 찍어 낼 시안이 필요할 때"
       }
     },
     "lennonpetrick/android-engineering-skills:android-architecture/SKILL.md": {
@@ -28392,35 +28417,6 @@
         "use_when": "템플릿 느낌이 나는 랜딩 페이지나 포트폴리오를 브랜드에 맞게 새로 만들거나 기존 사이트를 리디자인해야 할 때"
       }
     },
-    "openvetta/open-vetta:.agents/skills/expo-router/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e7d4e48a37f679fa98239387a993e9fb6e6c2bfd",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "npx --yes submit-expo-feedback@latest --category skills --subject \"expo-router\" \"<actionable feedback>\"",
-        "network_evidence": "npx --yes submit-expo-feedback@latest --category skills --subject \"expo-router\" \"<actionable feedback>\"",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "mobile",
-        "summary_ko": "Expo Router 앱에서 화면 이동 구조를 설계하고 구현하는 데 쓰는 내비게이션 가이드입니다. 파일 기반 라우트, 그룹과 동적 라우트, 네이티브 스택, 모달과 폼 시트, 탭, 헤더와 검색창 설정 방법을 다룹니다. 링크에 미리보기와 길게 누르기 메뉴를 붙이는 방법도 안내하며, 화면 스타일이나 애니메이션은 다른 스킬에 맡깁니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Expo 라우팅 구성",
-            "네이티브 탭과 스택 설정",
-            "모달과 폼 시트 구현",
-            "헤더 검색창 추가"
-          ]
-        },
-        "use_when": "Expo 앱에서 여러 화면의 경로와 탭, 스택 구조를 새로 짜거나 정리해야 할 때"
-      }
-    },
     "openvetta/open-vetta:.agents/skills/grill-with-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -29903,29 +29899,29 @@
     "prassanna-ravishankar/repowire:skills/cross-agent-plan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eb50f087e9d2f2fd09ed5dfca7270f8a6218247a",
+      "skill_md_hash": "6334dccf6fd4584e423aa9b069f9c522cdf1d0b9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "repowire config get skills.default_planner_backend",
-        "network_evidence": "ask(peer_name, \"Draft an implementation plan for: <task + constraints>\")",
+        "network_evidence": "`send(to=peer, message=\"Draft an implementation plan for: <task + constraints>\", expect_reply=true)`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude 같은 현재 에이전트와 다른 백엔드의 에이전트에게 작업 계획 초안을 맡기고, 돌아온 계획을 내 계획과 비교해 보완하는 방식으로 진행합니다. 수행 전에 독립적인 두 번째 관점의 접근법을 얻을 수 있습니다. 계획 요청은 목표와 제약, 좋은 계획이 담아야 할 항목을 함께 전달해 두 결과가 비교될 수 있도록 맞춥니다.",
+        "subcategory": "project-management",
+        "summary_ko": "repowire 메시에 연결된 자신과 다른 백엔드의 AI 에이전트에게 구현 계획을 받아, 내 접근법과 독립적으로 비교할 수 있습니다. 목표와 제약을 전달하면 상대가 단계별 계획을 작성하고, 그 결과를 내 계획과 대조해 비판하거나 합칠 수 있습니다. 작업을 시작하기 전에 다른 관점의 접근법을 확인하려는 사람에게 맞습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "구현 계획 검토",
-            "다른 에이전트와 협업",
-            "작업 접근법 비교"
+            "구현 계획 수립",
+            "접근법 비교",
+            "계획 검토"
           ]
         },
-        "use_when": "구현을 시작하기 전에 다른 AI 에이전트의 독립적인 작업 계획을 받아 내 접근법과 비교하고 싶을 때"
+        "use_when": "새 기능을 만들기 전에 내 구현 계획과 비교할 다른 에이전트의 독립적인 계획이 필요할 때"
       }
     },
     "prat011/awesome-llm-skills:notion-knowledge-capture/SKILL.md": {
@@ -31307,7 +31303,7 @@
     "remotion-dev/skills:skills/remotion-create/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d3f7d2732d00d8d1dd7a665d21f242e14d29f62c",
+      "skill_md_hash": "aaca8825a82b8393da771dfade3668c8dd08284b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -31316,8 +31312,8 @@
         "network_evidence": "npx create-video@latest --yes --blank --no-tailwind .",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Remotion으로 React 기반 새 영상 프로젝트를 만들고 첫 번째 컴포지션을 구성하도록 안내합니다. 빈 폴더나 하위 폴더에 프로젝트를 생성한 뒤, 작업 중에 미리보기 화면을 열어 결과를 바로 확인하면서 영상 레이아웃과 장면 구성을 잡아 나갑니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Remotion으로 React 코드를 써서 새 영상 프로젝트와 컴포지션을 만드는 과정을 안내합니다. 빈 폴더나 하위 폴더에 프로젝트를 생성하고, 미리보기 화면을 열어 둔 채 영상 레이아웃과 장면을 구성하도록 돕습니다. 여러 클립을 타임라인으로 편집하거나 여러 장면으로 이어지는 영상을 만들 때 참고할 세부 지침도 함께 연결됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31325,28 +31321,28 @@
             "designer"
           ],
           "use_cases": [
-            "영상 제작",
-            "Remotion 프로젝트 생성",
-            "React 영상 컴포지션"
+            "영상 프로젝트 생성",
+            "Remotion 컴포지션 작성",
+            "영상 레이아웃 구성"
           ]
         },
-        "use_when": "React로 프로그래밍 방식 영상을 처음 만들려고 새 Remotion 프로젝트와 컴포지션을 세워야 할 때"
+        "use_when": "React로 프로그래매틱 영상을 처음 만들어 프로젝트 골격부터 세우고 싶을 때"
       }
     },
     "remotion-dev/skills:skills/remotion-elements/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c0be05b8587b81dadb9a1c8225173d718247923",
+      "skill_md_hash": "0fac41a9a7114c676f0e97fcd89099c416e32a25",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": "npx remotion elements use <element-page-url> --composition <composition-id> --dry-run",
         "network_evidence": "Fetch https://www.remotion.dev/elements/libraries.md for the current list of Element libraries, with each library URL and Markdown index.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Remotion 프로젝트에 제목, 배경, 차트, 자막 스타일 같은 재사용 가능한 영상 컴포넌트를 설치해 줍니다. Element 페이지 주소나 라이브러리 주소를 받아 설치 전에 미리보기 점검을 거치고, 설치된 코드는 사용자 프로젝트의 파일로 남아 자유롭게 고치고 조합할 수 있습니다. 설치 후에는 영상의 문구, 색상, 타이밍에 맞게 조정하고 Remotion Studio에서 렌더링을 확인하도록 안내합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Remotion 프로젝트에 제목, 배경, 차트, 자막 스타일 같은 재사용 가능한 영상 컴포넌트를 넣어 줍니다. 원하는 Element 페이지 주소를 확인한 뒤 설치 전에 미리보기로 점검하고, 설치된 코드는 프로젝트에 복사되어 자유롭게 고칠 수 있습니다. 설치 후에는 텍스트, 색상, 타이밍을 영상에 맞게 조정하고 Remotion Studio에서 렌더링을 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31354,28 +31350,28 @@
             "designer"
           ],
           "use_cases": [
-            "영상 컴포넌트 설치",
-            "Remotion 영상 제작",
-            "제목·자막 스타일 적용"
+            "Remotion 컴포넌트 설치",
+            "영상 템플릿 적용",
+            "Element 라이브러리 등록"
           ]
         },
-        "use_when": "Remotion 영상에 제목 화면이나 차트 같은 완성형 컴포넌트를 빠르게 넣어야 할 때"
+        "use_when": "Remotion 영상에 제목 화면이나 차트 같은 완성된 컴포넌트를 바로 넣어야 할 때"
       }
     },
     "remotion-dev/skills:skills/remotion-markup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dfd38de094c1b6df47808240e22db293e0aeac4f",
+      "skill_md_hash": "46501f3b7d88c4b20ee12a34db68009b0d7fe940",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "npx remotion add @remotion/media",
-        "network_evidence": "npx remotion add @remotion/media",
+        "category": "development",
+        "code_evidence": "Use `npx remotion add` to add new packages with the right version:",
+        "network_evidence": "<Video src=\"https://remotion.media/video.mp4\" />",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Remotion으로 React 코드를 작성해 영상을 만들 때 따를 기준을 정리한 가이드입니다. 프레임 기반 애니메이션을 인라인 interpolate로 구성해 Studio에서 값을 편집하기 쉬운 구조를 만들고, 영상·오디오·이미지·GIF 삽입, 시각 효과, 폰트, 타이밍 배치를 다룹니다. 여러 장면이나 파라미터로 바꿀 수 있는 영상을 만들 때 참고할 수 있습니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Remotion으로 React 기반 영상을 만들 때 애니메이션, 미디어 배치, 효과, 글꼴, 타이밍을 다루는 방법을 안내합니다. 프레임 기준으로 움직임을 구성하고, 스튜디오에서 편집하기 쉬운 형태로 코드를 짜도록 도와줍니다. 필요한 세부 주제는 별도 문서로 연결되어 있어 해당 작업에 맞는 안내를 골라 읽을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31384,12 +31380,11 @@
           ],
           "use_cases": [
             "Remotion 영상 제작",
-            "모션 그래픽 애니메이션",
-            "영상 효과 적용",
-            "미디어 배치"
+            "애니메이션 구현",
+            "영상 효과 적용"
           ]
         },
-        "use_when": "React 코드로 Remotion 영상의 애니메이션, 미디어 배치, 시각 효과를 새로 작성하거나 고쳐야 할 때"
+        "use_when": "Remotion으로 만든 영상 컴포지션에 애니메이션, 영상·이미지 배치, 시각 효과를 넣어야 할 때"
       }
     },
     "render-oss/skills:skills/render-cli/SKILL.md": {
@@ -32410,6 +32405,36 @@
           ]
         },
         "use_when": "한 광고 계정 안에서 어느 캠페인에 예산을 더 주고 어디서 줄여야 할지 정해야 할 때"
+      }
+    },
+    "s1gmamale1/apple-design-skills:skills/apple-design-foundations/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "51d8cbe148a70562e8d85adb74f32f4d056dc573",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "Apple 스타일 화면의 색상, 글꼴, 간격을 정할 때 따를 기본 원칙을 정리해 줍니다. 하드코딩한 색 대신 시스템 역할 색을 쓰고, 다크 모드는 색을 뒤집지 않고 어둡게 낮추며, 본문은 SF 글꼴 스택과 Dynamic Type 기준으로 크기를 잡도록 안내합니다. 8포인트 그리드, 안전 영역, 벤토 레이아웃 같은 간격 규칙과 자주 하는 실수도 함께 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "Apple 스타일 색상 체계",
+            "타이포그래피 설정",
+            "레이아웃 간격 설계",
+            "다크 모드 설계"
+          ]
+        },
+        "use_when": "앱이나 웹 화면에서 색상 체계, 글꼴 크기, 여백 간격을 Apple 스타일에 맞춰 설계해야 할 때"
       }
     },
     "saadshahd/moo.md:.claude/skills/moo-authoring/SKILL.md": {
@@ -36117,31 +36142,30 @@
     "taracodlabs/aiden:skills/blogwatcher/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "59890799e4623c0fe506f6affa103d18503fa5c8",
+      "skill_md_hash": "1178126cae7f1c530cd682b5e86f557fbdb7855d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "import feedparser",
+        "code_evidence": "feed = feedparser.parse(\"https://news.ycombinator.com/rss\")",
         "network_evidence": "feed = feedparser.parse(\"https://news.ycombinator.com/rss\")",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "여러 블로그, 뉴스 사이트, 팟캐스트의 RSS나 Atom 피드에서 새 글을 모아 제목, 링크, 날짜를 한눈에 볼 수 있게 정리합니다. 여러 피드의 글을 최신순으로 합쳐 보여 주고, 키워드가 들어간 글만 골라낼 수 있습니다. 사이트의 피드 주소를 찾아 최근 글 목록을 가져오고, 결과를 JSON 파일로 저장할 수도 있습니다.",
+        "summary_ko": "여러 블로그, 뉴스 사이트, 팟캐스트의 RSS·Atom 피드에서 새 글을 모아 제목, 링크, 날짜를 한눈에 볼 수 있게 정리합니다. 여러 피드를 한 번에 조회해 최신순으로 정렬하고, 키워드가 들어간 글만 걸러 보거나 결과를 JSON 파일로 저장할 수 있습니다. 사이트의 피드 주소를 찾아 주는 기능도 포함됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "developer"
+            "general"
           ],
           "use_cases": [
             "RSS 피드 모니터링",
             "블로그 새 글 확인",
-            "뉴스 헤드라인 모으기",
-            "키워드 필터링"
+            "키워드 기반 뉴스 수집"
           ]
         },
-        "use_when": "여러 기술 블로그의 새 글을 매일 한 번에 확인하고 싶고, 특정 키워드가 들어간 글만 추리고 싶을 때"
+        "use_when": "관심 있는 여러 블로그의 최신 글을 키워드 기준으로 모아 한 주치 소식만 확인하고 싶을 때"
       }
     },
     "tashfeenahmed/scallopbot:src/skills/bundled/batch/SKILL.md": {
@@ -38825,35 +38849,6 @@
         "use_when": "제품 사진이나 캐릭터 이미지에 일반적인 미니멀이나 사이버펑크 대신 독특한 화풍을 적용한 시안을 여러 개 뽑아야 할 때"
       }
     },
-    "vibevm/vibevm:vibevm/vibedeps/org.vibevm.world.vibesdd/1.0.15/skills/vibesdd-adopt/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "c7a3ce687a9534c73de5c71740f6a7f1310e4e2f",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Observe brownfield behavior and promote only owner-selected norms.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "vibesdd 기반 기존 코드베이스(브라운필드)를 분석해 현재 동작을 관찰 기록으로 남깁니다. 관찰한 내용 중 도메인 담당자가 고른 항목만 계약 문서로 옮기며, 고르지 않은 항목은 기준선에 반영되지 않습니다. 선택 결과와 근거 위치, 의심되는 버그를 변경 작업 문서에 정리하는 방식으로 진행됩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "레거시 코드 분석",
-            "명세 도입",
-            "계약 문서 작성"
-          ]
-        },
-        "use_when": "오래된 레거시 프로젝트에 vibesdd를 처음 도입하면서 현재 동작 중 어떤 규칙을 명세로 확정할지 정해야 할 때"
-      }
-    },
     "victoriametrics/skills:plugins/diagnostics/skills/victoriametrics-cardinality-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40719,6 +40714,35 @@
           ]
         },
         "use_when": "엑셀로 받은 월별 매출 데이터를 목표 대비 추이를 보여 주는 차트와 대시보드로 바꿔야 할 때"
+      }
+    },
+    "yoanbernabeu/stackalarm:skills/stackalarm/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dad4b1336d28f49f036e71e3c72b75d098ee9cd2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "Run `stackalarm --version`. This skill needs version 0.18.1 or later",
+        "network_evidence": "The `stackalarm` CLI gathers the news from about 390 sources",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Claude 학습 데이터에 없는 최신 보안 권고와 취약점을 벤더, CVE 데이터베이스, CERT에서 모아 프로젝트의 런타임, 의존성, 컨테이너 이미지와 대조합니다. 영향을 받는 항목과 먼저 패치할 것을 우선순위와 함께 정리해 줍니다. 필요하면 정기 점검 설정도 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "보안 취약점 점검",
+            "보안 업데이트 확인",
+            "의존성 취약점 대조",
+            "배포 전 보안 점검"
+          ]
+        },
+        "use_when": "프로젝트가 취약한지, 배포 전에 적용할 보안 업데이트가 있는지 확인해야 할 때"
       }
     },
     "yodaos-project/aiui:skills/aiui-cloud-integration/SKILL.md": {

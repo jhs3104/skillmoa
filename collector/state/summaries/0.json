@@ -5203,30 +5203,30 @@
     "bbuf/ai-infra-auto-driven-skills:skills/torch-profiler-layer-track/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8cc3170c20e8f6bc43aaad93af7669a6292e4b39",
+      "skill_md_hash": "5fb5e7b44dbf2b0c00da977a4e75c79b091ab7b4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python3 scripts/add_layer_track.py \\",
-        "network_evidence": "It needs network access for the Perfetto UI; it does not upload the trace to storage.",
+        "network_evidence": "The server exposes only this trace and its viewer until Ctrl-C. It needs network",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "기존 Torch Profiler Chrome JSON 트레이스에 L0, L1 같은 레이어 번호 안내선을 추가하고, GPU 커널 표시 줄을 최대 10개로 묶어 긴 트레이스를 보기 쉽게 만듭니다. 원본 커널 이름, 시간, 스트림 정보는 그대로 두고 화면 배치만 바꾸며, 실제 런타임 스트림을 줄이는 최적화가 아니라는 점을 명시합니다. 결과는 새 트레이스 파일과 매핑 보고서로 저장됩니다.",
+        "summary_ko": "기존 Torch Profiler Chrome JSON 트레이스에 L0, L1 같은 레이어 번호 안내선을 추가하고, 수백 개로 흩어진 CUDA 그래프 스트림 행을 최대 10개의 합성 GPU 레인으로 묶어 보여 줍니다. 원본 커널 이름, 시간, 지속 시간은 그대로 두고 배치만 바꾸므로 레이어 경계를 Perfetto에서 훑어보기 쉬워집니다. 다만 안내선은 레이어 정확한 경계나 지연 시간 측정이 아니며, 실제 런타임 스트림 최적화가 아닌 보기용 압축입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
             "Torch Profiler 트레이스 분석",
-            "레이어 구간 표시",
-            "GPU 스트림 행 정리"
+            "레이어별 GPU 커널 탐색",
+            "CUDA 그래프 트레이스 압축"
           ]
         },
-        "use_when": "CUDA Graph 스트림 행이 수백 개라 Perfetto에서 레이어 구간을 찾기 어려울 때"
+        "use_when": "수백 개의 CUDA 그래프 스트림 행 때문에 트레이스에서 특정 레이어 위치를 찾기 어려울 때"
       }
     },
     "beefiker/superloopy:skills/superloopy-backend/SKILL.md": {
@@ -16875,6 +16875,35 @@
         "use_when": "배경에 점들을 선으로 잇는 네트워크 효과나 컨페티, 눈 같은 파티클 애니메이션을 브라우저에서 바로 열리는 파일로 만들어야 할 때"
       }
     },
+    "ibnueffendi/clean-axi:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7d1a6a60da560286a9470543e4ef29f57ca727db",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "clean-axi clean --all --dry-run",
+        "network_evidence": "Always include the `impact` of deleting each Tier 2 item (for example: re-downloading AI weights, running `pip install` / `uv sync` / `npm install` again, or re-downloading Playwright browsers) and su",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "automation",
+        "summary_ko": "Windows PC의 디스크 용량과 메모리 사용을 점검하고, 임시 파일·캐시를 휴지통으로 안전하게 정리하도록 도와줍니다. 먼저 읽기 전용으로 상태를 확인한 뒤 미리보기를 보여 주고, 사용자가 승인한 항목만 실행합니다. 숨은 백그라운드 프로세스와 시작 프로그램, 사용하지 않는 앱도 목록으로 보여 주며, 앱 삭제나 프로세스 종료는 사용자가 직접 결정합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "PC 정리",
+            "디스크 용량 확보",
+            "RAM 점검",
+            "시작 프로그램 관리"
+          ]
+        },
+        "use_when": "C 드라이브 용량이 부족하거나 PC가 느려서 캐시와 불필요한 파일을 안전하게 정리하고 싶을 때"
+      }
+    },
     "igorwarzocha/howaboua-agent-stuff:.cursor/skills/pi-stuff-delivery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21740,31 +21769,31 @@
     "loom-fun/loom-skills:skills/loom-benchmark/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cdf02f76065f1820f127253dbc80c891358f866b",
+      "skill_md_hash": "c30fd4ce8681e310842b399eb86788b699bd05b7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "\"$S/golden.py\" $P golden.json --llama http://127.0.0.1:8130 --long 1000,2000,16000,32000",
-        "network_evidence": "LLAMACPP_BACKEND=vulkan fetch_llamacpp.sh DIR b12211",
+        "category": "data",
+        "code_evidence": "\"$S/perf.py\" http://127.0.0.1:8160 loom-baseline --model <id> --log perf_log.jsonl",
+        "network_evidence": "$T \"$S/golden.py\" $P golden.json --llama http://127.0.0.1:8130 --long 1000,2000,16000,32000",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "Loom 모델을 llama.cpp ROCm과 비교해 정확성과 성능을 검증하는 방법론입니다. 토큰 단위 골든 비교와 로그 확률 기반 근접 동점 분석, 다중 턴 도구 호출 게이트, 네이티브 컨텍스트 수용 확인, 배치 일관성, 실제 텍스트 기반 디코드·프리필·장문맥·동시 요청 처리량을 측정합니다. 결과는 표와 요약 보고서로 정리하며, 손실과 한계도 함께 적습니다.",
+        "subcategory": "machine-learning",
+        "summary_ko": "Loom으로 포팅한 모델이 llama.cpp ROCm과 같은 답을 내는지 토큰 단위로 대조하고, 도구 호출 대화와 배칭 일관성을 점검합니다. 이어서 디코드, 프리필, 긴 문맥, 동시 요청 처리량을 실제 텍스트 작업으로 재서 llama.cpp 기준선과 나란히 비교한 보고서를 만듭니다. 결과 표와 손실 구간을 숨기지 않고 정리하는 방법까지 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
-            "모델 정확성 검증",
+            "모델 포팅 검증",
             "llama.cpp 성능 비교",
-            "벤치마크 보고서 작성",
-            "추론 처리량 측정"
+            "추론 벤치마크 보고서",
+            "토큰 단위 정확도 대조"
           ]
         },
-        "use_when": "직접 포팅한 Loom 모델이 llama.cpp와 같은 답을 내는지, 그리고 속도가 얼마나 차이 나는지 근거 있는 보고서로 정리해야 할 때"
+        "use_when": "직접 포팅한 Loom 모델이 llama.cpp와 정확도와 속도 면에서 맞는지 공식 수치로 증명해야 할 때"
       }
     },
     "louisfb01/obsidian-agent-vault-template:Skills/scheduled-runs/SKILL.md": {
@@ -26276,30 +26305,29 @@
     "nocobase/nocobase:skills/nocobase-create-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f5c6bcc1aa3738e17c590b0934d75769a84243a",
+      "skill_md_hash": "6d045f481c3a6f08f165cc0e3cbddb7aed7c6c7b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "(cd <parent-directory> && PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 npm_config_registry=https://registry.npmjs.org pnpm create @nocobase/app@beta <name> --template-tag=beta --json)",
-        "network_evidence": "pnpm create @nocobase/app@beta <name> --template-tag=beta --json",
+        "network_evidence": "npm_config_registry=https://registry.npmjs.org pnpm create @nocobase/app@beta",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "NocoBase 3 애플리케이션을 로컬에서 개발용 소스 프로젝트로 만들고, 데이터베이스 설정을 마친 뒤 실행해 접속 주소를 알려 줍니다. 노드와 pnpm 버전을 먼저 확인하고, 설정 검사를 통과한 뒤에만 서버를 띄웁니다. 완료 후에는 생성된 앱의 AGENTS.md와 스킬을 따라 개발을 이어갈 수 있도록 안내합니다.",
+        "summary_ko": "NocoBase 3 개발용 프로젝트를 새 디렉터리에 만들고, 로컬에서 설정과 실행까지 진행합니다. 데이터베이스 선택과 설정 점검을 거쳐 서버를 띄운 뒤 접속 주소와 첫 로그인 계정을 알려 주며, 이후 개발은 생성된 앱의 AGENTS.md와 Skills를 따르도록 안내합니다. 배포나 기존 앱 작업은 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
             "NocoBase 프로젝트 생성",
-            "로컬 개발 환경 구성",
-            "데이터베이스 설정"
+            "로컬 개발 환경 설정",
+            "노코드 백엔드 실행"
           ]
         },
-        "use_when": "NocoBase로 직접 개발해 볼 새 프로젝트를 로컬에 만들고 실행해야 할 때"
+        "use_when": "NocoBase 3를 로컬에서 개발용으로 새로 설치해 실행하고 싶은데 작업 디렉터리에 아직 NocoBase 앱이 없을 때"
       }
     },
     "noizai/skills:skills/chat-with-anyone/SKILL.md": {
@@ -29331,6 +29359,34 @@
         "use_when": "지원 대기열이 오래되어 새 채용 공고를 다시 모으고 점수로 정렬해야 할 때"
       }
     },
+    "qingsongcui/contextcore:plugins/senrelay/skills/contextcore/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5d798a22c3d382e9e2dde10ccd6790e6bd2c82cc",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "curl -sS -G \"http://127.0.0.1:8420/api/handoffs/relay/conversation\" \\",
+        "network_evidence": "Use ContextCore MCP tools for daily working memory and explicit conversation relay. Lifecycle hooks capture events silently without rewriting messages.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "작업 시작 전에 프로젝트와 개인의 기억을 불러와 이전 결정, 선호, 주의점을 참고하게 해 주는 스킬입니다. 확정된 결정과 선호, 검증된 교훈, 작업 진행 상태를 저장하고, 이전 대화를 선택해 전체 내용을 읽은 뒤 요약본으로 이어서 작업하는 기능도 제공합니다. 실행 제한과 미해결 충돌을 확인하며 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "작업 기억 관리",
+            "이전 대화 이어가기",
+            "결정 사항 저장"
+          ]
+        },
+        "use_when": "이전에 내린 결정과 주의사항을 이어받아 프로젝트 작업을 계속해야 할 때"
+      }
+    },
     "qixing-jk/all-api-hub:.agents/skills/live-extension-ui-automation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31087,6 +31143,34 @@
           ]
         },
         "use_when": "텍스트로 만든 이미지를 업스케일하고 영상으로 바꾸는 여러 단계 작업을 한 번에 돌리고 싶을 때"
+      }
+    },
+    "sandeco/fast-fix:.agents/skills/fast-fix-printer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bee16e8edbfafcb5ba733f9652e0c0c9d09e21d8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "- macOS e Linux: `lpstat -p -d` (impressoras e padrão), `lpstat -o` (fila).",
+        "network_evidence": "- Rede: descubra o IP pela porta (`Get-PrinterPort`, ou `lpstat -v`) e teste com `ping <ip>`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "프린터를 새로 추가하거나 인쇄 대기열이 막혀 문서가 나오지 않는 문제를 점검합니다. 먼저 프린터 상태와 대기열을 읽기 전용으로 확인하고, 실제로 바꾸기 전에 매번 확인을 받습니다. 설정이 끝나면 테스트 페이지를 출력해 제대로 나오는지 확인합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "프린터 설정",
+            "인쇄 대기열 정리",
+            "오프라인 프린터 복구"
+          ]
+        },
+        "use_when": "프린터를 새로 연결해야 하거나 인쇄를 눌렀는데 문서가 나오지 않을 때"
       }
     },
     "sangrokjung/claude-forge:skills/cc-dev-agent/SKILL.md": {
@@ -34478,32 +34562,31 @@
     "talsiach/take-one:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8ccdab3a899a363ec87e8832d7d36b8b82b6aa4a",
+      "skill_md_hash": "864e7bf1769ed038b7366fd4ec26c3a3fe8cbed0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Higgsfield, Seedance, Kling, Suno, ElevenLabs and the like",
+        "account_evidence": "Higgsfield, Seedance, Kling, Suno, ElevenLabs and the like: paid services are offered as options, not required, so the required account is not clearly needed.",
         "category": "design",
-        "code_evidence": "Every frame must be a pure function of time `t` (seeded randomness only), so frames can render in parallel and out of order.",
-        "network_evidence": "Music: a user-supplied track or a Suno prompt from `references/audio.md`",
+        "code_evidence": "Short films rendered from code: a web page draws every frame as a pure function of time, headless Chrome captures the frames, ffmpeg makes the MP4.",
+        "network_evidence": "Before the pitch, look for Codex (`codex --version`, or inside the ChatGPT app on a Mac, `references/toolbox.md`), a Higgsfield connector in the session, and Claude in Chrome.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "짧은 요청 하나로 코드가 그려 내는 짧은 영상을 만들어 줍니다. 기획, 콘셉트, 대본, 스토리보드, 촬영과 편집, 음악까지 여러 역할을 나누어 진행하고, 완성 전에 별도의 검토자가 점수를 매깁니다. 브랜드 사이트에서 색과 글꼴을 읽어 반영하며, 진행 중 비용이나 크레딧이 드는 단계는 먼저 금액을 보여 주고 승인을 받습니다. 결과물에는 리뷰 화면이 함께 열려 프레임에 직접 메모를 남길 수 있습니다.",
+        "summary_ko": "짧은 요청을 받으면 기획, 연출, 작가, 촬영, 편집, 검수 등 열두 개 역할을 나눠 코드로 그린 짧은 영상을 완성해 주는 스킬입니다. 브랜드 사이트를 읽어 분위기를 맞추고, 코드만 쓰는 방법과 실사 이미지, 영상 모델 활용 방법 중 무엇이 좋을지 비용과 함께 제안합니다. 완성본은 새 시각으로 점수를 매기고, 로컬 검토 화면에서 프레임별 메모를 받아 다음 버전에 반영합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer",
-            "general"
+            "marketer"
           ],
           "use_cases": [
             "제품 소개 영상",
-            "짧은 설명 영상",
-            "브랜드 영상",
-            "뮤직비디오 제작"
+            "코드 기반 영상 제작",
+            "영상 검수",
+            "브랜드 영상"
           ]
         },
-        "use_when": "제품 출시 영상이나 설명 영상을 코드로 짧게 만들어야 할 때"
+        "use_when": "제품 출시 영상이나 설명 영상을 짧게 만들어야 하는데 어떤 방식이 좋을지 비용과 함께 비교하고 싶을 때"
       }
     },
     "tamdogood/builder-essential-skills:skills/code-standards/SKILL.md": {
@@ -40836,6 +40919,11 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "387f54176ef7a585f13c3c0287c75944307db24d"
+    },
+    "mdpsec/bug-bounty-hunting-prompts:skills/bb-browser-walk/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "ce1af756380e37f80a882739f1e85ec21bac5183"
     },
     "mims-harvard/tooluniverse:skills/setup-af3_torch-remote-tool/SKILL.md": {
       "prompt_version": "v6",

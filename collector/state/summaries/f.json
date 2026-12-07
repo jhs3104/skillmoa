@@ -5193,6 +5193,34 @@
         "use_when": "머신러닝이나 컴퓨터 비전 주제의 관련 연구를 찾아 문헌 리뷰를 만들어야 할 때"
       }
     },
+    "bd-dxg/skills:github-issue-creator/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b6c4e2325330bf632f5b42bc1ef43f69be87798f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "gh label list --repo \"$OWNER_REPO\"                                  # the real label names",
+        "category": "development",
+        "code_evidence": "gh repo view --json nameWithOwner -q .nameWithOwner)  # or explicit owner/repo",
+        "network_evidence": "gh api \"repos/$OWNER_REPO/issue-types\" 2>/dev/null                  # types; may be [] or 404",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "git",
+        "summary_ko": "GitHub 저장소의 이슈 타입, 라벨, 이슈 템플릿을 먼저 조회한 뒤 그 설정에 맞춰 이슈를 등록합니다. 저장소에 없는 분류나 라벨은 임의로 만들지 않고, 템플릿의 필수 항목을 채워 본문을 작성합니다. 등록 후에는 실제로 적용된 타입과 라벨을 확인해 결과 링크와 함께 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "GitHub 이슈 등록",
+            "이슈 템플릿 작성",
+            "라벨 지정"
+          ]
+        },
+        "use_when": "GitHub 저장소에 버그나 기능 요청 이슈를 저장소 고유의 템플릿과 라벨에 맞춰 등록해야 할 때"
+      }
+    },
     "beefiker/superloopy:skills/say-it-straight/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -10397,6 +10425,34 @@
           ]
         },
         "use_when": "회사 제품이나 주제를 45초 안팎의 세로형 설명 영상으로 만들어 쇼츠나 릴스에 올려야 할 때"
+      }
+    },
+    "dimon94/skills:skills/create-verification-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2719d5705ed930da56cc309432a86cc924f293d3",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run its own instructions end to end once: launch, doctor, drive ONE mapped feature (one is enough;",
+        "network_evidence": "For a short-lived CLI or TUI there is no server to keep alive: launch means build the binary (or install deps) once,",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "이 스킬은 저장소의 코드를 읽고 그 프로젝트 전용 검증 스킬(verify-앱이름)을 만들어 줍니다. 생성된 스킬은 앱을 띄우고 사용자가 하듯 기능을 조작하며, 화면이나 출력, 파일과 데이터의 변화를 증거로 남긴 뒤 실행 환경을 정리하는 순서를 안내합니다. 기능 목록 파일도 함께 만들어 이후에 다른 기능을 같은 방식으로 확인할 수 있게 합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "검증 스킬 생성",
+            "앱 동작 검증",
+            "기능 목록 작성"
+          ]
+        },
+        "use_when": "프로젝트의 UI, CLI, 서비스 동작을 사용자 관점에서 재현하고 증거를 남길 검증 스킬이 아직 없을 때"
       }
     },
     "dingduff/dingduff-public:plugins/dingduff/skills/dingduff-legal-citation-format/SKILL.md": {
@@ -16178,30 +16234,29 @@
     "iamzifei/show-me-the-money:skills/money-panel/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8152ddf2463710af0efa632c070c2a810c9c7a86",
+      "skill_md_hash": "f3be94f432081dd753c7f140b9906d1c5385a4a5",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Invoke `/money-review-investor` with the same plan inputs.",
+        "code_evidence": "Finish with `node ../money/scripts/startup.mjs money-panel --outcome completed`.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "사업 계획을 투자자, 고객, 운영자, 회의론자 네 관점으로 차례로 검토하고 점수를 합산해 출시, 수정 후 출시, 재작업, 중단 또는 방향 전환 중 하나의 최종 판정을 냅니다. 네 관점이 같은 문제를 지적한 항목은 실행할 조치로 정리하고, 의견이 갈린 부분과 사용자가 직접 판단해야 할 선택지만 따로 보여 줍니다. 마지막에는 가장 피하기 쉬운 질문과 이번 주에 할 일 세 가지를 제시합니다.",
+        "summary_ko": "사업 계획서 하나를 투자자, 고객, 운영자, 회의론자 네 관점에서 차례로 검토해 최종 판정을 내립니다. 관점끼리 의견이 같은 항목은 정리해 바로 실행할 과제로 묶고, 의견이 갈리는 지점과 사용자가 직접 정해야 할 선택만 골라 보여 줍니다. 마지막에는 이번 주에 할 일 세 가지와 사람들이 피하기 쉬운 질문을 함께 정리합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "product",
-            "general"
+            "product"
           ],
           "use_cases": [
             "사업 계획 검토",
-            "투자 전 검증",
-            "기획 리뷰"
+            "투자 가능성 점검",
+            "출시 전 리스크 점검"
           ]
         },
-        "use_when": "사업 계획을 실행에 옮기기 전에 여러 관점에서 한꺼번에 검증하고 싶을 때"
+        "use_when": "만들기 전에 사업 계획을 투자자와 고객 입장에서 한꺼번에 점검하고, 엇갈리는 판단만 직접 정하고 싶을 때"
       }
     },
     "iamzifei/wechat-article-publisher-skill:skills/wechat-article-publisher/SKILL.md": {
@@ -19163,17 +19218,17 @@
     "kinprove/genealogy-research-recipes:skills/genealogy-research-recipes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1c4c1d8b4a46144f477f7a3c2880f37b5f09a852",
+      "skill_md_hash": "29e0dca230eab3611e27b5bda138f6ccf8213603",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
         "code_evidence": null,
-        "network_evidence": "Use Geni for name variants, relationship paths, citations, projects, merge decisions, tree conflicts and GEDCOM exports.",
+        "network_evidence": "authorship does not require a Kinprove account, connector or scoring engine.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "web-research",
-        "summary_ko": "조상의 신원, 부모 관계, 출신지를 밝히는 가계 연구를 DNA 매치와 역사 기록으로 진행하도록 돕습니다. 기록끼리 또는 DNA 결과와 충돌할 때 어떤 근거로 결론을 내릴 수 있는지 판단 기준을 제시하고, 기록 보관소와 조사 사이트별 검색 순서, 조사 로그와 인용 작성 방법을 안내합니다. DNA 결과는 친족 관계의 가능성으로만 해석하도록 한계도 함께 짚어 줍니다.",
+        "subcategory": "academic",
+        "summary_ko": "DNA 매칭 결과와 역사 기록을 함께 놓고 조상의 신원, 부모 관계, 출신지를 추적하는 방법을 정리한 스킬입니다. 서로 충돌하는 기록이나 DNA 결과를 대조하고, 기록 보관소와 족보 사이트에서 자료를 찾는 순서를 안내합니다. 연구 질문, 검색 기록, 다음 할 일을 로그로 남기며 조사를 이어가도록 돕습니다. 살아 있는 사람의 데이터를 외부로 옮기기 전에 확인할 항목도 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19181,13 +19236,13 @@
             "general"
           ],
           "use_cases": [
-            "가계 조사",
+            "족보 연구",
             "DNA 매치 해석",
-            "기록 검색",
-            "조사 로그 작성"
+            "조상 기록 추적",
+            "친자 관계 검증"
           ]
         },
-        "use_when": "조상의 부모나 출신지가 기록마다 다르게 나와 DNA 매치와 함께 따져 봐야 할 때"
+        "use_when": "조상의 부모나 출신지가 기록과 DNA 결과에서 서로 맞지 않아 어느 쪽을 믿을지 정해야 할 때"
       }
     },
     "kishormorol/cli-faq-shortcuts:SKILL.md": {
@@ -32563,35 +32618,6 @@
         "use_when": "프로세서 프로젝트의 아키텍처·설계 문서가 흩어져 있어 읽는 순서와 문서 책임을 다시 세워야 할 때"
       }
     },
-    "skala-io/legal-skills:skills/client-alert-drafting/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "f2357a9e11ffd04e1f97627f68d68d2ac6f4c2ce",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "documents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "office",
-        "summary_ko": "새로 나온 법령, 규정, 판례를 고객에게 알리는 법률 고객 공지문(클라이언트 알러트)의 초안을 작성해 줍니다. 핵심 내용을 요약한 개요, 주요 시사점 목록, 배경과 변경 내용, 실무 고려 사항을 정해진 구조에 맞춰 정리하며, 결과물은 Word(.docx) 또는 Markdown(.md) 중에서 고를 수 있습니다. 회사, 소송, 규제, 노무, 세무, 지식재산 등 여러 실무 분야에 맞춰 강조점을 조정합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "법률 고객 공지문 작성",
-            "법령 변경 안내",
-            "판례 요약",
-            "Word 문서 생성"
-          ]
-        },
-        "use_when": "새 법령이나 판례가 나와 고객사에 영향을 알리는 공지문을 법률 사무소 명의로 작성해야 할 때"
-      }
-    },
     "skillberry-ai/cap-evolve:.claude/skills/docs-change/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34693,7 +34719,7 @@
     "taracodlabs/aiden:skills/code_execution/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "32a0d7c15a10b6282ad998e62622bdf8c6dfe146",
+      "skill_md_hash": "d6a1c59b26c7195c0ece96d455614c1d88d3bae8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -34703,7 +34729,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Windows 환경에서 Python이나 Node.js 스크립트를 실행할 때 경로와 명령 문법을 맞춰 주는 가이드입니다. 실행 전에 Python 경로와 Node.js 버전을 확인하고, 표준 출력과 오류를 함께 받아 결과를 빠짐없이 보여 줍니다. 작업이 끝나면 임시 파일을 정리하고, 리눅스 명령 대신 Windows 명령을 쓰도록 안내합니다.",
+        "summary_ko": "Windows에서 Python이나 Node.js 스크립트를 실행할 때 따를 절차를 안내합니다. PowerShell 문법으로 명령을 쓰고, 경로를 전체 경로로 지정하며, 실행 전 Python 경로와 Node.js 버전을 확인합니다. 실행 결과의 표준 출력과 오류를 모두 받아 보여 주고, 임시 파일은 실행 후 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34711,11 +34737,12 @@
           ],
           "use_cases": [
             "스크립트 실행",
-            "Python 실행 확인",
-            "Node.js 실행"
+            "Python 실행",
+            "Node.js 실행",
+            "Windows 명령 실행"
           ]
         },
-        "use_when": "Windows에서 Python이나 Node.js 스크립트를 실행하고 그 결과를 정확히 확인해야 할 때"
+        "use_when": "Windows에서 Python이나 Node.js 스크립트를 실행하고 결과를 확인해야 할 때"
       }
     },
     "taylorhuston/local-life-manager:.claude/skills/advise/SKILL.md": {
@@ -36113,30 +36140,31 @@
     "tripo-developer/tripo-studio-mcp:skills/tripo-studio-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "107ce2f1972614a858aacc5063c9485f5e35a33f",
+      "skill_md_hash": "e52d89753450eab3cd555929b59eb9d599ef7382",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Account questions, sensitive logs and literal-input limits",
-        "category": "design",
-        "code_evidence": null,
-        "network_evidence": "Use the connected Tripo Studio MCP to create 3D models",
+        "account_evidence": "Plan concurrency slots are limited (for example, 1 active task on Basic)",
+        "category": "development",
+        "code_evidence": "Submit once with a stable `idempotency_key`; retain the creating tool name, key",
+        "network_evidence": "Use the connected Tripo Studio MCP to create 3D models from text or images",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "visual-design",
-        "summary_ko": "Tripo Studio MCP 서버에 연결해 텍스트나 이미지로 3D 모델을 만들고, 형상과 재질을 편집하고, 리깅이나 애니메이션을 적용하고, 파일을 가져오거나 내보내는 작업을 진행합니다. 진행 중인 작업의 상태를 확인하고 실패한 작업을 복구하는 절차도 함께 다룹니다. Tripo Studio 전용 도구를 쓰는 스킬입니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Tripo Studio MCP가 연결된 상태에서 텍스트나 이미지로 3D 모델을 만들고, 형상과 재질을 편집하며, 리깅과 모션을 적용하고, 파일을 가져오거나 내보내는 작업을 진행합니다. 진행 중인 작업의 상태를 확인하고 실패한 요청을 복구하는 절차도 함께 다룹니다. 요청한 범위의 결과만 전달하며, 비용과 계정 조건은 참고 정보로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "3D 모델 생성",
-            "모델 리깅과 애니메이션",
+            "3D 모델 편집",
+            "리깅과 애니메이션",
             "3D 파일 내보내기"
           ]
         },
-        "use_when": "텍스트나 이미지로 만든 3D 모델을 리깅하고 애니메이션을 입힌 뒤 게임 엔진용 파일로 내보내야 할 때"
+        "use_when": "텍스트나 이미지로 만든 3D 모델을 Tripo Studio에서 편집, 리깅, 애니메이션 적용, 내보내기까지 이어서 처리해야 할 때"
       }
     },
     "tronghieu/agent-skills:skills/data-scientist/SKILL.md": {

@@ -5459,31 +5459,31 @@
     "bbuf/ai-infra-auto-driven-skills:skills/llm-pipeline-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8ae93ecde47f9088326bdc3f5b55bb701ca85ff8",
+      "skill_md_hash": "cf8f35f5c53e7fb9ac3ac01b8bcf4d41a976d990",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
+        "category": "development",
         "code_evidence": "python3 scripts/layer_timeline_analyzer.py \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "LLM 추론 프로파일러 트레이스를 포워드 패스, 레이어, 커널 단위로 나눠 어떤 레이어가 시간을 많이 쓰는지 찾아 줍니다. 레이어 경계 앵커 커널을 기준으로 정상 상태 포워드 패스를 고르고, 레이어별 시간표와 대표 레이어의 커널 흐름표를 만들며, 필요하면 Perfetto에서 볼 시간 구간도 알려 줍니다. 모델 설정 파일을 함께 읽어 레이어 종류를 분류합니다.",
+        "subcategory": "debugging",
+        "summary_ko": "LLM 추론 과정에서 저장된 torch profiler 트레이스를 읽어, 포워드 패스별 시간과 레이어별 소요 시간을 표로 정리해 줍니다. 어떤 레이어 종류가 병목인지 찾고, 대표 레이어의 커널 실행 흐름을 확인한 뒤 Perfetto UI에서 해당 구간으로 이동할 시간 범위까지 알려줍니다. 여러 스크립트를 순서대로 실행하는 방식으로 진행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
             "LLM 프로파일링",
             "레이어별 성능 분석",
-            "커널 병목 분석",
-            "Perfetto 트레이스 탐색"
+            "커널 실행 흐름 확인",
+            "Perfetto 시간 구간 탐색"
           ]
         },
-        "use_when": "프로파일러 요약으로는 부족해서 LLM 추론에서 레이어별 병목과 커널 구성을 Perfetto로 따라가며 확인해야 할 때"
+        "use_when": "LLM 추론 트레이스에서 어느 레이어가 느린지 찾고 Perfetto에서 그 구간을 확인해야 할 때"
       }
     },
     "bear2u/my-skills:skills/code-changelog/SKILL.md": {
@@ -10153,6 +10153,35 @@
           ]
         },
         "use_when": "PolarDB 클러스터의 LogIndex 지연과 저장소 사용량을 매일 확인하고 이상 징후를 보고서로 받아야 할 때"
+      }
+    },
+    "dimon94/skills:skills/do-not-repeat-yourself/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "46e15e41e31ae688fd17c83ee3a1e513adeffb26",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "code-quality",
+        "summary_ko": "새 헬퍼, 유틸리티, 검증기, 스킬이나 프롬프트 규칙을 추가하기 전에 저장소와 표준 라이브러리에서 이미 있는 구현을 먼저 찾아 재사용할 수 있는지 점검하도록 돕습니다. 중복된 규칙이나 로직을 발견하면 소유자를 하나로 정하고 나머지는 참조로 바꾸며, 마지막에 검색 범위와 재사용 내역, 남은 중복을 DRY 기록으로 정리합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "중복 코드 점검",
+            "기존 유틸리티 재사용",
+            "리팩터링 전 확인",
+            "커밋 전 점검"
+          ]
+        },
+        "use_when": "코드나 스킬에 재사용 가능한 헬퍼, 검증기, 규칙을 새로 추가하기 전이나 커밋 직전에 기존 구현과 중복되는지 확인해야 할 때"
       }
     },
     "dkyazzentwatwa/chatgpt-skills:geo-toolkit/SKILL.md": {
@@ -14844,31 +14873,31 @@
     "google-gemini/gemini-skills:skills/gemini-live-api-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e2056d7d3b0bb9bf400b16a6b75bacb36c850b33",
+      "skill_md_hash": "601eb221440d6d4e3357887b9110bf52d7672f5c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "SDKs `>= 3.0.0` default to `v1`",
+        "account_evidence": "Always initialize clients with `http_options={\"api_version\": \"v1beta\"}` (Python) or `{ httpOptions: { apiVersion: \"v1beta\" } }` (JS/TS).",
         "category": "development",
-        "code_evidence": "pip install -U google-genai",
-        "network_evidence": "Connects directly via **WebSockets**. For WebRTC support or simplified integration, use a [partner integration]",
+        "code_evidence": "await session.send_realtime_input(text=\"Hello, how are you?\")",
+        "network_evidence": "The Live API connects directly via **WebSockets**.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Gemini Live API로 음성과 영상을 실시간으로 주고받는 애플리케이션을 만드는 방법을 안내합니다. WebSocket 연결, 오디오와 영상 전송, 음성 응답과 자막 처리, 도구 호출, 세션 관리를 다룹니다. 기존 Live 모델에서 최신 모델로 옮기는 절차와 실시간 번역, 실시간 음성 인식 구성도 함께 설명합니다.",
+        "summary_ko": "Gemini Live API로 음성과 영상을 실시간으로 주고받는 애플리케이션을 만들 때 WebSocket 연결, 음성 입출력, 화면 프레임 전송, 도구 호출, 세션 관리 방법을 안내합니다. 개발자가 바로 적용할 수 있도록 Python과 JavaScript 예제를 함께 제시하며, 기존 Live 모델에서 Gemini 4 Live 계열로 옮기는 절차도 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "실시간 음성 대화 앱",
+            "실시간 음성 대화 앱 개발",
             "Live API 연동",
             "모델 마이그레이션",
-            "실시간 번역",
+            "실시간 음성 번역",
             "실시간 음성 인식"
           ]
         },
-        "use_when": "웹이나 앱에서 사용자와 음성 대화를 실시간으로 주고받는 기능을 새로 만들거나 기존 Live API 코드를 최신 모델로 옮겨야 할 때"
+        "use_when": "음성이나 영상으로 Gemini와 실시간 대화하는 앱을 만들거나 기존 Live API 모델을 최신 모델로 옮겨야 할 때"
       }
     },
     "google-labs-code/stitch-skills:plugins/stitch-build/skills/react-components/SKILL.md": {
@@ -16274,46 +16303,17 @@
     "iamzifei/show-me-the-money:skills/money-discover/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a41ac4310615d5bd18a85b9610442550da63bb45",
+      "skill_md_hash": "b332ca62a911cdf61b4a7972e9262ab02596291e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": null,
+        "category": "productivity",
+        "code_evidence": "> **Startup**: one call — `node ../money/scripts/startup.mjs money-discover` (add `--mode headless` when running headless). It resolves state, writes telemetry and returns the relevant learnings, atom",
         "network_evidence": "Search for trending topics on Product Hunt, Hacker News, X/Twitter, Reddit",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "business-ops",
-        "summary_ko": "사용자의 기술과 자원, 시장 흐름을 바탕으로 수익성 있는 사업 아이디어 다섯 개를 찾아 줍니다. 각 아이디어는 수익 모델, 첫 고객을 얻는 경로, 6개월 후 예상 매출로 정리되고, 선택한 아이디어는 6개 질문으로 검증합니다. 이어서 경쟁사 중 벤치마크 하나를 골라 가격과 유입 경로를 비교하고, 1주일 안에 시험할 최소 실행안과 4주 실행 계획을 한 장으로 만듭니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "사업 아이디어 발굴",
-            "시장 조사",
-            "경쟁사 분석",
-            "창업 실행 계획"
-          ]
-        },
-        "use_when": "무엇을 만들지 정하지 못했고 솔로 창업으로 첫 매출을 낼 아이디어를 찾아야 할 때"
-      }
-    },
-    "iamzifei/show-me-the-money:skills/money-learn/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "25f1fb5d3e4ba17b5a8d3a90046826f21e745f4d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "show-me-the-money의 money-learn은 프로젝트에서 얻은 가격, 채널, 고객 관련 검증된 패턴을 한 줄씩 저장하고 검색하고 정리하는 스킬입니다. 저장된 패턴은 다른 money-* 스킬이 실행될 때 자동으로 불러와져, 이미 무효로 판명된 제안을 반복하지 않도록 돕습니다. 여러 프로젝트에 공통으로 맞는 패턴은 포트폴리오 층으로 올려 함께 쓸 수 있습니다.",
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "사용자의 기술과 제약을 바탕으로 수익성 있는 사업 아이디어를 찾아 주는 스킬입니다. 트렌드, 불만 사항, 경쟁 공백을 조사해 아이디어 다섯 개를 정리하고, 수요와 대안을 묻는 여섯 가지 질문으로 검증합니다. 이어서 벤치마크 후보를 네 가지 기준으로 걸러 경쟁 분석과 차별화 전략, 한 페이지 전략 요약을 만듭니다. 마지막에는 바로 시연할 수 있는 최소 범위의 베팅 문장을 제시합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -16321,12 +16321,42 @@
             "general"
           ],
           "use_cases": [
-            "프로젝트 학습 기록",
-            "가격·채널 패턴 관리",
-            "스킬 간 맥락 공유"
+            "사업 아이디어 발굴",
+            "시장 조사",
+            "경쟁사 분석",
+            "차별화 전략 수립"
           ]
         },
-        "use_when": "고객 반응이나 가격 실험에서 얻은 패턴을 다음 작업에도 반영되도록 기록해 두어야 할 때"
+        "use_when": "아직 만들 제품이 정해지지 않았는데 수익을 낼 수 있는 시장 기회와 경쟁 상황을 조사해야 할 때"
+      }
+    },
+    "iamzifei/show-me-the-money:skills/money-learn/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "890641fac0f204516ace435fb1a6837d4f9f7ece",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "node ../money/scripts/startup.mjs money-learn",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "notes-calendar",
+        "summary_ko": "프로젝트에서 얻은 짧은 패턴 하나를 한 줄씩 저장하고, 검색하고, 신뢰도에 따라 정리하는 학습 노트 도구입니다. 저장한 패턴은 이후 다른 머니 계열 스킬이 작업할 때 자동으로 불러와 같은 제안을 반복하지 않도록 돕습니다. 프로젝트 안에서 검증된 패턴을 여러 프로젝트에 공통으로 쓰는 포트폴리오 학습 목록으로 올리거나 되돌릴 수도 있습니다. 대화 중 나온 패턴은 근거와 신뢰도를 함께 확인한 뒤 저장합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "학습 기록 관리",
+            "패턴 저장과 검색",
+            "프로젝트 지식 정리"
+          ]
+        },
+        "use_when": "고객 반응, 가격 실험, 효과 있었던 채널처럼 다음 작업에도 기억해야 할 발견을 한 줄로 남기고 싶을 때"
       }
     },
     "iart-ai/explainer-video-skills:skills/diagram-animation/SKILL.md": {
@@ -18010,7 +18040,7 @@
     "jeffallan/claude-skills:plugin/skills/architecture-designer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "63823d1e24b70043f424b2d910bd37968fb2f9b1",
+      "skill_md_hash": "108eecf94db9908499edb932fbed8b643c5b0680",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -18020,21 +18050,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "시스템 요구사항을 정리한 뒤 구성 요소와 상호작용을 담은 아키텍처 다이어그램을 만들고, 주요 결정마다 대안과 트레이드오프를 적은 ADR 문서를 작성해 줍니다. 확장성, 장애 대응, 운영 복잡도를 함께 검토하며, 모놀리식과 마이크로서비스 같은 구조 선택을 정리하는 데 도움을 줍니다.",
+        "summary_ko": "이 스킬은 새 시스템의 구조를 설계하거나 기존 설계를 검토할 때 요구사항을 정리하고, 구성 요소와 상호작용을 Mermaid 다이어그램으로 그려 줍니다. 주요 결정마다 대안과 트레이드오프를 담은 ADR을 작성하고, 기술 선택의 근거와 장애 대응 및 위험 완화 방안을 함께 정리합니다. 설계안은 이해관계자 검토를 거친 뒤 확정하는 흐름으로 진행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "시스템 아키텍처 설계",
             "ADR 작성",
-            "마이크로서비스 구조 검토",
-            "확장성 계획"
+            "마이크로서비스 구조화",
+            "확장성 계획",
+            "기술 스택 선택"
           ]
         },
-        "use_when": "새 서비스의 전체 구조를 정하거나 기존 설계의 병목을 검토하면서 기술 선택 이유를 문서로 남겨야 할 때"
+        "use_when": "여러 서비스로 나뉜 시스템의 구조를 정하거나 기존 아키텍처를 검토하면서 기술 선택의 근거를 문서로 남겨야 할 때"
       }
     },
     "jeffli1993/seo-audit-skill:seo-audit/SKILL.md": {
@@ -22946,29 +22976,30 @@
     "maximhq/bifrost:.claude/skills/live-store/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fe7d1a39046925b9c97892ecc2d6bf485611f2f8",
+      "skill_md_hash": "97c6d3e8c7e658bc1b08a579063b0951181ff7cd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "- **Raw-map lint:** `cd tests/rawmaps && GOWORK=off go test -count=1 ./...` (without `-count=1` Go reports a cached pass)",
+        "code_evidence": "Run the tests: cd tests/managersplit && GOWORK=off go test -count=1 ./...",
         "network_evidence": "| Settings record | a settings kind stored as one value (client with the MCP settings, framework, proxy, auth, complexity analyzer) | nothing is stored, so the accessor returns the package default | `",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Bifrost 서버 코드에서 메모리에 보관하는 데이터를 추가하거나 바꿀 때, 저장 구조 선택, 등록, 쓰기와 재적재 규칙, 요청 경로 읽기, 부팅 로딩, 필요한 테스트까지 단계별로 따라 하도록 정리한 안내입니다. 규칙을 따르지 않는 기존 코드 목록도 함께 제시해 그대로 복사하지 않도록 알려 줍니다.",
+        "summary_ko": "Bifrost 프로세스가 메모리에 보관하는 설정, 캐시, 런타임 상태를 추가하거나 바꿀 때 따라야 할 절차를 정리한 스킬입니다. 자료 구조 선택, 저장소 등록, 쓰기 경로에서 메모리를 DB와 맞추는 규칙, 요청 경로 읽기, 부팅 시 로딩과 필요한 테스트를 단계별로 안내합니다. 기존 코드 중 아직 규칙을 따르지 않는 부분도 함께 알려 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "인메모리 상태 관리",
+            "인메모리 저장소 설계",
             "설정 쓰기 경로 구현",
-            "라이브 스토어 테스트"
+            "캐시 추가",
+            "라이브 스토어 테스트 작성"
           ]
         },
-        "use_when": "Bifrost 서버에 설정, 캐시, 런타임 상태를 메모리에 새로 두거나 설정을 바꾸는 쓰기 경로를 추가해야 할 때"
+        "use_when": "Bifrost에 설정 종류나 캐시를 새로 추가하거나, 설정을 바꾸는 쓰기 경로와 재로딩 코드를 수정해야 할 때"
       }
     },
     "maxrave-dev/kotlin-footguns:skills/media-playback-footguns/SKILL.md": {
@@ -25664,31 +25695,31 @@
     "nexu-io/opengame:skills/openmotion-game/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "70e14da218cf0ec17ed94b036d82922241a17abd",
+      "skill_md_hash": "1a68cdbd15e25e33545025235c7ea82cf223ac40",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Prefer signed-in OpenDesign (`included`, `unknown`, or live `entitledModelIds`), then BYOK.",
-        "category": "other",
-        "code_evidence": "Run 1 consolidated `openmotion_game_playtest`",
-        "network_evidence": "Call `openmotion_media_use(action:\"inspect\", modality:\"image\")` + `\"audio\"`",
+        "category": "development",
+        "code_evidence": "Verify, Fix Hard Defects",
+        "network_evidence": "Discover live capabilities first (1 parallel turn): Call `openmotion_media_use(action:\"inspect\", modality:\"image\")`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "브라우저에서 바로 플레이할 수 있는 싱글플레이 게임을 만들어 주는 스킬입니다. 2D나 3D 게임의 그래픽과 효과음, 배경음악을 생성하거나 찾아 넣고, 조작과 승패 흐름을 구현한 뒤 자동 테스트로 확인합니다. 완성되면 커버 이미지와 함께 플레이 링크를 전달하고, 필요하면 팀원과 공유할 공개 링크도 만들 수 있습니다.",
+        "subcategory": "game-dev",
+        "summary_ko": "브라우저에서 바로 플레이할 수 있는 싱글플레이 게임을 만들고 다듬는 스튜디오 가이드입니다. 2D 또는 3D 에셋을 찾아 미리보기하고, 이미지와 오디오를 생성해 게임 파일에 넣은 뒤, 조작과 시작·종료 흐름을 검증해 완성본을 만듭니다. 기존 템플릿을 리믹스하는 경우 원하는 부분만 고쳐 빠르게 다시 배포할 수 있습니다. 멀티플레이 요청은 싱글플레이 범위를 먼저 안내합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "designer"
           ],
           "use_cases": [
-            "웹 게임 제작",
+            "브라우저 게임 제작",
             "게임 에셋 생성",
-            "게임 테스트",
-            "게임 공유 링크 발행"
+            "게임 리믹스",
+            "게임 배포"
           ]
         },
-        "use_when": "간단한 웹 게임 아이디어를 실제로 플레이 가능한 결과물과 공유 링크로 받아 보고 싶을 때"
+        "use_when": "브라우저에서 바로 열리는 간단한 싱글플레이 게임을 만들거나 기존 게임 템플릿을 내 취향에 맞게 고쳐야 할 때"
       }
     },
     "nexu-io/openmotion:skills/openmotion-recreate/SKILL.md": {
@@ -27380,31 +27411,30 @@
     "openqodex/openqodex:plugins/claude-code/skills/openqodex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "abe1ca8e6132b0c704561875d69dd0419c7ffc03",
+      "skill_md_hash": "2d7da07b18608987426bc13bf8d79620e933ce4c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npx -y openqodex@0.27.0 review",
-        "network_evidence": "It sends the names and versions of the dependencies in them to osv.dev.",
+        "code_evidence": "OpenQodex reviews a change in one command. It takes a frozen copy of the change, runs the deterministic scanners",
+        "network_evidence": "semgrep downloads its rule packs from the Semgrep registry on each run. At every review and scan of a change, osv-scanner reads every supported lockfile in the repository.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "OpenQodex는 푸시하기 전의 변경 사항을 한 번에 검사합니다. 변경된 파일에 맞는 보안, 비밀값, 의존성, 린트 스캐너의 결과를 모으고, 별도 리뷰어가 각 발견 사항을 확인합니다. 결과는 짧은 영수증과 전체 보고서 경로로 정리되어 나옵니다.",
+        "summary_ko": "푸시 전에 현재 변경분을 한 번의 명령으로 점검합니다. 변경된 파일에 맞는 보안, 비밀값, 의존성, 린트 스캐너를 돌리고, 별도의 리뷰어가 스캐너 결과를 하나씩 확인해 짧은 영수증과 전체 보고서 경로를 보여 줍니다. 수정할 항목은 개발자가 고른 번호에 한해 상세 내용을 확인한 뒤 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "푸시 전 코드 리뷰",
-            "보안 스캔",
-            "비밀값 노출 점검",
-            "의존성 취약점 점검",
+            "코드 리뷰",
+            "보안 점검",
+            "푸시 전 검사",
             "변경 사항 검토"
           ]
         },
-        "use_when": "푸시하기 전에 변경 사항을 코드 리뷰하거나 보안 점검을 해야 할 때, 또는 푸시가 OpenQodex에 의해 차단되거나 경고를 받았을 때"
+        "use_when": "git push 전에 변경한 코드에 보안 문제나 비밀값 노출이 없는지 확인해야 할 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-experiment/SKILL.md": {
@@ -32107,6 +32137,35 @@
         "use_when": "주기적으로 돌아야 하는 워드프레스 콘텐츠 작업이나 여러 단계로 이어지는 프로젝트를 에이전트가 스스로 이어서 처리하게 하고 싶을 때"
       }
     },
+    "sarvamai/skills:dictate/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bea2100f82ced58751878369caa4caf802f2876d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Auth: `api-subscription-key` header (or `Authorization: Bearer <key>`).",
+        "category": "development",
+        "code_evidence": "client.dictate.transcribe(",
+        "network_evidence": "Base URL: `https://api.sarvam.ai`.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "음성을 받아 군더더기를 정리한 전송 가능한 텍스트나 구조화된 JSON, 회의 메모로 바꿔 주는 Sarvam Dictate API 사용법을 안내합니다. 짧은 녹음은 바로 변환하고, 긴 녹음은 비동기 작업으로 처리하며, 실시간 마이크 입력도 다룹니다. 사용자 정의 용어와 말투 규칙을 넣을 수 있고, 결과의 정리 실패 여부를 확인하는 방법도 포함되어 있습니다. 음성 기록을 그대로 받아 적는 용도라면 음성 인식 스킬을 쓰라고 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "음성 받아쓰기 기능 구현",
+            "음성 메모 정리",
+            "음성 기반 폼 입력",
+            "회의 녹음 요약"
+          ]
+        },
+        "use_when": "음성 메모를 정리된 문장이나 폼 입력용 JSON으로 바꾸는 기능을 파이썬이나 JS/TS 앱에 넣어야 할 때"
+      }
+    },
     "scavio-ai/skills:skills/academy-sports-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35559,17 +35618,17 @@
     "taracodlabs/aiden:skills/ascii-art/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ea13aba18d304d05d34622b9471d59e06962fd3b",
+      "skill_md_hash": "56a7836ed303f130158baac69d82a737a20171a6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": "pip install pyfiglet",
         "network_evidence": "pip install pyfiglet",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "터미널 출력이나 README에 넣을 아스키 아트를 만들어 줍니다. 큰 글자 배너, 캐릭터가 말하는 말풍선, 텍스트를 감싸는 상자 테두리를 글꼴과 스타일을 골라 생성하는 방법을 단계별로 안내하며, 배너에 색을 입히는 방법도 포함합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "터미널 스크립트나 README에 쓸 큰 글자 배너, 말풍선 형태의 cowsay 메시지, 텍스트를 감싸는 상자 테두리를 만들어 줍니다. pyfiglet으로 글꼴을 골라 문구를 아스키 아트로 바꾸고, 원하면 ANSI 색을 입힐 수 있습니다. 파이썬 코드 예시를 실행해 결과를 출력하는 방식입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35577,12 +35636,12 @@
           ],
           "use_cases": [
             "터미널 배너",
-            "CLI 시작 화면",
             "아스키 아트",
-            "텍스트 장식"
+            "CLI 시작 화면",
+            "텍스트 상자 테두리"
           ]
         },
-        "use_when": "CLI 스크립트 시작 화면이나 README 제목에 넣을 큰 글자 배너가 필요할 때"
+        "use_when": "CLI 도구 시작 화면이나 README에 넣을 큰 글자 배너가 필요할 때"
       }
     },
     "tashfeenahmed/scallopbot:src/skills/bundled/board/SKILL.md": {
@@ -38474,6 +38533,35 @@
           ]
         },
         "use_when": "Codex가 점점 느려져 로컬 세션과 로그, 워크트리 용량을 안전하게 정리하고 싶을 때"
+      }
+    },
+    "vibevm/vibevm:vibevm/vibedeps/org.vibevm.sdd.vibesdd/1.0.15/skills/openspec-to-vibesdd/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ac0e700a37485d18d5c879236bcd3b8bce11b54d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 -B references/graduation.py preview --source \"$original_project\" --destination \"$native_project\" --vibe-bin \"$vibe_executable\"",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "이미 검토가 끝난 OpenSpec 기능 명세를 vibesdd의 네이티브 작성 방식으로 옮기는 전환 절차입니다. 원본과 대상 프로젝트의 기능별 매핑과 충돌을 미리 보기로 확인하고, 명세 항목을 하나씩 선택해 검토 원장과 승인 절차를 거쳐 가져옵니다. 모든 항목이 완료된 뒤에만 기능의 작성 주체를 네이티브 쪽으로 바꿉니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "OpenSpec 명세 전환",
+            "vibesdd 마이그레이션",
+            "명세 검토 원장 관리"
+          ]
+        },
+        "use_when": "검토가 끝난 OpenSpec 기능 명세를 vibesdd 네이티브 작성 방식으로 명시적으로 옮기기로 결정했을 때"
       }
     },
     "vibewithaisy/app-plan-skill:SKILL.md": {
@@ -41798,11 +41886,6 @@
       "prompt_version": "v6",
       "reason": "han characters outside brackets",
       "skill_md_hash": "9b655a6ede2e3b25eda7f17c38cc6afeb8327e64"
-    },
-    "nexu-io/opengame:skills/openmotion-game/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "d442fea9fb2daad9c005357e540f9c326cb5a153"
     },
     "openai/skills:skills/.curated/aspnet-core/SKILL.md": {
       "prompt_version": "v6",

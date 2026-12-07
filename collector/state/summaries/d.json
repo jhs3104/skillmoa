@@ -3304,6 +3304,36 @@
         "use_when": "직접 세운 AI 에이전트 조직이 창업자의 지시 없이 움직이도록 회사 방향 문서와 CEO 에이전트 지침을 만들어야 할 때"
       }
     },
+    "arpitg1304/robotics-agent-skills:skills/physical-safety-protocol/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "51ed1d5e2511edbe652a8845f56b64122e126f09",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run whatever dry run the stack offers",
+        "network_evidence": "How this maps to `rah` (simulation), LeRobot, ROS 2 and MCP-driven robots: see",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "로봇 팔이나 이동 기반 같은 실제 하드웨어를 에이전트 코드로 움직이기 전에, 움직임마다 운영자의 명시적 승인을 받고 시뮬레이션 미리보기 수치를 함께 보여 주도록 안내합니다. 작게 시작해 천천히 늘리고, 이상이 보이면 먼저 멈추며, 안전 설정 완화나 대화형 보정 도구 실행은 운영자 몫으로 남깁니다. 시뮬레이션 결과는 실제 로봇의 접촉과 타이밍을 보장하지 않는다는 점도 짚습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "로봇 하드웨어 안전",
+            "실기 로봇 실행 승인",
+            "움직임 사전 점검",
+            "안전 설정 보호"
+          ]
+        },
+        "use_when": "에이전트가 짠 코드로 실제 로봇 팔이나 그리퍼를 처음 움직이거나 속도 제한을 바꾸려 할 때"
+      }
+    },
     "arpitg1304/robotics-agent-skills:skills/robotics-software-principles/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4262,17 +4292,17 @@
     "babamba2/superclaude-for-sap:skills/adobe-preview/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c4fa7c0708205bb7076120b233bf2644a21a8ada",
+      "skill_md_hash": "a3d67a94dc76950b616fafec7118f9f36f4f6d60",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "MCP tool `GetAdobeFormContent` and, on the SAP side, FM `ZMCP_FP_CONTENT` with dispatcher action `FP_CONTENT` (S/4, DEV-only install).",
+        "account_evidence": "- MCP tool `GetAdobeFormContent` and, on the SAP side, FM `ZMCP_FP_CONTENT` with dispatcher action `FP_CONTENT` (S/4, DEV-only install).",
         "category": "documents",
         "code_evidence": "node scripts/adobe/build-adobe-preview.mjs build \"<dir>\" --values \"<out>/values.json\" --out-dir \"<out>\" --pdf --jpg [--inspect]",
-        "network_evidence": "Step 2 — Read the form. `GetAdobeFormContent(form_name)` → header (interface, layout type), summary (page areas, subforms, fields, draws, bindings, scripts) and `files`.",
+        "network_evidence": "Step 2 — Read the form.** `GetAdobeFormContent(form_name)` → header (interface, layout type), summary (page areas, subforms, fields, draws, bindings, scripts) and `files`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "SAP의 Adobe 폼(SFP)을 읽어 실제 출력될 모습을 A4 페이지별 미리보기로 그려 줍니다. 폼 정의와 인터페이스의 DDIC 타입에 맞춰 가상의 샘플 값을 채우고, HTML과 함께 브라우저가 있으면 PDF와 JPG도 만듭니다. 실제 업무 데이터는 쓰지 않아 테스트 자료가 없어도 레이아웃을 검토하거나 명세서에 예상 출력물을 첨부할 수 있습니다.",
+        "summary_ko": "SAP Adobe 폼(SFP)의 레이아웃을 읽어 인쇄될 모습을 A4 페이지로 미리 그려 줍니다. 마스터 페이지, 반복 표 머리글, 페이지 나눔, 이미지와 금액·날짜 서식을 반영하고, 폼 인터페이스의 DDIC 타입에 맞춘 가상의 샘플 값으로 채웁니다. 결과는 HTML과 브라우저가 있을 때 PDF·JPG로 저장되며, 실제 업무 데이터는 사용하지 않습니다. 개발 시스템에서는 SAP 예제 폼과 비교해 정확도를 점수로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -4282,10 +4312,10 @@
           "use_cases": [
             "Adobe 폼 미리보기",
             "인쇄 레이아웃 검토",
-            "예상 출력물 작성"
+            "SAP 폼 출력 비교"
           ]
         },
-        "use_when": "테스트 문서를 만들기 전에 SFP Adobe 폼의 인쇄 결과를 미리 확인하고 싶을 때"
+        "use_when": "테스트 문서가 아직 없을 때 Adobe 폼의 인쇄 결과를 미리 보고 싶거나 레이아웃 변경 전후를 비교해야 할 때"
       }
     },
     "babamba2/superclaude-for-sap:skills/analyze-code/SKILL.md": {
@@ -19917,31 +19947,32 @@
     "krisyangdev/motionboard:plugins/motionboard/skills/motionboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ea6e0c733b2bf4817a5f32faf22758fa7bbcbc7b",
+      "skill_md_hash": "a7c5b71352d97c4190aadd0cc67ff7322fc9d7fe",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "npm run check                        # lint, runtime, layout and contrast gate, about a minute",
-        "network_evidence": "Downloading a recipe's source project and the film's music needs network access, and so do check, render and the quality check",
+        "code_evidence": "npm run render -- --quality delivery # the final",
+        "network_evidence": "curl -o preview.mp4 https://media.motionboard.app/<video>.mp4",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "제품 소개 영상을 코드로 만드는 스킬입니다. 애플, 리니어, 피그마 등의 출시 영상에서 가져온 120개 샷 레시피 중 맞는 것을 골라, HTML과 GSAP로 약 10초짜리 샷을 만들고 MP4로 렌더링합니다. 제품 URL이나 저장소를 주면 질문 없이 오프닝, 제품 소개, 기능, 마무리로 이어지는 짧은 런치 필름까지 한 번에 만들 수 있습니다. 만든 뒤에는 원본 미리보기 영상과 같은 순간의 프레임을 비교해 타이밍과 질감을 맞춥니다.",
+        "summary_ko": "제품 소개 영상, 홍보 영상, 앱 예고편을 짧은 모션 그래픽 장면 단위로 만들어 주는 스킬입니다. 로고 공개, 타이핑, 전환 효과 등 120가지 장면 레시피 중에서 맞는 장면을 고르고, 제품의 이름과 색, 실제 화면에 맞게 고쳐 장면마다 완성합니다. 제품 주소나 저장소만 주면 여러 장면을 이어 한 편의 발표 영상으로 묶는 흐름도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "designer"
+            "designer",
+            "product"
           ],
           "use_cases": [
             "제품 소개 영상",
-            "출시 영상",
+            "홍보 영상 제작",
             "모션 그래픽",
-            "화면 전환 효과"
+            "앱 예고편"
           ]
         },
-        "use_when": "제품 URL이나 저장소로 30초 안팎의 출시 영상을 한 번에 만들고 싶을 때"
+        "use_when": "제품 출시 소개 영상이나 앱 예고편을 URL이나 저장소만 보고 짧게 만들어야 할 때"
       }
     },
     "kromahlusenii-ops/ham:SKILL.md": {
@@ -20612,6 +20643,34 @@
           ]
         },
         "use_when": "영상이나 게임 장면에 맞는 배경음악을 여러 악기 트랙으로 작곡해 yovoice 작업에 넣어야 할 때"
+      }
+    },
+    "lemonface0309/charles-skills:skills/design/charles-extract-aesthetic/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "10d766f0de4f106d47d808de12424f16d19acf78",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "`E sheet refs --labels --out work/wall.jpg`",
+        "network_evidence": "├── A creator, an account or posts → their finished pieces, newest and most shared first. X posts:",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "이 스킬은 한 작가나 보드의 작품들에서 시각 스타일을 뽑아, 스타일의 이름과 핵심 효과, 그 효과가 통하는 이유를 정리합니다. 이어서 새 주제의 작품을 같은 느낌으로 만들 수 있는 가이드 문서를 쓰고, 맹검 평가에서 원작과 구분되지 않을 때까지 반복해 다듬습니다. 스타일의 의미만 알고 싶다면 수치를 근거로 한 해설 페이지까지만 만들 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer"
+          ],
+          "use_cases": [
+            "시각 스타일 분석",
+            "스타일 재현 가이드",
+            "디자인 레퍼런스 정리"
+          ]
+        },
+        "use_when": "특정 작가나 사이트의 그래픽 분위기를 똑같이 재현할 새 작품 가이드가 필요할 때"
       }
     },
     "lemonface0309/charles-skills:skills/design/charles-unslop/SKILL.md": {
@@ -23126,6 +23185,35 @@
         "use_when": "작성해 둔 구현 계획을 검토 체크포인트와 함께 끝까지 실행해야 할 때"
       }
     },
+    "mdpsec/bug-bounty-hunting-prompts:skills/bb-triage-gate/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd29225dcab9e4c963ca9c5d099cee4b284b9b30",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Live testing. Ask whether fresh reproduction against the target is authorized right now, and with which researcher-owned accounts.",
+        "category": "security",
+        "code_evidence": "Without a runner, take the newest `archive/pre-gate-escalations/*/result.json` written by `bb-pre-gate-escalation`,",
+        "network_evidence": "Live reproduction against the target, fresh reproduction against the target is authorized right now",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "연구자가 직접 작성한 버그 바운티 보고서를 제출 전에 점검해, 통과(PASS), 반려(REJECTED), 증거 보완(NEEDS-EVIDENCE) 중 하나로 판정해 줍니다. 최소 심각도 기준, 공격자 전달 경로 증명, 플랫폼 분류와 심각도 일치 여부를 확인하고, 가능한 경우 최신 환경에서 재현까지 거쳐 제출 가능 여부와 다음에 해야 할 행동을 알려 줍니다. 파이프라인 안에서도, 단독 보고서에도 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "버그 바운티 보고서 검토",
+            "제출 전 취약점 판정",
+            "취약점 재현 확인"
+          ]
+        },
+        "use_when": "내가 쓴 버그 바운티 제출 보고서가 프로그램에 보낼 만한지 제출 전에 엄격하게 검토받고 싶을 때"
+      }
+    },
     "me2resh/apexyard:.claude/skills/challenge/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23216,17 +23304,17 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-20-migration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d90b5428754658895e9badaf942b88c74703108e",
+      "skill_md_hash": "6b6b4bd245b60deea4e3b2b9bf9007ba4711705b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "const app = new Application(800, 600, { parent: \"screen\" });",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "melonJS 19.x 이하 코드를 20.x로 옮길 때 깨지는 지점을 짚어 줍니다. 비동기 Application.init() 호출 누락, video.init 제거, shader 속성 대신 addPostEffect() 사용, 아직 남아 있는 폐기 API와 그 대체 이름, 20.x 중 바뀐 동작을 정리해 마이그레이션 체크리스트로 쓸 수 있습니다. 게임 엔진 코드를 고치는 개발자가 실패 원인을 빠르게 찾는 데 도움이 됩니다.",
+        "subcategory": "game-dev",
+        "summary_ko": "melonJS 19.x 이하 코드를 20.x로 옮길 때 무엇이 바뀌었는지 정리해 줍니다. 비동기 Application.init() 호출 누락, shader 속성 대신 addPostEffect() 사용, 여전히 남아 있는 deprecated 심볼 목록, 20.x 중 추가로 바뀐 항목을 확인할 수 있습니다. 코드가 실행되지 않을 때 점검 순서도 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23235,10 +23323,10 @@
           "use_cases": [
             "melonJS 마이그레이션",
             "게임 엔진 업그레이드",
-            "폐기 API 점검"
+            "deprecated API 정리"
           ]
         },
-        "use_when": "melonJS 19.x 이하로 만든 게임을 20.x로 올리면서 me.video.init이나 renderable.shader 같은 코드가 실행되지 않을 때"
+        "use_when": "기존 melonJS 19.x 게임을 20.x로 업그레이드하면서 video.init이나 renderable.shader 오류를 고쳐야 할 때"
       }
     },
     "membranedev/application-skills:skills/1msg/SKILL.md": {
@@ -25876,29 +25964,31 @@
     "nejib1/free-llm:skills/free-llm-apis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05247b60d820e89a7ea127a53fbe44102dac2614",
+      "skill_md_hash": "b4c0317e97349a5077ef379ee881ba0e1b43f320",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Give the base URL, where to get the key, and a model ID from the tables below.",
+        "account_evidence": "Prefer **permanent free tiers with no card**. Mention the catch honestly (phone verification, region limits, data used for training, low rate limits).",
         "category": "ai-agents",
         "code_evidence": "npx github:nejib1/Free-LLM        # guided setup, dashboard on http://localhost:4000",
-        "network_evidence": "- `https://free-llm.com/catalog.json` — live",
+        "network_evidence": "`https://free-llm.com/catalog.json` — live",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "용도에 맞는 무료 LLM API 제공처를 골라 주고, 호출 주소와 모델 ID, 요청 한도를 정리해 줍니다. 여러 무료 키를 하나의 주소 뒤에 묶어 한 곳의 한도가 차도 다른 곳으로 넘기는 라우터 구성도 안내합니다. 제공처마다 다른 조건과 주의점을 함께 짚어 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 제공자의 무료 LLM API 목록을 기본 주소, 요금 제한, 가입 조건, 모델 ID와 함께 정리해 줍니다. 카드 없이 쓸 수 있는 무료 제공자를 우선 추천하고, 무료 키 여러 개를 하나의 로컬 주소로 묶어 한도에 걸리면 다른 키로 넘기는 라우터 설정도 안내합니다. 무료 한도는 자주 바뀌므로 최신 데이터는 공개된 JSON 목록을 먼저 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "무료 LLM API 찾기",
-            "API 키 발급 안내",
-            "코딩 에이전트 모델 연결"
+            "코딩 에이전트 모델 연결",
+            "API 요금 절감",
+            "무료 키 여러 개 라우팅"
           ]
         },
-        "use_when": "코딩 에이전트에 연결할 무료 OpenAI 호환 API가 필요할 때"
+        "use_when": "카드 없이 쓸 수 있는 무료 LLM API 키와 호환 엔드포인트가 필요할 때"
       }
     },
     "nekocode/filetree-skill:skills/filetree/SKILL.md": {
@@ -26519,29 +26609,29 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-upgrade/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9cc90f74b8d9c56ed9ace667e27b0e9c0620c36b",
+      "skill_md_hash": "0db4dd48864368725ea196496ea31fddf5a8e6a5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "pnpm install && pnpm dedupe && pnpm nocobase skills sync",
-        "network_evidence": "TARGET=$(npm \"${TARGET_REGISTRY_ARGS[@]}\" view \"$TARGET_PACKAGE@$CHANNEL\" version --prefer-online)",
+        "network_evidence": "npm \"${TARGET_REGISTRY_ARGS[@]}\" view \"$TARGET_PACKAGE@$CHANNEL\" version --prefer-online",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "NocoBase 앱이 만들어진 템플릿의 더 새로운 릴리스를 따라가도록, 기준 버전과 목표 버전의 차이를 파일별로 나누어 템플릿이 바꾼 부분은 가져오고 사용자가 고친 부분은 남깁니다. 변경 계획을 먼저 보여 주고 합의를 거친 뒤 의존성, 데이터 마이그레이션, 스킬을 맞추며, 빌드와 동작 확인까지 마치고 실패하면 되돌리는 방법도 안내합니다.",
+        "summary_ko": "NocoBase 애플리케이션을 생성 시 사용한 템플릿의 더 새로운 릴리스로 옮기는 절차를 안내합니다. 기준 버전과 목표 버전의 차이를 파일별로 비교해 템플릿 변경분만 가져오고, 사용자가 직접 수정한 부분은 보존할 방법을 정리합니다. 작업 전에 되돌릴 수 있는 체크포인트를 만들고 계획에 대한 동의를 받은 뒤 파일을 수정하며, 마지막에 타입 검사와 테스트, 빌드와 동작 확인을 거쳐 완료를 기록합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "NocoBase 템플릿 업그레이드",
-            "NocoBase 에디션 전환",
-            "애플리케이션 소스 병합"
+            "NocoBase 업그레이드",
+            "템플릿 병합",
+            "버전 마이그레이션"
           ]
         },
-        "use_when": "NocoBase 앱을 새 템플릿 버전으로 올리면서 내가 고친 코드와 데이터를 지켜야 할 때"
+        "use_when": "NocoBase 코어나 템플릿을 최신 릴리스로 올리면서 내가 고친 코드와 데이터는 그대로 남겨야 할 때"
       }
     },
     "nocobase/nocobase:packages/libs/db/skills/nocobase-db/SKILL.md": {
@@ -28574,7 +28664,7 @@
     "paradevai/paradev:.agents/skills/cloud-e2e-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "227aae48031a0f6dfed3967e6434ad47bb05c4c9",
+      "skill_md_hash": "b9bada8c29b89ac78e7dd59ff70c299f3ca07d51",
       "summary": {
         "accesses_network": true,
         "account_evidence": "`.env` holds `VERCEL_SANDBOX_TOKEN`, `VERCEL_SANDBOX_TEAM_ID` and",
@@ -28584,19 +28674,19 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "Paradev 클라우드 워크스페이스를 개발용 API로 만들고, 클라우드 박스 안에서 실행되는 데스크톱이 그 API에 접근하는지 실제 환경에서 확인하는 절차입니다. 실행 스크립트가 터널과 게이트를 띄우고 API 주소를 임시로 바꾸며, 종료하면 설정을 되돌립니다. 워크스페이스 생성, 깨우기, 접근 기능을 바꾼 뒤 실제 박스로 검증할 때 쓸 수 있습니다.",
+        "summary_ko": "클라우드 박스 안에서 이 브랜치의 개발 API, 게이트, 데스크톱을 함께 띄워 실제 클라우드 워크스페이스를 만들고 데스크톱이 그 워크스페이스에 도달하는지 끝까지 확인하는 절차입니다. 실행 스크립트가 운영 데이터베이스와 운영 샌드박스에 닿지 않도록 먼저 검사한 뒤 터널을 열고, 워크스페이스 생성부터 준비 완료와 에이전트 작업 시작까지 단계별 시점을 기록하도록 안내합니다. 작업이 끝나면 만든 워크스페이스를 보관해 정리하라고 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "클라우드 워크스페이스 E2E 테스트",
-            "개발 API 연동 검증",
-            "데스크톱 접근 확인"
+            "클라우드 워크스페이스 E2E 검증",
+            "개발 API 터널 설정",
+            "샌드박스 박스 테스트"
           ]
         },
-        "use_when": "워크스페이스 생성이나 깨우기, 접근 로직을 고친 뒤 시드 데이터가 아닌 실제 클라우드 박스에서 동작을 확인해야 할 때"
+        "use_when": "클라우드 워크스페이스 생성, 깨우기, 접속 코드를 바꾼 뒤 시드 데이터가 아닌 실제 박스에서 동작을 확인해야 할 때"
       }
     },
     "paradevai/paradev:.agents/skills/mobile-demo-record/SKILL.md": {
@@ -30606,6 +30696,36 @@
           ]
         },
         "use_when": "외부 레지스트리에서 받은 컨테이너 이미지를 운영에 올리기 전에 스캐너 결과를 검토하고 위험도를 판단해야 할 때"
+      }
+    },
+    "remotion-dev/claude-code-plugin:skills/remotion-best-practices/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "93c1d21449d4ed96aa0a06273e7001d2ddde97cf",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "npx remotion studio",
+        "network_evidence": "Publish the resulting `build/` directory to a static host.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Remotion으로 React 코드 기반 영상을 만들 때 요청에 맞는 Remotion 세부 스킬을 골라 안내하는 길잡이 스킬입니다. 새 영상 구성 만들기, React 마크업 작성, 자막과 멀티미디어 처리, 미리보기 확인, 최종 영상 내보내기, 라이선스와 업그레이드 확인 등 작업 단계마다 필요한 지침을 연결합니다. 사용자는 어떤 세부 스킬을 찾아야 할지 고민하지 않고 작업을 이어 갈 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "React 기반 영상 제작",
+            "Remotion 영상 컴포지션",
+            "영상 미리보기 확인",
+            "영상 내보내기"
+          ]
+        },
+        "use_when": "React 코드로 영상이나 자막이 들어간 영상을 만들거나 고칠 때 어떤 Remotion 가이드를 봐야 할지 모를 때"
       }
     },
     "resciencelab/opc-skills:skills/banner-creator/SKILL.md": {
@@ -35575,32 +35695,31 @@
     "takechanman1228/claude-ecom:skills/ecom-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bd63a22a3d5fc4cc2d9583380123c84c872dd0d7",
+      "skill_md_hash": "d54be71e012d6e457b60db99e4844c57bb29803d",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "marketing",
+        "category": "ai-agents",
         "code_evidence": "scripts/ecom review orders.csv --output <dir>",
-        "network_evidence": null,
+        "network_evidence": "For a connected source use `scripts/ecom review --store <domain>` after following",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "ecommerce",
-        "summary_ko": "온라인 스토어의 주문 데이터로 경영 리뷰를 작성합니다. 30일, 90일, 365일 실적을 신규와 재구매 고객, 매출 동인으로 나눠 보고, 매출과 고객, 상품 영역의 건강 점검 결과를 정리합니다. 우선순위를 매긴 실행 계획과 데이터 한계를 담아 REVIEW.md 파일로 저장합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "온라인 스토어의 주문 데이터를 읽어 경영 요약, 30일·90일·365일 성과, 신규와 재구매 고객 비교, 매출 변동 요인을 정리합니다. 매출, 고객, 상품 영역의 건강 점검 결과와 우선순위가 매겨진 실행 계획을 담은 REVIEW.md 보고서를 만들어 줍니다. 데이터에서 확인되지 않는 원인은 가설로 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "data",
-            "product"
+            "data"
           ],
           "use_cases": [
-            "스토어 경영 리뷰",
-            "주문 데이터 분석",
-            "매출 동인 분석",
+            "이커머스 경영 리뷰",
+            "스토어 건강 점검",
+            "매출 및 고객 분석",
             "실행 계획 수립"
           ]
         },
-        "use_when": "온라인 스토어의 주문 내보내기 파일로 월간 또는 전체 경영 리뷰와 스토어 점검 보고서가 필요할 때"
+        "use_when": "온라인 스토어의 주문 내보내기 파일로 월간 또는 분기 경영 리뷰와 전체 건강 점검 보고서를 만들어야 할 때"
       }
     },
     "talkstream/ru-text:skills/ru-check/SKILL.md": {
@@ -35891,6 +36010,36 @@
           ]
         },
         "use_when": "여러 CI 서비스에서 웹 화면 E2E 테스트를 매 커밋마다 병렬로 돌리고 싶을 때"
+      }
+    },
+    "testland/qa-skills:testland-accessibility/skills/add-to-homescreen-flow-tests/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1b0defcd9d6b91bd944e3954f3e8946990892ea6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "npx playwright test",
+        "network_evidence": "await page.goto('https://localhost:3000/');",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "browser-testing",
+        "summary_ko": "PWA 설치 흐름을 점검하는 Playwright 테스트 묶음을 프로젝트 매니페스트와 페이지 설치 처리 코드에 맞춰 만들어 줍니다. 설치 조건 확인, 설치 프롬프트 처리, iOS 메타데이터, 설치 후 독립 실행 모드까지 단계별 테스트 파일과 항목별 검증 목록을 함께 생성합니다. 매니페스트나 아이콘을 바꾼 뒤 설치 조건이 깨지지 않았는지 확인할 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "PWA 설치 테스트",
+            "Playwright 테스트 생성",
+            "매니페스트 검증",
+            "iOS 홈 화면 추가 점검"
+          ]
+        },
+        "use_when": "PWA의 매니페스트나 아이콘을 바꾼 뒤 설치 조건이 깨지지 않았는지 자동으로 확인해야 할 때"
       }
     },
     "thedaviddias/skill-check:docs/skills/split-into-references/SKILL.md": {
@@ -36796,31 +36945,31 @@
     "tradermonty/hermes-trading-agent:skills/trading-research-orchestrator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3d58f529ef85d7fb22d85f1e355d74772b2008ef",
+      "skill_md_hash": "b657be7151695d945d8c1fc0513f16b3bbea6289",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "help: \"Required for FMP-backed earnings, economic calendar, fundamentals, and OHLCV skills.\"",
+        "account_evidence": null,
         "category": "finance",
-        "code_evidence": "Use this skill as the front door for all trading research tasks.",
-        "network_evidence": "FMP_API_KEY: Required for FMP-backed earnings, economic calendar, fundamentals, and OHLCV skills.",
-        "requires_external_account": true,
-        "runs_external_code": false,
+        "code_evidence": "If `trading-skills-navigator` is available, consult it before selecting the route.",
+        "network_evidence": "Required for FMP-backed earnings, economic calendar, fundamentals, and OHLCV skills.",
+        "requires_external_account": false,
+        "runs_external_code": true,
         "subcategory": "investing",
-        "summary_ko": "시장 국면 판단부터 실적 급등락 점검, 스윙 후보 탐색, 매매 일지와 주간·월간 포트폴리오 리뷰까지 상황에 맞는 트레이딩 리서치 절차를 골라 설치된 여러 스킬을 순서대로 연결합니다. 결과물에는 사용한 스킬, 데이터 기준 시점과 누락 정보, 후보 종목의 근거와 무효화 조건, 사람이 확정할 다음 단계가 함께 정리됩니다.",
+        "summary_ko": "Hermes 환경에서 시장 리서치 질문을 받으면 알맞은 트레이딩 워크플로를 골라 여러 스킬을 순서대로 연결합니다. 장 전과 장 마감 후 점검, 실적 발표 종목 정리, 시장 국면과 리스크 확인, 매매 일지 작성처럼 질문 유형별 경로를 나눠서, 사용자가 개별 스킬 이름을 외우지 않아도 됩니다. 결과에는 사용한 스킬, 데이터 기준 시점과 빠진 자료, 후보 종목의 근거와 무효화 조건, 사람이 판단할 단계가 함께 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "data"
           ],
           "use_cases": [
-            "시장 국면 점검",
-            "실적 급등락 분석",
-            "스윙 후보 탐색",
+            "시장 리서치",
+            "실적 발표 종목 정리",
+            "리스크 점검",
             "매매 일지 작성"
           ]
         },
-        "use_when": "장 시작 전에 시장 분위기를 확인하고 관심 종목 목록을 정리해야 할 때"
+        "use_when": "장 전 시장 상황을 점검하거나 실적 발표 후 급등락 종목을 정리해야 할 때"
       }
     },
     "trailofbits/skills:plugins/building-secure-contracts/skills/solana-vulnerability-scanner/SKILL.md": {
@@ -39550,6 +39699,34 @@
           ]
         },
         "use_when": "Claude Code나 Codex에 스킬을 추가하거나 빼야 할 때, 또는 특정 저장소에서만 스킬을 켜고 끄고 싶을 때"
+      }
+    },
+    "xixihhhh/ai-short-drama-skill:skills/dramake-anti-slop-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b44f102e21680ed2e6442cb18fb8374149247565",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "python3 scripts/init_project.py --clean-script qa/script-draft.md deliverables/script.md",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "AI로 만든 숏드라마 영상 클립을 편집 타임라인에 넣기 전에 검수하는 체크리스트입니다. 서사 이해, 인물과 소품의 일관성, 물리적 접촉과 공간 연속성, 코미디 연기와 음성 일치를 나눠 확인하고, 후보 영상을 점수화해 가장 작은 범위만 고쳐 다시 쓰게 안내합니다. 고객 전달용 대본에서 내부 QA 표를 빼는 정리와 배포 전 검증 명령도 포함합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "AI 영상 품질 검수",
+            "숏드라마 클립 점검",
+            "고객 전달용 대본 정리"
+          ]
+        },
+        "use_when": "AI 생성 영상 클립을 편집에 넣기 전에 인물 얼굴 변형이나 음성 불일치 같은 결함을 걸러내야 할 때"
       }
     },
     "xobotyi/cc-foundry:plugins/backend/skills/statsd/SKILL.md": {
