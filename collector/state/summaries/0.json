@@ -21740,30 +21740,31 @@
     "loom-fun/loom-skills:skills/loom-benchmark/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "569771b624b214327b7d27b911cf1408cd2fc9e7",
+      "skill_md_hash": "cdf02f76065f1820f127253dbc80c891358f866b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "S=\"${LOOM_SKILL_DIR}/scripts\"; P=~/work/mymodel/pkg; T=~/loom/.tools/bin/python; mkdir -p ~/work/mymodel/bench && cd ~/work/mymodel/bench",
-        "network_evidence": "$T \"$S/golden.py\" $P golden.json --llama http://127.0.0.1:8130 --long 1000,2000,16000,32000",
+        "category": "research",
+        "code_evidence": "\"$S/golden.py\" $P golden.json --llama http://127.0.0.1:8130 --long 1000,2000,16000,32000",
+        "network_evidence": "LLAMACPP_BACKEND=vulkan fetch_llamacpp.sh DIR b12211",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "Loom 모델을 llama.cpp ROCm 기준선과 비교해 정확성과 성능을 검증하는 방법론입니다. 토큰 단위 골든 비교와 확률 근접 동점 분석, 다중 턴 도구 호출 점검, 컨텍스트 수용 확인, 처리량 측정을 거쳐 표와 요약 보고서를 만드는 과정을 안내합니다. Loom 포팅 결과의 정확성과 속도를 근거와 함께 보고하려는 개발자에게 맞습니다.",
+        "subcategory": "academic",
+        "summary_ko": "Loom 모델을 llama.cpp ROCm과 비교해 정확성과 성능을 검증하는 방법론입니다. 토큰 단위 골든 비교와 로그 확률 기반 근접 동점 분석, 다중 턴 도구 호출 게이트, 네이티브 컨텍스트 수용 확인, 배치 일관성, 실제 텍스트 기반 디코드·프리필·장문맥·동시 요청 처리량을 측정합니다. 결과는 표와 요약 보고서로 정리하며, 손실과 한계도 함께 적습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "researcher"
           ],
           "use_cases": [
             "모델 정확성 검증",
             "llama.cpp 성능 비교",
-            "처리량 벤치마크",
-            "성능 보고서 작성"
+            "벤치마크 보고서 작성",
+            "추론 처리량 측정"
           ]
         },
-        "use_when": "Loom으로 포팅한 모델이 llama.cpp와 같은 답을 내는지, 그리고 속도가 얼마나 나오는지 수치로 정리해 보고해야 할 때"
+        "use_when": "직접 포팅한 Loom 모델이 llama.cpp와 같은 답을 내는지, 그리고 속도가 얼마나 차이 나는지 근거 있는 보고서로 정리해야 할 때"
       }
     },
     "louisfb01/obsidian-agent-vault-template:Skills/scheduled-runs/SKILL.md": {
@@ -27906,6 +27907,35 @@
           ]
         },
         "use_when": "계획 문서에 나눈 작업들을 구현, 검토, 수정 순서로 자동 진행시키고 싶을 때"
+      }
+    },
+    "othmanadi/planning-with-files:secure-planning/skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "95830905ebfde59026e9c4b244e0e096c7aa1ba2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "scripts/secure_plan.py를 절대 경로의 신뢰된 Python 3 인터프리터로 -I -B 플래그와 함께 호출합니다.",
+        "network_evidence": "When the operator enables the V7 secure-planning MCP server, use its fixed plan tools and offline_exec instead of native shell or filesystem tools. Do not override the workspace, plan ID, runtime, UID",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "여러 단계로 이루어진 작업을 계획 ID별로 나눈 Markdown 노트 세 개(작업 계획, 발견 사항, 진행 기록)에 기록하고 관리합니다. 파일을 쓸 때는 마지막으로 읽은 SHA-256 값으로 충돌을 확인해 다른 작업자의 변경을 덮어쓰지 않습니다. 자격 증명이나 원본 운영 데이터는 저장하지 않으며, 체크박스 표시를 완료 근거로 보지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "작업 계획 관리",
+            "진행 기록 관리",
+            "다단계 작업 추적"
+          ]
+        },
+        "use_when": "여러 단계 작업을 여러 사람이나 에이전트가 나눠 진행하면서 계획과 검증 기록을 안전하게 남겨야 할 때"
       }
     },
     "outlinedriven/odin-claude-plugin:plugins/odin-agent/skills/harness-port-guide/SKILL.md": {

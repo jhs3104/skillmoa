@@ -5518,31 +5518,31 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/deep-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3f5cfb44e618473276d60e193e44a018f4d4caab",
+      "skill_md_hash": "7506b74afce028f9c9a2842794767cd40ae348e4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "openbrowser-ai web-search --max-results 10 --json --output \"$SEARCH_JSON\" -- \"$(cat \"$DEEP_RESEARCH_RUN_DIR/query.txt\")\"",
+        "code_evidence": "python3 \"$DEEP_RESEARCH_RUN_DIR/safe_scrape.py\" --check || { echo \"openbrowser-ai scrape flags are unavailable\"",
         "network_evidence": "openbrowser-ai web-search --max-results 10 --json --output \"$SEARCH_JSON\" -- \"$(cat \"$DEEP_RESEARCH_RUN_DIR/query.txt\")\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "질문을 3~7개 하위 질문으로 나눠 웹을 검색하고, 페이지에서 직접 인용한 문장을 근거로 출처가 달린 Markdown 보고서와 구조화된 JSON을 만들어 줍니다. 여러 출처가 확인된 답만 보고서에 담기며, 근거가 부족한 질문은 한계로 표시합니다. 필요할 때만 브라우저를 열어 보충하고, 작업 후 정리 단계까지 거칩니다.",
+        "summary_ko": "질문을 여러 하위 질문으로 나눠 웹에서 자료를 찾고, 각 주장마다 실제 페이지의 인용문과 출처를 붙인 Markdown 보고서와 JSON 파일을 만들어 줍니다. 검색 결과 미리보기만으로는 근거로 쓰지 않고, 출처가 부족한 질문은 다시 찾아 보완합니다. 마지막에 인용문이 캡처된 페이지 텍스트와 일치하는지 검증한 뒤에만 보고서를 전달합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "general"
           ],
           "use_cases": [
             "웹 자료 조사",
-            "출처 기반 보고서",
-            "비교 분석",
-            "문헌 검토"
+            "출처 인용 보고서",
+            "근거 수집",
+            "문헌 비교"
           ]
         },
-        "use_when": "여러 웹 자료를 비교해 출처가 붙은 조사 보고서가 필요할 때"
+        "use_when": "여러 웹 자료를 비교해 출처가 달린 조사 보고서가 필요할 때"
       }
     },
     "billy-enrizky/openbrowser-ai:plugin/skills/e2e-testing/SKILL.md": {
@@ -12030,6 +12030,36 @@
         "use_when": "설치한 템플릿 팩을 저장소에 맞게 채우거나 AGENTS.md를 새로 정리해야 할 때"
       }
     },
+    "eust-w/open-robotics-plugin:skills/mujoco-spec-editing/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0a604e3b2765c5fcad5f1c63d01c30d5ff3171d5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "> ships offline in `pip install mujoco` at",
+        "network_evidence": "> `https://mujoco.readthedocs.io/en/latest/<path>.html` (or `/en/stable/` for",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "MuJoCo 시뮬레이션 모델을 코드로 만들고 고치는 방법을 안내합니다. MjSpec으로 바디, 지오메트리, 관절, 센서, 액추에이터를 추가하고, 서브 모델을 붙여 조립하거나 요소를 삭제합니다. 충돌 설정, 마찰, 기본 옵션을 조정하고, 모델을 바꾼 뒤 물리 상태를 유지한 채 다시 컴파일하는 절차도 포함합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "MuJoCo 모델 편집",
+            "로봇 시뮬레이션 모델링",
+            "액추에이터 설정",
+            "서브 모델 조립"
+          ]
+        },
+        "use_when": "기존 MuJoCo 모델에 로봇 링크나 액추에이터를 추가하거나 서브 모델을 붙여 조립해야 할 때"
+      }
+    },
     "evalstate/fast-agent:docs/design/fast-agent-system/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14051,6 +14081,66 @@
           ]
         },
         "use_when": "새 API 엔드포인트를 추가하거나 로그인, 사용자 데이터 수정 같은 기존 엔드포인트의 요청과 응답 형식을 바꿀 때"
+      }
+    },
+    "gnekt/my-brain-is-full-crew:skills/deadline-radar/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6fcccbbdbd2d0fa615b879819cb9c8cd78c5b0ae",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "if the `gws` CLI is not installed or not authenticated, inform the user and point them to `My-Brain-Is-Full-Crew/docs/gws-setup-guide.md`",
+        "category": "productivity",
+        "code_evidence": "gws gmail users messages list",
+        "network_evidence": "Search Gmail with `gws gmail users messages list` using a query with deadline-related keywords",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "이메일, 캘린더, 볼트에 흩어진 마감 일정을 모아 시간순 타임라인 노트로 만들어 줍니다. 기한이 지난 항목, 48시간 안의 항목, 7일 안의 항목, 그 이후 항목으로 나누어 긴급도를 표시하고, 각 항목마다 무엇을 할지 함께 정리합니다. 이메일 확인에는 Gmail 연동 도구 또는 Hey 도구를 사용하고, 결과는 Obsidian 볼트에 저장합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "마감 일정 관리",
+            "이메일 마감 추출",
+            "주간 일정 점검",
+            "볼트 노트 정리"
+          ]
+        },
+        "use_when": "여러 메일과 일정에 흩어진 마감을 한눈에 보고 이번 주 우선순위를 정해야 할 때"
+      }
+    },
+    "gnekt/my-brain-is-full-crew:skills/email-triage/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "809c2401fd23254281f2a62f5ec5bdb797821a2e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Scan the email inbox (Gmail via GWS, Hey.com via Hey CLI, or Gmail via MCP as fallback)",
+        "category": "productivity",
+        "code_evidence": "Run `{{meta}}/scripts/tracker-today` to get today's emails from the local tracker file.",
+        "network_evidence": "- **GWS**: use `gws gmail users messages list` with query `is:inbox is:unread`.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "communication",
+        "summary_ko": "받은편지함의 안 읽은 메일을 훑어 중요도(VIP 발신자, 긴급성, 마감일)를 매기고, 요청·마감·재무·여행 등으로 분류합니다. 광고나 자동 알림은 걸러내고, 관련 메일만 볼트에 메모로 저장한 뒤 우선순위 순서의 정리 보고서를 줍니다. 여러 메일이 한 대화로 이어져 있으면 최신 상황을 요약합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "이메일 분류",
+            "받은편지함 정리",
+            "마감일 추적",
+            "메일 메모 저장"
+          ]
+        },
+        "use_when": "받은편지함에 쌓인 안 읽은 메일 중 답해야 할 것과 기록해 둘 것을 한꺼번에 가려내야 할 때"
       }
     },
     "goatgit/super-survey:SKILL.md": {
@@ -19334,7 +19424,7 @@
     "kortix-ai/companyos:.agents/skills/create-pr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "58cd37dae5ffe6cefab111313843af8245f23acd",
+      "skill_md_hash": "ad99a702d57e1bf52f025c96422f7601deeb1ab9",
       "summary": {
         "accesses_network": true,
         "account_evidence": "gh pr create --base dev \\",
@@ -19344,20 +19434,19 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "Kortix 저장소에 올릴 풀 리퀘스트의 제목과 본문을 영어로 작성하는 스킬입니다. 검토자가 diff를 열지 않고도 병합할지 되돌릴지 판단할 수 있도록 결과 중심의 Conventional Commits 제목과 데모 영상, 빠른 검증 항목을 정리합니다. 영상과 스크린샷은 gh pr create나 gh pr edit의 --attach로 올리며, 기존 PR 본문을 수정하는 절차도 함께 안내합니다.",
+        "summary_ko": "Kortix 저장소에 올릴 풀 리퀘스트의 제목과 본문을 영어로 작성하는 방법을 안내합니다. 리뷰어가 diff를 열지 않고도 병합할지 되돌려 보낼지 판단할 수 있도록 제목은 결과 중심의 Conventional Commits 형식으로 쓰고, 본문에는 데모 영상과 검증 내용만 남깁니다. 영상과 스크린샷은 gh 명령으로 PR에 첨부하며, 기존 PR 본문을 갱신하거나 공개되면 안 되는 정보가 없는지 최종 점검하는 절차도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 작성",
-            "PR 제목과 본문",
-            "데모 영상 첨부",
+            "PR 제목·본문 작성",
+            "PR 데모 영상 첨부",
             "코드 리뷰 요청"
           ]
         },
-        "use_when": "Kortix PR을 열거나 기존 PR의 제목과 본문을 고쳐야 하고, 데모 영상을 붙여 리뷰어에게 넘길 때"
+        "use_when": "작업을 마쳐 Kortix 저장소에 PR을 열거나 기존 PR의 제목과 본문을 리뷰어를 위해 다시 써야 할 때"
       }
     },
     "kostja94/marketing-skills:skills/analytics/tracking/SKILL.md": {
@@ -20959,6 +21048,36 @@
           ]
         },
         "use_when": "구현 전에 기능 계획이나 PRD를 여러 차례 비판적으로 검토해서 빈틈을 줄이고 싶을 때"
+      }
+    },
+    "loom-fun/loom-skills:skills/loom-fleet/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d4604d36b50377e2110347cde9fc31ae6a7e0c56",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Hub reads with the user's token and rate-limit retries (used by both)",
+        "category": "other",
+        "code_evidence": "export LOOM_SKILL_DIR=\"${CLAUDE_SKILL_DIR}\"",
+        "network_evidence": "Hub reads with the user's token and rate-limit retries (used by both)",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "business-ops",
+        "summary_ko": "Loom 스킬 저장소의 여러 모델이나 스킬을 한꺼번에 손보는 작업을 안내합니다. 특정 모델이나 GPU의 회귀를 고치거나, 여러 모델의 카드를 다시 만들거나, Hugging Face 조직에 모델을 채우고 배포하는 절차를 다룹니다. 스킬 변경은 새 에이전트 시험과 KPI로 전후를 비교해 개선 여부를 확인합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "모델 회귀 수정",
+            "Hugging Face 카드 재생성",
+            "Hugging Face 조직 모델 배포",
+            "스킬 성능 측정"
+          ]
+        },
+        "use_when": "특정 모델의 회귀를 고치거나 여러 모델의 Hugging Face 카드를 한꺼번에 재생성해야 할 때"
       }
     },
     "lploc94/cross-review:skill-packs/cross-review/skills/review-impl/SKILL.md": {
@@ -27672,7 +27791,7 @@
     "othmanadi/planning-with-files:.agents/skills/planning-with-files/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a69b809677623ffe5c167b6b02d2c615dabe63e2",
+      "skill_md_hash": "fd94d6f840631980feaa4f18dd9601f67ab5e6ff",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27682,22 +27801,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "여러 단계로 이어지는 AI 에이전트 작업을 작업 계획, 조사 결과, 진행 기록의 세 파일로 남겨 둡니다. 세션이 바뀌거나 대화 맥락이 줄어들어도 계획 파일을 다시 읽어 지금까지 한 일과 다음 단계를 이어갈 수 있습니다. 단계별 완료 상태를 표시하고 오류와 결정 사항을 기록하도록 안내합니다.",
+        "summary_ko": "이 스킬은 여러 단계로 이어지는 작업의 계획과 진행 상태를 프로젝트 안의 task_plan.md, findings.md, progress.md 세 파일에 기록합니다. 조사하며 알게 된 내용과 발생한 오류를 파일에 남겨 두어 긴 작업의 맥락이 사라지지 않게 합니다. 각 단계의 상태를 표시해 두어 어디까지 끝났는지 한눈에 확인하고, 다시 시작할 때 기존 계획을 이어서 진행할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "다단계 작업 계획",
-            "작업 진행 기록",
-            "조사 결과 정리",
-            "작업 이어하기"
+            "복잡한 작업 계획",
+            "진행 상황 기록",
+            "작업 재개"
           ]
         },
-        "use_when": "여러 도구 호출이 필요한 조사나 구현 작업을 중간에 끊기지 않고 이어서 진행해야 할 때"
+        "use_when": "도구 호출이 많이 필요한 여러 단계 작업을 중간에 끊겼다가 다시 이어서 진행해야 할 때"
       }
     },
     "othmane-khadri/gtm-engineer-playbook:.claude/skills/gtm-playbook/weekly-gtm-report/SKILL.md": {
@@ -31420,17 +31537,17 @@
     "scenario-labs/skills:skills/scenario-blender-2d-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cdff271c92ab12c374607dae1f12bbf428b97032",
+      "skill_md_hash": "a8c7271d57a91777c92dfffd5135de5563744db9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Discover both lanes with `recommend`, the user's words as `prompt`",
-        "category": "ai-agents",
+        "account_evidence": "Connection, uploads and the core loop: the `scenario` skill.",
+        "category": "design",
         "code_evidence": "python3 scripts/prep_assets.py tile raw/sea.png jungle/game/sea_tile.png 384",
-        "network_evidence": "Generate the art once per look; animate it once in Blender.",
+        "network_evidence": "model_run { \"model_id\": \"<pick>\", \"dry_run\": true, \"parameters\": { \"prompt\": \"...\", \"width\": 1536, \"height\": 864, \"background\": \"opaque\", \"numOutputs\": 2 } }",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Scenario로 만든 2D 그림을 Blender 장면으로 조립해 횡스크롤 플랫포머 컷신이나 패럴랙스 애니메이션을 만드는 방법을 안내합니다. 콘셉트 한 장으로 화풍을 정하고 배경, 소품, 캐릭터 그림을 같은 스타일로 생성한 뒤, 달리는 캐릭터의 루프 클립과 물리 소품을 장면에 배치해 영상과 .blend 파일을 얻습니다. 화풍을 바꿀 때는 그림과 클립을 다시 애니메이션하지 않고 그림만 새로 만들어 같은 장면에 넣습니다.",
+        "subcategory": "video",
+        "summary_ko": "Scenario로 만든 2D 그림과 달리기 클립을 Blender에서 옆면 횡스크롤 장면으로 조립해 패럴랙스 배경, 점프 연출, 떨어지는 소품의 물리 움직임이 담긴 짧은 애니메이션 영상과 .blend 파일을 만듭니다. 같은 그림 세트에 새 컨셉 프레임을 주면 장면을 다시 애니메이트하지 않고 다른 분위기의 버전을 얻을 수 있습니다. 스크립트 실행 순서와 설정 파일을 따라 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -31439,12 +31556,12 @@
           ],
           "use_cases": [
             "2D 애니메이션 제작",
-            "패럴랙스 연출",
-            "게임 컷신",
-            "화풍 변경"
+            "게임 트레일러 영상",
+            "패럴랙스 배경 연출",
+            "Blender 장면 구성"
           ]
         },
-        "use_when": "만든 2D 그림으로 횡스크롤 플랫포머 컷신이나 게임 트레일러를 Blender에서 애니메이션으로 만들어야 할 때"
+        "use_when": "플랫포머 컷신이나 게임 트레일러용 2D 횡스크롤 장면을 Blender로 만들어야 하거나, 완성된 장면의 테마만 바꾸고 싶을 때"
       }
     },
     "scimate-ai/hpc-skills:skills/hpc-fenics/SKILL.md": {
@@ -40168,11 +40285,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "5a2692d4b8cb598e298eb65984960ddf80dfb41d"
-    },
-    "billy-enrizky/openbrowser-ai:plugin/skills/deep-research/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "7e6a2e21d2fff4da19bef22caa81ff296df4ba37"
     },
     "capwitf/my-mathmodeling-skills:math-consistency/SKILL.md": {
       "prompt_version": "v6",

@@ -13671,6 +13671,63 @@
         "use_when": "여러 체인에서 지금 뜨는 토큰 중 실제로 살펴볼 만한 후보를 점수순 짧은 목록으로 받고 싶을 때"
       }
     },
+    "gnekt/my-brain-is-full-crew:skills/create-agent/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "47a40778854eb7e517be667d968bd9711981abe8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Read `Meta/vault-map.md` (always this literal path) to resolve folder paths.",
+        "network_evidence": "- Must NOT conflict with the 8 core names: architect, scribe, sorter, seeker, connector, librarian, transcriber, postman",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "skill-authoring",
+        "summary_ko": "사용자가 원하는 역할을 여러 단계 질의응답으로 정리해 새 커스텀 에이전트 파일을 만드는 스킬입니다. 목적, 이름, 호출 문구, 권한, 볼트 폴더, 출력 형식, 다른 에이전트와의 연계, 첫 실행 설정을 차례로 확인한 뒤 확정된 내용으로 에이전트 정의 파일과 레지스트리 항목을 생성합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "에이전트 생성",
+            "커스텀 에이전트 설계",
+            "에이전트 정의 파일 작성"
+          ]
+        },
+        "use_when": "나만의 역할을 맡길 에이전트를 새로 만들어 노트 정리나 반복 작업을 맡기고 싶을 때"
+      }
+    },
+    "gnekt/my-brain-is-full-crew:skills/manage-agent/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f9607e7d0074a96bef847a625db258aac3283b97",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "- **Never allow editing core agents' names.** The 8 core agent names (architect, scribe, sorter, seeker, connector, librarian, transcriber, postman) are immutable. You can edit their content if the us",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "기존 커스텀 에이전트의 설정을 보여 주고, 원하는 부분만 골라 수정하거나 삭제할 수 있게 도와줍니다. 등록된 커스텀 에이전트와 기본 에이전트의 목록도 확인할 수 있습니다. 변경 내용은 에이전트 목록과 로그에 함께 기록됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "에이전트 수정",
+            "에이전트 삭제",
+            "에이전트 목록 확인"
+          ]
+        },
+        "use_when": "이미 만든 커스텀 에이전트의 트리거 문구나 권한을 바꾸거나, 더 이상 쓰지 않는 에이전트를 지우고 싶을 때"
+      }
+    },
     "gnurio/refactoring-ui-plugin:skills/07-design-empty-states/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -13703,17 +13760,17 @@
     "gokayfem/image-to-sculpt:skills/image-to-sculpt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6086b2074406e361633478109b7247f3e2468f54",
+      "skill_md_hash": "5dc03d17b8c63f69f5ef0c8f47d0a117752fcb84",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "`FAL_KEY` is never printed or written.",
         "category": "design",
-        "code_evidence": "Any input ends in the same case layout (`i2s.py new CASE --input ...`). Details: `references/inputs.md`.",
-        "network_evidence": "Paid calls: every fal call goes through the case budget (`settings.budget_usd`), its request id is saved in",
-        "requires_external_account": false,
+        "code_evidence": "python3 scripts/i2s.py",
+        "network_evidence": "`i2s.py views CASE` (9 views + 1 held out, ~$2 estimated; `--set minimal` for 5)",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "사진이나 AI 이미지 한 장을 원본과 맞춰 빈틈없는 3D 조각 모델로 만들어 줍니다. 앞면의 노멀, 실루엣, 깊이에 맞춰 표면을 다듬고, 보이지 않는 뒷면은 여러 시점으로 생성한 이미지로 채웁니다. 모든 단계는 기록되어 블렌더에서 다시 재생할 수 있고, 타임랩스와 360도 회전 영상, 수치 보고서로 결과를 확인할 수 있습니다.",
+        "summary_ko": "이미지 한 장을 넣으면 그 이미지의 법선, 윤곽, 깊이에 맞춰 3D 조각 모델을 단계별로 만들어 주는 스킬입니다. 가려진 뒷면은 여러 각도의 생성 뷰로 채우고 서로 일치하는지 걸러냅니다. 각 작업 단계는 기록되어 Blender에서 다시 재생할 수 있고, 결과는 GLB, OBJ, STL로 내보내며 보고서와 타임랩스 영상도 함께 만듭니다. 캐릭터, 피규어, 제품 사진을 메시로 바꾸려는 경우에 맞습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -13722,11 +13779,12 @@
           ],
           "use_cases": [
             "이미지에서 3D 모델 만들기",
-            "3D 조각 타임랩스",
-            "3D 모델과 이미지 비교 검증"
+            "3D 조각 모델 제작",
+            "조각 과정 타임랩스",
+            "3D 모델과 참조 이미지 대조"
           ]
         },
-        "use_when": "캐릭터나 피규어 이미지 한 장으로 3D 모델을 만들고 원본 이미지와 비교해 검증해야 할 때"
+        "use_when": "피규어나 캐릭터 이미지를 3D 메시로 바꾸고 원본 이미지와 얼마나 맞는지 수치로 확인해야 할 때"
       }
     },
     "google-deepmind/robotics-antigravity-plugin:plugins/robotics/skills/i2rt-yam-bringup/SKILL.md": {
@@ -20157,31 +20215,32 @@
     "kortix-ai/companyos:.agents/skills/compliance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "677953d2e2b044fbabe0a79a5edb853fb5c39d02",
+      "skill_md_hash": "4f306a68e909511133736a25f14d8fc1df4c7b4c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "npx dotenvx get -f apps/api/.env.prod --format json | node -e '…'",
-        "network_evidence": "gh variable get HOSTS --env Production",
+        "category": "legal",
+        "code_evidence": "(`pnpm --filter @kortix/tests test unit/subprocessors.test.ts`, under 5 s):",
+        "network_evidence": "- Platinum (`kortix-ai/platinum`): the hosts (`gh variable get HOSTS --env",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Kortix 플랫폼에서 고객 데이터를 받는 외부 서비스와 하위 처리자를 추가하거나 바꿀 때 지켜야 할 준수 절차를 정리합니다. 유럽 데이터 경계 표시, 하위 처리자 목록과 30일 전 고지, 이용약관 변경과 고객 로고 사용, 직원의 고객 계정 접근 기록, 90일 내 탈퇴 계정 데이터 삭제 증빙, DPA 서명과 Google OAuth 검증 절차를 다룹니다. 개발자와 운영자가 감사 증빙을 남기는 데 쓰는 문서입니다.",
+        "subcategory": "compliance",
+        "summary_ko": "Kortix 서비스에 고객 데이터를 받는 외부 업체, 호스트, 리전을 추가하거나 바꿀 때 지켜야 할 절차를 정리합니다. EU 데이터 경계 표시, 하위처리자 목록과 30일 전 고지, 90일 내 종료 계정 데이터 삭제, 스태프 계정 접근 기록, Google OAuth 검증, DPA 서명과 약관 변경 절차를 다룹니다. 각 단계에서 확인에 쓸 테스트 명령과 감사 조회 SQL도 함께 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "개인정보 준수 점검",
-            "하위 처리자 고지",
-            "DPA 관리",
-            "감사 증빙 확인"
+            "하위처리자 고지",
+            "EU 데이터 경계",
+            "DPA 서명",
+            "감사 증빙",
+            "Google OAuth 검증"
           ]
         },
-        "use_when": "고객 데이터를 받는 새 외부 서비스나 벤더를 추가해 하위 처리자 목록과 고지 절차를 확인해야 할 때"
+        "use_when": "외부 업체나 클라우드 리전이 고객 데이터를 받도록 추가하거나 하위처리자 목록, 약관, DPA를 바꿔야 할 때"
       }
     },
     "kortix-ai/companyos:.agents/skills/composio/SKILL.md": {
@@ -25683,17 +25742,17 @@
     "mustbesimo/web-design-studio:skills/cinematic-scroll/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "78349d802fa3efeaf8ab6f1954195eef80cb197f",
+      "skill_md_hash": "50121d63a002aa380b2c8a92c6446f07bdd504e9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run no-JavaScript checks in a browser with scripting disabled.",
-        "network_evidence": "Do not publish, deploy, install packages, or send project content to a service unless that action is within the user's request.",
+        "code_evidence": "When this repository's toolkit is present, run `tools/verify/verify-build.mjs",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "스크롤을 따라 장면이 전개되는 시네마틱 웹페이지를 설계하고 구현합니다. 주제에 맞는 연출 방향을 정하고, 핵심 장면 하나를 먼저 완성한 뒤 나머지 섹션으로 넓혀 갑니다. 모션이 줄어든 환경과 스크립트가 꺼진 환경에서도 핵심 문구와 행동 버튼이 보이도록 대체 상태를 함께 만듭니다. 기존 프로젝트가 있으면 그 스택과 콘텐츠를 유지한 채 고쳐 줍니다.",
+        "summary_ko": "제품 소개, 포트폴리오, 캠페인 페이지에서 스크롤에 따라 장면이 차례로 펼쳐지는 웹 경험을 만듭니다. 주제에 맞는 시각 방향을 정한 뒤 핵심 장면 하나를 먼저 완성해 확인하고, 그 흐름을 전체 페이지로 넓혀 갑니다. 기존 프로젝트의 프레임워크와 스타일을 유지하며, 모바일과 모션 축소 설정, 스크립트가 없는 환경에서도 핵심 내용이 보이도록 대체 화면을 함께 준비합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25701,13 +25760,13 @@
             "designer"
           ],
           "use_cases": [
-            "스크롤 연출 웹페이지",
+            "몰입형 웹사이트 제작",
+            "스크롤 연출 설계",
             "인터랙티브 포트폴리오",
-            "제품 스토리 페이지",
-            "3D 웹 경험"
+            "제품 소개 페이지"
           ]
         },
-        "use_when": "제품 소개나 포트폴리오를 스크롤 연출이 들어간 스토리 페이지로 새로 만들거나 개선해야 할 때"
+        "use_when": "제품 출시 페이지나 포트폴리오에 스크롤 연출을 넣어 몰입감 있게 보여 주고 싶을 때"
       }
     },
     "mxyhi/ok-skills:browser-trace/SKILL.md": {
@@ -37332,31 +37391,30 @@
     "udecode/ustack:skills/retro/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f0dd3e893eb5988295649d8e250eb1788a5cb88b",
+      "skill_md_hash": "de611d3fa5d37fc80fb425892cfcf3ffdf7a867a",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": "node <skill>/scripts/collect.mjs <target> [--days 7] [--json]",
-        "network_evidence": null,
+        "network_evidence": "Launch chosen lanes via `delegate_task` (`gemini-4-hydrogen @medium`, `role: \"research\"`).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "저장소의 코드 상태, 작업 흐름, 최근 변경 이력을 점검해 과한 설계, 빠진 검증 장치, 반복되는 잡음을 찾아 정리해 줍니다. 점검 결과는 대시보드로 보여 주고, 삭제나 축소 후보를 우선순위별로 나눠 제시하며, 사용자가 고른 항목만 실행합니다. 실행 뒤에는 기록을 남기고 남은 문제가 기준 이하로 줄 때까지 다시 점검합니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "ustack의 /ceo 같은 자동 루프가 놓치기 쉬운 코드베이스 낭비, 누락된 검증 장치, 잦은 변경 지점을 바깥 시각으로 점검하는 스킬입니다. 사실 자료를 먼저 모은 뒤 별도 검토 단계에서 거짓 경보를 걸러내고, 과감한 삭제안을 포함한 상태 대시보드와 선택지를 보여 줍니다. 승인된 수정 뒤에는 정해진 종료 조건에 이를 때까지 재점검을 이어 갑니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
-            "코드베이스 건강도 점검",
-            "과잉 설계 탐지",
-            "작업 흐름 점검",
-            "삭제 후보 정리"
+            "코드베이스 점검",
+            "과잉 설계 점검",
+            "코드 정리 우선순위"
           ]
         },
-        "use_when": "자동 작업이 놓친 구조 문제와 과잉 설계를 사람이 직접 점검하고 싶을 때"
+        "use_when": "프로젝트에 쓰지 않는 코드와 과잉 설계가 쌓였는지 점검하고 정리 우선순위를 정하고 싶을 때"
       }
     },
     "uditgoenka/autoresearch:.agents/skills/autoresearch/SKILL.md": {
@@ -38698,31 +38756,33 @@
     "weijt606/anti-vibe-writing:skills/anti-vibe-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fa63c9e6c189c9e51e745b2af215417b6018a147",
+      "skill_md_hash": "b57276cffa7cfcde41becb2b97fe3aa7fe254917",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "2. Run the deterministic gate at the bottom of that file when you can use a shell: a few `grep` lines",
+        "code_evidence": "Run the deterministic gate at the bottom of that file when you can use a shell: a few `grep` lines for the exact-string tells.",
         "network_evidence": "- Strip typographic AI tells: replace em-dashes (`—` / `——`) and en-dash connectors with periods, commas, colons, or parentheses; smart quotes with straight quotes (English only; Chinese full-width qu",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "영어와 중국어로 된 AI 초안의 의미는 그대로 두고, 상투적인 표현과 과한 제목·목록, 생성 글 특유의 기호 습관을 걷어 내 사람이 쓴 문장처럼 다듬어 줍니다. 소셜 게시물, 블로그, README, 제안서처럼 용도별 제약에 맞춰 문장 리듬과 어조를 조정하며, 샘플 글을 주면 특정 작성자의 말투를 따라가도록 맞출 수도 있습니다.",
+        "summary_ko": "AI가 초안으로 쓴 글을 의미는 그대로 두고 문장 결을 다듬어 사람이 직접 고른 말처럼 읽히게 해 줍니다. 템플릿식 도입부, 추상적인 표현, 과한 머리말과 이모지 제목, 기계적인 마크다운 틀을 걷어내고, 중국어와 영어를 각각 다른 기준으로 손봅니다. 소셜 글, 블로그, 제안서, 기술 메모처럼 용도에 맞는 제약을 적용하며, 원하면 사람의 말투 질감을 더하거나 샘플을 바탕으로 특정 작성자의 문체를 따라가게 할 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer",
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
             "AI 초안 윤문",
-            "SNS 게시물 다듬기",
-            "블로그 글 문체 교정",
-            "README 정리"
+            "AI 말투 제거",
+            "소셜 게시글 다듬기",
+            "블로그 문체 교정",
+            "중국어 글 손보기"
           ]
         },
-        "use_when": "영어나 중국어로 된 AI 초안이 밋밋하고 기계적으로 읽혀 사람이 직접 쓴 것처럼 다듬어야 할 때"
+        "use_when": "AI로 쓴 블로그 초안이 밋밋하고 과장된 말투로 들려서 내 목소리가 살아 있는 글로 고쳐야 할 때"
       }
     },
     "wells1137/media-skills:skills/video-upscaler/SKILL.md": {

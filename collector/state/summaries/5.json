@@ -14637,6 +14637,64 @@
         "use_when": "제품 출시 영상이나 회원가입 과정을 보여 주는 데모를 UI 변경 뒤에도 같은 흐름으로 다시 만들어야 할 때"
       }
     },
+    "gnekt/my-brain-is-full-crew:skills/contact-sync/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "63e89984ca79ec91ec0a97989d97bdaa6dd0d63d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "Use `mcp__apple-contacts__search_contacts` with the person's name.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "communication",
+        "summary_ko": "Apple Contacts에서 이름이나 이메일로 사람을 찾아, 연락처가 없으면 새로 만들고 있으면 빠진 이메일, 전화번호, 회사, 직함을 채워 넣습니다. 이미 최신 상태라면 바꾸지 않고 그렇다고 알려 줍니다. 이메일에서 얻은 정보도 이름, 이메일, 전화, 회사, 직함 같은 연락처 항목만 골라 반영합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "연락처 저장",
+            "연락처 정보 갱신",
+            "이메일 발신자 정리"
+          ]
+        },
+        "use_when": "이메일로 주고받은 사람을 Apple 연락처에 저장하거나 기존 연락처 정보를 최신으로 고쳐야 할 때"
+      }
+    },
+    "gnekt/my-brain-is-full-crew:skills/defrag/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9c36bccb7508ac0ac5a6bc868630f23bebcb7f43",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "notes-calendar",
+        "summary_ko": "Obsidian 같은 개인 지식 볼트의 폴더 구조를 주간 단위로 점검합니다. 받은편지함에 오래 남은 메모를 정리하고, 영역별 인덱스와 MOC가 빠졌는지 확인하며, 완료된 프로젝트를 보관 폴더로 옮기고, 태그 표기를 통일합니다. 마지막으로 변경 내역을 담은 점검 보고서를 작성합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "볼트 구조 정리",
+            "받은편지함 정리",
+            "태그 통일",
+            "MOC 갱신",
+            "주간 점검 보고서"
+          ]
+        },
+        "use_when": "볼트에 메모가 쌓이고 폴더와 태그가 흐트러져서 주간 구조 정리가 필요할 때"
+      }
+    },
     "gnurio/refactoring-ui-plugin:skills/04-apply-consistent-spacing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27322,29 +27380,31 @@
     "openqodex/openqodex:plugins/claude-code/skills/openqodex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "abe621be2c73390e1026ad8714423daef0f2c495",
+      "skill_md_hash": "abe1ca8e6132b0c704561875d69dd0419c7ffc03",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npx -y openqodex@0.27.0 review",
-        "network_evidence": "semgrep downloads its rule packs from the Semgrep registry on each run.",
+        "network_evidence": "It sends the names and versions of the dependencies in them to osv.dev.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "OpenQodex는 git push 전에 현재 변경 사항을 검토해 보안 취약점, 노출된 비밀값, 의존성 문제, 린트 문제를 찾아 줍니다. 스캐너가 찾은 항목은 별도의 리뷰어가 하나씩 확인해 판정과 발견 사항 목록을 짧게 보여 주며, 자세한 내용은 파일별로 정리된 HTML 보고서에서 볼 수 있습니다.",
+        "summary_ko": "OpenQodex는 푸시하기 전의 변경 사항을 한 번에 검사합니다. 변경된 파일에 맞는 보안, 비밀값, 의존성, 린트 스캐너의 결과를 모으고, 별도 리뷰어가 각 발견 사항을 확인합니다. 결과는 짧은 영수증과 전체 보고서 경로로 정리되어 나옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "push 전 코드 리뷰",
-            "보안 점검",
+            "푸시 전 코드 리뷰",
+            "보안 스캔",
+            "비밀값 노출 점검",
+            "의존성 취약점 점검",
             "변경 사항 검토"
           ]
         },
-        "use_when": "push 전에 내가 바꾼 코드에 보안 문제나 노출된 비밀값이 없는지 점검해야 할 때"
+        "use_when": "푸시하기 전에 변경 사항을 코드 리뷰하거나 보안 점검을 해야 할 때, 또는 푸시가 OpenQodex에 의해 차단되거나 경고를 받았을 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-experiment/SKILL.md": {
@@ -27821,31 +27881,31 @@
     "othmanadi/planning-with-files:skills/i18n/planning-with-files-ar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "608ca2086ae089972f2e17bfd49ac6554f90d30a",
+      "skill_md_hash": "ab42e4d88ff7dc81e7d1d4587581fde9762251b7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "sh \"$PWF_SKILL_DIR/scripts/check-complete.sh\" --validate path/to/task_plan.md",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 단계로 이어지는 작업에서 계획, 발견한 내용, 진행 기록을 프로젝트 안의 마크다운 파일에 나눠 저장해 두는 방식입니다. 작업을 시작할 때 계획 파일을 만들고, 단계가 끝날 때마다 상태를 갱신하도록 안내하며, 대화가 길어져도 목표와 남은 단계를 다시 확인할 수 있게 합니다. 여러 작업을 나눠 진행할 때는 작업별 계획 폴더를 분리해 서로 섞이지 않게 관리합니다.",
+        "subcategory": "project-management",
+        "summary_ko": "5번 이상 도구를 호출해야 하는 복잡한 조사나 구축 작업에서 목표, 단계별 진행 상황, 발견한 내용, 발생한 오류를 마크다운 계획 파일로 나눠 기록합니다. 작업이 중간에 끊기거나 맥락이 흐려져도 현재 위치를 다시 파악하고 이어서 진행할 수 있으며, 실패한 방법을 기록해 같은 시도를 반복하지 않도록 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
             "다단계 작업 계획",
             "진행 상황 기록",
-            "작업 재개",
-            "조사 메모 정리"
+            "중단된 작업 재개",
+            "조사 결과 정리"
           ]
         },
-        "use_when": "여러 도구 호출에 걸쳐 진행되는 복잡한 조사나 구축 작업을 중간에 잃지 않고 이어가야 할 때"
+        "use_when": "여러 단계와 도구 호출이 필요한 조사나 구축 작업을 중간에 끊기지 않고 이어가야 할 때"
       }
     },
     "othmane-khadri/gtm-engineer-playbook:.claude/skills/gtm-playbook/icp-architect/SKILL.md": {
@@ -33978,30 +34038,31 @@
     "spaceage64/claude-defuddle:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3cbd210facbd732d7dff2a7800f2b520f35e7af7",
+      "skill_md_hash": "0fac254af0d3239eb0d2d6151d157942e4321739",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
         "code_evidence": "python3 ~/.claude/skills/defuddle/defuddle.py \"<url>\" [\"<url2>\" ...]",
-        "network_evidence": "python3 ~/.claude/skills/defuddle/defuddle.py \"<url>\" [\"<url2>\" ...]",
+        "network_evidence": "For articles, it falls back to a Googlebot fetch and archived copies (Wayback Machine, archive.is, Arquivo.pt, Common Crawl) if the page is JS-rendered, paywalled or shows an error page",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "Defuddle로 웹 페이지, 유튜브 영상 자막, 팟캐스트 대본, 논문과 PDF 문서의 본문을 깔끔한 마크다운으로 뽑아 내용을 읽고 질문에 답하도록 돕습니다. 결과를 볼트의 프로젝트 폴더에 노트로 저장할 수도 있습니다. 여러 링크를 한 번에 넘기면 함께 처리되며, 확인이 필요한 경고는 따로 알려 줍니다.",
+        "summary_ko": "웹 페이지, 유튜브 영상, 팟캐스트 에피소드, 논문과 PDF의 본문을 읽기 좋은 마크다운으로 뽑아 줍니다. 유튜브와 팟캐스트는 자막이나 스크립트와 챕터 정보를 함께 정리하고, 논문은 DOI나 arXiv 같은 링크나 PDF 파일에서 본문을 옮겨 옵니다. 페이지가 자바스크립트로 그려지거나 오류 화면이 뜨면 다른 방식으로 다시 가져와 내용을 얻습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "writer"
           ],
           "use_cases": [
             "웹 페이지 본문 추출",
+            "유튜브 자막 정리",
             "논문 PDF 변환",
-            "유튜브 자막 정리"
+            "자료 조사"
           ]
         },
-        "use_when": "웹 페이지나 논문 링크의 내용을 정리해서 읽거나 노트로 남겨야 할 때"
+        "use_when": "웹 페이지나 논문 링크를 주고 그 내용을 요약하거나 분석해야 할 때"
       }
     },
     "spacering-net/codeg:src-tauri/experts/skills/brainstorming/SKILL.md": {

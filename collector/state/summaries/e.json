@@ -2146,7 +2146,7 @@
     "alexgreensh/attention-span:plugins/attention-span/skills/spartan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "949a2225ed9c0527cbca1669288e898f54266582",
+      "skill_md_hash": "1c720958c725d4b8c8e561c2dbbfc633ad7da6f7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -2155,20 +2155,47 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "persona",
-        "summary_ko": "이 스킬은 이 대화의 남은 답변을 짧고 건조한 스파르타식 말투로 바꿉니다. 답변의 결론을 첫 줄에 한 문장으로 적고, 근거와 주의점은 빠뜨리지 않은 채 블록으로 나눠 보여 줍니다. 수치와 조건은 정확히 유지하며, 결과물을 요청받으면 머리말 없이 결과물만 출력합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "attention-span 플러그인의 spartan 스킬은 이 대화의 다음 답변부터 말투를 짧고 감정 없는 스파르타식으로 바꿉니다. 첫 줄에 답의 핵심을 한 문장으로 두고, 요점마다 화살표와 굵은 글씨로 나누어 결론과 위험이 빠지지 않게 합니다. 깊이 설명을 요청하면 그 답변에는 짧은 문체를 적용하지 않고 모든 근거와 조건을 담습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "답변 말투 변경",
-            "간결한 응답",
-            "대화 스타일 설정"
+            "답변 간결화",
+            "보고 형식 정리"
           ]
         },
-        "use_when": "긴 설명 대신 결론부터 짧게 받고 싶은 대화에서 이 세션의 답변 말투를 바꾸고 싶을 때"
+        "use_when": "긴 답변에 핵심이 묻혀 결론과 위험만 빨리 확인하고 싶을 때"
+      }
+    },
+    "alexgreensh/attention-span:plugins/attention-span/skills/tldr/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "46d5d49a41f5774a12e8de624be6671abca9eac2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "Compress the content the user pointed you at (a pasted block, a file, a link, a",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "communication",
+        "summary_ko": "문서, 대화 스레드, 회의 녹취, 붙여넣은 글을 몇 초 안에 훑을 수 있는 브리핑으로 줄여 줍니다. 맨 위에 한 줄 요약을 두고, 핵심 포인트 3~7개를 수치와 조건을 그대로 살려 정리합니다. 원자료에 담당자와 기한이 있으면 실행 항목으로 따로 모으고, 모호한 부분은 추측하지 않고 열린 질문으로 표시합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "문서 요약",
+            "회의록 요약",
+            "스레드 정리"
+          ]
+        },
+        "use_when": "긴 회의 녹취나 스레드를 읽기 전에 핵심 결정과 기한만 빠르게 파악해야 할 때"
       }
     },
     "alexzio00/sovereign-skills:clean-room/SKILL.md": {
@@ -12332,31 +12359,29 @@
     "eugeniughelbur/obsidian-second-brain:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9fac833a0300a33df298e0f128b0e6f6513aac94",
+      "skill_md_hash": "06c9729f2b3dba6f0772bcac825dd164b871dc0b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "uv run --directory \"SKILL_ROOT\" scripts/vault_health.py --path ~/path/to/vault",
+        "code_evidence": "scripts/vault_health.py --path ~/path/to/vault",
         "network_evidence": "Run `uv run -m scripts.research.x_read \"<url>\"` from the repo root",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "Obsidian 볼트를 스스로 갱신되는 두 번째 뇌로 운영합니다. 대화에서 나온 결정, 사람, 할 일, 프로젝트를 기존 노트에 나눠 반영하고, 서로 어긋나는 내용은 정리하거나 충돌 노트로 남깁니다. 새 볼트를 구성하고 노트 상태를 점검하는 작업도 맡습니다.",
+        "summary_ko": "Obsidian 볼트를 Claude가 두 번째 뇌처럼 읽고 관리하도록 돕는 스킬입니다. 대화에서 나온 결정, 사람, 프로젝트, 할 일을 찾아 관련 노트와 칸반 보드, 일일 노트에 함께 반영합니다. 새 자료가 들어오면 기존 페이지에 반영하고 서로 어긋나는 내용을 정리하며, 볼트 구조를 세우거나 상태를 점검하는 명령도 갖추고 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "product",
-            "researcher"
+            "general"
           ],
           "use_cases": [
             "옵시디언 볼트 관리",
-            "회의와 결정 기록",
-            "개인 지식 정리",
-            "볼트 상태 점검"
+            "대화 내용 노트 저장",
+            "개인 지식 관리"
           ]
         },
-        "use_when": "대화에서 나온 결정과 할 일을 옵시디언 볼트의 여러 노트에 나눠 정리해 둬야 할 때"
+        "use_when": "대화에서 나온 결정과 할 일을 옵시디언 볼트의 프로젝트 노트와 일일 노트에 정리해 남겨야 할 때"
       }
     },
     "evanca/flutter-ai-rules:skills/architecture-feature-first/SKILL.md": {
@@ -14178,17 +14203,17 @@
     "garrytan/gstack:autoplan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0bd87b00c272c1d163a6fb6fb038977d44792697",
+      "skill_md_hash": "865a1fc296d71ea5002c0fc760fd4203e7fd51b1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Phase 0 & 0.5: Intake & Preflight",
-        "network_evidence": "allowed-tools:",
+        "code_evidence": "bash -c 'S=\"$HOME/.claude/skills/gstack/autoplan/bin/phase-publication-hook\"",
+        "network_evidence": "allowed-tools:\n  - WebSearch",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "gstack의 autoplan은 기획 문서를 CEO, 디자인, DX, 엔지니어링 검토 순서로 자동 검토해 주는 파이프라인입니다. 각 단계의 질문 대부분은 정해진 원칙으로 자동 결정하고, 사용자가 판단해야 할 취향 차이와 방향 변경 항목만 마지막 승인 화면에 모아 보여 줍니다. 작은 기능 변경이라고 판단되면 전체 검토 대신 간단한 경로를 먼저 제안합니다.",
+        "summary_ko": "기획안이나 설계안을 CEO, 디자인, 개발자 경험(DX), 엔지니어링 순서로 자동 검토하는 파이프라인입니다. 각 단계의 판단을 원칙에 따라 자동으로 정하고, 사람이 판단해야 할 항목만 마지막 승인 화면에 모아 보여 줍니다. 검토 중 실행되는 명령과 외부 조회 범위는 아래 표시에서 확인하세요.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14197,11 +14222,11 @@
           ],
           "use_cases": [
             "기획 검토",
-            "설계 검토 자동화",
-            "검토 승인 관리"
+            "설계 검토",
+            "리뷰 자동화"
           ]
         },
-        "use_when": "기획이나 설계 문서를 여러 관점에서 한꺼번에 검토받고 최종 승인 항목만 확인하고 싶을 때"
+        "use_when": "여러 관점의 설계 검토를 한 번에 받고 최종 승인 항목만 확인하고 싶을 때"
       }
     },
     "garyson26/trident-secops-skills:skills/api-security-automation/SKILL.md": {
@@ -32911,17 +32936,17 @@
     "runkids/skillshare:skills/skillshare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3287bfeba19ca2d3f2a05ee56510746426243219",
+      "skill_md_hash": "6fd254564615bb255eed6c8a4b8a01ec3ccedcc1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "skillshare status --json",
-        "network_evidence": "skillshare hub add https://example.com/hub.json          # Save a hub source",
+        "network_evidence": "skillshare mcp add docs --url https://example.com/mcp --target claude --no-tui",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 도구에 흩어진 스킬, 에이전트, 설정, 훅, 플러그인, MCP 연결을 하나의 원본 폴더에서 관리하고 각 도구에 배포하도록 돕습니다. 설치와 동기화, 프로젝트별 설정, 백업과 복구, 문제 진단까지 CLI 명령 순서에 따라 진행하며, 실행 전에 미리보기로 변경 내용을 확인할 수 있습니다.",
+        "summary_ko": "여러 AI 도구에 흩어진 스킬, 에이전트, 공유 메모, 훅, 플러그인, MCP 연결 설정을 하나의 원본에서 관리하고 각 도구에 배포하는 명령줄 도구입니다. 설치와 동기화, 백업 복구, 설정 진단과 점검을 단계별로 안내하며, 삭제한 스킬은 휴지통으로 보내 되돌릴 수 있게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32930,12 +32955,13 @@
           ],
           "use_cases": [
             "스킬 동기화",
-            "AI 도구 설정 관리",
             "MCP 설정 관리",
-            "백업과 복구"
+            "AI 도구 설정 배포",
+            "스킬 백업과 복구",
+            "공유 메모 관리"
           ]
         },
-        "use_when": "여러 AI 코딩 도구에 같은 스킬과 설정을 맞춰 배포하거나 프로젝트 폴더별로 나누어 관리해야 할 때"
+        "use_when": "여러 AI 코딩 도구에 같은 스킬과 MCP 설정을 나눠 두고 동기화하려는데 설정이 꼬이거나 어디서부터 손대야 할지 모를 때"
       }
     },
     "ruslanlap/cavemenko:skills/cavemenko-commit/SKILL.md": {
@@ -42737,11 +42763,6 @@
       "reason": "reassurance in prose",
       "skill_md_hash": "6c6940afd5fabc36ba145dd974c9f38efab444d9"
     },
-    "alexgreensh/attention-span:plugins/attention-span/skills/tldr/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "dd490c36eb346963c698c492816f845c32a8f9d0"
-    },
     "ar9av/obsidian-wiki:skills/claude-history-ingest/SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
@@ -42790,7 +42811,7 @@
     "coreyhaines31/marketingskills:skills/ai-seo/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "2869ca89116540ad34437c90888a9322553dc69d"
+      "skill_md_hash": "c069525980f3b6a69556762102fee0fe6c9e64da"
     },
     "curiositech/some_claude_skills:.claude/skills/2026-legal-research-agent/SKILL.md": {
       "prompt_version": "v6",
