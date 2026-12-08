@@ -5597,17 +5597,17 @@
     "bbuf/ai-infra-auto-driven-skills:skills/llm-serving-capacity-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d3c0227fa7b669469380a4d63f71e745d2d06570",
+      "skill_md_hash": "65a33ee679d07f6cd91895403a4a6b8bbbf381ee",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "data",
         "code_evidence": "python3 skills/llm-serving-capacity-planner/scripts/capacity_analyzer.py \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "SGLang이나 vLLM 서빙 시작 로그를 분석해 GPU 메모리가 가중치, KV 캐시 풀, CUDA 그래프, 프레임워크 오버헤드에 어떻게 나뉘는지 표로 정리하고, 요청 길이별로 동시에 처리할 수 있는 요청 수를 추정합니다. 여러 TP 랭크의 nvidia-smi 값과 비교해 메모리 사용을 검증하고, mem-fraction-static 조정이나 OOM 원인을 살펴볼 때 참고할 수 있는 튜닝 메모would 제공합니다.",
+        "subcategory": "machine-learning",
+        "summary_ko": "SGLang이나 vLLM 서버 시작 로그에서 GPU 메모리 사용량을 항목별로 나누어 보여 주고, 공통 토큰 길이별 동시 요청 수를 추정합니다. 가중치, KV 풀, CUDA 그래프, 프레임워크 오버헤드를 구분한 표와 TP 랭크별 nvidia-smi 비교, 튜닝 참고 사항을 정리해 줍니다. 로그 분석 스크립트를 실행해 결과를 얻으며, 로그에 없는 값은 추정하지 않고 unknown으로 표시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -5618,11 +5618,10 @@
             "GPU 메모리 분석",
             "KV 캐시 용량 계산",
             "동시 요청 수 추정",
-            "OOM 원인 분석",
-            "서빙 튜닝"
+            "OOM 원인 분석"
           ]
         },
-        "use_when": "배포한 LLM 서빙 로그에서 KV 캐시 용량과 동시 요청 수를 계산해 배포 계획을 세워야 할 때"
+        "use_when": "LLM 서빙 서버를 띄운 뒤 KV 캐시 용량과 동시 요청 한도를 확인하거나 OOM 원인을 찾아야 할 때"
       }
     },
     "beita6969/scienceclaw:skills/article-writing/SKILL.md": {
@@ -8348,17 +8347,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3b1618c9e5c5e5dad4d8d09c6013fbaacd41adb9",
+      "skill_md_hash": "e4465a85c5740669c6b425c8332924bee048a7a6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's uci CLI",
-        "network_evidence": "Use `websearch` and `webfetch` to verify the official repository or registry entry",
+        "code_evidence": "Use `run_command` only after verifying the source and obtaining permission.",
+        "network_evidence": "coddy plugin install <owner/repo-or-url>",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자체의 설정을 바꿔 주는 스킬입니다. 모델, 제공자, 권한, 로그 수준 같은 설정을 조회하고 변경안을 먼저 준비한 뒤, 사용자가 저장에 동의하면 config.yaml에 반영합니다. MCP 서버와 스킬을 찾아 설치하거나 제거하는 절차도 함께 안내하며, 설정 되돌리기도 지원합니다.",
+        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 주는 스킬입니다. 모델, 제공자, 로그 같은 항목을 조회하고 바꿀 내용을 먼저 임시로 쌓아 보여 준 뒤, 사용자가 저장에 동의하면 config.yaml에 반영합니다. MCP 서버와 스킬을 찾아 추가, 갱신, 삭제하는 절차도 안내하며, 저장한 설정을 이전 버전으로 되돌리는 기능도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8367,12 +8366,12 @@
           ],
           "use_cases": [
             "Coddy 설정 변경",
-            "MCP 서버 설치",
-            "스킬 추가",
-            "설정 롤백"
+            "MCP 서버 관리",
+            "스킬 설치",
+            "설정 되돌리기"
           ]
         },
-        "use_when": "Coddy의 사용 모델을 바꾸거나 MCP 서버나 스킬을 새로 설치하고 싶을 때"
+        "use_when": "Coddy의 모델이나 로그 설정을 바꾸거나 MCP 서버, 스킬을 새로 추가하거나 제거해야 할 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -9835,31 +9834,30 @@
     "danielvm-git/bigpowers:skills/align-grid/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "132a39f8678a600783deac6088f37129fba12756",
+      "skill_md_hash": "70e43ad4e56655f7c9926ae82c0282d5adb3de10",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "node verify_grid.js <file-or-url> --widths=1440,1180,900",
-        "network_evidence": "Publish, then **verify**: `CHROME=… PUP=… node verify_grid.js <file-or-url> --widths=1440,1180,900`",
+        "code_evidence": "> **HARD GATE** — Do NOT ship a grid page without running `verify_grid.js` first.",
+        "network_evidence": "1. Pick the subject; gather real photos; host them publicly.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "웹 페이지에 뮤러-브로크만식 모듈 그리드를 실제로 적용해, 열과 기준선이 화면에서 정확히 맞는 편집형 레이아웃을 만드는 스킬입니다. 그리드를 CSS 변수 하나로 관리하고, 토글로 격자를 겹쳐 보이게 하며, 큰 제목은 글자 상자가 아니라 실제 글자 획이 열선에 맞도록 조정합니다. 헤드리스 브라우저로 여러 화면 너비에서 정렬 오차를 측정해 통과 여부를 확인합니다.",
+        "summary_ko": "뮐러브로크만의 그리드 체계를 따라 잡지나 보고서 형식의 웹페이지를 만드는 스킬입니다. 열, 모듈, 8px 베이스라인 값을 CSS 변수 한 곳에서 관리하고, 그리드를 화면 위에 겹쳐 보여 주어 본문이 같은 열 선에 맞는지 확인할 수 있게 구성합니다. 제목은 글자 상자가 아니라 실제 글자 획이 열 선에 놓이도록 조정하며, 여러 화면 너비에서 정렬 오차를 측정해 통과 여부를 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "웹 레이아웃 그리드",
-            "편집형 웹페이지",
-            "타이포그래피 정렬",
-            "레이아웃 정렬 검증"
+            "웹 페이지 레이아웃",
+            "그리드 시스템 구현",
+            "타이포그래피 정렬"
           ]
         },
-        "use_when": "잡지나 보고서 스타일 웹페이지를 만들면서 열과 기준선이 실제로 맞는지 측정하고 싶을 때"
+        "use_when": "여러 열과 기준선으로 맞춘 잡지풍 보고서 웹페이지를 만들고 정렬을 검증해야 할 때"
       }
     },
     "danium/lateral-thinking:skills/inversion/SKILL.md": {
@@ -10040,30 +10038,31 @@
     "datadog-labs/agent-skills:dd-agent-install-linux/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "39271e5da25996b8553d509f53f70a6728e97f4c",
+      "skill_md_hash": "32396cc472386215bde7c2ae76d7e483b7e3a8bc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires a Datadog account with a valid API key and application key; run `dd-account-setup` first if they are missing.",
+        "account_evidence": "Needs a Datadog account; run `dd-account-setup` first if keys are missing.",
         "category": "devops",
         "code_evidence": "curl -fsSL https://install.datadoghq.com/scripts/install_script_agent7.sh",
-        "network_evidence": "if ! installer=$(curl -fsSL https://install.datadoghq.com/scripts/install_script_agent7.sh); then",
+        "network_evidence": "installer=$(curl -fsSL https://install.datadoghq.com/scripts/install_script_agent7.sh); then",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "Linux 서버 한 대에 Datadog Agent를 설치하고 인프라 메트릭, 로그, APM 트레이스 수신을 켜도록 설정합니다. 설치 후 상태 명령으로 호스트가 보고하는지 확인하는 절차를 안내합니다. 여러 대의 서버를 한 번에 배포하는 경우에는 대상 범위를 먼저 확인하고 단계별로 진행합니다.",
+        "summary_ko": "리눅스 서버 한 대 또는 여러 대에 Datadog Agent를 설치해 인프라 메트릭, 로그, APM 트레이스 수신을 시작하게 합니다. 로컬 설치 전에 API 키를 확인하고, 클라우드 VM 여러 대는 먼저 대상과 범위를 확인한 뒤 나눠서 배포합니다. 설정 관리 도구나 Terraform이 호스트를 관리하면 실행 대신 재실행 가능한 설치 코드를 저장소에 추가하는 방식도 선택할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "Linux 서버 모니터링",
+            "리눅스 서버 모니터링",
             "Datadog Agent 설치",
-            "인프라 메트릭 수집",
-            "로그 수집 설정"
+            "클라우드 VM 배포",
+            "Terraform 연동"
           ]
         },
-        "use_when": "Ubuntu나 다른 Linux 서버를 Datadog에 연결해 메트릭과 로그를 보고 싶을 때"
+        "use_when": "우분투 서버 한 대나 클라우드 VM 여러 대에 Datadog Agent를 설치해 모니터링을 시작해야 할 때"
       }
     },
     "datahub-project/datahub-skills:skills/datahub-connector-pr-review/SKILL.md": {
@@ -14807,17 +14806,17 @@
     "garrytan/gstack:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "89af75227a19c9786b4002d27b195a811537ef55",
+      "skill_md_hash": "0788553525d4e6fed6b732d4403b49fd6b184879",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "~/.claude/skills/gstack/bin/gstack-skill-load start --skill \"gstack\" --model \"claude\"",
+        "category": "other",
+        "code_evidence": "!`~/.claude/skills/gstack/bin/gstack-skill-load start --skill \"gstack\" --model \"claude\"`",
         "network_evidence": "**Fresh Capy machine (`load gstack` / first-time Capy Drive setup):** if `~/.capy/drive/*/skills/gstack/SKILL.md` is not installed yet, run `bash capy/bootstrap.sh` from this checkout (or `git clone -",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "gstack 스킬 모음 중에서 지금 요청에 맞는 스킬을 골라 연결해 주는 라우터입니다. 기획, 코드 리뷰, QA, 배포, 문서, 보안, 디자인 등 여러 작업 중 어디에 해당하는지 판단한 뒤 적합한 스킬을 안내하거나 호출합니다. 맞는 스킬이 없으면 직접 답합니다.",
+        "subcategory": "misc",
+        "summary_ko": "gstack 스킬 중 어떤 것이 지금 요청에 맞는지 골라 안내하는 라우터입니다. 기획, 코드 리뷰, QA, 배포, 문서, 보안, 디자인 같은 요청을 받으면 해당 스킬로 연결하고, 맞는 스킬이 없으면 바로 답합니다. 브라우저 화면 확인이나 스크린샷 요청은 /browse로 보냅니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -14830,36 +14829,36 @@
             "작업 분류"
           ]
         },
-        "use_when": "gstack에 어떤 스킬이 있는지 모르거나 지금 하려는 작업에 맞는 스킬을 찾아야 할 때"
+        "use_when": "gstack의 여러 스킬 중 지금 하려는 일에 맞는 것을 찾아야 할 때"
       }
     },
     "garrytan/gstack:ci-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c0c97d19d0c9dc8f7e18f4e8037c520aa7bfc339",
+      "skill_md_hash": "da3826c905f178df4178b746ad988d7b08e6d0fc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Live runtime & weekly alarm audit** (requires `GH_TOKEN` or `gh auth login`):",
+        "account_evidence": null,
         "category": "devops",
         "code_evidence": "~/.claude/skills/gstack/bin/gstack-ci-audit static --root .",
         "network_evidence": "~/.claude/skills/gstack/bin/gstack-ci-audit run --days 7 --public-safe",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "GitHub Actions 워크플로와 러너 사용 시간, 캐시 재사용, 동시 실행 설정, 클라우드 VM 기본값을 점검해 비용과 설정 문제를 보고합니다. 기본적으로 보고만 하며, 수정은 사용자가 요청할 때만 진행합니다. 저장소 정적 점검, 병합 전 차이 비교, 청구서 CSV 대조를 지원합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "GitHub Actions 워크플로를 점검해 러너 사용 시간, 캐시 재사용률, 동시 실행 설정, 클라우드 VM 기본값에서 새는 비용을 찾아 줍니다. 발견 항목마다 심각도와 중복을 제거한 예상 절감액을 붙이고, 추정치나 검증되지 않은 값은 그렇다고 구분해 보여 줍니다. 결과를 보면 어떤 설정을 손볼지 판단할 근거를 얻을 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 비용 점검",
-            "GitHub Actions 감사",
-            "러너 사용 시간 분석",
+            "GitHub Actions 비용 점검",
+            "CI 워크플로 점검",
+            "러너 사용량 분석",
             "캐시 재사용 점검"
           ]
         },
-        "use_when": "GitHub Actions 비용이 늘어나 워크플로의 러너 사용 시간과 중복 실행을 점검해야 할 때"
+        "use_when": "GitHub Actions 비용이 갑자기 늘었거나 저장소별 CI 낭비 지점을 찾아야 할 때"
       }
     },
     "gazmagik/iso-24495:skills/iso-24495-code/SKILL.md": {
@@ -18241,31 +18240,30 @@
     "isitcredible/research_skills:audit-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4ea9e33d3407ab02516bb13575f730e109ea4f8e",
+      "skill_md_hash": "65af588f41fb44f54bb182a9d3695cf8241d2192",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Re-run the scripts findings rest on.",
-        "network_evidence": "Check for updates as described in the `review` skill's `references/coordinator-protocol.md`.",
+        "code_evidence": "Run `python3 <audit-review skill>/scripts/check_spec_drift.py --root <job> --write`",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "완료된 review 실행 결과를 점검하여 빠진 단계와 누락된 수식·표·주장을 찾고, 수치가 스크립트 재실행과 인쇄본, 로그와 일치하는지 확인해 고칩니다. 판정은 내리지 않으며, 주장의 성립 여부에 영향을 주는 수정은 판정 단계로 되돌립니다. 결과로 교정된 보고서와 변경 목록(CHANGELOG.md), 핸드오프 문서를 남깁니다.",
+        "summary_ko": "완료된 review 실행 결과를 점검해 빠진 작업과 기계적 오류를 찾고, 보고서의 수치와 인용을 스크립트와 로그, 인쇄본에 맞춰 고칩니다. 판정은 내리지 않고, 판정에 영향을 주는 수정은 검증 단계로 되돌려 다시 판단하게 합니다. 수정 내역은 CHANGELOG.md에 기록되고, 인계 문서와 상태 표시가 함께 갱신됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher",
-            "data"
+            "researcher"
           ],
           "use_cases": [
-            "논문 재현성 점검",
-            "수치 검증",
-            "감사 보고서 정리",
-            "주장 대조"
+            "논문 재현 검토",
+            "보고서 수치 검증",
+            "검토 결과 감사",
+            "실행 로그 대조"
           ]
         },
-        "use_when": "논문 재현 리뷰(review) 실행이 끝난 뒤 수치와 주장이 보고서와 일치하는지 감사하거나, 오래된 실행을 현재 스펙에 맞춰 올려야 할 때"
+        "use_when": "논문 재현 검토가 끝난 뒤 보고서 숫자와 인용이 실제 로그와 맞는지 확인해야 하거나, 예전 실행 결과를 현재 기준에 맞춰 다시 점검해야 할 때"
       }
     },
     "ismail9k/skills:skills/answer-pr-reviews/SKILL.md": {
@@ -18378,6 +18376,34 @@
           ]
         },
         "use_when": "프로젝트 코드 구조를 그래프 인덱스로 만들어 두고 싶거나 기존 GitNexus 인덱스를 점검·재생성해야 할 때"
+      }
+    },
+    "jackwener/opencli:skills/opencli-autofix/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bb3ca29962a094b67651fe603c6ef4199d57217d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "opencli <site> <command> [args...] --trace retain-on-failure 2>trace-error.yaml",
+        "network_evidence": "opencli browser --session research open https://example.com/target-page && opencli browser --session research state",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "OpenCLI 어댑터가 웹사이트 구조 변경으로 실패할 때, 실패 기록과 현재 페이지 상태를 바탕으로 원인을 찾아 어댑터 파일만 고친 뒤 다시 확인해 줍니다. 최대 3번까지 진단과 수정을 반복하며, 로그인이나 캡차처럼 코드로 풀 수 없는 경우에는 수정하지 않고 멈춥니다. 로컬 수정이 검증되면 사용자 확인을 거쳐 업스트림 저장소에 이슈를 올릴 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "어댑터 자동 수정",
+            "웹사이트 변경 대응",
+            "OpenCLI 오류 디버깅"
+          ]
+        },
+        "use_when": "OpenCLI 명령이 웹사이트 구조 변경으로 SELECTOR나 EMPTY_RESULT 오류를 내며 실패했을 때"
       }
     },
     "jacob-bd/the-openclaw-optimizer:openclaw-optimizer/SKILL.md": {
@@ -18502,17 +18528,17 @@
     "jakubkrehel/skills:skills/break/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff466ed48f3beb9b9adb54250320fa3cec9c95ba",
+      "skill_md_hash": "d8d0c11cb8ea487baf6b51a12206372177f73f50",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Build the harness page: a scratch route inside the app holds the real component, imported from the project and untouched.",
+        "category": "testing",
+        "code_evidence": "Walk it against the component and keep only the axes whose cue matches.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "선택한 컴포넌트 하나를 실제로 나올 수 있는 여러 상황(긴 글자, 항목 수, 빈 상태 등)에 맞춰 임시 확인 페이지에 나란히 렌더링하고, 한 번 훑어보며 깨지는 부분을 찾아 표로 정리합니다. 발견한 문제는 고치지 않고 담당 스킬 이름과 함께 보고하며, 확인용 페이지는 사용자가 삭제하라고 할 때까지 남겨 둡니다.",
+        "subcategory": "qa",
+        "summary_ko": "사용자가 고른 하나의 컴포넌트를 글자 수, 상태, 컨테이너 폭 같은 최악의 입력 조건별로 임시 확인 페이지에 한꺼번에 렌더링해 보여 줍니다. 페이지를 한 번 훑어 화면에서 깨진 부분을 찾고, 어떤 영역의 문제인지 표로 정리합니다. 수정은 요청이 있을 때만 하며, 확인 페이지는 사용자가 직접 보도록 남겨 둡니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18521,11 +18547,11 @@
           ],
           "use_cases": [
             "컴포넌트 스트레스 테스트",
-            "UI 깨짐 확인",
-            "엣지 케이스 점검"
+            "긴 텍스트 검증",
+            "엣지 케이스 확인"
           ]
         },
-        "use_when": "버튼이나 입력창 같은 컴포넌트가 긴 텍스트나 빈 데이터에서도 깨지지 않는지 한 페이지에서 한꺼번에 확인하고 싶을 때"
+        "use_when": "버튼이나 입력창에 아주 긴 글이나 빈 목록이 들어갔을 때 화면이 어떻게 깨지는지 한눈에 보고 싶을 때"
       }
     },
     "jalaalrd/anti-ai-slop-writing:skills/anti-ai-slop-writing/SKILL.md": {
@@ -21136,7 +21162,7 @@
     "lambdatest/agent-skills:appium-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ebaf6f1dfacb0b005afc317d01d71160c82ac9b",
+      "skill_md_hash": "016b82f7a1468791c3cfb9aa4aebd8c69f4b6592",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -21146,7 +21172,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "browser-testing",
-        "summary_ko": "안드로이드와 iOS 앱의 화면 요소를 찾아 누르고 입력하며, 로그인 같은 사용자 흐름이 제대로 동작하는지 확인하는 Appium 테스트 코드를 작성합니다. Java, Python, JavaScript 중에서 고를 수 있고, 요소 찾기 전략과 명시적 대기, 스와이프 같은 제스처 작성법을 함께 안내합니다. 로컬 에뮬레이터 실행과 실기기 대상 설정을 모두 다룹니다.",
+        "summary_ko": "Appium으로 Android와 iOS 앱의 UI 자동화 테스트 스크립트를 Java, Python, JavaScript 중 원하는 언어로 만들어 줍니다. 로컬 에뮬레이터에서 돌릴지 TestMu AI 클라우드의 실기기에서 돌릴지에 따라 기기 설정과 앱 경로를 맞춰 주고, 요소 찾기는 접근성 ID를 우선하며 명시적 대기와 W3C 제스처를 사용합니다. 웹뷰 전환, 병렬 실행, CI 연동 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -21154,11 +21180,11 @@
           ],
           "use_cases": [
             "모바일 앱 자동화 테스트",
-            "Android·iOS 테스트",
-            "실기기 테스트"
+            "Android iOS E2E 테스트",
+            "실기기 클라우드 테스트"
           ]
         },
-        "use_when": "Android나 iOS 앱의 로그인 같은 주요 흐름을 반복해서 검증할 자동화 테스트가 필요할 때"
+        "use_when": "Android나 iOS 앱의 주요 화면 흐름을 자동 테스트로 만들어야 하는데 Appium 기기 설정을 어떻게 잡을지 막막할 때"
       }
     },
     "lamm-mit/scienceskills:skills/beam-mechanics/SKILL.md": {
@@ -29732,29 +29758,31 @@
     "pingdotgg/t3code:skills/t3-workflows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7e51feadb2b8579c7d8274a1030f153452762a6d",
+      "skill_md_hash": "b7f80b2433bf6ff8e7af77cf1fb9da9912cd2cb0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
         "code_evidence": "t3 workflow start <name> --input '<json>' --key <key>",
-        "network_evidence": "`pullRequests.wait` polls about once a minute.",
+        "network_evidence": "Reads and writes the project's configured tracker (GitHub, GitLab, Linear, etc.) and git host using the project's credentials.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "T3 Code에서 여러 단계로 이어지는 자동화 워크플로를 TypeScript 파일로 작성하고 고칩니다. 각 단계의 결과가 저장되어 실패하거나 재시작되어도 멈춘 지점부터 이어서 진행하며, 에이전트 스레드, 일정, 웹훅, 이슈와 PR 추적기, 사람의 승인을 한 흐름으로 묶을 수 있습니다. 실행 중인 흐름을 조회하고 재개하거나 신호를 보내고 취소하는 일도 함께 다룹니다.",
+        "summary_ko": "T3 Code에서 여러 단계의 자동화 워크플로를 TypeScript 파일로 작성하고, 실행 상태를 확인하고, 재개하거나 취소하는 방법을 안내합니다. 각 단계의 결과가 저장되어 재시작해도 멈춘 지점부터 이어지고, 실패한 단계는 실행을 잃지 않고 일시 정지됩니다. 에이전트 대화, 코드 단계, 예약, 웹훅, 이슈와 PR 추적, 사람의 승인 요청을 엮어 반복 업무를 맡길 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "워크플로 자동화",
-            "에이전트 실행 흐름 구성",
-            "이슈·PR 자동 처리"
+            "자동화 워크플로 작성",
+            "에이전트 작업 순서 설계",
+            "웹훅 연동 자동화",
+            "PR 체크 대기 후 병합",
+            "이슈 기반 자동 처리"
           ]
         },
-        "use_when": "여러 단계로 이어지는 T3 Code 자동화를 만들거나 고치고, 멈춘 실행을 확인하거나 재개해야 할 때"
+        "use_when": "에이전트 작업, 예약 실행, 웹훅, 이슈나 PR 흐름을 여러 단계로 묶어 중간에 잃지 않고 자동으로 돌리고 싶을 때"
       }
     },
     "pipeshub-ai/pipeshub-ai:backend/python/app/agents/agent_loop/skills/builtin_packs/action-items/SKILL.md": {
@@ -30077,29 +30105,29 @@
     "prassanna-ravishankar/repowire:skills/cross-agent-plan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6334dccf6fd4584e423aa9b069f9c522cdf1d0b9",
+      "skill_md_hash": "7982dcb6287198aecf7c6d118c224457e4bd7486",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "repowire config get skills.default_planner_backend",
-        "network_evidence": "`send(to=peer, message=\"Draft an implementation plan for: <task + constraints>\", expect_reply=true)`.",
+        "category": "development",
+        "code_evidence": "repowire advanced config get skills.default_planner_backend",
+        "network_evidence": "send(to=peer, message=\"Draft an implementation plan for: <task + constraints>\", expect_reply=true)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "repowire 메시에 연결된 자신과 다른 백엔드의 AI 에이전트에게 구현 계획을 받아, 내 접근법과 독립적으로 비교할 수 있습니다. 목표와 제약을 전달하면 상대가 단계별 계획을 작성하고, 그 결과를 내 계획과 대조해 비판하거나 합칠 수 있습니다. 작업을 시작하기 전에 다른 관점의 접근법을 확인하려는 사람에게 맞습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "repowire 메시에 연결된 다른 백엔드의 AI 에이전트에게 구현 계획 초안을 요청해, 작업을 시작하기 전에 독립적인 두 번째 관점을 얻는 스킬입니다. 목표와 제약 조건을 전달하고 단계별 계획을 받은 뒤, 그 계획을 내 계획과 비교해 비판하거나 합쳐 더 나은 접근법을 정리할 수 있습니다. 필요하면 받은 계획에 후속 질문을 이어서 보내 세부 내용을 다듬을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "구현 계획 수립",
-            "접근법 비교",
-            "계획 검토"
+            "구현 계획 작성",
+            "계획 교차 검토",
+            "설계 비교"
           ]
         },
-        "use_when": "새 기능을 만들기 전에 내 구현 계획과 비교할 다른 에이전트의 독립적인 계획이 필요할 때"
+        "use_when": "구현을 시작하기 전에 다른 AI 에이전트의 접근법을 받아 내 계획과 비교하고 싶을 때"
       }
     },
     "prat011/awesome-llm-skills:notion-knowledge-capture/SKILL.md": {
@@ -34771,6 +34799,36 @@
         "use_when": "브랜드 릴스나 숏폼에 쓸 배경음악이 필요하고, 유행 음원을 써도 되는지 불안할 때"
       }
     },
+    "social-media-skills/video-editing-skill:skills/video-editing-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e92384e0b1fa358d8e25bc72197c186c4760b60c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Groq or OpenAI | `GROQ_API_KEY` or `OPENAI_API_KEY` | Groq about $0.04 per hour of audio",
+        "category": "design",
+        "code_evidence": "python3 scripts/transcribe.py VIDEO --out work/ --terms \"Product name, Jargon, Guest name\"",
+        "network_evidence": "Groq or OpenAI | `GROQ_API_KEY` or `OPENAI_API_KEY` | Groq about $0.04 per hour of audio",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "토킹헤드 영상의 침묵, 군말(um, uh), 더듬거림, 재촬영 구간을 찾아 편집 계획을 먼저 보여 주고, 승인하면 점프컷 보정과 소리 정리를 거쳐 편집본을 만듭니다. 자막 파일(SRT)과 유튜브 챕터 목록도 함께 만들어 줍니다. 편집본을 유튜브 등 여러 플랫폼에 올리는 일은 사용자가 승인한 뒤에만 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "영상 편집",
+            "자막 생성",
+            "유튜브 챕터",
+            "군말 제거"
+          ]
+        },
+        "use_when": "녹화한 강의나 유튜브 영상에서 군말과 긴 침묵을 잘라내고 자막과 챕터를 붙여야 할 때"
+      }
+    },
     "softaworks/agent-toolkit:skills/c4-architecture/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37977,6 +38035,36 @@
         "use_when": "Git 머지나 리베이스 중 충돌이 나서 여러 브랜치의 변경을 합쳐야 할 때"
       }
     },
+    "tttg2010/tj-short:skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5cf3a6eb4505fd1826c4415f39da559f75974f20",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "SALPX_API_KEY가 반드시 필요합니다. 이미지와 영상 생성 모두 이 키를 사용합니다.",
+        "category": "marketing",
+        "code_evidence": "python3 scripts/salpx_production_client.py --env .env image --prompt \"...\" --out-dir outputs/images --name ep01-shot01",
+        "network_evidence": "POST /v1/videos 및 이미지 생성 API 호출 (https://www.salpx.com)",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "중국 전자상거래 숏드라마 형식으로 제품을 소개하는 영상 제작 흐름을 안내합니다. 제품 진단과 A/B/C 기획안 선택부터 인물·장면·증거 주체 라이브러리, 12컷 분경표, 첫 프레임 생성 프롬프트, 영상 프롬프트와 제작 매니페스트까지 단계별 산출물을 파일로 정리합니다. 대상 지역을 미국으로 잡으면 대사, 자막, CTA를 미국 시장에 맞춰 다시 씁니다. 실제 이미지와 영상 생성은 사용자 동의 후에만 진행됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "숏드라마 제품 광고",
+            "영상 콘티 작성",
+            "AI 영상 프롬프트",
+            "제품 광고 대본"
+          ]
+        },
+        "use_when": "중국 쇼트폼 스타일의 제품 소개 숏드라마를 만들어 미국 시장 판매용 영상을 기획하고 장면별 프롬프트까지 준비해야 할 때"
+      }
+    },
     "tuan3w/obsidian-vault-agent:skills/research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -38207,6 +38295,35 @@
           ]
         },
         "use_when": "Smart Ralph 플러그인으로 명세와 구현 작업을 진행할 때 인자, 커밋, 재시도 설정을 확인하거나 바꿔야 할 때"
+      }
+    },
+    "udecode/ustack:skills/bill-guard/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "44ad9125072279cd490329e6ed51ebf860ca5efa",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "node <skill>/scripts/scan-bill-security.mjs .",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "코드베이스에서 과금 폭주를 막는 장치가 빠졌는지 찾아 고쳐 주는 보안 점검 스킬입니다. 먼저 정적 검사로 요청 크기 제한, 인증, 남용 방지 누락을 찾고, 이후 여러 모델이 교차 검토해 Stripe 웹훅과 할당량 경쟁 조건 같은 숨은 결함을 반복해서 잡아냅니다. 발견한 항목은 규칙과 테스트로 고정되며, Vercel·Cloudflare·Upstash 등의 사용량 상한 설정도 점검 목록으로 함께 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "과금 보안 점검",
+            "요청 한도 검토",
+            "API 남용 방어",
+            "결제 웹훅 검증"
+          ]
+        },
+        "use_when": "배포 전에 과금 폭주나 API 남용을 막는 장치가 코드에 빠졌는지 확인해야 할 때"
       }
     },
     "udecode/ustack:skills/sync-pstack/SKILL.md": {
@@ -39265,30 +39382,29 @@
     "volcengine/openviking:agent-plugins/skills/ov-experience-memory/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f50e3439be4a2a90b3566a624a993670fa2ba91b",
+      "skill_md_hash": "1219419e2009deae57b9aa19c102fa3838040eae",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "Use real Agent tool calls so the committed OpenViking session retains their",
-        "network_evidence": "Search only the current user's Experience root:",
+        "network_evidence": "search the Experience root with a query such as",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenViking에 저장된 과거 작업 경험(Experience) 중 현재 작업과 맞는 항목을 찾아 읽고, 코딩이나 설정, 배포 같은 단계별 작업에서 참고 절차로 적용합니다. 현재 사용자 요청과 실제 도구 결과를 우선하며, 관련 경험이 없으면 그대로 진행합니다. 스킬을 쓰는 에이전트가 OpenViking 검색과 읽기 도구를 호출하는 방식으로 동작합니다.",
+        "summary_ko": "OpenViking에 저장된 과거 작업 경험(Experience)을 현재 에이전트의 검색·읽기 도구로 찾아, 코딩·파일 변경·배포처럼 여러 단계가 필요한 작업에 참고 절차로 적용합니다. 현재 요청과 실제 도구 결과를 우선하고, 경험은 보조 지침으로만 사용합니다. 관련 경험이 없거나 도구가 없으면 경험 없이 작업을 이어 갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
             "과거 작업 경험 검색",
-            "배포 실패 복구",
-            "에이전트 운영 절차 참고"
+            "배포 오류 복구",
+            "에이전트 메모리 활용"
           ]
         },
-        "use_when": "배포 실패나 설정 오류처럼 이전에 비슷한 문제를 해결한 기록이 있으면 실행 절차를 안정적으로 맞추고 싶을 때"
+        "use_when": "배포 실패나 설정 오류를 고치는 중이라 과거에 정리해 둔 운영 절차를 참고해야 할 때"
       }
     },
     "volcengine/volcengine-agent-toolkit:skills/core/volcengine-cli/SKILL.md": {
@@ -42515,10 +42631,15 @@
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "cab454ff30f4ef70fc40e09f8392a4985f20dfa4"
     },
-    "zapier/mcp:plugins/zapier-home-services/skills/new-lead-intake/SKILL.md": {
+    "zapier/mcp:plugins/zapier-home-services/skills/appointment-reminders/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "be784d674edadb48fca8324eb4724f32e747ff64"
+      "skill_md_hash": "bb6fc2dcc5b1064581931fc88ed623b54cf6cf55"
+    },
+    "zapier/mcp:plugins/zapier-home-services/skills/new-lead-intake/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "557609e29480e406e0fbd71ae1ea8bf80acea9c6"
     },
     "zlanqing/codex-claude-academic-skills:office-academic-skill/SKILL.md": {
       "prompt_version": "v6",

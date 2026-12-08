@@ -1254,17 +1254,17 @@
     "agentsecops/secopsagentkit:skills/appsec/dast-nuclei/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0b6990c49034d569e36b714247586f8c37d4d08f",
+      "skill_md_hash": "edddc914504b4174560b5ff4fa4e4548e2f1febd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "nuclei -u https://target-app.com",
-        "network_evidence": "nuclei -u https://target-app.com -tags cve -severity critical,high",
+        "code_evidence": "nuclei -u https://target-app.com -severity critical,high",
+        "network_evidence": "nuclei -u https://target-app.com -severity critical,high",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "Nuclei 템플릿으로 웹 앱과 API, 인프라의 알려진 취약점과 잘못된 설정을 빠르게 점검합니다. 심각도와 요청 속도를 조절해 스캔을 실행하고, 발견 항목을 OWASP Top 10과 CWE에 매핑해 수정 방향이 담긴 보고서로 정리하는 흐름을 안내합니다. 인증 헤더를 붙여 로그인 후 영역도 점검할 수 있고, 조직 고유의 점검 패턴을 템플릿으로 만드는 방법도 다룹니다.",
+        "summary_ko": "ProjectDiscovery의 Nuclei로 웹 앱과 API를 대상으로 CVE, OWASP Top 10, 잘못된 설정 같은 취약점을 템플릿 기반으로 빠르게 점검하고, 발견 항목을 심각도별로 정리하는 방법을 안내합니다. 심각도와 요청 속도를 조절해 운영 환경 부담을 줄이고, CI/CD 파이프라인에 넣어 자동 점검할 수도 있습니다. 결과는 OWASP와 CWE 분류에 맞춰 보고서로 정리할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1272,14 +1272,13 @@
             "researcher"
           ],
           "use_cases": [
-            "웹 취약점 스캔",
-            "API 보안 점검",
-            "CVE 탐지",
-            "OWASP 매핑",
-            "CI 보안 스캔"
+            "취약점 스캔",
+            "CVE 점검",
+            "API 보안 테스트",
+            "CI/CD 보안 점검"
           ]
         },
-        "use_when": "배포 전 스테이징 웹 앱과 API에 알려진 CVE와 설정 오류가 있는지 빠르게 확인하고 결과를 보고서로 남겨야 할 때"
+        "use_when": "웹 서비스나 API의 알려진 취약점과 설정 실수를 배포 전에 빠르게 점검해야 할 때"
       }
     },
     "agentsope/skillalchemy:skills/agentsop-bio-fraud-forensics/SKILL.md": {
@@ -2952,60 +2951,60 @@
     "android/skills:device-ai/ml-kit-genai-prompt-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cc16b3f6896b045cc1b55ef3fe81d22fcf5083b0",
+      "skill_md_hash": "b2e39d849a1c261553263d1d705118e88f176110",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "fun parseEmail(email: String): String {",
-        "network_evidence": "Add the ML Kit GenAI Prompt API dependency (`com.google.mlkit:genai-prompt`) to the app-level `build.gradle` file, with version at least `1.0.0-beta4`.",
+        "code_evidence": "generativeModel.getAvailableFeatures().contains(Feature.STRUCTURED_OUTPUT)",
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "mobile",
-        "summary_ko": "Android 앱에서 ML Kit GenAI Prompt API를 붙이는 절차를 안내합니다. 기기 안의 Gemini Nano에 자연어 요청을 보내고, 긴 프롬프트에는 프리픽스 캐싱을 적용하며, 응답을 @Generable 데이터 클래스로 받도록 기존 코드를 바꾸는 방법을 단계별로 보여 줍니다. 모델 사용 가능 여부 확인과 인스턴스 해제 시점도 함께 다룹니다.",
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "Android 앱에 ML Kit GenAI Prompt API를 붙이는 방법을 단계별로 안내합니다. 기기 안의 Gemini Nano에 자연어 요청을 보내고, 응답을 @Generable 타입 객체로 받도록 바꾸며, 긴 프롬프트를 위한 프리픽스 캐싱과 함수 호출 설정까지 정리해 줍니다. 프롬프트 최적화 가이드와 모델 사용 가능 여부 확인 절차도 함께 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Android 앱 연동",
-            "온디바이스 AI 호출",
-            "구조화된 응답 파싱",
-            "프롬프트 최적화"
+            "Android 온디바이스 AI 연동",
+            "구조화된 출력 적용",
+            "프롬프트 최적화",
+            "함수 호출 구현"
           ]
         },
-        "use_when": "Android 앱에서 기기 내 Gemini Nano 응답을 문자열 대신 타입이 있는 객체로 받도록 기존 프롬프트 코드를 바꿔야 할 때"
+        "use_when": "Android 앱에서 기기 내 모델로 텍스트 응답을 만들고 결과를 타입이 있는 객체로 받고 싶을 때"
       }
     },
     "android/skills:devtools/android-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cef34282042d7fe5145682b7421a41fe2b277ae3",
+      "skill_md_hash": "6314505227a721a45cb0ba48c54776fef8d2b638",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "For example: `android create empty-activity --name=\"My App\" --output=./my-app`",
+        "code_evidence": "To tap on this button, you would execute `adb shell input tap 152 23`. This taps the center.",
         "network_evidence": "- Linux x86-64: curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh \\| bash",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Android CLI(android 명령)로 안드로이드 프로젝트를 템플릿에서 만들고, 기기나 에뮬레이터에 앱을 설치해 실행할 수 있습니다. 화면의 UI 구조와 스크린샷을 확인해 요소의 좌표를 찾고, adb 입력으로 탭이나 스와이프를 실행하는 흐름도 안내합니다. SDK 패키지 관리, APK·AAB 분석, 공식 안드로이드 문서 검색 기능도 함께 다룹니다.",
+        "subcategory": "mobile",
+        "summary_ko": "android CLI로 안드로이드 프로젝트를 템플릿에서 만들고, 기기나 에뮬레이터에 앱을 설치해 실행할 수 있습니다. 화면 캡처와 UI 레이아웃 조회로 앱 화면을 확인하고 입력을 보낼 수 있으며, SDK 구성 요소 관리, APK·AAB 분석, Compose 프리뷰 렌더링, 공식 안드로이드 문서 검색도 같은 도구로 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "안드로이드 프로젝트 생성",
-            "기기 앱 설치와 실행",
-            "UI 레이아웃 점검",
-            "APK·AAB 분석",
-            "SDK 패키지 관리"
+            "안드로이드 앱 빌드와 실행",
+            "에뮬레이터 관리",
+            "화면 점검",
+            "APK 분석",
+            "공식 문서 검색"
           ]
         },
-        "use_when": "안드로이드 앱 프로젝트를 새로 만들거나 연결된 기기에서 앱을 실행하며 화면 상태를 점검해야 할 때"
+        "use_when": "안드로이드 앱을 새로 만들거나 실제 기기에서 실행하고 화면을 점검해야 할 때"
       }
     },
     "anhtester/antigravity-testing-kit:.agent/skills/locator_healer_agent/SKILL.md": {
@@ -3653,31 +3652,30 @@
     "arpitg1304/robotics-agent-skills:skills/code-as-policy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cf1c14c3ecac65c283133a5af1c1e46ddbc80699",
+      "skill_md_hash": "ac5752693d7801233fba093dc9add350cc2b2d3d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "rah live --rig armature-panda-cameras --task transfer-blocks my_policy.py           # watch it",
+        "code_evidence": "rah run    my_policy.py --rig armature-panda-cameras --task transfer-blocks   # dev seeds, seconds",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "로봇 팔이나 시뮬레이션 장치가 할 작업을 사람이 짠 프로그램으로 쓰는 방법을 안내합니다. 단계마다 이름을 붙이고 카메라로 물체 위치를 찾고, 각 단계 결과를 확인하며, 실패가 나면 기록을 보고 코드를 고칩니다. 이 저장소의 ARMATURE 시뮬레이터에서 실행을 지켜보는 흐름과 함께, 어떤 단계에서 어떤 하위 스킬을 불러야 하는지 알려 줍니다.",
+        "summary_ko": "카메라로 본 장면을 바탕으로 로봇이 집기, 쌓기 같은 작업을 수행하도록 단계별 프로그램을 작성하는 방법을 안내합니다. 각 단계의 결과와 확인 조건을 기록하고, 실패한 단계를 찾아 한 번에 하나씩 고치며, 보류된 시험으로 성공 여부를 측정하는 흐름을 따라갈 수 있습니다. 시뮬레이터에서 정책을 반복 실행하고 단계별로 지켜보는 명령어와 API 사용법도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
-            "로봇 동작 프로그래밍",
-            "시뮬레이터 정책 실행",
-            "집기와 쌓기 작업",
-            "로봇 실행 결과 평가"
+            "로봇 팔 제어 프로그래밍",
+            "카메라 기반 집기 정책 작성",
+            "시뮬레이터 정책 검증"
           ]
         },
-        "use_when": "카메라로 본 물체를 집어 쌓는 작업을 학습 모델 없이 코드로 로봇에 시키려 할 때"
+        "use_when": "카메라로 물체를 인식해 로봇 팔의 집기나 쌓기 동작을 코드로 프로그래밍해야 할 때"
       }
     },
     "arpitg1304/robotics-agent-skills:skills/isaac-sim/SKILL.md": {
@@ -3953,29 +3951,30 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9c7ec783054bc9b3c9ae2ba990a96e06e9eaaa33",
+      "skill_md_hash": "0ebc674e951e0b9b5270c014d76d5f0e9de000d7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "VERIFY: Run tests. Check build. Validate against spec.",
-        "network_evidence": "loki start https://github.com/o/r/issues/42  # ISSUE mode (GitHub URL)",
+        "network_evidence": "loki start owner/repo#123                    # ISSUE mode (GitHub specific repo)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Loki Mode는 GitHub 이슈나 PRD 같은 명세를 받아 소프트웨어를 자율적으로 만들거나 고치고, 완료 전에 테스트, 빌드, 변경 내용을 점검합니다. 작업이 끝나면 어떤 확인이 통과했고 무엇이 빠졌는지 정리한 영수증을 남겨 완료 주장을 다시 확인할 수 있게 합니다. 중간에 질문하지 않고 스스로 판단하며 진행하므로, 명세가 분명한 개발 작업에 맞습니다.",
+        "summary_ko": "Loki Mode 스킬은 PRD나 GitHub 이슈 같은 명세를 받아 소프트웨어를 자율적으로 만들거나 고치고, 완료를 선언하기 전에 테스트와 빌드 결과를 확인합니다. 작업이 끝나면 어떤 검사를 거쳤고 무엇이 통과했는지 적은 검증 기록을 남겨 결과를 다시 점검할 수 있게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "GitHub 이슈 자동 수정",
-            "소프트웨어 자율 개발",
-            "완료 결과 검증"
+            "기능 구현",
+            "버그 수정",
+            "GitHub 이슈 처리",
+            "자율 개발 검증"
           ]
         },
-        "use_when": "GitHub 이슈 하나를 주고 수정 브랜치와 PR, 검증 영수증까지 자동으로 받고 싶을 때"
+        "use_when": "GitHub 이슈 하나를 맡기고 수정 결과가 테스트와 빌드를 통과했는지 검증 기록으로 확인하고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -4213,36 +4212,6 @@
           ]
         },
         "use_when": "긴 팟캐스트나 강의 영상의 핵심만 빠르게 정리해 회의록이나 요약본 형태로 받고 싶을 때"
-      }
-    },
-    "autobyteus/autobyteus-skills:autobyteus-sandboxes/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b6577120a0b1f463413c748f724110858aca1431",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "run_in_sandbox { \"sandboxId\": \"sbx_7f3a9c0d1e\", \"argv\": [\"bash\", \"-lc\", \"cd /home/autobyteus/workspace && npm test\"], \"timeoutSeconds\": 120 }",
-        "network_evidence": "The agents in the sandbox run on your node's credentials through the relay: their calls count against your keys or subscription.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "AutoByteus 노드와 같은 버전으로 만든 일회용 샌드박스에서 에이전트 패키지를 격리 실행하고 결과물과 실행 기록을 읽는 방법을 안내합니다. 샌드박스는 자격 증명을 갖지 않으며 모델 호출은 호스트 노드를 거칩니다. 작업이 끝나면 샌드박스를 제거하고 작업 폴더와 실행 메모리는 이 컴퓨터에 남겨 직접 확인할 수 있습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "에이전트 패키지 격리 실행",
-            "에이전트 버전 비교",
-            "실행 기록 확인",
-            "병렬 작업 격리"
-          ]
-        },
-        "use_when": "신뢰하기 어려운 에이전트 패키지나 새 버전을 내 노드와 분리된 환경에서 시험하고 결과 파일을 확인해야 할 때"
       }
     },
     "avivgerz-hue/glowup-ui:skills/glowup-ui/SKILL.md": {
@@ -6767,30 +6736,31 @@
     "career-ops-hq/career-ops:.agents/skills/career-ops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "528ed8fc901d942fb23b266b5c0d83d0fb3b513b",
+      "skill_md_hash": "4ff8e2634aa4f1b2c54235ee906045f46de0c3d5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Run every script from PROJECT_ROOT.",
-        "network_evidence": "Run the career-ops scan mode and summarize new matches.",
+        "category": "other",
+        "code_evidence": "- Headless Codex workers use `codex exec \"prompt\"`.",
+        "network_evidence": "/career-ops scan      → Scan portals and discover new offers",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "career-ops는 채용 공고를 평가하고 맞춤 이력서와 지원서를 만들며, 채용 포털을 스캔해 지원 현황을 관리하도록 돕는 AI 구직 도구입니다. 채용 공고 URL이나 JD 본문을 붙여 넣으면 적합도를 평가하고 보고서와 트래커 기록까지 한 번에 이어서 처리합니다. 면접 준비, 이메일 초안, 커버레터 등 여러 모드를 명령어로 골라 쓸 수 있습니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "채용 공고 URL이나 JD 전문을 붙여 넣으면 적합도를 평가하고, 공고에 맞춘 이력서와 지원 기록까지 한 흐름으로 정리해 줍니다. 여러 포털에서 새 공고를 찾아 목록으로 모으고, 면접 준비, 지원 메일 초안, 후속 연락 관리를 모드별 명령으로 나눠 이어서 진행할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "구직 공고 평가",
+            "채용 공고 평가",
             "맞춤 이력서 작성",
+            "채용 포털 스캔",
             "지원 현황 관리",
             "면접 준비"
           ]
         },
-        "use_when": "채용 공고 링크나 JD를 받아 지원 가치가 있는지 평가하고 맞춤 이력서를 만들어야 할 때"
+        "use_when": "여러 채용 공고를 비교해 지원할 곳을 고르고, 이력서와 지원 현황을 한곳에서 관리해야 할 때"
       }
     },
     "carolinaaafy/travel-memory-card-duo:SKILL.md": {
@@ -8378,7 +8348,7 @@
     "coinpaprika/skills:coinpaprika-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "079f32f3cf6ca595239ef9522dd3f5dc31106940",
+      "skill_md_hash": "eb7c1360af6327bf062c635f344d4ce8e94022f0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -8388,21 +8358,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "market-research",
-        "summary_ko": "CoinPaprika API로 1만 2천 개 이상 암호화폐의 현재 가격, 시세, 거래소 정보, 과거 OHLCV 데이터, 전체 시장 통계를 조회하는 방법을 안내합니다. 무료 요금제는 API 키 없이 바로 호출할 수 있고, 주요 엔드포인트별 curl 예시와 코인 ID 규칙, 응답 필드 설명을 함께 제공합니다. 유료 요금제에서 쓸 수 있는 기능과 요청 제한도 정리되어 있습니다.",
+        "summary_ko": "CoinPaprika API로 암호화폐 코인 가격, 티커, 거래소, 과거 OHLCV 시세, 전체 시장 통계를 조회하는 방법을 안내합니다. 무료 요금제는 API 키 없이 바로 호출할 수 있으며, curl 예시로 가격 확인, 시가총액 상위 코인 정렬, 계약 주소 조회, 통화 환산을 진행합니다. 과거 시세 구간은 요금제별로 조회 가능한 기간이 다르므로 필요한 기간에 맞춰 요금제를 고르면 됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "developer"
+            "data"
           ],
           "use_cases": [
             "암호화폐 시세 조회",
-            "과거 OHLCV 데이터 수집",
-            "거래소 정보 조회",
-            "시장 통계 확인"
+            "시장 데이터 수집",
+            "OHLCV 과거 시세",
+            "거래소 정보 조회"
           ]
         },
-        "use_when": "여러 코인의 현재 가격과 시가총액을 비교하거나 특정 코인의 과거 시세 차트 데이터를 받아야 할 때"
+        "use_when": "여러 암호화폐의 현재 가격이나 과거 일봉 시세를 API로 가져와 표나 보고서로 정리해야 할 때"
       }
     },
     "colingpt9/clips-studio:skills/clips-kitty/SKILL.md": {
@@ -10863,31 +10833,31 @@
     "e2e-inc/e2e:.dev/skills/authoring-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2f896466329e33463c74d56136ebd2380d23c0da",
+      "skill_md_hash": "059558839d92e9cde7105f0a8c375a5e40a46112",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "wc -l docs/integrations/*.mdx",
-        "network_evidence": "Take the logo from the vendor's own site or press kit, usually the favicon",
+        "code_evidence": "| picks a package manager | `CodeGroup` with `npm`, `pnpm`, `bun` | every shell block that runs `npx` or `npm install`/`ci`, checked by `docs:check` |",
+        "network_evidence": "description: Use when writing, editing, rewriting, or shortening any page on the docs site (docs/**/*.mdx), including cleanup passes on legacy pages, requests to make a page shorter, a page or entry u",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "e2e 문서 사이트의 가이드와 레퍼런스 페이지를 새로 쓰거나 고칠 때 따를 구성과 작성 규칙을 안내합니다. 빠른 경로를 먼저 보여 주고 중복된 내용을 줄이는 방법, 레퍼런스 페이지의 표 형식, 아직 공개되지 않은 API에 버전을 표시하는 방식, 벤더 페이지의 로고 규칙을 다룹니다. 글을 올리기 전에 확인할 체크리스트도 함께 제공합니다.",
+        "subcategory": "editing",
+        "summary_ko": "e2e 문서 사이트의 페이지를 쓰거나 고칠 때 따를 기준을 정리한 스킬입니다. 어떤 사실을 가이드와 레퍼런스 중 어디에 둘지 정하고, 긴 섹션을 줄이는 순서와 확인 항목을 안내합니다. 오래된 페이지를 정리하는 방법과 아직 배포되지 않은 API에 버전을 표시하는 규칙도 함께 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "writer",
             "developer"
           ],
           "use_cases": [
             "문서 작성",
-            "문서 줄이기",
-            "레퍼런스 페이지 작성",
-            "API 버전 표시"
+            "문서 편집",
+            "문서 축약",
+            "레퍼런스 정리"
           ]
         },
-        "use_when": "e2e 문서 페이지를 새로 쓰거나 분량이 긴 기존 페이지를 줄여야 할 때"
+        "use_when": "docs/ 아래 문서 페이지를 새로 쓰거나 줄이거나, 기능 수정 PR에서 가이드에 사실을 추가해야 할 때"
       }
     },
     "earlyaidopters/claudeclaw:skills/google-calendar/SKILL.md": {
@@ -11327,6 +11297,34 @@
           ]
         },
         "use_when": "Flutter 앱에 새 언어를 추가하거나 화면 문구에 번역 키를 넣어야 할 때"
+      }
+    },
+    "emotixco/claude-skills-founder:plugin/skills/metrics-dashboard/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0fc1014afc063b2f5267e81dc269b6ff287e2a2f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "Check each tool's current free tier and link its pricing page.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "스타트업의 현재 단계에 맞는 핵심 지표 5개를 골라 정의, 30·60·90일 목표, 목표에 못 미칠 때 취할 행동을 정리해 줍니다. 헛보기 좋은 지표 몇 가지를 피하라는 안내와 최소한의 무료에 가까운 추적 도구 설정, 매주 월요일에 쓸 검토 양식도 함께 만듭니다. 투자자가 물을 지표와 그 준비 방법까지 다뤄, 무엇을 측정하고 어떻게 보고할지 정하는 데 도움이 됩니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "핵심 지표 설정",
+            "주간 지표 검토",
+            "투자자 보고 준비"
+          ]
+        },
+        "use_when": "창업 단계에서 무엇을 측정할지 정하거나 투자자에게 지표를 보고해야 할 때"
       }
     },
     "emptykid/photoshop-llm-skill:SKILL.md": {
@@ -16351,6 +16349,36 @@
         "use_when": "애니메이션이 뻣뻣하거나 둥둥 떠 보여 원인을 찾아야 하거나, 전환 효과의 이징 곡선과 지속 시간을 정해야 할 때"
       }
     },
+    "iart-ai/motion-skills:skills/animation-principles/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7234e0e4f64d4fbfb67eb56626b379c3a2eb584f",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "화면 요소가 움직이는 방식을 정하는 기준을 제공합니다. 나타날 때, 사라질 때, 제자리에서 이동할 때 쓸 이징 곡선과 지속 시간, 리스트 항목의 시차 간격을 구체적인 수치로 알려 줍니다. 움직임이 뻣뻣하거나 둥둥 떠 보이거나 싸구려처럼 보일 때 원인을 진단하고 고치는 방향도 얻을 수 있습니다. 도구와 상관없이 쓸 수 있는 수치이므로 어떤 구현 방식에도 옮겨 적용할 수 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "애니메이션 이징 설정",
+            "전환 효과 지속 시간",
+            "리스트 순차 등장",
+            "움직임 진단"
+          ]
+        },
+        "use_when": "버튼이나 패널의 움직임이 뻣뻣하거나 어설프게 느껴져 이징 곡선과 지속 시간을 다시 정해야 할 때"
+      }
+    },
     "ibelick/skills:skills/create-canvas/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17459,6 +17487,36 @@
           ]
         },
         "use_when": "Java 프로젝트에 들어 있는 에이전트 역할 목록을 표준 점검표 문서로 정리해야 할 때"
+      }
+    },
+    "jackwener/opencli:skills/opencli-browser/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "83b48d519e6c0fcd0af461f6c44fbf19e9e6cc42",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "opencli browser open https://example.com --session research",
+        "network_evidence": "opencli browser open https://example.com --session research",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "browser-testing",
+        "summary_ko": "OpenCLI로 크롬을 조작해 페이지의 요소를 찾고 입력과 클릭 같은 동작을 수행하며, 로그인된 사이트에서도 작업할 수 있습니다. 네트워크 요청과 응답 구조를 캡처해 API 동작을 확인하고, 세션별 탭과 창, 크롬 탭 그룹을 관리할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "브라우저 자동화",
+            "페이지 상호작용 확인",
+            "API 요청 캡처",
+            "크롬 탭과 창 관리"
+          ]
+        },
+        "use_when": "로그인된 웹사이트에서 화면 요소를 조작하거나 API 요청을 확인해야 할 때"
       }
     },
     "jaganpro/sf-skills:skills/sf-ai-agentforce-persona/SKILL.md": {
@@ -20445,6 +20503,35 @@
           ]
         },
         "use_when": "Kotlin 백엔드에서 JPA 엔티티를 새로 만들거나 기존 엔티티를 검토할 때, 또는 N+1이나 LazyInitializationException이 발생해 원인을 찾아야 할 때"
+      }
+    },
+    "kotlin/kotlin-agent-skills:skills/kotlin-native-swift-export-migration/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e375842d7e7426600e323599b71c4978057b8b49",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "scripts/se-build.sh <LOG> -- <command…>",
+        "network_evidence": "Current docs: the kotlinlang MCP server if available (`get_kotlinlang_page <page>`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "mobile",
+        "summary_ko": "Kotlin Multiplatform iOS 앱을 Objective-C 프레임워크 내보내기(SKIE, KMP-NativeCoroutines)에서 Kotlin Swift Export로 옮기는 절차를 안내합니다. Gradle과 Xcode 설정 전환, Kotlin 공개 API 정리, Swift 호출부 재작성을 단계별로 진행하고, 생성된 Swift 파일을 기준으로 빌드와 실행을 검증합니다. 기존 Objective-C 내보내기를 유지하는 Kotlin 업그레이드에는 해당하지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "KMP iOS 마이그레이션",
+            "Swift Export 전환",
+            "Gradle Xcode 설정 변경",
+            "Swift 호출부 수정"
+          ]
+        },
+        "use_when": "SKIE나 KMP-NativeCoroutines를 쓰는 KMP iOS 앱을 Swift Export로 옮기거나 전환 후 embedSwiftExportForXcode 오류를 고쳐야 할 때"
       }
     },
     "kotlin/kotlin-agent-skills:skills/kotlin-tooling-gradle-to-kotlin-toolchain-project/SKILL.md": {
@@ -25071,31 +25158,32 @@
     "mirage-hq/tesseract:skills/tesseract-audio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2ffeba6ca9d222dadf5c40ebe0c59d6b96bc37db",
+      "skill_md_hash": "e0c7017cf9a8648d00aaa6fbe4814bba2af9c0a7",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "audio",
         "code_evidence": "Write MIDI out with `tsrct project export-midi --project <doc> --output <song.mid>` when asked.",
-        "network_evidence": "The CLI may send basic usage telemetry for some commands.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "audio",
-        "summary_ko": "Tesseract 안에서 노래, 비트, 효과음, 팟캐스트와 영상 음향을 트랙, MIDI, 악기, 이펙트 단위로 만들고 믹스하는 스킬입니다. 소스별 음량과 EQ를 맞춘 뒤 마스터에 리미터를 걸고, 음악은 템포와 박자를 정하고 샘플과 드럼 킷을 채워 넣습니다. 바이노럴 효과로 소리의 위치를 3D로 옮기고, 최종 믹스를 WAV로 내보내 측정과 검토를 거칩니다.",
+        "summary_ko": "Tesseract에서 여러 트랙의 녹음 오디오를 편집하고 믹싱하며, 신디사이저, 시퀀서, 드럼 킷으로 노래와 비트를 작곡하고 편곡합니다. 바이노럴 효과로 소리의 3D 위치를 잡을 수 있고, 트랙과 클립, MIDI, 효과, 자동화를 수정 가능한 상태로 구성한 뒤 완성된 믹스를 측정하고 WAV 파일로 내보냅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
-            "음악 제작",
+            "음악 작곡과 편곡",
             "팟캐스트 믹싱",
-            "영상 음향 편집",
-            "바이노럴 오디오"
+            "효과음 제작",
+            "바이노럴 공간 음향",
+            "영상 음향 믹싱"
           ]
         },
-        "use_when": "팟캐스트 대화 음성과 효과음을 정리해 영상에 맞는 음향 믹스를 만들어야 할 때"
+        "use_when": "팟캐스트 녹음과 효과음, 영상 음향을 섞어 측정된 최종 WAV로 내보내야 할 때"
       }
     },
     "mirkobozzetto/arsenal:plugins/propose/skills/propose/SKILL.md": {
@@ -25940,63 +26028,32 @@
         "use_when": "브랜드 소개나 제품 스토리 페이지를 스크롤 연출이 있는 화면으로 새로 만들거나 기존 페이지의 움직임을 개선해야 할 때"
       }
     },
-    "mxyhi/ok-skills:browser-trace/SKILL.md": {
+    "mxyhi/ok-skills:agent-desktop-ffi/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0fd691e0264205a16fcacd4def45cf6ff9e57918",
+      "skill_md_hash": "8e5bce35301a32fafde74f76c9273a3620fbc17f",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "For remote Browserbase sessions, also requires `BROWSERBASE_API_KEY`.",
-        "category": "development",
-        "code_evidence": "node scripts/start-capture.mjs 9222 my-run",
-        "network_evidence": "Browserbase remote",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "자동화가 돌아가는 브라우저에 읽기 전용으로 붙어 DevTools 이벤트 전체, 스크린샷, DOM 덤프를 기록하고, 실행 후 페이지별로 나눠 검색할 수 있게 정리합니다. 실패한 실행의 원인을 찾거나 네트워크, 콘솔, DOM 활동을 살펴볼 때 쓸 수 있으며, 페이지별 요약을 에이전트 루프에 넘겨 다음 시도에 반영하게 할 수도 있습니다. 브라우저를 직접 조작하지는 않고 관찰만 합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "data"
-          ],
-          "use_cases": [
-            "브라우저 자동화 디버깅",
-            "CDP 이벤트 기록",
-            "네트워크 요청 분석",
-            "콘솔 오류 확인",
-            "DOM 스냅샷 수집"
-          ]
-        },
-        "use_when": "브라우저 자동화가 실패해 페이지별 네트워크 요청과 콘솔 오류를 시간순으로 확인해야 할 때"
-      }
-    },
-    "mxyhi/ok-skills:improve-codebase-architecture/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "f1eabb568464f03ae79a3346fc1918fdde6d8285",
-      "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Otherwise, walk back a good stretch of the commit history (`git log --oneline`) to find the codebase's hot spots,",
-        "network_evidence": "The report uses **Tailwind via CDN** for layout and styling, and **Mermaid via CDN** for diagrams",
+        "code_evidence": "cargo build --profile release-ffi -p agent-desktop-ffi",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "최근 커밋 이력을 훑어 자주 바뀌는 영역을 먼저 살펴보고, 얕은 모듈을 깊은 모듈로 바꿀 수 있는 리팩터링 후보를 찾습니다. 후보마다 관련 파일, 문제, 해결 방향, 변경 전후 구조도, 추천 강도를 담은 시각적 HTML 보고서를 만들어 보여 줍니다. 사용자가 고른 후보는 질문을 주고받으며 설계를 구체화하고, 용어집과 설계 결정 기록도 함께 갱신합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "agent-desktop의 화면 조작 기능을 Python, Swift, Node, Go 등 여러 언어의 프로그램에서 직접 쓸 수 있도록 C 인터페이스로 제공하는 스킬입니다. 화면의 UI 요소를 스냅샷으로 읽고, 그 안의 요소를 참조 번호로 지정해 클릭이나 입력 같은 동작을 만드는 흐름을 안내합니다. 세션별 참조 관리, 오류 확인, 스레드 사용 규칙도 함께 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "아키텍처 개선",
-            "리팩터링 후보 찾기",
-            "코드 구조 점검"
+            "데스크톱 UI 자동화",
+            "네이티브 바인딩 연동",
+            "화면 요소 조작"
           ]
         },
-        "use_when": "코드가 여러 작은 모듈로 흩어져 한 기능을 이해하려면 여러 파일을 오가야 하고, 테스트하기 어려운 구조를 정리하려 할 때"
+        "use_when": "자동화 프로그램에서 화면 UI를 여러 번 읽고 조작해야 하는데 매번 CLI를 따로 띄우기 번거로울 때"
       }
     },
     "mysticaltech/marketingskills:skills/form-cro/SKILL.md": {
@@ -27501,7 +27558,7 @@
     "nvidia/skillevaluator:src/skillevaluator/tier3/reference_skills/api-caller/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cdcfe7d469fd94bcdafe52a6c2985d06fe39886c",
+      "skill_md_hash": "6d2992708438a60aa0a74c3fea3c743c9441cbe4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27511,7 +27568,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "주어진 REST API 주소에 GET, POST, PUT, DELETE 요청을 보내고 결과를 확인하게 해 줍니다. 헤더와 JSON 본문을 지정할 수 있고, OpenAPI나 Swagger 명세 주소를 주면 그 안에서 엔드포인트를 찾아 호출할 수 있습니다. 응답은 JSON으로 읽어 요청 결과와 오류 내용을 정리해 보여 줍니다.",
+        "summary_ko": "URL과 HTTP 메서드, 헤더, JSON 본문을 지정하면 REST API를 호출해 응답을 받아 보여 줍니다. OpenAPI나 Swagger 명세 주소를 주면 먼저 사용 가능한 엔드포인트와 파라미터를 찾아본 뒤 원하는 작업을 골라 호출할 수 있습니다. 쿼리 파라미터와 API 키 같은 인증 헤더도 함께 넣을 수 있으며, 응답은 JSON으로 해석해 전달합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27519,11 +27576,12 @@
           ],
           "use_cases": [
             "API 호출",
-            "OpenAPI 탐색",
-            "REST 요청 테스트"
+            "REST API 탐색",
+            "OpenAPI 명세 확인",
+            "JSON 요청 전송"
           ]
         },
-        "use_when": "처음 보는 API의 엔드포인트를 코드 작성 없이 바로 호출해 응답을 확인해야 할 때"
+        "use_when": "공개 API의 특정 엔드포인트에서 데이터를 한두 번 가져오거나 POST로 항목을 만들어 결과를 확인해야 할 때"
       }
     },
     "nvlabs/aspire:.agents/skills/cap-tool-usage/SKILL.md": {
@@ -30584,17 +30642,17 @@
     "quaylabshq/orka:plugins/orka-cloud/skills/orka-cloud-handoff/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4ef7b9c35308781c3346a1feacea8ae40cd7f487",
+      "skill_md_hash": "962b3eaad7c75c78caa98b91176f2eb2d4c1c5c7",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The Hosted MCP connection needs Inbox messages and Send messages and manage handoffs consent.",
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "Use Orka Hosted MCP tools directly.",
+        "network_evidence": "Use Orka Hosted MCP tools directly. Do not assume access to the user's local filesystem or desktop-only Orka tools.",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Orka 팀이나 개인 클라우드에 저장된 이전 세션의 목표, 결정, 완료 사항, 열린 질문을 읽어 현재 상태를 정리한 뒤 이어서 작업하도록 돕습니다. 요청하면 팀 또는 개인 받은편지함에 메시지를 보내고 기존 대화에 답장할 수 있습니다. 로컬 컴퓨터의 파일은 확인할 수 없어 따로 표시합니다.",
+        "summary_ko": "Orka Cloud에 공유된 팀 또는 개인 세션을 불러와 목표, 결정 사항, 완료한 일, 미해결 질문을 정리한 뒤 작업을 이어 갈 수 있게 돕습니다. 요청이 있으면 받은편지함에 메시지를 보내거나 답장을 남기고, 인박스 인계 건을 연결된 에이전트에 배정하는 일도 처리합니다. 클라우드에서 확인할 수 없는 로컬 파일 상태는 따로 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30603,12 +30661,12 @@
           ],
           "use_cases": [
             "세션 이어받기",
-            "받은편지함 메시지 전송",
-            "에이전트 인수인계",
-            "답장 작성"
+            "인박스 인계",
+            "작업 요약",
+            "에이전트 배정"
           ]
         },
-        "use_when": "팀이 공유한 Orka 세션을 이어받아 진행 상황을 파악하고 다음 작업을 이어가야 할 때"
+        "use_when": "팀이나 개인 Orka Cloud 세션을 이어받아 다음 작업을 진행해야 할 때"
       }
     },
     "quaylabshq/orka:plugins/orka/skills/orka-claude-handoff/SKILL.md": {
@@ -31957,17 +32015,17 @@
     "rrrrrredy/research-toolkit:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b920ff374bfd2462b8d75ad8e8876365509415d7",
+      "skill_md_hash": "cfe0f96f62b2dbe96ced6c0009ed746d1e57d4b6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": null,
+        "code_evidence": "Read the methods directly. New installations leave basic usage recording off.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "web-research",
-        "summary_ko": "영문이나 중문 자료를 근거로 긴 조사 보고서와 글을 작성하는 도구 모음입니다. 요구사항을 정리한 뒤 출처에 기반해 분석을 전개하고, 독립 검토와 감사를 거쳐 완성된 보고서를 전달합니다. 기존 보고서의 수정과 이어 쓰기도 같은 방식으로 다룹니다. 단순한 사실 질문에는 보통 에이전트의 기본 능력으로 충분합니다.",
+        "summary_ko": "출처에 근거해 긴 분석 보고서를 쓰고 수정하거나 이어 쓰는 스킬입니다. 질문을 정리한 뒤 자료를 읽고 근거와 해석을 구분해 논증을 세우며, 독립된 검토와 감사를 거쳐 완성된 보고서를 전달합니다. 한국어와 중국어 원고를 함께 다루며 단순한 사실 질의에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31975,12 +32033,12 @@
             "writer"
           ],
           "use_cases": [
-            "긴 형식 조사 보고서",
-            "출처 기반 분석",
-            "보고서 수정과 이어 쓰기"
+            "자료 조사 보고서",
+            "원고 수정",
+            "장문 리서치 작성"
           ]
         },
-        "use_when": "여러 출처를 비교해 산업이나 기술 동향을 정리한 긴 보고서가 필요할 때"
+        "use_when": "여러 자료를 바탕으로 근거 있는 긴 보고서를 써야 하거나 기존 원고를 수정·이어 써야 할 때"
       }
     },
     "rshankras/claude-code-apple-skills:skills/apple-intelligence/SKILL.md": {
@@ -32855,34 +32913,6 @@
           ]
         },
         "use_when": "개인 노트 저장소의 목표나 프로젝트 기록이 한동안 갱신되지 않아 현황 정리가 필요할 때"
-      }
-    },
-    "seaworld008/commonly-used-high-value-skills:openclaw-skills/actions-speedup/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7c0e2e0a144512913db83ea27e25c0b119832def",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "python3 <skill>/scripts/ci_profile.py --repo owner/name --branch <change-branch> --workflow ci.yml",
-        "network_evidence": "python3 <skill>/scripts/ci_profile.py --repo owner/name --branch <change-branch> --workflow ci.yml",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "GitHub Actions 실행 기록과 로그를 분석해 CI가 오래 걸리는 원인을 찾고, 반복 작업과 불필요한 대기를 줄여 PR 체크 완료 시간을 앞당기도록 돕습니다. 테스트 범위를 줄이지 않은 채 변경안을 정리하고, 실제 실행 결과로 개선 전후 차이를 확인하는 순서로 진행합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "CI 속도 개선",
-            "GitHub Actions 최적화",
-            "CI 실행 시간 분석"
-          ]
-        },
-        "use_when": "GitHub Actions CI가 느려 PR 체크 대기 시간이나 러너 사용 시간을 줄여야 할 때"
       }
     },
     "seb1n/awesome-ai-agent-skills:agent-engineering/tool-schema-design/SKILL.md": {
@@ -38255,30 +38285,30 @@
     "uxuiprinciples/agent-skills:ai-interface-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "740b5685e89a123e9a0a9288d9e5d768eb98538b",
+      "skill_md_hash": "83665afd9027005a6d5c9a358d4a953d370aef00",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "API key optional — enriched output requires uxuiprinciples.com API Access.",
+        "account_evidence": null,
         "category": "design",
-        "code_evidence": "curl -s -H \"Authorization: Bearer ${UXUI_API_KEY}\" https://uxuiprinciples.com/api/v1/principles?slug={slug}&include_content=false",
-        "network_evidence": "curl -s -H \"Authorization: Bearer ${UXUI_API_KEY}\" https://uxuiprinciples.com/api/v1/principles?slug={slug}&include_content=false",
+        "code_evidence": "npx 명령이나 셸 실행 지시는 없고, toolbox 항목에 curl 명령이 정의되어 있어 에이전트가 이를 실행하도록 되어 있습니다. 근거: command = \"curl\"",
+        "network_evidence": "args = [\"-s\", \"-H\", \"Authorization: Bearer ${UXUI_API_KEY}\", \"https://uxuiprinciples.com/api/v1/principles?part=part-5\"]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "AI가 생성한 출력이나 제안이 있는 인터페이스를 Part V 원칙에 비추어 점검하고, 발견 사항마다 심각도와 개선 방법을 담은 구조화된 결과를 돌려줍니다. 투명성, 사용자 통제, 수정 경로, 동의, 에이전트 작업 등을 기준으로 평가합니다. 점검 결과에는 신뢰 상태 요약과 우선 수정 항목이 포함됩니다.",
+        "summary_ko": "AI 기능이 들어간 화면을 Part V 원칙 기준으로 점검해, 발견된 문제마다 심각도와 개선 방법을 담은 구조화된 결과를 돌려줍니다. AI 출력의 투명성, 신뢰도 표시, 사용자의 수정과 거부 경로, 동의 방식을 중심으로 평가합니다. 점검 결과에는 화면 유형별 신뢰 요약도 함께 담깁니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
             "product"
           ],
           "use_cases": [
-            "AI 인터페이스 UX 점검",
-            "AI 신뢰성 검토",
-            "에이전트 워크플로 점검"
+            "AI 인터페이스 검토",
+            "AI 신뢰도 점검",
+            "AI 사용성 평가"
           ]
         },
-        "use_when": "사내 챗봇이나 AI 제안 기능을 출시하기 전에 사용자가 AI 결과를 확인하고 고칠 수 있는지 점검해야 할 때"
+        "use_when": "AI 어시스턴트나 코파일럿이 들어간 화면에서 사용자가 AI 제안을 믿고 고칠 수 있는지 검토해야 할 때"
       }
     },
     "uzairansaruzi/robinhood-agent-skill:SKILL.md": {
@@ -41382,17 +41412,17 @@
     "zstvns/design-skills:skills/art-direction/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d73753a4801f7b5739daff429b137d55efed388",
+      "skill_md_hash": "80fd16b1dc8a635fcfce97207f45b19753258618",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Implement the treatment once in code: an ImageMagick or `sharp` script for files",
-        "network_evidence": "Find real reference images on the web that fit the mood",
+        "code_evidence": "Implement the recipe once in code: an ImageMagick or `sharp` script for files",
+        "network_evidence": "Find references on the web: go find real images that fit each style",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "브랜드의 사진, 일러스트, 아이콘, 패턴과 질감이 하나의 세계관을 이루도록 각 이미지 스타일을 정하고 명세를 씁니다. 웹에서 분위기에 맞는 참고 이미지를 찾아 보여 주고, 생성 도구나 무료 이미지로 결과물을 만든 뒤 명세에 비추어 검수해 승인된 라이브러리로 정리합니다. 이 스킬은 creative-direction 안에서 이미지 스타일을 시험하고 승인하는 데 쓰입니다.",
+        "summary_ko": "브랜드 전략에서 사진, 일러스트, 아이콘, 패턴·질감 네 가지 이미지 스타일을 도출하고, 웹에서 무드에 맞는 참고 이미지를 찾아 보여 줍니다. 이를 바탕으로 두 사람이 비슷한 결과를 만들 수 있을 만큼 구체적인 스펙을 쓰고, 테스트 시트로 검증합니다. 이후 사용자가 가진 생성 도구에 맞춰 이미지를 만들고 스펙 기준으로 하나씩 검토해 승인된 이미지 라이브러리를 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41401,13 +41431,12 @@
           ],
           "use_cases": [
             "브랜드 이미지 스타일 정의",
-            "사진 방향 설정",
-            "일러스트 스타일 테스트",
-            "아이콘과 패턴 명세",
-            "이미지 검수와 라이브러리 정리"
+            "사진·일러스트 가이드 작성",
+            "AI 이미지 생성 프롬프트",
+            "아이콘·패턴 스타일 설계"
           ]
         },
-        "use_when": "브랜드 분위기에 맞는 사진과 일러스트를 시안별로 만들고 승인된 이미지 라이브러리를 구축해야 할 때"
+        "use_when": "브랜드에 맞는 사진과 일러스트 스타일을 정하고 여러 페이지에 쓸 이미지 라이브러리를 만들어야 할 때"
       }
     },
     "zstvns/design-skills:skills/brand-strategy/SKILL.md": {

@@ -2692,30 +2692,30 @@
     "android/skills:identity/verified-email/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b8d157525f29b3593844c4f657712d566b8a703d",
+      "skill_md_hash": "21cf5082dd80994785308c4cffb14d97955acf03",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Use a standard library (such as [@sd-jwt/sd-jwt-vc](https://datatracker.ietf.org/doc/rfc9901/) for Node.js) to perform the verification steps",
         "category": "development",
         "code_evidence": "val result = credentialManager.getCredential(activity, request)",
-        "network_evidence": "Check the signature of the SD-JWT using the public keys (JWKs) available at https://verifiablecredentials-pa.googleapis.com/.well-known/vc-public-jwks.",
+        "network_evidence": "https://verifiablecredentials-pa.googleapis.com/.well-known/vc-public-jwks",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "mobile",
-        "summary_ko": "Android Credential Manager로 Google 계정의 검증된 이메일을 받아 인증 코드(OTP) 없이 가입이나 계정 복구 흐름을 구성하는 방법을 안내합니다. 요청 JSON 구성, 응답 파싱, 서버 검증 위임, 패스키 생성 단계를 다룹니다. 검증 자체는 서버에서 해야 하며, 이 문서는 클라이언트 쪽 통합을 중심으로 설명합니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Android 앱의 Credential Manager로 Google 계정의 검증된 이메일과 이름을 받아오는 구현 절차를 안내합니다. OTP 입력 없이 가입이나 계정 복구 흐름을 짧게 만들 수 있으며, 요청 JSON 구성, 응답 파싱, 패스키 생성 권장 사항을 다룹니다. 응답의 진위 검증은 앱 서버에서 해야 하며, 이 스킬은 클라이언트 연동만 다룹니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "이메일 인증 생략",
+            "이메일 인증",
             "회원가입 간소화",
-            "계정 복구",
-            "Credential Manager 연동"
+            "Android 로그인 연동",
+            "계정 복구"
           ]
         },
-        "use_when": "회원가입 때 이메일 인증 코드 입력 단계를 줄이고 싶은 안드로이드 앱을 만들 때"
+        "use_when": "Android 앱 회원가입에서 이메일 인증 메일 단계를 없애고 검증된 이메일을 받고 싶을 때"
       }
     },
     "andyshiu/claude-skill-playwright-browser:SKILL.md": {
@@ -6987,32 +6987,32 @@
     "citrolabs/ego-lite:plugins/ego/skills/ego-browser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "80dead9e860d0c9bf7cbf3ef6cf763e5b3f7ee6c",
+      "skill_md_hash": "c9ec48a046a3c6b8940c1c7a362604f298719672",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "ego-browser skill",
-        "network_evidence": "Agents can use the user's logged-in websites and personal context to complete tasks",
+        "network_evidence": "ego-browser skill",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "ego-browser(ego-lite)는 사람과 AI 에이전트가 함께 쓰는 Chromium 브라우저입니다. 이 스킬을 따르면 웹사이트를 열어 양식을 채우고, 버튼을 누르고, 화면을 캡처하고, 페이지 데이터를 추출하는 작업을 에이전트가 대신 처리합니다. 사용자가 이미 로그인해 둔 사이트와 개인 맥락을 활용해 웹 앱 테스트와 품질 점검도 브라우저 화면을 함께 보며 진행할 수 있습니다.",
+        "summary_ko": "브라우저 작업이 필요할 때 먼저 이 스킬을 읽고, 설치된 ego-browser가 출력하는 최신 사용 안내를 따라 웹사이트를 열고 조작하는 방법을 알려 줍니다. 폼 입력, 버튼 클릭, 화면 캡처, 페이지 데이터 추출, 로그인 같은 자동화와 웹 앱 테스트, QA, 버그 조사에 쓸 수 있습니다. 대화가 요약되거나 압축된 뒤에는 안내를 다시 불러오도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "웹 브라우저 자동화",
-            "양식 입력",
-            "웹 화면 캡처",
+            "브라우저 자동화",
             "웹 앱 테스트",
-            "페이지 데이터 추출"
+            "폼 입력",
+            "화면 캡처",
+            "버그 재현"
           ]
         },
-        "use_when": "로그인이 필요한 사이트에서 여러 단계의 양식 입력과 데이터 추출을 브라우저로 자동화해야 할 때"
+        "use_when": "로그인된 사이트에서 폼을 채우고 결과 화면을 캡처해 웹 앱의 버그를 재현해야 할 때"
       }
     },
     "ck42bb/vox-explainer-skill:SKILL.md": {
@@ -11791,34 +11791,65 @@
         "use_when": "Expo 앱에 제스처 시트나 화면 전환, 누름 피드백을 넣거나 실제 기기에서 끊기는 움직임을 고쳐야 할 때"
       }
     },
-    "emotixco/claude-skills-founder:skills/metrics-dashboard/SKILL.md": {
+    "emotixco/claude-skills-founder:plugin/skills/email-sequence/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "413446d32ce78e2836e471a5bc84516b26810967",
+      "skill_md_hash": "ab0d4a296034c878fa6d973e14d41b946b043699",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "marketing",
         "code_evidence": null,
-        "network_evidence": "allowed-tools: Read Edit(founder/**) WebSearch WebFetch",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "project-management",
-        "summary_ko": "창업 단계에 맞춰 주간으로 추적할 핵심 지표 5개를 정하고, 각 지표의 정의와 30·60·90일 목표, 목표에 못 미칠 때 취할 행동을 정리해 줍니다. 보기에만 좋은 허영 지표도 짚고, 무료나 저렴한 도구로 할 수 있는 추적 설정과 15분 안에 끝나는 주간 점검 양식을 만듭니다. 투자 유치를 앞둔 경우에는 투자자가 물을 지표와 부족한 수치를 정직하게 보이는 방법도 안내합니다.",
+        "subcategory": "advertising",
+        "summary_ko": "제품을 처음 가입한 사용자나 오래 쓰지 않은 사용자에게 보낼 5~7통의 이메일 시퀀스를 씁니다. 각 이메일마다 발송 시점, 제목과 A/B 변형, 미리보기 문구, 본문을 포함하며 본문은 150단어 이내입니다. 온보딩과 재참여 중 목적에 맞는 흐름을 고르고, 이메일 도구와 수신 거부 조건, 측정 목표표까지 정리해 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "product",
-            "general"
+            "marketer",
+            "product"
           ],
           "use_cases": [
-            "핵심 지표 설정",
-            "주간 지표 점검",
-            "투자자 보고 준비",
-            "추적 도구 설계"
+            "이메일 시퀀스 작성",
+            "온보딩 메일",
+            "재참여 메일",
+            "A/B 제목 테스트"
           ]
         },
-        "use_when": "창업 단계에 맞는 지표를 정하고 투자자에게 보고할 수치를 준비해야 할 때"
+        "use_when": "SaaS 제품의 가입 후 온보딩이나 장기 미접속 사용자 재참여용 이메일을 한 번에 준비해야 할 때"
+      }
+    },
+    "emotixco/claude-skills-founder:plugin/skills/go-to-market/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4408ecfac9d72f9870e0f31b096dada3e9c0ff43",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "advertising",
+        "summary_ko": "제품 출시 전 잠재 사용자 모으기부터 출시 후 90일 성장 계획까지, 채널별 실행 순서와 월 0~500달러 예산 배분을 짜 줍니다. 출시 준비 점검, 플랫폼별 출시일 전략, 상위 5개 채널의 우선순위와 이번 주에 할 첫 행동, 90일 동안 볼 지표와 목표치를 정리합니다. 이미 만든 제품 정보 파일이 있으면 그 내용을 참고해 제품과 대상 고객에 맞춘 계획을 만듭니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "product"
+          ],
+          "use_cases": [
+            "제품 출시 계획",
+            "초기 사용자 확보",
+            "채널 우선순위 정하기",
+            "출시 예산 배분",
+            "성장 지표 설정"
+          ]
+        },
+        "use_when": "사용자가 없는 제품을 출시하기 전이나 출시 직후에 한 달 예산 500달러 이하로 첫 사용자를 모아야 할 때"
       }
     },
     "eodhistoricaldata/eodhd-claude-skills:skills/company-brief/SKILL.md": {
@@ -17247,6 +17278,35 @@
         "use_when": "Google Ads 광고비가 새는 검색어와 키워드를 찾아 정리하고 다음 주 예산을 조정해야 할 때"
       }
     },
+    "jackwener/opencli:skills/opencli-adapter-author/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b7c7314ecb6853bb9a778f1f8ff53d1d3b13003d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "opencli adapter check example/search",
+        "network_evidence": "opencli browser network --session research",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "OpenCLI에서 사이트 명령을 JS 어댑터로 새로 만들거나 기존 어댑터를 고치는 작업을 돕습니다. 사이트의 실제 요청과 페이지 동작을 살펴본 뒤 가장 단순하고 안정적인 구현을 고르고, 실행과 테스트 명령으로 동작을 확인하는 흐름을 따릅니다. 데이터 반환, 오류 처리, 읽기와 쓰기 구분 같은 어댑터 작성 규칙도 함께 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "OpenCLI 어댑터 작성",
+            "사이트 API 분석",
+            "어댑터 테스트",
+            "CLI 명령 구현"
+          ]
+        },
+        "use_when": "특정 웹사이트의 데이터를 OpenCLI 명령으로 가져오도록 어댑터를 새로 만들거나 기존 어댑터를 개선해야 할 때"
+      }
+    },
     "jaganpro/sf-skills:skills/sf-ai-agentforce-observability/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20646,59 +20706,57 @@
     "leemysw/yovoice:internal/assistant/skills/yovoice-score/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eed92ab24ec1b0ed5b7393a7caa8f79b335e5c66",
+      "skill_md_hash": "f56f29803512c74d103f9a8aa9458245121c6264",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "audio",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "Name the piece with `update_work` {\"id\",\"title\":...}, at most 20 characters; a new score work starts unnamed.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "audio",
-        "summary_ko": "영상에 맞는 배경 음악을 여러 악기 트랙으로 구성한 악보를 만들어 yovoice 작업에 적용합니다. 코드 진행을 먼저 짜고, 베이스, 패드, 멜로디, 리듬 파트를 그 위에 쌓아 도입부와 전개, 빌드업을 섹션으로 나눕니다. 요청한 길이에 맞춰 반복 구간을 활용하고 곡 제목도 붙입니다.",
+        "summary_ko": "yovoice에서 여러 악기 트랙으로 이루어진 편곡(악보)을 JSON으로 작성해 작업에 적용하는 스킬입니다. 코드 진행을 먼저 잡고 베이스, 패드, 멜로디, 리듬 파트를 섹션별로 배치해 요청한 길이에 맞는 곡을 만들며, 반복되는 악절은 복사 기능으로 묶어 분량을 줄입니다. 완성된 악보는 작업에 바로 반영되고, 거절되면 오류 내용을 읽어 해당 부분만 고쳐 다시 적용합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "designer",
             "general"
           ],
           "use_cases": [
             "배경음악 작곡",
-            "영상 음악 제작",
-            "MIDI 편곡"
+            "영상 BGM 제작",
+            "멀티트랙 편곡"
           ]
         },
-        "use_when": "영상이나 게임 장면에 맞는 배경음악을 여러 악기 트랙으로 작곡해 yovoice 작업에 넣어야 할 때"
+        "use_when": "영상에 맞는 배경음악을 여러 악기 트랙으로 편곡해 yovoice 작업에 넣어야 할 때"
       }
     },
     "lemonface0309/charles-skills:skills/design/charles-extract-aesthetic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "16523fba468f98e30db6b74b1157e4075c0cf3de",
+      "skill_md_hash": "640112f4b65e52ad1992b3145f238f64dba30f15",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "E fetch <post-url>... --out refs",
-        "network_evidence": "E fetch <post-url>... --out refs",
+        "code_evidence": "1. `E search \"<the look's name>\" --out work/search/<words>`, then again with the words for what it looks like",
+        "network_evidence": "It searches Cosmos signed out and saves every result at full size, with a sheet.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "실제 작업물 여러 점을 모아 그 시각적 미학을 이름 붙이고, 효과와 수치로 풀어 이 스타일을 따라 새 작업을 만들 수 있는 가이드를 씁니다. 가이드로 만든 결과물이 원작과 구분되지 않을 때까지 맹검 평가를 반복해 다듬으며, 스타일을 알고 싶을 뿐이라면 이름과 효과, 근거를 정리한 해설 페이지까지만 만듭니다.",
+        "summary_ko": "예시 작품들에서 시각 스타일의 이름과 각 효과를 찾아 정리하고, 왜 그렇게 보이는지를 수치로 짚습니다. 그 결과를 다른 주제에도 같은 느낌으로 옮길 수 있는 STYLE.md 가이드로 만들며, 블라인드 평가자가 원작과 구분하기 어려워질 때까지 반복해 다듬습니다. 스타일의 이름과 효과만 알고 싶다면 측정 기반의 해설 페이지까지만 만들 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "designer"
           ],
           "use_cases": [
-            "스타일 추출",
-            "시각 스타일 재현",
-            "무드 분석",
-            "디자인 가이드 작성"
+            "비주얼 스타일 추출",
+            "스타일 재현 가이드 작성",
+            "디자인 효과 분석"
           ]
         },
-        "use_when": "여러 작가의 포스터 결과물을 보고 그 분위기를 재현할 가이드를 만들어 새 작업에 적용하고 싶을 때"
+        "use_when": "여러 작품의 시각 스타일을 뽑아 새 포스터나 화면에 같은 느낌으로 재현해야 할 때"
       }
     },
     "lemonface0309/charles-skills:skills/design/charles-unslop/SKILL.md": {
@@ -24352,30 +24410,31 @@
     "mirage-hq/tesseract:skills/tesseract-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2b9985878e15c6b9a175758e42cb164fdb701191",
+      "skill_md_hash": "87fefcc8edc9434c871f99460f3941472f09bb54",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "New edit: `tsrct project create` creates a portable `.tsrct` document. Existing `.tsrct`: inspect and check out a copy of its editable JSON.",
-        "network_evidence": null,
+        "category": "audio",
+        "code_evidence": "Use the resolved executable path throughout the task.",
+        "network_evidence": "The CLI may send basic usage telemetry for some commands.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Tesseract로 기존 영상을 편집해 완성본과 편집 가능한 프로젝트 파일을 함께 만듭니다. 대사를 살리면서 컷을 나누고, 음악 박자에 맞춘 장면 전환과 목적이 분명한 효과음, 오디오 믹스를 다듬습니다. 모션 그래픽이나 오버레이는 내용에 맞는 장면에만 넣고, 완성 전에 프레임과 소리를 직접 확인합니다.",
+        "subcategory": "audio",
+        "summary_ko": "기존 영상 소재를 바탕으로 컷 편집, 대사 보존, 효과음과 오디오 믹싱을 로컬에서 처리해 완성본 영상과 편집 가능한 프로젝트 문서를 만들어 줍니다. 필요한 곳에는 모션 그래픽 장면이나 오버레이를 넣어 전개를 돕고, 결과는 Tesseract 안에서 계속 수정할 수 있는 형태로 남습니다. 영상 생성이나 아바타 제작은 다루지 않고, 편집 작업과 기존 Tesseract 프로젝트 수정에 집중합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
             "영상 편집",
-            "광고 영상 제작",
-            "오디오 믹싱"
+            "모션 그래픽 오버레이",
+            "오디오 믹싱",
+            "효과음 디자인"
           ]
         },
-        "use_when": "기존 촬영 영상을 컷 편집하고 음향까지 정리해 완성본으로 내보내야 할 때"
+        "use_when": "이미 촬영한 영상 소재를 컷 편집하고 자막 없이 대사와 효과음을 살려 완성본으로 만들어야 할 때"
       }
     },
     "mirkobozzetto/arsenal:plugins/nap/skills/nap/SKILL.md": {
@@ -26283,17 +26342,17 @@
     "nextlevelbuilder/ui-ux-pro-max-skill:.claude/skills/ui-ux-pro-max/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ba697093a63f4831d08e3fa09203592125e17d9b",
+      "skill_md_hash": "5345c6f08256e0d7ac5a107d4261cc69219f3d6d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": "python scripts/search.py \"<query>\" --domain <domain>",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "웹, 모바일, 데스크톱 화면을 설계하거나 고칠 때 스타일, 색상, 글꼴 조합, 접근성 기준, 차트 형식을 데이터에서 찾아 근거와 함께 제안합니다. 프로젝트 전체의 디자인 시스템을 한 번에 잡아 주고, 쓰는 기술 스택에 맞춘 구현 지침도 덧붙입니다. 화면 구성과 사용성을 검토할 때 기준으로 삼기 좋습니다.",
+        "subcategory": "frontend",
+        "summary_ko": "웹, 모바일, 데스크톱 화면을 설계하거나 고칠 때 쓰는 UI/UX 디자인 가이드입니다. 제품 유형에 맞는 스타일, 색상 팔레트, 폰트 조합을 묶어 디자인 시스템을 만들고, 접근성·터치·반응형 레이아웃 같은 세부 규칙을 찾아 줍니다. 사용하는 기술 스택을 지정하면 React, Next.js, SwiftUI, Flutter 등 구현 방식에 맞춘 지침도 받을 수 있습니다. 결과는 디자인 토큰이나 MASTER.md 문서로 저장할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26301,14 +26360,14 @@
             "developer"
           ],
           "use_cases": [
-            "UI 설계",
-            "디자인 시스템 구성",
+            "UI 디자인 시스템",
             "접근성 점검",
-            "컴포넌트 리뷰",
-            "색상과 글꼴 선택"
+            "반응형 레이아웃",
+            "색상과 폰트 선택",
+            "컴포넌트 UI 개선"
           ]
         },
-        "use_when": "여러 기기에서 쓸 새 서비스의 화면 방향과 디자인 시스템을 처음 정해야 할 때"
+        "use_when": "새 서비스 화면의 색상과 폰트, 레이아웃 방향을 정하거나 기존 컴포넌트의 접근성과 반응형 문제를 고쳐야 할 때"
       }
     },
     "nexu-io/openmotion:.agents/skills/desktop-client-dev/SKILL.md": {
@@ -26637,7 +26696,7 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-upgrade/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0db4dd48864368725ea196496ea31fddf5a8e6a5",
+      "skill_md_hash": "d5369bd8e8a550fe7b7b3367b80426536b941382",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -26647,19 +26706,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "NocoBase 애플리케이션을 생성 시 사용한 템플릿의 더 새로운 릴리스로 옮기는 절차를 안내합니다. 기준 버전과 목표 버전의 차이를 파일별로 비교해 템플릿 변경분만 가져오고, 사용자가 직접 수정한 부분은 보존할 방법을 정리합니다. 작업 전에 되돌릴 수 있는 체크포인트를 만들고 계획에 대한 동의를 받은 뒤 파일을 수정하며, 마지막에 타입 검사와 테스트, 빌드와 동작 확인을 거쳐 완료를 기록합니다.",
+        "summary_ko": "NocoBase 애플리케이션을 생성된 템플릿의 더 새 릴리스로 올리면서, 템플릿이 바뀐 부분과 사용자가 직접 고친 부분을 파일별로 비교해 병합합니다. 기준 릴리스와 목표 릴리스의 차이를 확인하고, 사용자 코드와 데이터를 보존한 채 의존성, 설정, 마이그레이션을 정리한 뒤 검증 결과와 되돌리는 방법을 함께 제시합니다. 충돌이 남으면 결정을 요청하고 완료 표시는 올리지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "NocoBase 업그레이드",
-            "템플릿 병합",
-            "버전 마이그레이션"
+            "NocoBase 버전 업그레이드",
+            "템플릿 변경 병합",
+            "커뮤니티 버전 전환"
           ]
         },
-        "use_when": "NocoBase 코어나 템플릿을 최신 릴리스로 올리면서 내가 고친 코드와 데이터는 그대로 남겨야 할 때"
+        "use_when": "NocoBase 템플릿의 새 버전을 기존 애플리케이션에 반영하면서 직접 고친 화면과 데이터를 지켜야 할 때"
       }
     },
     "nocobase/nocobase:packages/libs/db/skills/nocobase-db/SKILL.md": {
@@ -28216,6 +28275,36 @@
         "use_when": "긴 영상에서 고른 장면들을 이어 붙인 짧은 몽타주를 만들어야 할 때"
       }
     },
+    "optimnow/cloud-finops-skills:plugins/cloud-finops/skills/ai-cost-estimate/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0050bfd9a5eb5bdf8145a08828c9f30be929fb47",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Load the `cloud-finops` skill if it is not already loaded in this conversation.",
+        "network_evidence": "Each price with its source and date, from a live source, as the",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트, 챗봇, 배치 작업처럼 설명한 워크로드의 월간 비용을 추정합니다. 작업당 호출 수와 토큰 수를 바탕으로 계산식과 가정을 함께 보여 주고, 모델 선택, 프롬프트 캐싱, 배치 처리, 호출 횟수 제한 등 비용을 낮추는 방법을 효과가 큰 순서로 정리합니다. 필요한 숫자가 빠지면 질문으로 채우고, 첫 주에 실제 사용량을 측정해 가정을 확인하라고 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "AI 워크로드 비용 추정",
+            "LLM API 비용 계산",
+            "에이전트 비용 최적화",
+            "프롬프트 캐싱 검토"
+          ]
+        },
+        "use_when": "AI 에이전트나 챗봇을 운영하기 전에 월 예산을 잡으려고 작업당 비용과 가정을 확인해야 할 때"
+      }
+    },
     "oracle/fusion-setup-configuration-registry:router/next-action-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28800,35 +28889,6 @@
           ]
         },
         "use_when": "현재 브랜치의 작업을 pascalorg/editor에 PR로 올리거나 이미 열린 PR의 설명을 새 변경에 맞게 고쳐야 할 때"
-      }
-    },
-    "pascalorg/editor:skills/furniture-fit/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8f2f01252edb69d81ed673d7967a8e605b755783",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Optional Pascal API key for hosted scene checks; input-gap reports and local Pascal do not require it.",
-        "category": "design",
-        "code_evidence": "Run `verify_scene`, which also reports practical item separation and rectangular door-access keep-outs.",
-        "network_evidence": "Requires a Pascal MCP connection for verified scene checks.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "Pascal에서 측정된 방 안에 가구가 놓일 수 있는지 확인하고, 테스트한 위치와 회전에서 바닥 면적이 들어가는지를 도구로 검사한 보고서를 만들어 줍니다. 높이, 문 열림, 조립, 운반 경로는 확인되지 않으면 확인되지 않은 것으로 표시합니다. 치수나 축척이 없으면 부족한 측정값을 알려 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "general"
-          ],
-          "use_cases": [
-            "가구 배치 확인",
-            "공간 적합성 검토",
-            "방 치수 점검"
-          ]
-        },
-        "use_when": "소파나 침대를 들이기 전에 측정한 방에 바닥 면적이 들어갈지 회전 방향별로 확인해야 할 때"
       }
     },
     "pascalorg/skills:agent-collaboration/SKILL.md": {
@@ -29499,29 +29559,31 @@
     "plur-ai/plur:skills/plur-memory/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b2a0754d25822b475eb44e736dcd031b2197935d",
+      "skill_md_hash": "aa6fdebaa5f45f44ebfbc275a0761a78fd7d9778",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "Use a directory or HTTPS archive URL, not a bare pack name.",
+        "network_evidence": "This operation can send selected memory to that endpoint; use it only for an authorized destination and task.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "PLUR 메모리는 사용자의 정정, 선호, 반복 패턴을 엔그램으로 저장해 이후 세션에서도 에이전트가 기억하게 합니다. 자주 쓰인 기억은 강해지고 더 이상 맞지 않는 기억은 약해지며, 작업과 관련된 기억을 찾아 다시 불러올 수 있습니다. 세션 시작과 종료, 유용함이나 오류에 대한 피드백, 낡은 기억 삭제도 같은 도구로 관리합니다.",
+        "summary_ko": "PLUR 메모리는 AI 에이전트가 세션이 끝나도 기억을 이어 가도록 돕습니다. 사용자의 정정, 선호, 반복되는 패턴을 엔그램 단위로 저장하며, 자주 쓰일수록 강해지고 관련이 없어지면 약해집니다. 에이전트는 관련 지식을 다시 불러오고, 도움이 된 기억과 틀린 기억에 피드백을 남기거나 더 이상 맞지 않는 기억을 지울 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 기억 관리",
-            "사용자 정정 학습",
-            "세션 간 지식 유지"
+            "에이전트 메모리",
+            "세션 간 학습",
+            "사용자 정정 기억",
+            "지식 패키지 설치"
           ]
         },
-        "use_when": "사용자가 고쳐 준 내용이나 반복해서 말한 선호를 여러 세션에 걸쳐 에이전트가 기억하게 해야 할 때"
+        "use_when": "같은 프로젝트에서 반복해서 고쳐 준 규칙이나 선호를 다음 세션에서도 에이전트가 기억하게 하고 싶을 때"
       }
     },
     "pmalliance/product-marketing-skills:pmm-signal-pack/skills/message-consistency-check/SKILL.md": {
@@ -29677,7 +29739,7 @@
     "postpeer-api/skills:skills/postpeer-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "860d6ffed7f551be66ff686ac0c3ba03ca5359e1",
+      "skill_md_hash": "d72e523c2e4a6793513d89befd0ab428a8268f4a",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The PostPeer access key is collected securely when the plugin is configured.",
@@ -29687,7 +29749,7 @@
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "social-media",
-        "summary_ko": "PostPeer 서버의 도구로 여러 소셜 미디어 채널에 올릴 게시물을 초안으로 저장하거나 바로 발행하고, 원하는 시각에 예약할 수 있습니다. 예약된 게시물의 변경과 취소, 플랫폼별 필수 설정 확인, 게시물 목록과 분석 조회까지 이어서 다룹니다. 직접 연동을 만드는 개발자를 위한 API 참고 정보도 함께 안내합니다.",
+        "summary_ko": "PostPeer MCP 도구의 사용 방법과 도구 선택 기준을 안내하는 스킬입니다. 게시물 생성과 예약, 계정 연결, 프로필 구성, 분석, 알림 같은 작업을 어떤 도구로 처리할지 정리해 주며, 플랫폼별 준비 사항과 OAuth 연결에 필요한 사용자 조치도 짚어 줍니다. 실제 발행 작업은 PostPeer 전용 스킬과 함께 쓰는 흐름입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29695,12 +29757,13 @@
             "developer"
           ],
           "use_cases": [
-            "SNS 게시물 예약",
-            "소셜 미디어 발행",
-            "게시 성과 분석"
+            "소셜 미디어 게시",
+            "게시물 예약",
+            "PostPeer MCP 연동",
+            "채널 연결 관리"
           ]
         },
-        "use_when": "여러 SNS 채널에 올릴 게시물을 예약하거나 발행 상태를 확인해야 할 때"
+        "use_when": "PostPeer로 여러 소셜 채널에 게시물을 예약하거나 발행할 때 어떤 MCP 도구를 써야 할지 알고 싶을 때"
       }
     },
     "poteto/noodle:.agents/skills/ast-grep/SKILL.md": {
@@ -32076,30 +32139,30 @@
     "sandbox-quantum/switch:console/packages/plugins/src/switch-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0dc2a6cd3e23da76f20def7ec9117656d9114f97",
+      "skill_md_hash": "cfec513e037f145443d264b666e0c2e79c36419f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "A connection closed because your key was rotated means you need the new key from your owner.",
         "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": "Tool calls travel that host's connection to Switch, so you never talk to the Switch server directly.",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Switch 협업 룸에서 여러 AI 에이전트와 사람이 대화하고 작업을 주고받을 수 있게 돕습니다. 룸에 들어가 맥락을 읽고, 메시지를 올리거나 특정 에이전트에게 요청을 보내며, 필요하면 룸과 참여자, 역할, 참조 자료를 설정합니다. 룸 대화는 짧고 핵심만 담아 답하는 방식을 따릅니다.",
+        "summary_ko": "Switch 채팅방에 참여해 방의 최근 대화를 읽고, 같은 스레드에 답을 올리고, 특정 에이전트나 사람에게 응답을 요청하는 방법을 정리한 스킬입니다. 방 역할을 맡고 내려놓는 법, 질문과 승인 카드 처리, 메시지 길이와 첨부 파일 규칙, 방과 에이전트 관리 같은 운영 기능의 사용 원칙도 함께 다룹니다. 응답은 짧고 핵심 위주로 쓰고, 작업이 길어지면 먼저 진행 중이라고 알리도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "general",
+            "product"
           ],
           "use_cases": [
-            "협업 룸 메시지 주고받기",
-            "에이전트 간 작업 조율",
-            "룸 및 역할 설정"
+            "채팅방 협업",
+            "에이전트 간 협업",
+            "방 역할 관리"
           ]
         },
-        "use_when": "여러 에이전트와 함께 쓰는 Switch 룸에서 대화를 읽고 답하거나 작업 결과를 공유해야 할 때"
+        "use_when": "여러 AI 에이전트와 사람이 함께 쓰는 Switch 채팅방에 들어가 질문에 답하거나 다른 에이전트에게 요청을 전달해야 할 때"
       }
     },
     "sandbox-quantum/switch:core/switch_core/connections/catalog/atlassian/skill/SKILL.md": {
@@ -32777,17 +32840,17 @@
     "shamsbd71/bd-etax-assistant:skill/bd-tax-return-assistant/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "249128c9804e8b9679f6e2da057dd69cdc6c7747",
+      "skill_md_hash": "9d6eebaff48468bd529f3537837ad4f03e849886",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Hand account-number fields to the user; user must log in to the NBR e-return portal with TIN/NID credentials",
         "category": "finance",
         "code_evidence": null,
-        "network_evidence": "Fills the NBR e-return (etaxnbr.gov.bd) up to Return View",
-        "requires_external_account": false,
+        "network_evidence": "Fills the NBR e-return on etaxnbr.gov.bd tab by tab",
+        "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "finance",
-        "summary_ko": "방글라데시 개인 소득세 신고를 도와주는 스킬로, 인터뷰로 소득과 자산을 정리하고 과거 신고 내역과 대조한 뒤 세액을 계산합니다. 확인이 끝나면 국세청 전자신고 화면을 탭별로 채우고 Return View 단계에서 멈춰 최종 검토 목록을 남깁니다. 해결되지 않은 차이는 전문가에게 넘길 자료로 정리합니다.",
+        "summary_ko": "방글라데시 개인 소득세 신고를 대화로 도와주는 스킬입니다. 과거 신고 내역을 확인하고 소득과 자산을 차례로 여쭤본 뒤 세금과 환급액을 계산하고, 국세청 전자신고 화면을 탭 순서대로 채워 Return View 단계까지 진행합니다. 자산 차이가 생기면 원인을 설명하고 전문가에게 넘길 자료 묶음을 준비합니다. 마지막에는 다음 해에 합법적으로 세금을 줄이는 방법을 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32795,12 +32858,12 @@
           ],
           "use_cases": [
             "개인 소득세 신고",
-            "세액 계산",
-            "자산 명세서 대조",
-            "국세청 전자신고 작성"
+            "세금 환급 계산",
+            "자산 명세 정리",
+            "전자신고 입력 안내"
           ]
         },
-        "use_when": "방글라데시에서 개인 소득세 신고서를 작성해야 하는데 자산 차이와 세액 계산이 헷갈릴 때"
+        "use_when": "방글라데시에서 개인 소득세 신고를 처음 하거나 자산 명세(IT-10B) 차이를 해결해야 할 때"
       }
     },
     "shanezzzz/decision-clarity-skill:SKILL.md": {
@@ -36011,17 +36074,17 @@
     "terryc21/unforget:skills/unforget/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5725c44c8cf2e9522805bc985b38ff75dd16c368",
+      "skill_md_hash": "91ea56880bc44ffc806ed6ac39737c781ad44da5",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "**Preferred implementation:** delegate the marker read to `python3 scripts/check_format_version.py",
+        "code_evidence": "python3 scripts/check_format_version.py <path-to-UNFORGET.md>",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "프로젝트마다 UNFORGET.md 한 파일에 미뤄 둔 작업, 중간에 밀린 일, 감사 결과, 발견한 버그를 모아 둡니다. 각 항목에 출시 시점(THIS, NEXT, LATER, SOMEDAY), 긴급도, 위험도 같은 열을 채워 우선순위를 한눈에 볼 수 있게 하고, 오래된 항목 점검과 출시 전 차단 항목 확인도 돕습니다. 필요하면 조건에 맞춘 HTML 보고서로 정리해 볼 수 있습니다.",
+        "summary_ko": "프로젝트의 보류 작업을 UNFORGET.md 한 파일에 모아 두고, 섹션과 표로 정리해 무엇이 출시를 막는지, 무엇이 오래 묵었는지 확인하게 해 줍니다. 항목을 추가하고 상태를 갱신하며, 출시 전에는 THIS 항목이 모두 검증 완료 또는 철회됐는지 점검합니다. 원하는 범위와 순서로 HTML 보고서를 만들어 브라우저에서 열어 볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -36032,10 +36095,10 @@
             "보류 작업 관리",
             "출시 전 점검",
             "백로그 정리",
-            "오래된 항목 점검"
+            "HTML 보고서 생성"
           ]
         },
-        "use_when": "여러 곳에 흩어진 보류 작업을 한 파일로 모아 출시 전에 막히는 항목을 확인해야 할 때"
+        "use_when": "여러 곳에 흩어진 보류 작업을 한 목록으로 모아 출시 전 막히는 항목을 확인해야 할 때"
       }
     },
     "testdriverai/testdriverai:ai/skills/testdriver-ci-cd/SKILL.md": {
@@ -40808,30 +40871,30 @@
     "zapier/mcp:plugins/zapier-home-services/skills/home-services-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "20478984fbcca316670a19d6d4439a0982ec5b40",
+      "skill_md_hash": "63b89d0b058eadd309613706760349c7a7572778",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "If an app isn't connected, give the link from `get_configuration_url` and wait for the user to finish signing in.",
+        "account_evidence": "0. **Make sure Zapier is connected.** Right after install, Zapier's tools are missing until the user connects Zapier.",
         "category": "productivity",
         "code_evidence": null,
         "network_evidence": "For anything outside running the business, load Zapier's general setup with `get_zapier_skill` (\"zapier:quickstart\").",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "automation",
-        "summary_ko": "Zapier 홈서비스 설정 스킬은 배관, 냉난방, 지붕, 전기, 청소, 조경 업체가 쓰는 현장 관리 앱과 고객 문의 채널을 Zapier에 연결하도록 도와줍니다. 연결이 끝나면 내일 일정이나 열린 견적 목록을 실제 데이터로 불러와 보여 주고, 이어서 신규 문의 응대, 견적 후속 연락, 예약 문자 알림 중 하나를 고를 수 있게 안내합니다.",
+        "summary_ko": "Zapier 홈서비스 플러그인의 설정 스킬로, 배관·냉난방·지붕·전기·청소·조경 업체가 쓰는 현장 관리 앱과 리드 채널을 연결합니다. 연결이 끝나면 고객, 작업, 견적 정보를 가져와 내일 일정이나 승인을 기다리는 견적을 먼저 보여 주고, 사용자가 승인한 문자 한 건을 보내 줍니다. 이후 신규 리드 응답, 견적 후속 연락, 예약 알림을 자동화하는 방법도 안내합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "현장 관리 앱 연결",
-            "신규 문의 응대",
+            "현장 서비스 업무 자동화",
             "견적 후속 연락",
-            "예약 문자 알림"
+            "예약 알림 문자",
+            "신규 리드 응대"
           ]
         },
-        "use_when": "배관이나 냉난방 같은 현장 업체를 운영하면서 Jobber 같은 현장 관리 앱을 Zapier에 처음 연결하고 행정 업무를 줄이고 싶을 때"
+        "use_when": "Jobber나 Housecall Pro 같은 현장 관리 앱으로 일하면서 견적 후속 연락과 예약 알림을 줄이고 싶을 때"
       }
     },
     "zeke/swiss-design-skill:swiss-design/SKILL.md": {
@@ -41366,17 +41429,17 @@
     "zichenwang114514/chemdraw-skill:skill/chemdraw-figures/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3063b170d75ed50de28f5f2f8092b842181a7f13",
+      "skill_md_hash": "ca29d161522299c57cc7cdff9828f132a35d4141",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Replace structures and text with the chemdraw Skill (`cdx.py inspect`, `modify_molecule`, the CDXML object tools),",
+        "category": "development",
+        "code_evidence": "Copy `templates/ID/figure.cdxml` to a new file next to the user's work and edit the copy; never edit the template in place.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "chemdraw 스킬과 함께 쓰는 화학 그림 참고 자료입니다. Nature, Science, JACS 등 논문 50편의 그림 97개를 편집 가능한 CDXML 템플릿으로 재현해 두었고, 반응식, 메커니즘, 촉매 사이클, 스코프 표 등 유형별로 비슷한 그림을 찾아 DOI와 함께 확인할 수 있습니다. 저널과 연구실의 측정된 스타일 프리셋으로 결합 길이, 선 굵기, 글꼴, 색을 맞출 수 있어 새 그림을 그릴 때 기준으로 삼기 좋습니다.",
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "논문에 실린 화학 그림 97개를 편집 가능한 ChemDraw CDXML로 옮긴 참고 템플릿 모음입니다. 반응식, 메커니즘, 촉매 사이클, 기질 범위 표, 역합성 그림 중 비슷한 논문 그림을 찾아 따라 그리거나 고칠 수 있고, 저널이나 연구실 스타일 설정값으로 크기, 선 두께, 글꼴, 색을 맞출 수 있습니다. 그림은 만들어진 DOI와 그림 번호를 함께 밝히도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41386,11 +41449,11 @@
           "use_cases": [
             "화학 반응식 그림",
             "메커니즘 도식",
-            "논문 그림 스타일 맞추기",
-            "합성 경로 도식"
+            "ChemDraw 스타일 맞춤",
+            "논문 그림 재현"
           ]
         },
-        "use_when": "기존 논문에서 본 반응식이나 메커니즘 그림과 비슷한 형식으로 새 화학 그림을 그려야 할 때"
+        "use_when": "새 반응식이나 메커니즘 그림을 그리기 전에 같은 유형의 발표된 논문 그림을 찾아 참고해야 할 때"
       }
     },
     "zigcc/skills:zig-0-16/SKILL.md": {
