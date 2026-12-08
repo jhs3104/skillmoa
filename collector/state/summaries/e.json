@@ -5442,17 +5442,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ee89014db915a9433bd1b717180b7abfe39e67e6",
+      "skill_md_hash": "23a95bbd556178d345102eaeee99e59d3671b1d5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "openbrowser-ai install",
+        "code_evidence": "python3 - <<'PY'",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 Chromium을 설치하거나 업데이트하고, 키 없이 쓰는 CLI와 로컬 MCP 서버를 설정합니다. 설정 상태를 점검해 고치고, 임시 프로필로 실제 브라우저가 페이지를 여는지 확인한 뒤 설치 결과를 보고합니다. 플러그인 스킬 설치와 프로필 경로 안내도 함께 다룹니다.",
+        "subcategory": "mcp",
+        "summary_ko": "OpenBrowser CLI와 Chromium을 설치하거나 복구하고, 키 없이 쓰는 로컬 MCP 서버와 브라우저 프로필을 설정합니다. 설치 후 HTTP 경로와 실제 브라우저 경로를 각각 확인하고, 설치 버전, 설정 경로, 프로필 위치, 검증 결과를 보고서로 정리합니다. API 키는 선택적인 에이전트 실행에만 필요합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5465,7 +5465,7 @@
             "브라우저 동작 확인"
           ]
         },
-        "use_when": "처음 OpenBrowser를 설치하거나 설정이 깨져서 브라우저 실행을 다시 확인해야 할 때"
+        "use_when": "OpenBrowser를 처음 설치하거나 MCP 서버 연결이 깨져서 브라우저 실행 환경을 다시 맞춰야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -6346,7 +6346,7 @@
     "btspoony/mstar-harness:skills/drt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a9f36264a8f762b17c425d3b7ec99fcaf5718ff7",
+      "skill_md_hash": "89acbdfca6903f22f5de52b30b1e0e2acab0958b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -6356,21 +6356,22 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "하네스 안에서 한 번의 작업 단위를 직접 실행하고 결과물만 내놓는 진입 방식입니다. 감사, 리뷰, 정리, 문서나 하네스 문구 수정처럼 범위가 정해진 요청을 계획이나 반복 없이 끝내며, 작업 범위 밖이거나 여러 계획이 필요하면 상위 진입점을 안내합니다. 쓰기 작업은 수정 전에 확인 기준 목록을 먼저 제시하고, 기준마다 실제 점검 결과를 표로 남깁니다.",
+        "summary_ko": "하네스 스킬 작업을 한 번에 끝내는 직접 실행 진입점입니다. 감사, 리뷰, 정리, 문서나 하네스 문구 같은 범위가 정해진 작업 하나를 역할에 맞는 절차로 수행하고 결과물만 내놓은 뒤 끝냅니다. 계획 수립이나 여러 반복 작업으로 넓히지 않고, 범위를 벗어나거나 계획이 필요한 일은 상위 진입점으로 넘깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
+            "코드 감사",
             "코드 리뷰",
             "문서 정리",
-            "하네스 설정 점검",
-            "직접 작업 실행"
+            "하네스 문구 작성",
+            "작업 범위 실행"
           ]
         },
-        "use_when": "여러 계획 없이 특정 파일이나 문서 하나를 감사하거나 정리하고 결과 보고서만 받고 싶을 때"
+        "use_when": "정해진 범위의 감사나 문서 정리를 계획이나 반복 없이 한 번에 끝내야 할 때"
       }
     },
     "builderio/skills:skills/factory-ship/SKILL.md": {
@@ -11661,29 +11662,29 @@
     "e2e-inc/e2e:.dev/skills/pr-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "24d73edf1a40d881332f6ce645611a1ae9c3ab71",
+      "skill_md_hash": "077f2cc5aec22ba7b52ddbaaec4dd3e010f696fa",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run it",
-        "network_evidence": "Check it against other open PRs and issues",
+        "code_evidence": "Follow the `verify` skill. Break the line each new test claims to cover and see the test fail.",
+        "network_evidence": "Post with `gh pr review <number> --comment`, in this shape:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "e2e-inc/e2e 저장소의 풀 리퀘스트를 봇 기준으로 검토해 결함 목록과 결정 사항을 정리하는 절차입니다. 변경이 필요한 일인지 먼저 확인하고, 변경 코드와 주변 코드를 읽은 뒤, 다른 열린 PR과 이슈와 겹치는지 살펴봅니다. 검토 결과는 review.json으로 남기며, 게시와 라벨 적용은 별도 스크립트가 맡습니다.",
+        "summary_ko": "e2e-inc/e2e 저장소의 열린 PR을 검토해 사람이 한 번에 읽을 수 있는 리뷰를 남깁니다. 변경이 필요한 일인지 먼저 판단하고, 주변 코드와 함께 읽은 뒤 다른 열린 PR과 이슈와 겹치는지 확인합니다. 필수 수정, 권장 수정, 사람이 결정할 사항으로 나눠 정리합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 코드 리뷰",
-            "결함 찾기",
-            "중복 PR 확인"
+            "PR 리뷰",
+            "코드 리뷰",
+            "변경 검증"
           ]
         },
-        "use_when": "e2e-inc/e2e 저장소에 올라온 PR을 봇 형식에 맞춰 검토하거나 봇이 쓸 리뷰 내용을 미리 확인해야 할 때"
+        "use_when": "e2e-inc/e2e 저장소에 올라온 PR을 사람이 보기 전에 자동으로 1차 검토해야 할 때"
       }
     },
     "e2e-inc/e2e:.dev/skills/ship-pr/SKILL.md": {
@@ -13140,6 +13141,35 @@
           ]
         },
         "use_when": "여러 웹사이트의 최신 자료를 모아 조사 보고서의 근거를 정리해야 할 때"
+      }
+    },
+    "firecrawl/skills:skills/alexandria/aer-directive-change-compliance-check/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "15c1d4c3a8bd7e00dc99cfc02b4cc716f57422ff",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": "@[Alberta Energy Regulator · List publications](alexandria:aer-ca/energy-regulator-decisions-directives-notices/list_publications)",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "business-ops",
+        "summary_ko": "최근 3개월 안의 AER 공지와 지침을 훑어 어떤 규정이 언제부터 바뀌었는지 정리합니다. 지침의 개정판, 시행일, 핵심 변경 사항을 확인하고 근거가 되는 규정 조항과 알버타 관보 개정 여부를 함께 살핍니다. 결과는 변경 내역, 운영팀이 기한 내 해야 할 조치, 근거 조항, 확인되지 않은 전환 규정, 출처로 나뉘어 나옵니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "규제 준수 점검",
+            "AER 지침 변경 확인",
+            "규정 조항 검토",
+            "관보 개정 확인"
+          ]
+        },
+        "use_when": "알버타 석유가스 회사의 규제 준수 담당자가 최근 AER 지침 변경으로 운영팀이 해야 할 일을 기한과 함께 확인해야 할 때"
       }
     },
     "firecrawl/skills:skills/build/firecrawl-build-search/SKILL.md": {
@@ -15546,29 +15576,31 @@
     "google/elephant-goldfish-model:skills/egm-bootstrap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f976195dacc9023d2c38563acd14b4754ef46d0f",
+      "skill_md_hash": "198a06267c1d946852d2b93f353ac775b42e4c7d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "1.  **BFS Discovery**: Map `path` level-by-level via a queue (never recursive `find` or `ls -R`).",
+        "category": "other",
+        "code_evidence": "Run `egm-bootstrap` on large repos: scouts read source files and verify each entry; Verification Commands: Use `VerificationCommand` or the manifest in `D`",
         "network_evidence": "4.  **Tool Usage & Formatting**: Use shell and file tools for discovery and contract generation following [README templates](references/templates.md) with clean Markdown (headers, tables, fenced block",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "EGM(Elephant-and-Goldfish Model) 저장소의 README 계약서를 디렉터리 트리 전체에 맞춰 만들고 갱신하는 스킬입니다. 코드가 있는 말단 패키지에는 인터페이스, 불변식, 부작용을 정리하고, 하위 항목을 모은 상위 디렉터리에는 색인 문서를 만듭니다. 코드에서 확인된 항목만 적고 기존 문서의 개발자 메모는 보존하며, 디렉터리가 15개를 넘으면 진행 전에 사용자 승인을 받습니다.",
+        "subcategory": "misc",
+        "summary_ko": "저장소 디렉터리 트리를 훑어 각 폴더의 README.md(또는 지정한 계약 파일)에 인터페이스, 불변식, 부작용을 정리한 문서 계약을 만들거나 갱신합니다. 하위 패키지는 코드에서 확인한 내용을 적고, 상위 폴더는 하위 계약을 묶은 청사진 색인으로 정리합니다. 작성 후에는 문서의 근거와 링크가 실제 파일과 맞는지 다시 확인하며, 코드와 버전 관리 작업은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "README 계약서 생성",
-            "모노레포 문서화",
-            "인터페이스 문서 갱신"
+            "README 생성",
+            "모듈 문서화",
+            "인터페이스 정리",
+            "저장소 문서 색인"
           ]
         },
-        "use_when": "여러 모듈로 나뉜 저장소에서 패키지별 README 계약서를 일괄로 만들거나 기존 문서를 코드 기준으로 갱신해야 할 때"
+        "use_when": "여러 폴더로 이루어진 저장소에 패키지별 README 계약과 상위 색인을 한꺼번에 만들거나 최신화해야 할 때"
       }
     },
     "google/elephant-goldfish-model:skills/egm-drift-report/SKILL.md": {
@@ -25703,7 +25735,7 @@
     "modelplan/modelplan:claude-code/skills/model-plan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "99bb33f2c93cff06f6ff414ff801ca553966042a",
+      "skill_md_hash": "f50fede15210c326210035f316e16099403ac1b8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -25713,19 +25745,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "ModelPlan이 공개한 자료로 AI 코딩 모델과 추론 강도를 고르도록 도와줍니다. 강도를 한 단계 올릴 때 능력이 얼마나 늘고 비용이 몇 배가 되는지 배수로 보여 주고, 작업에 맞는 비용 대비 적당한 조합을 제안합니다. 사용자의 남은 사용량과 초기화 시각을 확인해 지금 강한 모델을 써도 되는지, 기다리거나 다른 요금제로 옮길지 판단하는 데 도움을 줍니다.",
+        "summary_ko": "ModelPlan의 최신 공개 데이터를 바탕으로 AI 코딩 모델과 추론 강도를 고르고, 한 단계 올릴 때 능력과 비용이 얼마나 달라지는지 배율로 보여 줍니다. 사용자의 남은 할당량과 리셋 시간을 확인해 지금 더 강한 설정을 쓸지 아니면 아껴 쓸지 정하는 데 도움을 줍니다. 다른 구독 플랜에 여유가 남았는지도 비교합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코딩 모델 선택",
+            "모델 선택",
             "추론 강도 비교",
-            "구독 사용량 관리"
+            "구독 할당량 확인",
+            "코딩 플랜 관리"
           ]
         },
-        "use_when": "코딩 모델이나 추론 강도를 정해야 하는데 상위 모델이 비용만큼 가치가 있는지 따져 볼 때"
+        "use_when": "Claude나 Codex 한도가 얼마 남았는지 확인하고 다음 작업에 어떤 모델과 강도를 쓸지 정해야 할 때"
       }
     },
     "modem-dev/ossrules:public/files/prisma/skills-contrib/no-bare-casts/SKILL.md": {
@@ -25787,29 +25820,30 @@
     "modular/skills:mojo-gpu-fundamentals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eef0e625ff6794bc56fc366cb729b5c4db6e15c2",
+      "skill_md_hash": "0b9a9749f4108fe021dcb1737d94ebf4d566d142",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "comptime assert has_accelerator(), \"Requires GPU\"",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "Mojo로 NVIDIA, AMD, Apple 실루엣 GPU 코드를 작성할 때 CUDA식 문법을 쓰지 않도록 바로잡아 주는 스킬입니다. 커널 정의, 버퍼 할당과 복사, 커널 실행, 공유 메모리, 스레드 인덱싱, 워프 연산 등 Mojo GPU 프로그래밍의 기본 패턴과 대응표를 제공하며, 함께 쓰는 mojo-syntax 스킬과 병행하면 됩니다.",
+        "summary_ko": "Mojo로 NVIDIA, AMD, Apple 실리콘 등의 GPU 코드를 작성할 때 CUDA식으로 잘못 추측하기 쉬운 부분을 바로잡아 줍니다. 커널 정의, 버퍼 할당과 복사, 커널 실행, 공유 메모리, 워프 연산, 아키텍처별 분기까지 Mojo GPU 코드의 기본 패턴과 CUDA 대응표를 제공해 작성하는 코드가 Mojo 관례에 맞도록 돕습니다. 벡터 덧셈과 타일 행렬곱 예시를 함께 담고 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Mojo GPU 코드 작성",
-            "CUDA에서 Mojo로 이전",
-            "GPU 커널 구현"
+            "GPU 커널 작성",
+            "GPU 메모리 관리",
+            "텐서 레이아웃 설계",
+            "Mojo GPU 프로그래밍"
           ]
         },
-        "use_when": "CUDA로 짜던 GPU 커널을 Mojo로 옮기거나 Mojo에서 처음 GPU 코드를 작성해야 할 때"
+        "use_when": "CUDA 경험을 바탕으로 Mojo에서 GPU 커널이나 텐서 연산을 처음 작성해야 할 때"
       }
     },
     "modulestf/modulestf:.agents/skills/terraform-module-reviewer/SKILL.md": {
@@ -29158,31 +29192,32 @@
     "openfilm/openfilm:plugins/film/skills/film/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "479ad77e16158aff777d9164c76bc1b016fc7e2e",
+      "skill_md_hash": "a89f5a7353797cf240fcbe399bc7786c47712ebd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "openfilm look",
+        "category": "design",
+        "code_evidence": "`openfilm film look 4.5`, in the film's folder, is one frame at full size, and `openfilm film look 0.3 2.6 8.4-8.8`",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "OpenFilm 프로젝트 폴더의 film.html과 페이지 파일을 읽고 고쳐서 동영상의 트랙, 클립, 시간 배치를 다듬는 방법을 안내합니다. 페이지는 시간 t에 따라 그림을 그리는 HTML로 만들고, 소리와 자막은 클립으로 맞춥니다. 필요할 때 프로젝트를 여러 편집본으로 나누고, look 명령으로 장면과 음량을 확인하도록 돕습니다.",
+        "subcategory": "video",
+        "summary_ko": "OpenFilm 영상 프로젝트에서 film.html의 타임라인을 고쳐 장면의 시작 시점과 길이, 제목과 영상의 겹침, 교차 디졸브, 소리 볼륨과 페이드를 다듬는 방법을 안내합니다. 수정한 구간의 화면을 여러 시점에서 확인해 장면이 제대로 나오는지 점검하며, 사용자가 Studio에서 만든 편집을 덮어쓰지 않고 작업을 이어 갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "general"
+            "marketer"
           ],
           "use_cases": [
             "영상 편집",
-            "HTML 영상 제작",
+            "타임라인 편집",
+            "영상 프레임 확인",
             "자막 배치",
-            "음량 조정"
+            "소리 볼륨 조정"
           ]
         },
-        "use_when": "HTML로 만든 짧은 영상의 장면 순서나 자막, 배경음을 고치고 결과를 미리 확인해야 할 때"
+        "use_when": "완성된 영상의 장면 순서나 자막, 소리 볼륨을 Studio에서 고친 뒤 특정 시점의 화면을 확인하며 다듬어야 할 때"
       }
     },
     "openlair/openskill:tasks-evolved/3d-scan-calc/environment/skills/evo-mass-report-output/SKILL.md": {
@@ -32437,7 +32472,7 @@
     "reticlehq/reticle:skills/fix-what-i-pointed-at/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b214b76c5bbe4c1bee0406b4cc888a8168da9ef1",
+      "skill_md_hash": "922bf80b176da5f81eb944966354070eac34fe9b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -32446,8 +32481,8 @@
         "network_evidence": "reticle_session({ action: \"review\", sessionId })",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "실행 중인 앱에서 사람이 노트 패널로 표시한 요소와 메모를 받아, 해당 소스 파일과 줄을 열어 요청된 수정을 하고 앱에서 다시 확인한 뒤 표시를 해결 처리하는 스킬입니다. 디자이너나 기획자가 화면에 남긴 피드백을 파일 위치 찾기 없이 바로 고칠 수 있습니다. 해결하지 못한 표시는 열린 상태로 남기고 그 이유를 보고합니다.",
+        "subcategory": "debugging",
+        "summary_ko": "실행 중인 앱에서 사람이 메모와 함께 표시해 둔 버그 목록을 가져와, 각 항목의 요소와 메모, 소스 파일과 줄 번호를 보고 수정하는 스킬입니다. 수정 후에는 앱에서 직접 다시 확인하고 확인된 항목만 해결 처리하며, 해결하지 못한 항목은 미해결로 남겨 보고합니다. 보고는 사용자가 쓴 화면상의 표현으로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32455,12 +32490,12 @@
             "designer"
           ],
           "use_cases": [
-            "UI 피드백 반영",
-            "화면 버그 수정",
-            "소스 위치 추적"
+            "UI 피드백 수정",
+            "버그 수정",
+            "앱 화면 검증"
           ]
         },
-        "use_when": "디자이너나 기획자가 앱 화면에 남긴 표시를 확인하고 해당 버튼이나 카드를 고쳐야 할 때"
+        "use_when": "디자이너나 기획자가 앱 화면에 남긴 피드백을 받아 어느 파일을 고칠지 찾지 않고 바로 수정해야 할 때"
       }
     },
     "revfactory/harness:skills/evolve/SKILL.md": {
@@ -41082,6 +41117,35 @@
         "use_when": "상품 사진만 있는 상세페이지에 실제 사용 장면을 더해 구매자가 떠올릴 수 있는 이미지가 필요할 때"
       }
     },
+    "xiaotn/zelda-style-image-prompt:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "88c5992f17e31fc0f274e2386239fcacd0fd6f65",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node <skill-dir>/scripts/compose_hud.mjs \\",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "image",
+        "summary_ko": "젤다 시리즈 BOTW·TOTK 스타일의 게임 화면을 만들 때 쓰는 스킬입니다. 먼저 HUD 없이 3D 게임 장면만 담긴 이미지를 프롬프트로 생성하고, 이어서 하트, 체력 게이지, 미니맵, 날씨, 지명 같은 HUD 요소를 코드로 정확한 위치에 얹어 완성된 스크린샷을 만듭니다. 프롬프트만 필요하면 장면 프롬프트와 HUD 설정 JSON을 함께 받을 수 있습니다. 실행에는 로컬 Chrome 계열 브라우저가 필요합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "게임 스타일 이미지 생성",
+            "HUD 합성",
+            "이미지 프롬프트 작성"
+          ]
+        },
+        "use_when": "젤다 게임 플레이 화면처럼 보이는 스크린샷이나 이미지 프롬프트를 HUD까지 맞춰 만들어야 할 때"
+      }
+    },
     "xikhar/papercraft:skills/papercraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -41931,34 +41995,6 @@
           ]
         },
         "use_when": "여러 디자인 시안을 비교해 보고 마음에 드는 방향을 실제 화면 코드로 만들어야 할 때"
-      }
-    },
-    "yuque/yuque-ecosystem:skills/smart-summary/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "33ee2a192b589c6b281fb74dba5e459187c2ace5",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "compatibility: Requires the yuque-mcp MCP server connected with a personal Yuque token",
-        "category": "productivity",
-        "code_evidence": null,
-        "network_evidence": "- `yuque_get_doc` — Read full document content by slug/id",
-        "requires_external_account": true,
-        "runs_external_code": false,
-        "subcategory": "notes-calendar",
-        "summary_ko": "Yuque 문서나 지식 베이스를 한 줄 요약, 핵심 요점, 상세 요약 중 원하는 수준으로 정리해 줍니다. 지식 베이스는 목차 순서에 따라 구조와 주요 문서를 짚어 주며, 문서에 없는 내용은 덧붙이지 않고 문서 링크를 함께 남깁니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "문서 요약",
-            "지식 베이스 파악",
-            "문서 개요 확인"
-          ]
-        },
-        "use_when": "Yuque 문서의 핵심을 빨리 파악해야 하거나 긴 지식 베이스의 전체 구조를 먼저 훑어봐야 할 때"
       }
     },
     "yusufkaraaslan/skill_seekers:skills/skill-seekers/SKILL.md": {
@@ -42996,7 +43032,7 @@
     "bbuf/ai-infra-auto-driven-skills:skills/llm-serving-auto-benchmark/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "29275a02d5393031785b66ab1ea082dfa41cbc67"
+      "skill_md_hash": "db246b09e486ad55c73d4c692829db9fd70f939e"
     },
     "cjh-solver/mathmodeling-skills-arsenal:skills/03-writing/bzd-review-paper/SKILL.md": {
       "prompt_version": "v6",
