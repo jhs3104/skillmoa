@@ -1023,6 +1023,36 @@
         "use_when": "코드베이스에서 특정 함수를 누가 호출하는지, 수정하면 어디까지 영향이 가는지 알아야 할 때"
       }
     },
+    "adamholter/frontend-skill:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2de055ff7f37bb1432c093302143858bbce77ad1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 scripts/find.py --surface web-app,dashboard --general",
+        "network_evidence": "Prefer real references from the web over generated ones.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "웹 화면, 대시보드, 모바일 앱 등 UI 작업을 맡기면 제품의 주제와 기존 디자인에 맞춘 화면을 만들어 줍니다. 만들기 전에 저장된 과거 디자인 피드백을 찾아 같은 지적을 반복하지 않도록 하고, 완성 후 1440, 1024, 768, 390 너비에서 잘림, 가로 스크롤, 겹침 등을 점검합니다. 특정 제품이나 플러그인 전용이 아니라 일반 프론트엔드 작업에 쓰는 스킬입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "웹 UI 디자인",
+            "대시보드 화면 설계",
+            "반응형 화면 점검",
+            "디자인 피드백 반영"
+          ]
+        },
+        "use_when": "웹 페이지나 대시보드, 모바일 화면을 새로 디자인하거나 고쳐야 하고 이전 디자인 피드백을 반영하고 싶을 때"
+      }
+    },
     "adamlyttleapps/claude-skill-app-onboarding-questionnaire:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -1408,31 +1438,30 @@
     "agentsecops/secopsagentkit:skills/appsec/dast-zap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d0d9d40d5a3fb9d58ff5258b0e4e2c00b11cf8aa",
+      "skill_md_hash": "780c156424889b662440be87c3098cb81b1f6221",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "docker run --rm -v \"$(pwd):/zap/wrk/:rw\" -t zaproxy/zap-stable zap-baseline.py -t https://target-app.example -r baseline-report.html",
-        "network_evidence": "docker run --rm -v \"$(pwd):/zap/wrk/:rw\" -t zaproxy/zap-stable zap-baseline.py -t https://target-app.example -r baseline-report.html",
+        "code_evidence": "docker run --rm -v \"$(pwd):/zap/wrk/:rw\" -t zaproxy/zap-stable zap-baseline.py -t https://target-app.example -r baseline-report.html -z \"-silent\"",
+        "network_evidence": "docker run --rm -v \"$(pwd):/zap/wrk/:rw\" -t zaproxy/zap-stable zap-baseline.py -t https://target-app.example -r baseline-report.html -z \"-silent\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "웹 애플리케이션과 API를 실행 중인 상태에서 점검해 XSS, SQL 인젝션, 인증 취약점 같은 보안 문제를 찾아 줍니다. 가벼운 기본 점검부터 활성 공격 점검까지 단계별로 진행하고, 발견 사항을 위험도와 OWASP Top 10, CWE 기준으로 정리한 보고서를 만듭니다. 인증이 필요한 화면과 OpenAPI 명세 기반 API도 점검 대상에 넣을 수 있고, CI/CD 파이프라인에 넣어 빌드 단계에서 기준을 넘는 위험을 막는 데도 쓸 수 있습니다.",
+        "summary_ko": "웹 애플리케이션과 API를 실행 중인 상태에서 공격 시도를 흉내 내어 XSS, SQL 인젝션, 인증 결함 같은 취약점을 찾아 주는 OWASP ZAP 기반 점검 도구입니다. 가벼운 수동 점검과 공격을 포함한 능동 점검을 나눠 실행할 수 있고, OpenAPI 명세를 받아 API를 점검하거나 로그인이 필요한 영역을 인증 상태로 테스트할 수 있습니다. 결과는 위험도별로 정리되고 OWASP Top 10과 CWE 항목에 매핑된 보고서로 만들어집니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
-            "DAST 취약점 점검",
-            "웹 애플리케이션 보안 스캔",
+            "웹 취약점 점검",
             "API 보안 테스트",
-            "CI/CD 보안 게이트"
+            "OWASP 보고서 작성",
+            "CI 보안 게이트"
           ]
         },
-        "use_when": "배포된 웹 서비스나 API의 런타임 보안 취약점을 점검하고 OWASP 기준 보고서가 필요할 때"
+        "use_when": "배포된 웹 서비스나 API에 대해 보안 취약점 점검을 수행하고 OWASP 기준 보고서를 만들어야 할 때"
       }
     },
     "agricidaniel/claude-ads:plugins/paid-ads/skills/ads-competitor/SKILL.md": {
@@ -2700,17 +2729,17 @@
     "amelnagdy/delegate-skills:skills/devin-delegate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6123ca847a5f11f05077ac5845c856c3575daab5",
+      "skill_md_hash": "37f84cac0f4105e2377e1949e7dc7a60b2fa0351",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- `devin` is not installed or not signed in (run `devin auth login`).",
+        "account_evidence": "1. `devin --version` succeeds and `devin auth status` says \"Logged in\". If not, install",
         "category": "development",
         "code_evidence": "node \"<skill-dir>/scripts/relay.mjs\" --brief brief.txt --cd /path/to/repo",
-        "network_evidence": "   (`curl -fsSL https://cli.devin.ai/install.sh | bash`) and run `devin auth login`.",
+        "network_evidence": "(`curl -fsSL https://cli.devin.ai/install.sh | bash`) and run `devin auth login`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Devin CLI에 구현 작업을 맡기고, 결과 diff를 직접 검증한 뒤 커밋까지 관리하는 스킬입니다. 작업 지시문 작성, Devin 실행, 보고서 확인, 프로젝트 게이트 명령 재실행, 변경 범위 점검 순서로 진행해 검토된 변경만 남도록 돕습니다. 여러 작업을 순서대로 처리하는 대기열 운영 방법도 포함합니다.",
+        "summary_ko": "Devin CLI(devin)에 구현 작업을 맡기고, 결과 diff를 검토한 뒤 직접 커밋까지 마무리하도록 돕는 스킬입니다. 작업 지시문을 작성해 넘기면 Devin이 작업 트리에서 코드를 고치고, 에이전트는 프로젝트의 테스트와 린트를 다시 돌려 Devin의 자체 보고를 확인합니다. 여러 작업을 순서대로 묶어 큐로 처리하는 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2718,11 +2747,12 @@
           ],
           "use_cases": [
             "코드 구현 위임",
-            "구현 결과 검토 후 반영",
-            "작업 대기열 실행"
+            "기능 구현",
+            "리팩터링",
+            "diff 검토"
           ]
         },
-        "use_when": "직접 짜기 번거로운 구현이나 수정 작업을 Devin에 맡기고 결과를 검토해 반영하고 싶을 때"
+        "use_when": "작은 수정이 아닌 기능 구현이나 리팩터링을 Devin에게 맡기고, 결과를 검토해 반영하려 할 때"
       }
     },
     "amelnagdy/guard-skills:skills/wp-guard/SKILL.md": {
@@ -7084,30 +7114,31 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fc52665d8df765dd01933d5aed7606223831f0d0",
+      "skill_md_hash": "76c3ce30c20a4a57ce28fc50dc5fb77fdc67499b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "npx -y kordoc@4.25.62 <command> ...",
+        "code_evidence": "npx -y kordoc@4.25.68 <command> ...",
         "network_evidence": "첫 호출만 패키지 다운로드로 느리고 이후는 캐시.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "kordoc은 한글 문서(HWP, HWPX)와 PDF, DOCX, XLSX 같은 관공서 문서를 Markdown으로 읽어 내고, Markdown 원고를 공문서 형식의 HWPX 파일로 만들어 줍니다. 서식의 빈칸을 채우거나 기존 한글 문서를 글꼴과 표 서식을 유지한 채 고칠 수 있고, 두 문서의 내용을 비교하는 일도 할 수 있습니다. 완성된 파일은 구조 검증과 미리보기로 확인할 수 있습니다.",
+        "summary_ko": "kordoc은 한글 문서(HWP, HWPX)와 PDF, DOCX, 엑셀 파일을 Markdown으로 읽어 내고, Markdown 원고를 공문서 형식의 HWPX 파일로 만들어 줍니다. 서식의 빈칸을 채우거나 기존 문서의 글꼴과 표를 유지한 채 내용을 고칠 수 있으며, 두 문서의 차이를 비교하고 결과 파일의 구조를 검증하고 미리보기로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
+            "한글 문서 읽기",
             "공문서 작성",
-            "서식 채우기",
-            "HWP 문서 변환",
-            "문서 비교"
+            "서식 빈칸 채우기",
+            "문서 비교",
+            "HWPX 검증"
           ]
         },
-        "use_when": "기관 공문서 서식에 값을 채우거나 받은 한글 문서를 고쳐 다시 작성해야 할 때"
+        "use_when": "기안문이나 보고서 초안을 Markdown으로 쓴 뒤 한글 공문서 파일로 만들어야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-actions/SKILL.md": {
@@ -7863,17 +7894,17 @@
     "codepawl/creator-generalist:plugins/2d-generalist/skills/2dg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2b45209577d3a0c649af93eb4e8ddfd9c02d6ff4",
+      "skill_md_hash": "f3effe14e2b47471e3b8903da2bf63582fdf91ac",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "2. Otherwise load the `2d-generalist` skill (`../2d-generalist/SKILL.md`) and follow it from the start.",
+        "code_evidence": "| `audit` | Checks your free tools and prints install commands for missing ones | `/2dg audit` |",
         "network_evidence": "| `photos` | Real photos and documents found online, picked from a numbered sheet, credited |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "2d-generalist 플러그인을 불러와 대본, 지도 애니메이션, 눈금 타임라인과 차트, 신문 콜라주, 스타일 프레임 중 원하는 제작 모드로 2D 영상 자료를 만들도록 이어 줍니다. 모드를 정하지 않으면 메뉴를 보여 주고, 제작 전에 목적과 형식, 분위기를 묻습니다.",
+        "summary_ko": "2d-generalist 플러그인의 /2dg 명령은 2D 영상 콘텐츠를 만들 때 목적에 맞는 제작 모드를 골라 시작하게 합니다. 지도, 날짜 눈금 타임라인과 차트, 신문 콜라주, 대본, 스타일 프레임 중에서 고를 수 있고, 제작 전에 목적과 형식, 화면 분위기를 몇 가지 선택지로 확인합니다. 주제 없이 실행하면 모드 목록을 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7881,13 +7912,13 @@
             "writer"
           ],
           "use_cases": [
-            "2D 영상 제작",
-            "애니메이션 지도 만들기",
-            "차트 타임라인 제작",
-            "신문 콜라주 연출"
+            "2D 설명 영상",
+            "애니메이션 지도",
+            "차트 타임라인",
+            "영상 대본 작성"
           ]
         },
-        "use_when": "역사나 경제 사건을 지도, 연표, 신문 콜라주로 설명하는 2D 영상을 만들어야 할 때"
+        "use_when": "신문 기사나 역사 자료를 지도와 타임라인이 들어간 설명 영상으로 만들어야 할 때"
       }
     },
     "codepawl/creator-generalist:plugins/2d-generalist/skills/paint-stylized-backgrounds/SKILL.md": {
@@ -10428,6 +10459,36 @@
         "use_when": "AI 컨설팅 신규 고객과 계약을 앞두고 설문, 환영 메일, 계약서, 브리프를 한꺼번에 준비해야 할 때"
       }
     },
+    "digitalkeed/blender-agent-skills:skills/3d-art-director/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "31bc7847cd4424e937eec4ab3348b1895a5f430c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Use local modeling, procedural materials and local rendering by default.",
+        "network_evidence": "Use an available Blender connector or a separate background Blender process. With the connector, first inspect addon status and scene information; use its image/viewport tool to see the result. If dis",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "제품 촬영 이미지, 스타일화된 소품, 작은 장면을 브리프에서 출발해 완성도 높은 Blender 이미지와 편집 가능한 장면으로 만들어 줍니다. 모델링, 재질, 조명, 구도, 렌더링, 검토 단계를 순서대로 진행하며 미리보기 렌더를 확인하고 문제를 한 번에 하나씩 고칩니다. 여러 3D 제작 단계가 얽힌 작업에 맞고, 한 가지 좁은 수정은 해당 전문 스킬이 더 적합합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "3D 제품 촬영",
+            "Blender 장면 제작",
+            "3D 소품 디자인",
+            "렌더링 이미지 제작"
+          ]
+        },
+        "use_when": "제품 사진 느낌의 3D 이미지나 소품 장면을 브리프대로 Blender에서 만들어야 할 때"
+      }
+    },
     "digitalsamba/agent-video-toolkit:.claude/skills/qwen-edit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -10956,6 +11017,37 @@
         "use_when": "프론트엔드 화면 변경이나 공개 API 수정처럼 일반 리뷰보다 도메인 전문 검토가 필요한 변경을 앞두고 있을 때"
       }
     },
+    "dt-wanf/sci-skills:skills/sci-skills-literature-search/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2216360181b198eda3f469f57d626e16472a958b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "python scripts/audit_bibliography_records.py",
+        "network_evidence": "Use platform-native browsing, official journal or database webpages",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "연구 주제에 맞는 검색어를 설계하고, 검색 결과를 제목·저자·연도·DOI 등으로 확인한 뒤 중복을 정리해 근거 표와 참고문헌 목록을 만듭니다. 검증된 논문과 아직 확인하지 못한 항목을 구분해 보여 주며, 초록만으로는 전문 검증을 했다고 쓰지 않습니다. 기관 계정이 필요한 대량 내보내기는 사용자가 직접 할 단계와 회신 양식으로 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "writer"
+          ],
+          "use_cases": [
+            "학술 문헌 검색",
+            "인용 정보 검증",
+            "논문 중복 제거",
+            "근거 매트릭스 작성",
+            "참고문헌 내보내기"
+          ]
+        },
+        "use_when": "연구 주제의 대표 논문과 벤치마크 논문을 찾고 인용 정보를 검증해 문헌 표를 만들어야 할 때"
+      }
+    },
     "duneanalytics/skills:skills/dune/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11160,6 +11252,36 @@
         "use_when": "작업한 변경 사항을 커밋하고 바로 PR로 올려야 할 때"
       }
     },
+    "eachlabs/skills:skills/bytedance-seedance-2-0/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3219daadf3575e00bb4ef256bd71735dc82ac21a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Set the `EACHLABS_API_KEY` environment variable. Get your key at [eachlabs.ai/dashboard/api-keys](https://www.eachlabs.ai/dashboard/api-keys).",
+        "category": "other",
+        "code_evidence": "curl -X POST https://api.eachlabs.ai/v1/prediction \\",
+        "network_evidence": "curl -X POST https://api.eachlabs.ai/v1/prediction \\",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "텍스트 설명이나 시작 이미지를 바탕으로 소리가 함께 나오는 영상을 만들어 줍니다. 효과음, 배경음, 대사 립싱크를 같은 과정에서 생성하며, 카메라 워킹과 물리적 움직임을 프롬프트로 조절할 수 있습니다. 4~15초 길이, 480p 또는 720p 해상도를 고를 수 있고, 시작 프레임과 끝 프레임을 지정해 장면이 끝나는 지점을 정할 수도 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "영상 생성",
+            "이미지를 영상으로 변환",
+            "시네마틱 영상 제작",
+            "동기화 오디오 생성"
+          ]
+        },
+        "use_when": "별도 음성 합성 없이 대사와 효과음이 맞춰진 짧은 시네마틱 영상을 한 번에 만들어야 할 때"
+      }
+    },
     "eai-org/agent-toolkit:skills/attach-to-ticket/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11221,29 +11343,30 @@
     "easyeda/easyeda-api-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5715742c2e3018e0e6d5bbc6519b2220157540a1",
+      "skill_md_hash": "a43555469e0742c29edfb76b5b2ca8e8ac66660b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "cd ${CLAUDE_SKILL_DIR} && npm install",
+        "category": "other",
+        "code_evidence": "node ${CLAUDE_SKILL_DIR}/scripts/bridge-server.mjs &",
         "network_evidence": "https://github.com/easyeda/easyeda-format-skill/releases/latest/download/easyeda-format-skill.zip",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "EasyEDA Pro 전용 스킬로, 가립창EDA(嘉立创EDA) 전문판에서 PCB와 회로도 작업을 코드로 처리하도록 돕습니다. 프로젝트 열기, 부품 배치, 도면 요소 수정, DRC 검사처럼 자주 하는 작업의 코드를 만들고, API 레퍼런스로 시그니처와 단위를 확인하게 합니다. 확장 프로그램을 만들 때도 API 문서를 찾아보고 실제 동작을 시험하는 데 쓸 수 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "EasyEDA 전문 버전에서 PCB 배치, 회로도 편집, 풋프린트와 심볼 관리, 프로젝트 작업을 AI 에이전트가 직접 수행하도록 도와줍니다. 실행 중인 EasyEDA 화면에 명령을 보내 결과를 받아 작업을 이어갈 수 있습니다. API 참조 문서와 확장 개발 자료도 함께 제공되어, 올바른 함수 사용법을 찾고 실제 동작을 확인하는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PCB 설계",
+            "PCB 설계 자동화",
             "회로도 편집",
-            "EasyEDA 확장 개발"
+            "EasyEDA 확장 개발",
+            "EasyEDA API 조회"
           ]
         },
-        "use_when": "EasyEDA에서 회로도 부품 배치나 PCB 도면 수정을 코드로 반복 처리해야 할 때"
+        "use_when": "EasyEDA에서 PCB 배치나 회로도 수정을 AI에게 맡기거나 확장 프로그램을 개발해야 할 때"
       }
     },
     "edonadei/caliper:examples/01-false-success/SKILL.md": {
@@ -11836,30 +11959,30 @@
     "elvisun/newsjack:skills/build-ai-visibility-panel/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7fb55ebbb2f561bd1fbad30869c8187138ba333d",
+      "skill_md_hash": "518c0c25b0eb0061546c437bdf76e6cfb6b1284d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "marketing",
-        "code_evidence": "every required JSON file parses as JSON and both `.yaml` files parse as YAML 1.2;",
-        "network_evidence": "Use `fact-check` for disputed material claims and `news-search` only for fresh market/story evidence.",
+        "category": "ai-agents",
+        "code_evidence": "Run `prompt-set-qa`.",
+        "network_evidence": "Research before generation",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "seo",
-        "summary_ko": "공개된 기업 URL과 설명을 바탕으로 고객이 AI 답변 서비스에 던질 질문을 조사하고, ChatGPT·Claude·Gemini·Perplexity에서 추적할 프롬프트 목록과 측정 설계를 만듭니다. 각 질문에는 구매 단계, 브랜드 언급 수준, 역할, 언어가 표시되며, 근거가 부족한 영역은 공백으로 드러냅니다. 결과는 나중에 이어서 고칠 수 있는 버전 문서로 정리됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "URL과 제품 설명만으로 대상 기업의 공개 자료를 조사해, ChatGPT·Claude·Gemini·Perplexity 같은 AI 답변 서비스에서 추적할 질문 목록을 만들어 줍니다. 구매자의 목적과 질문 방식별로 근거가 확인된 범위만 채우고, 근거가 없는 영역은 빈칸으로 표시합니다. 결과는 사람이 읽는 보고서와 재실행 가능한 산출물로 나오며, 승인 전에는 임시 설계로 표시됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "marketer",
             "researcher"
           ],
           "use_cases": [
-            "AI 검색 노출 측정",
-            "프롬프트 패널 설계",
-            "경쟁사 언급 점검"
+            "AI 가시성 측정",
+            "AEO·GEO 질문 설계",
+            "AI 답변 추적 패널"
           ]
         },
-        "use_when": "AI 답변 서비스에서 우리 회사나 제품이 언급되는지 추적할 프롬프트 묶음이 필요할 때"
+        "use_when": "우리 제품이 AI 답변 서비스에서 언급되는지 측정하려고 SEO 키워드 목록 대신 추적용 질문 패널이 필요할 때"
       }
     },
     "elvisun/newsjack:skills/coverage-reel/SKILL.md": {
@@ -14994,30 +15117,31 @@
     "google/agents-cli:skills/google-agents-cli-adk-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1816dd9c018f945dd32fb25f8be1e03bb0dcd0d3",
+      "skill_md_hash": "ae4346f7a781ac4a947a697c2704753dd7f829db",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "uv tool install google-agents-cli",
+        "account_evidence": null,
         "category": "development",
         "code_evidence": "Smoke-test each change with `agents-cli run \"<prompt>\"`; once the change works, call the Skill tool with `google-agents-cli-eval`.",
         "network_evidence": "tools, callbacks, state, sub-agents, graph workflows, MCP, Live voice and the",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Python, Go, Java, Kotlin, TypeScript로 된 ADK 에이전트 코드를 작성하고 고치는 데 필요한 절차를 안내합니다. 도구 추가, MCP 서버 연결, 하위 에이전트 나누기, 워크플로 단계 구성, 모델 변경, 응답 스트리밍 같은 작업을 다룹니다. 프로젝트 언어와 설치된 ADK 버전을 먼저 확인한 뒤 해당 언어의 참고 문서를 읽고 코드를 씁니다. 변경 후에는 실행 확인과 평가 단계로 이어집니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Python, Go, Java, Kotlin, TypeScript로 ADK 에이전트의 도구, 콜백, 상태, 하위 에이전트, 그래프 워크플로, MCP 연동, Live 음성 기능을 작성하거나 고치는 방법을 안내합니다. 프로젝트 언어와 설치된 ADK 버전을 확인한 뒤 해당 언어 참고 자료를 골라 읽고, 바꾼 내용은 실행 명령으로 확인하도록 이끕니다. 필요한 기능이 기본 템플릿에 없으면 레시피 목록에서 맞는 항목을 찾아 적용합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "ADK 에이전트 개발",
-            "도구 추가",
+            "ADK 에이전트 코드 작성",
+            "에이전트 도구 추가",
             "MCP 서버 연결",
-            "워크플로 구성"
+            "워크플로 구성",
+            "Live 음성 에이전트 구현"
           ]
         },
-        "use_when": "기존 ADK 에이전트에 도구를 추가하거나 MCP 서버를 연결하려고 할 때"
+        "use_when": "기존 ADK 프로젝트에 도구를 추가하거나 MCP 서버를 연결하고, 에이전트를 하위 에이전트나 워크플로 단계로 나눌 때"
       }
     },
     "gotalab/skillport:.skills/experimental/git-branch-cleanup/SKILL.md": {
@@ -23360,34 +23484,6 @@
         "use_when": "QualityLayer Chat으로 요구사항을 함께 논의하고 계획을 정리한 뒤 작업으로 넘기고 싶을 때"
       }
     },
-    "maxritter/qualitylayer:qualitylayer/src/skills/ql-peer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ba5a2979800f4d05ad2b521f37ebb72ec4ca4be1",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "1. Run `peers list --json`. Address a session as `cc:`, `codex:`, `pi:`,",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "QualityLayer에서 실행 중인 다른 에이전트 세션(Claude Code, Codex, Cursor 등)을 찾아 메시지를 보내고, 질문에 대한 답이나 코드 리뷰를 받을 수 있도록 안내합니다. 상대가 바쁠 때는 작업을 계속하면서 나중에 응답을 확인하는 방식으로 진행하고, 여러 세션이 같은 파일을 건드리지 않도록 작업 범위와 커밋 시점을 조율하는 방법을 다룹니다. 상대 세션에서 받은 내용은 참고 정보로만 다룹니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "에이전트 세션 간 메시지 전달",
-            "코드 리뷰 요청",
-            "공유 작업 조율"
-          ]
-        },
-        "use_when": "여러 에이전트 세션에 작업을 나눠 맡기거나 다른 세션의 답변과 리뷰를 받아야 할 때"
-      }
-    },
     "maxvaega/skillkit:examples/skills/nested-example/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23565,31 +23661,31 @@
     "me2resh/apexyard:.claude/skills/analytics-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be7c32e9e7ebd1de99460952684d5c5095b891c9",
+      "skill_md_hash": "e354ee0d78bf889f10f8554906084ac44c939c8d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "Grep for analytics SDK initialization:",
+        "category": "other",
+        "code_evidence": "Source the audit-history lib: source \"$(git rev-parse --show-toplevel)/.claude/hooks/_lib-audit-history.sh\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "웹이나 앱에 설치된 분석 도구의 설정, 이벤트 이름 규칙, 주요 사용자 흐름(가입·활성화·구매·재방문)의 추적 누락, 대시보드 존재 여부를 점검하고 발견 사항을 표로 정리합니다. 이벤트 목록도 함께 만들어 어느 파일에서 무엇이 기록되는지 보여 줍니다. 사용자 식별 정보가 이벤트 속성에 실리는지도 확인합니다. 사용자 대상 프로젝트가 아니면 자동으로 통과 처리합니다.",
+        "subcategory": "misc",
+        "summary_ko": "웹이나 앱의 분석 도구 설정을 점검해 주는 스킬입니다. 사용 중인 분석 SDK를 찾고, 코드에 흩어진 이벤트 추적 호출을 목록으로 정리합니다. 이벤트 이름 규칙이 일관적인지, 가입이나 구매 같은 핵심 흐름의 단계가 빠짐없이 추적되는지 확인해 항목별 판정표를 만듭니다. 사용자 대상 프로젝트에서만 의미가 있고, CLI나 라이브러리는 검사에서 제외됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "data",
             "product"
           ],
           "use_cases": [
-            "이벤트 추적 점검",
-            "퍼널 누락 확인",
-            "분석 설정 감사",
-            "대시보드 점검"
+            "분석 추적 점검",
+            "이벤트 설계 검토",
+            "전환 깔때기 확인"
           ]
         },
-        "use_when": "launch-check에서 분석 항목이 WARN이나 FAIL로 나와 이벤트 추적과 전환 퍼널을 자세히 점검해야 할 때"
+        "use_when": "출시 전 점검에서 분석 항목이 경고나 실패로 나와 이벤트 추적과 전환 깔때기를 자세히 확인해야 할 때"
       }
     },
     "membranedev/application-skills:skills/123formbuilder/SKILL.md": {
@@ -25102,6 +25198,35 @@
         "use_when": "실험 결과가 나왔는데 논문에 어떤 주장을 써도 되는지 애매하고, 부족한 근거와 다음 실험을 정해야 할 때"
       }
     },
+    "morrislu-taipei/tigerai-a2a-code2n8n-skill-pack:skills/_vendor/n8n-code-javascript/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9471aaf5692808c4488be58a3f7682e72f98e1b8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "const items = $input.all();",
+        "network_evidence": "**n8n MCP Tools Expert**:",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "n8n의 Code 노드에 들어갈 JavaScript를 작성하고 검토하며 디버깅하는 방법을 안내합니다. 기본 노드로 처리하기 어려운 반복·재귀, 실행 간 상태 유지, 전체 항목 일괄 처리 같은 작업에서 Code 노드를 쓸지 먼저 판단하게 하고, 항목 접근 방식과 반환 형식, 웹훅 데이터 구조, 흔한 오류를 정리합니다. 실행 결과는 항목을 정해진 형태로 돌려주는 Code 노드 코드입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "n8n Code 노드 작성",
+            "n8n 워크플로 디버깅",
+            "데이터 변환 로직"
+          ]
+        },
+        "use_when": "n8n 워크플로에서 기본 노드로 풀리지 않는 데이터 변환을 Code 노드로 짜거나 고쳐야 할 때"
+      }
+    },
     "mrpaidsocial/mrpaidsocial-video-editor-agent:.claude/skills/branded-ad-edit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26245,7 +26370,7 @@
     "nvidia/skillevaluator:src/skillevaluator/tier3/reference_skills/calculator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "67f7f74eba22f2dc04801725d5e2478d52604f4f",
+      "skill_md_hash": "36880d57d7ee6fd1af0d8c6880192940b71299df",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -26255,19 +26380,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "사칙연산, 거듭제곱, 백분율 같은 수식을 계산하고 온도, 거리, 무게 단위를 서로 바꿔 줍니다. 계산 결과는 한 줄로 돌려받습니다. 변수나 방정식은 다루지 않습니다.",
+        "summary_ko": "수식을 계산하고 길이, 무게, 온도 단위를 서로 환산해 결과를 한 줄로 알려 줍니다. 사칙연산, 거듭제곱, 백분율 계산을 지원하며 변수나 방정식은 다루지 않습니다. 지원하는 단위는 섭씨와 화씨, 마일과 킬로미터, 킬로그램과 파운드, 미터와 피트로 정해져 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "수식 계산",
-            "백분율 계산",
-            "단위 환산"
+            "사칙연산 계산",
+            "단위 환산",
+            "백분율 계산"
           ]
         },
-        "use_when": "수식 결과나 섭씨·화씨, 마일·킬로미터, 킬로그램·파운드 같은 단위 환산 값이 빨리 필요할 때"
+        "use_when": "마일을 킬로미터로, 섭씨를 화씨로 바꿔야 하거나 백분율이 섞인 수식의 결과를 바로 확인해야 할 때"
       }
     },
     "nvidia/skills:skills/ambient-healthcare-agent-with-nemotron-voice-agent/SKILL.md": {
@@ -26875,6 +27000,35 @@
           ]
         },
         "use_when": "팀의 컴포넌트 규칙과 토큰 사용법을 매번 설명하지 않고 AI 에이전트가 Figma 디자인을 같은 방식으로 구현하게 하고 싶을 때"
+      }
+    },
+    "openartifactsai/open-artifacts:artifact-types/design-system/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "299b38f5f60801d452cc913854ac092df4e23e2d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "open-artifacts check <root>",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "브랜드의 색, 글꼴, 간격, 모서리 토큰과 컴포넌트, 아이콘, 로고를 파일로 정리해 디자인 시스템 폴더를 만듭니다. 로컬 페이지에서 토큰과 자산을 살펴보고 고칠 수 있으며, 코드 저장소나 디자인 도구에서 가져와 만들 수도 있습니다. 완성된 시스템은 디자인과 슬라이드 결과물에 설치해 함께 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "디자인 시스템 구축",
+            "브랜드 가이드 작성",
+            "디자인 토큰 관리"
+          ]
+        },
+        "use_when": "코드 저장소의 스타일과 컴포넌트를 바탕으로 브랜드 디자인 시스템을 파일로 정리해야 할 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/brand-research/SKILL.md": {
@@ -28133,30 +28287,31 @@
     "pedrojaques99/visant-skills-public:visant-ai-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0ec3637d43d1182b01b6e89685e10f430a87d09e",
+      "skill_md_hash": "69b43c51ca325f0f952d3dcd817291fa53a43ce4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Visant Labs MCP connected (`mcpServers.visant` with an Authorization header in `~/.claude.json`, or `VISANT_TOKEN`)",
+        "account_evidence": "frames, video | Visant Labs MCP connected (`mcpServers.visant` with an Authorization header in `~/.claude.json`, or `VISANT_TOKEN`) | `visant whoami`",
         "category": "design",
         "code_evidence": "python -I <skill-dir>/scripts/render.py takes/s2_args.json takes/s2.mp4",
-        "network_evidence": "previous version if any. Save the refs in `<project>/refs/` and upload them with `visant upload <file> --json`.",
+        "network_evidence": "Kling via Visant Labs video-generate without the MCP timeout",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "Visant 연동 스킬로, 제품 사진과 브랜드 자료를 바탕으로 AI 영상 광고를 처음부터 끝까지 만듭니다. 장면 구성안을 먼저 확인받은 뒤, 출연자와 제품이 장면마다 일관되게 유지되는 프레임을 만들고 장면별 영상을 생성합니다. 자막과 엔딩 카드를 넣고 음량을 맞춘 최종 파일까지 이어서 완성하며, 버전별 설정 파일로 장면을 바꿔 조합할 수 있습니다.",
+        "summary_ko": "제품과 출연자의 외형을 고정한 참조 프레임으로 AI 영상 광고를 만듭니다. 콘티를 먼저 승인받은 뒤 장면별 프레임을 만들고, 장면을 렌더링해 자막과 엔드카드, 음악, 라우드니스를 맞춘 완성본으로 조립합니다. 버전은 매니페스트 파일로 관리해 장면을 섞어 새 버전을 만들 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "marketer",
-            "designer"
+            "designer",
+            "marketer"
           ],
           "use_cases": [
             "AI 광고 영상 제작",
-            "영상 장면 재조합",
-            "제품 광고 영상"
+            "영상 장면 생성",
+            "영상 버전 조합",
+            "영상 자막과 엔드카드 편집"
           ]
         },
-        "use_when": "제품 사진으로 짧은 AI 광고 영상을 만들고 장면을 고쳐 가며 버전을 관리해야 할 때"
+        "use_when": "AI로 만든 광고 영상을 제품과 모델 외형을 유지한 채 장면 단위로 제작하고 버전을 관리해야 할 때"
       }
     },
     "peintune/runjam:src-tauri/builtin-skills/code-review/SKILL.md": {
@@ -31411,6 +31566,64 @@
           ]
         },
         "use_when": "ChatGPT나 Claude 같은 AI 답변에서 우리 브랜드가 경쟁사보다 덜 언급되는지 확인하고 싶을 때"
+      }
+    },
+    "ryze-ai-adgent/meta-ads-skills:skills/meta-audience-overlap/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3173354933b5b3f92d75938f82a0571d8e169094",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "3. **No server, but the user wants live data.** Do not try to reach the data another way: no scripts, `curl`, API calls, browser automation or local database queries. They have no credentials and will",
+        "network_evidence": "Claude pulls the weekly ad set rows straight from the Meta Ads account",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "메타(페이스북·인스타그램) 광고 세트 중 같은 사람에게 노출될 가능성이 큰 쌍을 찾아 줍니다. 광고 세트의 타깃 설정으로 겹칠 만한 쌍을 고른 뒤, 주간 CPM과 빈도 변화로 그 신호를 확인합니다. 결과는 병합, 제외, 분리 중 검토할 방안과 각 쌍의 지출 현황으로 정리되며, 중복률은 메타가 제공한 수치가 있을 때만 씁니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer"
+          ],
+          "use_cases": [
+            "메타 광고 타깃 중복 확인",
+            "광고 세트 병합 검토",
+            "리타겟팅 구매자 제외 점검"
+          ]
+        },
+        "use_when": "여러 메타 광고 세트가 같은 타깃을 공유하는지 확인하고 병합할지 정해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/shopify-mcp:skills/shopify-product-report/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "02dce3b2cb26a0e835e49916554953b4c47ac4c5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Live mode requires an active Ryze plan or trial and a connected Shopify store; the export mode works without an account.",
+        "category": "data",
+        "code_evidence": "Use `references/export-guide.md`",
+        "network_evidence": "Live mode (Ryze tools) reads orders, costs and stock from the connected Shopify store.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "data-analysis",
+        "summary_ko": "Shopify 주문, 상품 원가, 재고, 반품 자료를 바탕으로 변형(variant)별 순매출과 매출총이익을 계산해 어떤 상품이 돈을 버는지 정리합니다. 반품률이 높거나 원가보다 싸게 팔린 주문 줄, 재고가 바닥났거나 과잉인 변형을 표시하고, 각 문제를 누가 어디에서 고칠 수 있는지 수정 목록으로 알려 줍니다. 자료가 빠진 부분은 보고서 끝에 따로 적어 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "data"
+          ],
+          "use_cases": [
+            "Shopify 상품 수익성 분석",
+            "반품률 점검",
+            "재고 과잉 확인",
+            "매출총이익 계산"
+          ]
+        },
+        "use_when": "Shopify 매장에서 어떤 상품이 실제로 이익을 내는지, 반품이 많은 상품이 있는지 확인해야 할 때"
       }
     },
     "saadshahd/moo.md:hold/skills/land/SKILL.md": {

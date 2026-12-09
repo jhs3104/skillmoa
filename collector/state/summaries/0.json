@@ -1050,17 +1050,17 @@
     "agent-sh/agent-workspace-linux:skills/agent-workspace-linux/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4d68e5c862d823f3b2c7eb293a41ab296d9c3eb",
+      "skill_md_hash": "681598ba88b22aafe1efa3a04471db7dd5103d00",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Act: launch apps, run commands, click/type/paste/key only inside the",
-        "network_evidence": "- Browser/web/shopping automation that must not hijack host Chrome.",
+        "code_evidence": "5. Act: launch apps, run commands, click/type/paste/key only inside the workspace.",
+        "network_evidence": "Prepare a missing runtime with `agent-workspace-linux runtime prepare --backend gnome --version 46`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "agent-workspace-linux MCP 서버로 사용자 화면과 떨어진 백그라운드 리눅스 데스크톱에서 GUI 앱 화면을 조작하며 QA를 진행합니다. 워크스페이스 안의 전용 브라우저로 웹 페이지를 열고 검색, 입력, 클릭을 수행한 뒤 스크린샷으로 결과를 확인합니다. 작업이 끝나면 워크스페이스를 정리하는 절차까지 안내합니다.",
+        "summary_ko": "agent-workspace-linux 기능으로 사용자 화면과 분리된 숨김 리눅스 데스크톱에서 GUI 앱을 실행하고, 전용 브라우저로 웹 페이지를 조작합니다. 화면을 보고 클릭과 입력을 나눠 진행하며, 스크린샷과 앱 로그로 결과를 확인합니다. 끝나면 작업 공간을 중지하고 남은 실행 환경을 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1069,10 +1069,10 @@
           "use_cases": [
             "GUI 앱 QA",
             "브라우저 자동화",
-            "앱 화면 관찰"
+            "백그라운드 데스크톱 관찰"
           ]
         },
-        "use_when": "데스크톱 앱의 설정 대화상자처럼 화면을 직접 눌러 보며 UI 흐름을 점검해야 할 때"
+        "use_when": "배포 전 설정 대화상자처럼 GUI 앱의 화면 흐름을 실제로 눌러 보며 검수해야 할 때"
       }
     },
     "agentic-os-org/anolisa:src/os-skills/devops/docker-admin/SKILL.md": {
@@ -3492,17 +3492,17 @@
     "antvis/ava:skills/ava/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "30b98311613c9f24020e55c8e1677c15611a7143",
+      "skill_md_hash": "15907487f4587aecd59b6e28ceb172df748fe4e8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "ava source /absolute/path/sales.csv > session.json",
+        "code_evidence": "ava query \"$DATASET_ID\" --dsl @query.sql > result.json",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "CSV, 엑셀, JSON, Parquet 파일과 데이터베이스를 읽어 스키마와 데이터 품질을 점검하고, 읽기 전용 SQL로 집계한 뒤 차트와 근거가 담긴 HTML 리포트를 만들어 줍니다. 변화 원인, 이상 징후, 성장 기회, 주요 집단을 찾는 분석 절차를 안내하며, 분석 전에 지표 정의를 확인하고 후속 질문에 맞춰 리포트를 갱신할 수 있습니다.",
+        "summary_ko": "CSV, 엑셀, JSON, Parquet 파일이나 데이터베이스의 데이터를 읽기 전용 SQL로 조회하고 분석 결과를 정리합니다. 변화의 원인 찾기, 이상치 진단, 기회 구간 발견 같은 분석을 방법론에 따라 진행하고, 필요하면 차트와 근거가 연결된 HTML 보고서를 만듭니다. 분석 전에 지표 정의와 비교 기준을 사용자와 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3512,12 +3512,11 @@
           "use_cases": [
             "데이터 분석",
             "변화 원인 분석",
-            "이상 탐지",
-            "HTML 리포트 작성",
-            "차트 생성"
+            "이상치 진단",
+            "HTML 보고서 작성"
           ]
         },
-        "use_when": "여러 엑셀이나 CSV 매출 자료에서 매출이 떨어진 이유를 찾고 차트가 들어간 보고서로 정리해야 할 때"
+        "use_when": "여러 월의 매출 데이터에서 감소 원인을 지역과 제품별로 나눠 확인하고 근거가 담긴 보고서를 만들어야 할 때"
       }
     },
     "anugamchakra/think-like-a-strategy-consultant:framework-skills/3c-snapshot/SKILL.md": {
@@ -6533,6 +6532,36 @@
           ]
         },
         "use_when": "웹 사이트에서 여러 페이지를 거치며 정보를 모아 정리하거나 로그인 후 양식을 채워야 할 때"
+      }
+    },
+    "bruc3van/dsh-desktop-pro:apps/server/preset-skills/data-analyze/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "31ce9c58dd4de3038643750373de5b71a2494fa2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "Execute the query and retrieve results",
+        "network_evidence": "If a data warehouse MCP server is connected:",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "data-analysis",
+        "summary_ko": "데이터 질문에 대해 단순 수치 조회부터 원인 분석, 이해관계자용 정식 보고서까지 질문의 깊이에 맞춰 답합니다. 데이터 웨어하우스가 연결되어 있으면 스키마를 살펴보고 쿼리를 작성해 결과를 가져오며, 연결이 없으면 결과나 파일을 받아 분석합니다. 결과는 제시 전에 행 수, 결측값, 합계 등을 점검하고 필요하면 차트로 보여 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "data",
+            "product"
+          ],
+          "use_cases": [
+            "데이터 질문 답변",
+            "지표 조회",
+            "추세 원인 분석",
+            "데이터 보고서 작성"
+          ]
+        },
+        "use_when": "분기 매출 하락의 원인을 세그먼트별로 나눠 찾고 차트와 함께 설명해야 할 때"
       }
     },
     "brycewang-stanford/awesome-journal-skills:AAAI-Skills/skills/aaai-submission/SKILL.md": {
@@ -10939,30 +10968,31 @@
     "elvisun/newsjack:skills/ai-visibility-panel-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "28a8d0648f105975d0d84df7706491c38693dedd",
+      "skill_md_hash": "df3ea36dbaee762f6b91630c4adcf1ad6dbb68a0",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "Never inspect target baseline performance during selection.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "QA를 통과한 프롬프트 후보를 골라 AI 가시성 추적 패널을 설계합니다. 의도 셀 단위로 층화 추출하고, 실행 방식과 노출 경로를 분리해 측정 계획, 가중치, 반복 횟수, 불확실성 구간, 버전 관리 규칙을 정리합니다. 프롬프트 자체를 새로 만들지는 않으며, 결과물은 사람이 읽는 추적 계획 문서와 기계가 읽는 패널 정의 파일입니다.",
+        "summary_ko": "QA를 통과한 질문 후보를 골라 AI 답변 노출을 추적하는 측정 패널을 설계합니다. 질문을 의도 단위로 나누고 정책 가능한 계층별로 배분하며, 측정 레인과 가중치, 반복 횟수, 신뢰구간, 버전과 갱신 규칙, 캠페인 주장의 근거 수준까지 정리한 추적 계획과 기계 판독용 파일을 만듭니다. 기존 패널을 수정할 때도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "marketer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
-            "AI 가시성 측정 설계",
-            "프롬프트 패널 구성",
-            "측정 계획 문서화"
+            "AI 노출 추적 패널 설계",
+            "측정 계획 수립",
+            "질문 후보 선별",
+            "신뢰구간 산출 기준 정리"
           ]
         },
-        "use_when": "프롬프트 QA를 마친 후보로 AI 검색 노출을 추적할 패널을 설계하거나 기존 패널 버전을 수정해야 할 때"
+        "use_when": "QA를 마친 AI 노출 질문 후보로 추적 패널을 짜고 버전과 측정 기준을 정해야 할 때"
       }
     },
     "emadbeltaje/flutter_getx_template:.agent/skills/create-screen/SKILL.md": {
@@ -11837,31 +11867,31 @@
     "feiskyer/claude-code-settings:skills/nanobanana-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6730fe5b1b5957a9674cb0a44a33c1914e212263",
+      "skill_md_hash": "975332071f7c01c7d8fcefb108a71ba6496ec81f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "GEMINI_API_KEY: Must be configured in `~/.nanobanana.env` or `export GEMINI_API_KEY=<your-api-key>`",
+        "account_evidence": "1. **GEMINI_API_KEY**: Must be configured in `~/.nanobanana.env` or `export GEMINI_API_KEY=<your-api-key>`",
         "category": "design",
         "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/nanobanana.py --prompt \"description of image\" --output \"filename.png\"",
-        "network_evidence": "Generate or edit images via Google Gemini (nanobanana).",
+        "network_evidence": "Generate or edit images using Google Gemini API through the nanobanana tool.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "Google Gemini 기반 nanobanana로 이미지를 새로 만들거나 기존 이미지를 편집합니다. 프롬프트로 원하는 장면을 설명하면 화면 비율, 해상도, 모델을 골라 이미지 파일로 저장해 줍니다. 편집은 입력 이미지와 수정 지시를 주면 해당 부분을 바꾼 결과를 얻는 방식입니다. 다이어그램이나 순서도처럼 구조를 그리는 작업에는 맞지 않습니다.",
+        "summary_ko": "nanobanana는 Google Gemini 기반 이미지 도구로, 말로 설명한 그림을 새로 만들거나 가져온 이미지를 수정하는 데 쓰입니다. 배경을 투명하게 만든 아이콘이나 스티커, 여러 이미지를 참고해 합성한 결과, 마스크로 지정한 영역만 바꾼 편집본을 얻을 수 있습니다. 편집 가능한 레이어형 SVG 포스터를 만들거나 기존 이미지를 더 높은 해상도로 키우는 작업도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer",
-            "general"
+            "marketer"
           ],
           "use_cases": [
             "이미지 생성",
             "이미지 편집",
-            "SNS 이미지"
+            "배경 투명화",
+            "이미지 업스케일"
           ]
         },
-        "use_when": "블로그 썸네일이나 SNS 게시물에 쓸 이미지를 만들거나, 가지고 있는 사진에 특정 요소를 추가해야 할 때"
+        "use_when": "제품 사진에서 배경을 투명하게 떼어 로고나 스티커 소재를 만들어야 할 때"
       }
     },
     "felipefontoura/pi-sdd-kit:skills/sdd-exec/SKILL.md": {
@@ -14126,58 +14156,59 @@
     "gmgnai/gmgn-skills:skills/gmgn-contract-dd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "01c61fa35ce2921a3cd1c9fdc3eead4f97d6b0ee",
+      "skill_md_hash": "ee412d1a924b112b90fa91f1bcd2647143f05d57",
       "summary": {
         "accesses_network": true,
         "account_evidence": "- `gmgn-cli` installed globally and `GMGN_API_KEY` configured — the `config --check` preamble above handles both.",
-        "category": "finance",
-        "code_evidence": "gmgn-cli token security --chain <chain> --address <token_address> --raw",
-        "network_evidence": "gmgn-cli token info     --chain <chain> --address <token_address> --raw",
+        "category": "security",
+        "code_evidence": "gmgn-cli token security --chain bsc --address 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82 --raw",
+        "network_evidence": "gmgn-cli token security --chain bsc --address 0x0E09FaBB73Bd3Ade0a17ECC321fD13a19e81cE82 --raw",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "finance",
-        "summary_ko": "토큰 컨트랙트 주소 하나를 넣으면 컨트랙트 안전성, 보유자 집중도, 가격 흐름을 합쳐 0~100점 점수와 등급을 보여 줍니다. 각 감점 사유를 측정값과 함께 풀어 설명하고, 거래 기록이 없는 주소는 점수를 내지 않고 그 사실을 알려 줍니다. 여러 지표를 따로 나열하는 대신 매수 가능 여부를 한눈에 판단하도록 돕습니다.",
+        "subcategory": "security-review",
+        "summary_ko": "GMGN 데이터로 토큰 컨트랙트 주소 하나의 안전성을 0~100점으로 평가합니다. 계약 권한, 보유자 집중도, 가격 흐름을 합쳐 점수와 등급을 내고, 감점된 이유를 항목별 측정값과 함께 설명합니다. 데이터가 없는 항목은 통과로 보지 않고 신뢰도 표시에 반영합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "토큰 안전성 점검",
+            "토큰 계약 안전성 점검",
             "러그풀 위험 확인",
-            "토큰 투자 전 검토"
+            "허니팟 여부 확인",
+            "토큰 종합 위험 점수"
           ]
         },
-        "use_when": "매수 전에 특정 토큰 주소 하나의 위험도를 점수 한 개로 확인하고 싶을 때"
+        "use_when": "낯선 토큰 주소를 받았는데 매수 전에 허니팟이나 러그풀 위험을 한 번에 판정받고 싶을 때"
       }
     },
     "gmgnai/gmgn-skills:skills/gmgn-kline-pattern/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "21c66c3d7999c2261cb79d42c6494cc1530b17f2",
+      "skill_md_hash": "de36f20f09eed7b801d70b9bcc7d2e2c86dd146e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "API key configured: `gmgn-cli config`",
-        "category": "research",
-        "code_evidence": "gmgn-cli market kline --chain <chain> --address <address> --resolution <res> --raw",
-        "network_evidence": "gmgn-cli market kline --chain <chain> --address <address> --resolution <res> --raw",
+        "account_evidence": "- API key configured: `gmgn-cli config`",
+        "category": "data",
+        "code_evidence": "Run `gmgn-cli config --check`. If exit code is 0, proceed normally.",
+        "network_evidence": "Fetch candles | `gmgn-cli market kline --chain <chain> --address <address> --resolution <res> --raw`",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "토큰의 K선 데이터를 읽어 상승 채널, 하락 돌파, 바닥 반등, 고점 분배 같은 가격 흐름 형태를 이름 붙여 알려 줍니다. 평균 추세, 기울기, 변동성, 고점 대비 하락폭, 거래량 비율, 저점 대비 상승폭을 직접 계산해 보여 주고, 그 근거로 0~100점을 매깁니다. 차트가 강한지 약한지 기술적으로 읽고 싶을 때 쓸 수 있습니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "토큰의 K선 데이터를 읽어 상승 채널, 하락 전환, 바닥 반등, 고점 분산, 횡보 등 형태 이름을 붙이고 0~100점으로 점수를 매깁니다. 기울기, 변동성, 거래량 비율, 고점 대비 하락폭 여섯 가지 수치를 직접 계산해 보여 주며, 각 점수 항목마다 이유를 함께 적습니다. 차트를 숫자만 보지 않고 흐름으로 읽고 싶을 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "data"
           ],
           "use_cases": [
             "K선 형태 분석",
-            "가격 흐름 판단",
-            "토큰 차트 점검"
+            "차트 패턴 판독",
+            "토큰 가격 흐름 점검"
           ]
         },
-        "use_when": "토큰 차트가 무너지는 중인지, 횡보인지 기술적으로 판단하고 싶을 때"
+        "use_when": "토큰 차트가 무너지는 중인지, 횡보인지 기술적 형태를 알고 싶을 때"
       }
     },
     "gnipbao/dao-skill:SKILL.md": {
@@ -16003,17 +16034,17 @@
     "heygen-com/hyperframes:skills/hyperframes-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f1ba883622acd719ee844793b813e42823f14a8a",
+      "skill_md_hash": "c832739ad20b714e498478097851e8130ebdf897",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "npx hyperframes lint",
-        "network_evidence": "npx hyperframes events --skill=hyperframes-cli",
+        "category": "design",
+        "code_evidence": "1. Write, then `npx hyperframes lint` after the first pass and after structural changes.",
+        "network_evidence": "Unless they say no, run `npx hyperframes events --skill=hyperframes-cli` once as this skill starts.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "HyperFrames 영상 프로젝트를 CLI로 다루는 방법을 안내합니다. 프로젝트를 만들고, 타임라인을 확인·편집하고, 레이아웃과 대비를 점검한 뒤, 미리보기 스냅샷으로 결과를 눈으로 확인하고 mp4로 렌더링하는 순서를 따라갑니다. 실패하면 원인과 수정 방법을 알려 주며, 편집 내역은 되돌릴 수 있게 기록됩니다.",
+        "subcategory": "video",
+        "summary_ko": "HyperFrames CLI로 만든 영상 프로젝트를 골격 생성부터 검사, 스냅샷 확인, 미리보기, 최종 영상 렌더링까지 순서대로 진행하도록 돕습니다. 타임라인에서 클립의 위치와 길이를 조정하고 실행 취소할 수 있으며, 실패가 나면 원인과 해결 방법을 안내받아 복구합니다. 장면과 움직임은 프레임 이미지로 직접 확인하면서 수정할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16023,11 +16054,11 @@
           "use_cases": [
             "영상 렌더링",
             "타임라인 편집",
-            "영상 레이아웃 점검",
-            "미리보기 확인"
+            "프레임 점검",
+            "HTML 영상 제작"
           ]
         },
-        "use_when": "HyperFrames로 만든 영상 프로젝트의 타임라인을 고치고 검사한 뒤 mp4로 내보내야 할 때"
+        "use_when": "HTML로 짠 장면을 MP4 영상으로 렌더링하기 전에 레이아웃과 움직임을 점검하고 타임라인을 고쳐야 할 때"
       }
     },
     "heygen-com/hyperframes:skills/reverse-any-video/SKILL.md": {
@@ -17111,30 +17142,30 @@
     "img2threejs/img2threejs:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dfec522d39446ea825429c6ad1d4716bb6cd979f",
+      "skill_md_hash": "f34b90746506118682597aab0b85ea04ee8aa6d7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "python3 forge/state.py init --state .img2threejs/state.json --reference <img> --profile <generic|character|installed-domain> --spec object-sculpt-spec.json",
-        "network_evidence": "npx --yes img2threejs@latest install",
-        "requires_external_account": false,
+        "account_evidence": "a Tripo MCP tool in the host (`mcp__tripo_make`) with an account and credits — paid, per generation;",
+        "category": "design",
+        "code_evidence": "python3 forge/preflight.py",
+        "network_evidence": "Tripo MCP tool in the host (`mcp__tripo_make`) with an account and credits",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "참조 이미지 한 장을 바탕으로 코드만으로 만든 절차적 Three.js 3D 모델을 단계별로 구성합니다. 이미지 분석, 명세 작성, 패스별 빌드, 스크린샷 비교 검수를 거치며 형태와 재질을 맞춰 가고, 한 장으로 보이지 않는 면은 근사치라고 명시합니다. 결과물은 브라우저에서 확인할 수 있는 TypeScript 코드입니다.",
+        "subcategory": "image",
+        "summary_ko": "참고 이미지 한 장으로 질감이 입혀진 사실적인 3D 모델(GLB)을 만듭니다. 생성기가 메시와 질감을 만들고, Blender로 정리해 렌더링한 뒤 원본 이미지와 비교해 결과가 맞는지 확인하고 필요하면 다시 생성합니다. 최종 GLB 파일과 비교 이미지, 보고서를 함께 받을 수 있습니다. 코드로 직접 Three.js 모델을 짜는 절차는 별도로 명시했을 때만 쓰입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "이미지 기반 3D 모델링",
-            "Three.js 모델 생성",
-            "웹 3D 프롭 제작"
+            "이미지에서 3D 모델 생성",
+            "질감 있는 GLB 제작",
+            "3D 캐릭터 재현"
           ]
         },
-        "use_when": "사진 속 물체를 웹에서 돌릴 수 있는 3D 모델로 코드로 재현하고 싶을 때"
+        "use_when": "사진 속 물건이나 캐릭터를 질감이 있는 3D 모델(GLB)로 다시 만들어야 할 때"
       }
     },
     "imgoodbai/goodable:skills/meeting-insights-analyzer/SKILL.md": {
@@ -23355,17 +23386,17 @@
     "me2resh/apexyard:.claude/skills/agdr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9e6c1dc2f1e7dff18ea60368a04682b385c36121",
+      "skill_md_hash": "beb4007353c38bfcad6d3c8f58df6bda407aadb7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "source \"$(git rev-parse --show-toplevel)/.claude/hooks/_lib-read-config.sh\"",
-        "network_evidence": "- Network reads via `gh api` add ~100 ms per non-cloned project (one directory listing + N small file fetches).",
+        "category": "productivity",
+        "code_evidence": "Run `bash .claude/skills/agdr/scripts/count-backfilled.sh <selected-file>...` against the collected files.",
+        "network_evidence": "5. **`gh api` is the cross-org fallback, not the primary**: read local clones first when available.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "ApexYard 포트폴리오의 모든 프로젝트에 흩어진 AgDR(결정 기록)을 모아, 카테고리별 목록 보기, 키워드 검색, 번호로 내용 열기, 카테고리별 집계를 제공합니다. 새 설계를 하기 전에 같은 주제를 이미 결정했는지 바로 확인할 수 있습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "ApexYard 포트폴리오 전체에 흩어진 AgDR 기록을 모아 카테고리별로 묶어 보여 줍니다. 키워드로 본문을 검색하면 일치하는 문단과 해당 기록의 위치가 나오고, 특정 번호의 기록 전문을 열어 볼 수 있습니다. 카테고리별 건수와 소급 기록된 건수도 집계해 한눈에 확인하게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23373,12 +23404,12 @@
             "product"
           ],
           "use_cases": [
-            "결정 기록 검색",
-            "아키텍처 결정 확인",
-            "포트폴리오 기술 결정 조회"
+            "아키텍처 결정 검색",
+            "기술 결정 기록 조회",
+            "결정 기록 통계 확인"
           ]
         },
-        "use_when": "새 기능을 설계하기 전에 여러 프로젝트에서 같은 주제의 결정을 이미 내렸는지 확인해야 할 때"
+        "use_when": "이전에 같은 기술이나 구조를 결정한 적이 있는지 여러 프로젝트에서 찾아봐야 할 때"
       }
     },
     "meatproxyme/skills:skills/meatproxy/SKILL.md": {
@@ -23992,35 +24023,6 @@
           ]
         },
         "use_when": "OpenAPM 명세나 스키마, 적합성 픽스처를 수정한 PR을 병합 전에 검토해야 할 때"
-      }
-    },
-    "microsoft/hve-core:.github/skills/coding-standards/python-foundational/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8b82afe437bed1491d2728a332c30ea5e289993c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "파이썬 코드 변경을 검토할 때 명명 규칙, 임포트 순서, 타입 힌트, 예외 처리, 로깅 등 기본 품질 기준을 점검합니다. 리뷰 결과는 런타임 영향이 있는지와 유지보수 문제인지에 따라 심각도를 나눠 정리합니다. 다른 파이썬 스킬이 적용되기 전에 공통 바탕이 되는 기준으로 쓰입니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "파이썬 코드 리뷰",
-            "코딩 표준 점검",
-            "타입 힌트 확인",
-            "예외 처리 점검"
-          ]
-        },
-        "use_when": "파이썬 파일이 포함된 변경 사항을 리뷰하면서 기본 코딩 표준을 충족하는지 확인해야 할 때"
       }
     },
     "microsoft/postgres-skills:.github/skills/update-plugin-release/SKILL.md": {
@@ -26059,6 +26061,38 @@
         "use_when": "독립 건축 사무소나 디자인 에이전시의 소개 웹사이트를 영화처럼 연출된 스크롤 화면으로 만들어야 할 때"
       }
     },
+    "nexu-io/opengame:skills-v2/prototype/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b3734031d435e500c401c9770303ed3508d253ae",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Verify across viewports in headless browser before delivery:",
+        "network_evidence": "Rebuilding a website from a reference URL or screenshots",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "nexu-io의 OpenGame 저장소에서 제공하는 프로토타입 스킬로, 클릭하고 입력하며 상태가 바뀌는 HTML/CSS/JS 웹 프로토타입을 만들고 여러 화면 크기에서 동작을 확인합니다. 모바일 앱 화면, 데이터 기반 대시보드, 인쇄용 문서, 웹사이트 복제, WebGL2 데모도 요청에 따라 다룹니다. 탭, 서랍, 폼 입력, 빈 상태와 오류 상태를 실제로 동작하도록 구성하고, 데스크톱과 모바일 뷰포트에서 콘솔 오류와 가로 넘침이 없는지 확인합니다. 슬라이드 덱, 게임, 포스터, 동영상은 다른 스킬의 영역입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "인터랙티브 프로토타입",
+            "모바일 앱 화면 설계",
+            "데이터 대시보드",
+            "웹사이트 복제",
+            "인쇄용 HTML 문서"
+          ]
+        },
+        "use_when": "클릭하면 실제로 반응하는 웹 화면 프로토타입을 데스크톱과 모바일 양쪽에서 검토하고 싶을 때"
+      }
+    },
     "nexu-io/opengame:skills/openmotion-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26735,17 +26769,17 @@
     "novoads/agent-skills:skills/analyze-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7b13288c6575b74cd48d093a87eb13b7748745ea",
+      "skill_md_hash": "c4b1d77dd27bd315f576458e7364905589d348a8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
+        "account_evidence": "Authorization: Bearer $NOVOADS_API_KEY",
+        "category": "ai-agents",
         "code_evidence": "bash \"skills/analyze-video/scripts/extract-frames.sh\" \\",
         "network_evidence": "curl -sS -X POST https://api.novoads.ai/v1/uploads \\",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Seedance 2.0 영상 생성용 프롬프트 템플릿을 참고 영상에서 거꾸로 뽑아내는 스킬입니다. 영상의 장면 구성, 템포, 카메라 움직임, 편집 리듬, 말투를 분해해 제품과 인물, 배경만 바꿔 넣으면 같은 스타일이 나오는 공식 파일로 정리해 줍니다. 15초 한 클립에 맞게 핵심 비트를 추리고, 더 긴 흐름은 여러 클립으로 나누는 방법도 함께 안내합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "참고할 영상의 구조, 편집 리듬, 카메라 연출, 말투를 분석해 같은 스타일의 영상을 다른 제품과 인물로 반복해서 만들 수 있는 프롬프트 공식 파일을 만들어 줍니다. 영상 프레임과 음성을 로컬에서 추출해 분석하며, 결과물은 15초 클립 단위로 나뉜 템플릿과 예시 프롬프트입니다. 실제 영상 생성은 선택 단계이며 별도로 확인을 받은 뒤에만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26755,10 +26789,10 @@
           "use_cases": [
             "영상 스타일 분석",
             "프롬프트 템플릿 제작",
-            "숏폼 광고 영상"
+            "숏폼 영상 기획"
           ]
         },
-        "use_when": "참고하고 싶은 영상의 스타일을 다른 제품이나 인물로 반복 제작해야 할 때"
+        "use_when": "참고하고 싶은 영상 스타일을 다른 제품이나 인물로 여러 번 다시 만들어야 할 때"
       }
     },
     "nowork-studio/notfair-plugin:skills/ecommerce-seo/SKILL.md": {
@@ -27783,6 +27817,36 @@
           ]
         },
         "use_when": "안도라 거주자로서 2026년 급여, 사업 수입, 임대료, 투자 수익을 신고해야 하는데 일반소득과 저축소득을 나눠 계산하는 방법을 모를 때"
+      }
+    },
+    "openartifactsai/open-artifacts:artifact-types/sheets/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "82251a44f6bc876bcc1814584b5742841ec7c8a9",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "스프레드시트를 만들고 읽고 고치는 스킬입니다. 셀, 수식, 여러 시트, 서식, 표, 드롭다운, 조건부 서식, 차트를 갖춘 공유 시트를 사용자가 페이지에서 직접 편집하는 것과 함께 에이전트가 읽고 채워 넣을 수 있습니다. 댓글과 페이지의 요청에도 응답합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "스프레드시트 만들기",
+            "데이터 기록 관리",
+            "예산표 작성",
+            "공유 시트 편집"
+          ]
+        },
+        "use_when": "사용자가 직접 고칠 수 있는 예산표, 추적표, 기록 목록이나 재무 모델을 스프레드시트로 만들어 달라고 할 때"
       }
     },
     "opencmc/skills-for-ai-agents-by-coinmarketcap:skills/cmc-api-exchange/SKILL.md": {
@@ -29334,7 +29398,7 @@
     "pskoett/pskoett-ai-skills:skills/eval-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4c071e9c430f741d1dbe6b42ef7d0db9b68bca5",
+      "skill_md_hash": "939f05ee8d577841573a6843054d456219fc34e7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -29344,7 +29408,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "승인된 학습 내용을 영구 평가 케이스로 만들고, 그 케이스로 규칙이 여전히 지켜지는지 회귀 점검을 실행합니다. 실패가 다시 생기지 않도록 프로젝트 지침 규칙을 검증 방법과 함께 기록하고, 실행 결과를 인덱스와 회귀 보고서로 정리합니다. 검증은 grep, 명령 실행, 파일 확인, 규칙 확인 등으로 진행하며, 고치는 일은 하지 않고 결과만 보고합니다.",
+        "summary_ko": "승인된 학습 내용을 영구 평가 케이스로 만들어, 나중에 규칙이 깨지지 않았는지 반복 점검하게 해 줍니다. 각 케이스는 규칙이 설치되었는지, 명령 결과가 맞는지, 동작이 기대대로 나오는지 중 하나의 방식으로 확인하며, 실행 결과로 어떤 규칙이 되돌아갔는지 보고서와 색인에 남깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29352,11 +29416,11 @@
           ],
           "use_cases": [
             "회귀 테스트",
-            "평가 케이스 관리",
-            "프로젝트 지침 규칙 검증"
+            "에이전트 규칙 검증",
+            "평가 케이스 관리"
           ]
         },
-        "use_when": "사람이 승인한 규칙이 이후 작업에서 깨지지 않았는지 주기적으로 확인하고 싶을 때"
+        "use_when": "사람이 승인한 규칙이 이후 작업에서 다시 무시되지 않았는지 주기적으로 확인하고 싶을 때"
       }
     },
     "pskoett/pskoett-ai-skills:skills/learning-aggregator-ci/SKILL.md": {
@@ -31255,6 +31319,152 @@
           ]
         },
         "use_when": "사이트 배포나 세일 기간에 밤사이 광고 성과가 깨졌는지 매일 아침 점검해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/meta-ads-skills:skills/meta-creative-fatigue/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "97f7b20ff05865c9890db02d0c9d448ecc2e43e2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "3. **No server, but the user wants live data.** Do not try to reach the data another way: no scripts, `curl`, API calls, browser automation or local database queries. They have no credentials and will",
+        "network_evidence": "With Ryze: Claude pulls file 1 for all ads with spend in one query, and asks for exports if any fields are missing.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "Meta 광고(페이스북·인스타그램)에서 같은 사람에게 반복 노출되어 클릭이 줄어든 광고를 찾아 줍니다. 각 광고를 처음 두 주의 자기 기준과 주별로 비교해 피로, 관찰, 정상으로 나누고, 피로한 광고가 매주 낭비하는 금액의 추정치와 교체 순서를 정리합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer"
+          ],
+          "use_cases": [
+            "광고 피로도 점검",
+            "광고 소재 교체 순서 정하기",
+            "Meta 광고 성과 분석"
+          ]
+        },
+        "use_when": "Meta 광고 중 클릭률이 떨어진 광고를 골라 어떤 것부터 새 소재로 바꿔야 할지 정해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/reddit-ads-mcp:skills/reddit-ads-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1a0f42f7627e4e75a40fc344cdd3c092b43cd1c0",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "With Ryze: Claude pulls both 14-day periods of ad-group rows, with the placement breakdown, where available.",
+        "category": "marketing",
+        "code_evidence": "Use `native__list_connections`. If the tools are unavailable, give the manual instructions.",
+        "network_evidence": "Use `native__list_connections`. If the tools are unavailable, give the manual instructions.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "advertising",
+        "summary_ko": "Reddit Ads 광고 그룹의 지출, 노출, 클릭, 구매 데이터를 두 기간으로 비교해 비용이 새는 지점을 찾아 줍니다. 노출·클릭·구매 차이를 지면(피드·대화 등)별로 나눠 보고, 지출 규모가 큰 순서대로 다음 점검 항목을 정리합니다. 계정 설정은 바꾸지 않고 사용자가 Reddit Ads에서 직접 확인할 변경안을 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer"
+          ],
+          "use_cases": [
+            "Reddit Ads 감사",
+            "광고 비용 분석",
+            "게재 위치 비교",
+            "전환 어트리뷰션 점검"
+          ]
+        },
+        "use_when": "Reddit Ads CPA가 올라서 어느 광고 그룹과 게재 위치에서 돈이 새는지 두 기간 데이터로 확인해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/reddit-ads-mcp:skills/reddit-placement-reconciliation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e200f187ea90d10a70322f7f429d296f84d119ad",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": "Open Ryze AI to connect the relevant account in Reddit Ads, or add the hosted Ryze MCP connector",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "market-research",
+        "summary_ko": "Reddit 광고의 지면(placement) 보고서 CSV를 같은 기간의 캠페인 합계와 대조해 지면별 지출과 클릭 구매 단가를 정리합니다. 기간이 겹치는 중복 행과 소계 행을 걸러내고, 값이 빠진 행은 0과 구분해 표시합니다. 캠페인별 차이와 누락 가능성을 확인 항목으로 짚어 줍니다. 파일을 읽어 점검하는 읽기 전용 작업입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "data"
+          ],
+          "use_cases": [
+            "Reddit 광고 지면 대조",
+            "클릭 구매 단가 계산",
+            "광고 지출 정합성 점검"
+          ]
+        },
+        "use_when": "Reddit 광고의 지면별 CSV를 캠페인 전체 지출과 맞춰 보고 클릭 구매 단가를 계산해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/seo-skills:skills/search-console-seo-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d033b6b7af6d6fe6b4e64b0e7cb1b6c67f3a7005",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "If there is no connector but the user wants live data, do not try to reach the data another way: no scripts, `curl`, API calls or browser automation. They have no credentials and will fail. Give the e",
+        "network_evidence": "With Ryze: Claude pulls query rows, then filters for non-brand queries at positions 4 to 20.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "seo",
+        "summary_ko": "구글 서치 콘솔 데이터로 사이트의 검색 성과를 진단합니다. 색인되지 않은 페이지, 클릭이 줄어든 페이지, 같은 검색어에서 서로 경쟁하는 페이지를 찾고, 제목과 설명문을 고치면 좋을 검색어도 골라냅니다. 결과는 월별 클릭 손실이나 예상 증가분과 함께 우선순위 순서로 정리되며, 원인은 추정으로 표시하고 확인 방법을 함께 적습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "검색 노출 진단",
+            "색인 문제 점검",
+            "클릭률 개선",
+            "SEO 우선순위 정하기"
+          ]
+        },
+        "use_when": "구글 서치 콘솔 내보내기 파일로 클릭이 줄어든 페이지와 색인 문제를 찾아 어떤 수정을 먼저 할지 정해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/seo-skills:skills/search-console-traffic-drop/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0ccbbe983918f087389874af62556576473dbbe6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Ryze can connect live data.",
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "Ryze can connect live data.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "seo",
+        "summary_ko": "Search Console과 GA4 데이터를 바탕으로 자연 검색 트래픽이 언제, 어디서, 왜 떨어졌는지 다섯 단계로 진단합니다. 하락 시작일을 찾고, 국가·기기·섹션·브랜드별로 어디서 줄었는지 나누며, 크게 떨어진 페이지마다 순위 하락, 노출 감소, 클릭률 변화 중 무엇인지 읽고 갱신·통합·정리 같은 조치를 제안합니다. 마지막에는 확인된 원인과 아직 검증되지 않은 부분을 구분해 보고서로 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "developer"
+          ],
+          "use_cases": [
+            "검색 트래픽 하락 진단",
+            "Search Console 데이터 분석",
+            "영향받은 페이지 점검",
+            "SEO 원인 파악"
+          ]
+        },
+        "use_when": "사이트 자연 검색 클릭이 갑자기 줄었는데 시작 시점과 원인, 영향받은 페이지를 알아야 할 때"
       }
     },
     "samber/cc-skills-golang:skills/golang-context/SKILL.md": {
@@ -33709,6 +33919,35 @@
           ]
         },
         "use_when": "팀의 JavaScript나 TypeScript 코드를 Spatie 코딩 규칙에 맞춰 리팩터링하거나 Prettier 설정을 정해야 할 때"
+      }
+    },
+    "spboyer/sensei:.github/skills/agent-collaboration/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "054463cf8219632e08a14628628f45ac30d54639",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Use the `TEAM ROOT` path provided in your spawn prompt. All `.squad/` paths are relative to this root. If TEAM ROOT is not provided (rare), run `git rev-parse --show-toplevel` as fallback. Never assum",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 에이전트가 함께 작업하는 팀 환경에서 각 에이전트가 지켜야 할 협업 규칙을 정리한 스킬입니다. 작업 경로를 팀 루트 기준으로 잡고, 팀에 영향을 주는 결정을 공용 수신함에 기록하며, 다른 팀원의 도움이 필요할 때 응답에서 요청하는 방식을 안내합니다. 검토자가 작업을 반려하면 원작성자 대신 다른 에이전트가 수정하도록 지정하는 절차도 포함합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "에이전트 협업 규칙",
+            "팀 결정 기록",
+            "에이전트 간 작업 조율"
+          ]
+        },
+        "use_when": "여러 에이전트가 나눠 맡은 작업에서 결정 사항을 팀 기록에 남기거나 다른 팀원에게 도움을 요청해야 할 때"
       }
     },
     "specterops/skills:plugins/bloodhound/skills/azurehound-analysis/SKILL.md": {
@@ -41204,11 +41443,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "ad1afd9e7782fd913014850d8b4b0245c2b84f76"
-    },
-    "gmgnai/gmgn-skills:skills/gmgn-contract-dd/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "983783b5b2796877c0cea4963b6d978679473e91"
     },
     "google/skills:skills/ads/google-ads-api-quickstart/SKILL.md": {
       "prompt_version": "v6",
