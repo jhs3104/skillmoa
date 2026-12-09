@@ -1050,30 +1050,29 @@
     "agent-sh/agent-workspace-linux:skills/agent-workspace-linux/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "36fa9ec1e3cf8d108af2f50bc904877a323e7f59",
+      "skill_md_hash": "b4d68e5c862d823f3b2c7eb293a41ab296d9c3eb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "workspace_launch_app with the app command",
-        "network_evidence": "Browser tasks use the workspace-owned browser over its loopback DevTools endpoint.",
+        "code_evidence": "Act: launch apps, run commands, click/type/paste/key only inside the",
+        "network_evidence": "- Browser/web/shopping automation that must not hijack host Chrome.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "숨겨진 리눅스 데스크톱과 워크스페이스 전용 브라우저를 띄워 GUI 앱 테스트, 웹 자동화, 창과 로그 관찰을 실제 화면에서 진행하게 해 줍니다. 작업 전에 권한을 확인하고, 시작한 워크스페이스는 작업이 끝나면 정리합니다. 호스트 데스크톱과 Chrome에는 손대지 않으며, 워크스페이스 안의 명령과 입력은 사용자 권한으로 실행되므로 실제 결과가 남습니다.",
+        "summary_ko": "agent-workspace-linux MCP 서버로 사용자 화면과 떨어진 백그라운드 리눅스 데스크톱에서 GUI 앱 화면을 조작하며 QA를 진행합니다. 워크스페이스 안의 전용 브라우저로 웹 페이지를 열고 검색, 입력, 클릭을 수행한 뒤 스크린샷으로 결과를 확인합니다. 작업이 끝나면 워크스페이스를 정리하는 절차까지 안내합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
             "GUI 앱 QA",
             "브라우저 자동화",
-            "워크스페이스 정리"
+            "앱 화면 관찰"
           ]
         },
-        "use_when": "설치한 데스크톱 앱의 설정 화면을 로컬에서 직접 눌러 보며 QA해야 할 때"
+        "use_when": "데스크톱 앱의 설정 대화상자처럼 화면을 직접 눌러 보며 UI 흐름을 점검해야 할 때"
       }
     },
     "agentic-os-org/anolisa:src/os-skills/devops/docker-admin/SKILL.md": {
@@ -1199,17 +1198,17 @@
     "agentsecops/secopsagentkit:skills/appsec/api-spectral/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a99ca77a6900d7d659d063a0d866c2c3eea891f1",
+      "skill_md_hash": "838aec310f84e03f2bd9dd3b3053e40e2c3c8496",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "npm install -g @stoplight/spectral-cli",
+        "category": "research",
+        "code_evidence": "spectral lint openapi.yaml --ruleset .spectral.yaml",
         "network_evidence": "npm install -g @stoplight/spectral-cli",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "OpenAPI, AsyncAPI, Arazzo 명세 파일을 Spectral 규칙으로 검사해 인증, 권한, 데이터 노출 같은 설계 문제를 찾아 줍니다. OWASP API 보안 항목과 조직 규칙에 맞춰 규칙 세트를 만들고, 결과를 JSON이나 보고서로 정리해 수정 방향을 안내합니다. CI 파이프라인에 넣어 설계 단계에서 보안 기준 위반을 걸러낼 수 있습니다.",
+        "subcategory": "web-research",
+        "summary_ko": "OpenAPI, AsyncAPI, Arazzo 명세 파일을 Spectral로 검사해 인증, 권한, 데이터 노출 같은 보안 설계 문제를 찾아 줍니다. OWASP API Security Top 10 기준의 규칙 세트를 적용하고, 조직 고유의 규칙을 추가해 여러 API 명세를 같은 기준으로 점검할 수 있습니다. 결과는 터미널 출력이나 JSON, HTML 보고서로 받아 수정할 항목을 정리하는 데 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1218,12 +1217,11 @@
           ],
           "use_cases": [
             "API 명세 보안 점검",
-            "OpenAPI 린팅",
-            "OWASP API 보안 검증",
-            "CI 파이프라인 보안 검사"
+            "OWASP API Top 10 매핑",
+            "CI 린트 연동"
           ]
         },
-        "use_when": "API 명세서를 배포 전에 OWASP 기준으로 점검하고 인증 누락이나 HTTP 설정 문제를 미리 찾아야 할 때"
+        "use_when": "여러 팀의 OpenAPI 명세를 같은 보안 기준으로 점검하고 CI에서 실패 기준을 걸어야 할 때"
       }
     },
     "agentskillos/skillanything:SKILL.md": {
@@ -15945,6 +15943,35 @@
         "use_when": "만든 웹 페이지나 파일을 링크 하나로 동료나 고객에게 보여 줘야 할 때"
       }
     },
+    "heuv-technologies/graviola-skills:plugins/graviola/skills/graviola-hiring/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3dff77838e94e168f75efaf811187bdc15d0bdce",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Confirm the workspace, project, and limits before metered or write actions.",
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "Use Graviola people search with supported filters and a preview where available.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "채용 공고를 바탕으로 후보자를 검색하고, 위치와 경력, 기술, 학력을 따로 나누어 요건별 근거를 정리해 줍니다. 확인이 필요한 항목과 확인된 불일치를 구분한 단기 후보 목록을 만들고, 원하면 목록을 저장하고 연락 초안을 준비합니다. 최종 채용 판단은 채용 담당자에게 남겨 둡니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "product",
+            "general"
+          ],
+          "use_cases": [
+            "채용 후보자 검색",
+            "후보자 목록 작성",
+            "후보자 연락 초안"
+          ]
+        },
+        "use_when": "백엔드 개발자 공고에 맞는 후보를 찾아 요건별 근거와 함께 짧은 후보 목록을 만들어야 할 때"
+      }
+    },
     "hewi333/mom-n-pop-skills:skills/agent-cheatsheet-builder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25067,6 +25094,34 @@
           ]
         },
         "use_when": "고전 시 한 편을 세로형 국풍 영상으로 만들어 글자가 붓글씨로 한 자씩 나타나게 하고 싶을 때"
+      }
+    },
+    "mrikirill/synologyddnscloudflaremultidomain:skills/synology-cloudflare-ddns/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a03bb7e67c1eca4483982453cb1f09155248bfda",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "**Password/Key:** Cloudflare **User API Token** (not Global API Key, not Account API Token).",
+        "category": "devops",
+        "code_evidence": "  IP=$(curl -fsS https://api.ipify.org)",
+        "network_evidence": "  IP=$(curl -fsS https://api.ipify.org)",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "infrastructure",
+        "summary_ko": "시놀로지 DSM과 SRM에 Cloudflare 동적 DNS를 설치하고 설정하는 방법을 안내합니다. 여러 도메인과 서브도메인, 와일드카드를 함께 등록해 공인 IP가 바뀔 때 기존 A 레코드를 갱신하도록 돕습니다. DSM 업데이트 후 설정이 사라졌을 때 복구하는 절차와 응답 코드별 점검 방법도 알려 주며, DDNS 화면의 입력값과 연결 테스트 결과를 하나씩 확인하는 순서로 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Synology DDNS 설정",
+            "Cloudflare DNS 자동 갱신",
+            "DDNS 오류 진단"
+          ]
+        },
+        "use_when": "시놀로지 NAS에 Cloudflare 도메인을 연결하려는데 여러 서브도메인을 함께 관리해야 할 때"
       }
     },
     "mrmao007/rednote-skills:skills/rednote-skills/SKILL.md": {
@@ -39106,7 +39161,7 @@
     "xberg-io/xberg:skills/xberg-extracting-with-ocr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "774d5080f86b72dc0a99509b40c7458c1ee60c4b",
+      "skill_md_hash": "3afb30913a5e0186ac105928bc3bfbadb1026032",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -39116,19 +39171,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "텍스트 레이어가 없는 스캔 PDF, 사진으로 찍은 페이지, 글자가 든 이미지에서 글을 뽑아 줍니다. 기본 엔진인 Tesseract로 인식하며 언어 팩을 지정해 여러 언어를 함께 처리할 수 있습니다. 추출 결과가 비었거나 깨졌을 때 모든 페이지를 강제로 OCR하는 방법과, 회전된 페이지 보정, 캐시와 배치 처리 같은 속도 조절법도 안내합니다.",
+        "summary_ko": "텍스트 레이어가 없는 스캔 PDF, 촬영한 문서 사진, 텍스트가 든 이미지에서 글자를 뽑아냅니다. 기본 OCR 엔진인 Tesseract로 시작하고, 언어 팩을 지정하거나 강제 OCR을 켜서 결과를 맞출 수 있습니다. 여러 파일은 한 번에 일괄 처리할 수 있고, 반복 작업은 캐시를 써서 빨라집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "researcher"
           ],
           "use_cases": [
             "스캔 PDF 텍스트 추출",
-            "이미지 문자 인식",
-            "다국어 OCR"
+            "이미지 OCR",
+            "다국어 문서 인식"
           ]
         },
-        "use_when": "스캔한 PDF나 휴대폰으로 찍은 계약서에서 글자를 꺼내 검색 가능한 텍스트로 바꿔야 할 때"
+        "use_when": "스캔한 계약서나 사진으로 찍은 영수증에서 글자를 꺼내 검색 가능한 텍스트로 바꿔야 할 때"
       }
     },
     "xianxie6/build-industry-knowledge-system:build-industry-knowledge-system/SKILL.md": {

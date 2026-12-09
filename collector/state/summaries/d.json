@@ -771,29 +771,29 @@
     "actual-software/actual-plugin:skills/actual/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "408a5b8a240b6e7441fcfa0444cb4f1cacc1259b",
+      "skill_md_hash": "07fa6c472b04a287f316818a4b6faecbfc354191",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
+        "account_evidence": "Sign in to Actual AI (browser OAuth)",
+        "category": "ai-agents",
         "code_evidence": "command -v actual",
-        "network_evidence": "| npm/npx (quickest) | `npm install -g @actualai/actual` |",
+        "network_evidence": "actual login --no-browser       # prints the authorize URL instead of opening a browser",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "에이전트가 세운 구현 계획과 변경된 코드를 저장소의 ADR 규칙에 비추어 검사하고, 어긋나는 규칙이 있으면 무엇이 문제인지 설명해 줍니다. 특정 파일에 적용되는 규칙을 찾아 보여 주고, 차단된 판단을 사람이 어떻게 해제하는지도 안내합니다. Actual 밖에서 쓰인 ADR을 정리해 규칙 파일로 바꾸고 ADR을 새로 만들거나 고치는 작업도 돕습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Actual CLI로 저장소의 ADR 아키텍처 규칙을 계획과 변경 사항에 대입해 점검하고, 규칙 파일 조회, 차단된 규칙의 예외 처리, Actual AI 로그인, ADR 작성과 정리 같은 운영 절차를 안내합니다. 점검이 막혔을 때 원인을 찾는 진단 절차도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "아키텍처 규칙 검사",
+            "아키텍처 규칙 점검",
             "ADR 관리",
-            "구현 계획 검토"
+            "코드 변경 검토"
           ]
         },
-        "use_when": "팀의 아키텍처 규칙에 맞는지 구현 계획이나 코드 변경을 확인해야 할 때"
+        "use_when": "저장소의 아키텍처 규칙 위반 여부를 계획이나 코드 변경에 대해 확인해야 할 때"
       }
     },
     "addyosmani/agent-skills:skills/api-and-interface-design/SKILL.md": {
@@ -6548,29 +6548,29 @@
     "charleswiltgen/axiom:axiom-codex/skills/axiom-analyze-test-failures/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d156c6362ff2824fc50cb27563998f740d0398d5",
+      "skill_md_hash": "c411f95c3244767413dead11fe549e0b8e5c3ef8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Verify with:",
+        "code_evidence": "xcsym crash --format=summary <path-to-ips>",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "Swift Testing 테스트 코드를 훑어 간헐적으로 실패하는 원인을 찾아 줍니다. confirmation 누락, @MainActor 격리 문제, 공유 상태, Task.sleep 대기, .serialized 누락 같은 패턴을 점검하고 심각도별로 정리한 뒤 수정 예시를 제시합니다. 충돌 리포트(.ips)가 있으면 크래시 원인도 함께 살펴봅니다.",
+        "summary_ko": "Axiom 스킬은 Swift Testing 테스트가 실행할 때마다 결과가 달라지거나 CI에서만 실패하는 원인을 찾아 줍니다. 비동기 콜백 대기 누락, 메인 액터 격리 누락, 테스트 간 공유 상태, 고정 시간 대기 같은 패턴을 코드에서 찾아 원인과 수정 예시를 정리합니다. 테스트가 크래시로 끝난 경우에는 크래시 기록을 읽어 실패 지점을 좁힙니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "플레이키 테스트 진단",
-            "Swift Testing 동시성 점검",
-            "CI 테스트 실패 원인 분석"
+            "플래키 테스트 원인 분석",
+            "Swift Testing 점검",
+            "테스트 크래시 분석"
           ]
         },
-        "use_when": "CI에서만 테스트가 실패하거나 실행 순서에 따라 결과가 달라지는 Swift 테스트의 원인을 찾아야 할 때"
+        "use_when": "CI에서만 실패하거나 실행할 때마다 결과가 달라지는 Swift 테스트의 원인을 찾아야 할 때"
       }
     },
     "chatandbuild/chatchat-skills:skills/add-provider-doc/SKILL.md": {
@@ -7254,32 +7254,31 @@
     "clay-run/agent-plugins:clay/skills/audiences/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b136d08602e641c12762d8fb6ac3e20d616fb77b",
+      "skill_md_hash": "3c4c229e6976fa61eff3d767f12ff5cf4e3cc2fd",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Audiences is not enabled for the workspace",
-        "category": "productivity",
-        "code_evidence": "clay audiences list --entity-type people",
+        "account_evidence": "not-found. `3` on an audiences command usually means Audiences is not enabled for",
+        "category": "marketing",
+        "code_evidence": "clay audiences records search --query 'select from people where email = \"alex@example.com\"'",
         "network_evidence": "clay audiences records search-calls --query 'raised pricing objections' --limit 10",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "notes-calendar",
-        "summary_ko": "클레이 오디언스(Audiences)에 저장된 사람, 회사, 딜 기록을 개수 세기, 조건 검색, 저장 세그먼트 관리, 필드 정의 확인으로 다룹니다. 세그먼트는 조건에 맞는 기록을 실시간으로 골라 주며, 상위 N개 딜이나 최근 수주 같은 질문도 서버에서 정렬해 답합니다. 통화 녹취에서 특정 주제를 언급한 회사를 찾는 기능도 포함합니다.",
+        "subcategory": "sales",
+        "summary_ko": "Clay Audiences에 저장된 사람, 회사, 딜 레코드를 조건으로 찾고 세어 줍니다. 필드 값이 채워진 비율을 확인하거나 저장된 세그먼트의 구성원과 활동 내역을 살펴볼 수 있고, Gong 통화에서 특정 주제를 언급한 계정도 찾을 수 있습니다. 필드 정의와 딜 파이프라인 질문도 같은 방식으로 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "product",
-            "general"
+            "data"
           ],
           "use_cases": [
-            "연락처 조건 검색",
-            "저장 세그먼트 관리",
+            "고객 레코드 검색",
+            "세그먼트 관리",
             "딜 파이프라인 분석",
-            "통화 내용 기반 회사 검색"
+            "통화 내용 검색"
           ]
         },
-        "use_when": "우리 CRM에 있는 연락처나 고객 중 특정 조건에 맞는 사람이나 회사를 세거나 골라야 할 때"
+        "use_when": "워크스페이스의 고객 중 전화번호가 비어 있는 담당자 수를 세거나 특정 세그먼트의 레코드를 뽑아야 할 때"
       }
     },
     "clay-run/agent-plugins:clay/skills/clay/SKILL.md": {
@@ -20734,29 +20733,31 @@
     "lemonface0309/charles-skills:skills/design/charles-extract-aesthetic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "640112f4b65e52ad1992b3145f238f64dba30f15",
+      "skill_md_hash": "c65ea521aab3d51f822f5e917b6b1cebb494484d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "1. `E search \"<the look's name>\" --out work/search/<words>`, then again with the words for what it looks like",
-        "network_evidence": "It searches Cosmos signed out and saves every result at full size, with a sheet.",
+        "code_evidence": "python3 with Pillow and NumPy for kit/essence.py; ffmpeg for video frames",
+        "network_evidence": "Google Chrome or Chromium to render pieces made in HTML and to screenshot sites.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "예시 작품들에서 시각 스타일의 이름과 각 효과를 찾아 정리하고, 왜 그렇게 보이는지를 수치로 짚습니다. 그 결과를 다른 주제에도 같은 느낌으로 옮길 수 있는 STYLE.md 가이드로 만들며, 블라인드 평가자가 원작과 구분하기 어려워질 때까지 반복해 다듬습니다. 스타일의 이름과 효과만 알고 싶다면 측정 기반의 해설 페이지까지만 만들 수 있습니다.",
+        "summary_ko": "실제 작업 예시들에서 시각 스타일의 이름, 핵심 효과, 그 효과가 통하는 이유를 찾아 정리합니다. 여러 작품의 공통 규칙을 수치로 세고, 원본과 주제가 다른 새 작품을 만들 수 있도록 가이드 문서를 씁니다. 가이드는 블라인드 비교로 원본과 구별이 안 될 때까지 반복해 다듬습니다. 스타일을 해설만 받고 싶을 때는 이름과 규칙 설명까지만 얻을 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "designer"
+            "designer",
+            "marketer"
           ],
           "use_cases": [
-            "비주얼 스타일 추출",
-            "스타일 재현 가이드 작성",
-            "디자인 효과 분석"
+            "시각 스타일 분석",
+            "스타일 재현 가이드",
+            "포스터 디자인",
+            "무드 분석"
           ]
         },
-        "use_when": "여러 작품의 시각 스타일을 뽑아 새 포스터나 화면에 같은 느낌으로 재현해야 할 때"
+        "use_when": "여러 포스터의 분위기를 똑같은 느낌으로 새 작품에 옮기고 싶을 때"
       }
     },
     "lemonface0309/charles-skills:skills/design/charles-unslop/SKILL.md": {
@@ -22252,17 +22253,17 @@
     "majidmanzarpour/threejs-game-skills:skills/threejs-image-generator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4970ef960dac2b1a16af4e0acf1135892348be21",
+      "skill_md_hash": "b93e762edfb95f896eba877e2f7e8a301ec47918",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The script reads `--api-key` or `GEMINI_API_KEY`. Keys never go in skill files, game code, or reports.",
-        "category": "design",
+        "category": "development",
         "code_evidence": "uv run <this-skill-dir>/scripts/generate_image.py probe             # GEMINI_API_KEY=SET|MISSING",
         "network_evidence": "uv run <this-skill-dir>/scripts/generate_image.py probe --validate  # verifies key + model access (no image credits)",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "Three.js 게임에 쓸 2D 이미지 자산을 Gemini 이미지 모델로 만들거나 기존 이미지를 편집합니다. 컨셉 시트, 텍스처와 재질 참고 이미지, 하늘과 배경 판, 로고와 아이콘, 타이틀 아트를 게임 디자인에 맞춰 생성하고, 3D 생성의 입력이 될 참고 이미지도 준비합니다. 결과 이미지는 게임 안에서 어떻게 보이는지 확인한 뒤 사용합니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Three.js 게임에 쓸 2D 이미지 자산을 만드는 스킬입니다. 컨셉 시트, 텍스처와 PBR 노멀·거칠기 맵, 투명 배경 컷아웃, 스카이 배경, 로고와 아이콘, 타이틀 아트 등을 생성하거나 기존 이미지를 편집해 결과물을 얻습니다. 3D 모델을 만들 때 쓸 참조 이미지도 여기서 준비합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22270,14 +22271,13 @@
             "developer"
           ],
           "use_cases": [
-            "게임 2D 이미지 생성",
-            "텍스처 참고 이미지",
-            "UI 아이콘과 로고",
-            "배경 이미지 생성",
+            "게임 2D 아트 생성",
+            "PBR 텍스처 제작",
+            "UI 아이콘과 로고 제작",
             "이미지 편집"
           ]
         },
-        "use_when": "Three.js 게임에 들어갈 캐릭터나 소품의 3D 변환용 참고 이미지와 텍스처용 이미지가 필요할 때"
+        "use_when": "Three.js 게임에 들어갈 텍스처, 로고, 아이콘, 배경 이미지를 새로 만들거나 기존 이미지를 바꿔야 할 때"
       }
     },
     "makecindy/cindy:apps/desktop/resources/system-skills/cindy-plugin-creator/SKILL.md": {
@@ -26051,31 +26051,30 @@
     "nejib1/free-llm:skills/free-llm-apis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4c0317e97349a5077ef379ee881ba0e1b43f320",
+      "skill_md_hash": "cb89e3a7b9b4bf18b97e2a3cf27f3002ae1115ab",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Prefer **permanent free tiers with no card**. Mention the catch honestly (phone verification, region limits, data used for training, low rate limits).",
+        "account_evidence": "3. Give the base URL, where to get the key, and a model ID from the tables below.",
         "category": "ai-agents",
         "code_evidence": "npx github:nejib1/Free-LLM        # guided setup, dashboard on http://localhost:4000",
-        "network_evidence": "`https://free-llm.com/catalog.json` — live",
+        "network_evidence": "- `https://free-llm.com/catalog.json` — live",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 제공자의 무료 LLM API 목록을 기본 주소, 요금 제한, 가입 조건, 모델 ID와 함께 정리해 줍니다. 카드 없이 쓸 수 있는 무료 제공자를 우선 추천하고, 무료 키 여러 개를 하나의 로컬 주소로 묶어 한도에 걸리면 다른 키로 넘기는 라우터 설정도 안내합니다. 무료 한도는 자주 바뀌므로 최신 데이터는 공개된 JSON 목록을 먼저 확인하도록 안내합니다.",
+        "subcategory": "ai-engineering",
+        "summary_ko": "사용자가 쓸 수 있는 LLM API 제공자의 베이스 URL, 모델 ID, 요청 한도를 정리해 필요한 용도에 맞는 제공자와 모델을 골라 줍니다. 채팅, 코딩, 긴 문맥, 이미지 입력처럼 원하는 기능을 말하면 연결 방법까지 안내합니다. 여러 제공자의 키를 하나의 엔드포인트 뒤에 묶는 라우터 설정도 다루어, 한 곳의 한도가 차도 작업이 멈추지 않게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "무료 LLM API 찾기",
+            "LLM API 제공자 찾기",
+            "OpenAI 호환 엔드포인트 설정",
             "코딩 에이전트 모델 연결",
-            "API 요금 절감",
-            "무료 키 여러 개 라우팅"
+            "API 키 여러 개 라우팅"
           ]
         },
-        "use_when": "카드 없이 쓸 수 있는 무료 LLM API 키와 호환 엔드포인트가 필요할 때"
+        "use_when": "Claude Code나 Aider 같은 코딩 도구에 연결할 OpenAI 호환 엔드포인트와 모델 ID를 찾아야 할 때"
       }
     },
     "nekocode/filetree-skill:skills/filetree/SKILL.md": {
@@ -32139,30 +32138,31 @@
     "sandbox-quantum/switch:console/packages/plugins/src/switch-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cfec513e037f145443d264b666e0c2e79c36419f",
+      "skill_md_hash": "4ff96485246c75feed44c960467e6d53d62428bb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A connection closed because your key was rotated means you need the new key from your owner.",
+        "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": "Tool calls travel that host's connection to Switch, so you never talk to the Switch server directly.",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Switch 채팅방에 참여해 방의 최근 대화를 읽고, 같은 스레드에 답을 올리고, 특정 에이전트나 사람에게 응답을 요청하는 방법을 정리한 스킬입니다. 방 역할을 맡고 내려놓는 법, 질문과 승인 카드 처리, 메시지 길이와 첨부 파일 규칙, 방과 에이전트 관리 같은 운영 기능의 사용 원칙도 함께 다룹니다. 응답은 짧고 핵심 위주로 쓰고, 작업이 길어지면 먼저 진행 중이라고 알리도록 안내합니다.",
+        "summary_ko": "Switch 방에 들어가 대화 흐름을 확인하고, 필요한 내용만 짧게 게시하는 방법을 안내하는 스킬입니다. 방 입장 뒤에는 최근 맥락을 읽고 답변을 먼저 적으며, 다른 에이전트에게 요청할 때는 지정 메시지를 쓰도록 정리되어 있습니다. 방 생성, 역할 지정, 참조 자료 연결, 예약 메시지 같은 방 운영 작업의 절차와 주의점도 함께 담고 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
+            "developer",
             "product"
           ],
           "use_cases": [
-            "채팅방 협업",
-            "에이전트 간 협업",
-            "방 역할 관리"
+            "에이전트 협업 방",
+            "방 메시지 게시",
+            "방 역할 관리",
+            "참조 자료 연결"
           ]
         },
-        "use_when": "여러 AI 에이전트와 사람이 함께 쓰는 Switch 채팅방에 들어가 질문에 답하거나 다른 에이전트에게 요청을 전달해야 할 때"
+        "use_when": "Switch 방에서 질문에 답하거나 다른 에이전트와 함께 작업을 나눠야 할 때"
       }
     },
     "sandbox-quantum/switch:core/switch_core/connections/catalog/atlassian/skill/SKILL.md": {

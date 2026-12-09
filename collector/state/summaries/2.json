@@ -1382,31 +1382,30 @@
     "agentsecops/secopsagentkit:skills/appsec/dast-ffuf/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "86135128ac8e74830d1f80069dc84c9a6952ccc1",
+      "skill_md_hash": "8d21ad4ed0d28af17d2d0d77fd2c72a916eea188",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "ffuf -u https://target.com/FUZZ \\",
-        "network_evidence": "ffuf -u https://target.com/FUZZ \\",
+        "code_evidence": "ffuf -u https://example.com/FUZZ -w /usr/share/wordlists/dirb/common.txt",
+        "network_evidence": "go install github.com/ffuf/ffuf/v2@latest",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "웹 애플리케이션에서 숨겨진 디렉터리, 파일, 엔드포인트, 가상 호스트를 찾고 GET·POST 파라미터에 값을 넣어 반응을 비교하는 ffuf 사용 절차를 안내합니다. 응답 크기나 상태 코드로 노이즈를 걸러내는 방법과 클러스터밤, 피치포크, 스나이퍼 모드의 차이를 함께 설명합니다. 백업 파일과 민감 파일 노출을 점검하거나 로그인 폼을 시험할 때 참고할 수 있습니다.",
+        "summary_ko": "웹 애플리케이션에서 숨겨진 디렉터리와 파일, GET·POST 매개변수, 가상 호스트를 대량으로 찾아 노출된 자원을 확인하는 방법을 안내합니다. 응답의 상태 코드, 크기, 단어 수로 결과를 걸러 오탐을 줄이고, 여러 입력 목록을 조합하는 모드와 재귀 탐색을 다룹니다. 로그인 엔드포인트에 사용자명과 비밀번호 조합을 시험하는 절차와 백업 파일 탐색 예시도 포함합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
             "웹 디렉터리 탐색",
             "파라미터 퍼징",
             "가상 호스트 탐색",
-            "백업 파일 점검"
+            "인증 엔드포인트 점검"
           ]
         },
-        "use_when": "웹 서비스에서 노출된 관리자 경로나 백업 파일을 찾아 보안 점검 보고서에 정리해야 할 때"
+        "use_when": "허가받은 웹 서비스에서 숨겨진 디렉터리나 백업 파일이 노출되어 있는지 확인해야 할 때"
       }
     },
     "agentsope/skillalchemy:skills/agentsop-code-execution-decision/SKILL.md": {
@@ -7463,6 +7462,34 @@
         "use_when": "신제품이나 브랜드의 AI 검색 노출을 높이려고 플랫폼별 언급 현황을 진단해야 할 때"
       }
     },
+    "byttrade-org/bytx-skills:crypto-broker/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ba4b0d232ac91a46c8d41af0b7c763a466e81c32",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Demo needs `BYTX_API_KEY`, `BYTX_SECRET` (and `BYTX_PASSWORD` for OKX/KuCoin/Bitget; for Hyperliquid",
+        "category": "finance",
+        "code_evidence": "bytx-trader execute 1            # ticket + one-time token, sends nothing",
+        "network_evidence": "Demo needs `BYTX_API_KEY`, `BYTX_SECRET` (and `BYTX_PASSWORD` for OKX/KuCoin/Bitget; for Hyperliquid",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "investing",
+        "summary_ko": "사용자가 직접 확인한 뒤에만 주문이 나가도록 거래 티켓을 보여 주고 승인 토큰을 받아 주문을 실행하는 스킬입니다. 기본은 모의 거래이며, 체결 결과를 기록하고 포지션 청산과 미확인 주문의 상태 대조도 처리합니다. 실제 주문은 이 팩이 직접 보내지 않고 호스팅된 BYTtrade MCP를 거칩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "암호화폐 주문 실행",
+            "포지션 청산",
+            "주문 상태 대조"
+          ]
+        },
+        "use_when": "리스크 점검을 통과한 거래 티켓을 실제로 주문하거나 열린 포지션을 정리해야 할 때"
+      }
+    },
     "caliber-ai-org/ai-setup:.agents/skills/setup-caliber/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8080,29 +8107,30 @@
     "charleswiltgen/axiom:axiom-codex/skills/axiom-analyze-crash/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3e83b247fd94d9f82f44a151a414615c4b9e5e6f",
+      "skill_md_hash": "13790686688dd79e8fdb2325945bb490b7af21a5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "command -v xcsym",
+        "code_evidence": "xcsym crash <file> --format=standard",
         "network_evidence": "**Understand the crash before writing any fix.** Running `xcsym crash` takes seconds and gives you every field you need. Do not hand-parse `.ips` JSON unless neither xcsym nor the `axiom_xcsym_crash` ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "iOS와 macOS 충돌 로그(.ips, MetricKit JSON, 텍스트 crash, xcrashpoint 번들)를 분석해, 충돌 유형과 발생 지점을 정리하고 먼저 확인할 항목을 알려 줍니다. 심볼 복원과 dSYM 문제도 함께 점검하며, 충돌이 아닌 행(hang)이나 여러 건이 묶인 이슈는 다른 경로로 안내합니다. 보고서는 원인 가설과 수정 단계 순서로 구성됩니다.",
+        "summary_ko": "iOS와 macOS 충돌 로그를 분석해 충돌 유형과 원인 후보를 정리하고, 다음에 확인할 항목을 단계별로 알려 줍니다. .ips, MetricKit JSON, 텍스트 크래시 로그, 붙여넣은 내용을 다루며, 심볼 복원이 안 될 때는 dSYM을 찾는 방법을 안내합니다. 여러 건이 묶인 크래시 목록이나 행(hang) 리포트는 다른 경로로 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "충돌 로그 분석",
-            "dSYM 점검",
-            "iOS 크래시 디버깅"
+            "크래시 로그 분석",
+            "iOS 충돌 원인 찾기",
+            "dSYM 심볼 복원",
+            "크래시 분류"
           ]
         },
-        "use_when": "앱이 TestFlight나 실기기에서 멈춘 충돌 로그를 받아 원인과 수정 방향을 알아야 할 때"
+        "use_when": "앱이 죽었다는 .ips 파일이나 TestFlight 크래시 로그를 받아 원인을 알고 싶을 때"
       }
     },
     "charlieviettq/awesome-agent-skill:.claude/skills/algo-ad-ctr/SKILL.md": {
@@ -10118,7 +10146,7 @@
     "czlonkowski/n8n-skills:skills/n8n-code-python/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "868309b43f644cd78a61d3977f4bb8859dc605c4",
+      "skill_md_hash": "a44675ef4017838650ff0433a34927f195efd70b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -10128,7 +10156,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "n8n Code 노드에서 파이썬으로 데이터를 가공할 때 필요한 규칙을 정리한 가이드입니다. 모든 항목 한 번 실행과 항목별 실행 두 모드의 입출력 형태, 사용할 수 없는 변수와 제한된 내장 함수, 기본으로 막혀 있는 import, 반환 형식과 오류 처리 방식을 알려 줍니다. 구 Pyodide 코드를 새 파이썬 노드로 옮길 때 바꿔야 할 부분도 대조표로 제시합니다. 실제 테스트 실행으로 결과를 확인하는 점검표를 함께 제공합니다.",
+        "summary_ko": "n8n Code 노드에서 Python으로 데이터를 가공하는 방법을 정리한 스킬입니다. 기본 제공되는 _items나 _item 변수로 항목을 필터링하고 변환하는 코드를 작성하며, 이전 Pyodide 방식 코드를 최신 방식으로 옮기는 절차도 다룹니다. 외부 모듈 import가 기본 차단되는 제약, 샌드박스에서 막히는 기능, 반환 형식과 오류 처리 방식을 함께 안내합니다. 실행 전 한 번의 테스트 실행으로 출력을 확인하는 점검 목록도 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -10137,12 +10165,12 @@
           ],
           "use_cases": [
             "n8n 워크플로 자동화",
-            "Code 노드 파이썬 작성",
-            "레거시 코드 마이그레이션",
-            "Code 노드 오류 해결"
+            "Python 데이터 변환",
+            "Code 노드 오류 수정",
+            "레거시 코드 마이그레이션"
           ]
         },
-        "use_when": "기존 Pyodide 파이썬 코드를 n8n 2.x의 Code 노드로 옮기다가 NameError나 Security violations 오류가 날 때"
+        "use_when": "기존 Python Code 노드가 NameError나 Security violations 오류로 멈추어 n8n 2.x 방식에 맞게 고쳐야 할 때"
       }
     },
     "daftai2026/daftai-skills:skills/daftai-extracting-video-subtitles/SKILL.md": {
@@ -11250,31 +11278,31 @@
     "denissergeevitch/ex-ussr-kinship-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2c3d7731dcf49728dcc61cd1891de71cf96327b1",
+      "skill_md_hash": "fd01e9e875e6224a19e6bceaba628a648f3208f9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 \"/path/to/installed-skill/scripts/hash_artifact.py\" \"/path/to/file\"",
-        "network_evidence": "Use web search, catalogues/APIs and the browser as the source permits.",
+        "code_evidence": "python3 \"/path/to/installed-skill/scripts/audit_evidence.py\" --case-dir \"/path/to/case\"",
+        "network_evidence": "- Use web search, catalogues/APIs and the browser as the source permits.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "구소련, 소련, 러시아 제국 지역의 가족사를 조사하고 친척 관계 주장을 검증합니다. 교회 기록, 민적, 군 기록, 이주와 강제이주 기록 등을 바탕으로 동명이인을 구분하고 근거 사슬을 세워, 증거 강도에 따라 결론을 정리합니다. 기존 가계도는 단서로 읽고, 요청하면 출처가 달린 GEDCOM 파일을 만듭니다.",
+        "summary_ko": "구소련 지역과 러시아 제국의 교구 기록, 민적, 군 기록, 이주와 강제이주 기록을 찾아 가계 관계 주장을 검증하는 도구입니다. 동명이인을 구별하고 출처별 근거 사슬을 세운 뒤, 각 결론이 얼마나 뒷받침되는지 등급과 함께 정리해 보고합니다. 기존 가계도는 참고 자료로 읽고, 요청하면 출처가 달린 GEDCOM 파일을 만듭니다. 독립적인 확인 없이 혈연을 단정하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher",
-            "general"
+            "general",
+            "researcher"
           ],
           "use_cases": [
-            "가족사 조사",
-            "친척 관계 검증",
-            "족보 작성",
+            "가계 조사",
+            "교구 기록 검색",
+            "친족 관계 검증",
             "GEDCOM 내보내기"
           ]
         },
-        "use_when": "구소련이나 러시아 제국 지역 조상의 기록을 찾아 친척 관계를 확인하고 싶을 때"
+        "use_when": "러시아나 옛 소련 지역 출신 조상의 기록을 찾아 친족 관계가 실제 문서로 뒷받침되는지 확인해야 할 때"
       }
     },
     "denysdovhan/home-assistant-developer:skills/home-assistant-card/SKILL.md": {
@@ -13877,29 +13905,30 @@
     "erkamyaman/rust-anything:directory/skills/rust-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d3d982dce1ffa53bee8656783c85d1ab5f51f0b",
+      "skill_md_hash": "0be0d39cc66ab508bf038c6405cbcd397812976e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby bench.rb,",
+        "code_evidence": "rust-anything gate <crate>",
         "network_evidence": "installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Python, TypeScript, Go 등 여러 언어로 된 함수 하나나 앱 전체를 Rust로 옮기는 과정을 단계별로 안내합니다. 먼저 느린 부분을 찾고, 원래 코드의 동작을 테스트 케이스로 기록한 뒤, 결과가 같은 Rust 포트를 한 단위씩 완성합니다. 게이트 검사를 통과한 단위를 차례로 원래 앱에 연결하며, 새 명령줄 도구를 스펙부터 세워 Rust로 만드는 방법도 다룹니다.",
+        "summary_ko": "rust-anything 도구로 TypeScript, Python, Go 등 여러 언어의 함수 하나나 앱 전체를 Rust로 옮기는 과정을 단계별로 안내합니다. 원래 코드의 동작을 기록해 두고, 옮긴 Rust 코드가 같은 결과를 내는지 비교한 뒤 성능을 측정해 교체 여부를 판단할 수 있게 합니다. 느린 핫 함수만 골라 빠르게 바꾸는 방법과 새 명령줄 도구를 Rust로 처음부터 만드는 방법도 담겨 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "언어 간 이식",
-            "Rust 성능 개선",
-            "CLI 도구 개발"
+            "코드 Rust 이전",
+            "성능 개선",
+            "언어 간 마이그레이션",
+            "명령줄 도구 개발"
           ]
         },
-        "use_when": "Python이나 TypeScript로 짠 느린 함수를 Rust로 옮겨 빠르게 만들거나 기존 앱 전체를 Rust로 다시 써야 할 때"
+        "use_when": "기존 Python이나 TypeScript 코드의 느린 함수를 Rust로 바꿔 속도를 높이거나, 앱 전체를 Rust로 옮기려 할 때"
       }
     },
     "erp-mafia/accounted-skills:.claude/skills/swedish-daily-bookkeeping/SKILL.md": {
@@ -41509,17 +41538,17 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b3d501fb4c560b35069c03a58e6b5c19e82e09ff",
+      "skill_md_hash": "f11b2ad621f832d0df3ff4e590107edfe6f13cfb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "pip install xberg",
-        "network_evidence": "npm install @xberg-io/xberg",
+        "network_evidence": "> If the `xberg` MCP server is registered in this session, prefer its tools over shelling out to the CLI — they expose the same extraction surface with structured arguments and results.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 학술 자료 등 여러 형식의 문서에서 본문 텍스트, 표, 메타데이터, 이미지를 뽑아내는 방법을 안내합니다. Python, Node.js, Rust, CLI에서 이 라이브러리를 호출하는 코드를 작성할 때 설치, 단일 및 일괄 추출, OCR과 청킹 같은 설정, 오류 처리를 함께 다룹니다.",
+        "summary_ko": "PDF, Word, 엑셀, 이미지, HTML, 이메일, 압축 파일 등 여러 형식의 문서에서 본문 텍스트, 표, 메타데이터, 이미지를 뽑아내는 Xberg 라이브러리를 Python, Node.js, Rust, CLI 코드에서 쓰는 방법을 안내합니다. 설치부터 단일 문서와 여러 문서의 일괄 추출, OCR과 청킹 같은 설정, 오류 처리까지 다룹니다. 스캔 문서는 OCR로 글자를 읽고, 결과는 마크다운이나 JSON 같은 형식으로 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41528,12 +41557,12 @@
           ],
           "use_cases": [
             "문서 텍스트 추출",
-            "표 추출",
-            "OCR 설정",
-            "일괄 문서 처리"
+            "표 데이터 추출",
+            "OCR 처리",
+            "일괄 문서 변환"
           ]
         },
-        "use_when": "여러 형식의 문서에서 텍스트와 표를 꺼내 Python이나 Node.js 코드로 처리해야 할 때"
+        "use_when": "여러 형식의 문서에서 텍스트와 표를 뽑아 코드로 자동 처리하는 기능을 만들어야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {
