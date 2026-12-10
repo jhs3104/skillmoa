@@ -1440,31 +1440,30 @@
     "agnogad/ohmyrust:skills/ohmyrust/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "10a7c8b26371a8532caaed73a94cd7037151d0ca",
+      "skill_md_hash": "539641a2274b19d8a3c34e55120e96b44701924c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "ohmyrust mcp install         # or: ohmyrust install --mcp",
+        "code_evidence": "ohmyrust audit --cwd <root> [--changed] [--strict] [--format sarif\\|github] [--min-score N] [--rule R1,R2] [--exclude d1,d2] [--list-rules] --json",
         "network_evidence": "## MCP-First Execution & Commands",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "ohmyrust는 Rust 프로젝트를 새로 만들거나 기존 저장소에 엄격한 린트 기준과 점검 체계를 맞춰 주는 스킬입니다. 빌드 캐시와 린트 설정의 충돌을 찾아 정리하고, 안티패턴 규칙으로 코드를 검사합니다. 포맷, 린트, 테스트 결과를 묶은 검증 기록을 남기며, Rust로 옮길 비Rust 코드베이스도 분석합니다.",
+        "summary_ko": "Rust 프로젝트를 새로 만들거나 기존 저장소에 맞추는 과정을 에이전트가 단계별로 진행하도록 돕습니다. 환경과 빌드 캐시 충돌을 점검하고, 정적 검사로 코드 문제를 찾아 원인과 수정안을 정리합니다. 마지막에는 검사 결과를 기록한 검증 보고서를 남겨 완료 여부를 확인하게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Rust 프로젝트 생성",
-            "Rust 코드 점검",
+            "Rust 프로젝트 초기화",
+            "코드 품질 점검",
             "빌드 캐시 정리",
-            "검증 게이트 설정",
-            "Rust 포팅"
+            "검증 보고서 작성"
           ]
         },
-        "use_when": "기존 Rust 저장소의 빌드 속도, 린트 기준, 완료 전 검증 절차를 한꺼번에 정비해야 할 때"
+        "use_when": "기존 Rust 저장소의 빌드 설정과 코드 품질을 정리하고 완료 전에 검증 보고서를 남겨야 할 때"
       }
     },
     "agodianel/esp32-claude-workbench:skills/esp32-build-fix/SKILL.md": {
@@ -1582,36 +1581,6 @@
           ]
         },
         "use_when": "강의나 발표 영상을 시점별 근거가 붙은 요약 보고서로 정리해야 할 때"
-      }
-    },
-    "ahacker-1/cre-agent-skills:claude-code-plugins/cre-closing/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "067b98ee5c5e207f8bb2e5ddf172109092135d9a",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "documents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "office",
-        "summary_ko": "다세대 주택 인수 거래의 클로징 과정을 관리하는 스위트입니다. 클로징 체크리스트를 정리하고 선행 조건 진행 상황을 추적하며, 준비 상태 점수와 우선순위별 미결 항목을 제시합니다. 정산서와 자금 흐름 메모 작성을 돕는 스킬도 함께 담고 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "product",
-            "general"
-          ],
-          "use_cases": [
-            "부동산 클로징 관리",
-            "클로징 체크리스트",
-            "자금 흐름 정리",
-            "정산서 작성"
-          ]
-        },
-        "use_when": "다세대 매입 건의 클로징 일정이 다가와 항목별 진행 상황과 미결 사항을 한눈에 점검해야 할 때"
       }
     },
     "ahang1598/doubao-workbuddy-qwenwork-skills:chatgpt/skills/skill-creator/SKILL.md": {
@@ -4875,30 +4844,31 @@
     "auth0/agent-skills:plugins/auth0/skills/auth0/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fdae95b693ab45e5ce8496697b39e4ac3e1451db",
+      "skill_md_hash": "bb3bc79015fb9d699e5f73b4cda67c42ad7fe351",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Auth0 테넌트 설정 작업에는 사용자의 Auth0 계정이 필요합니다.",
+        "account_evidence": "Requires an Auth0 tenant and CLI login to use the audit and configuration features",
         "category": "development",
-        "code_evidence": "Read: references/framework-{framework}/index.md",
-        "network_evidence": "Read: references/tooling-{tooling}/index.md",
+        "code_evidence": "Run the audit command: npx auth0-audit",
+        "network_evidence": "Fetch the tenant configuration from the Auth0 Management API",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Auth0 인증을 앱에 붙이거나 고치는 과정을 안내합니다. 프레임워크와 도구를 감지한 뒤 로그인, MFA, 패스키, 조직 관리, 테넌트 감사 등 요청에 맞는 참고 문서를 골라 단계별 설정을 돕습니다. 요청에 따라 Auth0 CLI나 MCP, Terraform으로 테넌트 설정도 다룹니다.",
+        "summary_ko": "Auth0 테넌트와 앱의 인증 설정을 다루는 스킬입니다. 로그인과 회원가입, 세션과 토큰, 경로 및 API 보호, MFA, 패스키, 조직 단위 로그인, 로그인 화면 브랜딩 등 여러 기능의 구현 절차를 프레임워크에 맞춰 안내합니다. 테넌트 보안과 요금제 적합성을 점검하고 발견된 항목을 사용자 확인 후 고치는 감사 기능도 포함합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Auth0 로그인 연동",
-            "API 인증 보호",
-            "인증 오류 디버깅",
-            "테넌트 설정 감사"
+            "로그인 구현",
+            "API 인증",
+            "Auth0 테넌트 점검",
+            "MFA 설정",
+            "패스키 로그인"
           ]
         },
-        "use_when": "웹이나 모바일 앱에 Auth0 로그인과 API 보호 기능을 추가하거나 인증 오류를 고쳐야 할 때"
+        "use_when": "웹 앱에 로그인과 회원가입을 붙이거나 API 호출을 인증으로 보호해야 할 때"
       }
     },
     "av/skills:bugbash/SKILL.md": {
@@ -9355,7 +9325,7 @@
     "danjdewhurst/story-skills:skills/chapter-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4311bb2a7ec2ed283741397fab1d6b92f6e7a7c6",
+      "skill_md_hash": "51f8f132d52a05128f0c3f34a0efe2c2eef1b30f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -9365,19 +9335,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "소설 프로젝트의 설정과 앞 장면 요약을 바탕으로 장면별 개요를 먼저 만들고, 승인받은 뒤 본문을 써서 장을 완성합니다. 장면마다 날짜, 시점, 인물 상태와 지식 변화, 복선과 떡밥의 심기와 회수를 기록해 이후 연속성을 유지하도록 돕습니다. 장을 저장한 뒤에는 연속성 점검과 단어 수 집계를 함께 실행합니다.",
+        "summary_ko": "연재 소설의 다음 장을 쓰는 스킬입니다. 먼저 인물 시점과 장면별 목표를 담은 개요를 만들어 승인을 받고, 그 개요에 맞춰 본문을 씁니다. 완성한 뒤에는 장면의 날짜와 인물의 상태, 복선과 질문을 해당 기록에 반영해 이후 장과 앞뒤가 어긋나지 않도록 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "소설 집필",
-            "장 개요 작성",
-            "연속성 기록"
+            "소설 장 쓰기",
+            "장면 개요 작성",
+            "연재 원고 초안"
           ]
         },
-        "use_when": "연재 중인 소설의 다음 장을 개요부터 짜고 본문을 써야 할 때"
+        "use_when": "연재 중인 소설에서 다음 장을 개요부터 짜고 본문까지 써야 할 때"
       }
     },
     "danjdewhurst/story-skills:skills/character-management/SKILL.md": {
@@ -11740,7 +11710,7 @@
     "emilkowalski/skills:skills/animation-performance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c7dd441dde8d597c877e851ed9f9601249351591",
+      "skill_md_hash": "b0cc1921f971868945534cf2296e6d3cbb29fdcb",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -11750,7 +11720,36 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "웹 애니메이션이 끊기거나 프레임이 떨어질 때 원인을 찾아 주는 진단 도구입니다. 어떤 속성을 애니메이션하는지, 메인 스레드가 바쁠 때 움직임이 밀리는지, React 상태 갱신이 프레임마다 일어나는지 순서대로 점검하고, 각 문제에 대한 수정안을 전후 코드와 함께 정리합니다. 이징이나 지속 시간은 다루지 않습니다.",
+        "summary_ko": "웹 애니메이션이 끊기거나 프레임을 놓칠 때 원인을 짚어 줍니다. 어떤 속성을 애니메이션하는지, 메인 스레드가 바쁜 상황인지, React 상태 갱신이 매 프레임 일어나는지를 차례로 확인합니다. transform과 opacity 중심으로 바꿀 속성을 제안하고, 수정 전후 코드와 실기기 녹화로 확인할 방법을 정리합니다. 이징이나 지속 시간은 다루지 않고 성능 문제에 집중합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "애니메이션 끊김 원인 진단",
+            "CSS 애니메이션 속성 선택",
+            "React 애니메이션 최적화",
+            "will-change 적용 판단"
+          ]
+        },
+        "use_when": "웹 화면의 애니메이션이 끊기거나 프레임이 빠져서 원인을 찾고 어떤 속성을 써야 할지 정해야 할 때"
+      }
+    },
+    "emilkowalski/skills:skills/apple-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c3340ffca67aecb2bfa681c4caf9bf71bd59c746",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "웹 화면에서 Apple 스타일의 자연스러운 움직임을 구현하는 방법을 정리한 스킬입니다. 손가락을 따라가는 드래그와 스와이프, 도중에 방향을 바꿀 수 있는 스프링 애니메이션, 놓을 때의 속도를 이어받는 전환을 다룹니다. 반투명 표면과 깊이감, 글자 크기에 맞춘 자간과 행간, 모션 감소 설정까지 함께 검토할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11758,42 +11757,13 @@
             "designer"
           ],
           "use_cases": [
-            "애니메이션 성능 개선",
-            "프레임 드롭 진단",
-            "CSS 트랜지션 최적화"
+            "웹 애니메이션",
+            "제스처 UI",
+            "드래그 인터랙션",
+            "모션 접근성"
           ]
         },
-        "use_when": "애니메이션이 버벅이거나 끊겨서 어떤 속성을 옮겨야 하는지 확인해야 할 때"
-      }
-    },
-    "emilkowalski/skills:skills/apple-design/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "97ec82d4ef630ff7f6f2fd283dc04702a63fcea4",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "el.setPointerCapture(e.pointerId);",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "ui-ux",
-        "summary_ko": "드래그, 스와이프, 시트, 스프링 애니메이션을 Apple 스타일로 웹에 구현하거나 검토할 때 쓰는 지침입니다. 손가락을 따라가는 1:1 추적, release 속도 이어받기, 흐름을 따라 멈추는 모멘텀 투영, 중간에 방향을 바꿀 수 있는 중단 가능한 전환을 다룹니다. 반투명 재질, 크기별 타이포그래피, 감소된 모션 대응도 함께 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "스프링 애니메이션",
-            "제스처 인터랙션",
-            "모션 설계",
-            "감소된 모션 대응"
-          ]
-        },
-        "use_when": "웹 화면에서 드래그나 스와이프로 조작되는 시트와 서랍 같은 UI를 자연스럽게 움직이게 만들어야 할 때"
+        "use_when": "드래그나 스와이프로 조작하는 웹 화면에 자연스러운 스프링 애니메이션을 넣어야 할 때"
       }
     },
     "encod3d-sec/torch:skills/burp/hunt-burp/SKILL.md": {
@@ -12407,35 +12377,6 @@
           ]
         },
         "use_when": "Contexere를 설치한 뒤 셸 출력이 짧아진 이유를 확인하거나 [CONTEXERE: ...] 표시를 받았을 때"
-      }
-    },
-    "fastagent-sh/fastagent:examples/deep-research-agent/skills/synthesis-report/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b4f2523d1d0cc044583c3d72e89b05144fa878dc",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "research",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "web-research",
-        "summary_ko": "여러 출처에서 모은 기술 조사 결과를 경요약, 릴리스 현황 표, 커뮤니티 반응, 미해결 질문과 위험 순서로 정리해 출처가 달린 간결한 보고서로 만들어 줍니다. 요약은 세 개 이하의 항목으로 무엇이 바뀌었고 왜 중요한지를 짚고, 릴리스 표에는 프로젝트, 버전, 날짜, 핵심 변경점, 링크가 들어갑니다. fastagent 딥 리서치 예제의 일부로 보입니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher",
-            "developer"
-          ],
-          "use_cases": [
-            "기술 동향 보고서",
-            "릴리스 현황 정리",
-            "커뮤니티 반응 요약"
-          ]
-        },
-        "use_when": "여러 웹 출처에서 모은 기술 동향 자료를 팀에 공유할 수 있도록 근거 링크가 붙은 한 장짜리 보고서로 정리해야 할 때"
       }
     },
     "fastxyz/skill-optimizer:examples/workbench/pdf/references/pdf-skill/SKILL.md": {
@@ -14817,65 +14758,6 @@
         "use_when": "패치 전후의 JAR이나 DLL 파일을 받아 어떤 보안 취약점이 고쳐졌는지 알아내야 할 때"
       }
     },
-    "hainrixz/claude-ads:ads/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "3c5ec102b02ba0168ac726099929dac34cdd2a8a",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Full audits of connected platforms require the user's Meta, Google, or TikTok ad account access.",
-        "category": "marketing",
-        "code_evidence": "python3 scripts/profile.py get",
-        "network_evidence": "MCP and API connections to Meta, Google, and TikTok ad accounts are used to collect account data.",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "advertising",
-        "summary_ko": "Meta, Google, TikTok 광고 계정을 점검하고 개선점을 찾아 주는 스킬입니다. 플랫폼별 체크 항목으로 점수를 매기고, 업종 기준과 예산에 맞춰 우선순위가 높은 개선 항목을 정리합니다. 전체 점검 결과는 플랫폼별 점수와 함께 통합 건강 점수로 보여 줍니다. 처음 사용할 때는 설정 마법사로 맥락을 저장해 두고, 이후 명령에서 같은 내용을 다시 묻지 않도록 합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "marketer",
-            "product"
-          ],
-          "use_cases": [
-            "광고 계정 점검",
-            "플랫폼별 광고 최적화",
-            "광고 개선 우선순위"
-          ]
-        },
-        "use_when": "Meta, Google, TikTok 광고 성과가 떨어져 계정을 점검하고 바로 고칠 항목의 우선순위를 정해야 할 때"
-      }
-    },
-    "hainrixz/editor-pro-max:.agents/skills/explainer-video-guide/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "81a02fe398fd78dc4eca748e3ce12f407666e80c",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Requires inference.sh CLI (`infsh`). [Install instructions]",
-        "category": "documents",
-        "code_evidence": "infsh app run google/veo-3-1-fast --input '{",
-        "network_evidence": "infsh app run google/veo-3-1-fast --input '{",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "제품 소개나 사용법을 설명하는 영상을 대본, 내레이션, 장면, 편집 순서로 나누어 계획하는 안내서입니다. PAS, BAB 같은 대본 구조와 말하는 속도, 장면 길이, 배경 음악 볼륨 기준을 제시하고, 장면 생성부터 음성 합성, 영상 병합, 자막 추가까지 제작 순서를 보여 줍니다. 영상 길이와 플랫폼에 맞는 형식도 고를 수 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "marketer",
-            "product"
-          ],
-          "use_cases": [
-            "설명 영상 제작",
-            "제품 데모 영상",
-            "영상 대본 작성",
-            "내레이션 제작"
-          ]
-        },
-        "use_when": "제품 데모나 기능 설명 영상을 대본부터 최종 편집까지 단계별로 만들어야 할 때"
-      }
-    },
     "hamelsmu/evals-skills:skills/write-judge-prompt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -15956,6 +15838,36 @@
           ]
         },
         "use_when": "렌더링 화면에서 풀이 어둡게 나오거나 원경이 탁해 보이는데 어느 층을 고쳐야 할지 모를 때"
+      }
+    },
+    "hudagraph/app-quality:skills/app-quality-standard/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "20a2acfd13667876222b35dbdd06a20f126c981b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "code-quality",
+        "summary_ko": "AI 에이전트가 웹·모바일 앱을 만들거나 고칠 때 UI 접근성, 데이터베이스 설계, 성능 지표, 보안 규칙, 출시 전 점검 기준을 지키도록 돕는 기준서입니다. 새 기능을 설계할 때는 구조와 보안 위험을 먼저 짚고, 기준에 어긋나는 요청에는 안전한 대안을 제시합니다. 작업이 끝나면 품질 체크리스트 요약을 주고, 배포 전 전체 점검은 별도 체크리스트로 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "코드 리뷰",
+            "보안 점검",
+            "UI 접근성 점검",
+            "출시 전 점검"
+          ]
+        },
+        "use_when": "웹이나 모바일 앱을 프로덕션에 배포하기 전에 보안, 성능, 접근성을 한꺼번에 점검해야 할 때"
       }
     },
     "huggingface/pwc-cli:standalone_cli/SKILL.md": {
@@ -19185,7 +19097,7 @@
     "kinprove/genealogy-research-recipes:skills/genealogy-research-recipes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d39a292cb730ba868f6f3777d4a60d02995e70e7",
+      "skill_md_hash": "986f1987601fa834b03460a8e7311cb9f4ea1370",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -19194,22 +19106,22 @@
         "network_evidence": "authorship does not require a Kinprove account, connector or scoring engine.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "web-research",
-        "summary_ko": "DNA 매치와 역사 기록을 함께 검토해 조상의 신원, 부모 관계, 출신지를 추적하는 방법을 안내합니다. 기록끼리 충돌할 때 각 증거가 무엇을 말하고 무엇은 말하지 못하는지 따지며, 검색 결과와 아직 확인하지 못한 자료를 구분해 연구 로그와 다음 조사 항목으로 정리하도록 돕습니다. 질문에 맞는 기록 사이트나 아카이브 절차도 골라 줍니다.",
+        "subcategory": "academic",
+        "summary_ko": "DNA 일치 결과와 역사 기록을 함께 놓고 조상의 신원, 부모 관계, 출신지를 추적하는 연구 절차를 안내합니다. 기록 충돌이나 DNA 결과가 서로 맞지 않을 때 어떤 증거가 무엇을 말해 주는지 따져 보고, 기록 보관소와 검색 사이트, 가계도 플랫폼별 작업 순서를 제시합니다. 연구 질문, 검색 기록, 다음 할 일을 정리해 중간에 끊겨도 다시 이어 갈 수 있게 돕습니다. 살아 있는 사람의 정보와 데이터 전송은 개인정보 확인을 거쳐 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
-            "족보 조사",
+            "족보 연구",
             "DNA 매치 분석",
-            "기록 대조",
-            "출처 인용",
-            "조사 로그 작성"
+            "역사 기록 검색",
+            "출신지 추적"
           ]
         },
-        "use_when": "조상의 부모나 출신지를 DNA 매치와 옛 교회 기록, 인구조사 자료로 확인하고 서로 맞지 않는 기록을 대조해야 할 때"
+        "use_when": "조상의 부모나 출신지가 기록과 DNA 결과에서 서로 맞지 않아 어떤 증거를 믿어야 할지 정해야 할 때"
       }
     },
     "kishormorol/cli-faq-shortcuts:SKILL.md": {
@@ -24876,30 +24788,29 @@
     "nahumlitvin/prismantis:antigravity/skills/prismantis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c5b1648209f721eeeb50742915ea7307ff87ab0c",
+      "skill_md_hash": "3aefda00a796ce2c32135e71eec6d244fd0d6f9f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "development",
         "code_evidence": "Tool calls draw as one line, dimmed on the right by default, and the file each one read or edited opens on click in a terminal that draws hyperlinks. Set `toolStyle` in `/config` to `chat`, `tree-dim`",
         "network_evidence": "Tool calls draw as one line, dimmed on the right by default, and the file each one read or edited opens on click in a terminal that draws hyperlinks. Set `toolStyle` in `/config` to `chat`, `tree-dim`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "prismantis는 Claude Code 답변을 색이 입혀진 마크다운으로 보여 주는 플러그인의 데모 화면입니다. 굵은 글씨, 링크, 표, 코드 블록, 다이어그램, 파일 경로가 어떻게 그려지는지 한 화면에서 확인할 수 있고, 명령 목록과 테마 종류도 함께 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "prismantis는 Claude Code 응답을 색이 있는 마크다운으로 보여 주는 도구이며, 이 스킬은 그 데모 화면을 띄웁니다. 굵은 글씨, 링크, 상태 색이 들어간 표, 코드 블록, 차트, 다이어그램이 실제로 어떻게 그려지는지 한 화면에서 확인할 수 있습니다. Antigravity에서는 색이 빠지고 mermaid 순서도와 시퀀스 다이어그램만 그려진다는 안내도 함께 나옵니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "마크다운 렌더링 확인",
-            "테마 미리보기",
-            "코드 블록 표시",
-            "다이어그램 보기"
+            "마크다운 색상 표시",
+            "터미널 응답 꾸미기",
+            "표와 다이어그램 미리보기"
           ]
         },
-        "use_when": "Claude Code 답변의 표, 코드, 다이어그램이 색으로 어떻게 보이는지 미리 보고 싶을 때"
+        "use_when": "Claude Code 응답의 표와 코드 블록을 색으로 보기 좋게 바꾸고 싶은데 어떤 모습이 되는지 먼저 확인하고 싶을 때"
       }
     },
     "naive-kun/naive-video-skill:SKILL.md": {
@@ -27227,36 +27138,6 @@
         "use_when": "특정 주제의 연구 논문을 여러 학술 데이터베이스에서 찾아 목록으로 정리해야 할 때"
       }
     },
-    "openartifactsai/open-artifacts:skills/open-artifacts/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b6d90e64ff614a7ad571a5ef92a1fd5f9f374f3a",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "other",
-        "code_evidence": "node <skill>/scripts/open-artifacts.mjs artifact '{\"action\":\"list\",\"scope\":\"types\"}'",
-        "network_evidence": "`Artifact {action: \"import\", source: \"<the link>\"}` (or `open-artifacts import <the link>`) makes a local copy",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "슬라이드, 디자인 시안, 화이트보드, 대시보드, 문서, 짧은 애니메이션 등을 폴더 형태의 결과물로 만들어 브라우저에서 바로 열어 볼 수 있게 합니다. 사용자는 페이지에서 직접 고치거나 댓글을 달고 내보낼 수 있으며, 남긴 댓글은 에이전트에게 전달되어 다음 수정에 반영됩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "general",
-            "designer"
-          ],
-          "use_cases": [
-            "슬라이드 제작",
-            "디자인 시안",
-            "대시보드 제작",
-            "문서 작성"
-          ]
-        },
-        "use_when": "보고 고치고 공유할 슬라이드, 디자인 시안, 대시보드, 문서를 만들어 사람들과 댓글로 주고받아야 할 때"
-      }
-    },
     "openclaudia/openclaudia-skills:skills/affiliate-marketing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27962,17 +27843,17 @@
     "oscaner/skills:packages/kairos/skills/cdd-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f942a155667db5bcd748a321a97ee9de289b209e",
+      "skill_md_hash": "97ef88072cbb4c4baa43dafe35c8772df9892e3b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Import `/kairos:cdd-spec-writer`（pi：/skill:cdd-spec-writer） with the target parameter",
+        "code_evidence": "the read commands (`board` · `base` · `schema`) and the previews take no lock and write no record.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "새 기능이나 프로젝트를 설계할 때 요청의 배경을 먼저 살펴보고, 기존 프로그램의 범위에 속하는지 판단한 뒤 대안을 비교하며 질문을 던져 요구사항을 정리합니다. 그 결과를 바탕으로 단일 명세서, 단계별 명세서 또는 차터 문서를 작성하도록 흐름을 이끕니다. 구현 단계로 넘어가지 않고 설계 문서 작성까지만 진행합니다.",
+        "summary_ko": "Kairos 플러그인에서 기능 요청을 설계 문서로 옮기는 흐름을 맡습니다. 프로젝트 맥락을 살핀 뒤 요청이 이미 등록된 프로그램의 범위에 속하는지 가리고, 질의응답으로 범위와 검수 기준을 다듬은 다음 단일 명세, 단계별 명세, 차터 가운데 알맞은 문서를 작성하도록 이끕니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27980,13 +27861,12 @@
             "product"
           ],
           "use_cases": [
-            "기능 설계",
-            "설계 문서 작성",
+            "기능 설계 문서 작성",
             "요구사항 정리",
-            "프로젝트 계획"
+            "프로그램 단계 계획"
           ]
         },
-        "use_when": "새 기능을 구현하기 전에 기존 차터 범위에 맞는지 확인하고 설계 문서를 만들어야 할 때"
+        "use_when": "여러 단계로 나뉠 수 있는 새 기능 요청을 구현 전에 설계 문서로 정리해야 할 때"
       }
     },
     "othmanadi/planning-with-files:.agents/skills/planning-with-files/SKILL.md": {
@@ -28712,6 +28592,35 @@
           ]
         },
         "use_when": "AI 티가 나는 초안을 의미는 그대로 두고 자연스러운 문장으로 고쳐야 할 때"
+      }
+    },
+    "pierridotite/mobile-agent-testers:skills/mobile-agent-testers/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "be81ac2dc8dca73eb2004ad1c2e2417f90faf9f3",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "key and asks them directly, in that terminal, for the Claude sign-in it needs. Then work in their clone of the testers repo.",
+        "category": "testing",
+        "code_evidence": "gh workflow run agent-testers.yml -f android_personas=a,b -f ios_personas=c,d -f app_id=com.example.app",
+        "network_evidence": "bash scripts/collect.sh <run id>      # downloads + decrypts into runs/<id>/",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "iOS와 Android 앱을 페르소나별로 나눠 실행하는 AI 테스터 저장소를 만들어 줍니다. 각 테스터는 서로 다른 기기, 언어, 글자 크기 조건에서 신규 사용자처럼 앱을 써 보고, 화면 캡처와 함께 문제를 기록합니다. 결과는 하나의 요약 문서로 모이므로 가장 중요한 문제부터 확인할 수 있습니다. 먼저 데모 앱으로 흐름을 확인한 뒤 자신의 앱에 맞게 입력값과 안내 문서를 조정할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "모바일 앱 테스트",
+            "AI 에이전트 사용성 테스트",
+            "버그 리포트 정리"
+          ]
+        },
+        "use_when": "여러 기기와 언어 조건에서 앱을 신규 사용자처럼 테스트하고 발견된 버그를 한곳에 모아야 할 때"
       }
     },
     "pillar-labs/sail-skill:sail/skills/sail/SKILL.md": {
@@ -36493,17 +36402,17 @@
     "tripo-developer/tripo-studio-mcp:skills/tripo-studio-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "93b6d8062ac017c14908bb151c525e3179ceb492",
+      "skill_md_hash": "ca81848cb319102d362a54d0f872bc6c12a46fd2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Tripo Studio MCP",
-        "category": "design",
-        "code_evidence": "Call only what the request needs",
-        "network_evidence": "Use connected tool descriptions and input schemas as the contract.",
+        "account_evidence": "Use the connected Tripo Studio MCP to create 3D models from text or images",
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "Use the connected Tripo Studio MCP to create 3D models from text or images",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "visual-design",
-        "summary_ko": "연결된 Tripo Studio MCP로 텍스트나 이미지에서 3D 모델을 만들고, 형상과 재질을 편집하며, 리깅과 모션을 적용하고, 파일을 가져오거나 내보내는 작업을 진행합니다. 제출한 Tripo 작업은 ID로 추적하고, 실패나 불확실한 접수 상태는 원래 요청을 기준으로 복구합니다. 요청한 범위의 결과만 전달하며, 모델 파일은 내보내기 도구를 거쳐 받습니다.",
+        "subcategory": "mcp",
+        "summary_ko": "연결된 Tripo Studio MCP로 텍스트나 이미지에서 3D 모델을 만들고, 형상과 재질을 편집하며, 리깅과 모션을 적용하고, 파일을 가져오거나 내보내는 작업을 안내합니다. 진행 중인 Tripo 작업의 상태를 확인하고 접수 여부가 불확실할 때 원래 작업을 복구하는 절차도 다룹니다. 요청한 범위만 실행하고 결과도 요청한 항목만 전달합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -36512,11 +36421,12 @@
           ],
           "use_cases": [
             "3D 모델 생성",
-            "모델 리깅과 애니메이션",
+            "3D 모델 편집",
+            "리깅과 애니메이션",
             "3D 파일 내보내기"
           ]
         },
-        "use_when": "텍스트나 이미지로 만든 3D 모델을 Tripo Studio에서 리깅하고 애니메이션 클립까지 적용해야 할 때"
+        "use_when": "텍스트 설명이나 참고 이미지로 3D 모델을 만들고 리깅과 애니메이션까지 적용해 FBX나 GLB 파일로 받아야 할 때"
       }
     },
     "tronghieu/agent-skills:skills/data-scientist/SKILL.md": {
@@ -36751,6 +36661,34 @@
           ]
         },
         "use_when": "Rust 코드 커밋 전에 unsafe 블록과 하드코딩된 비밀값이 없는지 확인해야 할 때"
+      }
+    },
+    "udecode/ustack:skills/pandora/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "aa25dbe27cb8cf8d908331e42d69e0bd7e6becc7",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "node <skill>/scripts/pandora-loop.mjs --help",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Builder가 목표 작업을 구현하고, 새 Founder와 Reviewer가 차례로 검토해 중대한 결함만 수정하도록 되돌리는 반복 루프를 돌립니다. 기준을 넘는 결과에는 점수를 매기며, 판단이 필요한 변경은 Cut Inbox에 카드로 모아 사용자가 허용, 질문, 거부를 정할 수 있습니다. 프리셋으로 출시 전후나 내부 실험 등 허용 범위를 고를 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "자동 코드 개선 루프",
+            "코드 리뷰 반복",
+            "위험 변경 승인 관리"
+          ]
+        },
+        "use_when": "사용자가 저장소의 특정 목표를 대담하게 바꾸면서도 위험한 변경은 통제하며 여러 번 반복 개선하고 싶을 때"
       }
     },
     "uditakhourii/neuroarxiv:skills/neuroarxiv/SKILL.md": {
@@ -40714,6 +40652,11 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "7d28af6be991b46397a4fd47df969b1c99b833fe"
+    },
+    "dimon94/skills:skills/brand-logo/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "1f76cfbe4580c6f0d44937b497487d97a77a6507"
     },
     "dpearson2699/swift-ios-skills:skills/app-clips/SKILL.md": {
       "prompt_version": "v6",
