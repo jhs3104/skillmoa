@@ -2226,17 +2226,17 @@
     "alibaba/open-code-review:plugins/open-code-review/codex/skills/open-code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "162fc99c6aeb564a2db7cd71c455a23d9152835e",
+      "skill_md_hash": "aece984e87399448f1c933bfbb5def6c86151ab8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires a configured supported LLM provider before first run (protocols: Anthropic,",
+        "account_evidence": "Requires a configured supported LLM provider before first run (protocols: Anthropic, OpenAI Chat Completions, OpenAI Responses, AWS Bedrock).",
         "category": "development",
         "code_evidence": "python3 \"$SKILL_DIR/scripts/review_pr.py\" <id-or-url>",
-        "network_evidence": "Only PR mode needs Python 3 and authenticated `gh`.",
+        "network_evidence": "PR mode needs authenticated gh; review_pr.py fetches PR content from GitHub",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "OCR 자체 리뷰 파이프라인으로 작업 중인 변경분, PR, 커밋, 브랜치 차이를 검토해 줍니다. 줄 단위 지적 사항과 커밋된 변경의 동작 및 영향을 설명하며, 코드 수정은 요청이 있을 때만 진행합니다. GitHub PR 번호나 URL을 주면 실행 결과와 검토 범위, 산출물 경로를 함께 정리해 보고합니다. 검토 결과는 OCR의 주장과 호스트 에이전트의 확인 결과를 구분해 제시합니다.",
+        "summary_ko": "OCR(open-code-review) 자체 리뷰 파이프라인으로 작업 폴더 변경, PR, 커밋, 브랜치 비교를 검토해 줍니다. 줄 단위 지적 사항과 변경이 동작과 영향에 미치는 내용을 함께 정리하며, 코드 수정은 요청이 있을 때만 진행합니다. OCR에 별도로 설정한 모델 제공자를 사용하는 방식입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2245,11 +2245,11 @@
           "use_cases": [
             "코드 리뷰",
             "PR 검토",
-            "커밋 영향 분석",
-            "브랜치 비교"
+            "브랜치 비교",
+            "변경 영향 분석"
           ]
         },
-        "use_when": "OCR 전용 LLM 제공자를 설정해 두고 PR이나 커밋 변경을 줄 단위로 리뷰받고 싶을 때"
+        "use_when": "OCR 전용 모델 키를 설정해 둔 상태에서 PR이나 브랜치 변경을 줄 단위로 검토해야 할 때"
       }
     },
     "aligh98/tts-director:SKILL.md": {
@@ -9975,17 +9975,17 @@
     "digitalsamba/agent-video-toolkit:.claude/skills/ltx2/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bb783285f162e321fb886f73337b3dc6fa55b231",
+      "skill_md_hash": "c39dffc3fde8e28bd876bcb98fb27c28af111d69",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires `MODAL_LTX2_ENDPOINT_URL` in `.env`.",
-        "category": "ai-agents",
+        "account_evidence": "Its account needs access to Google's gated [Gemma 3 text encoder](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized); Google approves these requests by hand, so ask before deploying.",
+        "category": "design",
         "code_evidence": "uv run tools/ltx2.py --prompt \"A sunset over the ocean, golden light on waves, cinematic\" --output sunset.mp4",
         "network_evidence": "Runs on Modal (A100-80GB). Requires `MODAL_LTX2_ENDPOINT_URL` in `.env`.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "텍스트 설명이나 정지 이미지로 약 5초짜리 AI 영상 클립을 만들어 줍니다. 이미지를 넣으면 카메라 흔들림이나 인물의 미세한 움직임 같은 동작을 더할 수 있고, 해상도와 길이, 재현용 시드를 지정할 수 있습니다. 영상 편집에 쓸 배경 영상이나 b-roll 컷을 빠르게 얻을 때 적합합니다. 글자가 들어간 장면은 안정적으로 나오지 않습니다.",
+        "subcategory": "video",
+        "summary_ko": "텍스트 설명이나 정지 이미지를 바탕으로 약 5초 길이의 AI 영상 클립을 만들어 줍니다. 배경 영상, 컷어웨이용 b-roll, 인물 사진에 가벼운 움직임을 더하는 작업에 쓸 수 있고, 가로·세로 비율과 길이, 시드 고정으로 같은 결과 재현도 조절할 수 있습니다. 스타일 LoRA로 CRT 터미널 같은 분위기를 줄 수도 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9995,12 +9995,12 @@
           ],
           "use_cases": [
             "AI 영상 생성",
-            "이미지 애니메이션",
             "b-roll 제작",
+            "정지 이미지 애니메이션",
             "배경 영상"
           ]
         },
-        "use_when": "발표 영상 중간에 넣을 배경 영상이나 b-roll 컷이 필요할 때"
+        "use_when": "발표 영상에 넣을 배경 b-roll 클립이나 정지 이미지를 움직이는 영상으로 바꿔야 할 때"
       }
     },
     "digitalsamba/agent-video-toolkit:.claude/skills/playwright-recording/SKILL.md": {
@@ -12028,30 +12028,29 @@
     "flanchanxwo/javdb-cli:skills/javdb-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bbea89f51e52c071673c370b1d0a60e1fd4b7d31",
+      "skill_md_hash": "b90214575267389d905772ecaa1aeb4a49343195",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "javdb --version",
-        "network_evidence": "javdb search \"QUERY\" --type actor --json",
+        "code_evidence": "1. Run `javdb --version`. If missing or not executable, report the blocker.",
+        "network_evidence": "3. Use networked `javdb auth check --json` only when identity validation is needed.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "JavDB 앱 API를 통해 작품과 배우, 제작사 같은 항목을 검색하고 상세 정보와 댓글, 자막 매그넷 목록을 확인할 수 있게 돕는 javdb CLI 조작 스킬입니다. 인증이 필요한 목록 조회나 찜, 보관 같은 계정 상태 변경은 사용자가 대상과 동작을 명시한 경우에만 진행합니다. 이미지 검색과 미디어 미리보기 저장도 다룹니다.",
+        "summary_ko": "JavDB 명령줄 도구인 javdb CLI로 작품 번호나 키워드를 검색하고, 작품과 배우·제작사 등 항목의 상세 정보를 확인하는 스킬입니다. 시청 기록, 보고 싶은 목록, 최고 평점 목록 같은 개인 목록도 조회할 수 있습니다. 목록 추가·삭제나 계정 설정 같은 변경 작업은 사용자가 대상과 작업을 명시한 경우에만 진행하며, 실행 전에 명령 도움말로 문법을 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "JavDB 검색",
+            "JavDB 작품 검색",
             "작품 상세 조회",
-            "계정 목록 조회",
-            "CLI 조작"
+            "개인 목록 조회"
           ]
         },
-        "use_when": "JavDB에서 특정 작품 번호의 상세 정보나 배우 목록을 확인하거나, 설치된 javdb CLI로 내 목록을 조회해야 할 때"
+        "use_when": "JavDB에서 작품 번호로 상세 정보를 찾거나 내 목록을 조회해야 할 때"
       }
     },
     "flonat/flonat-research:skills/bib-coverage/SKILL.md": {
@@ -12342,6 +12341,35 @@
           ]
         },
         "use_when": "새로운 바이러스 변이를 표적으로 항체나 VHH 나노바디 후보를 빠르게 설계해야 할 때"
+      }
+    },
+    "freekheijting/frappe_claude_skill_package:skills/source/agents/frappe-agent-debugger/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d4070816fa4e93d855b1d61dfc2e5a44c7ee581d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "bench --site {site} console",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "Frappe와 ERPNext에서 발생한 오류를 분류하고, 트레이스백과 로그 파일을 읽어 원인을 찾는 단계별 디버깅 절차를 안내합니다. bench console로 문서와 훅을 직접 확인하는 방법, 오류 유형별 점검표, 자주 나오는 오류 메시지와 해결 방향, 로그 파일 위치를 한곳에 정리해 주며, 결과는 원인, 근거, 수정안, 검증 방법을 담은 디버그 보고서 형식으로 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Frappe 오류 분석",
+            "트레이스백 읽기",
+            "로그 파일 확인",
+            "bench console 디버깅"
+          ]
+        },
+        "use_when": "ERPNext 화면에서 Python 트레이스백이나 알 수 없는 오류가 나와 원인을 찾아야 할 때"
       }
     },
     "freestylefly/canghe-skills:skills/canghe-cover-image/SKILL.md": {
@@ -13288,6 +13316,98 @@
         "use_when": "제안서나 발표 내용을 전달했는데 청중이 핵심을 기억하지 못하고 행동으로 이어지지 않을 때"
       }
     },
+    "getcrew44/crew44:daemon/internal/presets/defaultcrew/skills/designer/accessibility-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7c41aff35c8929884361dcdd8f1342d4c990b4ec",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "accessibility",
+        "summary_ko": "디자인 시안이나 웹 페이지를 WCAG 2.1 AA 기준으로 점검해, 엔지니어링에 넘기기 전에 사용자를 막는 접근성 문제를 찾아 줍니다. 명암비, 키보드 이동, 포커스 표시, 입력 라벨, 터치 영역, 스크린 리더 동작을 살펴보고 요소별 문제, 기준 번호, 심각도, 권장 수정안을 정리합니다. 마지막에는 우선 처리할 수정 세 가지를 골라 어떤 작업을 막고 무엇을 풀어 주는지 알려 줍니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "접근성 점검",
+            "WCAG 2.1 AA 검토",
+            "명암비 확인",
+            "키보드 내비게이션 점검"
+          ]
+        },
+        "use_when": "디자인 시안을 개발에 넘기기 전에 접근성 문제를 미리 걸러내야 할 때"
+      }
+    },
+    "getcrew44/crew44:daemon/internal/presets/defaultcrew/skills/designer/interaction-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d4e372c2e245c61fd5cd0e88da3f26fd478610fa",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "사용자가 화면에서 맞닥뜨릴 수 있는 로딩, 빈 상태, 오류, 성공, 부분 성공 같은 상태를 점검하고 빠진 부분을 찾아 줍니다. 긴 이름이나 빈 입력, 오프라인, 더블클릭 같은 경계 사례와 버튼·입력창·토글의 미세 상호작용도 함께 살펴보며, 장식에 그친 애니메이션은 줄이라고 권합니다. 결과는 사용자에게 보이는 영향이 큰 순서대로 정리됩니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "designer",
+            "product"
+          ],
+          "use_cases": [
+            "상호작용 설계 점검",
+            "상태 처리 검토",
+            "모션 검토",
+            "엣지 케이스 점검"
+          ]
+        },
+        "use_when": "완성된 화면 흐름에서 오류나 빈 상태 처리가 빠졌는지 점검하고 개선 순서를 정해야 할 때"
+      }
+    },
+    "getcrew44/crew44:daemon/internal/presets/defaultcrew/skills/designer/ux-copy/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0e282c08f861ed6917ce5895bca4807b67b65eec",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "버튼 문구, 오류 메시지, 빈 화면, 확인 대화상자, 툴팁, 온보딩 문구처럼 화면에 들어가는 짧은 글을 써 주거나 기존 문구를 검토해 줍니다. 각 요소마다 추천 문구를 정하고, 필요하면 간결한 안과 따뜻한 안을 나란히 제시하며, 왜 그렇게 썼는지와 번역 시 주의할 표현까지 함께 알려줍니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "designer",
+            "product",
+            "writer"
+          ],
+          "use_cases": [
+            "UX 라이팅",
+            "버튼 문구 작성",
+            "오류 메시지 개선",
+            "빈 화면 문구",
+            "확인 대화상자 문구"
+          ]
+        },
+        "use_when": "앱이나 웹 화면의 버튼, 오류 안내, 빈 화면 문구를 사용자가 이해하기 쉽게 고치고 싶을 때"
+      }
+    },
     "getnao/sylph:.claude/skills/chief-of-staff/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -13550,28 +13670,28 @@
     "github/gh-aw:.github/skills/cracktro-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2463a1e57cd43f5a00ebbad5de5540eacf3998e0",
+      "skill_md_hash": "fef0e644d916275a181b42a4bf148dd8c8a9ce90",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "gh skill install githubnext/cracktro \"skills/cracktro@$release\" --agent universal --force",
-        "network_evidence": "gh skill install githubnext/cracktro \"skills/cracktro@$release\" --agent universal --force",
+        "code_evidence": "gh skill install githubnext/cracktro \"skills/cracktro@$release\" --agent universal --force </dev/null",
+        "network_evidence": "gh skill install githubnext/cracktro \"skills/cracktro@$release\" --agent universal --force </dev/null",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "Cracktro 덱 작업을 시작하기 전에 프로젝트 설정 파일에 지정된 버전의 Cracktro 스킬을 준비해 주는 설정 스킬입니다. 설정에 버전이 없으면 작업을 멈추고 사용자에게 확인을 요청합니다. 준비가 끝나면 Cracktro 스킬 지침과 프로젝트 설정 파일을 읽어 그 규칙대로 덱 작업을 이어 갈 수 있게 합니다.",
+        "summary_ko": "Cracktro 덱 작업을 시작하기 전에 필요한 Cracktro 스킬을 준비하는 설정 스킬입니다. 저장소 설정 파일에 적힌 버전과 설치된 스킬 버전이 다르면 그 버전을 설치하고, 설치한 스킬과 저장소 설정 파일의 지침을 읽어 이어서 따르게 합니다. 버전 정보가 없거나 설치가 실패하면 작업을 멈추고 사용자에게 알립니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "발표 덱 작성",
-            "Cracktro 스킬 설정"
+            "슬라이드 덱 작업",
+            "Cracktro 스킬 설치"
           ]
         },
-        "use_when": "Cracktro로 발표 덱을 만들거나 고치기 전에 프로젝트에 맞는 Cracktro 스킬 버전을 갖춰야 할 때"
+        "use_when": "Cracktro 덱을 만들거나 고치기 전에 올바른 버전의 Cracktro 스킬을 준비해야 할 때"
       }
     },
     "github/gh-aw:.github/skills/custom-agents/SKILL.md": {
@@ -17210,17 +17330,17 @@
     "jacob-bd/gemini-notebook-mcp-cli:src/notebooklm_tools/data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff35c755e08152f718115cf26bef1f618c42942a",
+      "skill_md_hash": "7052c3b45992e0c373674feba2631990e9ff2aa7",
       "summary": {
         "accesses_network": true,
         "account_evidence": "nlm login                           # Launch browser, extract cookies (primary method)",
         "category": "productivity",
-        "code_evidence": "nlm usage               # Check rolling and weekly plan usage and reset times",
-        "network_evidence": "nlm source add <nb-id> --drive <doc-id>              # Defaults to Drive doc",
+        "code_evidence": "nlm --help              # List all commands",
+        "network_evidence": "nlm source add <nb-id> --url \"https://...\"           # Web page",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "Gemini Notebook(구 NotebookLM)의 nlm 명령줄 도구와 MCP 서버를 다루는 스킬입니다. 노트북을 만들고 자료를 추가한 뒤 채팅으로 질문하거나, 팟캐스트·보고서·퀴즈·슬라이드·인포그래픽 같은 결과물을 만들고 진행 상태를 확인하는 과정을 안내합니다. 사용량 한도와 초기화 시점을 먼저 확인하도록 되어 있어 할당량 안에서 작업을 계획할 수 있습니다.",
+        "summary_ko": "Gemini Notebook(구 NotebookLM)의 nlm CLI와 MCP 도구로 노트북을 만들고 관리하는 방법을 안내합니다. URL, 유튜브, 텍스트, 구글 드라이브 자료를 노트북에 추가하고, 자료에 대해 질문하거나 팟캐스트, 보고서, 퀴즈, 슬라이드, 마인드맵 같은 결과물을 만드는 순서를 정리해 줍니다. 생성 전에는 사용량을 확인하고 사용자의 승인을 받는 절차를 함께 따르도록 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17228,13 +17348,13 @@
             "general"
           ],
           "use_cases": [
-            "자료 정리",
-            "팟캐스트 생성",
-            "보고서 작성",
-            "퀴즈 제작"
+            "노트북 관리",
+            "자료 추가와 조사",
+            "팟캐스트·보고서 생성",
+            "노트북 질의응답"
           ]
         },
-        "use_when": "여러 웹페이지와 문서를 노트북에 모아 두고 팟캐스트나 보고서, 퀴즈로 한꺼번에 정리해야 할 때"
+        "use_when": "여러 웹 페이지와 드라이브 문서를 하나의 노트북에 모아 팟캐스트나 보고서로 만들어야 할 때"
       }
     },
     "jacobjandon/onionclaw:SKILL.md": {
@@ -19166,29 +19286,29 @@
     "junhan2/oh-my-fable:skills/fable-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "522cb4283f274b36f0f4be731d19d15dc0a485bc",
+      "skill_md_hash": "8c267f951db1ff00078c011adf27ac817e6cb7f9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Read it before judging anything; do not audit from memory.",
-        "network_evidence": "fetch that section's anchor URL from the checklist header for the",
+        "code_evidence": "Bash(bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\" --status)",
+        "network_evidence": "`section <n|slug>` (one section, in depth: fetch that section's anchor URL from the checklist header for the",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Fable 5.1 프롬프트 가이드의 16개 섹션을 기준으로 CLAUDE.md, 규칙 파일, 에이전트 시스템 프롬프트에서 빠진 항목과 가이드와 충돌하는 규칙을 찾아 줍니다. 파일은 수정하지 않고 점검 결과와 추가할 문구 제안만 출력합니다. 근거 인용과 함께 섹션별 판정을 표로 정리합니다.",
+        "summary_ko": "oh-my-fable 플러그인의 스킬로, CLAUDE.md와 규칙 파일, 에이전트 시스템 프롬프트가 Fable 5.1 프롬프트 가이드의 16개 항목 중 무엇을 빠뜨렸는지와 어떤 규칙이 가이드와 어긋나는지 찾아 보고합니다. 추가할 문장과 수정 방향을 제안할 뿐 파일은 고치지 않으며, 실제 적용은 사용자가 직접 하거나 다른 명령으로 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "프롬프트 가이드 대조",
             "CLAUDE.md 점검",
-            "에이전트 프롬프트 검토"
+            "에이전트 프롬프트 검토",
+            "프롬프트 가이드 대조"
           ]
         },
-        "use_when": "CLAUDE.md나 에이전트 프롬프트가 Fable 가이드의 어떤 항목을 빠뜨렸는지 확인하고 싶을 때"
+        "use_when": "내 CLAUDE.md나 에이전트 시스템 프롬프트에 Fable 프롬프트 가이드의 권장 항목이 빠져 있는지 확인하고 싶을 때"
       }
     },
     "justvugg/tools-factory:library/tools/dev-pulse/skills/dev-pulse/SKILL.md": {
@@ -22404,31 +22524,31 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cda65ed5e08fb384f0787371effa7b893beda675",
+      "skill_md_hash": "8cb7e91191cb06a4c11c6711b186cd9a21f8dd2a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "./scripts/verify-git-workflow.sh /path/to/repository",
+        "code_evidence": "./scripts/pr-merge.sh [-R owner/repo] [PR] [--dry-run|--self-reviewed|--retarget-stacked|--accept-step-failures] [--wait [--interval SEC] [--max-wait SEC] [--request-coderabbit]]",
         "network_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "GitHub에서 브랜치 전략과 Conventional Commits 형식의 커밋 메시지를 정리하고, PR을 열거나 리뷰 스레드를 처리하는 과정을 안내합니다. 머지 전에는 리뷰 스레드 해결, CI 통과, 서명, 리베이스 상태를 확인하고, 여러 PR이 쌓인 경우 의존 순서와 충돌 해결까지 다룹니다. 머지 후 정리 작업도 함께 진행합니다.",
+        "summary_ko": "Git 브랜치 전략, Conventional Commits 작성, PR 생성과 리뷰, 리뷰 스레드 해결, 서명된 커밋 병합, 병합 충돌 처리까지 Git 협업 흐름 전반을 다룹니다. PR 상태를 확인하고 병합 게이트 조건을 점검하는 스크립트를 함께 제공하며, GitLab 병합 요청도 상태 조회에 쓸 수 있습니다. 실행 전에 저장소 상태와 필요한 조건을 확인하는 방식으로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
+            "PR 생성과 리뷰",
+            "커밋 규칙 작성",
             "브랜치 전략",
-            "커밋 규칙",
-            "PR 머지",
-            "충돌 해결",
-            "Git 훅 설정"
+            "병합 게이트 점검",
+            "충돌 해결"
           ]
         },
-        "use_when": "여러 PR이 서로 의존하는 상태에서 충돌을 해결하고 순서대로 머지해야 할 때"
+        "use_when": "여러 PR을 리뷰 스레드와 CI 확인을 거쳐 서명된 상태로 안전하게 병합해야 할 때"
       }
     },
     "lum1104/video-to-skill:SKILL.md": {
@@ -22517,6 +22637,63 @@
           ]
         },
         "use_when": "npm 패키지를 새 버전으로 발행하기 전에 준비 상태를 확인하거나 npm publish가 중복 버전, 인증, 배포 파일 문제로 실패했을 때"
+      }
+    },
+    "lusor-ai/lusor:skills/amazon-shopping/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f83845e6704d54c04cffd43258bcba3d82b6fb71",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Some actions (Add to Cart, Checkout) require sign-in.",
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "Sponsored products are real products and can be tapped into for full details and reviews.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "ecommerce",
+        "summary_ko": "Amazon Shopping 앱에서 상품을 검색하고, 가격 범위나 필터로 결과를 좁힌 뒤, 상품 상세 페이지에서 장바구니 담기나 바로 구매까지 이어지도록 단계별로 진행합니다. 검색 결과에서 스폰서 상품과 같은 상품의 색상 변형을 구분하고, 리뷰 요약이 없으면 N/A로 기록합니다. 안드로이드와 아이폰에서 각각 따라 할 수 있는 절차를 제공합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "Amazon 상품 검색",
+            "가격 범위 필터",
+            "장바구니 담기"
+          ]
+        },
+        "use_when": "Amazon에서 찾은 상품의 가격대를 정해 필터로 좁히고 장바구니에 담아야 할 때"
+      }
+    },
+    "lusor-ai/lusor:skills/youtube/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "73a6b7f45bd8ae3019d8c5ca151d8344516b820d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "health-lifestyle",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "lifestyle",
+        "summary_ko": "안드로이드와 아이폰의 YouTube 앱에서 영상과 채널을 검색하고, 제목과 조회수, 좋아요, 댓글 같은 정보를 화면에서 읽어 정리해 줍니다. 쇼츠를 넘기며 채널명과 설명, 반응 수치를 확인하고, 구독 목록을 살펴보는 일도 앱 화면을 따라 진행합니다. 광고와 구독 권유, 알림 요청은 건너뛰고 계정 로그인이 필요한 화면에서는 사용자에게 확인을 요청합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "유튜브 영상 검색",
+            "쇼츠 확인",
+            "조회수와 댓글 정리",
+            "구독 확인"
+          ]
+        },
+        "use_when": "유튜브에서 특정 채널이나 영상을 찾아 제목과 조회수, 댓글 반응을 정리해야 할 때"
       }
     },
     "luw2007/os-taxonomy-beijing:skills/deploy/SKILL.md": {
@@ -23167,6 +23344,35 @@
           ]
         },
         "use_when": "안드로이드 앱의 로더 동작이나 메모리 덤프 결과가 맞는지 재현 가능한 방식으로 확인하고 보고서를 남겨야 할 때"
+      }
+    },
+    "maobao-ai/banana3-3d-poster:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e0f85088a79cfb399a42c10de698ede507fc3e1d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python \"<SKILL_DIR>/scripts/init_poster_task.py\" --image \"<path-to-image>\" --base-dir \"./3d-poster-tasks\"",
+        "network_evidence": "cd \"<task_dir>/video-demo\" && npx hyperframes render --output \"../output/poster_3d_60fps.mp4\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Nano Banana 3 이미지 생성기로 사진 한 장을 여러 투명 레이어로 나누고, 텍스트가 피사체 앞뒤를 오가는 60fps 3D 광고 포스터 영상을 만듭니다. 제품의 핵심 장점을 바탕으로 문구, 폰트, 배치, 색감을 정하고 가로형이나 세로형 캔버스에 맞춰 렌더링합니다. 결과물로 영상, 프롬프트 기록, 레이어 품질 점검 이미지가 함께 저장됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "모션 포스터 제작",
+            "제품 광고 영상",
+            "3D 타이포그래피"
+          ]
+        },
+        "use_when": "제품 사진이나 화보 한 장을 잡지 표지나 명품 광고 같은 3D 타이포그래피 모션 포스터로 바꾸고 싶을 때"
       }
     },
     "maplibre/maplibre-agent-skills:skills/maplibre-cartography/SKILL.md": {
@@ -24537,31 +24743,31 @@
     "midasmatterhorn/artcraft-skills:cadcraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "44120de6f4e962543521f04b1a4686d1e249ec61",
+      "skill_md_hash": "93e899f0e7d1fae1c4304ab52cf2e756b33b19e2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "cadcraft-cli mcp --connect 127.0.0.1:7979           # bridge MCP to the running app",
+        "category": "design",
+        "code_evidence": "\"/Applications/CADCraft.app/Contents/MacOS/CADCraft\" --version",
         "network_evidence": "curl -fLO \"$REL/$ASSET\" && curl -fLO \"$REL/SHA256SUMS.txt\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "CADCraft는 2D 도면을 그리고 편집하는 오픈소스 CAD 앱입니다. DXF와 DWG 도면을 열어 선, 치수, 해치, 블록을 고치고 여러 형식으로 저장할 수 있으며, PDF 첫 페이지를 편집 가능한 도면으로 가져올 수 있습니다. 명령 기반으로 동작해 같은 작업을 스크립트로 반복하거나 도면 구성 요소를 조회하는 데도 쓸 수 있습니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "CADCraft는 AutoCAD와 비슷한 조작감을 가진 오픈소스 2D 도면 편집기입니다. DXF와 DWG를 열고 저장하며, 선·원·치수·해치·블록·외부 참조를 그리고 편집할 수 있습니다. 명령줄에서 같은 작업을 자동화하거나 PDF의 벡터 내용을 편집 가능한 도면 객체로 가져올 수도 있습니다. 현재 사전 알파 단계이므로 DWG 저장 시 일부 내용이 빠질 수 있고 3D는 지원하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "DXF 도면 편집",
-            "DWG 파일 변환",
+            "2D 도면 편집",
+            "DXF 변환",
             "PDF 도면 가져오기",
-            "도면 작업 자동화"
+            "치수 기입"
           ]
         },
-        "use_when": "받은 DWG 평면도의 치수와 문자를 고치고 PDF 도면으로 뽑아야 할 때"
+        "use_when": "AutoCAD 형식의 도면을 열어 수정하거나 PDF 평면도를 편집 가능한 도면으로 바꿔야 할 때"
       }
     },
     "midudev/autoskills:packages/autoskills/skills-registry/accessibility/SKILL.md": {
@@ -25770,6 +25976,62 @@
           ]
         },
         "use_when": "같은 지역의 두 시점 위성 영상으로 산림 벌채, 도시 확장, 재해 피해 면적을 계산해야 할 때"
+      }
+    },
+    "mvanhorn/cli-printing-press:skills/printing-press-import/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8fb2d01e8cd888e00992569d71fa2104b44ae9e8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "bash \"$SCRIPTS_DIR/import-fetch.sh\" \"$LIB_PATH\" \"$STAGING\"",
+        "network_evidence": "gh api -H \"Accept: application/vnd.github.v3.raw\" \\",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "공개 라이브러리에 올라온 CLI를 내부 라이브러리로 가져와, 새로 생성한 것과 같은 형태로 맞춰 줍니다. 모듈 경로를 되돌리고 관련 원고를 함께 배치하며, 가져온 뒤 빌드가 되는지 확인해 결과를 보고합니다. 로컬에 없는 CLI를 받아 다듬기 작업을 시작하거나, 손상되거나 잃어버린 내부 복사본을 복구할 때 씁니다. 덮어쓰기 전에는 기존 내부 복사본을 백업하고 최신 여부를 비교해 사용자에게 확인을 받습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CLI 가져오기",
+            "CLI 복구",
+            "모듈 경로 복원"
+          ]
+        },
+        "use_when": "공개 라이브러리에 있는 CLI를 로컬에 가져와 다듬기 작업을 시작해야 할 때"
+      }
+    },
+    "mvanhorn/cli-printing-press:skills/printing-press-publish/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8760fe659cdbb0263116f4e02aa8fec14bdb3685",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "GitHub CLI is not authenticated. Run `gh auth login` first.",
+        "category": "other",
+        "code_evidence": "cli-printing-press publish validate --dir <cli-dir> --json",
+        "network_evidence": "gh repo fork mvanhorn/printing-press-library --clone=false 2>&1; then",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "로컬에서 생성한 CLI를 printing-press-library 공개 저장소에 Pull Request로 올려 줍니다. 패키징, 검증, 실제 API 대상 라이브 테스트를 거친 뒤 PR 본문에 검증 결과와 매뉴스크립트 링크를 채워 넣습니다. 검증이나 라이브 테스트가 막히면 PR을 만들지 않고 막힌 이유를 알려 줍니다. 원격 저장소에 인증 계정이 필요합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CLI 공개 등록",
+            "PR 생성",
+            "공개 라이브러리 배포"
+          ]
+        },
+        "use_when": "직접 만든 API용 CLI를 공개 라이브러리에 PR로 등록하려고 할 때"
       }
     },
     "mvschwarz/openrig:skills/rigs/SKILL.md": {
@@ -27263,29 +27525,29 @@
     "obra/superpowers:skills/executing-plans/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ea23196d745043eefb0287387112825d2ca99f05",
+      "skill_md_hash": "b6c166c6fa75ae20ee19e37708ea0119089d21db",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run this skill's `scripts/task-start PLAN_FILE N` by its absolute path, from the working tree you're executing in.",
+        "category": "development",
+        "code_evidence": "Run this skill's `bash scripts/task-done PLAN_FILE N BASE -- <test command>`",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "구현 계획서를 현재 세션에서 직접 작업 단위별로 실행합니다. 각 작업마다 테스트를 먼저 실패시킨 뒤 통과시키고, 진행 기록을 장부 파일에 남깁니다. 전체 브랜치는 마지막에 새 문맥의 리뷰어가 한 번 검토하며, 필요한 수정은 한 차례 반영합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "작성된 구현 계획서의 작업을 현재 세션에서 순서대로 진행하며, 각 단계마다 실패하는 테스트를 먼저 확인하고 통과시키는 방식으로 구현을 이어갑니다. 작업마다 진행 기록을 남겨 대화 맥락이 줄어들어도 어디까지 끝났는지 이어서 확인할 수 있고, 마지막에는 브랜치 전체를 한 번 검토한 뒤 정리합니다. 계획과 다르게 내린 판단은 모두 기록으로 남아 나중에 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "구현 계획 실행",
-            "TDD 기반 구현",
+            "구현 계획 진행",
+            "TDD 개발",
             "작업 진행 기록"
           ]
         },
-        "use_when": "승인된 구현 계획서를 서브에이전트 없이 현재 세션에서 여러 작업으로 나눠 끝까지 구현해야 할 때"
+        "use_when": "작성된 구현 계획을 서브에이전트 없이 현재 세션에서 직접 끝까지 구현해야 할 때"
       }
     },
     "octo-patch/morningai:skills/gen-email/SKILL.md": {
@@ -29043,6 +29305,35 @@
           ]
         },
         "use_when": "낯선 저장소나 기능의 흐름을 팀원에게 설명하거나 온보딩 자료로 정리해야 할 때"
+      }
+    },
+    "pandeymynk/hybrid-3d-explainer-shorts:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "da278f0c5af32a5dd72d305d70c0760c2d62cdcf",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "bash \"<skill_dir>/scripts/check_env.sh\"",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "정지된 실사 사진으로 시작해 블루프린트 격자 위에서 기계 내부가 움직이는 3D 단면 장면으로 넘어가는 9:16 세로 영상을 만듭니다. 내레이션 음성에 맞춰 장면과 컷이 프레임 단위로 맞춰지고, 마지막에는 구독을 권하는 3D 애니메이션 아웃트로가 붙습니다. 원리 설명을 짧고 빠르게 전달하는 쇼츠 형식의 결과물을 얻을 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "유튜브 쇼츠 제작",
+            "작동 원리 설명 영상",
+            "3D 단면 애니메이션"
+          ]
+        },
+        "use_when": "실제 물건이 어떻게 작동하는지 짧은 세로 영상으로 설명하고 싶을 때"
       }
     },
     "panewslab/skills:skills/panews-creator/SKILL.md": {
@@ -31668,17 +31959,17 @@
     "rohitg00/pro-workflow:skills/auto-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "62ee70f254995409c9184f91fb8362480d916614",
+      "skill_md_hash": "12cdfd273a4b9c0ba64c2461639439fefcdf0a6d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "devops",
+        "category": "development",
         "code_evidence": "ls package.json pyproject.toml Cargo.toml go.mod Gemfile pom.xml build.gradle 2>/dev/null",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "새 프로젝트를 열었을 때 파일을 보고 Node.js, Python, Rust, Go 등 프로젝트 종류를 알아낸 뒤 린트, 타입 검사, 테스트, 포맷 검사 명령을 정리해 줍니다. 필요한 도구가 설치되어 있는지 확인하고, 없는 도구는 설치 명령과 함께 알려 줍니다. 기존 설정은 먼저 물어본 뒤에만 바꾸며, 설정 파일 초안을 만들어 사용자가 검토하도록 합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "새 프로젝트를 열었을 때 파일을 보고 Node.js, Python, Rust, Go 중 어떤 프로젝트인지 판별한 뒤 린트, 타입 검사, 테스트, 포맷 검사 명령을 품질 게이트로 설정합니다. 필요한 도구가 없는지 확인하고 설치 명령을 안내하며, 기존 설정은 덮어쓰기 전에 사용자에게 묻습니다. 설정 파일에 넣을 권한 규칙은 사용자가 검토한 뒤 승인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31686,11 +31977,11 @@
           ],
           "use_cases": [
             "프로젝트 초기 설정",
-            "품질 검사 설정",
-            "개발 환경 점검"
+            "품질 게이트 구성",
+            "개발 도구 점검"
           ]
         },
-        "use_when": "낯선 저장소를 처음 맡아 품질 검사 명령과 설정을 빠르게 갖춰야 할 때"
+        "use_when": "낯선 코드베이스를 처음 맡아 린트와 테스트 기준을 빠르게 갖춰야 할 때"
       }
     },
     "romainsimon/paperasse:commissaire-aux-comptes/SKILL.md": {
@@ -32011,6 +32302,65 @@
         "use_when": "마지막 릴리스 이후 변경 사항을 정리해 새 버전의 릴리스 노트와 배포 절차를 준비해야 할 때"
       }
     },
+    "ryze-ai-adgent/conversion-tracking-skills:skills/attribution-reconciler/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "85ef76f30b82f6f76cffef2c5d6090e681e4c0d0",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "For exports in the example schema, use the bundled `scripts/order_coverage.py` with Python 3.9 or later. Run it with `--help` for the file arguments.",
+        "network_evidence": "Use Ryze tools only to read the same data as files 1 to 4",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "GA4 거래 ID와 Shopify 주문 번호를 맞춰 실제 주문 중 몇 건이 광고 플랫폼 기여로 잡히는지 확인하고, Google Ads와 Meta가 주장한 전환이 실제 주문 수를 넘는 이유를 조사합니다. 주문별 광고비와 ROAS를 기여 방식에 따라 나눠 보여 주며, 파일로 받은 데이터만 사용해 수치를 계산합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "data"
+          ],
+          "use_cases": [
+            "전환 대조",
+            "주문당 광고비 계산",
+            "GA4 거래 ID 매칭",
+            "광고 플랫폼 중복 집계 점검"
+          ]
+        },
+        "use_when": "Google Ads나 Meta가 보고한 구매 전환이 쇼핑몰 실제 주문 수보다 많아 채널별 주문당 광고비를 다시 계산해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/google-business-profile-mcp:skills/local-ai-visibility/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8ebf331894f7b26746cd91616cc2fa4e666583d8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "Claude reads the name, address, phone and hours from your Google Business Profile.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "seo",
+        "summary_ko": "구글 비즈니스 프로필을 쓰는 지역 업체가 웹사이트, 지도 서비스, 디렉터리에 같은 이름·주소·전화·영업시간을 맞추고, ChatGPT 같은 AI 어시스턴트가 사이트를 읽을 수 있는지 점검합니다. 사용자가 기록한 AI 답변과 각 출처의 정보를 대조해 틀린 사실이 어느 출처에서 왔는지 찾고, 우선순위가 높은 수정 항목 5가지와 수정안 초안을 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "지역 업체 정보 점검",
+            "AI 답변 확인",
+            "구글 비즈니스 프로필 관리"
+          ]
+        },
+        "use_when": "동네 가게의 영업시간이나 전화번호를 ChatGPT나 Gemini가 틀리게 답해서 어느 정보를 고쳐야 할지 찾아야 할 때"
+      }
+    },
     "ryze-ai-adgent/meta-ad-library-mcp:skills/meta-ad-library-capture-coverage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32068,6 +32418,36 @@
           ]
         },
         "use_when": "Search Console에서 중요한 페이지가 구글 검색 결과에 나타나지 않아 noindex, 정규 URL, 사이트맵 문제를 점검해야 할 때"
+      }
+    },
+    "ryze-ai-adgent/shopify-ads-skills:skills/product-feed-optimizer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3447f5e95edfc4a09af37052ac327969b1f568fe",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "**Live mode.** If Ryze tools are available, list the connections first (for example `native__list_connections`) and use only read tools for the data of file 4 (cost, clicks, conversions by Shopping it",
+        "network_evidence": "Live mode: use only read tools for file 4 data (cost, clicks, conversions by Shopping item) and Shopify products via Ryze connector",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ecommerce",
+        "summary_ko": "Google 쇼핑 피드의 승인 거부, GTIN, 재고, 가격 불일치를 점검하고 각 문제의 원인과 수정 방법을 정리합니다. 거부된 상품과 광고비만 쓰고 판매가 없는 상품을 먼저 보여 주며, 필요한 값이 없으면 출처 확인 표시를 남깁니다. 피드 파일과 Merchant Center 진단 자료를 기준으로 제목 개선안도 제시하며, 실제 피드나 쇼핑몰 설정은 사용자가 직접 바꿉니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "developer"
+          ],
+          "use_cases": [
+            "Google 쇼핑 피드 점검",
+            "Merchant Center 승인 거부 해결",
+            "상품 제목 개선",
+            "쇼핑몰 가격과 재고 대조"
+          ]
+        },
+        "use_when": "Merchant Center에서 상품 승인 거부가 떴는데 원인과 수정 순서를 알아야 할 때"
       }
     },
     "saadshahd/moo.md:hold/skills/grasp/SKILL.md": {
@@ -33392,33 +33772,31 @@
     "shihaanhussain/odysseus:plugin/skills/odysseus/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "845ceb996214c915b72455d0d2d001264dc7db66",
+      "skill_md_hash": "4daabc8bc5f0414571684d8d43ef0324494643de",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "node scripts/wake.mjs <the maker's working folder>",
-        "network_evidence": "Search, prompts and plans need Node 18 or newer and work offline; only update checks, trend scouting and new-tool searches use the internet.",
+        "category": "design",
+        "code_evidence": "- `node scripts/doctor.mjs` says what works on this machine, and which fast-changing facts",
+        "network_evidence": "only update checks, trend scouting and new-tool searches use the internet.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "사용자가 말한 이야기나 주제를 바탕으로 그림, 이미지 프롬프트, 썸네일, 광고, 완성된 영상을 여러 애니메이션과 이미지 스타일 중에서 골라 만들어 주는 스킬입니다. 아이디어 단계부터 게시와 결과 확인까지 제작 과정 전체를 단계별로 이끌고, 결과를 바탕으로 다음 작업을 제안합니다. 영상 제작 전에는 대상과 목적을 묻고 스타일 후보를 함께 고르게 합니다.",
+        "subcategory": "video",
+        "summary_ko": "오디세우스는 영상, 광고, 캠페인을 아이디어부터 게시와 결과 확인까지 이어서 진행해 주는 스킬입니다. 5,109개 스타일 가운데 주제에 맞는 스타일을 골라 주고, 스타일마다 이미지 프롬프트와 네거티브 프롬프트, 영상 계획을 만들어 줍니다. 게시 뒤 조회수와 클릭 수를 기록해 다음에 할 일을 제안하는 흐름도 함께 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "designer",
-            "general"
+            "designer"
           ],
           "use_cases": [
             "영상 제작",
-            "이미지 프롬프트 작성",
             "썸네일 제작",
-            "광고 영상 제작",
-            "스타일 선택"
+            "광고 영상",
+            "이미지 프롬프트 작성"
           ]
         },
-        "use_when": "영상이나 광고를 만들고 싶은데 어떤 스타일로 만들지 정하지 못했을 때"
+        "use_when": "짧은 영상이나 광고를 기획부터 게시까지 한 번에 진행하고 싶을 때"
       }
     },
     "shinchven/nano-banana-skills:skills/anime-to-life/SKILL.md": {
@@ -34524,6 +34902,36 @@
           ]
         },
         "use_when": "고객 사이트의 검색 노출 문제를 진단해 제안서로 보내야 할 때"
+      }
+    },
+    "spacering-net/codeg:src-tauri/experts/skills/diagnosing-superpowers/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dda2692d528574c410b118a6de545d6afc7eb047",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Use when a superpowers session went wrong and your human partner wants to know why",
+        "network_evidence": "Search open and closed issues for the symptoms per `references/github-issues.md`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "superpowers 세션이 기대와 다르게 흘러간 이유를 세션 기록에서 찾아 증거와 함께 보고합니다. 반복 작업, 무시된 계획, 시간과 비용 소모, 결과 품질 문제, 스킬이 실행되지 않은 경우를 항목별로 나누어 살피고, 원인을 진단하지 않고 사실을 정리합니다. 필요하면 superpowers 관리자에게 보낼 버그 리포트와 GitHub 이슈 초안을 만들 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "세션 문제 진단",
+            "에이전트 비용 분석",
+            "버그 리포트 작성",
+            "GitHub 이슈 검색"
+          ]
+        },
+        "use_when": "superpowers 세션이 오래 걸리거나 비용이 많이 들었거나 계획과 다르게 반복되어, 그 원인을 증거와 함께 확인하고 싶을 때"
       }
     },
     "spacezephyr/write-skill:ai-writing-assistant/SKILL.md": {
@@ -36136,6 +36544,63 @@
         "use_when": "AI 이미지 생성 같은 SaaS 사이트를 처음부터 만들어 로컬에서 실행해 보고 싶을 때"
       }
     },
+    "tencentedgeone/edgeone-makers-tools:skills/edgeone-makers-tools/references/makers-cloud-functions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "86832a14bb53592f2e685300d51fe210d3d0a46f",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "EdgeOne Makers 클라우드 함수에서 Node.js, Go, Python 중 런타임을 고르고 서버 측 API와 백엔드 로직을 구현할 때 참고하는 가이드입니다. 용도별로 어떤 런타임이 맞는지 표로 안내하고, 각 런타임의 상세 문서로 연결합니다. 함께 배포된 문서로 런타임별 작성법과 문제 해결을 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "서버 API 구현",
+            "백엔드 로직 작성",
+            "클라우드 함수 개발"
+          ]
+        },
+        "use_when": "EdgeOne Makers 프로젝트에서 서버 측 API나 백엔드 로직을 만들 때 어떤 런타임을 써야 할지 정해야 할 때"
+      }
+    },
+    "tencentedgeone/edgeone-makers-tools:skills/edgeone-makers-tools/references/makers-env-adaption/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "65892c0db04b5b5a1c31e1aa96cea6b5debfa900",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "edgeone makers dev --name my-project --skip-env-sync",
+        "network_evidence": "PAGES_SOURCE=skills edgeone makers deploy --platform skill-workbuddy -n my-project --json",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "EdgeOne Makers 프로젝트를 WorkBuddy 같은 샌드박스 IDE에서 개발할 때 따라야 할 작업 규칙을 정리합니다. CLI가 입력을 기다리며 멈추지 않도록 비대화형 옵션을 쓰고, 로컬 개발 서버를 HTTP 주소로 열어 화면을 미리 보게 합니다. 개발 서버 포트 설정, 배포 전 확인, 샌드박스 환경의 제약에 따른 대처 방법을 순서대로 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "EdgeOne Makers 미리보기",
+            "개발 서버 실행",
+            "샌드박스 환경 설정",
+            "프로젝트 배포"
+          ]
+        },
+        "use_when": "WorkBuddy 같은 샌드박스 IDE에서 EdgeOne Makers 프로젝트의 미리보기나 배포를 진행해야 할 때"
+      }
+    },
     "tensorlakeai/tensorlake-skills:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -36167,7 +36632,7 @@
     "testdino-hq/playwright-skill:core/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f9d3da9d906319182089534fad2929d6111ddab9",
+      "skill_md_hash": "7593715b841c9623d3ad3b3b819733f1d36a3683",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -36176,21 +36641,21 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "browser-testing",
-        "summary_ko": "Playwright로 E2E, API, 컴포넌트, 시각 회귀, 접근성 테스트를 작성하고 디버깅할 때 쓰는 참고 가이드입니다. 요소 선택, 대기와 검증, 로그인 상태 재사용, 네트워크 모킹, trace 분석, React·Next.js·Vue·Angular 설정 예시를 주제별로 찾아볼 수 있습니다. 테스트가 간헐적으로 실패하거나 특정 오류 메시지가 나올 때 원인을 좁히는 데도 도움이 됩니다.",
+        "subcategory": "test-writing",
+        "summary_ko": "Playwright로 E2E, API, 컴포넌트, 시각 회귀, 접근성 테스트를 작성하고 디버깅할 때 쓰는 패턴 모음입니다. 요소 선택 방법, 웹 기반 단언과 대기, 픽스처, 네트워크 모킹, 인증 흐름, trace 분석 등 주제별 가이드를 제공하며, React, Next.js, Vue, Angular 같은 프레임워크별 작성 예시도 담고 있습니다. 테스트가 불안정하거나 실패 원인을 찾을 때 참고할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "E2E 테스트 작성",
-            "Playwright 디버깅",
-            "플레이키 테스트 개선",
-            "프레임워크별 테스트 설정"
+            "Playwright E2E 테스트",
+            "테스트 디버깅",
+            "플레이킹 테스트 안정화",
+            "프레임워크별 테스트 작성"
           ]
         },
-        "use_when": "웹 앱의 로그인과 결제 흐름을 Playwright 테스트로 자동화하는데 간헐적으로 실패하는 테스트를 고쳐야 할 때"
+        "use_when": "Playwright 테스트가 간헐적으로 실패해서 셀렉터나 대기 방식을 점검하고 고쳐야 할 때"
       }
     },
     "testdriverai/testdriverai:ai/skills/testdriver-aws-setup/SKILL.md": {
@@ -37917,6 +38382,36 @@
           ]
         },
         "use_when": "새 API를 외부 파트너에게 공개하기 전에 인증과 권한 설정을 OWASP API 기준으로 점검해야 할 때"
+      }
+    },
+    "unitreerobotics/unitree_robotskills:skills/g1d-draw/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d9e3358b0dee3f1ea14c9488071b06899e445932",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "robot-paint-execute init-task --output ./my-task",
+        "network_evidence": "Install from the repository root with `python -m pip install -r skills/g1d-draw/requirements.txt`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "Unitree G1-D 로봇으로 참고 이미지를 그리기 위해 구도와 색 순서, 붓 획을 계획하고 종이와 물감의 위치를 측정해 교정 기록을 남기는 작업 흐름입니다. 측정값을 반영해 붓 경로를 계산하고, 로봇이 그릴 전체 작업 묶음과 미리보기 SVG를 만들어 줍니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "로봇 그림 그리기",
+            "참고 이미지 재현",
+            "붓 획 계획",
+            "종이 위치 측정"
+          ]
+        },
+        "use_when": "참고 이미지를 로봇이 그리도록 종이와 물감 위치를 측정하고 붓 획 계획을 세워야 할 때"
       }
     },
     "unknowlei/minimax-h3-opencode-skills:skills/minimax-h3-keyframe-video-prompt/SKILL.md": {
@@ -41965,11 +42460,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "d821466749772a4f4dd8c3a748e2702466a8a272"
-    },
-    "shihaanhussain/odysseus:plugin/skills/odysseus/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "579ce4023f53bfaf52359b1e9a818bf66b22c715"
     },
     "shzhao27208/aut_sci_write:skills/sci-polish/SKILL.md": {
       "prompt_version": "v6",
