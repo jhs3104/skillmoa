@@ -234,33 +234,62 @@
         "use_when": "자원이 부족한 팀이 강한 경쟁자 앞에서 반격 시점과 자원 배분을 정해야 할 때"
       }
     },
+    "729-chazi/web-ai-local-mcp:skills/swarm-mode/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "727bd305b9d64488d692c70f719d0f0a13860d19",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Runs tests and gates completion through `@verifier`.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "여러 모듈에 걸친 코딩 작업을 조율자가 먼저 파악해 서로 겹치지 않는 작업 단위로 나누고, 병렬 작업자들이 맡은 파일만 고치도록 진행합니다. 여러 파일의 수정은 한꺼번에 적용되거나 전부 되돌려지며, 위험한 변경은 Git 워크트리에서 따로 시험할 수 있습니다. 마지막에는 독립된 검증자가 변경분과 테스트 결과를 검토해 통과시킵니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "다중 모듈 코드 변경",
+            "병렬 코드 작업 분담",
+            "원자적 다중 파일 편집",
+            "변경 검증과 리뷰"
+          ]
+        },
+        "use_when": "여러 모듈에 걸친 기능을 백엔드, 프론트엔드, 테스트까지 나눠 동시에 고쳐야 할 때"
+      }
+    },
     "a-pavithraa/springboot-skills-marketplace:plugins/springboot-architecture/skills/spring-boot-team-harness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "930231df3951fba453801a5809b5fd8c493dff49",
+      "skill_md_hash": "fc865b7fd1769fbfb2d3ef810239c90cee6a87c4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "./mvnw verify",
-        "network_evidence": "6. On an existing codebase, find the files where comments make up a large share of the lines, often DTOs and records. Agents write comments as densely as the code they read, so the comment rule in `AG",
+        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/apply_harness.py . --dry-run",
+        "network_evidence": "7. On an existing codebase, find the files where comments make up a large share of the lines, often DTOs and records. Agents write comments as densely as the code they read, so the comment rule in `AG",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Spring Boot 4 저장소에서 팀원 모든 코딩 에이전트가 같은 규칙을 따르도록 AGENTS.md, 공통 설정, 훅과 빌드 게이트를 설치합니다. NullAway, 모듈 경계, 설정 키 오류, ArchUnit 설계 규칙 등을 ./mvnw verify나 ./gradlew build에서 검사하고, 에이전트가 턴을 끝내기 전에 자신의 실수를 고치도록 돕습니다. 기존 코드의 위반은 기록해 두고 새 코드만 엄격하게 검사합니다.",
+        "summary_ko": "Spring Boot 4 저장소에서 Claude Code와 Codex가 같은 규칙과 코딩 관례를 따르도록 AGENTS.md, 훅, CI 검사를 설치합니다. NullAway, 모듈 경계, 설정 키, 설계 규칙을 빌드 게이트로 걸어 팀원 모두의 코드가 같은 기준을 통과하게 합니다. 기존 코드에는 현재 위반을 기록해 두고 새 코드부터 검사합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 규칙 통일",
-            "빌드 게이트 설정",
-            "Spring Boot 코드 품질 검사",
-            "CI 검증 워크플로"
+            "에이전트 코딩 규칙 설정",
+            "Spring Boot 빌드 게이트",
+            "NullAway 도입",
+            "CI 품질 검사"
           ]
         },
-        "use_when": "팀의 Spring Boot 4 저장소에서 여러 개발자가 쓰는 코딩 에이전트의 코드 규칙을 빌드 차원에서 통일해야 할 때"
+        "use_when": "여러 개발자가 AI 코딩 에이전트를 쓰는 Spring Boot 저장소에서 코드 규칙과 빌드 검사를 팀 전체에 맞춰야 할 때"
       }
     },
     "a-pavithraa/springboot-skills-marketplace:plugins/springboot-architecture/skills/spring-boot-team-harness/assets/project-skills/add-module/SKILL.md": {
@@ -3690,64 +3719,6 @@
         "use_when": "Blender에서 제품이나 캐릭터 턴테이블에 목적 있는 카메라 구도와 렌즈를 정하고 싶을 때"
       }
     },
-    "armelhbobdad/bmad-module-skill-forge:src/skf-brief-skill/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9923743e6f4ad3be6356375bb1383b41e261e8d9",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "uv run {emitEnvelopeHelper} record --run-dir \"{run_dir}\" --warning \"<text>\"",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "SKF 모듈의 skill-brief 단계로, 대상 저장소를 분석해 스킬이 다룰 범위(포함·제외 패턴, 언어, 공개 API)를 대화로 정하고 create-skill이 읽을 skill-brief.yaml을 만듭니다. 이미 작성된 브리프는 검토해 확정할 수도 있습니다. 범위가 넓으면 여러 기능이 섞이지 않도록 좁게 잡는 방향으로 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "스킬 범위 설계",
-            "skill-brief.yaml 작성",
-            "저장소 공개 API 분석"
-          ]
-        },
-        "use_when": "만들 스킬의 대상 저장소와 범위를 정해 create-skill에 넘길 브리프 파일이 필요할 때"
-      }
-    },
-    "armelhbobdad/bmad-module-skill-forge:src/skf-campaign/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8fdf0bbc5def4d5361cd4cdd8275a9c637194fc4",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "uv run scripts/campaign-validate-state.py --state-file {stateFile}",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 라이브러리에 걸친 15개 이상의 스킬을 의존성 순서대로 만들고 검사해 내보내는 캠페인을 관리합니다. 진행 상태는 파일로 남아 세션이 끊겨도 중단한 단계부터 이어서 진행할 수 있고, 현재 진행 상황을 읽기 전용으로 확인할 수도 있습니다. 단계별 결정과 품질 게이트 결과는 로그로 기록되어 나중에 근거를 되짚을 수 있습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "스킬 대량 제작",
-            "캠페인 진행 관리",
-            "의존성 추적",
-            "중단 후 재개"
-          ]
-        },
-        "use_when": "여러 라이브러리의 스킬을 한꺼번에 만들어야 하고 여러 세션에 걸쳐 진행 상황을 이어 가야 할 때"
-      }
-    },
     "aronhy/marketing-skill-hub:skills/growth-strategy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -5623,6 +5594,36 @@
           ]
         },
         "use_when": "블로그 글 하나를 링크드인, X, 쓰레드용 게시물로 나눠 일주일 동안 올리려 할 때"
+      }
+    },
+    "blsssdsavip/ai-trading-desk:skills/trading-desk/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6e06afbd7ac235f926ddd4a40393d2ac7d19c43e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "3. **Size**: `size = account x risk% / (|entry - stop| / entry)`. Use `examples/risk_calc.py` when you can run Python.",
+        "network_evidence": "Tag every number: `[SEEN source time]`, `[FROM RULES]` or `[GUESS]`. Re-read prices, never quote one from memory.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "finance",
+        "summary_ko": "개인 트레이딩 데스크의 매매 계획을 DESK_RULES.md에 적힌 위험 규칙에 맞춰 순서대로 점검합니다. 손절가가 없는 거래는 진행하지 않고, 손절 전에 청산되지 않는지, 일일 손실 한도와 보유 포지션 수를 넘지 않는지 확인한 뒤 포지션 크기를 계산해 journal.csv에 기록을 남깁니다. 메모코인은 러그 위험 체크리스트 12개 항목을 먼저 살펴보고, 가격은 매번 다시 조회해 출처와 시각을 표시합니다. 'stop', 'flat', 'kill' 명령으로 신규 거래 중단, 전체 청산, 청산 후 자동 루틴 해제를 처리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "매매 계획 점검",
+            "포지션 크기 계산",
+            "거래 기록",
+            "메모코인 러그 점검",
+            "매매 중단과 청산"
+          ]
+        },
+        "use_when": "손절가와 손실 한도를 정한 뒤 거래 크기를 계산하고 기록해야 할 때"
       }
     },
     "bluzir/claude-code-design:.claude/skills/apply-tweaks/SKILL.md": {
@@ -7995,17 +7996,17 @@
     "code-yeongyu/oh-my-openagent:.agents/skills/security-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "326ee29d6c102da2a1f9f8d26e63df91a1c5e157",
+      "skill_md_hash": "5a61c6e4eed3a78508dfe8b9d9f2dc7292ce0839",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Create one Team Mode run with these 5 members:",
-        "network_evidence": "Use `rg`, `git diff`, `git log`, LSP, and existing tests before assigning work.",
+        "code_evidence": "Call `team_create` with an inline spec:",
+        "network_evidence": "- CWE for root-cause weakness classification: https://cwe.mitre.org/",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "3명의 취약점 탐색 에이전트와 2명의 PoC 엔지니어가 코드베이스를 병렬로 점검해 실제로 악용 가능한지 증명하고, 근본 원인을 분류하며 악용 가능성에 따라 심각도를 정하는 보안 감사 절차입니다. 최종적으로 PASS, PASS WITH FINDINGS, BLOCK 중 하나의 판정과 취약점 표, 기각된 후보, 남은 위험을 보고서로 정리합니다. 팀 모드 설정이 필요하며, 위험한 공격은 로컬 자료나 안전한 정적 증명으로 대신합니다.",
+        "summary_ko": "이 스킬은 코드베이스나 변경 범위를 다섯 명의 팀 에이전트가 나눠 맡아 보안 취약점 후보를 찾고, 최소 재현 코드로 실제 악용 가능성을 검증해 심각도를 정하는 감사 절차를 진행합니다. 결과는 판정, 발견 항목, 근거와 공격 경로, 수정 방향, 제외된 후보와 남은 위험을 담은 보고서로 정리됩니다. 이 스킬은 oh-my-openagent의 팀 모드 설정이 있어야 실행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -8014,11 +8015,11 @@
           "use_cases": [
             "보안 리뷰",
             "취약점 감사",
-            "악용 가능성 검증",
-            "배포 전 보안 점검"
+            "배포 전 보안 점검",
+            "PoC 검증"
           ]
         },
-        "use_when": "배포 전에 변경분이나 릴리스 후보의 취약점이 실제로 악용 가능한지 확인해야 할 때"
+        "use_when": "배포 전에 변경 사항의 인증·권한·외부 입력 처리에서 실제로 악용될 수 있는 취약점이 있는지 확인해야 할 때"
       }
     },
     "codealive-ai/pragmatic-orchestration:skills/architecture-consilium/SKILL.md": {
@@ -22524,31 +22525,30 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8cb7e91191cb06a4c11c6711b186cd9a21f8dd2a",
+      "skill_md_hash": "3befaa29bdd43dddc09bf17711aed3339c940dc4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "./scripts/pr-merge.sh [-R owner/repo] [PR] [--dry-run|--self-reviewed|--retarget-stacked|--accept-step-failures] [--wait [--interval SEC] [--max-wait SEC] [--request-coderabbit]]",
+        "code_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "network_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "Git 브랜치 전략, Conventional Commits 작성, PR 생성과 리뷰, 리뷰 스레드 해결, 서명된 커밋 병합, 병합 충돌 처리까지 Git 협업 흐름 전반을 다룹니다. PR 상태를 확인하고 병합 게이트 조건을 점검하는 스크립트를 함께 제공하며, GitLab 병합 요청도 상태 조회에 쓸 수 있습니다. 실행 전에 저장소 상태와 필요한 조건을 확인하는 방식으로 진행합니다.",
+        "summary_ko": "GitHub PR 작업의 흐름을 안내하는 스킬로, 브랜치 전략과 Conventional Commits 작성, PR 생성과 리뷰, 리뷰 스레드 처리, 충돌 해결, 서명된 커밋 병합까지 다룹니다. pr-status.sh로 병합 게이트 상태와 다음 행동을 확인하고, 게이트가 열린 PR만 pr-merge.sh로 병합하도록 단계를 나눕니다. GitLab MR 상태 조회와 Forgejo/Gitea 병합도 일부 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 생성과 리뷰",
-            "커밋 규칙 작성",
-            "브랜치 전략",
-            "병합 게이트 점검",
-            "충돌 해결"
+            "PR 병합",
+            "커밋 규칙 적용",
+            "충돌 해결",
+            "리뷰 스레드 관리"
           ]
         },
-        "use_when": "여러 PR을 리뷰 스레드와 CI 확인을 거쳐 서명된 상태로 안전하게 병합해야 할 때"
+        "use_when": "여러 PR을 리뷰 스레드와 CI 상태를 확인하며 서명된 커밋으로 안전하게 병합해야 할 때"
       }
     },
     "lum1104/video-to-skill:SKILL.md": {
@@ -24108,30 +24108,30 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "21b24d8ebe20bb5729c4a63e1f7e83a078b6091e",
+      "skill_md_hash": "a59118aab821874c6ec4c7dfc0f8b87f49de9810",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "app.viewport.follow(player, app.viewport.AXIS.BOTH, 0.1);",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "game-dev",
-        "summary_ko": "melonJS 게임에서 카메라가 대상을 부드럽게 따라가도록 설정하고, 경계 제한, 흔들림과 페이드 같은 화면 연출, 미니맵용 보조 카메라를 구성하는 방법을 정리합니다. 또한 draw() 안에서 도형, 선, 그라디언트를 직접 그리는 법, 월드와 화면 좌표를 서로 바꾸는 법, 반복되는 그림을 미리 구워 두는 방법, 렌더링 결과의 픽셀을 읽는 방법도 다룹니다.",
+        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가고, 흔들림과 페이드, 줌과 기울임을 조절하며, 월드와 화면 좌표를 서로 바꿔 쓰는 방법을 정리합니다. 사용자 정의 draw() 안에서 도형, 선, 그라데이션을 직접 그리고, 클리핑과 마스크, 렌더 타깃 굽기, 픽셀 읽기까지 다룹니다. melonJS 2D 게임 화면 연출을 맡는 개발자에게 맞습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "게임 카메라 제어",
+            "카메라 제어",
             "화면 연출",
-            "즉시 모드 드로잉",
+            "melonJS 드로잉",
             "좌표 변환"
           ]
         },
-        "use_when": "melonJS 게임에서 플레이어를 따라가는 카메라를 만들거나 미니맵과 분할 화면을 추가하고 싶을 때"
+        "use_when": "melonJS 게임에서 플레이어를 카메라가 부드럽게 따라가고 화면 흔들림이나 페이드를 넣어야 할 때"
       }
     },
     "melvynx/video-agent-skills:skills/codex-images/SKILL.md": {
@@ -25981,7 +25981,7 @@
     "mvanhorn/cli-printing-press:skills/printing-press-import/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8fb2d01e8cd888e00992569d71fa2104b44ae9e8",
+      "skill_md_hash": "4581428553bf390b5f29e99fb4fdd50c939dc366",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -25991,7 +25991,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "공개 라이브러리에 올라온 CLI를 내부 라이브러리로 가져와, 새로 생성한 것과 같은 형태로 맞춰 줍니다. 모듈 경로를 되돌리고 관련 원고를 함께 배치하며, 가져온 뒤 빌드가 되는지 확인해 결과를 보고합니다. 로컬에 없는 CLI를 받아 다듬기 작업을 시작하거나, 손상되거나 잃어버린 내부 복사본을 복구할 때 씁니다. 덮어쓰기 전에는 기존 내부 복사본을 백업하고 최신 여부를 비교해 사용자에게 확인을 받습니다.",
+        "summary_ko": "공개 라이브러리에 올라온 CLI를 내부 라이브러리로 가져와, 새로 생성한 것과 같은 형태로 맞춰 줍니다. 모듈 경로를 로컬 형태로 되돌리고 함께 올라온 원고를 제자리에 두며, 기존 내부 사본이 있으면 백업을 먼저 남깁니다. 가져온 뒤에는 빌드가 되는지 확인하고 결과를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25999,39 +25999,39 @@
           ],
           "use_cases": [
             "CLI 가져오기",
-            "CLI 복구",
+            "내부 라이브러리 복구",
             "모듈 경로 복원"
           ]
         },
-        "use_when": "공개 라이브러리에 있는 CLI를 로컬에 가져와 다듬기 작업을 시작해야 할 때"
+        "use_when": "공개 라이브러리에 있는 CLI를 로컬에 아직 가지고 있지 않아 내부 라이브러리로 가져와야 할 때"
       }
     },
     "mvanhorn/cli-printing-press:skills/printing-press-publish/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8760fe659cdbb0263116f4e02aa8fec14bdb3685",
+      "skill_md_hash": "482e76a885c76a444c3fbf77801a5dc90adb7a87",
       "summary": {
         "accesses_network": true,
         "account_evidence": "GitHub CLI is not authenticated. Run `gh auth login` first.",
-        "category": "other",
+        "category": "development",
         "code_evidence": "cli-printing-press publish validate --dir <cli-dir> --json",
-        "network_evidence": "gh repo fork mvanhorn/printing-press-library --clone=false 2>&1; then",
+        "network_evidence": "git clone --filter=blob:none --depth 1 --sparse \"$REPO_URL\" \"$PUBLISH_REPO_DIR\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "로컬에서 생성한 CLI를 printing-press-library 공개 저장소에 Pull Request로 올려 줍니다. 패키징, 검증, 실제 API 대상 라이브 테스트를 거친 뒤 PR 본문에 검증 결과와 매뉴스크립트 링크를 채워 넣습니다. 검증이나 라이브 테스트가 막히면 PR을 만들지 않고 막힌 이유를 알려 줍니다. 원격 저장소에 인증 계정이 필요합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "로컬에서 생성한 CLI를 printing-press-library 공개 저장소에 올릴 풀 리퀘스트를 만들어 줍니다. 검증과 라이브 테스트를 거친 뒤 패키징하고, 같은 이름의 기존 CLI나 열린 PR이 있는지 확인해 새로 올리거나 기존 PR을 갱신합니다. 준비되지 않은 CLI는 PR을 만들지 않고 막힌 이유를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CLI 공개 등록",
-            "PR 생성",
-            "공개 라이브러리 배포"
+            "CLI 배포",
+            "공개 라이브러리 PR",
+            "CLI 패키징"
           ]
         },
-        "use_when": "직접 만든 API용 CLI를 공개 라이브러리에 PR로 등록하려고 할 때"
+        "use_when": "로컬에서 생성한 API용 CLI를 공개 라이브러리에 PR로 제출해야 할 때"
       }
     },
     "mvschwarz/openrig:skills/rigs/SKILL.md": {
@@ -28219,6 +28219,35 @@
           ]
         },
         "use_when": "Markdown으로 정리한 이력서를 지원서에 쓸 PDF로 바꾸고 레이아웃을 맞춰야 할 때"
+      }
+    },
+    "open-legal-products/mike-skills:assistant-workflows/ai-rule-catcher/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b2cc2bd316c979b5ef7277022780cc9da5936036",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "legal",
+        "code_evidence": null,
+        "network_evidence": "Every row fetched that day from the issuing court's own domain",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "legal-work",
+        "summary_ko": "미국 연방 법원과 주 법원에 제출하는 서면에 적용되는 생성형 AI 관련 의무를 법원 공식 사이트에서 확인해 날짜가 찍힌 표로 정리합니다. 국가 규칙, 법원 전체 규칙, 담당 판사의 명령, 서기실 절차까지 네 층위를 나눠 살피고, 폐지되었거나 판사가 떠난 뒤에도 게시된 명령을 가려냅니다. 제안 단계의 규칙을 확정된 규칙처럼 적지 않도록 상태를 표시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "법원 제출 서면 점검",
+            "AI 사용 공시 의무 확인",
+            "생성형 AI 규칙 조사",
+            "법원별 규칙 비교"
+          ]
+        },
+        "use_when": "연방 법원에 AI로 작성한 내용이 들어가는 서면을 내기 전, 해당 법원의 AI 제출 의무를 이번 달에 확인해야 할 때"
       }
     },
     "open-medica/open-medical-skills:skills/acls-protocol-assistant/SKILL.md": {
@@ -33714,30 +33743,30 @@
     "shibing624/agentica:agentica/skills/bundled/cron/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5f7b6571eda14fe2fe556412fa24d30c043cffee",
+      "skill_md_hash": "56c82ef5d5be20e6b76567f4ffa8b5400cf46a70",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Start a read-only watcher with `execute(background=True)` that loops on the job's exit marker (see the",
-        "network_evidence": "Check https://example.com/releases for a version newer than the one in ~/notes/last_release.txt. If there is one, write it to that file",
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "Check https://example.com/releases for a version newer than",
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "agentica의 cron 작업을 다루는 스킬로, 정해진 시간에 반복하거나 한 번만 실행할 작업을 예약하고 목록 확인, 일시정지, 재개, 수정, 즉시 실행을 할 수 있게 돕습니다. 예약된 작업은 현재 대화와 분리된 새 세션에서 사람 없이 돌아가므로, 목표와 제약, 막혔을 때의 행동까지 프롬프트에 담도록 안내합니다. 외부 상태를 계속 기다리는 경우에는 cron 대신 감시 방식을 쓰도록 구분해 줍니다.",
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "agentica의 예약 작업을 만들고, 목록을 보고, 일시 정지·재개·수정하며, 지금 바로 한 번 실행해 결과를 확인하게 해 줍니다. 예약 작업은 이 대화와 분리된 새 세션에서 돌기 때문에 필요한 목표와 제약을 프롬프트에 빠짐없이 적어 둡니다. 작업이 막히면 스스로 일시 정지하고 이유를 남기며, 변화가 없을 때는 정해진 표시만 돌려주도록 설계할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "정기 작업 예약",
-            "예약 작업 일시정지와 재개",
-            "예약 작업 즉시 실행"
+            "예약 작업 관리",
+            "반복 작업 자동화",
+            "작업 실행 확인"
           ]
         },
-        "use_when": "매일 아침 정해진 시간에 리포트를 받도록 반복 작업을 예약하고 싶을 때"
+        "use_when": "매일 아침 특정 웹페이지의 새 공지를 확인하는 작업을 정해진 시간에 자동으로 돌리고 싶을 때"
       }
     },
     "shigella520/mindtrain:plugins/mindtrain/skills/mindtrain/SKILL.md": {
@@ -33772,31 +33801,31 @@
     "shihaanhussain/odysseus:plugin/skills/odysseus/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4daabc8bc5f0414571684d8d43ef0324494643de",
+      "skill_md_hash": "7965af41c525fb1b6aa3013231f9fe7eea0ea8cf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "- `node scripts/doctor.mjs` says what works on this machine, and which fast-changing facts",
-        "network_evidence": "only update checks, trend scouting and new-tool searches use the internet.",
+        "code_evidence": "- No working browser (ChatGPT, bare containers): run the command doctor gives to install `@napi-rs/canvas` from npm.",
+        "network_evidence": "- No working browser (ChatGPT, bare containers): run the command doctor gives to install `@napi-rs/canvas` from npm.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "오디세우스는 영상, 광고, 캠페인을 아이디어부터 게시와 결과 확인까지 이어서 진행해 주는 스킬입니다. 5,109개 스타일 가운데 주제에 맞는 스타일을 골라 주고, 스타일마다 이미지 프롬프트와 네거티브 프롬프트, 영상 계획을 만들어 줍니다. 게시 뒤 조회수와 클릭 수를 기록해 다음에 할 일을 제안하는 흐름도 함께 제공합니다.",
+        "summary_ko": "오디세우스는 영상, 광고, 썸네일, 이미지 프롬프트를 아이디어에서 게시와 결과 확인까지 한 흐름으로 이끄는 제작 도구입니다. 수천 가지 애니메이션, 이미지, 영상 스타일 가운데 맞는 스타일을 추천하고, 스타일마다 이미지 프롬프트와 영상 계획을 만들어 줍니다. 게시한 영상의 조회수와 클릭 수를 기록하면 다음에 무엇을 만들지 제안합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "designer"
+            "designer",
+            "marketer"
           ],
           "use_cases": [
             "영상 제작",
             "썸네일 제작",
             "광고 영상",
-            "이미지 프롬프트 작성"
+            "이미지 프롬프트"
           ]
         },
-        "use_when": "짧은 영상이나 광고를 기획부터 게시까지 한 번에 진행하고 싶을 때"
+        "use_when": "유튜브 영상이나 광고 썸네일을 특정 아트 스타일로 만들고 싶은데 어떤 스타일이 맞을지 모를 때"
       }
     },
     "shinchven/nano-banana-skills:skills/anime-to-life/SKILL.md": {
@@ -38975,32 +39004,31 @@
     "vmware-skills/vmware-aiops:skills/vmware-aiops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "47da02f07642280b9f67f3fcbaaee547b745576d",
+      "skill_md_hash": "273b2cd19de2fb5ff891cebd23aa39b54d16d72e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Each vCenter/ESXi target requires a per-target password env var in ~/.vmware-aiops/.env following the pattern VMWARE_<TARGET_NAME_UPPER>_PASSWORD.",
+        "account_evidence": "Store its password in `~/.vmware-aiops/.env` (0600) or a secret manager (`VMWARE_<TARGET>_PASSWORD`).",
         "category": "devops",
-        "code_evidence": "vmware-aiops vm guest-exec <name> --cmd /usr/bin/python3 --args \"setup.py\" --user admin",
-        "network_evidence": "Only vmware-policy (audit/policy). No post-install scripts or background services.",
+        "code_evidence": "vmware-aiops vm power-on <name> [--target <t>]",
+        "network_evidence": "1. Verify target is reachable: `vmware-aiops doctor`",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "vSphere 환경에서 VM을 켜고 끄고, 복제·이주·스냅샷 관리와 OVA·템플릿 배포를 진행합니다. 게스트 명령 실행과 파일 전송, 여러 VM 일괄 작업, 다단계 계획과 롤백, 클러스터 HA·DRS 설정도 다룹니다. 알람 확인·초기화와 클러스터·VM·호스트 상태 점검도 제공하며, 쓰기 작업은 먼저 영향 범위 미리보기를 보여 준 뒤 확인을 받고 진행합니다.",
+        "summary_ko": "VMware vSphere 환경에서 VM의 전원 켜기·끄기, 복제, 스냅샷, 다른 호스트로의 마이그레이션, OVA와 템플릿 배포를 진행합니다. 게스트 OS 명령 실행과 파일 전송, 여러 VM 일괄 작업, 클러스터 구성, 알람 확인과 초기화까지 다룹니다. 삭제나 마이그레이션처럼 되돌리기 어려운 작업은 영향 범위를 먼저 보여 준 뒤 확정해야 실행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "VM 수명주기 관리",
-            "OVA 배포",
-            "VM 일괄 복제",
-            "알람 관리",
-            "클러스터 설정"
+            "VM 배포",
+            "VM 스냅샷 관리",
+            "VM 마이그레이션",
+            "클러스터 구성",
+            "vSphere 알람 관리"
           ]
         },
-        "use_when": "VMware 환경에서 여러 VM을 한 번에 복제하거나 OVA로 실습 환경을 배포하고, 이주 전에 영향 범위를 확인해야 할 때"
+        "use_when": "여러 VM을 템플릿으로 한꺼번에 복제해 테스트 환경을 만들거나, 특정 호스트의 VM을 다른 호스트로 옮겨야 할 때"
       }
     },
     "vojtaholik/good-css:skills/good-css/SKILL.md": {
@@ -41013,7 +41041,7 @@
     "yonatangross/orchestkit:src/skills/brainstorm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c59e908e6df5ee5081fac307522f7680455a1998",
+      "skill_md_hash": "039ac78651ab63e544ab473d8bdfd5388710bc0b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -41023,7 +41051,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "주제를 입력하면 여러 관점의 에이전트가 병렬로 설계 아이디어 10개 이상을 만들고, 실현 가능성을 걸러 7개 기준으로 점수를 매깁니다. 반대 의견 검토를 거쳐 상위 2~3개 접근법을 장단점 표와 테스트 전략과 함께 정리해 선택할 수 있게 보여 줍니다.",
+        "summary_ko": "하나의 아이디어를 여러 관점에서 10개 이상 펼쳐 보고, 실현 가능성으로 거른 뒤 7개 기준으로 점수를 매깁니다. 반론을 제기해 약점을 드러내고, 상위 2~3개 접근법을 장단점 표와 테스트 전략과 함께 정리해 선택할 수 있게 보여 줍니다. 단계마다 중간 결과를 나눠 보여 주며 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41031,12 +41059,12 @@
             "product"
           ],
           "use_cases": [
-            "설계 아이디어 발산",
-            "대안 비교",
-            "아키텍처 검토"
+            "설계 아이디어 발굴",
+            "접근법 비교",
+            "아키텍처 대안 검토"
           ]
         },
-        "use_when": "알림 시스템이나 결제 모듈처럼 설계 방향이 여러 개 떠올라 어떤 방식이 맞을지 비교해야 할 때"
+        "use_when": "기능 설계 방향을 정하기 전에 여러 구현 방식을 비교해야 할 때"
       }
     },
     "ysskrishna/ai-agent-skills:skills/ethical-thinking/SKILL.md": {
@@ -42424,7 +42452,7 @@
     "levnikolaevich/claude-code-skills:plugins/delivery-planning-suite/skills/ln-32-test-strategy-planner/SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "515bd76c98f7b03c4ba2fcaf1f7910db236f4b67"
+      "skill_md_hash": "b43a7352aa9d392dc8661d7bbb46cac9cb747f77"
     },
     "microsoft/azure-skills:skills/azure-ai/SKILL.md": {
       "prompt_version": "v6",

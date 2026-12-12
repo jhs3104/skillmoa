@@ -8144,17 +8144,17 @@
     "cloudishai/skills:skills/cloudish/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7413859821880ff25c1f9b8f7b6f50e1c8f86e67",
+      "skill_md_hash": "524539cc5db3afbbcb9f2255247dd3cfcce42874",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "devops",
-        "code_evidence": "tar --exclude='.env*' --exclude='.git' -czf context.tar.gz .",
+        "code_evidence": "builds images server-side, so no local Docker or `docker build` is needed —",
         "network_evidence": "curl -X POST https://cloudish.ai/api/v1/keys -H \"content-type: application/json\" \\",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "Dockerfile이나 소스 폴더로 웹사이트, API, 봇, 워커, MCP 서버 같은 앱을 서버에서 빌드해 컨테이너로 배포합니다. 배포된 앱은 추측하기 어려운 무작위 주소로 접속할 수 있고, 필요하면 영구 저장소와 도메인도 붙일 수 있습니다. 처음 API 키를 만들 때 가입 절차가 없고, 사용자가 나중에 키와 앱을 자신의 계정으로 가져갈 수 있습니다.",
+        "summary_ko": "Cloudish 플랫폼에 웹사이트, API, 봇, 워커, MCP 서버 같은 앱을 컨테이너로 배포하고 외부에서 접속할 수 있는 임의의 긴 주소를 받아 줍니다. 로컬 Docker 없이 Dockerfile이나 소스 폴더를 서버에서 빌드하며, 필요하면 영구 저장 볼륨과 비밀값도 함께 설정합니다. 배포 후에는 빌드 상태와 컨테이너 로그를 확인해 실행 여부를 검증하는 절차를 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8163,11 +8163,11 @@
           "use_cases": [
             "앱 배포",
             "컨테이너 호스팅",
-            "웹 서비스 공개",
-            "영구 저장소 연결"
+            "API 서버 운영",
+            "영구 저장 볼륨 설정"
           ]
         },
-        "use_when": "만든 웹 앱이나 봇을 인터넷에 올려 누구나 접속할 수 있는 주소를 얻어야 할 때"
+        "use_when": "로컬 Docker 없이 만든 웹앱이나 API를 온라인에 올려 외부 주소로 공유해야 할 때"
       }
     },
     "cocacola-lab/recursia:recursia/sim/rsi/debugging/SKILL.md": {
@@ -9219,35 +9219,6 @@
           ]
         },
         "use_when": "AI가 만든 코드 주석이나 문서 초안에서 불필요한 설명과 상투적인 문구를 걷어내야 할 때"
-      }
-    },
-    "darkroomengineering/cc-settings:skills/audit/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b164f0e2c88292bec5d16a51333af8f3d87dd955",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Keep source inspection read-only. Map with `rg --files`, `rg -n`, direct",
-        "network_evidence": "  - mcp: context7",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "저장소의 코드 구조, 문서, 업무 흐름, 성능, 테스트, 상태 전이, 위협 모델, 애니메이션, 검색 노출, 플랫폼 가이드라인, 기술 부채를 모드별로 전체 점검합니다. 발견 사항은 심각도 순으로 정리되며, 각 항목에 재현 시나리오와 권장 방향이 붙은 보고서가 docs/audits 아래에 만들어집니다. 전체 점검을 요청하면 여러 모드의 결과를 하나의 보고서로 합칩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드베이스 감사",
-            "문서 점검",
-            "성능 점검",
-            "기술 부채 파악"
-          ]
-        },
-        "use_when": "배포 전에 저장소 전체의 구조, 테스트, 성능 문제를 우선순위 목록으로 점검해야 할 때"
       }
     },
     "darthflute/social-calendar-skill:SKILL.md": {
@@ -13227,6 +13198,36 @@
           ]
         },
         "use_when": "팀이 내린 기술 결정을 ADR로 남기거나 기존 결정을 새 결정으로 대체해야 할 때"
+      }
+    },
+    "fyerstech/fyers-skills:skills/fyers-supercharge/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bda54cf947ea8c38c3fb0b24382482af2017ea01",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Install both skills together. **All of `fyers-trading`'s real-money safety rules apply unchanged**",
+        "category": "ai-agents",
+        "code_evidence": "scripts/scorecard.py — one standardized metric dict per variant (reuses fyers-trading's",
+        "network_evidence": "allowed-tools:",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "FYERS 매매 전략을 기준 버전으로 두고, 여러 전문 전략가 역할이 위험·수익·진입·청산 등을 검토해 변형 전략을 만들고 같은 조건으로 백테스트를 반복합니다. 3라운드마다 중간 보고서를 보여 주며 방향을 함께 정하고, 원래 전략은 비교용으로 그대로 남깁니다. 최종적으로 변형 전략 목록, 비교 대시보드, 진행 기록을 받을 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "트레이딩 전략 최적화",
+            "백테스트 비교",
+            "전략 변형 생성",
+            "과최적화 점검"
+          ]
+        },
+        "use_when": "FYERS 백테스트를 마친 전략의 낙폭을 줄이거나 수익성을 높이는 개선안을 여러 개 비교해 보고 싶을 때"
       }
     },
     "gabson0x/bountyforge:skills/hackenproof-triage-marketplace/SKILL.md": {
@@ -22555,30 +22556,30 @@
     "loverain1997/h3-autovideo-skillpack:skills/h3-multimodal-prompt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c2ef4a2400e572f788ad26369452626b1f5e7cd4",
+      "skill_md_hash": "e2cd403e47ad3c1e7d7d63f2b6d2f3dda5b9ff09",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "python tools/gate.py <项目根>",
+        "code_evidence": "python scripts/h3av.py check --project <项目根> --stage prompts",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "댄스 영상 한 구간이나 드라마 작업 한 건(Job)을 H3 Ref2VA 형식의 완전한 영상 생성 프롬프트로 써 줍니다. 편곡된 안무, 스토리보드, 음악 타임라인과 참고 이미지를 바탕으로 인물 정체성, 장면 세계, 시간축, 몸동작, 카메라, 소리 여섯 층을 한 문서로 정리합니다. 드라마는 계획 파일을 읽어 그대로 옮기며 새 동작이나 카메라를 덧붙이지 않습니다. 작성 뒤에는 출력 형식만 점검합니다.",
+        "summary_ko": "H3 Ref2VA 형식으로 댄스 영상 구간별 완결된 한국어 설명 기반 프롬프트를 쓰거나, 드라마 모드에서는 감독 계획의 작업 단위를 프롬프트로 옮깁니다. 정체성, 배경, 시간축, 동작, 카메라, 사운드를 여섯 영역으로 나누어 참조 이미지와 음악 연결 방식을 명시합니다. 작성 후에는 형식 검사로 구간 번호, 시간 코드, 참조 표기를 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "댄스 영상 프롬프트 작성",
-            "H3 Ref2VA 프롬프트",
-            "드라마 프롬프트 컴파일"
+            "H3 프롬프트 작성",
+            "댄스 영상 생성",
+            "드라마 작업 컴파일"
           ]
         },
-        "use_when": "안무와 참고 이미지, 음악 구간이 정해져 H3로 댄스 영상의 한 구간을 생성해야 할 때"
+        "use_when": "댄스 영상의 구간별 참조 이미지와 음악을 바탕으로 H3 영상 생성 프롬프트를 완성해야 할 때"
       }
     },
     "lovisdotio/motion2code:skills/motion2code/SKILL.md": {
@@ -22902,29 +22903,30 @@
     "luongnv89/claude-howto:.claude/skills/self-assessment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9ff9979a25d6951b4f3d0568aaa5b1b2f985e323",
+      "skill_md_hash": "24da051ba7f6a495daf389c12960fe3eb8e88148",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": "1. \"Configured an MCP server\" — e.g., GitHub, database, or other external data source",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "learning",
-        "summary_ko": "Claude Code의 10개 기능 영역을 퀴즈로 점검해 현재 숙련도를 레벨과 영역별 점수로 보여 줍니다. 빠른 진단과 세부 진단 중 고를 수 있으며, 채우지 않은 영역이 무엇인지 짚고 그에 맞춘 학습 순서와 연습 과제를 제안합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Claude Code 기능 10개 영역을 대상으로 퀵 또는 딥 진단을 진행하고, 영역별 점수와 부족한 부분을 보여 준 뒤 그 결과에 맞춘 학습 순서를 만들어 줍니다. 진단은 객관식 질문으로 이루어지며 결과는 초급, 중급, 고급 단계로 정리됩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "Claude Code 숙련도 진단",
+            "Claude Code 실력 진단",
             "학습 경로 설계",
-            "기능별 부족한 부분 파악"
+            "기능별 숙련도 점검"
           ]
         },
-        "use_when": "Claude Code를 어느 정도 다루는지 확인하고, 다음에 어떤 기능을 먼저 배울지 정하고 싶을 때"
+        "use_when": "Claude Code를 얼마나 쓰고 있는지 확인하고 다음에 무엇을 배울지 정하고 싶을 때"
       }
     },
     "luongnv89/claude-howto:03-skills/refactor/SKILL.md": {
@@ -24544,17 +24546,17 @@
     "meshy-dev/meshy-3d-agent:skills/meshy-3d-generation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f6211b9fd66e4e787b7721247f38a379b9c8d980",
+      "skill_md_hash": "529520cad38bd0e664d49bcbc6f92d5589ce52e5",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "With no credential at all (`auth status` lists no `profiles`), run `auth login`",
+        "account_evidence": "Cloud work reuses a working login, and signs in only when and as `meshy-cli/references/auth.md` says.",
         "category": "design",
-        "code_evidence": "1.0.0, install it with `npm install -g meshy-cli@1` and say so in one line",
+        "code_evidence": "Before the first Meshy command, run `meshy --version` in the shell, without asking.",
         "network_evidence": "- Run API, upload, download and mesh operations through the CLI. A local model must be GLB or",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "Meshy 서비스로 설명 글, 컨셉 아트, 스케치, 제품 사진, 장면 렌더 중 하나를 넣으면 실제로 쓸 수 있는 3D 모델을 만들어 줍니다. 게임, 웹, 영상, 인테리어 등 쓸 곳에 맞게 실제 크기와 원점, 면 수, 텍스처, GLB·FBX·OBJ·USDZ 같은 파일 형식을 맞추고, 필요하면 리깅과 애니메이션까지 이어서 처리합니다. 기존 모델의 리텍스처, 리메시, LOD, 크기 조정, 형식 변환에도 쓸 수 있습니다.",
+        "summary_ko": "Meshy CLI로 설명, 콘셉트 아트, 스케치, 제품 사진 같은 입력을 게임, 웹, AR, 영상에 바로 쓸 수 있는 3D 모델로 만들어 줍니다. 목적지에 맞춰 실제 크기와 원점, 폴리곤 수, 텍스처, GLB, FBX, OBJ, USDZ 같은 형식을 맞추고, 필요하면 리깅과 애니메이션까지 적용합니다. 마지막에는 결과 파일을 측정해 요구 조건을 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24563,13 +24565,12 @@
           ],
           "use_cases": [
             "3D 모델 생성",
-            "텍스처 입히기",
             "게임 에셋 제작",
-            "캐릭터 리깅",
-            "3D 파일 변환"
+            "3D 파일 형식 변환",
+            "모델 리깅과 애니메이션"
           ]
         },
-        "use_when": "게임이나 웹 페이지에 넣을 캐릭터나 소품을 참고 이미지와 닮은 3D 모델로 만들어야 할 때"
+        "use_when": "게임이나 웹 페이지에 넣을 캐릭터나 소품을 참고 이미지와 비슷한 3D 모델로 만들어야 할 때"
       }
     },
     "meta-quest/agentic-tools:skills/hz-new-project-creation/SKILL.md": {
@@ -25213,29 +25214,30 @@
     "mikutyan4/p-accept:.agents/skills/p-accept/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "04ddb82d000ecc619aae7c8ffa7777891f35ac50",
+      "skill_md_hash": "f909979aba03a8fd560a8a5af86c659779a67ae2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "평가 모델로 OPENAI_API_KEY, GEMINI_API_KEY, ANTHROPIC_API_KEY, DEEPSEEK_API_KEY 중 하나를 설정하거나 codex 로그인을 쓰라고 명시되어 있으며, 제공자 키가 반드시 필요합니다.",
         "category": "research",
-        "code_evidence": "p-accept evaluate \\",
-        "network_evidence": "p-accept search-peers --candidate /path/to/my_paper.pdf --venue ICLR --year 2027 --download-dir ./refs_ICLR_2026 --k 10",
-        "requires_external_account": false,
+        "code_evidence": "scripts/run_p_accept.sh 와 p-accept evaluate 명령으로 파이프라인을 실행하며, 원문의 uv pip install -e . 로 패키지를 설치합니다.",
+        "network_evidence": "Step 1에서 OpenReview와 arXiv 등에서 참조 논문 PDF를 자동으로 가져오는 fetch-refs 및 search-peers 명령이 나옵니다.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "논문 초안을 목표 학회의 전년도 채택 논문 10편과 비교해 채택 가능성을 추정합니다. 저자와 학회 정보를 가린 상태에서 여러 차례 순위를 매기고, 주요 차원별 백분위와 쌍별 비교 결과를 보여 줍니다. 학회 채택률을 반영한 확률과 신뢰 구간, 그리고 상위 3개 수정 우선순위를 함께 제시합니다.",
+        "summary_ko": "논문 초안을 목표 학회의 전년도 채택 논문 약 10편과 같은 분야에서 맹검 방식으로 비교해, 채택 가능성을 보정된 확률과 위치 등급으로 보여 줍니다. 결과 보고서는 PDF, 마크다운, JSON으로 만들어지며 차원별 강점과 약점, 채택 논문과의 쌍대 비교 결과, 개정 우선순위를 함께 담습니다. 분야가 같은 참조 논문을 고르는 절차가 중심이며, 실행은 로컬 CLI 명령으로 진행됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "researcher"
+            "researcher",
+            "developer"
           ],
           "use_cases": [
-            "논문 채택 가능성 평가",
+            "논문 채택 가능성 예측",
             "학회 제출 전 점검",
-            "논문 수정 우선순위 도출"
+            "채택 논문과 비교 평가"
           ]
         },
-        "use_when": "학회 제출 전 초안이 목표 학회의 전년도 채택 논문들과 비교해 어느 정도 경쟁력이 있는지 확인하고 싶을 때"
+        "use_when": "ICLR이나 ISCA 제출을 앞둔 초안이 같은 분야의 채택 논문들과 비교해 어느 위치인지 알고 싶을 때"
       }
     },
     "milind-soni/openmausbot-teams:teams/competitor-watch/skills/change-detection/SKILL.md": {
@@ -28623,6 +28625,36 @@
         "use_when": "GSD 로드맵에 남은 단계를 사람이 하나씩 지시하지 않고 마일스톤 끝까지 자동으로 진행시키고 싶을 때"
       }
     },
+    "openartifactsai/open-artifacts:artifact-types/slides/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "84d6e50666bad76aa209cb61b10934f54d2ab6af",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "open-artifacts check <root>",
+        "network_evidence": "Fonts: a Google Fonts link in faces href, https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300..700&display=swap",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "프레젠테이션 덱을 로컬 파일로 만들고 고쳐 줍니다. 슬라이드마다 1920×1080 화면에 맞는 HTML을 작성하고, 제목과 순서, 개요, 글꼴을 한곳에서 관리합니다. 편집 화면에서 글을 고치고 발표자 노트를 달고, 전체 화면 발표나 PDF, HTML, PowerPoint 내보내기도 할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "marketer",
+            "product"
+          ],
+          "use_cases": [
+            "프레젠테이션 제작",
+            "발표 자료 수정",
+            "슬라이드 내보내기"
+          ]
+        },
+        "use_when": "발표 자료나 제안서, 보고서 덱을 새로 만들거나 기존 슬라이드 폴더의 내용을 고쳐야 할 때"
+      }
+    },
     "openclaw/clawhub:.agents/skills/axiom-alerting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -29007,30 +29039,29 @@
     "openvet-projects/animal-meridian:skills/clinical/anesthesia-protocols/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "837023dc70d06d16399a826e350856519823826e",
+      "skill_md_hash": "1c9484f73367465a1cb80e9fb5072a1cb9a1839b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "health-lifestyle",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "misc",
-        "summary_ko": "개, 고양이, 말의 마취 프로토콜을 종별로 정리해 줍니다. 전투약, 유도, 유지, 진통 단계에서 쓸 약물과 용량 범위, 주의점을 품종 위험도와 함께 확인할 수 있습니다. 모니터링과 응급 대응은 짝이 되는 별도 스킬에서 다룹니다.",
+        "subcategory": "health",
+        "summary_ko": "개와 고양이, 말의 마취 프로토콜을 종별로 정리해 줍니다. 전투약, 유도, 유지, 진통 단계마다 약물 선택지와 용량 범위, 주의점을 표로 보여 주며, 품종별 주의 사항과 종별 차이도 함께 확인할 수 있습니다. 실제 용량은 최신 처방 자료와 환자 상태에 맞춰 확인해야 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "수의 마취 프로토콜",
-            "전투약 선택",
-            "마취 유도와 유지",
+            "수의 마취 계획",
+            "마취 약물 선택",
             "품종별 마취 주의"
           ]
         },
-        "use_when": "수술 종류와 동물 종에 맞는 전투약과 마취 유도제를 고를 때"
+        "use_when": "수술 전 개나 고양이, 말에게 어떤 전투약과 마취 유도제를 쓸지 정해야 할 때"
       }
     },
     "orchestra-research/ai-research-skills:03-fine-tuning/axolotl/SKILL.md": {
@@ -30403,6 +30434,35 @@
           ]
         },
         "use_when": "대시보드 KPI 카드에 이모지 대신 쓸 아이콘을 접근성 있게 만들어야 할 때"
+      }
+    },
+    "posaune0423/pstack-orca:skills/arena/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7056eafcf76689e9a09b4d1cc7f96c7d607cfded",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "같은 작업을 여러 후보가 각자 만들게 한 뒤, 미리 정한 평가 기준으로 가장 나은 결과물을 기반으로 고르고 다른 후보의 강점만 옮겨 넣습니다. 합쳐진 결과물은 마지막에 검증하며, 후보들이 같은 형태로 수렴하면 그 형태를 그대로 채택합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "설계안 비교",
+            "결과물 합성",
+            "산출물 검증"
+          ]
+        },
+        "use_when": "한 번의 시도로는 구조를 잘못 잡을 수 있는 중요한 산출물을 여러 설계안으로 비교해 골라야 할 때"
       }
     },
     "posit-dev/skills:alt-text/SKILL.md": {
@@ -32420,7 +32480,7 @@
     "rpraharaj/forward-deployed-engineer:fde-ai/skills/agent-action-safety/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3c95a6522535a14f17636bf95de263710bb1be6e",
+      "skill_md_hash": "cb08269288ca2e6d731e8b9b79b403cf89c23f2a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -32430,7 +32490,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "AI 에이전트가 도구로 실행할 수 있는 행동의 경계를 정의하고 검증합니다. 허용 리소스, 권한 확인, 승인 조건, 재시도와 실행 한도, 사람에게 넘기는 기준을 정리하고, 격리된 환경에서 우회 시도를 실제 실행 결과로 확인합니다. 데이터 쓰기, 메시지 발송, 결제 전에 어떤 행동이 가능한지 근거와 함께 기록합니다.",
+        "summary_ko": "AI 에이전트가 도구로 수행할 수 있는 작업의 경계를 정의하고 검증합니다. 허용 자원과 권한, 승인 규칙, 신뢰할 수 없는 콘텐츠 처리, 재시도와 실행 한도, 사람에게 넘기는 기준을 점검하고, 격리된 테스트에서 금지된 호출이 실제로 막히는지 확인해 기록을 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -32439,12 +32499,11 @@
           ],
           "use_cases": [
             "에이전트 도구 권한 점검",
-            "행동 경계 검증",
-            "승인 절차 설계",
-            "재시도 안전성 확인"
+            "승인 규칙 설계",
+            "에이전트 실행 안전성 테스트"
           ]
         },
-        "use_when": "에이전트가 데이터를 쓰거나 메시지를 보내거나 결제를 하기 전에 행동 경계를 확인해야 할 때"
+        "use_when": "에이전트가 데이터를 쓰거나 메시지를 보내거나 결제를 하기 전에 도구 권한과 승인 경계를 점검해야 할 때"
       }
     },
     "rrrrrredy/research-toolkit:SKILL.md": {
@@ -33937,30 +33996,30 @@
     "shibing624/agentica:agentica/skills/bundled/long-running-jobs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d939efd88b1297fbea86f2781404a40f9dac2224",
+      "skill_md_hash": "2604ad3c7f39bb837a670aa913f84c192ada2340",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "execute(command=\"tmux new-session -d -s train 'python train.py > train.log 2>&1; echo $? > train.exit'\")",
+        "category": "devops",
+        "code_evidence": "agentica watch --done 'test -f train.exit' --progress 'tail -n 3 train.log' --result 'tail -n 30 train.log; exit $(cat train.exit)'",
         "network_evidence": "execute(command=\"ssh gpu 'cd /w && setsid nohup sh -c \\\"python train.py > run.log 2>&1; echo \\\\$? > run.exit\\\" >/dev/null 2>&1 < /dev/null &'\")",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "세션이 끝나도 계속 돌아야 하는 긴 작업을 tmux나 nohup으로 띄우고, 진행 상황과 종료 여부를 추적해 끝나면 결과를 보고받을 수 있게 해 줍니다. 원격 서버에서 도는 학습 같은 작업도 같은 방식으로 감시할 수 있고, 연결이 끊기면 작업이 끝난 것으로 잘못 판단하지 않도록 구분해 알려 줍니다.",
+        "subcategory": "monitoring",
+        "summary_ko": "세션이 끝난 뒤에도 계속 돌아가야 하는 긴 작업을 실행하고, 진행 상황과 완료 여부를 주기적으로 확인해 결과를 보고받게 합니다. 원격 서버나 큐에서 도는 작업도 대상으로 하며, 여러 작업을 묶어 목표 단위로 상태를 관리하는 방법과 중단 신호를 구분하는 기준을 함께 안내합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
-            "장시간 작업 실행",
-            "원격 학습 모니터링",
-            "작업 완료 추적"
+            "장시간 작업 모니터링",
+            "원격 학습 추적",
+            "백그라운드 작업 관리"
           ]
         },
-        "use_when": "몇 시간짜리 모델 학습을 세션을 닫은 뒤에도 계속 돌리고 끝나면 결과를 받아야 할 때"
+        "use_when": "세션이 끝난 뒤에도 몇 시간씩 걸리는 모델 학습이나 원격 서버 작업을 계속 돌려야 할 때"
       }
     },
     "shinpr/sub-agents-skills:plugins/runner/skills/sub-agents/SKILL.md": {
@@ -39448,6 +39507,36 @@
         "use_when": "특정 회사나 원하는 업무 조건으로 채용 공고를 모아 내 프로필 기준 적합도를 비교하고 지원 우선순위를 정해야 할 때"
       }
     },
+    "voyager67/janestreet-agentic-skills:skills/agent-based-market-simulation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7bbc34a461b804890227f34271fe4258a7cc0de2",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": "Further reading",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "market-research",
+        "summary_ko": "에이전트 기반 주문장부 시뮬레이션으로 시장 규칙과 참여자 상호작용을 설계하고 검증하는 절차를 안내합니다. 호가 정책 변경이나 지연 차이, 대량 주문의 시장 충격처럼 실제로 일어나지 않은 시나리오를 비교 실험하는 데 쓰며, 합성 주문 흐름을 과거 실제 데이터로 착각하지 않도록 보고 기준을 함께 제시합니다. 실험마다 시드 여러 개, 기준선, 민감도 분석을 포함하도록 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "시장 미시구조 시뮬레이션",
+            "호가 정책 실험",
+            "시장 충격 분석",
+            "강화학습 실행 연구"
+          ]
+        },
+        "use_when": "호가 정책이나 지연 조건을 바꿨을 때 스프레드와 체결이 어떻게 달라질지 가상의 시장에서 실험해야 할 때"
+      }
+    },
     "vshulcz/deja-vu:skills/deja-search/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42348,7 +42437,7 @@
     "abedegno/exhume:skills/fingerprint-toolchain/SKILL.md": {
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
-      "skill_md_hash": "eb251279ab62bf1db3f1683fe10be719113a8a54"
+      "skill_md_hash": "cd84d0f9aa8053bd40d17a8a7d7b5dbbcbffda6d"
     },
     "alinaqi/maggy:skills/ai-models/SKILL.md": {
       "prompt_version": "v6",
@@ -42479,11 +42568,6 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "4d43839fb3e03d3cd9f36d243a52152188bbe1b8"
-    },
-    "open-legal-products/mike-workflows:assistant-workflows/any-rule-catcher/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "92ff337efd136103605d144470d85d6419d53202"
     },
     "sarveshtalele/claude-architect-exam-guide:foundations/ccar-f-examprep-coach/SKILL.md": {
       "prompt_version": "v6",
