@@ -1081,31 +1081,32 @@
     "agents365-ai/video-podcast-maker:skills/video-podcast-maker-lite/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "beb70b8487901a1ef75720d63a6ddde9d82ccbf9",
+      "skill_md_hash": "c91ef8b144292fb0b5222958eccc7d77cff52c71",
       "summary": {
         "accesses_network": true,
         "account_evidence": "export AZURE_SPEECH_KEY=\"...\"      # Azure Speech resource key",
         "category": "documents",
-        "code_evidence": "python3 \"${SKILL_DIR}/scripts/tts.py\" videos/{name}/podcast.txt videos/{name}/",
-        "network_evidence": "Azure Speech 서비스로 음성을 합성하므로 외부 API를 호출합니다.",
+        "code_evidence": "python3 \"${SKILL_DIR}/scripts/tts.py\" videos/{name}/podcast.txt videos/{name}/ --check   # lint only, free",
+        "network_evidence": "Azure TTS 호출을 위해 AZURE_SPEECH_KEY와 AZURE_SPEECH_REGION을 설정하고 음성을 합성합니다",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "주제를 입력하면 나레이션 대본을 쓰고 Azure TTS로 음성과 자막을 만든 뒤 Remotion으로 1080p 또는 4K 설명 영상을 만들어 줍니다. 대본과 음성을 먼저 확인하고 미리보기 후 렌더링하는 순서로 진행하며, 이미 만든 영상은 같은 폴더에서 수정할 수 있습니다.",
+        "summary_ko": "주제 하나를 넣으면 나레이션 대본을 쓰고, Azure TTS로 음성을 만든 뒤, Remotion으로 자막과 진행 바가 들어간 설명형 MP4 영상(1080p 또는 4K)을 만들어 줍니다. 대본을 확인받은 뒤에만 음성 합성과 렌더링을 진행하며, 한 번 만든 영상은 같은 폴더에서 수정해 다시 만들 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general",
-            "developer"
+            "marketer",
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "나레이션 영상 제작",
+            "설명형 영상 제작",
+            "나레이션 대본 작성",
             "TTS 음성 생성",
-            "Remotion 영상 렌더링",
-            "자막 생성"
+            "자막 포함 MP4 렌더링"
           ]
         },
-        "use_when": "주제를 바탕으로 사람 얼굴 없이 나레이션만 들어가는 설명 영상을 MP4로 만들어야 할 때"
+        "use_when": "주제로 나레이션 설명 영상을 만들거나 이 파이프라인으로 만든 영상을 고쳐야 할 때"
       }
     },
     "agentscope-ai/openjudge:skills/academic-eval/03-ref-hallucination-arena/SKILL.md": {
@@ -6762,35 +6763,6 @@
         "use_when": "AI로 만든 영상의 대사에 잡음이나 발음 문제가 있어 수리할지 재녹음할지 판단해야 할 때"
       }
     },
-    "caliber-ai-org/ai-setup:.agents/skills/find-skills/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "98ff5cfbe1e3332166bf08118189f8c1c6cbfd31",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "caliber skills --install <slug1>,<slug2>",
-        "network_evidence": "caliber skills --query \"<relevant terms>\"",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "프로젝트에 필요한 기술이나 작업에 맞는 커뮤니티 스킬을 공개 레지스트리에서 검색해 목록으로 보여 주고, 사용자가 고른 스킬을 이 프로젝트에 설치한 뒤 현재 작업에 바로 활용하도록 불러옵니다. 설치 전에는 사용자에게 검색 여부를 먼저 묻습니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "스킬 검색",
-            "스킬 설치",
-            "개발 도구 설정"
-          ]
-        },
-        "use_when": "새로운 기술이나 프레임워크로 작업을 시작하는데 관련 전문 스킬이 아직 설치되어 있지 않을 때"
-      }
-    },
     "calibre-labs/reforge-ai-evals:skills/eval-guide/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9277,7 +9249,7 @@
     "danjdewhurst/story-skills:skills/discovery-drafting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "697fb75a87875355f70be6380208f192b5c53954",
+      "skill_md_hash": "30490642569e506ea30106bb0d0c9509718309cd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -9287,19 +9259,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "개요 없이 인물과 이야기의 핵심(인물, 상황, 욕망, 장애물, 분위기)을 먼저 정한 뒤 장을 앞으로 써 나가는 소설 집필 방식을 안내합니다. 장을 마칠 때마다 새로 생긴 인물과 사건을 설정집과 대조해 모순이나 빠진 부분을 정리하고, 막다른 길과 미회수 질문은 3~5장마다 점검합니다. 미스터리처럼 복선이 먼저 깔려야 하는 장르에는 맞지 않습니다.",
+        "summary_ko": "Discovery Drafting은 아웃라인이나 설계도 없이 글을 쓰며 장면을 발견하듯 이어 가는 소설 집필을 돕습니다. 장별로 스토리 커널을 합의해 기록하고, 초고를 쓴 뒤 설정 기록과 어긋나는 부분을 맞춰 나갑니다. 3~5장마다 막다른 길을 점검하고, 중간과 완성 시점에는 구조 검토를 거칩니다. 집필 후에는 인덱스와 단어 수를 갱신하고 전체 일관성을 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "소설 초안 쓰기",
-            "설정집 정합성 맞추기",
-            "막다른 길 정리"
+            "소설 초고 집필",
+            "장 단위 설정 점검",
+            "막다른 길 점검",
+            "구조 검토"
           ]
         },
-        "use_when": "개요 없이 떠오르는 흐름대로 장편 소설 초안을 쓰면서 설정집을 함께 맞춰 가고 싶을 때"
+        "use_when": "아웃라인 없이 쓰기 시작한 장편 소설의 장들을 쓰면서 설정과 어긋나는 곳을 함께 맞춰 가야 할 때"
       }
     },
     "dannote/dot-pi:skills/ai-news/SKILL.md": {
@@ -12058,17 +12031,17 @@
     "flanchanxwo/javdb-cli:skills/javdb-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dc4a7e151d76d4b917e36d249859fe6b84b964a2",
+      "skill_md_hash": "63d651c756cac67b265addfef5190654b1ea3a56",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Personal lists (`lists`, `lists simple`, `top250`, `watched`, `want`, `recent`, `collections`) and remote writes require an account.",
+        "account_evidence": "Personal lists (`lists`, `lists simple`, `top250`, `watched`, `want`, `recent`, `collections`) and remote writes require an account. A saved token may be used automatically.",
         "category": "other",
         "code_evidence": "Run `javdb --version` and consult `javdb COMMAND --help` for the installed syntax.",
         "network_evidence": "Public queries may run anonymously. Personal lists (`lists`, `lists simple`, `top250`, `watched`, `want`, `recent`, `collections`) and remote writes require an account.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "설치된 javdb CLI로 JavDB에서 작품 검색, 상세 정보와 배우·제작사 등 항목 조회, 목록과 순위 확인을 진행합니다. 계정 로그인이나 목록·찜 변경처럼 사용자가 명시적으로 허락한 작업만 수행하며, 실행 전 명령 문법을 help로 확인하고 성공과 실패를 함께 보고합니다.",
+        "summary_ko": "설치된 javdb 명령줄 도구로 JavDB에서 작품과 배우, 목록, 랭킹, 태그, 자석 링크를 검색하고 조회하는 과정을 돕습니다. 계정 로그인, 목록 변경, 표시 설정, 미리보기 이미지 저장처럼 사용자가 명시적으로 승인한 작업만 진행하며, 쓰기 작업 전에는 대상과 범위를 확인합니다. 결과는 JSON 형식으로 받아 성공과 실패를 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12078,10 +12051,10 @@
             "JavDB 검색",
             "작품 정보 조회",
             "목록 관리",
-            "JavDB 계정 작업"
+            "미리보기 이미지 저장"
           ]
         },
-        "use_when": "설치된 javdb CLI로 JavDB의 작품 정보나 내 목록을 조회하거나 표시를 바꿔야 할 때"
+        "use_when": "JavDB에서 특정 작품이나 배우를 찾아 정보를 확인하거나, 내 목록과 랭킹을 javdb 명령으로 정리해야 할 때"
       }
     },
     "flonat/flonat-research:skills/bib-coverage/SKILL.md": {
@@ -12846,30 +12819,30 @@
     "galleonlabs/hypergrok-trading-desk:skills/hypergrok-bootstrap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6a4b79a05de2e925bde3cdce9ef889b160de0574",
+      "skill_md_hash": "7b097a4560a40c7899cc4444f7b30cbe1d91c11c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Creating the seven named Bots and the private Trading Floor group is in scope.",
+        "account_evidence": null,
         "category": "finance",
-        "code_evidence": "bash scripts/check.sh",
-        "network_evidence": "git clone --depth 1 --branch v1.10.2 https://github.com/galleonlabs/hypergrok-trading-desk.git hypergrok",
-        "requires_external_account": true,
+        "code_evidence": "python3 scripts/opening_bell.py --coin ETH",
+        "network_evidence": "git clone --depth 1 --branch v1.11.0 https://github.com/galleonlabs/hypergrok-trading-desk.git hypergrok",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "finance",
-        "summary_ko": "HyperGrok 트레이딩 데스크를 고정된 공개 릴리스에서 설치하고 점검하는 부트스트랩 스킬입니다. 공개 시장 스냅샷으로 첫 확인을 한 뒤 로컬 데스크 기록을 만들고, 일곱 개 역할의 봇과 공유 스킬 열일곱 개, 비공개 Trading Floor 그룹을 검증된 상태로 준비합니다. 마지막에는 확인 근거를 담은 영수증을 돌려주며, 준비되지 않은 항목은 준비 완료로 표시하지 않습니다.",
+        "summary_ko": "HyperGrok 트레이딩 데스크를 고정된 공개 릴리스 버전으로 구성하고 점검합니다. 일곱 개 역할의 봇 프로필과 열일곱 개 공유 스킬을 맞추고, 매매 팀 그룹방을 준비합니다. 마지막에는 항목별 확인 결과를 담은 점검 기록을 돌려주어 설정이 실제로 끝났는지 확인할 수 있게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "data"
+            "researcher",
+            "developer"
           ],
           "use_cases": [
-            "트레이딩 데스크 설치",
-            "에이전트 봇 구성",
-            "준비 상태 점검"
+            "트레이딩 데스크 구성",
+            "에이전트 팀 설정",
+            "설정 점검"
           ]
         },
-        "use_when": "HyperGrok 트레이딩 데스크를 처음 세팅하거나, 기존 데스크를 복구하거나, 준비 상태를 점검해야 할 때"
+        "use_when": "HyperGrok 트레이딩 데스크를 처음 세팅하거나 기존 설정이 제대로 되어 있는지 점검해야 할 때"
       }
     },
     "gapmiss/obsidian-plugin-skill:.agents/skills/obsidian/SKILL.md": {
@@ -14068,6 +14041,35 @@
           ]
         },
         "use_when": "특정 지역의 카페나 미용실 같은 업체 목록과 연락처를 영업 대상으로 모아야 할 때"
+      }
+    },
+    "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-dart/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "801a3b00f2ea0388909e41bba9d383b466752b63",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "timeout 300 dart analyze",
+        "network_evidence": "On a checkout you do not trust, such as a contributor pull request, read the build, test, and task scripts first. Run them only with the user's consent or in a sandbox that holds no credentials, becau",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Dart 3.10~3.14에서 바뀐 문법과 API를 반영해 CLI, 서버, 패키지 코드를 작성하고 검토하도록 돕습니다. 분석기 설정과 패키지 선택 기준을 함께 제시해 첫 분석에서 오류가 적게 나도록 안내합니다. Flutter 위젯이나 스토어 배포는 다루지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Dart 코드 작성",
+            "Dart 코드 리뷰",
+            "SDK 업그레이드 점검",
+            "분석기 설정"
+          ]
+        },
+        "use_when": "Dart로 CLI나 서버, 패키지를 새로 쓰거나 SDK 버전을 올리면서 코드를 고쳐야 할 때"
       }
     },
     "gotalab/goal-setter-skill:plugins/goal-setter/skills/goal-setter/SKILL.md": {
@@ -17157,31 +17159,31 @@
     "itpartypattaya/hermes-dreaming:skills/dreaming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9ae929a49998d5f0034eb37a273be490669c2af4",
+      "skill_md_hash": "a3f1b97dae84b50c84c0740c32056280644509e9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/dream.py\" --dry-run",
-        "network_evidence": null,
+        "network_evidence": "The optional cloud judge, off by default, sends fact–message pairs to a decision model",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Hermes 에이전트의 메모리를 밤마다 정리하는 스킬입니다. 사람이 실제로 한 말로 후보 사실을 검증해 저장할 만한 것만 제안하고, 오래된 기억이 아직 맞는지 질문합니다. 답을 받으면 메모리를 고치거나 거부 목록에 기록하며, 메모리 파일이 차기 전에 미리 알려줍니다. 저장 여부는 사용자가 결정하고 항목마다 저장 또는 거부로 마무리됩니다.",
+        "summary_ko": "에이전트가 사용자와 나눈 대화를 매일 밤 검토해 메모리에 남길 만한 사실을 골라 줍니다. 대화에서 사람이 실제로 말한 내용과 맞는 항목만 후보로 올리고, 오래된 메모리 항목이 아직 맞는지, 메모리 파일이 가득 차는지도 함께 알려 줍니다. 제안은 에이전트가 메모리 도구로 직접 적용하며, 모든 후보는 기록되거나 거절됩니다. 사용자가 답한 내용에 따라 사실을 고치거나 지우고, 중복된 사실은 합칠지 묻습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
             "에이전트 메모리 정리",
-            "사실 검증",
+            "사실 검토",
             "중복 사실 병합",
             "메모리 용량 관리"
           ]
         },
-        "use_when": "Hermes 메모리가 쌓여 오래된 사실과 중복 항목을 정리하고 싶을 때"
+        "use_when": "에이전트의 메모리가 쌓여 오래된 내용과 중복을 정리하고 싶을 때"
       }
     },
     "itsmostafa/aws-agent-skills:skills/ec2/SKILL.md": {
@@ -17391,33 +17393,31 @@
     "jacob-bd/gemini-notebook-mcp-cli:src/notebooklm_tools/data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a9e76c614470af8b8b94b49579631b13888ac30f",
+      "skill_md_hash": "501f975258aea9e7f207523de9a3e63aa3c75857",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Gemini Notebook 계정 로그인이 필요합니다",
-        "category": "productivity",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh",
-        "network_evidence": "Google Drive에서 자료 가져오기 또는 외부 URL 추가",
+        "account_evidence": "Run `nlm login` for first-time setup or confirmed stale/missing credentials. Saved cookies often remain usable for weeks.",
+        "category": "ai-agents",
+        "code_evidence": "nlm --ai                # Full AI-optimized documentation (RECOMMENDED)",
+        "network_evidence": "Use `source_add` with these `source_type` values:",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "Gemini Notebook(구 NotebookLM)을 명령줄 nlm과 MCP 서버로 다루는 방법을 안내하는 스킬입니다. 노트북 생성, 웹·유튜브·텍스트·드라이브 자료 추가, 팟캐스트·보고서·퀴즈·슬라이드·인포그래픽·만화 같은 산출물 생성, 자료 기반 질의응답, 리서치 실행, 사용량 확인을 순서에 맞게 진행하도록 돕습니다. 삭제와 산출물 생성 전에는 사용자 확인을 거치는 절차가 포함되어 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Gemini Notebook(구 NotebookLM)을 명령줄 nlm과 MCP 도구로 다루는 방법을 안내하는 스킬입니다. 노트북 생성과 소스 추가, 리서치, 팟캐스트·보고서·퀴즈·슬라이드·인포그래픽·만화·웹 앱 같은 결과물 생성, 질의응답, 사용량 확인까지 순서대로 진행하도록 돕습니다. 삭제나 생성 전에는 사용자 승인을 받도록 규칙이 정해져 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general",
-            "researcher",
-            "writer"
+            "researcher"
           ],
           "use_cases": [
-            "노트북 자료 관리",
-            "팟캐스트 생성",
-            "보고서와 슬라이드 생성",
-            "자료 기반 질의응답",
-            "웹 리서치"
+            "Gemini Notebook 자동화",
+            "노트북 소스 관리",
+            "팟캐스트·보고서 생성",
+            "리서치 자료 수집"
           ]
         },
-        "use_when": "여러 소스를 모아 둔 Gemini Notebook에서 팟캐스트나 슬라이드 같은 산출물을 만들거나 자료에 질문해야 할 때"
+        "use_when": "흩어진 자료를 Gemini Notebook에 모아 팟캐스트나 슬라이드 같은 결과물을 자동으로 만들고 싶을 때"
       }
     },
     "jacobjandon/onionclaw:SKILL.md": {
@@ -20249,33 +20249,31 @@
     "komako-workshop/stringers:skills/stringers/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "248ae92519ac443861780a3a59f7d9593ab1654e",
+      "skill_md_hash": "718a50bf94c15140fe0d565dfc4c83969a1e61c7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "run the read-only `stringer-preflight` scanner first",
-        "network_evidence": "Works immediately via zero-login live trial (15 tools, `POST /mcp/trial/call`)",
+        "account_evidence": "`STRINGERS_API_KEY` (`~/.config/stringers/key` → `POST /mcp/call` Bearer)",
+        "category": "development",
+        "code_evidence": "npx 명령으로 로컬 스크립트를 실행하는 설명이 있으며 stringer-preflight 스캐너를 먼저 실행하라고 지시합니다. 정확한 명령은 본문에 없습니다.",
+        "network_evidence": "`POST /mcp/trial/call`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "Stringers(stringers.io)는 SwiftUI, Expo, React Native, Flutter로 앱을 만드는 인디 모바일 앱 개발자를 위한 작업 도구입니다. 화면 디자인과 UI 스타일 선택, 60fps 동작 설계, 온보딩과 결제 화면 구성, 홍보 영상 스크립트, 앱스토어 등록 정보와 키워드, 앱 시장 조사, 제출 전 심사 위험 점검까지 일곱 가지 작업을 나누어 도와줍니다.",
+        "subcategory": "frontend",
+        "summary_ko": "모바일 앱 화면을 새로 만들거나 어색한 UI를 고칠 때 쓰는 스킬로, 앱의 기존 구조와 기능을 유지한 채 시각 스타일과 애니메이션 감각을 다듬는 방향을 안내합니다. 온보딩과 결제 화면, 스토어 등록 정보, 프로모션 영상 등 출시 전후 작업을 함께 다룰 수 있고, 여러 트랙을 필요한 것만 골라 불러 씁니다. 심사 제출 전에는 반려 원인을 미리 점검하는 기능도 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer",
-            "marketer"
+            "designer"
           ],
           "use_cases": [
             "모바일 UI 디자인",
-            "60fps 애니메이션",
-            "온보딩·결제 화면 설계",
-            "앱스토어 ASO",
-            "앱 심사 사전 점검"
+            "앱 애니메이션",
+            "앱스토어 심사 점검",
+            "온보딩 결제 화면 설계"
           ]
         },
-        "use_when": "직접 만든 iOS 앱을 제출하기 전에 심사 거절 위험을 점검하거나 거절 사유에 답변을 준비해야 할 때"
+        "use_when": "기존 모바일 앱 화면이 촌스럽거나 AI가 만든 것처럼 보여 시각 스타일을 다듬어야 할 때"
       }
     },
     "komunite/kalfa:.claude/skills/ai-automation/ai-bias-audit/SKILL.md": {
@@ -22587,30 +22585,30 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3befaa29bdd43dddc09bf17711aed3339c940dc4",
+      "skill_md_hash": "69bd6c45d4c40c16675e6868846126ceb4bf35ab",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "GitHub 계정 또는 gh CLI 인증이 필요합니다",
         "category": "development",
-        "code_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
-        "network_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
+        "code_evidence": "./scripts/pr-merge.sh [-R owner/repo] [PR] [--dry-run|--self-reviewed|--retarget-stacked|--accept-step-failures] [--wait [--interval SEC] [--max-wait SEC] [--request-coderabbit]]",
+        "network_evidence": "Merge; refuses when the gate is shut:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "GitHub PR 작업의 흐름을 안내하는 스킬로, 브랜치 전략과 Conventional Commits 작성, PR 생성과 리뷰, 리뷰 스레드 처리, 충돌 해결, 서명된 커밋 병합까지 다룹니다. pr-status.sh로 병합 게이트 상태와 다음 행동을 확인하고, 게이트가 열린 PR만 pr-merge.sh로 병합하도록 단계를 나눕니다. GitLab MR 상태 조회와 Forgejo/Gitea 병합도 일부 지원합니다.",
+        "summary_ko": "Git 브랜치 전략, Conventional Commits 작성, PR 생성과 리뷰, 머지 전 게이트 확인과 머지, 리뷰 스레드 처리, 충돌 해결을 단계별로 안내합니다. GitHub를 중심으로 동작하며 GitLab MR 상태 확인과 Forgejo/Gitea 머지 절차도 포함합니다. 서명된 커밋과 DCO sign-off 검사를 push 전에 수행하도록 규칙을 정해 둡니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 병합",
-            "커밋 규칙 적용",
+            "PR 머지",
+            "Conventional Commits 작성",
             "충돌 해결",
-            "리뷰 스레드 관리"
+            "커밋 서명 관리"
           ]
         },
-        "use_when": "여러 PR을 리뷰 스레드와 CI 상태를 확인하며 서명된 커밋으로 안전하게 병합해야 할 때"
+        "use_when": "여러 PR이 얽힌 브랜치를 서명된 커밋으로 정리해 리뷰 스레드를 모두 해결한 뒤 안전하게 머지해야 할 때"
       }
     },
     "lum1104/video-to-skill:SKILL.md": {
@@ -26100,29 +26098,29 @@
     "mvanhorn/cli-printing-press:skills/printing-press-publish/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "482e76a885c76a444c3fbf77801a5dc90adb7a87",
+      "skill_md_hash": "3c6bacfa4533bf9006d4b9899bcb12961a303f91",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "GitHub CLI is not authenticated. Run `gh auth login` first.",
-        "category": "development",
+        "account_evidence": "Before setup or validation, check the invocation context.",
+        "category": "ai-agents",
         "code_evidence": "cli-printing-press publish validate --dir <cli-dir> --json",
-        "network_evidence": "git clone --filter=blob:none --depth 1 --sparse \"$REPO_URL\" \"$PUBLISH_REPO_DIR\"",
+        "network_evidence": "gh repo fork mvanhorn/printing-press-library --clone=false 2>&1; if ! gh repo fork mvanhorn/printing-press-library --clone=false 2>&1; then",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "로컬에서 생성한 CLI를 printing-press-library 공개 저장소에 올릴 풀 리퀘스트를 만들어 줍니다. 검증과 라이브 테스트를 거친 뒤 패키징하고, 같은 이름의 기존 CLI나 열린 PR이 있는지 확인해 새로 올리거나 기존 PR을 갱신합니다. 준비되지 않은 CLI는 PR을 만들지 않고 막힌 이유를 보고합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "로컬에서 생성한 CLI를 공개 printing-press-library 저장소에 올리는 풀 리퀘스트를 만들어 줍니다. 검증과 라이브 테스트를 통과한 CLI만 패키징해 브랜치에 커밋하고, 기존 PR이 있으면 갱신하며, 이름이 겹치면 처리 방법을 묻습니다. 차단된 API를 기록하는 journal PR 모드도 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CLI 배포",
-            "공개 라이브러리 PR",
-            "CLI 패키징"
+            "CLI 배포 PR 생성",
+            "공개 라이브러리 기여",
+            "PR 갱신"
           ]
         },
-        "use_when": "로컬에서 생성한 API용 CLI를 공개 라이브러리에 PR로 제출해야 할 때"
+        "use_when": "생성하고 검증을 마친 CLI를 공개 라이브러리에 PR로 올리고 싶을 때"
       }
     },
     "mvschwarz/openrig:skills/rigs/SKILL.md": {
@@ -33923,30 +33921,28 @@
     "shinyobjectz/raea:skills/swipe-graph/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4da9a7e962d47165868a54ec7e929746905035db",
+      "skill_md_hash": "0a75dd40b508e1d33b403b9e41dcb4baad34ba87",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "`curl -fsSL https://raw.githubusercontent.com/shinyobjectz/raea-skills/main/skills/swipe-graph/install.sh | sh`",
-        "network_evidence": "`curl -fsSL https://raw.githubusercontent.com/shinyobjectz/raea-skills/main/skills/swipe-graph/install.sh | sh`",
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "이 스킬은 스와이프 그래프 안내 페이지입니다. 스와이프 그래프는 이제 브랜드나 컨셉의 취향을 하나의 파일로 담는 fingerprint 스킬의 구성 요소이며, 만들기, 보관, 그리기는 fingerprint 스킬이 맡습니다. 기존 swipe 명령은 그대로 쓸 수 있고, 이전에 만든 그래프도 계속 동작합니다.",
+        "runs_external_code": false,
+        "subcategory": "skill-authoring",
+        "summary_ko": "이 스킬은 스와이프 그래프 기능을 fingerprint 스킬로 옮겼음을 알려주는 안내입니다. 기존 swipe 명령은 그대로 쓸 수 있고, 그래프 파일은 fingerprint 파일에 넣거나 직접 추가한 게시물을 의미 기준으로 찾는 방식으로 관리됩니다. 실제 작업은 fingerprint 스킬의 SKILL.md를 읽고 따르도록 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "designer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
-            "브랜드 취향 정리",
-            "스와이프 그래프 관리",
-            "레퍼런스 모으기"
+            "스킬 이전 안내",
+            "fingerprint 스킬 찾기"
           ]
         },
-        "use_when": "swipe-graph 스킬 이름이나 설치 명령을 보고 어느 스킬을 써야 할지 알아야 할 때"
+        "use_when": "swipe-graph 스킬 이름이나 설치 도구를 보고 이전 방식이 어디로 옮겨졌는지 확인해야 할 때"
       }
     },
     "shinyobjectz/raea:skills/video-decompiler/SKILL.md": {
@@ -35463,17 +35459,17 @@
     "stickerdaniel/linkedin-mcp-server:plugins/linkedin-mcp-server/skills/linkedin-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "78a6b1baac9d3c75fa8a61615a713acd813eeafd",
+      "skill_md_hash": "edd1a33f05cf1d0b11b8f870373a756f1ee5bddc",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The server uses a managed Chromium browser and the user's own LinkedIn session.",
-        "category": "productivity",
+        "category": "marketing",
         "code_evidence": null,
-        "network_evidence": "- Profiles: `get_my_profile`, `get_person_profile`, `search_people`, and",
+        "network_evidence": "The server uses a managed Chromium browser and the user's own LinkedIn session.",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "communication",
-        "summary_ko": "linkedin-mcp-server 플러그인으로 LinkedIn의 프로필, 회사, 채용 공고, 게시물, 받은 메시지를 조회해 필요한 정보를 정리합니다. 메시지 답장, 연결 요청, 공고 저장 같은 쓰기 작업은 사용자가 대상과 내용을 명시적으로 승인한 경우에만 진행하며, 지원서 양식은 내용을 확인한 뒤 제출 단계까지 다룹니다.",
+        "subcategory": "sales",
+        "summary_ko": "linkedin-mcp-server 플러그인의 LinkedIn MCP 서버로 프로필, 회사, 채용 공고, 게시물, 받은 메시지를 조회합니다. LinkedIn을 명시적으로 요청할 때만 가장 작은 읽기 작업부터 시작해 조회 결과와 추론을 구분해 정리합니다. 연결 요청이나 메시지 발송 같은 쓰기 작업은 사용자가 수신자와 내용을 명시적으로 승인한 경우에만 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35482,12 +35478,13 @@
           ],
           "use_cases": [
             "LinkedIn 프로필 조회",
+            "회사 정보 조사",
             "채용 공고 검색",
-            "LinkedIn 메시지 확인",
-            "아웃리치 메시지 작성"
+            "메시지 확인 및 답장",
+            "잠재 고객 연락"
           ]
         },
-        "use_when": "채용 후보자나 거래처 담당자의 LinkedIn 프로필과 회사 정보를 확인하고 연락용 메시지 초안을 준비해야 할 때"
+        "use_when": "특정 인물이나 회사의 LinkedIn 정보를 확인하고 연락할 후보를 정리해야 할 때"
       }
     },
     "stjbrown/agent-knowledge:skills/kb/SKILL.md": {
@@ -36170,6 +36167,37 @@
           ]
         },
         "use_when": "Cloudflare Agents SDK로 만든 에이전트의 라우팅이나 상태 동기화가 재연결 후 어긋날 때"
+      }
+    },
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/supabase-postgres-best-practices/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6400792389dfcc82c81953054e546bd72ebcd259",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "Postgres 테이블과 컬럼 설계, 인덱스, 쿼리, 연결 관리, 락, 데이터 접근 패턴을 점검할 때 참고할 규칙 모음입니다. 느린 쿼리나 연결 고갈 같은 성능 문제뿐 아니라 스키마 변경, 마이그레이션, 행 단위 보안 정책 작성에도 적용할 수 있습니다. 주제별 참고 문서를 골라 읽으며 잘못된 예시와 올바른 예시를 비교해 SQL을 고칩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "Postgres 쿼리 최적화",
+            "스키마 설계 점검",
+            "인덱스 설계",
+            "연결 풀 설정",
+            "RLS 정책 작성"
+          ]
+        },
+        "use_when": "Postgres 테이블에 컬럼을 추가하거나 쿼리가 느려져 인덱스 설계를 검토해야 할 때"
       }
     },
     "sylphai-inc/skills:skills/create-skill/SKILL.md": {
@@ -37743,31 +37771,32 @@
     "tradermonty/claude-trading-skills:skills/data-quality-checker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0371af20783b8ae699aebc66b9484b655ddddf78",
+      "skill_md_hash": "baa7d5b1ad30b57cb0d1f0f77b1cc2a49f146e50",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "finance",
+        "category": "data",
         "code_evidence": "python3 skills/data-quality-checker/scripts/check_data_quality.py \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "finance",
-        "summary_ko": "시장 분석 문서나 블로그 글을 발행하기 전에 가격 규모, 종목 표기, 날짜와 요일, 배분 합계, 단위 사용을 점검하는 도구입니다. 문제로 보이는 항목을 오류와 경고, 참고 사항으로 나누어 보여 주고, 사람이 검토할 수 있도록 근거가 된 줄 번호와 문맥을 함께 정리합니다. 영어와 일본어 문서를 모두 다룰 수 있으며, 발견 사항은 차단 조건이 아니라 검토용 안내로 제공됩니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "시장 분석 문서나 블로그 글을 발행하기 전에 가격 단위, 종목 표기, 날짜와 요일, 배분 합계, 단위 혼용 같은 데이터 오류를 찾아 검토 목록으로 정리합니다. 또한 과거 특정 날짜의 종목 명단과 관측값을 대조해, 주식 엣지 탐색 전에 패널이 완전한지 오프라인으로 판정합니다. 데이터가 부족하면 통과시키지 않고 INSUFFICIENT_DATA로 막습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "data",
             "researcher",
             "writer"
           ],
           "use_cases": [
             "시장 분석 문서 검증",
-            "날짜와 요일 점검",
-            "배분 비율 점검",
-            "발행 전 데이터 품질 검토"
+            "날짜·요일 오류 점검",
+            "리서치 패널 완전성 검사",
+            "백테스트 전 데이터 검증"
           ]
         },
-        "use_when": "주간 전략 블로그나 시장 분석 리포트를 발행하기 전에 ETF와 선물 가격 혼동, 요일 불일치, 배분 합계 오류를 확인해야 할 때"
+        "use_when": "주간 전략 블로그나 시장 분석 보고서를 발행하기 전에 숫자와 날짜가 맞는지 점검해야 할 때"
       }
     },
     "tradermonty/hermes-trading-agent:skills/trading-cron-brief-writer/SKILL.md": {
@@ -39066,17 +39095,17 @@
     "vmware-skills/vmware-aiops:skills/vmware-aiops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5785d67bdc49f4178c391ea63eaeb4b73f7f2719",
+      "skill_md_hash": "586b124e459be63a3aba1f36309b2b5e62de3316",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Each vCenter/ESXi target requires a per-target password env var in ~/.vmware-aiops/.env following the pattern VMWARE_<TARGET_NAME_UPPER>_PASSWORD",
+        "account_evidence": "Each vCenter/ESXi target requires a per-target password env var in ~/.vmware-aiops/.env following the pattern VMWARE_<TARGET_NAME_UPPER>_PASSWORD.",
         "category": "ai-agents",
-        "code_evidence": "uv tool install vmware-aiops==2.5.5",
-        "network_evidence": "Quick Install uv tool install vmware-aiops==2.5.5 requires package download from the network",
+        "code_evidence": "Run `vmware-aiops hub status` to see which family members are installed.",
+        "network_evidence": "Webhooks: Disabled by default. When enabled, the daemon posts to user-configured URLs only",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "VMware vSphere 환경에서 VM의 전원 켜기·끄기, 복제, 스냅샷, 마이그레이션, OVA·템플릿 배포를 대화형으로 수행하고, 게스트 명령 실행과 파일 전송, 여러 VM 일괄 작업, 다단계 계획과 롤백까지 다룹니다. 데이터스토어 이미지 검색과 경보 확인·초기화, 클러스터·VM·호스트 상태 점검도 제공합니다. 쓰기 작업은 먼저 영향 범위를 미리 보여 주는 방식으로 진행됩니다.",
+        "summary_ko": "VMware vSphere 환경에서 VM의 전원 제어, 복제, 스냅샷, 이동, OVA·템플릿 배포를 대화로 처리합니다. 게스트 명령과 파일 전송, 여러 VM을 한 번에 다루는 일괄 작업, 계획 후 적용과 롤백, 클러스터 HA·DRS 설정, 알람 확인과 초기화도 지원합니다. 쓰기 작업은 먼저 영향 범위를 미리 보여 주고 확인을 받은 뒤 실행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -39087,11 +39116,11 @@
             "VM 수명주기 관리",
             "OVA 배포",
             "VM 일괄 복제",
-            "경보 관리",
-            "게스트 명령 실행"
+            "게스트 명령 실행",
+            "vSphere 알람 관리"
           ]
         },
-        "use_when": "vSphere에서 여러 VM을 일괄 복제하거나 OVA로 테스트 환경을 배포하고 만료 시간을 설정해야 할 때"
+        "use_when": "vSphere에서 VM을 여러 대 복제하거나 OVA로 배포한 뒤 TTL 자동 삭제까지 설정해야 할 때"
       }
     },
     "vojtaholik/good-css:skills/good-css/SKILL.md": {
@@ -40607,17 +40636,17 @@
     "xzhih/app-icon-skill:skills/app-icon-template-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b32824249a22fec3bd37f3112826c3b1526c80a",
+      "skill_md_hash": "b44373575898e70134f6ace7731a736d9f58548b",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "npm --prefix <skill-dir>/scripts run template-lint -- <candidate-template.md>",
-        "network_evidence": "npm --prefix <skill-dir>/scripts ci",
+        "category": "development",
+        "code_evidence": "npm --prefix scripts run template-lint -- \"$template\"",
+        "network_evidence": "Resolve separately installed skills by name.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "Apple 앱 아이콘 참고 이미지나 생성 시안을 분석해 같은 디자인 언어를 따르는 재사용 가능한 app-icon-gen 스타일 템플릿을 만들어 줍니다. 참고 원본을 복제하지 않고, 스타일 규칙과 변형 가능한 요소를 정리한 뒤 여러 앱 주제로 재현 테스트를 거쳐 템플릿 파일을 완성합니다. 템플릿 검사와 패키지 검증 결과까지 함께 확인합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Apple 아이콘 참고 자료에서 스타일 문법은 고정하고 앱별 주제만 바꿀 수 있는 재사용 템플릿을 뽑아냅니다. 참고 이미지로 재현을 검증한 뒤 서로 다른 앱 콘셉트 여러 개에 적용해 스타일이 옮겨가는지 확인하고, 통과한 결과를 app-icon-gen에서 쓸 수 있는 템플릿 파일로 정리합니다. 템플릿 린트와 패키지 검증 결과도 함께 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -40626,11 +40655,11 @@
           ],
           "use_cases": [
             "앱 아이콘 템플릿 제작",
-            "스타일 추출",
-            "아이콘 시안 재사용"
+            "아이콘 스타일 추출",
+            "아이콘 패키지 검증"
           ]
         },
-        "use_when": "여러 앱 아이콘 시안에서 공통 스타일을 뽑아 다른 앱 아이콘에도 재사용할 템플릿으로 만들어야 할 때"
+        "use_when": "Apple 아이콘 참고작의 스타일을 여러 앱에 반복 적용할 템플릿으로 만들어야 할 때"
       }
     },
     "yan-labs/yan-skills:codex/SKILL.md": {

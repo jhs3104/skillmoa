@@ -442,31 +442,32 @@
     "aaryan1524/visualize:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "600b5568e780bba4999fe40b017f8a24667f3398",
+      "skill_md_hash": "289d223b3a1bada8ebe7010e0e948919d7dbbba4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "node <skill>/scripts/new-studio.mjs <slug> --topic \"<user prompt>\" --dir <folder> [--engine A|C]",
+        "code_evidence": "node <skill>/scripts/new-studio.mjs <slug> --topic \"<user prompt>\" [--dir <folder>] [--engine A|C]",
         "network_evidence": "Collect primary sources or supplied artifacts for every material claim.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "실제 물체나 기계, 장치, 천체, 장기처럼 물리적 대상을 3D로 그리고 조작하며 설명하는 오프라인 HTML 페이지를 만듭니다. 설명의 근거가 되는 자료를 먼저 모으고 각 주장에 연결해 근거 패널에서 확인할 수 있게 하며, 단계별 화면과 음성 해설, 검수 절차를 거쳐 완성된 파일을 전달합니다. 알고리즘이나 시스템 같은 추상 개념은 평면 도식 방식으로 설명합니다.",
+        "summary_ko": "Visualize는 물리적 장치나 알고리즘 같은 주제를 3D 또는 2D 인터랙티브 시각 설명으로 만들어 하나의 오프라인 HTML 페이지로 묶어 줍니다. 단계별로 조작하며 원리를 살펴볼 수 있고, 근거 자료를 모아 둔 설명 패널이 함께 들어갑니다. 여러 단계를 거쳐 화면과 설명을 생성하고 검수한 뒤 결과물을 전달하는 방식입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general",
-            "designer"
+            "developer",
+            "researcher",
+            "general"
           ],
           "use_cases": [
-            "대화형 설명 페이지",
-            "3D 구조 시각화",
-            "기계 작동 원리 설명",
-            "근거 기반 교육 자료"
+            "인터랙티브 시각 설명",
+            "기계 작동 원리 시각화",
+            "알고리즘 시각화",
+            "오프라인 HTML 페이지 제작"
           ]
         },
-        "use_when": "기계나 장치의 내부 구조와 작동 원리를 단계별로 보여주는 대화형 설명 페이지가 필요할 때"
+        "use_when": "기계나 알고리즘의 작동 원리를 단계별로 조작하면서 이해할 수 있는 웹 페이지가 필요할 때"
       }
     },
     "abolfazlshahi/claude-capability-bridge-skill:SKILL.md": {
@@ -1204,17 +1205,17 @@
     "agricidaniel/claude-seo:skills/seo-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b254aff2188e028c9873d45ec76716e7dcd29ac9",
+      "skill_md_hash": "cccd0388428640e4355b9c4a59fc1d8cea1c9842",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "Stage 0: Fetch-once corpus sharing (`{domain}-audit/raw/`)",
-        "network_evidence": "Render the homepage once with `\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run render_page.py <url> --mode auto",
+        "code_evidence": "\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run seo_updates.py --since <yyyy-mm> --limit 0 --json",
+        "network_evidence": "Crawler: \"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run crawl_site.py (sequential bounded BFS)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "seo",
-        "summary_ko": "사이트 전체의 SEO 상태를 점검해 100점 만점의 건강 점수와 우선순위가 매겨진 보고서를 만듭니다. 홈페이지와 내부 링크를 따라 페이지를 모으고, 기술 SEO, 콘텐츠, 메타 정보, 구조화 데이터, 성능, AI 검색 노출 등을 항목별로 살펴 근거와 함께 정리합니다. 결과로 실행 계획 문서와 바로 붙여 넣을 수 있는 수정 파일 묶음도 받을 수 있습니다.",
+        "summary_ko": "claude-seo 플러그인의 전체 사이트 SEO 진단 스킬입니다. 홈페이지, robots.txt, 사이트맵을 확인하고 내부 링크를 따라 페이지를 모은 뒤, 기술 SEO·콘텐츠·스키마·성능 등 영역별 점검을 합쳐 100점 만점의 건강 점수와 심각도별 개선 목록을 만듭니다. 결과는 요약 보고서, 실행 계획, 구조화 데이터 파일로 정리되며 수정에 바로 쓸 수 있는 코드와 문구 파일도 함께 만들어집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1222,29 +1223,28 @@
             "developer"
           ],
           "use_cases": [
-            "SEO 점검",
-            "사이트 감사",
-            "개선 계획 수립",
-            "메타 태그 점검"
+            "사이트 전체 SEO 진단",
+            "SEO 개선 계획",
+            "검색 노출 점검"
           ]
         },
-        "use_when": "웹사이트 전체의 검색 노출 문제를 찾아 개선 순서를 정해야 할 때"
+        "use_when": "한 사이트 전체의 검색 노출 상태를 점수와 우선순위가 있는 보고서로 한눈에 정리해야 할 때"
       }
     },
     "agricidaniel/claude-seo:skills/seo-cluster/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "17dc2a4f6c46a3a7318d94490cefe215fe1e338e",
+      "skill_md_hash": "d99575abe01487e9a198c2ba9017a44f191d719b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "If DataForSEO MCP is available, use `serp_organic_live_advanced` instead of WebSearch for SERP data.",
-        "category": "marketing",
-        "code_evidence": "Scripts: Located at the plugin root `scripts/` directory.",
-        "network_evidence": "Run `\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run dataforseo_costs.py check serp_organic_live_advanced --count N`",
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "\"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo\" run serp_overlap.py serp-results.json > serp-overlap.json",
+        "network_evidence": "If DataForSEO MCP is available, use `serp_organic_live_advanced`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "seo",
-        "summary_ko": "시드 키워드를 넣으면 검색 결과 상위 10개가 겹치는 정도로 키워드를 묶고, 허브 페이지와 하위 글을 잇는 내부 링크 구조를 설계합니다. 클러스터 지도 HTML도 만들어 전체 구조를 한눈에 볼 수 있습니다. claude-blog의 blog-write 스킬이 설치되어 있으면 계획에 따라 글을 작성하고, 없으면 각 글의 작성 개요를 담은 브리프 파일을 만듭니다.",
+        "subcategory": "web-research",
+        "summary_ko": "claude-seo의 seo-cluster 스킬은 키워드 목록을 검색 결과 상위 10개 URL의 겹침 정도로 묶어 허브-스포크 콘텐츠 구조와 내부 링크 계획을 만들어 줍니다. 결과로 클러스터 계획 파일, 내부 링크 지도, 그리고 브라우저로 열어 볼 수 있는 클러스터 지도 HTML을 얻습니다. 실행 단계에서 blog-write 스킬이 설치되어 있으면 글을 작성하고, 없으면 각 글의 개요와 조건을 담은 콘텐츠 브리프를 만듭니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1253,12 +1253,12 @@
           ],
           "use_cases": [
             "키워드 클러스터링",
-            "허브 앤 스포크 설계",
+            "허브-스포크 설계",
             "내부 링크 계획",
             "콘텐츠 브리프 작성"
           ]
         },
-        "use_when": "블로그 주제를 여러 글로 나눠 검색 노출을 함께 키우려는데 어떤 키워드를 어떤 글에 배치할지 정해야 할 때"
+        "use_when": "검색 키워드가 수십 개라서 어떤 주제끼리 한 클러스터로 묶고 어떤 글을 허브 글로 둘지 정해야 할 때"
       }
     },
     "ahaodev/shadmin:.agents/skills/shadmin-dev/SKILL.md": {
@@ -11662,30 +11662,30 @@
     "emilkowalski/skills:skills/ask-emil/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "617bbcebde39ec7e283166886a23c3d04b619565",
+      "skill_md_hash": "14e53f65d74afdeb128509f4abfe23e55d5b780d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "design",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "지금 상황에 맞는 스킬을 하나 골라 추천하고, 그 이유를 한 문장으로 설명한 뒤 다음에 이어 쓸 스킬을 알려 줍니다. 전체 스킬 목록을 나열하지 않고, 아이디어에서 배포까지 이어지는 UI 작업 흐름이나 기존 코드베이스의 움직임 점검 흐름 중 어디에 해당하는지 짚어 줍니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "emilkowalski/skills 저장소의 스킬 중에서 지금 상황에 맞는 것을 골라 주는 안내 스킬입니다. 만들려는 화면이나 겪고 있는 문제를 말하면 가장 맞는 스킬 하나나 짧은 순서를 추천하고, 그 이유를 한 문장으로 설명한 뒤 다음에 이어 쓸 스킬도 알려 줍니다. 전체 목록을 나열하지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
             "스킬 선택",
-            "UI 애니메이션 작업 안내",
-            "작업 흐름 설계"
+            "UI 애니메이션 설계",
+            "인터랙션 점검"
           ]
         },
-        "use_when": "UI 애니메이션이나 화면 작업을 시작하려는데 어떤 스킬부터 써야 할지 모를 때"
+        "use_when": "화면 애니메이션이나 인터랙션 작업을 하는데 어떤 스킬을 먼저 써야 할지 모를 때"
       }
     },
     "emirborovac/phone-connector-for-claude:skills/phone-connector/SKILL.md": {
@@ -34797,6 +34797,94 @@
         "use_when": "회원가입이나 계정 복구 중 문자 인증을 통과해야 하는데 본인 번호를 쓰고 싶지 않을 때"
       }
     },
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/grill-me/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a68dd3b2764422b373bb9d92dacbae4d8279c531",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "계획이나 아이디어를 만들기 전에 아직 정하지 않은 결정을 찾아내는 인터뷰 스킬입니다. 사실 확인과 기술적 선택은 에이전트가 직접 처리하고, 사용자만 답할 수 있는 질문을 라운드별로 묻습니다. 매 라운드 가장 약한 가정을 공격하며, 결과는 프로젝트 안의 결정 기록 문서로 남깁니다. 기록을 확인받은 뒤에 실제 구축을 시작합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "product",
+            "developer"
+          ],
+          "use_cases": [
+            "계획 점검",
+            "의사결정 기록",
+            "요구사항 정리",
+            "아이디어 검증"
+          ]
+        },
+        "use_when": "새 기능이나 제품을 만들기 전에 계획의 빈틈을 점검하고 싶을 때"
+      }
+    },
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/learning-from-mistakes/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3e1e2d9b9cdb0ddb9d18010280c9d710f50cbb74",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트가 어려운 버그나 실수를 해결한 뒤, 같은 디버깅 비용을 다시 치르지 않도록 교훈을 짧은 문서로 남기는 스킬입니다. 증상, 근본 원인, 해결 방법, 재사용할 수 있는 규칙을 정리해 한 문제당 파일 하나로 쌓아 두며, 이후 비슷한 버그를 만나면 먼저 기존 기록을 찾아볼 수 있습니다. 평범한 수정은 기록하지 않고 예상 밖의 원인만 골라 남깁니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "디버깅 기록",
+            "버그 교훈 정리",
+            "에이전트 메모리 관리"
+          ]
+        },
+        "use_when": "사용자가 직접 개입해 풀린 까다로운 버그 뒤에 같은 실수를 반복하지 않도록 교훈을 정리해야 할 때"
+      }
+    },
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/shadcn/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "54da13fb6fdca971ec9ee4651cf5ff2cdab2236d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "!`npx shadcn@latest info --json`",
+        "network_evidence": "4. **Get docs and examples** — run `npx shadcn@latest docs <component>` to get URLs, then fetch them.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "shadcn/ui 프로젝트에서 버튼, 폼, 차트 같은 컴포넌트를 찾아 추가하고 올바른 조합으로 화면을 구성하도록 돕습니다. 프로젝트 설정과 설치된 컴포넌트를 바탕으로 스타일 규칙, 폼 레이아웃, 채팅 화면 구성 방법을 안내하고, 기존 컴포넌트를 업데이트할 때 로컬 수정 사항을 보존하는 절차도 제시합니다. DESIGN.md 같은 브랜드 명세를 바탕으로 디자인 시스템 앱을 만드는 과정도 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "UI 컴포넌트 추가",
+            "폼 구성",
+            "디자인 시스템 구축",
+            "채팅 UI 구성"
+          ]
+        },
+        "use_when": "기존 shadcn/ui 프로젝트에 폼이나 대시보드 화면을 구성할 컴포넌트를 추가하고 스타일을 맞춰야 할 때"
+      }
+    },
     "sylphai-inc/atskills:examples/simple-tdd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40979,7 +41067,7 @@
     "conorbronsdon/avoid-ai-writing:SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "4d4ed384076b34933ed15332cd13d4f460f761e3"
+      "skill_md_hash": "8915cd2ace9be9133f4faf3ac68fc614b8f88700"
     },
     "dannymac180/skills:worldview-eval/SKILL.md": {
       "prompt_version": "v6",

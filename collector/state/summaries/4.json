@@ -3083,6 +3083,35 @@
         "use_when": "antd 컴포넌트 props를 정확히 확인하며 화면 코드를 작성하거나 antd 버전을 올려야 할 때"
       }
     },
+    "antfu/skills:skills/antfu-repo-security/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e6f15b092bf4af117c5c0838f8a5ccbb790eedf0",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "REPO=\"$(gh repo view --json nameWithOwner --jq .nameWithOwner)\"",
+        "network_evidence": "gh api \"repos/$REPO/actions/secrets\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "GitHub 저장소나 조직의 워크플로, 시크릿, 브랜치 규칙, 멤버 권한, npm 신뢰 게시 설정을 점검해 심각도별 보고서를 만듭니다. 각 위험 항목마다 악용될 수 있는 경로와 구체적인 수정 방법을 함께 정리하고, 의심스러운 CI 실행이 있으면 유출 범위를 추적하는 절차도 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "GitHub 보안 점검",
+            "GitHub Actions 워크플로 검토",
+            "조직 권한 점검",
+            "npm 신뢰 게시 설정"
+          ]
+        },
+        "use_when": "저장소나 조직의 CI 워크플로와 배포 권한이 안전한지 점검하거나 의심스러운 CI 실행을 조사해야 할 때"
+      }
+    },
     "antopolskiy/kanban-md:.agents/skills/kanban-md-principal-owner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -5242,30 +5271,30 @@
     "bitwize-music-studio/claude-ai-music-skills:skills/cloud-uploader/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca9c1a42b86dcdafb82e1682d4aa05d2973b42b7",
+      "skill_md_hash": "372bb466b2646599166618651ae633ab558034ec",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloud credentials must be configured in `~/.bitwize-music/config.yaml`:",
-        "category": "other",
+        "account_evidence": "cloud:\n  enabled: true",
+        "category": "productivity",
         "code_evidence": "$PYTHON \"$PLUGIN_DIR/tools/cloud/upload_to_cloud.py\" {album} --dry-run",
         "network_evidence": "$PYTHON \"$PLUGIN_DIR/tools/cloud/upload_to_cloud.py\" {album}",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "bitwize-music 플러그인의 클라우드 업로드 도구입니다. 프로모 영상과 앨범 샘플러를 Cloudflare R2 또는 AWS S3 버킷에 올려, 웹사이트나 SNS에서 쓸 직접 링크를 얻을 수 있습니다. 먼저 미리보기로 업로드될 파일과 경로를 확인한 뒤 전체, 프로모만, 샘플러만 중 골라 올릴 수 있고, 공개 또는 비공개로 설정할 수 있습니다.",
+        "subcategory": "automation",
+        "summary_ko": "bitwize-music 플러그인의 음반 홍보 영상과 앨범 샘플러를 Cloudflare R2 또는 AWS S3 버킷에 올려 주는 도구입니다. 업로드 전에 어떤 파일이 어떤 경로로 올라갈지 미리 확인할 수 있고, 트랙 홍보 영상만 또는 샘플러만 골라 올리거나 공개 설정을 켤 수 있습니다. 완료 후에는 업로드된 파일 목록과 용량을 정리해 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "developer"
+            "general"
           ],
           "use_cases": [
-            "프로모 영상 업로드",
-            "클라우드 스토리지 관리",
-            "직접 링크 공유"
+            "홍보 영상 업로드",
+            "클라우드 저장소 관리",
+            "음반 콘텐츠 배포"
           ]
         },
-        "use_when": "프로모 영상을 만든 뒤 웹사이트나 SNS에서 공유할 링크가 필요하거나 백업용으로 클라우드에 보관하려 할 때"
+        "use_when": "만든 음반 홍보 영상을 웹사이트나 SNS에서 쓰려고 클라우드 저장소에 올려야 할 때"
       }
     },
     "blacktwist/social-media-skills:skills/optimization-advisor-sms/SKILL.md": {
@@ -6268,6 +6297,34 @@
           ]
         },
         "use_when": "한 가지 변경에도 여러 파일을 고쳐야 하고 버그가 자주 생기는 코드베이스를 구조부터 정리하고 싶을 때"
+      }
+    },
+    "caliber-labs/ai-setup:.agents/skills/adding-a-command/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "240d871b220be5f514069308aae5fde97a49950b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "caliber CLI에 새 명령어를 추가하는 절차를 안내합니다. src/commands/ 아래에 이름 있는 비동기 함수로 명령 파일을 만들고, src/cli.ts에 등록해 텔레메트리 추적과 옵션 파싱이 함께 동작하도록 설정합니다. 사용자 입력 오류와 시스템 오류를 구분해 처리하는 방법도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CLI 명령 추가",
+            "명령어 등록",
+            "옵션 파싱 설정"
+          ]
+        },
+        "use_when": "caliber CLI에 새 하위 명령이나 옵션을 붙여 팀원이 터미널에서 실행할 기능을 추가해야 할 때"
       }
     },
     "calibre-labs/reforge-ai-evals:skills/eval-code/SKILL.md": {
@@ -8237,30 +8294,30 @@
     "conorbronsdon/avoid-ai-writing:skills/false-positive-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b06a34dc33a18e6e8b7e1553a7d3ad67067f0cc9",
+      "skill_md_hash": "d354957b6a8337d0d2dc14845a17e69f8a5f8ddd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "writing",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "editing",
-        "summary_ko": "AI 글쓰기 탐지 결과가 무엇을 뜻하는지 해석해 주는 스킬입니다. 탐지기 점수나 문체 지적 목록을 AI 작성의 증거로 단정하지 않고, 확인 가능한 것과 확인할 수 없는 것을 구분해 설명합니다. 학업, 채용, 출판처럼 결과가 큰 판단에서는 초고, 수정 기록, 작성자와의 직접 대화 같이 더 확실한 과정 증거를 제안합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 작문 탐지 결과를 근거로 누군가가 AI로 썼다고 단정하지 않도록, 탐지 신호가 무엇을 보여 주고 무엇을 보여 주지 못하는지 정리해 줍니다. 학술, 채용, 출판처럼 결과가 큰 판단에서 사람이 쓴 글이 이런 신호를 보일 수 있는 이유를 살피고, 장르, 외국어 작성, 편집 도구 같은 맥락을 함께 고려합니다. 확인에 더 도움이 되는 초고, 수정 기록, 직접 대화 같은 과정 증거도 제안합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general",
-            "writer"
+            "researcher"
           ],
           "use_cases": [
-            "AI 탐지 결과 해석",
+            "AI 작문 탐지 결과 해석",
             "오탐 가능성 검토",
-            "과제·지원서 진위 판단 검토"
+            "과정 증거 제안"
           ]
         },
-        "use_when": "AI 글쓰기 탐지 점수가 높게 나와 과제나 지원서를 AI 작성으로 판단해도 되는지 검토해야 할 때"
+        "use_when": "AI 작문 탐지기가 표시한 결과를 학위 논문 심사나 채용 평가에 근거로 써도 되는지 판단해야 할 때"
       }
     },
     "cooklang/cooklang-skills:skills/recipe-import/SKILL.md": {
@@ -11210,17 +11267,17 @@
     "emilkowalski/skills:skills/emil-design-eng/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "55d35f364af31344b894cab10d928f772984b2fa",
+      "skill_md_hash": "72bc823051dfdb7905adfa94a257c23bd21bdd95",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "https://aiforui.dev/skills/emil-design-eng",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "ui-ux",
-        "summary_ko": "버튼 누름 반응, 팝오버가 열리는 기준점, 툴팁이 뜨는 시점, 트랜지션과 키프레임의 선택처럼 UI 컴포넌트의 세부 움직임을 점검하고 다듬어 줍니다. 애니메이션을 넣을지는 사용 빈도와 목적으로 판단하고, 상황에 맞는 지속 시간과 이징 값을 제안합니다. 검토 결과는 변경 전, 변경 후, 이유를 담은 표로 정리됩니다.",
+        "subcategory": "frontend",
+        "summary_ko": "버튼 누름 피드백, 팝오버 등장 방향, 툴팁 지연, 이징과 지속 시간 같은 UI 세부 동작을 점검하고 고치는 방법을 안내합니다. 애니메이션을 넣을지 판단하는 기준과 CSS 전환, 스프링, clip-path 같은 구현 방식을 제시하며, UI 컴포넌트의 상호작용을 만들거나 검토할 때 쓰입니다. 리뷰할 때는 before, after, 이유를 담은 표로 수정안을 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11228,12 +11285,12 @@
             "designer"
           ],
           "use_cases": [
-            "UI 애니메이션 설계",
-            "컴포넌트 인터랙션 점검",
-            "CSS 트랜지션 다듬기"
+            "UI 애니메이션 다듬기",
+            "컴포넌트 상호작용 설계",
+            "프론트엔드 코드 리뷰"
           ]
         },
-        "use_when": "버튼이나 팝오버, 툴팁 같은 컴포넌트의 움직임이 어색해 인터랙션을 다듬어야 할 때"
+        "use_when": "버튼, 팝오버, 툴팁 같은 UI 컴포넌트의 애니메이션과 상호작용을 다듬거나 코드 리뷰를 해야 할 때"
       }
     },
     "emilkowalski/skills:skills/find-animation-opportunities/SKILL.md": {
@@ -16650,34 +16707,6 @@
         "use_when": "아침에 관심 분야와 내 프로젝트에 영향을 줄 최근 뉴스를 출처와 함께 한 문서로 모아 보고 싶을 때"
       }
     },
-    "hyhmrright/brooks-lint:.agents/skills/release/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7c1d9227a7df101befb82f7568d13ce373a1b0c9",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "gh release create v<version> --title \"v<version>\" --notes \"<changelog section>\"",
-        "category": "ai-agents",
-        "code_evidence": "npm version <version> --no-git-tag-version",
-        "network_evidence": "gh release create v<version> --title \"v<version>\" --notes \"<changelog section>\"",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "brooks-lint의 새 버전을 릴리스하는 절차를 안내합니다. package.json 버전을 올리고 플러그인 매니페스트와 README 배지 등 버전이 적힌 파일을 맞춘 뒤, 변경 기록을 쓰고 검증, 커밋, 푸시, 태그, GitHub 릴리스 생성까지 순서대로 진행합니다. 릴리스 전에 변경 범위를 점검해 버전을 정하도록 돕습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "버전 릴리스",
-            "변경 기록 작성",
-            "GitHub 릴리스 배포"
-          ]
-        },
-        "use_when": "brooks-lint에 누적된 변경을 새 버전으로 묶어 배포해야 할 때"
-      }
-    },
     "hylarucoder/hai-stack:skills/geju/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16710,17 +16739,17 @@
     "hyperfx-ai/marketing-skills:skills/analytics-insights/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c2d09f43df96d07618834b3102bf8476485b0782",
+      "skill_md_hash": "988d75ffdb3417426a183e1ac6f9eb9be0deb576",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- **At least one of these connected** at [https://app.hyperfx.ai/apps](https://app.hyperfx.ai/apps):",
+        "account_evidence": "Hyper MCP installed and connected. [https://app.hyperfx.ai/mcp](https://app.hyperfx.ai/mcp)",
         "category": "data",
         "code_evidence": "google_analytics_ga4_reports_run(",
         "network_evidence": "google_analytics_ga4_reports_run(",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "visualization",
-        "summary_ko": "GA4, Google Tag Manager, Search Console, BigQuery를 채팅에서 바로 다룹니다. 원하는 측정 목적에 따라 GA4 리포트를 뽑거나, 추적 계획을 세우고 전환(핵심 이벤트)을 설정하거나, 기존 GTM 설정을 점검하거나, BigQuery로 정밀 분석하는 네 가지 흐름을 안내합니다. 결과는 날짜 범위와 속성 정보를 포함한 표로 정리합니다.",
+        "summary_ko": "GA4, 구글 태그 매니저, 서치 콘솔 데이터를 채팅에서 바로 조회해 기간별 리포트 표를 만들고, 전환 이벤트와 커스텀 차원을 설정하거나 기존 추적 설정을 점검하는 일을 돕습니다. 원하는 결과가 보고서인지 추적 설계인지 감사인지에 따라 진행 순서가 달라지며, 대규모 데이터의 정밀 분석은 BigQuery 내보내기로 넘깁니다. 태그 변경은 작업공간 생성, 버전 작성, 게시 순으로 진행해야 실제 페이지에 반영됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16729,12 +16758,12 @@
           ],
           "use_cases": [
             "GA4 리포트",
-            "전환 설정",
-            "GTM 점검",
-            "추적 계획"
+            "전환 이벤트 설정",
+            "GTM 감사",
+            "서치 콘솔 성과 조회"
           ]
         },
-        "use_when": "사이트 방문과 전환 수치를 월별로 정리해 보고서로 만들어야 할 때"
+        "use_when": "GA4 전환이 잡히지 않아 원인을 찾아야 하거나 월간 사이트 성과 리포트를 표로 만들어야 할 때"
       }
     },
     "iamzifei/james-design:SKILL.md": {
@@ -24734,32 +24763,32 @@
     "meowa-ai/meowa-skills:skills/game-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b110afe256dd9de466448264479ec83f528768af",
+      "skill_md_hash": "82b4f06b4cd23586fc0fca3353a11e5e13c9b810",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Configure a Meowa API key from [Meowa API Keys](https://meowa.ai/#/api-keys) in the environment or a Git-ignored `.env` file (`MEOWA_API_KEY` or `MEOWART_API_KEY`).",
-        "category": "design",
+        "category": "development",
         "code_evidence": "python3 skills/game-assets/meowa.py --version",
-        "network_evidence": "Verify connectivity and balance without spending credits:",
+        "network_evidence": "python3 skills/game-assets/meowa.py account credits",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "Meowa 게임 에셋 도구로 게임 기획 문서를 만들고, 픽셀이나 HD 스프라이트, 캐릭터 애니메이션, UI 시트, 타일셋과 맵, 효과음과 음악까지 게임에 바로 넣을 수 있는 이미지와 오디오 결과물을 만들어 줍니다. 결과물은 저장 전에 크기와 투명도 등을 확인한 뒤 전달합니다. 비용은 제출 전에 견적을 내고 상한을 정해서 쓸 수 있습니다.",
+        "subcategory": "game-dev",
+        "summary_ko": "Meowa의 통합 CLI(meowa.py)를 이용해 게임 기획 문서부터 픽셀·HD 스프라이트, 캐릭터 애니메이션, UI 시트, 타일셋과 맵, 효과음과 음악까지 게임에 바로 쓸 수 있는 에셋을 만들고 점검하는 스킬입니다. 작업 전에 최종 에셋의 규격을 먼저 정하고, 필요한 기능 하나만 골라 실행한 뒤 결과 파일의 크기, 투명도, 이음새를 확인해 전달합니다. TypeScript/Three.js 게임의 격리된 작업 공간도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "게임 스프라이트 제작",
-            "타일셋과 맵 제작",
-            "UI 시트 제작",
-            "게임 효과음과 음악 제작",
-            "캐릭터 애니메이션 제작"
+            "게임 에셋 제작",
+            "픽셀 스프라이트 생성",
+            "캐릭터 애니메이션",
+            "타일셋 제작",
+            "게임 효과음 제작"
           ]
         },
-        "use_when": "게임에 들어갈 캐릭터 스프라이트, 타일셋, UI 요소, 효과음이나 배경음악을 한꺼번에 준비해야 할 때"
+        "use_when": "게임에 들어갈 스프라이트, 애니메이션, 타일셋, UI, 효과음을 한 번에 규격에 맞춰 만들어야 할 때"
       }
     },
     "metalbear-co/mirrord:skills/skills/mirrord-beyond/SKILL.md": {
@@ -28463,17 +28492,17 @@
     "nvidia-medtech/medical-ai-skills:skills/dicom-metadata-extract/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "85fb4567c71b18f74f14734cba170fd0aa010935",
+      "skill_md_hash": "f4f152666fab2391c5bba965c7be27851864f03b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "health-lifestyle",
+        "category": "data",
         "code_evidence": "python scripts/extract_metadata.py PATH_TO_DICOM",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "health",
-        "summary_ko": "DICOM 영상 파일 한 개를 읽어 전송 구문, 모달리티, 검사·시리즈·영상 정보를 구조화된 JSON으로 정리합니다. 표준 태그 일부에 환자 식별 정보(PHI)가 있는지도 함께 표시합니다. 점검 범위가 표준 태그 일부로 한정되므로 익명화나 임상 판단에는 쓰지 않습니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "DICOM 파일 하나에서 픽셀 데이터를 읽지 않고 선택한 헤더 메타데이터를 추출하며, 표준 PHI 태그가 채워져 있는지 표시합니다. 결과는 JSON으로 출력하거나 파일로 저장할 수 있습니다. 비식별화나 임상 판단에는 쓸 수 없으며, 합성 샘플 생성기와 테스트도 함께 제공됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -28482,10 +28511,40 @@
           ],
           "use_cases": [
             "DICOM 메타데이터 추출",
-            "PHI 태그 점검"
+            "PHI 태그 점검",
+            "의료 영상 헤더 확인"
           ]
         },
-        "use_when": "DICOM 파일에 담긴 검사 정보를 정리하고 환자 식별 정보가 표준 태그에 남아 있는지 확인해야 할 때"
+        "use_when": "의료 영상 DICOM 파일 하나의 헤더 정보를 확인하고 개인정보 태그가 남아 있는지 먼저 살펴봐야 할 때"
+      }
+    },
+    "nvidia-medtech/medical-ai-skills:skills/enable-monai-mlflow-tracking/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ca1dbb5eee22819088e28a7dbb6634cb363df944",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Select a tracking URI, experiment and run name. Preparation does not contact",
+        "category": "data",
+        "code_evidence": "python skills/enable-monai-mlflow-tracking/scripts/add_monai_tracking.py \\",
+        "network_evidence": "--tracking-uri databricks --experiment-name monai-tracking \\",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "machine-learning",
+        "summary_ko": "기존 MONAI 번들의 학습, 파인튜닝, 평가, 추론 설정에 MLflow 추적을 추가하는 설정 파일(JSON 오버레이)을 만들어 줍니다. 원래 데이터, 모델, 손실 함수, 옵티마이저, 체크포인트는 그대로 두고, 생성된 계획을 먼저 확인한 뒤 새 파일로만 저장합니다. 실제 실행은 별도로 요청해야 하며, 실행 후에는 진행 상황과 평가 지표를 직접 확인하도록 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "data",
+            "developer"
+          ],
+          "use_cases": [
+            "MONAI 번들 학습 추적",
+            "MLflow 실험 기록",
+            "의료 영상 모델 평가 모니터링"
+          ]
+        },
+        "use_when": "기존 MONAI 번들 학습 결과를 MLflow에서 실시간으로 추적하고 싶을 때"
       }
     },
     "nvidia-medtech/medical-ai-skills:skills/nv-generate-ct-rflow/SKILL.md": {
@@ -29450,17 +29509,17 @@
     "openosint/openosint:skills/osint/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b1433cc4cebbcaf14fad62a285a7cec8d8e2c046",
+      "skill_md_hash": "3b02f97676495ddfd0f45ab066e254e5f4829754",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "uvx --from openosint==2.38.2 openosint --json exposure example.com",
-        "network_evidence": "uvx --from openosint==2.38.2 openosint --json rdap example.com",
+        "code_evidence": "uvx --from openosint==2.40.0 openosint --json exposure example.com",
+        "network_evidence": "uvx --from openosint==2.40.0 openosint --json dns example.com",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "도메인, IP 주소, 조직을 수동적으로 조사해 DNS, RDAP, WHOIS, 이메일 인증, TLS, 보안 헤더, 뉴스 언급, 검색 질의 목록을 확인합니다. 각 발견 사항에는 실행한 도구 호출을 함께 적은 Markdown 보고서를 만들며, 결과는 단서로 제시하고 사실로 단정하지 않습니다. 기본 흐름은 API 키 없이 진행됩니다.",
+        "summary_ko": "도메인, IP 주소, 조직 이름을 입력하면 DNS, RDAP, WHOIS, 이메일 인증, TLS, 보안 헤더, 뉴스 언급, 검색 쿼리 목록을 수동적으로 조회해 외부에 노출된 정보를 정리하는 보고서를 만들어 줍니다. 조회 결과를 근거와 함께 인용하며, 확인되지 않은 내용은 단서로만 표시합니다. 기본 흐름에는 API 키가 필요하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29468,13 +29527,13 @@
             "researcher"
           ],
           "use_cases": [
-            "외부 노출 점검",
-            "도메인 정보 조사",
-            "보안 헤더 확인",
-            "이메일 인증 점검"
+            "도메인 외부 노출 점검",
+            "DNS와 WHOIS 조회",
+            "이메일 인증 설정 확인",
+            "OSINT 보고서 작성"
           ]
         },
-        "use_when": "소유하거나 점검 권한이 있는 도메인의 외부 노출 상태를 확인하거나 특정 회사의 기술 정보를 조사해야 할 때"
+        "use_when": "회사 도메인이 외부에 어떤 정보를 드러내는지 점검하거나 낯선 도메인의 소유 정보를 조사해야 할 때"
       }
     },
     "openrouterteam/skills:skills/create-agent-tui/SKILL.md": {
@@ -29851,6 +29910,34 @@
           ]
         },
         "use_when": "끝난 야간 작업의 기록을 정리해 열린 항목만 현재 작업 파일에 남기고 싶을 때"
+      }
+    },
+    "osaurus-ai/osaurus:Packages/OsaurusCore/BuiltInSkills/autonomous-scheduler/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5599094b8f617b896fdb1e542f74d36f45db0ffc",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "automation",
+        "summary_ko": "지금 말한 작업을 나중이나 정해진 주기에 스스로 다시 실행되도록 예약해 줍니다. 현재 시각을 확인해 실행 시점을 정하고, 예약된 실행이 이전 대화를 모르고도 할 일을 끝낼 수 있도록 지시문을 자세히 씁니다. 예약 시각과 반복 주기를 사용자에게 다시 알려 주고, 필요하면 알림으로 결과를 전합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "작업 예약",
+            "반복 작업 자동화",
+            "알림 받기"
+          ]
+        },
+        "use_when": "매일 아침 브리핑이나 주간 보고서처럼 정해진 시간마다 반복되는 작업을 맡기고 싶을 때"
       }
     },
     "oubakiou/mdxg-redline:skills/md-review/SKILL.md": {
@@ -31747,7 +31834,7 @@
     "qybaihe/bla:.agents/skills/blind-llm-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0a9c8829495aa52904857b7174464287ba34a263",
+      "skill_md_hash": "20e44f8bd4a2982c57f8d99bfce2f02d15103826",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -31757,7 +31844,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "AI 역공학 에이전트가 자기 소프트웨어를 분석하지 못하도록 빌드 결과물을 보호하는 절차를 안내합니다. 에이전트가 인증 로직을 리팩터링하고 가짜 업무 로직을 엮은 뒤, 도구로 결과물에 분석 방해 장치를 넣고 원본과 동작이 같은지 검증합니다. 원본 파일은 보존되며 되돌리기도 지원합니다. 타사 소프트웨어를 분석하거나 크래킹하는 용도는 거부합니다.",
+        "summary_ko": "AI 역공학 에이전트가 소프트웨어를 분석하지 못하도록 빌드 결과물을 보호하는 작업 절차입니다. 에이전트가 소스의 인증·권한 로직을 리팩터링하고 가짜 비즈니스 로직을 엮은 뒤, 도구로 결과물을 보호하고 검증까지 이어갑니다. 자신이 소유한 소프트웨어만 대상으로 하며, 보호된 빌드가 원래 기능과 같은지 테스트로 확인하라고 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -31765,12 +31852,12 @@
           ],
           "use_cases": [
             "소프트웨어 난독화",
-            "AI 역공학 방어",
             "빌드 결과물 보호",
+            "인증 로직 리팩터링",
             "보호 상태 검증"
           ]
         },
-        "use_when": "내가 만든 빌드 결과물을 AI 역공학 에이전트로부터 보호하고 싶을 때"
+        "use_when": "내가 만든 앱의 빌드 결과물을 AI 역공학 에이전트로부터 보호하고 배포 전에 검증해야 할 때"
       }
     },
     "qybaihe/codex-ppt:SKILL.md": {
@@ -32455,17 +32542,17 @@
     "reticlehq/reticle:skills/design-system-compliance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5f8d703383bf1fa067a4d2a38ac6d8485199508a",
+      "skill_md_hash": "56047247daf069daf854a8933a43c934d04e0869",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`.",
-        "network_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`.",
+        "code_evidence": "reticle_run({ tool: \"reticle_animations\", args: { sessionId } })",
+        "network_evidence": "Follow the [`reticle`](https://github.com/reticlehq/reticle/blob/main/skills/reticle/SKILL.md) skill: it installs Reticle",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "Reticle로 실행 중인 화면의 실제 적용 스타일을 읽어, 프로젝트가 선언한 디자인 토큰과 맞는지 확인하는 스킬입니다. 토큰에 없는 하드코딩 색상, 가려져서 누를 수 없는 버튼, 크기가 0인 보이지 않는 요소, 실행되지 않은 애니메이션을 찾아 파일과 줄 번호와 함께 알려 줍니다. 토큰이 하나도 없으면 준수 여부를 판단하지 않고 그 사실을 먼저 보고하며, 명암비나 스크린리더 점검은 다루지 않습니다.",
+        "summary_ko": "실행 중인 앱에서 실제로 적용된 색과 스타일을 읽어, 프로젝트가 정의한 디자인 토큰과 맞는지 점검합니다. 토큰에 없는 하드코딩 색, 보이지 않거나 눌러지지 않는 컨트롤, 실행되지 않은 애니메이션을 위치와 함께 찾아 줍니다. 프로젝트에 토큰이 없으면 그 사실을 먼저 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32473,28 +32560,28 @@
             "developer"
           ],
           "use_cases": [
-            "디자인 시스템 준수 점검",
-            "UI 디자인 리뷰",
-            "스타일 불일치 찾기"
+            "디자인 토큰 준수 점검",
+            "하드코딩 색 찾기",
+            "UI 디자인 리뷰"
           ]
         },
-        "use_when": "디자인 시스템이 있는데 새로 만들거나 고친 컴포넌트가 토큰을 제대로 따르는지 확인해야 할 때"
+        "use_when": "컴포넌트를 만들거나 스타일을 바꾼 뒤 디자인 토큰을 따랐는지 확인해야 할 때"
       }
     },
     "reticlehq/reticle:skills/false-green-tests/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fe2d870eab5da5ef0ea04d19e0b268701b99bab3",
+      "skill_md_hash": "3586a444ec554876a55038085cd17b8c5e531a8f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
-        "network_evidence": "Follow the [`reticle`](https://github.com/reticlehq/reticle/blob/main/skills/reticle/SKILL.md) skill: it installs Reticle, asks the user before `init` changes the app's files, and proves one flow.",
+        "network_evidence": "reticle_observe({ action: \"network\", sessionId, since })",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "Reticle로 실행 중인 앱을 직접 확인해, 테스트는 통과하는데 실제로는 동작하지 않는 거짓 통과(false green)를 찾아냅니다. 실패할 수 없는 단언, 실제 API 대신 쓰인 목 데이터, 화면과 상태 저장소가 어긋나는 경우, 응답을 읽지 않은 요청, 한 번도 실행되지 않은 화면 영역을 점검합니다. 확인된 거짓 통과마다 테스트 단언을 결과 중심으로 고치는 방향을 제시합니다.",
+        "summary_ko": "Reticle로 실행 중인 앱을 직접 관찰해, 테스트는 통과하는데 실제로는 동작하지 않는 거짓 통과를 찾아냅니다. 버튼 클릭 후 요청과 상태 변화를 확인하고, 테스트가 쓴 목업과 앱의 실제 API 호출을 비교하며, 화면과 저장소 상태가 어긋나는지 점검합니다. 확인된 거짓 통과는 테스트 단언을 실패 가능한 결과 검사로 고쳐 다시 막도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -32503,11 +32590,11 @@
           "use_cases": [
             "거짓 통과 테스트 찾기",
             "테스트 단언 점검",
-            "테스트 커버리지 검토",
-            "실행 중인 앱 검증"
+            "실행 중인 앱 검증",
+            "버튼 동작 확인"
           ]
         },
-        "use_when": "테스트 스위트는 모두 초록인데 사용자가 기능이 깨졌다고 말할 때"
+        "use_when": "테스트는 모두 초록불인데 사용자가 기능이 깨졌다고 말하거나, 테스트가 한 번도 실패하지 않아 믿기 어려울 때"
       }
     },
     "rewrite-rs/skills:skills/misc/rust-macros/SKILL.md": {
@@ -37049,34 +37136,34 @@
         "use_when": "프로젝트 저장소의 README가 낡았거나 설치 후 첫 결과까지 가는 길이 불분명해서 처음 쓰는 사람이 바로 따라 할 수 있는 문서가 필요할 때"
       }
     },
-    "syahiidkamil/software-engineer-ai-agent-atlas:.claude/skills/playwright-cli/SKILL.md": {
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/super-product-owner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aa8dea4bba35a00b362fa925b25b8058b9a28fa6",
+      "skill_md_hash": "3b145ffc465ee1ecb6bf5ff645dce844361bafc0",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "playwright-cli open",
-        "network_evidence": "playwright-cli goto https://playwright.dev",
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "브라우저를 열어 페이지를 이동하고, 화면 요소를 클릭하거나 입력하고, 스냅샷과 스크린샷으로 현재 상태를 확인하는 작업을 명령줄에서 수행합니다. 탭, 쿠키, 네트워크 응답 모킹, 추적 기록도 다룰 수 있어 웹 페이지 동작을 확인하거나 Playwright 테스트를 만들고 디버깅하는 데 쓸 수 있습니다.",
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "새 아이디어나 기능 요청을 한 번에 한 질문씩 인터뷰해 무엇을 만들지와 '좋은 결과'의 기준을 정리합니다. 한 페이지짜리 브리프를 쓰고, 프로토타입을 평가한 뒤 관찰 가능한 수용 점검 목록으로 바꿔 줍니다. MVP 범위를 잡거나 프로토타입을 검토할 때 쓸 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "developer",
+            "product",
             "designer"
           ],
           "use_cases": [
-            "브라우저 자동화",
-            "E2E 테스트",
-            "웹 페이지 점검",
-            "Playwright 테스트 디버깅"
+            "기획 인터뷰",
+            "MVP 범위 설정",
+            "프로토타입 검토",
+            "수용 기준 작성"
           ]
         },
-        "use_when": "웹 페이지의 폼 제출이나 로그인 흐름을 직접 눌러 보며 결과를 확인해야 할 때"
+        "use_when": "새 기능 아이디어를 만들기 전에 어떤 문제를 누구를 위해 풀지 정하고 MVP 범위를 잡아야 할 때"
       }
     },
     "syh1906/openai-compatible-imagegen:SKILL.md": {
@@ -37752,17 +37839,17 @@
     "tencent/browserskill:crates/bsk-cli/skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "63a8fb9f2896bc09486095932ae804d86c08951c",
+      "skill_md_hash": "e04fcf0516dc102ad5fedeee74daeb2eb819a2d2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "bsk open \"<url>\"",
-        "network_evidence": "bsk open \"<url>\"",
+        "code_evidence": "1. `bsk open \"<url>\"` prints VOM for the scoped session (`--scope <name>` isolates runs).",
+        "network_evidence": "1. `bsk open \"<url>\"` prints VOM for the scoped session (`--scope <name>` isolates runs).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "Chromium이나 Firefox 브라우저를 bsk CLI 또는 MCP로 조작해 페이지를 열고, 요소를 클릭하고 입력하고 값을 읽는 작업을 대신 진행합니다. 각 실행은 격리된 세션에서 이루어지며, 작업이 끝나면 세션을 닫습니다. 사용자 탭을 빌려 쓰려면 명시적인 확인 절차를 거칩니다.",
+        "summary_ko": "Chromium이나 Firefox 브라우저를 bsk CLI 또는 MCP로 조작해 페이지의 요소를 클릭하고 입력하고 읽도록 돕습니다. 페이지 구조를 요소 번호로 보여 주고, 이동하거나 사람이 입력한 뒤에는 상태를 다시 맞추며, 작업이 끝나면 세션을 닫는 순서로 진행합니다. 응답이 없거나 실패하면 쓰기 작업을 반복하지 않고 상태를 먼저 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37771,11 +37858,11 @@
           ],
           "use_cases": [
             "브라우저 자동화",
-            "웹 페이지 조작",
-            "웹 데이터 추출"
+            "웹 페이지 데이터 추출",
+            "폼 입력과 화면 점검"
           ]
         },
-        "use_when": "웹 페이지에서 반복되는 입력이나 정보 수집을 브라우저 자동화로 처리해야 할 때"
+        "use_when": "웹 페이지의 입력 폼을 채우고 결과 화면의 값을 읽어 와야 하는데 사람이 하나씩 누르기 번거로울 때"
       }
     },
     "tencentedgeone/edgeone-makers-tools:skills/edgeone-makers-tools/references/makers-frameworks/SKILL.md": {

@@ -5077,32 +5077,32 @@
         "use_when": "여러 날 여행이나 당일 코스를 이동 시간과 영업시간이 맞는 일정표로 짜야 할 때"
       }
     },
-    "caliber-ai-org/ai-setup:skills/scoring-checks/SKILL.md": {
+    "caliber-labs/ai-setup:.agents/skills/caliber-testing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3f1647fcaf495041297594a4cfef6ea221547861",
+      "skill_md_hash": "60a258ae3b66bf62a848c2d43d102404964844b7",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "npm test src/scoring/__tests__/accuracy.test.ts",
-        "network_evidence": "- `existence.ts` — files/directories exist (CLAUDE.md, .cursorrules, skills, MCP servers)",
+        "category": "testing",
+        "code_evidence": "pnpm test:coverage       # Check coverage thresholds",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "AI 에이전트 설정 파일의 품질을 평가하는 새 점검 항목을 프로젝트에 추가하는 방법을 안내합니다. 파일 존재 여부나 내용을 기준으로 점수를 매기는 결정적 점검 함수를 만들고, 배점 상수와 전체 점수 계산에 연결하며, 단위 테스트까지 작성하는 순서를 따라갑니다. 디스플레이 변경이나 기존 점수 로직 리팩터링에는 쓰지 않습니다.",
+        "subcategory": "test-writing",
+        "summary_ko": "이 프로젝트의 관례에 맞춰 Vitest 테스트 파일을 작성해 줍니다. __tests__ 폴더 배치, 모듈 모킹과 호이스팅된 팩토리, 환경 변수와 임시 파일 정리, 목(mock) 상태 초기화 방식을 함께 맞춥니다. 테스트 실행과 커버리지 기준 확인 방법까지 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스코어링 점검 추가",
-            "설정 품질 평가",
-            "단위 테스트 작성"
+            "단위 테스트 작성",
+            "Vitest 모킹",
+            "테스트 커버리지 확보"
           ]
         },
-        "use_when": "점수 리포트에 새로운 설정 품질 점검 항목을 추가하거나 기존 채점 기준을 바꿔야 할 때"
+        "use_when": "프로젝트 모듈에 대한 단위 테스트를 새로 추가하거나 커버리지 기준을 맞춰야 할 때"
       }
     },
     "calibre-labs/reforge-ai-evals:skills/eval-rubric/SKILL.md": {
@@ -6623,6 +6623,35 @@
           ]
         },
         "use_when": "Helpline의 services/api에 새 엔드포인트를 추가하거나 기존 경로의 동작을 바꿔야 할 때"
+      }
+    },
+    "coleam00/skills:.claude/skills/agent-experience/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "767b2764d0f0bc3ca9b3ff25c7f3c36508804085",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "For Langfuse, `exporters/langfuse.py` works as is (keys from the environment or a `.env`).",
+        "category": "ai-agents",
+        "code_evidence": "uv run \"${CLAUDE_SKILL_DIR}/scripts/ax_report.py\" .ax/sessions.json .ax/labels --out .ax/report.md",
+        "network_evidence": "For Langfuse, `exporters/langfuse.py` works as is (keys from the environment or a `.env`).",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "대화 한 번을 처음부터 끝까지 읽어, 사용자가 원하던 것을 얻었는지 가늠하는 에이전트 경험 보고서를 만듭니다. 사용자가 같은 요청을 되풀이했는지, 조건을 낮췄는지, 에이전트를 정정했는지를 대화마다 표시하고, 확실한 성공, 힘겨운 성공, 실패로 나눠 의도별과 에이전트 버전별로 집계합니다. 처음 실행하면 이 에이전트에 맞게 스킬을 설정하도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "에이전트 대화 품질 측정",
+            "대화 단위 평가",
+            "에이전트 버전 비교"
+          ]
+        },
+        "use_when": "턴별 평가 점수는 괜찮은데 사용자가 원하는 것을 제대로 얻지 못하는 것 같을 때"
       }
     },
     "coleam00/skills:.claude/skills/hooks-create/SKILL.md": {
@@ -9163,7 +9192,7 @@
     "drobins25/craft:plugins/craft/skills/approve/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "43542da8746f96473781ba6e3eaa93561940b5ca",
+      "skill_md_hash": "e1b14e63b70a675a7ed419bc27b16fcef4590d0b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -9173,7 +9202,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude가 파일을 수정하기 전에 어떤 파일을 어떻게 바꿀지 정리해 사용자에게 승인을 요청하는 스킬입니다. 승인하면 쓰기 게이트를 열어 작업을 진행하게 하고, 작업이 끝나면 게이트를 닫아 승인 범위를 기록으로 남깁니다. 거부하거나 범위를 조정할 수도 있습니다.",
+        "summary_ko": "승인 질문을 띄우고, 승인되면 파일 변경 범위를 한 줄로 기록한 뒤 쓰기 게이트를 여는 스킬입니다. 작업이 끝나면 호출한 쪽이 게이트를 닫도록 안내합니다. 승인 없이는 프로젝트 파일을 수정하지 않도록 막는 용도로 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9182,10 +9211,10 @@
           "use_cases": [
             "파일 쓰기 승인",
             "쓰기 권한 관리",
-            "에이전트 안전 장치"
+            "에이전트 작업 통제"
           ]
         },
-        "use_when": "에이전트가 프로젝트 소스 파일을 수정하려는데 쓰기 훅이 차단했을 때"
+        "use_when": "에이전트가 프로젝트 소스 파일을 수정하려는데 쓰기 훅이 차단해서 사용자 허락을 받아야 할 때"
       }
     },
     "drpedapati/sciclaw:skills/beautiful-mermaid/SKILL.md": {
@@ -9808,17 +9837,17 @@
     "emilkowalski/skills:skills/break-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3e54747822330044f6887ea20011f151bc31520b",
+      "skill_md_hash": "71b60826b42f34d7d07901649da04c8569d73f17",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Phase 3: wire the toggle with a segmented control, swap the fixture at the data boundary",
+        "category": "testing",
+        "code_evidence": "If browser tooling is available, screenshot both states at each width and compare.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "디자인이 데모 데이터에서만 멀쩡해 보이는 UI를 현실적인 최악의 데이터로 시험합니다. 긴 이름, 긴 이메일, 한 글자 이름, 빈 목록, 큰 숫자 같은 값을 넣고 깨지는 부분을 찾아 목록으로 보고하며, 각 항목마다 고칠 방법을 함께 제시합니다. 수정은 요청하기 전까지 하지 않고, 데모와 최악 데이터를 전환하는 개발용 토글을 만들어 직접 확인할 수 있게 합니다.",
+        "subcategory": "qa",
+        "summary_ko": "컴포넌트에 실제 사용자가 만들 법한 최악의 데이터를 넣어 어디서 깨지는지 찾아 줍니다. 긴 이름, 긴 이메일, 한 글자 이름, 빈 목록, 큰 숫자처럼 현실적인 값으로 최악의 데이터 세트를 만들고, 데모 데이터와 전환해 볼 수 있는 개발용 토글을 붙입니다. 깨진 항목마다 심각도, 원인, 수정안을 정리하며, 수정은 요청할 때만 적용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9826,13 +9855,12 @@
             "designer"
           ],
           "use_cases": [
-            "UI 깨짐 점검",
-            "엣지 케이스 테스트",
-            "긴 텍스트 처리",
-            "최악 데이터 검증"
+            "UI 엣지 케이스 점검",
+            "긴 텍스트 깨짐 확인",
+            "빈 상태 테스트"
           ]
         },
-        "use_when": "목록 화면이나 컴포넌트가 긴 이름, 긴 이메일, 0명이나 1명 같은 경우에도 깨지지 않는지 확인해야 할 때"
+        "use_when": "데모 데이터로는 멀쩡해 보이는 목록이나 화면이 실제 긴 이름과 빈 데이터에서도 버틸지 확인해야 할 때"
       }
     },
     "enoch3712/spine-hero-skill:skills/spine-hero/SKILL.md": {
@@ -15291,17 +15319,17 @@
     "intelfy-co/virality-skills:skills/roblox-ui-packs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3c75a34adfb93d7480907a58e69d0fc3dcea9a7b",
+      "skill_md_hash": "5f985712f14c9ae38c2cfe6a657679f5bc489bd7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "python3 scripts/icons.py \"Build a Bakery\" --out ./icons",
-        "network_evidence": "Browse the [public UI packs](https://intelfy.co/ui-packs/) or run the Python 3.9+ scripts relative to this skill.",
+        "category": "design",
+        "code_evidence": "python3 scripts/check_update.py",
+        "network_evidence": "Run `python3 scripts/check_update.py` from this skill directory, unless the user requested offline work or no network access.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "Roblox 게임의 상점, HUD, 인벤토리, 일일 보상 같은 UI를 참고 게임에 맞춰 설계하거나 리믹스합니다. 먼저 단순형과 정제형 두 가지 아이콘 스타일을 비교해 고르게 한 뒤, 선택한 세트로 Figma에서 수정 가능한 레이어를 만듭니다. 공개 UI 팩에서 필요한 부품을 찾아 내려받는 기능도 포함합니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "Roblox 게임 UI(상점, HUD, 인벤토리, 일일 보상 등)를 설계하거나 기존 디자인을 바꿔 줍니다. 참고할 게임을 골라 보여 주는 비교 자료를 보고, 간단형과 정제형 중 아이콘 스타일을 정한 뒤 선택한 세트로 Figma에서 수정 가능한 레이어를 만듭니다. UI 에셋을 찾을 때도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15311,12 +15339,12 @@
           "use_cases": [
             "Roblox UI 설계",
             "게임 상점 화면",
-            "HUD 리믹스",
-            "UI 아이콘 선택",
+            "HUD 디자인",
+            "아이콘 세트 선택",
             "Figma 레이어 제작"
           ]
         },
-        "use_when": "Roblox 게임의 상점이나 일일 보상 화면을 참고 게임 스타일에 맞춰 Figma에서 편집 가능하게 만들어야 할 때"
+        "use_when": "Roblox 게임의 상점 화면을 선택한 아이콘 스타일로 Figma에서 수정 가능하게 다시 만들어야 할 때"
       }
     },
     "iofficeai/officecli:skills/officecli-docx/SKILL.md": {
@@ -22810,17 +22838,17 @@
     "minorun365/agent-builder-skills:skills/cdkd-deploy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "37cc44f79515d42e68c71c0b5c8dac18da66cdc4",
+      "skill_md_hash": "4ed4ca0466a99b1f14747632cd71d77e8aa15be4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "aws sts get-caller-identity --profile <profile>",
+        "account_evidence": "Before any AWS mutation, verify the effective identity:",
         "category": "devops",
-        "code_evidence": "npm install --global @go-to-k/cdkd@<version>",
-        "network_evidence": "npm view @go-to-k/cdkd version engines --json",
+        "code_evidence": "npm install --global @cdkd/cli@<version>",
+        "network_evidence": "npm view @cdkd/cli version engines --json   # the older @go-to-k/cdkd package is deprecated and points here",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "AWS CDK 앱을 커뮤니티 도구 CDKD로 개발·테스트 환경에 빠르게 배포하도록 돕습니다. 배포 전 diff와 dry-run으로 리소스 교체나 삭제, 지원되지 않는 리소스를 먼저 확인하고, 상태 확인과 이벤트 조회로 결과를 검증합니다. 운영 환경이나 기존 CloudFormation 스택은 일반 CDK CLI를 쓰도록 안내하며, 삭제나 소유권 변경은 명시적 확인을 받은 뒤 진행합니다.",
+        "summary_ko": "AWS CDK 앱을 커뮤니티 CDKD CLI로 개발·테스트 환경에 빠르게 배포하도록 돕습니다. 배포 전 synth, diff, dry-run으로 리소스 호환성과 교체·삭제 위험을 점검하고, 스택 단위로 범위를 좁혀 배포한 뒤 CDKD 상태와 이벤트로 결과를 확인합니다. 운영 환경이나 기존 CloudFormation 스택은 CDK CLI를 쓰도록 안내하며, 실패 시 부분 상태를 숨기지 않고 복구 경로를 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -22829,11 +22857,11 @@
           "use_cases": [
             "AWS CDK 배포",
             "CDKD 배포 검증",
-            "배포 상태 점검",
-            "배포 롤백"
+            "배포 실패 복구",
+            "스택 상태 확인"
           ]
         },
-        "use_when": "개발 계정의 CDK 앱 배포를 CDKD로 빠르게 반복하면서 기존 스택을 건드리지 않아야 할 때"
+        "use_when": "개발이나 테스트 환경의 CDK 앱 배포를 CDKD로 빠르게 반복하고 싶거나, 기존 CDK 앱이 CDKD와 호환되는지 검토해야 할 때"
       }
     },
     "mirage-hq/tesseract:skills/tesseract-editor/SKILL.md": {
@@ -26772,17 +26800,17 @@
     "orchestratorinc/agent-orchestrator:backend/internal/skillassets/using-ao/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9ce20088f3b883aeb044630382a85428799213e8",
+      "skill_md_hash": "8150e02cce63906fb80c5f11c111fa7d5d3c60d7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use `ao spawn` and `ao send` only for what these don't cover.",
+        "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project; exit `10` lists what a person must do in `next_actions`)",
-        "network_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project; exit `10` lists what a person must do in `next_actions`)",
+        "code_evidence": "ao setup --json (one command to ready: daemon, agent, GitHub, project",
+        "network_evidence": "ao task start \"<brief>\" --wait --json (hands the task to the project's orchestrator and confirms it started)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Orchestrator 데몬을 조작하는 ao CLI 명령 모음입니다. 설정을 한 번에 마치고 작업을 프로젝트의 오케스트레이터에 넘겨 시작 여부를 확인하며, 세션, 프로젝트, 메시지, 브라우저 미리보기와 기존 에이전트 세션 가져오기까지 다룹니다. 필요한 명령과 해당 문서를 표로 안내합니다.",
+        "summary_ko": "Orchestrator의 ao CLI로 워커 세션, 프로젝트, 메시지, 브라우저 미리보기, 데몬을 다루는 명령 안내서입니다. 처음 설정하거나 기존 에이전트 대화를 가져올 때 어떤 명령을 어떤 순서로 쓸지 정해 주고, 각 명령의 세부 사용법은 연결된 문서에서 확인하도록 안내합니다. 대부분의 명령은 --json 출력을 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26790,13 +26818,13 @@
             "general"
           ],
           "use_cases": [
-            "Orchestrator 초기 설정",
-            "ao CLI 명령 사용",
-            "에이전트 세션 관리",
-            "기존 세션 가져오기"
+            "Orchestrator 설정",
+            "ao CLI 명령 안내",
+            "워커 세션 관리",
+            "기존 에이전트 세션 가져오기"
           ]
         },
-        "use_when": "Orchestrator를 처음 설정하거나 ao 명령으로 작업을 시작하고 세션 상태를 확인해야 할 때"
+        "use_when": "Orchestrator를 처음 설정하거나 작업을 넘기려고 ao 명령을 어떤 순서로 쓸지 찾아야 할 때"
       }
     },
     "ordinarychart/r08-composiohq-awesome-claude-skills-ecommerce:SKILL.md": {
@@ -29756,7 +29784,7 @@
     "reticlehq/reticle:skills/audit-my-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4180866f7a81c323bdf5341f4b1b66a4c46532d9",
+      "skill_md_hash": "645f0be959a6abd4482381e0a2039fd025f13c7a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -29765,8 +29793,8 @@
         "network_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "실행 중인 웹 앱의 화면을 코드 내용을 몰라도 훑어, 눌러도 아무 일도 일어나지 않는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면이 어긋난 곳을 찾아 줍니다. 결과는 확실한 문제, 아직 확인하지 않은 부분, 이번 변경 이전부터 있던 오류로 나누어 보고합니다. 릴리스 전이나 큰 병합 뒤에 앱 전체 상태를 한꺼번에 점검할 때 쓸 수 있습니다.",
+        "subcategory": "browser-testing",
+        "summary_ko": "Reticle로 실행 중인 웹 앱의 조작 가능한 컨트롤을 차례로 눌러 보고, 반응 없는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면이 어긋나는 곳을 한데 정리해 줍니다. 코드베이스를 몰라도 개발 환경의 앱 전체를 점검할 수 있고, 한 번도 조작되지 않은 컨트롤과 검증 없는 흐름도 따로 알려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29774,13 +29802,13 @@
             "product"
           ],
           "use_cases": [
-            "앱 전체 점검",
-            "깨진 버튼 찾기",
+            "웹 앱 전체 점검",
+            "스모크 테스트",
             "API와 화면 불일치 확인",
-            "릴리스 전 스모크 테스트"
+            "반응 없는 버튼 찾기"
           ]
         },
-        "use_when": "릴리스 전이나 큰 병합 후 앱 전체에 깨진 버튼과 API 불일치가 없는지 한 번에 확인해야 할 때"
+        "use_when": "배포 전이나 큰 병합, 의존성 업데이트 뒤에 코드를 잘 모르는 웹 앱이 전체적으로 아직 동작하는지 한꺼번에 확인해야 할 때"
       }
     },
     "rfxlamia/skillkit:skills/skillkit-help/SKILL.md": {
@@ -34294,10 +34322,10 @@
         "use_when": "Swift로 작성한 로직을 브라우저 웹 페이지의 DOM이나 JavaScript 함수와 연결해야 할 때"
       }
     },
-    "syahiidkamil/software-engineer-ai-agent-atlas:.claude/skills/learning-from-mistakes/SKILL.md": {
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/abstraction-power/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3e1e2d9b9cdb0ddb9d18010280c9d710f50cbb74",
+      "skill_md_hash": "f4b8da35d9a60fba841bfb5026f790bef9529af8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -34307,50 +34335,49 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "AI 에이전트가 어려운 버그나 실수를 해결한 뒤, 같은 디버깅 비용을 다시 치르지 않도록 교훈을 짧은 문서로 남기는 스킬입니다. 증상, 근본 원인, 해결 방법, 재사용할 수 있는 규칙을 정리해 한 문제당 파일 하나로 쌓아 두며, 이후 비슷한 버그를 만나면 먼저 기존 기록을 찾아볼 수 있습니다. 평범한 수정은 기록하지 않고 예상 밖의 원인만 골라 남깁니다.",
+        "summary_ko": "반복되는 구체적 사례들에서 공통 패턴을 찾아 핵심 특징만 남긴 일반화된 모델을 만들어 줍니다. 이메일, SMS, 푸시처럼 비슷한 기능을 하나의 인터페이스로 묶거나, 새 변형을 추가할 때마다 기존 코드를 고치는 구조를 점검하는 데 도움을 줍니다. 결과는 입력 사례, 추상화 과정, 추상 모델 순서로 정리되며 필요하면 흐름도로 구조를 보여 줍니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "디버깅 기록",
-            "버그 교훈 정리",
-            "에이전트 메모리 관리"
+            "코드 중복 제거",
+            "추상화 설계",
+            "설계 구조 정리"
           ]
         },
-        "use_when": "사용자가 직접 개입해 풀린 까다로운 버그 뒤에 같은 실수를 반복하지 않도록 교훈을 정리해야 할 때"
+        "use_when": "비슷한 기능이 여러 번 복제되어 중복 코드가 쌓이거나, 새 종류를 추가할 때마다 기존 함수를 고쳐야 하는 설계를 정리해야 할 때"
       }
     },
-    "syahiidkamil/software-engineer-ai-agent-atlas:.claude/skills/supabase-postgres-best-practices/SKILL.md": {
+    "syahiidkamil/ai-agent-software-engineer-atlas:.claude/skills/playwright-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6400792389dfcc82c81953054e546bd72ebcd259",
+      "skill_md_hash": "aa8dea4bba35a00b362fa925b25b8058b9a28fa6",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": null,
+        "category": "testing",
+        "code_evidence": "playwright-cli open",
+        "network_evidence": "playwright-cli goto https://playwright.dev",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "Postgres 테이블과 컬럼 설계, 인덱스, 쿼리, 연결 관리, 락, 데이터 접근 패턴을 점검할 때 참고할 규칙 모음입니다. 느린 쿼리나 연결 고갈 같은 성능 문제뿐 아니라 스키마 변경, 마이그레이션, 행 단위 보안 정책 작성에도 적용할 수 있습니다. 주제별 참고 문서를 골라 읽으며 잘못된 예시와 올바른 예시를 비교해 SQL을 고칩니다.",
+        "runs_external_code": true,
+        "subcategory": "browser-testing",
+        "summary_ko": "브라우저를 열어 페이지를 이동하고, 화면 요소를 클릭하거나 입력하고, 스냅샷과 스크린샷으로 현재 상태를 확인하는 작업을 명령줄에서 수행합니다. 탭, 쿠키, 네트워크 응답 모킹, 추적 기록도 다룰 수 있어 웹 페이지 동작을 확인하거나 Playwright 테스트를 만들고 디버깅하는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "designer"
           ],
           "use_cases": [
-            "Postgres 쿼리 최적화",
-            "스키마 설계 점검",
-            "인덱스 설계",
-            "연결 풀 설정",
-            "RLS 정책 작성"
+            "브라우저 자동화",
+            "E2E 테스트",
+            "웹 페이지 점검",
+            "Playwright 테스트 디버깅"
           ]
         },
-        "use_when": "Postgres 테이블에 컬럼을 추가하거나 쿼리가 느려져 인덱스 설계를 검토해야 할 때"
+        "use_when": "웹 페이지의 폼 제출이나 로그인 흐름을 직접 눌러 보며 결과를 확인해야 할 때"
       }
     },
     "szarkans/multi:skills/setup/SKILL.md": {
@@ -40920,6 +40947,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "0f45223999cef2a521711a96d1d74435789596e9"
+    },
+    "taxueseek/argo:SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "reassurance in prose",
+      "skill_md_hash": "e1d9b2ae9d5bd2fd63894be247b69bf1bbaf0e68"
     },
     "technillogue/ptx-isa-markdown:cuda_skill/SKILL.md": {
       "prompt_version": "v6",
