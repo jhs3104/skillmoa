@@ -4478,6 +4478,35 @@
         "use_when": "Finder, 메일, Figma처럼 웹 브라우저가 아닌 데스크톱 앱을 사용자의 작업을 방해하지 않고 조작해야 할 때"
       }
     },
+    "atuinsh/atuin:.agents/skills/reconsider/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0cc0c17c7238afea325bc7cafea831a1b86b211a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Build the smallest working alternative. Run both versions on comparable inputs and try to disprove the win.",
+        "network_evidence": "Use the thread tools exposed by Atuin MCP. Start across projects unless the user narrows the scope.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Atuin Threads 기록을 훑어 예전에 내린 결정, 타협한 구현, 중단된 시도 중 지금 다시 해볼 만한 것을 찾아 순위를 매깁니다. 각 후보의 원래 목표와 당시 발목을 잡은 제약을 짚고, 그 제약이 지금도 유효한지 확인해 근거와 함께 추천 목록을 정리합니다. 필요하면 기존 방식과 새 접근을 같은 기준으로 비교해 개선이 실제로 나오는지 검증합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "과거 결정 재검토",
+            "보류된 작업 재시도",
+            "개선 효과 검증"
+          ]
+        },
+        "use_when": "예전에 보류하거나 타협한 구현을 최신 모델로 다시 시도할 가치가 있는지 판단해야 할 때"
+      }
+    },
     "autoloops/upskill:skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9248,7 +9277,7 @@
     "danjdewhurst/story-skills:skills/discovery-drafting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "25e003bd839b233c33164b82aa6c3e0977938362",
+      "skill_md_hash": "697fb75a87875355f70be6380208f192b5c53954",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -9258,19 +9287,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "한 문단짜리 스토리 커널에서 출발해 인물과 상황을 따라 앞으로 쓰고, 장이 끝날 때마다 쓴 원고를 바탕으로 설정집을 맞춰 나가는 방식을 안내합니다. 막다른 길을 정리하고 일일 목표와 배치 검토를 유지하는 방법도 다룹니다. 아웃라인 없이 쓰는 작가가 설정의 일관성을 나중에 맞출 때 씁니다.",
+        "summary_ko": "개요 없이 인물과 이야기의 핵심(인물, 상황, 욕망, 장애물, 분위기)을 먼저 정한 뒤 장을 앞으로 써 나가는 소설 집필 방식을 안내합니다. 장을 마칠 때마다 새로 생긴 인물과 사건을 설정집과 대조해 모순이나 빠진 부분을 정리하고, 막다른 길과 미회수 질문은 3~5장마다 점검합니다. 미스터리처럼 복선이 먼저 깔려야 하는 장르에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "아웃라인 없이 소설 쓰기",
-            "설정집 사후 정리",
+            "소설 초안 쓰기",
+            "설정집 정합성 맞추기",
             "막다른 길 정리"
           ]
         },
-        "use_when": "아웃라인 없이 인물과 상황에서 출발해 장을 이어 쓰고 설정집을 나중에 맞춰야 할 때"
+        "use_when": "개요 없이 떠오르는 흐름대로 장편 소설 초안을 쓰면서 설정집을 함께 맞춰 가고 싶을 때"
       }
     },
     "dannote/dot-pi:skills/ai-news/SKILL.md": {
@@ -12029,29 +12058,30 @@
     "flanchanxwo/javdb-cli:skills/javdb-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b90214575267389d905772ecaa1aeb4a49343195",
+      "skill_md_hash": "dc4a7e151d76d4b917e36d249859fe6b84b964a2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Personal lists (`lists`, `lists simple`, `top250`, `watched`, `want`, `recent`, `collections`) and remote writes require an account.",
         "category": "other",
-        "code_evidence": "1. Run `javdb --version`. If missing or not executable, report the blocker.",
-        "network_evidence": "3. Use networked `javdb auth check --json` only when identity validation is needed.",
-        "requires_external_account": false,
+        "code_evidence": "Run `javdb --version` and consult `javdb COMMAND --help` for the installed syntax.",
+        "network_evidence": "Public queries may run anonymously. Personal lists (`lists`, `lists simple`, `top250`, `watched`, `want`, `recent`, `collections`) and remote writes require an account.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "JavDB 명령줄 도구인 javdb CLI로 작품 번호나 키워드를 검색하고, 작품과 배우·제작사 등 항목의 상세 정보를 확인하는 스킬입니다. 시청 기록, 보고 싶은 목록, 최고 평점 목록 같은 개인 목록도 조회할 수 있습니다. 목록 추가·삭제나 계정 설정 같은 변경 작업은 사용자가 대상과 작업을 명시한 경우에만 진행하며, 실행 전에 명령 도움말로 문법을 확인합니다.",
+        "summary_ko": "설치된 javdb CLI로 JavDB에서 작품 검색, 상세 정보와 배우·제작사 등 항목 조회, 목록과 순위 확인을 진행합니다. 계정 로그인이나 목록·찜 변경처럼 사용자가 명시적으로 허락한 작업만 수행하며, 실행 전 명령 문법을 help로 확인하고 성공과 실패를 함께 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "JavDB 작품 검색",
-            "작품 상세 조회",
-            "개인 목록 조회"
+            "JavDB 검색",
+            "작품 정보 조회",
+            "목록 관리",
+            "JavDB 계정 작업"
           ]
         },
-        "use_when": "JavDB에서 작품 번호로 상세 정보를 찾거나 내 목록을 조회해야 할 때"
+        "use_when": "설치된 javdb CLI로 JavDB의 작품 정보나 내 목록을 조회하거나 표시를 바꿔야 할 때"
       }
     },
     "flonat/flonat-research:skills/bib-coverage/SKILL.md": {
@@ -16978,6 +17008,36 @@
         "use_when": "앱에 필요한 백엔드를 InsForge에 새로 만들거나 기존 프로젝트의 DB 스키마와 권한을 CLI로 바꿔야 할 때"
       }
     },
+    "intercom/2x-skills:plugins/harness-tools/skills/cc-cost-analysis/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5260428fcfc54bc5ab051e1d798e92a90565da8b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Honeycomb (environment/dataset names are placeholders — substitute wherever you send telemetry)",
+        "category": "research",
+        "code_evidence": "scripts/compute_percentiles.py",
+        "network_evidence": "Example Honeycomb queries organized by analysis dimension. Load when composing a query for a specific analysis dimension.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "market-research",
+        "summary_ko": "Claude Code의 OpenTelemetry 사용 데이터를 분석해 팀이나 조직의 사용자별 비용, 비용이 큰 세션, 컨텍스트 비대화, 모델과 토큰 유형별 비중을 파악하도록 돕습니다. 분석 차원별 쿼리 형태와 비용 계산식을 제공하며, 결과는 마크다운 보고서로 정리합니다. 예시 쿼리는 Honeycomb 기준이지만 분석 차원과 비용 계산은 다른 저장소에도 적용할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "Claude Code 비용 분석",
+            "비용이 큰 세션 찾기",
+            "컨텍스트 비대화 진단",
+            "모델별 토큰 비용 분석"
+          ]
+        },
+        "use_when": "팀의 Claude Code 사용 비용이 어디에서 늘어나는지 세션, 모델, 사용자 단위로 찾아야 할 때"
+      }
+    },
     "intercom/2x-skills:plugins/pr-tools/skills/attach-github-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17097,31 +17157,31 @@
     "itpartypattaya/hermes-dreaming:skills/dreaming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f28ed7c89998dfb4d76fc412f1b7740b62dca38d",
+      "skill_md_hash": "9ae929a49998d5f0034eb37a273be490669c2af4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/dream.py\" --dry-run",
-        "network_evidence": "Python 3 standard library. No network and no API keys, unless the optional cloud judge is turned on.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "매일 밤 에이전트의 기억 항목을 점검해 사용자가 실제로 말한 내용과 맞춰 보고, 기억에 남길 만한 사실만 골라 제안합니다. 오래된 기억이 아직 유효한지도 질문으로 확인하며, 기억 파일이 차오르기 전에 정리를 권합니다. 최종 기록은 사용자의 확인을 거쳐 메모리 도구로 반영됩니다.",
+        "summary_ko": "Hermes 에이전트의 메모리를 밤마다 정리하는 스킬입니다. 사람이 실제로 한 말로 후보 사실을 검증해 저장할 만한 것만 제안하고, 오래된 기억이 아직 맞는지 질문합니다. 답을 받으면 메모리를 고치거나 거부 목록에 기록하며, 메모리 파일이 차기 전에 미리 알려줍니다. 저장 여부는 사용자가 결정하고 항목마다 저장 또는 거부로 마무리됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general",
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 기억 정리",
-            "사실 중복 병합",
-            "기억 파일 용량 관리",
-            "오래된 기억 확인"
+            "에이전트 메모리 정리",
+            "사실 검증",
+            "중복 사실 병합",
+            "메모리 용량 관리"
           ]
         },
-        "use_when": "에이전트가 쌓아 둔 기억을 주기적으로 정리하고, 낡은 사실이나 중복 항목을 사용자에게 확인받아야 할 때"
+        "use_when": "Hermes 메모리가 쌓여 오래된 사실과 중복 항목을 정리하고 싶을 때"
       }
     },
     "itsmostafa/aws-agent-skills:skills/ec2/SKILL.md": {
@@ -17331,31 +17391,33 @@
     "jacob-bd/gemini-notebook-mcp-cli:src/notebooklm_tools/data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7052c3b45992e0c373674feba2631990e9ff2aa7",
+      "skill_md_hash": "a9e76c614470af8b8b94b49579631b13888ac30f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "nlm login                           # Launch browser, extract cookies (primary method)",
+        "account_evidence": "Gemini Notebook 계정 로그인이 필요합니다",
         "category": "productivity",
-        "code_evidence": "nlm --help              # List all commands",
-        "network_evidence": "nlm source add <nb-id> --url \"https://...\"           # Web page",
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh",
+        "network_evidence": "Google Drive에서 자료 가져오기 또는 외부 URL 추가",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "notes-calendar",
-        "summary_ko": "Gemini Notebook(구 NotebookLM)의 nlm CLI와 MCP 도구로 노트북을 만들고 관리하는 방법을 안내합니다. URL, 유튜브, 텍스트, 구글 드라이브 자료를 노트북에 추가하고, 자료에 대해 질문하거나 팟캐스트, 보고서, 퀴즈, 슬라이드, 마인드맵 같은 결과물을 만드는 순서를 정리해 줍니다. 생성 전에는 사용량을 확인하고 사용자의 승인을 받는 절차를 함께 따르도록 합니다.",
+        "subcategory": "automation",
+        "summary_ko": "Gemini Notebook(구 NotebookLM)을 명령줄 nlm과 MCP 서버로 다루는 방법을 안내하는 스킬입니다. 노트북 생성, 웹·유튜브·텍스트·드라이브 자료 추가, 팟캐스트·보고서·퀴즈·슬라이드·인포그래픽·만화 같은 산출물 생성, 자료 기반 질의응답, 리서치 실행, 사용량 확인을 순서에 맞게 진행하도록 돕습니다. 삭제와 산출물 생성 전에는 사용자 확인을 거치는 절차가 포함되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "general",
             "researcher",
-            "general"
+            "writer"
           ],
           "use_cases": [
-            "노트북 관리",
-            "자료 추가와 조사",
-            "팟캐스트·보고서 생성",
-            "노트북 질의응답"
+            "노트북 자료 관리",
+            "팟캐스트 생성",
+            "보고서와 슬라이드 생성",
+            "자료 기반 질의응답",
+            "웹 리서치"
           ]
         },
-        "use_when": "여러 웹 페이지와 드라이브 문서를 하나의 노트북에 모아 팟캐스트나 보고서로 만들어야 할 때"
+        "use_when": "여러 소스를 모아 둔 Gemini Notebook에서 팟캐스트나 슬라이드 같은 산출물을 만들거나 자료에 질문해야 할 때"
       }
     },
     "jacobjandon/onionclaw:SKILL.md": {
@@ -17813,33 +17875,33 @@
     "jakubkrehel/skills:skills/better-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f52f9afef8d6a001beb9bccf26e921aeb4873587",
+      "skill_md_hash": "f0f70d3b964b7e6cd9fe34ef9e4236ba643e31d4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "const t = ",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "인터페이스의 버튼, 라벨, 오류 메시지, 빈 상태, 확인 문구를 제품의 기존 말투와 용어에 맞춰 새로 쓰거나 검토합니다. 오류는 무엇을 고치면 되는지 알려 주고, 파괴적 작업 확인창은 대상과 결과가 드러나도록 정리합니다. 작업 전에 기존 문자열과 용어 목록을 먼저 확인합니다.",
+        "summary_ko": "인터페이스의 라벨, 오류 메시지, 빈 상태, 확인 문구를 작성하거나 검토해 제품의 기존 말투와 용어에 맞추고, 사용자가 다음에 무엇을 해야 할지 알 수 있도록 다듬습니다. 기존 문자열과 번역 파일을 먼저 훑어 같은 대상을 두 가지 이름으로 부르는 곳을 찾아내며, 오해를 주거나 다음 행동이 보이지 않는 문구를 표시합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "writer",
             "designer",
+            "writer",
             "product"
           ],
           "use_cases": [
             "UI 문구 작성",
             "오류 메시지 개선",
-            "빈 상태 문구",
             "버튼 라벨 정리",
-            "확인 창 문구"
+            "빈 상태 문구",
+            "용어 통일"
           ]
         },
-        "use_when": "버튼이나 오류 문구가 제각각이라 화면마다 다른 단어를 쓰고 있어 용어를 통일해야 할 때"
+        "use_when": "앱 화면의 버튼, 오류 메시지, 빈 화면 문구가 제각각이라 하나의 말투와 용어로 정리해야 할 때"
       }
     },
     "jalaalrd/full-stack-audit:SKILL.md": {
@@ -25892,30 +25954,29 @@
     "mrzoyo/deslop-gpt:skills/deslop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cf4109d0bf6e7ef1e17502c030b7c1c902e9cb11",
+      "skill_md_hash": "3ff52d91593cb4524db707535e41e8cef7714462",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run the narrowest existing checks after each meaningful semantic group and the repository's documented final checks once when feasible.",
+        "code_evidence": "Re-collect and run the remaining suite.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "에이전트 코딩을 반복하며 쌓인 중복·자기참조 테스트, 검증 장치, 과도한 방어 코드와 폴백 코드를 찾아 정리하는 스킬입니다. 실제 동작과 외부 계약을 지키면서 근거가 확인된 부분만 덜어내고, 무엇을 지웠고 무엇을 남겼는지 보고합니다. 일반적인 리팩터링이나 미사용 코드 제거와는 다르게, 의미 단위에서 복잡도를 줄이는 데 초점을 둡니다.",
+        "summary_ko": "에이전트가 코딩과 수정을 반복하며 쌓은 중복 테스트, 검증을 흉내 내는 장치, 과한 방어 코드와 대체 경로를 근거와 함께 찾아 줄여 줍니다. 외부에서 확인할 수 있는 동작은 그대로 보존하며, 테스트를 먼저 정리한 뒤 프로덕션 코드를 고치는 순서로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "테스트 스위트 정리",
-            "방어 코드 제거",
-            "폴백 코드 정리",
-            "코드 리뷰"
+            "코드 정리",
+            "테스트 중복 제거",
+            "과한 방어 코드 정리"
           ]
         },
-        "use_when": "에이전트 작업을 여러 차례 거치며 테스트와 방어 코드가 불어나 코드베이스를 의미 있게 줄이고 싶을 때"
+        "use_when": "에이전트가 여러 번 고치면서 쌓인 테스트와 방어 코드를 걷어내 코드를 단순하게 만들어야 할 때"
       }
     },
     "muend/geoai-skills:skills/arcgis-pro-automation/SKILL.md": {
@@ -25978,6 +26039,36 @@
         "use_when": "같은 지역의 두 시점 위성 영상으로 산림 벌채, 도시 확장, 재해 피해 면적을 계산해야 할 때"
       }
     },
+    "muqsitnawaz/mq:skills/mq/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "623159d4b20be9e0fa976dc1ab326f5448318432",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "mq file.md .tree                    # Document structure (headings, sections, previews)",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "pdf",
+        "summary_ko": "마크다운, HTML, PDF, JSONL 문서를 전체로 읽지 않고 구조 지도와 검색 결과로 필요한 섹션만 골라 가져오는 방법을 안내합니다. 목차를 먼저 보고, 키워드가 있는 위치를 찾은 뒤, 해당 부분의 본문이나 코드 블록만 꺼내 답을 정리하는 흐름입니다. 세션 기록 같은 중첩된 JSON 안의 마크다운도 같은 방식으로 들여다볼 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "문서 구조 탐색",
+            "섹션 추출",
+            "문서 검색",
+            "JSONL 세션 검색"
+          ]
+        },
+        "use_when": "긴 기술 문서나 세션 기록에서 원하는 부분만 찾아 읽어 토큰 낭비를 줄이고 싶을 때"
+      }
+    },
     "mvanhorn/cli-printing-press:skills/printing-press-import/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26037,7 +26128,7 @@
     "mvschwarz/openrig:skills/rigs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5d7f087c9fdebb97017973245198cc0064e32cb3",
+      "skill_md_hash": "22b7bb00218fe72cbf3aecb723846c38ef4872f7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -26047,7 +26138,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenRig를 설치하고 실행해서 Claude Code, Codex 같은 코딩 에이전트 팀이 내 프로젝트 작업을 맡도록 도와줍니다. 설치 상태를 확인한 뒤 OpenRig 운영자에게 목표와 프로젝트 폴더를 전달하고, 팀이 보내는 질문과 결과를 이 대화에서 이어서 확인하는 방식으로 진행합니다.",
+        "summary_ko": "OpenRig를 설치하고 실행한 뒤, 사용자의 목표를 OpenRig 운영자에게 넘겨 여러 코딩 에이전트 팀이 프로젝트를 맡아 진행하도록 안내합니다. 팀의 질문과 작업 결과는 이 대화로 돌아오며, 사용자가 답할 수 있도록 중계합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26056,10 +26147,11 @@
           "use_cases": [
             "OpenRig 설치",
             "코딩 에이전트 팀 구성",
-            "에이전트 작업 추적"
+            "에이전트 작업 추적",
+            "팀 질문 중계"
           ]
         },
-        "use_when": "여러 코딩 에이전트에게 프로젝트 작업을 나눠 맡기고 싶은데 OpenRig를 처음 설치하거나 기존 팀에 다시 연결해야 할 때"
+        "use_when": "여러 코딩 에이전트 팀을 내 프로젝트에 붙여 작업을 맡기고 싶을 때"
       }
     },
     "mxyhi/ok-skills:agent-browser/SKILL.md": {
@@ -28537,35 +28629,6 @@
           ]
         },
         "use_when": "여러 문서와 데이터베이스를 묶은 워크스페이스를 DataMind로 색인하고 여기서 질의응답을 해야 할 때"
-      }
-    },
-    "openfilm/openfilm:plugins/blender/skills/blender/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "144dc7af5bdd4a3a792164c676d20b067582d219",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "execute_blender_code_for_cli and the *_for_cli tools open a .blend in a background Blender and show nothing. Use them for scenes you make yourself.",
-        "network_evidence": "description: Blender on this computer, through Blender Lab's official MCP server (`openfilm blender …`). Read it before you make, change, render or read anything in Blender for the film, such as 3D ti",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "이 컴퓨터에 설치된 Blender를 MCP 서버로 연결해, 영화용 3D 타이틀이나 제품 장면을 만들고 바꾸고 렌더링하도록 돕습니다. 열려 있는 Blender 장면을 읽거나 백그라운드에서 새 장면을 만들 수 있으며, 영화 화면 크기와 프레임 속도에 맞춰 MP4나 알파 채널이 있는 WebM으로 내보내고 결과 파일을 프로젝트 안에 둡니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "3D 타이틀 제작",
-            "Blender 렌더링",
-            "영상 컷 제작"
-          ]
-        },
-        "use_when": "영화에 들어갈 3D 타이틀이나 제품 컷을 Blender로 만들어 WebM이나 MP4 영상으로 렌더링해야 할 때"
       }
     },
     "opengeos/geoai-skills:skills/detect-objects/SKILL.md": {
@@ -34587,34 +34650,33 @@
         "use_when": "제품 화면이 정보 위계가 흐리거나 주요 작업이 잘 드러나지 않아 웹이나 앱 화면을 새로 설계하거나 다시 다듬어야 할 때"
       }
     },
-    "sno-ai/sno-station-skills:plugins/sno-station-standalone/skills/first-principles-review/SKILL.md": {
+    "sno-ai/agent-skills:plugins/sno-agent-skills-standalone/skills/less-is-more/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "31749014faa567c6e7d091418a7cd8b55a5cc7ed",
+      "skill_md_hash": "eac9b2d3e3212986e471c3cd4907db822738d09f",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Run:",
-        "network_evidence": "When current external facts matter, browse.",
+        "category": "development",
+        "code_evidence": "  - {slot: 4.shell, need: required}",
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "기획안, 설계, PRD, 아키텍처를 처음 원리부터 다시 검토해 문제 정의와 제약, 해결 방향이 맞는지 따져 봅니다. 관련 자료와 현행 동작을 조사한 뒤 대안을 비교하고 PROCEED, SPLIT 같은 처리 방향 하나를 고릅니다. 결과는 로컬 검토 보고서와 후속 PRD 작성에 넘길 JSON 요약으로 정리됩니다.",
+        "runs_external_code": false,
+        "subcategory": "code-quality",
+        "summary_ko": "코드를 쓰거나 고칠 때 필요한 최소한의 구현을 먼저 찾아 주고, 작성 후에는 AI 에이전트가 과하게 만든 부분을 줄 단위로 짚어 삭제 후보를 정리합니다. 기존 코드와 표준 기능을 먼저 활용하도록 안내하며, 줄일 수 있는 줄 수를 마지막에 요약합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "product",
             "developer"
           ],
           "use_cases": [
-            "기획안 검토",
-            "PRD 점검",
-            "아키텍처 검토",
-            "제약 조건 분석"
+            "코드 리뷰",
+            "리팩터링",
+            "과설계 정리",
+            "코드 단순화"
           ]
         },
-        "use_when": "새 기능 제안이나 PRD가 요구사항으로 굳어지기 전에 전제와 해결 방향을 점검해야 할 때"
+        "use_when": "기능은 그대로 두고 에이전트가 만든 코드를 더 짧고 단순하게 정리해야 할 때"
       }
     },
     "sno-ai/sno-station:apps/mem-cursor/skills/sno-mem-cursor/SKILL.md": {
@@ -39004,37 +39066,38 @@
     "vmware-skills/vmware-aiops:skills/vmware-aiops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "273b2cd19de2fb5ff891cebd23aa39b54d16d72e",
+      "skill_md_hash": "5785d67bdc49f4178c391ea63eaeb4b73f7f2719",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Store its password in `~/.vmware-aiops/.env` (0600) or a secret manager (`VMWARE_<TARGET>_PASSWORD`).",
-        "category": "devops",
-        "code_evidence": "vmware-aiops vm power-on <name> [--target <t>]",
-        "network_evidence": "1. Verify target is reachable: `vmware-aiops doctor`",
+        "account_evidence": "Each vCenter/ESXi target requires a per-target password env var in ~/.vmware-aiops/.env following the pattern VMWARE_<TARGET_NAME_UPPER>_PASSWORD",
+        "category": "ai-agents",
+        "code_evidence": "uv tool install vmware-aiops==2.5.5",
+        "network_evidence": "Quick Install uv tool install vmware-aiops==2.5.5 requires package download from the network",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "VMware vSphere 환경에서 VM의 전원 켜기·끄기, 복제, 스냅샷, 다른 호스트로의 마이그레이션, OVA와 템플릿 배포를 진행합니다. 게스트 OS 명령 실행과 파일 전송, 여러 VM 일괄 작업, 클러스터 구성, 알람 확인과 초기화까지 다룹니다. 삭제나 마이그레이션처럼 되돌리기 어려운 작업은 영향 범위를 먼저 보여 준 뒤 확정해야 실행됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "VMware vSphere 환경에서 VM의 전원 켜기·끄기, 복제, 스냅샷, 마이그레이션, OVA·템플릿 배포를 대화형으로 수행하고, 게스트 명령 실행과 파일 전송, 여러 VM 일괄 작업, 다단계 계획과 롤백까지 다룹니다. 데이터스토어 이미지 검색과 경보 확인·초기화, 클러스터·VM·호스트 상태 점검도 제공합니다. 쓰기 작업은 먼저 영향 범위를 미리 보여 주는 방식으로 진행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "VM 배포",
-            "VM 스냅샷 관리",
-            "VM 마이그레이션",
-            "클러스터 구성",
-            "vSphere 알람 관리"
+            "VM 수명주기 관리",
+            "OVA 배포",
+            "VM 일괄 복제",
+            "경보 관리",
+            "게스트 명령 실행"
           ]
         },
-        "use_when": "여러 VM을 템플릿으로 한꺼번에 복제해 테스트 환경을 만들거나, 특정 호스트의 VM을 다른 호스트로 옮겨야 할 때"
+        "use_when": "vSphere에서 여러 VM을 일괄 복제하거나 OVA로 테스트 환경을 배포하고 만료 시간을 설정해야 할 때"
       }
     },
     "vojtaholik/good-css:skills/good-css/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a88866522ace9c66213dc696d5b244a0eb61b58c",
+      "skill_md_hash": "56b58320982ca0a21254b16580b074d9a52acead",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -39044,7 +39107,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "브레이크포인트를 여러 단계로 나누는 대신 스스로 값이 바뀌는 CSS 선언으로 화면을 맞추고, 래퍼 요소나 스크립트를 줄이는 방법을 안내합니다. 스타일을 작성하거나 고칠 때 작업 내용에 맞는 참고 문서를 골라 읽고, 프로젝트가 쓰는 방식에 맞춰 레이아웃, 간격, 텍스트, 상호작용 상태, 스크롤 영역을 구성하도록 돕습니다. 순수 CSS, Tailwind, StyleX, 인라인 스타일 어디에서든 적용할 수 있습니다.",
+        "summary_ko": "여러 개의 중단점, 래퍼 요소, 스크립트 대신 최신 CSS 기능으로 화면이 스스로 맞춰지도록 스타일을 작성하거나 고치는 방법을 안내합니다. 여백과 크기는 clamp()와 논리 속성으로, 색상은 oklch()로 정하고, 호버와 포커스, 누름 상태를 접근성 기준에 맞춰 다룹니다. 작업 내용에 따라 레이아웃, 텍스트, 상호작용, 모션 등 해당 참고 문서를 골라 읽으며 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39052,13 +39115,13 @@
             "designer"
           ],
           "use_cases": [
-            "반응형 레이아웃",
-            "CSS 스타일링",
-            "UI 상태 스타일",
-            "모션과 전환 효과"
+            "반응형 CSS 작성",
+            "스타일 코드 리뷰",
+            "컴포넌트 스타일링",
+            "접근성 있는 상태 스타일"
           ]
         },
-        "use_when": "브레이크포인트를 늘리지 않고 CSS만으로 여러 화면 크기에 맞는 레이아웃을 만들어야 할 때"
+        "use_when": "웹 페이지나 컴포넌트의 스타일을 작성하거나 고치면서 중단점을 늘리지 않고 여러 화면 크기에 맞춰야 할 때"
       }
     },
     "volcengine/openviking:examples/skills/add-rules/SKILL.md": {
@@ -42508,6 +42571,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "6cba538f433df49a224c01b3768dc4b36a274401"
+    },
+    "sno-ai/agent-skills:plugins/sno-agent-skills-standalone/skills/rust-coder/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "41befd7a479e071ffce1201e345c52bced7d09e7"
     },
     "soyenriquerocha/all-deploy:cowork-plugin/skills/publish-website/SKILL.md": {
       "prompt_version": "v6",

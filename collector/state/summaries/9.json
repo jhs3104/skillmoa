@@ -5538,17 +5538,17 @@
     "bananahub-ai/bananahub-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ebd54f5a787f4de6f9e2e1b79b4bb503bca2b3e7",
+      "skill_md_hash": "ee6e070978d4e56637ae9ae1da51b3695cd37b5d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "`python3 {baseDir}/scripts/bananahub.py generate \"<prompt>\" [--aspect RATIO] [--model MODEL] [--output PATH]`",
-        "network_evidence": "- `discover` uses BananaHub machine-readable files and `npx bananahub add ...`, not provider generation directly.",
+        "code_evidence": "python \"{baseDir}/scripts/bananahub.py\" generate \"一只橘猫趴在键盘上打盹\" -o cat.png",
+        "network_evidence": "Use bare `models` to query provider availability when requested.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "비영어나 섞인 언어로 된 요청을 영어 프롬프트로 정리한 뒤 이미지를 새로 만들거나 기존 이미지를 고치는 작업을 돕습니다. 필요하면 설치된 템플릿을 골라 쓰고, 여러 차례 고쳐 얻은 이미지 작업 과정을 다시 쓸 수 있는 워크플로 템플릿으로 남길 수 있습니다. 일반적인 이미지 요청이 들어오면 프롬프트 최적화를 먼저 쓸지 묻고, 사용자가 고른 생성 경로로 이어갑니다.",
+        "summary_ko": "이미지 생성이나 수정 요청을 받아 지정한 모델 또는 현재 사용 중인 이미지 도구로 결과물을 만들고, 생성된 파일이 요청과 맞는지 확인한 뒤 돌려줍니다. 승인한 편집 과정은 다음 작업에서 다시 쓸 수 있는 템플릿으로 저장할 수 있고, 예시 이미지와 프롬프트를 찾아 참고할 수도 있습니다. 프롬프트만 다듬어 달라고 하면 이미지를 만들지 않고 문장만 돌려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5558,11 +5558,11 @@
           "use_cases": [
             "이미지 생성",
             "이미지 편집",
-            "프롬프트 최적화",
-            "템플릿 활용"
+            "프롬프트 다듬기",
+            "편집 템플릿 저장"
           ]
         },
-        "use_when": "한국어로 적은 이미지 요청을 영어 프롬프트로 다듬어 생성하거나, 이미 만든 이미지를 여러 번 고친 과정을 재사용 템플릿으로 저장해야 할 때"
+        "use_when": "특정 제공자나 모델을 지정해 이미지를 만들거나, 원본 이미지를 승인된 버전으로 반복 수정해야 할 때"
       }
     },
     "bauhinia-ai/aivilization-claw:SKILL.md": {
@@ -7299,7 +7299,7 @@
     "cateacc/vps-singbox-runbook:skills/cateacc-singbox/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1bcc5f59d3e939912535d3b430e6293087cd0ced",
+      "skill_md_hash": "633f1866eb106cbe4240226600cdf5c21fa896a2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -7309,20 +7309,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "sing-box v1.14.8 기반 프록시 노드를 VPS에 설치하고 점검하도록 돕습니다. VLESS REALITY, Hysteria 2, Cloudflare CDN WebSocket 중 원하는 방식을 골라 저메모리 노드를 구성하고, 서비스 상태와 메모리 사용량, 발신 25번 포트 차단을 확인합니다. 완료되면 공유 링크와 클라이언트 설정을 정리해 전달합니다.",
+        "summary_ko": "CatEacc/vps-singbox-runbook의 singbox.sh로 VPS에 sing-box v1.14.8 노드를 세웁니다. VLESS REALITY, Hysteria 2, Cloudflare CDN WebSocket 중에서 고를 수 있고, 설정 파일은 검사를 통과한 뒤에만 재시작되며 오류가 나면 이전 설정으로 되돌아갑니다. 완료 후에는 공유 링크와 Clash·Loon 설정을 정리해 전달합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "VPS 프록시 서버 배포",
-            "VLESS REALITY 노드 구축",
-            "Hysteria 2 설정",
-            "클라이언트 설정 내보내기"
+            "VPS 프록시 배포",
+            "sing-box 노드 설정",
+            "공유 링크 내보내기"
           ]
         },
-        "use_when": "직접 관리하는 VPS에 가볍게 돌릴 프록시 노드를 AI 에이전트에게 맡겨 구축하고 싶을 때"
+        "use_when": "저사양 VPS에 sing-box 노드를 새로 배포하거나 기존 노드의 공유 링크와 클라이언트 설정을 다시 뽑아야 할 때"
       }
     },
     "ccusage/ccusage:.agents/skills/ast-grep/SKILL.md": {
@@ -10068,37 +10067,38 @@
     "danjdewhurst/story-skills:skills/editorial-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "21a78070bef9f108c764433bc81e8bdb09c5610d",
+      "skill_md_hash": "55287c7d3a465d9b35a7f38dfadcb3a6cd27a4cc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "story add research 'Deaf community in 1980s Glasgow' --accuracy must-be-accurate --method expert-review --risk cultural --used-in chapter-04",
-        "network_evidence": "Git is needed for snapshot tags, `story compare --ref`, and the collaboration",
+        "code_evidence": "story reindex .",
+        "network_evidence": "Follow `references/collaboration.md`. List `authors` in `story.md`, branch per author or chapter, take turns per file, use PRs to main and CODEOWNERS for shared canon. Recommend remote backup each ses",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "소설 원고에서 민감한 문화·정체성 묘사, 실존 인물과 단체가 등장하는 장면, 인용문 사용 권한, AI 사용 공개 문구, 외부 편집자와의 편집 라운드, 공동 집필 및 백업을 점검할 때 쓰는 워크플로입니다. 민감성 독자에게 전달할 요청서와 점검 메모를 준비하고, 권한과 공개 상태는 사용자가 확인한 값만 기록합니다. 법률 자문은 제공하지 않으며, 위험 항목은 표시하고 전문가 검토를 권합니다.",
+        "summary_ko": "소설 원고를 편집자·민감성 리더·공동 작업자와 함께 점검하는 절차를 안내합니다. 민감성 리뷰 요청서를 만들고, 실존 인물과 인용문의 허가 상태를 정리하며, 유사 문장을 찾고, AI 사용 고지문을 작성합니다. 편집자 회차 전후의 원고 버전을 태그나 스냅샷으로 저장하고 돌아온 Word 수정본을 비교·반영합니다. 공동 작업 규칙과 백업 방식도 함께 정합니다. 커밋과 외부 공유는 승인 후에만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "민감성 독자 검토",
-            "실존 인물 묘사 점검",
-            "인용문 사용 권한 정리",
-            "AI 사용 공개 문구",
-            "편집자 원고 전달"
+            "원고 편집 검토",
+            "민감성 리뷰",
+            "인용문 허가 확인",
+            "AI 사용 고지",
+            "공동 집필 관리"
           ]
         },
-        "use_when": "소설에 나오는 특정 문화나 장애 묘사를 당사자 독자에게 검토받아야 하고, 그 요청서를 준비해야 할 때"
+        "use_when": "편집자에게 보낼 Word 원고를 만들고 돌아온 수정본을 반영해야 할 때"
       }
     },
     "danjdewhurst/story-skills:skills/genre-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "14fcbcf2ea94456308507b5d9d377a5416ead0eb",
+      "skill_md_hash": "4b078eeb4cbfc862e6287eb4bf190cccc49d08d6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -10108,20 +10108,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "미스터리, 로맨스, 스릴러, 호러, MG·YA, SF, 판타지, 역사소설, 코미디, 연재물 각각에 맞는 구조 규칙을 제공합니다. 기획 단계에서는 단서나 마감 약속처럼 장르가 요구하는 요소를 어떻게 설정할지 정하고, 초고 단계에서는 장르별 비트를 참고해 장면을 구성합니다. 수정 단계에서는 장르별 점검표로 원고가 장르의 약속을 지키는지 확인하며, 의도적으로 벗어난 선택은 이유와 함께 기록하도록 안내합니다.",
+        "summary_ko": "장르별 구조 원칙을 기획부터 퇴고까지 적용해 이야기의 단서, 약속, 긴장, 결말 구조를 점검하도록 돕습니다. 미스터리는 단서를 심은 뒤 회수하고, 연재물은 회차마다 질문을 남기는 식으로 장르마다 지켜야 할 기준을 정리합니다. 장르 관습과 설정 충돌은 스토리 문서에 기록해 원고 구조를 일관되게 유지합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "장르 소설 구성",
+            "장르별 구조 설계",
             "미스터리 단서 관리",
-            "로맨스 비트 설계",
-            "장르 원고 점검"
+            "로맨스 비트 점검",
+            "연재 회차 계획"
           ]
         },
-        "use_when": "추리물의 단서를 공정하게 심고 회수해야 하거나 로맨스·스릴러 원고가 장르의 약속을 지키는지 점검해야 할 때"
+        "use_when": "미스터리 원고에서 단서를 심고 회수하는 순서가 맞는지 점검해야 할 때"
       }
     },
     "danmcinerney/orchflows:skills/orch-review/SKILL.md": {
@@ -15938,6 +15938,35 @@
         "use_when": "쇼핑몰 상품 페이지에 쓸 스튜디오 제품 사진이 필요한데 촬영 예산이나 사진작가가 없을 때"
       }
     },
+    "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-csharp/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "24ba4c6bad9290aa18b23a5a92baece10436ccd6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "timeout 600s dotnet build -warnaserror",
+        "network_evidence": "timeout 300s dotnet package list --vulnerable --include-transitive",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "C#과 .NET 코드를 작성, 검토, 리팩터링할 때 최신 언어 버전과 프로젝트 설정에 맞는 방식으로 코드를 다듬어 줍니다. 오래된 문법이나 중단된 프레임워크 대신 현재 권장 형태를 제안하고, 프로젝트 파일과 테스트, NuGet 의존성까지 함께 점검합니다. 기존 프로젝트의 설정은 그대로 존중하며, 요청된 파일만 수정합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "C# 코드 리뷰",
+            ".NET 리팩터링",
+            "테스트 작성",
+            "NuGet 의존성 점검"
+          ]
+        },
+        "use_when": "기존 C# 프로젝트의 오래된 코드를 최신 .NET 문법과 테스트 방식에 맞게 정리해야 할 때"
+      }
+    },
     "greensock/gsap-skills:skills/gsap-plugins/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16672,20 +16701,48 @@
         "use_when": "만든 HTML 페이지나 파일을 링크 하나로 다른 사람에게 보여 줘야 할 때"
       }
     },
+    "hermes-labs-ai/lintlang:.agents/skills/lintlang/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e7cd9b88955885c6916bbbff846acc67fc186b20",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "uvx --from lintlang==0.10.0 lintlang scan --format json -- 'path/to/AGENTS.md'",
+        "network_evidence": "uvx --from lintlang==0.10.0 lintlang scan --format json -- 'path/to/AGENTS.md'",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AGENTS.md, CLAUDE.md, SKILL.md 같은 에이전트 지침 파일과 도구 정의, 시스템 프롬프트를 점검해 모호한 도구 설명, 중단 조건 누락, 스키마와 설명의 불일치, 출력 형식 혼용 같은 문제를 찾아 줍니다. 결과는 PASS, REVIEW, FAIL 판정과 심각도별 항목으로 정리되며, 각 항목에는 위치와 고칠 방향이 함께 나옵니다. 지침이 런타임에 들어가기 전에 빈틈을 미리 잡고 싶을 때 쓰기 좋습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "에이전트 지침 점검",
+            "도구 설명 검사",
+            "시스템 프롬프트 검사"
+          ]
+        },
+        "use_when": "작성하거나 고친 에이전트 지침 파일이 실제 실행 전에 모호한 도구 설명과 빠진 중단 조건을 점검받아야 할 때"
+      }
+    },
     "hermes-labs-ai/lintlang:integrations/claude-code/skills/lintlang-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "141a244ee3fb3b69e9a29be84103fc141bf64e89",
+      "skill_md_hash": "7dbc369f8aa7841417ba68a70389990f6eab37e2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "lintlang scan --format json -- <file> [<file> ...]",
-        "network_evidence": "uvx --from lintlang==0.9.0 lintlang --version",
+        "network_evidence": "uvx --from lintlang==0.10.0 lintlang --version",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "LintLang으로 지정한 AI 에이전트 설정, 시스템 프롬프트, 도구 정의, 지시 파일(YAML, JSON, Markdown, 텍스트, Python)을 점검해 모호한 도구 설명, 중단 조건 누락, 스키마와 설명 불일치, Python 안에 든 프롬프트 문제를 찾아 줍니다. 결과는 PASS, REVIEW, FAIL 판정과 심각도별 항목 수, 각 항목의 위치로 정리됩니다.",
+        "summary_ko": "LintLang CLI로 지정한 AI 에이전트 설정, 시스템 프롬프트, 도구 정의, 지시 파일을 정적 분석해 모호한 도구 설명, 중단 조건 누락, 스키마와 설명의 불일치, Python 안에 든 프롬프트 같은 문제를 찾아 줍니다. 결과는 PASS, REVIEW, FAIL 판정과 심각도별 개수, 항목 코드와 위치로 정리됩니다. 파일을 고쳐 쓰지는 않으며, PASS는 안전성이나 실행 시 동작을 보장하지 않는다는 점도 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16694,10 +16751,11 @@
           "use_cases": [
             "에이전트 설정 점검",
             "시스템 프롬프트 린트",
-            "도구 정의 검토"
+            "도구 정의 검토",
+            "프롬프트 품질 감사"
           ]
         },
-        "use_when": "AI 에이전트의 시스템 프롬프트나 도구 정의 파일을 지정해 모호한 설명이나 중단 조건 누락이 없는지 점검하고 싶을 때"
+        "use_when": "에이전트의 도구 설명이나 시스템 프롬프트 파일을 지정해 모호한 지시와 누락된 중단 조건이 있는지 점검하고 싶을 때"
       }
     },
     "heygen-com/hyperframes-community-skills:skills/p5-paint-animation/SKILL.md": {
@@ -18472,17 +18530,17 @@
     "isitcredible/research_skills:audit-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "51d2e0da03e69eb866c7a1467606d8fc5ac07e09",
+      "skill_md_hash": "51fa6dc1ae0923a78754bad50ecacbeee38c2f48",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 <audit-review skill>/scripts/check_spec_drift.py --root <job> --write",
+        "code_evidence": "Re-run the scripts the findings rest on. Any error or differing number is a failure",
         "network_evidence": "Before starting, check for updates as described in the `review` skill's `references/coordinator-protocol.md`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "완료된 review 실행 폴더를 기계적으로 점검해 단계와 수치, 인용, 쪽수, 스크립트 결과가 빠짐없이 맞는지 확인하고, 리뷰 자체 파일의 오류를 고칩니다. 결론에 영향을 줄 수 있는 수정은 검증 단계로 되돌리며, 변경 내역은 CHANGELOG.md에 기록하고 다이제스트에 인용할 근거는 HANDOFF.md로 정리합니다.",
+        "summary_ko": "완료된 review 실행 결과를 점검해, 단계 보고서와 수식·표·그림·스크립트가 빠짐없이 다뤄졌는지 확인하고 수치, 인용, 쪽수가 출력물과 로그에 맞는지 기계적으로 검증합니다. 틀린 부분은 리뷰 파일 안에서 고치고 바뀐 내용을 CHANGELOG.md에 남기며, 결론에 영향을 줄 수 있는 수정은 판정 단계로 되돌립니다. 마지막에 리뷰가 다이제스트로 넘어갈 준비가 되었는지 알려 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -18490,13 +18548,13 @@
             "data"
           ],
           "use_cases": [
-            "리뷰 감사",
-            "수치 재검증",
-            "인용 확인",
-            "근거 정리"
+            "리뷰 결과 감사",
+            "수치 재실행 검증",
+            "논문 주장 대조",
+            "CHANGELOG 작성"
           ]
         },
-        "use_when": "리뷰가 끝난 뒤 수치와 인용이 논문과 로그에 맞는지 확인해야 하거나, 완료된 리뷰에 새 실험 결과를 추가해야 할 때"
+        "use_when": "끝난 review 결과에 새 실험이나 정정된 데이터를 추가하거나, 오래된 리뷰를 현재 스펙에 맞춰 다시 점검해야 할 때"
       }
     },
     "ismail9k/skills:skills/answer-pr-reviews/SKILL.md": {
@@ -18761,17 +18819,17 @@
     "jakubkrehel/skills:skills/break/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d8d0c11cb8ea487baf6b51a12206372177f73f50",
+      "skill_md_hash": "77cf891442397ac71e2e22680c817ca81eb8a856",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Walk it against the component and keep only the axes whose cue matches.",
+        "code_evidence": "Build, look once, report. It takes minutes, not a session.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "사용자가 고른 하나의 컴포넌트를 글자 수, 상태, 컨테이너 폭 같은 최악의 입력 조건별로 임시 확인 페이지에 한꺼번에 렌더링해 보여 줍니다. 페이지를 한 번 훑어 화면에서 깨진 부분을 찾고, 어떤 영역의 문제인지 표로 정리합니다. 수정은 요청이 있을 때만 하며, 확인 페이지는 사용자가 직접 보도록 남겨 둡니다.",
+        "summary_ko": "선택한 컴포넌트를 입력 길이, 상태, 컨테이너 너비 등 실제로 도달할 수 있는 시나리오별로 임시 하네스 페이지에 한 번에 렌더링해 보여 줍니다. 페이지를 훑어 화면에서 깨진 부분을 찾아 표로 정리하며, 수정은 요청이 있을 때만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18780,11 +18838,11 @@
           ],
           "use_cases": [
             "컴포넌트 스트레스 테스트",
-            "긴 텍스트 검증",
-            "엣지 케이스 확인"
+            "경계값 렌더링 점검",
+            "레이아웃 깨짐 확인"
           ]
         },
-        "use_when": "버튼이나 입력창에 아주 긴 글이나 빈 목록이 들어갔을 때 화면이 어떻게 깨지는지 한눈에 보고 싶을 때"
+        "use_when": "버튼이나 입력창 같은 컴포넌트가 아주 긴 글이나 빈 데이터에서도 버티는지 한 페이지에서 확인하고 싶을 때"
       }
     },
     "jalaalrd/anti-ai-slop-writing:skills/anti-ai-slop-writing/SKILL.md": {
@@ -21918,30 +21976,30 @@
     "lemonface0309/charles-skills:skills/design/charles-create-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bc55c62bf5861ae79cd3e8c7670bddd2164c6029",
+      "skill_md_hash": "300d9c88814f0e8ff77d27e4dc4d1795a8439446",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it).",
+        "code_evidence": "plain white (with no model, leave it out); `print.mjs plate --mode lift` multiplies it into",
         "network_evidence": "Pictures and fonts are fetched from the network on first use.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "포스터나 우표를 botanical, space age, 일본 스위스 양식 등 정해진 한 가지 룩으로 만들도록 단계별 절차를 안내합니다. 요청한 크기와 형식을 먼저 정하고, 주제나 말투에 맞는 룩을 고른 뒤, 그 룩의 참고 페이지를 읽어 사진과 색, 글자를 배치합니다. 로고, 화면, 한 가지 아이디어의 브랜드 포스터는 만들지 않습니다.",
+        "summary_ko": "포스터나 우표를 식물 도감, 우주 시대, 일본 스위스 양식, 네오 스위스, 잡지 표지 등 정해진 시각 양식 하나로 만들어 줍니다. 글자는 그림이 아닌 실제 텍스트로 얹고, 요청하면 포일이나 홀로그램 같은 마감도 입힙니다. 로고, 화면 디자인, 한 가지 아이디어의 브랜드 포스터는 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "marketer"
+            "designer"
           ],
           "use_cases": [
             "포스터 디자인",
             "우표 디자인",
-            "그래픽 디자인"
+            "시각 양식 적용",
+            "마감 효과 적용"
           ]
         },
-        "use_when": "특정 미학(예: 일본 스위스 양식, 스포츠 블러 포스터)으로 행사 포스터나 우표 디자인이 필요할 때"
+        "use_when": "행사 포스터나 우표 시안을 특정 시각 양식으로 만들어야 할 때"
       }
     },
     "lennonpetrick/android-engineering-skills:android-architecture/SKILL.md": {
@@ -25341,6 +25399,35 @@
         "use_when": "여러 CCFA 전문 스킬 중 어떤 것을 쓸지 정하고, 작업 범위와 준비물을 맞춘 뒤 다음 스킬로 넘겨야 할 때"
       }
     },
+    "mimmo-the-root/uefn-dream-bot-team:user-level-skills/animation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "65bcb60538bfe4b25cebeb92207f007cf2475fab",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "UEFN에서 캐릭터나 생물에 커스텀 스켈레탈 애니메이션을 붙이는 과정을 안내합니다. Mixamo나 FBX 동작을 섬의 스켈레톤에 맞게 리타겟하고, 발과 엉덩이, 손 자세를 맞춘 뒤 애니메이션 시퀀스로 굽습니다. 이후 Animated Mesh 장치, NPC AnimPreset, 플레이어 애니메이션 컨트롤러에 연결해 원하는 시점에 올바른 동작이 재생되도록 합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "스켈레탈 애니메이션",
+            "FBX 리타겟팅",
+            "NPC 애니메이션 연결"
+          ]
+        },
+        "use_when": "기본 루프 대신 캐릭터에게 손 흔들기나 공격 같은 전용 동작을 넣어야 할 때"
+      }
+    },
     "minhnv0807/ai-business-skills:skills/en/03-performance-eval-global/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27158,36 +27245,6 @@
         "use_when": "여러 회사에서 받은 급여와 증권 매매 내역이 섞여 인도 소득세 신고서를 어떤 양식으로 낼지 정해야 할 때"
       }
     },
-    "nimrodfisher/data-analytics-skills:02-documentation-knowledge/data-catalog-entry/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "915d039da5a4355daaa5960cf5bca371af09be2a",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "other",
-        "code_evidence": "Use `scripts/catalog_extractor.py` to automate this for database tables.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "데이터베이스 테이블이나 데이터셋의 스키마, 컬럼 설명, 데이터 품질, 상류 출처와 하류 사용처, 접근 등급과 민감도를 정리해 데이터 카탈로그 항목으로 만들어 줍니다. 기술 메타데이터는 스키마 정보에서 뽑고, 비즈니스 맥락은 데이터 담당자와 확인하는 순서로 채웁니다. 완성된 항목은 함께 배포된 템플릿 형식으로 남겨 팀원이 데이터를 쉽게 찾고 이해하도록 돕습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "data",
-            "product"
-          ],
-          "use_cases": [
-            "데이터 카탈로그 작성",
-            "데이터 사전 정리",
-            "데이터 거버넌스 문서화",
-            "데이터 계보 기록"
-          ]
-        },
-        "use_when": "새로 만든 테이블이 팀에서 검색되지 않아 용도와 담당자를 문서로 정리해야 할 때"
-      }
-    },
     "ninehills/skills:baseline-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28758,36 +28815,6 @@
           ]
         },
         "use_when": "오픈클로 조직 저장소의 README를 새로 쓰거나 기존 README를 검토해 구조와 검증 항목을 맞춰야 할 때"
-      }
-    },
-    "openfilm/openfilm:plugins/canvas/skills/canvas/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "c286a8ca70d039e9ba0209f7ef845fcee39ec59e",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "openfilm canvas apply '<steps>'",
-        "network_evidence": "openfilm media get voice",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "OpenFilm 편집 화면 옆의 캔버스에서 메모, 프로젝트 파일, 그림·영상·음성 노드를 연결해 스토리보드와 컷 구성을 짜 줍니다. 캐릭터 일관성을 위한 참조 그림 묶음이나 내레이션 노드도 배치합니다. 노드를 만드는 작업은 사용자가 Make를 눌러 직접 진행하도록 남겨 두고, 배치한 내용과 누를 버튼을 알려 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "writer"
-          ],
-          "use_cases": [
-            "스토리보드 작성",
-            "영상 컷 구성",
-            "캐릭터 참조 그림",
-            "내레이션 배치"
-          ]
-        },
-        "use_when": "영상에 들어가기 전에 장면별 스토리보드와 등장인물 참조 그림을 캔버스에 정리해야 할 때"
       }
     },
     "openmontageinc/openmontage:.agents/skills/3d-asset-generation/SKILL.md": {
@@ -33109,30 +33136,29 @@
     "saadshahd/moo.md:.claude/skills/moo-authoring/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3e00894d1776d4c0272d88fbe312c910c3ce71cb",
+      "skill_md_hash": "ce5ef805d62c6cabd7c7589d44013aa660c98c82",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "skill-authoring",
-        "summary_ko": "이 저장소 안에서 스킬, 훅, 런타임 파일을 추가하거나 고칠 때 따를 설계 원칙을 정리한 문서입니다. 새 기능을 스킬, 훅, 런타임 파일, 가설 스킬 중 어떤 단위로 만들지 고르는 기준과, 스킬이 사용자에게 질문하거나 결과를 돌려줄 때의 규칙을 담고 있습니다. 저장소 관리자나 기여자가 moo 구성 요소를 만들 때 참고하는 내부 문서입니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "이 저장소 안에서 스킬, 훅, 런타임 파일을 추가하거나 고칠 때 따를 설계 기준을 정리한 문서입니다. 새 기능을 스킬, 훅, 런타임 파일 중 어떤 단위로 만들지 고르는 표와 스킬 본문과 훅 작성 규칙을 담고 있어, 저장소 관리자가 작업 방식을 맞출 때 참고할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스킬 작성 원칙",
+            "스킬 작성 기준",
             "훅 설계",
-            "스킬 단위 선택",
-            "저장소 내부 문서 작성"
+            "저장소 내부 규칙"
           ]
         },
-        "use_when": "moo 저장소에 새 스킬이나 훅을 추가하면서 이 기능을 스킬, 훅, 런타임 파일 중 어떤 단위로 만들지 정해야 할 때"
+        "use_when": "moo 저장소에 새 스킬이나 훅을 추가하면서 어떤 단위로 만들지 정해야 할 때"
       }
     },
     "sabahattink/antigravity-fullstack-hq:skills/api-design-patterns/SKILL.md": {
@@ -35170,35 +35196,6 @@
           ]
         },
         "use_when": "MDA로 만든 SKILL.md가 Claude Code에 제대로 로드되는지 확인하고 싶을 때"
-      }
-    },
-    "sno-ai/sno-station-skills:plugins/sno-station-standalone/skills/e2e-environment-preflight/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "6809fe68b4247966a2a432f06a4e9a6525dabc4c",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "A credential check that reads a variable has checked nothing; only a real call that returned a real response passes.",
-        "category": "testing",
-        "code_evidence": "Each row declares its own disposable mutations before it runs",
-        "network_evidence": "Check external services, hosts, browser sessions, model endpoints, and agents before an end-to-end run.",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "E2E 테스트를 시작하기 전에 외부 서비스, 호스트, 브라우저 세션, 모델 엔드포인트, 에이전트의 상태를 점검해 환경 문제를 실행 전에 걸러냅니다. 점검 결과는 시스템별 기준 문서와 실행 스크립트, 실패 분류 기록으로 남아, 같은 환경 문제가 반복되면 어떤 점검이 빠졌는지 추적할 수 있습니다. 점검이 하나라도 실패하면 테스트 행을 시작하지 않고 먼저 환경을 고치도록 안내합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "E2E 테스트 사전 점검",
-            "테스트 환경 검증",
-            "실패 원인 분류"
-          ]
-        },
-        "use_when": "외부 서비스나 로그인, 브라우저를 쓰는 E2E 테스트를 돌리기 전에 환경이 준비됐는지 확인해야 할 때"
       }
     },
     "social-media-skills/skills:skills/ai-image-editing/SKILL.md": {
@@ -41360,30 +41357,30 @@
     "yanniskiefer/dark-psychology-skills:skills/deal-router/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c17b67f23206cb2c40b366911f409f682d4753a2",
+      "skill_md_hash": "3425cfb07c44b784f9a549e9cfb6420321da9411",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "marketing",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "business-ops",
-        "summary_ko": "대화 중 마지막 메시지를 읽고 상황에 맞는 응답 규칙을 하나 골라 한 번에 한 가지 행동만 제안하는 판단표입니다. 상대가 처음 대화하는 단계인지, 거래가 이어지는 단계인지, 가격이나 반박이 나온 상황인지에 따라 답의 방향을 정해 줍니다. 메시지를 보내기 전에는 추격처럼 보이지 않는지, 사실에 맞는지, 너무 길지 않은지 점검하는 체크리스트도 함께 제공합니다.",
+        "subcategory": "sales",
+        "summary_ko": "영업이나 협상 대화에서 다음에 무엇을 할지 정하고 답장 초안을 잡아 줍니다. 상대의 최근 말과 앞선 약속, 거절 의사를 먼저 확인한 뒤, 여러 쟁점이 겹칠 때 어떤 대응이 가장 도움이 되는지 골라 줍니다. 결과는 짧은 답장 초안이나 기다려야 하는 이유를 적은 비공개 메모입니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
+            "marketer",
             "general"
           ],
           "use_cases": [
-            "고객 응대 메시지",
-            "가격 협상 대응",
-            "반박 처리",
-            "영업 답변 점검"
+            "영업 답장 작성",
+            "협상 대응",
+            "고객 문의 정리"
           ]
         },
-        "use_when": "고객과 주고받는 메시지에 어떻게 답할지 막막하고, 가격이나 반박에 대응할 짧은 답을 빠르게 정해야 할 때"
+        "use_when": "고객과의 견적, 할인, 보증 문의가 겹쳐서 다음 답장을 어떻게 써야 할지 모를 때"
       }
     },
     "yanyutin753/lambchat:src/infra/onboarding/skills/lambchat-coding/SKILL.md": {
@@ -43091,11 +43088,6 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "204e3ac047bbf1416d8453b6834d7053988447d6"
-    },
-    "hermes-labs-ai/lintlang:.agents/skills/lintlang/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "02e46cc0af32edf2250263d129280cc6c05c2021"
     },
     "huytieu/cog-second-brain:skills/comprehensive-analysis/SKILL.md": {
       "prompt_version": "v6",

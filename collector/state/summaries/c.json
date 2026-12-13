@@ -148,6 +148,36 @@
         "use_when": "Shopify 매장의 재고, 가격, 주문을 한꺼번에 점검하거나 대량으로 수정해야 할 때"
       }
     },
+    "441777523/gemini-local-master-hub:skills/setup-gemini-hub/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "60f01a00e8d1872b97b5a2c8f2195b164717c836",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Tailscale login 또는 Cloudflare 계정 및 도메인이 필요한 경로가 있음 (cloudflared tunnel login)",
+        "category": "ai-agents",
+        "code_evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\setup.ps1 -AllowedRoots @(\"D:\\projects\")",
+        "network_evidence": "Tailscale Funnel / Cloudflare Tunnel / ngrok 원격 접속 설정, 'npx -y gemini-local-master-hub doctor'",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "Gemini Local Master Hub를 설치하고 설정해 Gemini 웹·데스크톱·모바일에서 내 PC의 파일, 터미널, 화면 조작과 로컬 AI CLI 에이전트 작업 분배를 쓸 수 있게 합니다. 설치 중 사용할 에이전트를 직접 고르고, 원격 접속 터널과 인증 방식을 정한 뒤 도구 목록과 화면 인식 동작을 확인하는 순서로 진행합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "MCP 서버 설치",
+            "로컬 PC 원격 제어",
+            "에이전트 작업 분배 설정",
+            "터널 및 인증 설정"
+          ]
+        },
+        "use_when": "Gemini에서 내 컴퓨터의 작업을 제어하려고 로컬 허브를 처음 설치하거나 설정이 맞지 않을 때"
+      }
+    },
     "54yyyu/zotero-mcp:src/zotero_mcp/skills/zotero-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -1554,29 +1584,30 @@
     "aigorahub/elves:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e83896d4d602cc65e2bc8a72afecc4341e64c75f",
+      "skill_md_hash": "af74600cd6061f07462e1927cdc86a61b0f31828",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "gh auth status 2>&1 | head -3",
         "category": "development",
-        "code_evidence": "./scripts/preflight.sh --gc-worktrees --path <worktree_path>",
-        "network_evidence": "gh issue create --title \"<imperative and specific>\" --body \"<body>\" --label enhancement",
-        "requires_external_account": false,
+        "code_evidence": "python3 \"$ELVES_SKILL_ROOT/scripts/acceptance_contract.py\" validate \\",
+        "network_evidence": "git remote get-url origin",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "계획 문서를 스프린트 단위 배치로 나눈 뒤, 배치마다 구현과 테스트를 거쳐 PR로 올리고 검토 내용을 반영하는 개발 작업을 자율적으로 이어갑니다. 진행 상황과 판단 근거를 실행 기록과 생존 가이드에 남겨 두어, 사용자가 자리를 비운 긴 시간 동안에도 중단된 지점부터 다시 이어갈 수 있습니다. 머지는 사용자가 허용한 경우에만 진행합니다.",
+        "summary_ko": "사용자가 계획을 주고 자리를 비우면, 계획을 스프린트 단위 배치로 나눠 구현하고 테스트와 PR 기반 리뷰를 거쳐 진행 상황을 문서로 남기는 장시간 자율 개발 작업을 맡깁니다. 중단 후에도 문서를 보고 이어서 작업할 수 있게 기록을 유지하며, 최종 병합은 사용자가 승인한 경우에만 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "계획 기반 구현",
-            "PR 리뷰 반영",
-            "장시간 무인 개발"
+            "장시간 자율 개발",
+            "배치 단위 구현",
+            "PR 기반 코드 리뷰",
+            "야간 작업 자동화"
           ]
         },
-        "use_when": "오래 자리를 비우는 동안 계획서대로 여러 배치를 구현하고 PR로 검토받고 싶을 때"
+        "use_when": "퇴근 전에 구현 계획을 맡기고 다음 날 아침 리뷰 가능한 PR 상태를 받고 싶을 때"
       }
     },
     "aiguicai/mcp-gateway:mcp-gateway/crates/gateway-http/builtin-skills/codegraph/SKILL.md": {
@@ -3486,30 +3517,31 @@
     "archcore-ai/archcore:plugins/archcore-copilot/skills/init/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "06a40f4eadd4f0e226b1f318168ed7da6a4fef7b",
+      "skill_md_hash": "cb89c500cd4f41b68528ab756fcf1b2a6ef821ce",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Call `mcp__archcore__init_project()` exactly once",
-        "network_evidence": "Call `mcp__archcore__init_project()` exactly once",
+        "code_evidence": "Call `mcp__archcore__init_project()` exactly once (pre-gate infrastructure",
+        "network_evidence": "Call `mcp__archcore__list_documents(source=\"local\", types=[\"plan\"], tags=[\"import-plan\"])` for the import plan.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "처음 설정할 때 호스트 연결 설정과 저장소의 기존 문서를 점검하고, 그 결과로 .archcore/에 기본 문서 묶음을 만들어 줍니다. 기술 스택 규칙, 실행 가이드, 데이터 모델, 설정, 진입점 등 코드에서 확인되는 사실과 핫스팟 모듈 명세, 전체 구조 개요를 미리보기로 먼저 보여 주고 확인 후에 생성합니다. import 모드는 CLAUDE.md, AGENTS.md, ADR 같은 기존 작성 문서를 문서 유형별로 변환하며, refresh 모드는 이후 추가된 내용만 보충합니다.",
+        "summary_ko": "저장소를 읽어 Archcore의 .archcore/ 문서 기반을 처음 채워 줍니다. MCP 설정과 훅, CLAUDE.md·AGENTS.md 관리 블록을 연결하고, 기존 에이전트 지침과 ADR, 코드 구조에서 스택 규칙, 실행 가이드, 데이터 모델, 아키텍처 개요 같은 초기 문서를 만듭니다. 생성 전에 한 번 미리보기를 보여 주고 확인을 받은 뒤에만 파일을 씁니다. import 모드에서는 기존 문서를 네이티브 문서로 변환하고, refresh 모드에서는 이후 추가된 스키마나 설정을 반영합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "Archcore 초기 설정",
-            "저장소 문서 가져오기",
-            "호스트 설정 연결",
-            "기본 문서 생성"
+            "저장소 문서 초기화",
+            "CLAUDE.md 마이그레이션",
+            "ADR 가져오기"
           ]
         },
-        "use_when": "새로 클론한 저장소에 Archcore를 처음 설정하거나 CLAUDE.md와 ADR을 Archcore 문서로 옮겨야 할 때"
+        "use_when": "새로 클론한 저장소에 Archcore를 처음 설정하거나 기존 CLAUDE.md와 ADR을 Archcore 문서로 옮겨야 할 때"
       }
     },
     "archcore-ai/archcore:plugins/archcore/skills/plan/SKILL.md": {
@@ -9392,29 +9424,30 @@
     "danjdewhurst/story-skills:skills/feedback-triage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "31594e31bd5aac4f1bd8259c2165e331c9548bc5",
+      "skill_md_hash": "83f314d39c5496fd3e8f65b5a8a2bbe732d574a0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "story build . --format html --stamp feedback-round-{N}",
+        "code_evidence": "git add -A -- . && git commit -m \"Feedback round {N}\" -- . && git tag feedback-round-{N}",
         "network_evidence": "gh issue list --label manuscript-note --state open --json number,title,body,author",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "베타 리더와 얼리 리더에게 받은 원고 의견을 회차 폴더에 모아 독자별로 기록합니다. 모든 의견이 도착한 뒤 여러 독자가 공통으로 지적한 내용, 서로 엇갈린 내용, 한 명만 지적한 내용으로 나누어 정리합니다. 이전 판본의 문단 위치는 현재 원고에 맞춰 다시 찾고, 준비 상태 판정과 번호가 매겨진 수정 계획을 만듭니다.",
+        "summary_ko": "소설 원고를 베타 리더나 알파 리더에게 보낸 뒤 돌아온 피드백을 한 라운드로 모으고 정리하는 스킬입니다. 라운드 번호를 정하고 빌드 스탬프와 태그 또는 스냅샷으로 원고 상태를 고정한 뒤, 리더별 메모를 위치와 함께 대조해 수정 계획이 담긴 종합 문서를 만듭니다. 라운드가 닫히기 전에는 수정을 시작하지 않도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "독자 피드백 정리",
+            "베타 리더 피드백 정리",
             "원고 수정 계획",
-            "베타 리더 리뷰"
+            "피드백 라운드 관리"
           ]
         },
-        "use_when": "베타 리더 여러 명에게 받은 원고 의견을 한 회차로 묶어 수정 방향을 정해야 할 때"
+        "use_when": "베타 리더 여러 명에게 보낸 원고의 피드백이 도착해 한 라운드로 묶어 수정 계획을 세워야 할 때"
       }
     },
     "dannote/dot-pi:skills/agent-browser/SKILL.md": {
@@ -10696,30 +10729,31 @@
     "dimon94/skills:skills/better-interface/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ef905fc9804eb53794b1f8aaa5920432d0d1850f",
+      "skill_md_hash": "64095eb409214878d78b809d14ac67e01b3556d3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Not verified",
-        "network_evidence": "Change-scoped review of uncommitted work, branches and pull requests belongs to `interface-review`, which resolves the scope and classifies findings before handing the review back.",
+        "category": "design",
+        "code_evidence": "Run the safe, relevant checks the project offers.",
+        "network_evidence": "Change-scoped review of uncommitted work, branches and pull requests belongs to `interface-review`.",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "여러 better-* 스킬의 점검 결과를 한 번에 모아 접근성, 레이아웃, 글쓰기, 타이포그래피, 색상, UI 완성도를 함께 살핀 뒤 우선순위가 매겨진 하나의 리뷰를 만들어 줍니다. 화면이나 흐름의 범위를 먼저 정하고, 각 영역의 근거가 되는 코드와 화면 상태를 확인하며, 중요도 순으로 최대 15개의 발견 사항과 승인 여부를 정리합니다. 확인하지 못한 영역은 검토했다고 표시하지 않고 미검토로 남깁니다.",
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "화면, 흐름, 또는 인터페이스 전체를 접근성, 레이아웃, 글쓰기, 타이포그래피, 색, UI 완성도, 모션 기준으로 나누어 검토하고 심각도 순으로 정렬한 하나의 보고서를 만듭니다. 각 영역은 담당 스킬에 맡겨 근거를 모으고, 프로젝트의 디자인 문서와 토큰도 함께 확인합니다. 발견 사항마다 파일 위치와 현재 구현을 붙이고, 확인하지 못한 항목은 검증 불가로 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "UI 리뷰",
+            "UI 검토",
             "접근성 점검",
-            "인터페이스 품질 점검"
+            "화면 품질 점검",
+            "디자인 보고서"
           ]
         },
-        "use_when": "여러 화면을 가진 인터페이스를 접근성과 디자인 품질 전반에 걸쳐 한 번에 점검하고 싶을 때"
+        "use_when": "배포 전 화면이나 주요 사용 흐름의 접근성과 디자인 품질을 한 번에 점검하고 우선순위 보고서가 필요할 때"
       }
     },
     "dingtom336-gif/viral-video-replicator:SKILL.md": {
@@ -18182,34 +18216,6 @@
         "use_when": "디자인 시안이나 화면 목업에 채울 더미 본문을 정해진 분량과 형식으로 만들어야 할 때"
       }
     },
-    "intercom/2x-skills:plugins/claude-code-tools/skills/tool-misses/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8b2304e641eadbac7550d04a47ea72a379fc1a0a",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "python3 ${CLAUDE_PLUGIN_ROOT}/skills/tool-misses/scripts/detect-tool-misses.py",
-        "network_evidence": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "macOS에서 Claude Code 최근 세션을 훑어 명령어가 없어서 생긴 실패와 BSD·GNU 차이로 생긴 오류를 찾아 정리합니다. 찾은 도구마다 Homebrew 설치 여부를 하나씩 물어보고, 승인한 것만 설치합니다. 필요하면 CLAUDE.md에 설정 위치를 가리키는 한 줄도 추가할 수 있으며, 수정 전에 변경 내용을 보여 줍니다. 도구 알림을 켜고 끄는 설정도 함께 제공합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "누락된 CLI 도구 설치",
-            "BSD·GNU 호환성 해결",
-            "CLAUDE.md 설정 안내"
-          ]
-        },
-        "use_when": "macOS에서 gsed나 grep -P 같은 명령이 실패해 반복해서 막힐 때"
-      }
-    },
     "intercom/2x-skills:plugins/code-review-tools/skills/thermo-nuclear-code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18793,17 +18799,17 @@
     "jakubkrehel/skills:skills/better-colors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "75c7d18a22e8c467fc9e181f32b82932d1a52f8c",
+      "skill_md_hash": "bf93aa722b63d1614a74d5f4200d73f3b4e69d74",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Reuse the project's tokens and notation. A consistent hex system beats hex with `oklch()` scattered through it.",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "visual-design",
-        "summary_ko": "프로젝트의 색 체계를 점검하고 다듬는 스킬입니다. 색 램프를 만들고 각 단계를 역할에 맞는 시맨틱 토큰 이름으로 연결하며, 색 표기 형식을 바꾸고 실제 렌더링된 전경과 배경의 명도 대비를 측정해 보고합니다. 대비가 기준에 못 미치는 조합은 수치와 함께 보고하고 색은 임의로 바꾸지 않습니다.",
+        "summary_ko": "색 팔레트를 OKLCH 기준으로 생성하고, 역할에 맞는 시맨틱 토큰 이름을 붙이며, 색 형식을 변환하고 실제로 렌더링된 색 쌍의 명암비를 측정해 색 체계를 점검합니다. 측정하지 않은 명암비는 보고하지 않고, 실패하는 색 쌍은 값과 기준치를 함께 보고한 뒤 사용자가 요청할 때만 색을 바꿉니다. 점검 결과는 확인하지 못한 항목을 따로 표시해 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18812,12 +18818,12 @@
           ],
           "use_cases": [
             "색 팔레트 생성",
-            "디자인 토큰 명명",
-            "색 대비 측정",
+            "색 토큰 설계",
+            "명암비 측정",
             "색 형식 변환"
           ]
         },
-        "use_when": "디자인 토큰의 색 이름과 역할이 뒤섞이거나 다크 모드 색 대비가 의심될 때"
+        "use_when": "디자인 시스템의 색 토큰 이름을 정리하고 배경과 글자색 명암비를 실제 렌더링 기준으로 확인해야 할 때"
       }
     },
     "jakubkrehel/skills:skills/better-typography/SKILL.md": {
@@ -26995,17 +27001,17 @@
     "nimrodfisher/data-analytics-skills:02-documentation-knowledge/semantic-model-builder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "abd50d21487a751355236fc5c6b01e0739a202b6",
+      "skill_md_hash": "96799cdeb0456df12fccd5c840eda98cbd31f04d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "Run `scripts/metric_template_generator.py` to scaffold the initial YAML structure for the object type.",
+        "category": "data",
+        "code_evidence": "scripts/model_yaml_validator.py --input <file>.yaml",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "비즈니스 지표, 차원, 엔티티의 정의를 정리해 팀이 같은 기준으로 데이터를 읽도록 돕습니다. 계산 로직, 업무 맥락, 데이터 원천, 주의할 점을 모아 metric, dimension, entity용 YAML 정의 초안을 만들고, 필수 항목과 참조 무결성을 검사해 저장합니다. dbt Semantic Layer에 올릴 때 필요한 필드 구성도 함께 확인할 수 있습니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "매출 같은 지표를 한 번만 정의해 두고 YAML로 관리하도록 도와주는 스킬입니다. 지표 계산식, 기준 시점과 시간대, 포함·제외 조건, 담당자를 정리한 뒤 템플릿을 만들고 필수 항목과 차원 참조를 검사합니다. 검증된 정의는 프로젝트 문서와 데이터 컨텍스트 파일에 연결해 BI 도구와 AI가 같은 기준으로 답하게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27013,13 +27019,13 @@
             "product"
           ],
           "use_cases": [
-            "지표 정의 문서화",
-            "의미 모델 YAML 작성",
-            "dbt Semantic Layer 설정",
-            "데이터 카탈로그 작성"
+            "지표 정의 통일",
+            "시맨틱 레이어 구성",
+            "YAML 검증",
+            "KPI 문서화"
           ]
         },
-        "use_when": "팀마다 다른 SQL로 같은 지표를 계산하고 있어 기준 정의를 하나로 정해야 할 때"
+        "use_when": "팀마다 같은 KPI 숫자가 달라 지표 정의를 하나로 통일해야 할 때"
       }
     },
     "noamseg/interview-coach-skill:SKILL.md": {
@@ -28541,35 +28547,6 @@
           ]
         },
         "use_when": "액션 게임에서 피격 연출이 어색하거나 카메라가 벽에 가려지는 문제를 고쳐야 할 때"
-      }
-    },
-    "openfilm/openfilm:skills/openfilm/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "762a1c4181935bfad32dd11f13a6e41912d694e9",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Run `npx -y openfilm@latest` and follow what it prints: how to work with the person here, and OpenFilm's own skills,",
-        "network_evidence": "Run `npx -y openfilm@latest` and follow what it prints: how to work with the person here, and OpenFilm's own skills,",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "OpenFilm은 영상을 웹 페이지 형태로 만드는 도구의 안내 스킬입니다. 모션 그래픽, 애니메이션, 소개 영상 같은 작업을 요청하면 OpenFilm이 출력하는 작업 방식과 영상 제작, 미디어, 캔버스 구성 관련 세부 스킬 목록을 따라 필요한 단계부터 진행하도록 돕습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "marketer"
-          ],
-          "use_cases": [
-            "모션 그래픽 제작",
-            "소개 영상 제작",
-            "웹 기반 영상 제작"
-          ]
-        },
-        "use_when": "웹 페이지로 된 모션 그래픽이나 소개 영상을 새로 만들어야 할 때"
       }
     },
     "openminis/minisskills:codex-image/SKILL.md": {
@@ -34112,33 +34089,33 @@
         "use_when": "긴 작업 중 대화가 길어져 /compact 전에 현재 진행 상황을 남겨야 할 때"
       }
     },
-    "sno-ai/sno-station-skills:plugins/sno-station-standalone/skills/agentic-walkthrough/SKILL.md": {
+    "sno-ai/agent-skills:plugins/sno-agent-skills-standalone/skills/python-coder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a438b247947861239feec9cae6a7abf4ac1b4b87",
+      "skill_md_hash": "4edb2efdba087f8ae01bd28480ea372297c4a1cd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "scripts/selftest/run-selftest.sh",
-        "network_evidence": null,
+        "category": "development",
+        "code_evidence": "Run the repo's declared check/fix command and report zero remaining errors.",
+        "network_evidence": "For advanced patterns (generic protocols, async generators, thread-safe singletons, custom decorators, sentinel objects), read `references/advanced-patterns.md`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "스킬이 실제로 의도한 효과를 냈는지 확인하는 방법입니다. 진입점에서 최종 효과까지 실행 경로를 한 단계씩 따라가며 각 단계의 스위치와 출력 위치를 읽고, 실제 시스템에서 단계마다 확인 가능한 관찰값을 얻습니다. 마지막에는 아무 작업도 하지 않았다면 나올 수 없는 숫자와 각 동작이 일어나는 줄 번호로 결론을 보고합니다. 성공 보고가 있어도 작업이 실제로 일어났는지 판단해야 할 때 도움이 됩니다.",
+        "subcategory": "backend",
+        "summary_ko": "Python 프로젝트의 코드를 작성하거나 리팩터링할 때, 저장소의 Python 버전과 기존 패턴에 맞춰 타입이 명확하고 작은 코드를 만들어 줍니다. 타입 검사와 린터를 실행해 오류가 없음을 확인한 뒤 결과를 보고하며, 관련 없는 부분은 건드리지 않습니다. FastAPI, Pydantic, 비동기 처리, 마이그레이션 작업에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
-            "실행 결과 검증",
-            "무동작 탐지",
-            "파이프라인 점검"
+            "Python 코드 작성",
+            "리팩터링",
+            "FastAPI 개발",
+            "타입 검사"
           ]
         },
-        "use_when": "작업이 성공으로 보고됐지만 실제로 데이터나 파일이 바뀌었는지 확인해야 할 때"
+        "use_when": "기존 FastAPI 서비스에 새 엔드포인트를 추가하고 타입 검사를 통과시켜야 할 때"
       }
     },
     "sno-ai/sno-station:packages/memory/skills/key-state-attribute/SKILL.md": {
@@ -35999,7 +35976,7 @@
     "the01geek/prflow:skills/docs-bootstrap-external/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7c03790517b88d2d3186c0abc703e91b9df73704",
+      "skill_md_hash": "647027c92057e5c0cec889a8e6f1a93ec3afa1b2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -36009,20 +35986,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "prflow 플러그인에서 내부 기술 문서를 바탕으로 사용자용 외부 문서를 처음부터 만들거나 전면 재구성하는 스킬입니다. 사용자가 수행하는 작업 단위로 문서 구조를 잡고, 허브 페이지와 하위 페이지, 실행 예시와 기대 출력, 문제 해결 안내를 담으며, 구현과 대조해 확인한 내용만 적습니다. 기존 외부 문서를 점진적으로 맞추는 작업은 다른 스킬이 맡습니다.",
+        "summary_ko": "내부 기술 문서를 바탕으로 사용자를 위한 외부 문서를 처음부터 새로 만들거나 전체를 다시 구성해 줍니다. 문서는 사용자가 실제로 수행하는 작업 단위로 묶고, 허브 페이지와 하위 페이지, 실행 예시와 예상 출력을 갖춘 절차 페이지로 나눕니다. 작성한 설명은 실제 구현과 대조해 확인하고, 확인되지 않은 내용은 범위를 좁히거나 뺍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "외부 사용자 문서 작성",
-            "문서 사이트 구축",
-            "내부 문서 기반 문서 생성"
+            "문서 전면 재구성",
+            "내부 문서 기반 문서화"
           ]
         },
-        "use_when": "내부 문서는 갖춰져 있지만 고객에게 공개할 사용자 문서가 없어 외부 문서를 처음부터 새로 만들어야 할 때"
+        "use_when": "공개 사용자 문서가 아직 없어서 내부 문서를 바탕으로 처음부터 만들어야 할 때"
       }
     },
     "thecraighewitt/skills:general/SKILL.md": {
@@ -38429,31 +38406,30 @@
     "voygr-tech/placecall:skills/placecall/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bb1d7e005f1fd2253cf1cba658faa7910e87bd58",
+      "skill_md_hash": "cfc73c67a1804d526f9a1474a94b5c2cc836f6cd",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Otherwise needs curl and outbound HTTPS to api.voygr.tech, the only host this skill contacts and the only place it sends PLACECALL_API_KEY.",
+        "account_evidence": "installing the skill needs no key, but placing calls does. Keys are self-serve:",
         "category": "productivity",
-        "code_evidence": "export PLACECALL_API_KEY=\"$VOYGR_API_KEY\" && curl ...",
+        "code_evidence": "curl -s -H \"X-API-Key: $PLACECALL_API_KEY\" https://api.voygr.tech/users/me",
         "network_evidence": "curl -s -X POST https://api.voygr.tech/calls \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "미국 업체에 실제 전화를 걸어 예약, 변경, 취소, 영업시간·가격·재고·정책 확인, 견적 요청, 주문 확인 같은 일을 대신 처리하고 통화 결과와 전체 대화록을 돌려줍니다. 전화번호를 모르면 원하는 업체의 조건을 설명하면 후보 업체를 찾아 추천하고 통화 요청서까지 작성합니다. 통화 중 확인이 필요하면 사용자에게 물어본 뒤 답변을 전달합니다. 통화는 녹음되며 대화록과 녹음은 90일간 보관됩니다.",
+        "subcategory": "communication",
+        "summary_ko": "미국 업체에 직접 전화해 예약, 변경, 취소를 처리하고 영업시간, 가격, 재고, 정책을 확인하거나 견적을 받아 줍니다. 전화번호가 없으면 원하는 조건으로 업체를 먼저 찾아 후보를 제안하고, 통화 내용을 정리해 결과와 전체 대화 기록을 돌려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "전화 예약",
-            "업체 문의 전화",
+            "식당 예약",
+            "영업시간 확인",
             "견적 요청",
-            "주문 확인",
-            "예약 변경 및 취소"
+            "주문 확인"
           ]
         },
-        "use_when": "미국 식당이나 미용실에 전화로 예약을 잡거나 바꿔야 하는데 직접 통화할 시간이 없을 때"
+        "use_when": "예약한 식당의 시간을 바꾸거나 취소하려고 직접 전화를 걸어야 할 때"
       }
     },
     "vshulcz/deja-vu:claude-plugin/skills/deja-history/SKILL.md": {
@@ -39515,31 +39491,29 @@
     "xbtlin/ai-berkshire:codex-skills/income-investment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cf3d95ca515c5928952a079873e0a665cea7ccd9",
+      "skill_md_hash": "c98cee2d4aff148f82899036161f63d03059b1f4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
+        "category": "finance",
         "code_evidence": "python3 tools/financial_rigor.py ...",
-        "network_evidence": "Before starting research, run the `date` command to confirm today's date",
+        "network_evidence": "Run `date` before research.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "이 스킬은 특정 기업이 배당이나 분배금을 얼마나 오래, 안정적으로 지급할 수 있는지 분석해 보여 줍니다. 분배금 이력과 지급 여력을 현금흐름, 재무구조, 업종별 지표로 나누어 살피고, 기본·악화·심각 시나리오에서 배당 삭감 가능성까지 검토합니다. 결과는 핵심 역할 투자, 기회형 수익 투자, 수익률 함정 등 판정과 매수·축소 조건으로 정리됩니다.",
+        "subcategory": "investing",
+        "summary_ko": "회사가 배당 같은 분배금을 지속적으로 낼 수 있는지, 그리고 포트폴리오에서 소득 목적의 역할을 맡을 만한지 점검하는 분석 절차입니다. 분배금 이력과 일정, 현금흐름 대비 지급 여력, 부채와 차환 부담, 밸류에이션을 확인하고 기본·악화·심각 시나리오로 배당 삭감 위험을 따집니다. 결과는 판정과 근거, 매수·축소 조건을 담은 보고서로 정리됩니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "researcher",
             "general"
           ],
           "use_cases": [
-            "배당 지속성 분석",
-            "분배금 안정성 평가",
-            "배당 함정 점검",
-            "포트폴리오 편입 판단"
+            "배당 투자 분석",
+            "배당 지속성 점검",
+            "포트폴리오 소득 설계"
           ]
         },
-        "use_when": "높은 배당수익률이 지속 가능한지 확인하고 포트폴리오에 넣을지 판단해야 할 때"
+        "use_when": "높은 배당수익률이 보이는 회사를 장기 배당 투자 후보로 볼지, 단기 고배당 기회로 볼지 결정하기 전에 지속 가능성을 확인해야 할 때"
       }
     },
     "xiaou61/thesis-skills:SKILL.md": {

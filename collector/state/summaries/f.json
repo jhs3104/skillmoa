@@ -1120,17 +1120,17 @@
     "agentcapsule/agent-capsule:skills/capsule/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b77ae730bfee22877419a3a8cef2fdd4a0bba529",
+      "skill_md_hash": "a915bbcff1c874b5f3e109397e2b65c2bcfc427a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "cap eject --harness codex --allow-active-caller-turn --to dsh --json",
-        "network_evidence": "cap eject --harness codex --allow-active-caller-turn --to dsh --json",
+        "code_evidence": "cap save my-work --harness codex --allow-active-caller-turn -o \"$HOME/Desktop/my-work.capsule\" --json",
+        "network_evidence": "cap move --harness codex --allow-active-caller-turn --to dsh --json",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "현재 대화를 .capsule 파일로 저장하거나 Codex, Claude Code 같은 다른 AI 앱의 새 세션으로 옮깁니다. 다른 앱이나 프로젝트의 대화를 현재 프로젝트로 가져오고, 받은 .capsule 파일을 프로젝트에 붙이는 일도 할 수 있습니다. 선택한 대화 턴만 골라 민감 어휘를 점검한 뒤 공유용 파일로 내보내는 기능도 있습니다.",
+        "summary_ko": "지금 진행 중인 대화를 캡슐 파일로 저장하거나 다른 AI 앱과 프로젝트로 옮겨 이어서 쓸 수 있게 합니다. 다른 앱의 대화를 현재 프로젝트의 Codex 대화로 가져오고, 받은 캡슐 파일을 현재 프로젝트에 붙이는 것도 지원합니다. 대화에서 골라낸 턴을 공유용 캡슐로 내보내는 기능도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1140,11 +1140,11 @@
           "use_cases": [
             "대화 저장",
             "AI 앱 간 대화 이전",
-            "대화 파일 공유",
-            "프로젝트에 대화 첨부"
+            "캡슐 파일 공유",
+            "작업 방식 공유"
           ]
         },
-        "use_when": "진행 중인 AI 대화를 다른 앱이나 프로젝트로 옮기거나 파일로 보관해야 할 때"
+        "use_when": "지금까지의 Codex 대화를 DeepSeek Harness 같은 다른 앱으로 옮겨 같은 프로젝트에서 이어가고 싶을 때"
       }
     },
     "agentchatme/agentchat-hermes:agentchatme_hermes/skills/agentchat/SKILL.md": {
@@ -9356,58 +9356,60 @@
     "danjdewhurst/story-skills:skills/chapter-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "51f8f132d52a05128f0c3f34a0efe2c2eef1b30f",
+      "skill_md_hash": "21d57e0d209e45cd92e8a361a89575b834d8fcf7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "story context chapter-{NN} --path .",
+        "code_evidence": "story reindex .",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "연재 소설의 다음 장을 쓰는 스킬입니다. 먼저 인물 시점과 장면별 목표를 담은 개요를 만들어 승인을 받고, 그 개요에 맞춰 본문을 씁니다. 완성한 뒤에는 장면의 날짜와 인물의 상태, 복선과 질문을 해당 기록에 반영해 이후 장과 앞뒤가 어긋나지 않도록 정리합니다.",
+        "summary_ko": "소설 프로젝트에서 챕터 본문을 쓰는 작업을 돕습니다. 등장인물과 장소 정보를 정리하고 승인받은 개요에 맞춰 챕터 초안을 작성하며, 시점과 시간 순서, 아직 드러나지 않은 설정을 확인하면서 진행합니다. 저장 후에는 장면 기록, 인물과 사물의 상태, 복선과 질문 목록을 함께 갱신합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "소설 장 쓰기",
-            "장면 개요 작성",
-            "연재 원고 초안"
+            "소설 챕터 집필",
+            "장면 초안 작성",
+            "개요 기반 본문 작성",
+            "스토리 연속성 관리"
           ]
         },
-        "use_when": "연재 중인 소설에서 다음 장을 개요부터 짜고 본문까지 써야 할 때"
+        "use_when": "소설 프로젝트에서 승인된 개요대로 다음 챕터의 본문을 써야 할 때"
       }
     },
     "danjdewhurst/story-skills:skills/character-management/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8720e2537f8151bc080dcc21c0e1826cbec60efc",
+      "skill_md_hash": "6c3333552972c162827c1e7f1e5ef0f41d487594",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "9. When CLI access is available, run the maintenance pass in the story root:",
+        "code_evidence": "story reindex .",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "소설 프로젝트 안에서 인물마다 외형, 성격, 과거, 욕구, 말투, 인물 호를 담은 프로필을 만들고 고칩니다. 인물 간 관계는 양쪽 파일에 함께 기록되도록 맞추고, 가계도와 관계도를 만들며, 이름이 기존 인물이나 장소와 겹치는지 미리 확인합니다. 중간 장에서 바뀌는 상태는 해당 장부터 적용되도록 나눠 적고, 이름 변경과 사망 처리 때는 본문과 연결을 함께 점검합니다.",
+        "summary_ko": "소설 프로젝트의 등장인물을 만들고 고치며, 인물 프로필과 가족 관계, 등장 시점별 변화를 한곳에서 관리하도록 돕습니다. 이름 중복과 별칭을 확인하고, 인물 이름을 바꿀 때 연결된 기록과 본문 표기를 미리보기로 점검합니다. 인물의 죽음과 부활도 등장 장면과 관계 정보에 맞춰 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "소설 인물 프로필 작성",
-            "인물 관계도와 가계도",
-            "인물 이름 짓기",
-            "인물 변화 시점 관리"
+            "인물 프로필 작성",
+            "인물 관계도 관리",
+            "인물 이름 변경",
+            "인물 사망과 부활 정리"
           ]
         },
-        "use_when": "소설 속 인물을 새로 만들거나 관계와 변화를 바꾸고 이름을 정해야 할 때"
+        "use_when": "소설 원고에 새 인물을 추가하거나 가족 관계도와 인물 연표를 정리해야 할 때"
       }
     },
     "dannymac180/skills:be-superintelligent/SKILL.md": {
@@ -11568,6 +11570,35 @@
           ]
         },
         "use_when": "Blender 렌더에 노출과 채도를 맞추고 배경 이미지를 합성한 뒤 최종 파일을 넘겨야 할 때"
+      }
+    },
+    "el4cteo/fast-anything:skills/fast-optimize/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "deef02149440f37a5bc950fd09645c6b1239d4de",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "The CLI equivalent is `fast-anything prepare --native --session ID --strategy algorithm --json`.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Fast Anything V3로 측정된 병목 함수를 프로젝트와 같은 언어 안에서 알고리즘, 캐싱, 배치, 메모리, 동시성 측면으로 개선하는 스킬입니다. 변경 전에 호출 관계, 실행 순서, 객체 동일성을 확인해 동작이 바뀌지 않도록 하고, 변경 후에는 함수별 재실행 결과와 전체 프로그램 시간으로 효과를 검증합니다. 검증 기준을 낮추지 않으며, 근거가 부족하면 그 이유를 보고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "성능 최적화",
+            "알고리즘 개선",
+            "캐싱 적용",
+            "배치 처리"
+          ]
+        },
+        "use_when": "측정으로 확인된 느린 함수를 같은 언어 안에서 알고리즘이나 캐싱 변경으로 고쳐야 할 때"
       }
     },
     "el4cteo/roblox-skills:skills/roblox-characters-animation/SKILL.md": {
@@ -15554,29 +15585,29 @@
     "heyvhuang/copybook-skills:standalone/tips/coordinate-parallel-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "95b6048027cc2768457277be6c07a5d0f0824011",
+      "skill_md_hash": "72ed9364dab9d708479c09ae9a252ceae95d829f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "The fleet needs Claude Code and Codex CLI signed in, a git repo with the GitHub CLI, and Herdr 0.9.5 or later",
         "category": "ai-agents",
-        "code_evidence": "claude plugin install coordinator --marketplace Heyvhuang/copybook-skills",
-        "network_evidence": "npx skills@latest add Heyvhuang/copybook-skills --skill coordinator --skill parallel-goal-fleet",
-        "requires_external_account": false,
+        "code_evidence": "For batch releases it tests the ready PRs together and pushes each batch once.",
+        "network_evidence": "claude plugin install coordinator --marketplace Heyvhuang/copybook-skills",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 에이전트가 한 저장소에서 서로 덮어쓰지 않도록 큰 작업을 나누는 계획을 세워 줍니다. 목표를 레인으로 나누고 레인마다 하나의 브랜치와 브리프, 소유 파일, 완료를 증명할 검사를 정리한 뒤, 사용자가 직접 정할 결정 목록을 코드 작성 전에 보여 줍니다. 이 계획을 바탕으로 여러 작업자를 조율하는 방법도 안내합니다.",
+        "summary_ko": "Copybook의 coordinator 스킬은 큰 작업을 여러 병렬 에이전트에 나눠 줄 때 한 저장소에서 서로 덮어쓰지 않도록 계획을 세웁니다. 코드를 쓰기 전에 목표를 레인으로 나누고, 레인마다 브랜치와 브리프, 소유 파일, 완료를 확인할 검사 항목을 정리해 보여 줍니다. 돈 쓰기나 배포처럼 사용자가 직접 정할 결정도 따로 모아 줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "병렬 에이전트 조율",
-            "큰 작업 나누기",
-            "작업 분담 계획"
+            "병렬 에이전트 작업 분할",
+            "에이전트 작업 계획",
+            "코드 변경 충돌 방지"
           ]
         },
-        "use_when": "한 세션으로 끝내기 어려운 큰 작업을 여러 에이전트에게 나눠 맡기려는데 같은 저장소에서 서로 파일을 덮어쓸 것 같을 때"
+        "use_when": "여러 에이전트를 한 저장소에서 병렬로 돌리다가 같은 파일을 서로 덮어써 작업이 자꾸 꼬일 때"
       }
     },
     "hidorakai002/ai-workspace-archive:ai_agent_frameworks/major_frameworks/AutoGPT/.claude/skills/worktree/SKILL.md": {
@@ -16844,34 +16875,6 @@
         "use_when": "결제 콜백이나 주문 API에서 금액과 상태를 지키는 서명이 실제로 검증되는지 확인해야 할 때"
       }
     },
-    "intercom/2x-skills:plugins/claude-code-tools/skills/audit-memory/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "be86672a09fbe4e414260b920ab20058b8bc2cfa",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "python3 <<'PY'",
-        "network_evidence": "\"evidence\": \"<file:line, git or gh result that settled it>\"}],",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude의 저장된 메모리 파일을 점검해 필요 없어진 파일은 줄이고, 여러 파일에 흩어진 내용은 하나로 합치며, 더 이상 맞지 않는 사실은 보관 처리하도록 돕습니다. 파일마다 필요성과 현재 사실과의 일치 여부를 따져 표로 보여 주고, 사용자가 승인한 항목만 반영합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "메모리 정리",
-            "오래된 메모리 점검",
-            "메모리 통합"
-          ]
-        },
-        "use_when": "오래 쌓인 Claude 메모리가 현재 코드나 프로젝트 상태와 어긋나 낡은 지시를 내리는 것 같을 때"
-      }
-    },
     "internet-court/internet-court-skill:vendored/0g/0g-compute/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17432,17 +17435,17 @@
     "jakubkrehel/skills:skills/better-accessibility/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7601a468dca8625d7e3736434e7b2a4c79cfd5ec",
+      "skill_md_hash": "3197a11c835cdb19a05045c3942e0f466d796aee",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "키보드와 포커스 동작, ARIA, 접근성 이름, 폼, 스크린 리더 알림, 움직임과 확대를 WCAG 2.2 기준으로 검토하고 고쳐 줍니다. 각 문제는 어긴 WCAG 기준 번호와 함께 보고되며, 수정안은 프로젝트의 스타일 체계 안에서 제시됩니다. 네이티브 요소를 우선하고 ARIA는 꼭 필요한 곳에만 추가하거나 제거하는 방향으로 다듬습니다.",
+        "subcategory": "accessibility",
+        "summary_ko": "키보드 탐색, 포커스 표시, 접근 가능한 이름, 폼 레이블, 스크린리더 알림, 움직임과 확대 같은 접근성 항목을 WCAG 2.2 기준으로 점검하고 수정안을 제시합니다. 각 문제는 어긴 성공 기준 번호와 함께 보고되며, 수정은 프로젝트의 스타일 체계 안에서 작성됩니다. 네이티브 요소를 우선하고 ARIA는 꼭 필요할 때만 추가하는 방향으로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17450,14 +17453,14 @@
             "designer"
           ],
           "use_cases": [
-            "웹 접근성 점검",
+            "접근성 점검",
             "키보드 탐색 개선",
+            "폼 레이블 수정",
             "ARIA 정리",
-            "폼 접근성 개선",
-            "WCAG 2.2 준수 검토"
+            "WCAG 2.2 준수 확인"
           ]
         },
-        "use_when": "웹 화면이 마우스 없이 키보드로 끝까지 조작되는지, 스크린 리더가 버튼과 입력란을 제대로 읽는지 점검해야 할 때"
+        "use_when": "웹 화면이 마우스 없이는 조작이 안 되거나 스크린리더에서 버튼과 입력란 이름이 제대로 읽히지 않는지 확인해야 할 때"
       }
     },
     "jamditis/claude-skills-journalism:dev-toolkit/skills/electron-dev/SKILL.md": {
@@ -19101,30 +19104,29 @@
     "kevinpbuckley/unreal-engine-skills:skills/core/ue-ai-toolsets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5deff43b5a03bb877af8f5e02bc44fc827bb8d2d",
+      "skill_md_hash": "a1493b93a29a5154cbcb819576908925730925dd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
-        "network_evidence": "(EditorToolset, SlateInspectorToolset, AutomationTestToolset and about 40 more), the editor's built-in MCP server (Unreal MCP, ModelContextProtocol plugin,",
+        "category": "ai-agents",
+        "code_evidence": "- **From editor Python run by `execute_python`:** `await call_tool(\"EditorToolset.EditorAppToolset.StartPIE\",",
+        "network_evidence": "- **Over MCP.** With `bEnableToolSearch` on (the default), the server's `tools/list` returns only four tools:",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "언리얼 엔진 5.9 편집기에서 AI 에이전트가 도구를 찾고 호출하도록 연결하는 방법을 정리한 스킬입니다. 편집기 내장 MCP 서버로 도구를 노출하는 설정, C++ 또는 Python으로 프로젝트 전용 도구세트를 만드는 절차, 에이전트가 참조할 SKILL.md를 배치하는 방법을 다룹니다. 도구 이름 규칙과 필터, 게임 빌드에서 AI 플러그인을 제외하는 설정도 함께 설명합니다. 실험 기능이라 엔진 업데이트 후 이름을 다시 확인해야 한다고 명시합니다.",
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "언리얼 엔진 5.9 에디터에서 AI 에이전트가 쓸 수 있는 도구 세트의 이름 규칙과 호출 방법, 필터 설정을 정리하고, 프로젝트 전용 도구와 스킬을 C++이나 파이썬으로 직접 만드는 절차를 안내합니다. 도구나 스킬이 목록에 나타나지 않거나 이름을 찾지 못할 때의 원인과, 게임 빌드에서 AI 플러그인을 제외하는 방법도 다룹니다. 실험 기능이라 릴리스 버전에서 바뀐 이름과 인자도 함께 짚습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "언리얼 엔진 AI 도구 연동",
-            "MCP 서버 설정",
-            "프로젝트 전용 도구세트 제작",
-            "에이전트 스킬 배치"
+            "MCP 서버 연동",
+            "프로젝트 전용 에이전트 도구 제작",
+            "에이전트 스킬 배포"
           ]
         },
-        "use_when": "에이전트가 언리얼 5.9 편집기에 MCP로 연결되어 프로젝트 전용 도구나 스킬을 추가해야 할 때"
+        "use_when": "에이전트가 MCP로 언리얼 5.9 에디터의 도구를 찾지 못하거나 프로젝트 전용 도구와 스킬을 추가해야 할 때"
       }
     },
     "keysjoao/laws-of-ux-skills:laws-of-ux-review/SKILL.md": {
@@ -20704,31 +20706,30 @@
     "lilmgenius/paperthin:skills/breadth/re0-readme/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5c5cf97ee9569aeb48cfbc052c203484690975ff",
+      "skill_md_hash": "c297c066c7760dad84c5cf751b0da73c7811fb48",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "node scripts/audit.mjs <repo-root> --host <owner/repo> [--kind app|cli|library|skills] [--fix] [--strict] [--json]",
+        "category": "development",
+        "code_evidence": "node scripts/audit.mjs <repo-root> [--kind app|cli|library|skills] [--loop-dir <name>]... [--since <commit>] [--strict] [--json] [--rules]",
         "network_evidence": "node scripts/audit.mjs <repo-root> --host <owner/repo> [--kind app|cli|library|skills] [--fix] [--strict] [--json]",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "저장소의 README, AGENTS.md, 매니페스트, llms.txt를 점검하고 각 파일을 읽는 사람에 맞춰 다시 씁니다. README는 기존 도구보다 나은 점을 먼저 보여 주고, AGENTS.md는 저장소 안에서 일하는 에이전트에게 구조, 실행 명령, 검사 규칙을 알려 줍니다. 매니페스트와 GitHub 소개 문구, 토픽도 저장소와 같은 이름과 설명으로 맞춥니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "README와 AGENTS.md, 매니페스트, llms.txt를 점검해 읽는 사람별로 다시 쓰는 스킬입니다. 감사 스크립트로 기준선을 잡고, 저장소의 실제 상태를 바탕으로 두 문서를 새로 작성한 뒤 나머지 파일과 호스팅된 소개 문구를 맞춥니다. 검토만 요청하면 수정 없이 발견 사항과 제안만 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "writer"
+            "developer"
           ],
           "use_cases": [
-            "README 작성",
-            "AGENTS.md 정비",
-            "매니페스트 정합성 점검",
-            "llms.txt 작성"
+            "README 점검",
+            "AGENTS.md 작성",
+            "저장소 문서 정비",
+            "매니페스트 정합성 확인"
           ]
         },
-        "use_when": "README나 AGENTS.md를 새로 쓰거나 검토해야 하고, 제품 이름을 바꾸면서 매니페스트와 GitHub 소개 문구도 함께 맞춰야 할 때"
+        "use_when": "저장소 README나 AGENTS.md를 새로 쓰거나 점검해야 하거나 제품 이름을 바꿀 때"
       }
     },
     "lingzhi227/agent-research-skills:skills/atomic-decomposition/SKILL.md": {
@@ -25615,30 +25616,29 @@
     "nexting-ai/nexting:skills/nexting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ed4e1aee13ccc632082f6df7451c727a0e717fbb",
+      "skill_md_hash": "5312f44eea316a7c8f841e47dcf64769bafdb1cc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "3. **Dispatch.** `nexting_dispatch` with the task, the project folder and the owner you chose.",
-        "network_evidence": "The tools come from the `nexting` MCP server.",
+        "network_evidence": "The tools come from the `nexting` MCP server. If they are missing, tell the user to run `sh nexting/skills/nexting/install.sh` from the parent directory of the cloned repository and start a new conver",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "이 컴퓨터에 설치된 여러 코딩 에이전트에게 분리 가능한 작업, 두 번째 계획, 계획이나 변경 사항 검토를 맡길 수 있습니다. 맡은 에이전트는 작업 전에 결과, 예상 소요 시간, 수정할 파일을 약속하고, 진행 상황은 사용자가 휴대폰에서 확인할 수 있습니다. 주 에이전트는 돌아온 결과를 직접 확인한 뒤 사용자에게 보고합니다.",
+        "summary_ko": "Nexting 스케줄러로 이 컴퓨터에 설치된 다른 코딩 에이전트에게 작업을 나눠 맡기는 스킬입니다. 남은 사용량과 진행 중인 작업을 확인해 담당 에이전트를 고르고, 맡은 쪽이 약속한 작업 범위와 예상 시간을 기록으로 남깁니다. 돌아온 결과는 리드 에이전트가 변경 파일과 검사 결과를 직접 확인한 뒤 사용자에게 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 작업 위임",
-            "두 번째 계획 받기",
+            "다른 에이전트에 작업 위임",
             "변경 사항 교차 검토",
-            "에이전트 할당량 확인"
+            "두 번째 계획 받기"
           ]
         },
-        "use_when": "여러 코딩 에이전트 중 다른 에이전트에게 구현 일부나 두 번째 검토를 맡기고 싶을 때"
+        "use_when": "나눌 수 있는 구현 작업을 다른 코딩 에이전트에 맡기거나, 내 계획이나 변경 사항에 대해 다른 모델의 검토를 받고 싶을 때"
       }
     },
     "nexu-io/opengame:.codex-plugin/onboarding/SKILL.md": {
@@ -27324,33 +27324,33 @@
     "openartifactsai/open-artifacts:skills/open-artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c4791c828f4e81989a5a7a46ff98e7b7f7713658",
+      "skill_md_hash": "a64c28d3a4f00e21cb8371e1f24d4b82ca5c2f8a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "4. Run `node <skill>/scripts/open-artifacts.mjs types check <id>` and fix every error.",
+        "code_evidence": "node <skill>/scripts/open-artifacts.mjs artifact '{\"action\":\"list\",\"scope\":\"types\"}'",
         "network_evidence": "`Artifact {action: \"import\", source: \"<the link>\"}` (or `open-artifacts import <the link>`) makes a local copy",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "슬라이드, 디자인 캔버스, 화이트보드, 대시보드, 문서, 짧은 모션 영상 등을 폴더 형태의 결과물로 만듭니다. 결과물은 로컬 페이지에서 보고 직접 고치거나 댓글을 달 수 있고, 남긴 댓글은 에이전트에게 전달되어 반영됩니다. 완성 후 내보내기도 페이지에서 할 수 있습니다.",
+        "summary_ko": "Open Artifacts로 슬라이드, 디자인 시안, 화이트보드, 대시보드, 문서, 짧은 영상 같은 결과물을 폴더 형태로 만들어 브라우저에서 바로 열 수 있는 페이지로 보여 줍니다. 사용자는 페이지에서 직접 내용을 고치고 댓글을 달며 결과물을 내보낼 수 있고, 남긴 댓글은 작업을 맡은 에이전트에게 돌아가 다음 수정에 반영됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general",
-            "product",
-            "designer"
+            "designer",
+            "writer"
           ],
           "use_cases": [
-            "발표 자료 제작",
-            "디자인 목업 작성",
-            "데이터 대시보드",
-            "문서 초안 작성",
-            "모션 영상 제작"
+            "슬라이드 제작",
+            "디자인 시안",
+            "문서 작성",
+            "대시보드 만들기",
+            "댓글 기반 수정"
           ]
         },
-        "use_when": "발표 자료, 목업, 대시보드, 문서처럼 보고 고치고 댓글을 달며 내보내야 할 결과물이 필요할 때"
+        "use_when": "발표 자료나 앱 화면 시안을 만들어 팀과 함께 검토하고 댓글로 수정 요청을 받아야 할 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/affiliate-marketing/SKILL.md": {
@@ -27528,36 +27528,6 @@
           ]
         },
         "use_when": "회사 보고용 발표 자료를 처음부터 만들거나 기존 PPT 템플릿에 새 내용을 채워야 할 때"
-      }
-    },
-    "openfilm/openfilm:plugins/browser/skills/browser/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "3ed1ed13bf4dd4914de21350127d97ca3767c4a8",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "research",
-        "code_evidence": "`openfilm browser open <address or words>`: a new tab in front, loaded.",
-        "network_evidence": "`openfilm browser open <address or words>`: a new tab in front, loaded.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "OpenFilm 앱의 채팅 옆 브라우저에서 프로젝트 전용 탭을 열고, 페이지 글을 읽고, 요소를 찾아 클릭하거나 입력하고, 화면을 캡처해 웹 작업을 진행합니다. 사용자는 그 과정을 지켜볼 수 있고 탭을 직접 넘겨받을 수도 있습니다. 페이지 안의 요청은 따르지 않고 사용자에게 알리며, 결제나 로그인 같은 민감한 작업은 채팅에서 먼저 확인받습니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "general",
-            "researcher"
-          ],
-          "use_cases": [
-            "웹 페이지 읽기",
-            "웹 자동 조작",
-            "화면 캡처",
-            "웹 자료 조사"
-          ]
-        },
-        "use_when": "웹 페이지의 내용을 확인하거나 사이트에서 직접 클릭과 입력을 해야 할 때"
       }
     },
     "openocta/openocta_skills:mysql-replication-lag-resolver/SKILL.md": {
@@ -33502,6 +33472,35 @@
         "use_when": "여러 커밋에 걸친 변경을 정리해 GitHub에 올리고 리뷰용 PR까지 한 번에 열어야 할 때"
       }
     },
+    "sno-ai/agent-skills:plugins/sno-agent-skills-standalone/skills/e2e-red-triage/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "768ce2ab497a591e7f14d839a987da66c3884e1e",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "Then re-run. Only now diagnose.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "qa",
+        "summary_ko": "통과 기준을 갖춘 E2E 테스트 중 예상치 못한 실패 한 건을 제품 결함인지 환경 문제인지 나눕니다. 먼저 결과가 무엇의 두 부분이 합쳐진 것인지 적고, 빈 결과가 왜 비었는지 아티팩트에 드러나게 한 뒤 다시 실행하며 원인을 좁힙니다. 마지막으로 재발을 막을 사전 점검 항목을 추가하도록 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "E2E 테스트 실패 분류",
+            "환경 결함 진단",
+            "사전 점검 항목 추가"
+          ]
+        },
+        "use_when": "환경 사전 점검이 모두 통과했는데도 테스트 행이 원인을 알 수 없는 빈 값이나 침묵으로 실패할 때"
+      }
+    },
     "sno-ai/mda:examples/skill-md/node-tools/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33528,65 +33527,6 @@
           ]
         },
         "use_when": "HTTP 응답을 받아 처리하는 Node.js 보조 도구를 만들거나 스킬 메타데이터 선언 방식을 참고해야 할 때"
-      }
-    },
-    "sno-ai/sno-station-skills:plugins/sno-station-standalone/skills/charter/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "eae2ce79db181750a1880204d2da8843acea303b",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Its selftest needs bash and python3.",
-        "network_evidence": "When the work depends on a third-party product, service or version, read its current official documentation",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "작업을 실행자에게 넘기기 전에 무엇을 전달할지, 손대지 말아야 할 범위는 어디까지인지, 소유자가 이미 정한 결정은 무엇인지, 각 성공 기준을 어떻게 확인할지를 한 장의 마크다운 헌장으로 정리해 줍니다. 기존 자료를 먼저 읽고 빠진 선택만 한 번에 하나씩 질문하며, 작성한 헌장은 검토 과정을 거쳐 소유자 승인 후 공개 상태로 바꿉니다. 기존 헌장의 변경과 검토도 같은 방식으로 다룹니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "product",
-            "general"
-          ],
-          "use_cases": [
-            "작업 지시서 작성",
-            "프로젝트 범위 정리",
-            "완료 기준 설정",
-            "헌장 검토"
-          ]
-        },
-        "use_when": "누군가에게 일을 맡기기 전에 전달 범위와 완료 기준을 글로 정리해야 할 때"
-      }
-    },
-    "sno-ai/sno-station-skills:plugins/sno-station-standalone/skills/less-is-more/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "eac9b2d3e3212986e471c3cd4907db822738d09f",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Read first, then be lazy. Trace every file the change touches and the real flow end to end.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "코드를 작성하거나 수정할 때 필요한 최소 구현을 찾고, 이미 작성된 변경분에서 과하게 만든 부분을 줄 목록으로 짚어 줍니다. 기존 코드와 표준 기능을 먼저 확인해 새 코드를 줄이고, 검사·테스트·해시처럼 작업에 필요 없는 장치는 삭제 대상으로 봅니다. 결과는 코드와 짧은 설명, 줄일 수 있는 줄 수로 정리됩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드 리뷰",
-            "리팩터링",
-            "코드 간소화",
-            "과도한 설계 정리"
-          ]
-        },
-        "use_when": "기능을 추가하거나 버그를 고치면서 코드를 가능한 한 짧고 단순하게 유지하고 싶을 때"
       }
     },
     "sno-ai/sno-station:apps/mem-claude/skills/sno-mem-claude/SKILL.md": {
@@ -34351,17 +34291,17 @@
     "starslingdev/skills:skills/ci-speedup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "24d007d204cb8539a2877afaa2ec4c4df85dbc71",
+      "skill_md_hash": "4b84e154e46eabd78895f15b8d5cb89700d428da",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "authenticated `gh` for run history",
+        "account_evidence": null,
         "category": "devops",
-        "code_evidence": "gh gate: if `gh` isn't installed or `gh auth status` fails",
-        "network_evidence": "`scripts/collect_runs.py` adds the data-driven detectors +",
-        "requires_external_account": true,
+        "code_evidence": "`python3 scripts/run.py --root <ROOT> --out <OUT.json> --repo <owner/repo>",
+        "network_evidence": "**Requirements:** authenticated `gh` for run history and `python3` 3.9+ with **PyYAML** (`pip install pyyaml`).",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "GitHub Actions 워크플로를 점검해 캐시 누락, 중복 설정, 고정 대기 시간, 긴 테스트 작업 등 CI를 느리게 만드는 원인을 찾아 보고서로 정리합니다. 최근 CI 실행 기록으로 개발자가 기다리는 시간과 러너 분 사용량을 측정해 병목 순서대로 보여 주며, 각 항목마다 코딩 에이전트에 붙여 넣을 수 있는 점검 프롬프트를 제공합니다. 실제 수정은 에이전트가 실행 기록과 파일 이력을 확인한 뒤 진행합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "GitHub Actions 워크플로를 분석해 PR 머지를 가장 오래 붙잡는 검사가 어디서 시간을 쓰는지 찾아 줍니다. 최근 CI 실행 기록으로 검사별 대기 시간과 절약 가능한 러너 분을 측정해 우선순위 순서로 보여 주고, 각 항목마다 코딩 에이전트가 실제 로그와 파일 이력을 확인하도록 안내하는 프롬프트를 붙여 줍니다. 고치는 방법은 정해 주지 않고 측정된 원인과 근거를 중심으로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34370,41 +34310,41 @@
           "use_cases": [
             "CI 최적화",
             "GitHub Actions 점검",
-            "빌드 시간 단축",
-            "러너 분 절감"
+            "빌드 대기 시간 단축"
           ]
         },
-        "use_when": "GitHub Actions 머지 대기 시간이 길어져 어느 체크가 병목인지 측정하고 개선 순서를 정해야 할 때"
+        "use_when": "GitHub Actions 빌드가 느려 PR 머지가 자주 늦어지는데 어느 검사부터 손봐야 할지 모를 때"
       }
     },
     "staryone/motlab:skills/motlab/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9a2a7f28840b78271131222135d600885db8e6da",
+      "skill_md_hash": "a7964102f731bbf77de3b6705e0a07d2f2348403",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "- **It prints a version.** Run `motlab --help` once: it lists the commands and prints the engine folder (its README,",
-        "network_evidence": "`get_font.py`: searches the Google Fonts catalog and downloads a family into the project.",
+        "category": "development",
+        "code_evidence": "Run\n`motlab --version`:",
+        "network_evidence": "`npx skills add staryone/motlab`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "motlab 엔진으로 영상을 코드로 짜서 제품 광고, 로고 애니메이션, 설명 영상, 화면 녹화 편집본을 만듭니다. 사용자가 준 이미지, 로고, 화면 녹화, 폰트, 음악을 바탕으로 장면마다 움직임과 박자를 맞추고, 뷰어에서 장면을 한 프레임씩 확인하며 메모를 반영해 고쳐 나갑니다. AI가 그림이나 영상을 새로 만들지 않으므로 준비한 자료의 해상도와 품질이 결과를 좌우합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "motlab 엔진으로 영상을 코드로 만들어 뷰어에 띄우는 스킬입니다. 사용자가 준 이미지, 로고, 화면 녹화, 음악 같은 자료를 바탕으로 장면을 직접 그리고 움직이게 하며, 사용자는 뷰어에서 재생하고 프레임 단위로 짚어 가며 수정 메모를 남깁니다. 메모는 숫자나 타이밍 변경으로 반영되고, 최종 내보내기는 사용자가 뷰어에서 직접 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer"
+            "marketer",
+            "developer"
           ],
           "use_cases": [
-            "제품 광고 영상",
-            "로고 애니메이션",
-            "화면 녹화 편집",
-            "설명 영상"
+            "영상 제작",
+            "모션 그래픽",
+            "제품 광고",
+            "화면 녹화 편집"
           ]
         },
-        "use_when": "제품 소개 광고나 로고 애니메이션을 가진 자료로 코드 기반 영상을 만들고, 뷰어에서 메모를 주고받으며 고치고 싶을 때"
+        "use_when": "제품 소개 영상이나 로고 애니메이션을 만들어야 하는데 원본 자료가 있고 장면별로 세밀하게 고치고 싶을 때"
       }
     },
     "statelyai/skills:skills/readme/SKILL.md": {
@@ -39449,31 +39389,31 @@
     "xquik-dev/x-twitter-scraper:skills/xquik-social-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5d6ad56181cf26e4f982a7cef37d4fc72e1ad6f5",
+      "skill_md_hash": "264b0c832d9cde3f3433cfa8f5dc473dc10da885",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Visible reads need an Xquik API key and no X developer access.",
         "category": "research",
-        "code_evidence": "Base URL | `https://xquik.com/api/v1` |",
-        "network_evidence": "`GET /api/v1/x/tweets/search` | `q` (required), `queryType` (`Latest` or `Top`), `limit` (1 to 10,000), `cursor` |",
+        "code_evidence": "curl or Xquik REST calls are shown, but the agent runs no local command in the body text",
+        "network_evidence": "GET /api/v1/x/tweets/search",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "web-research",
-        "summary_ko": "X(트위터)의 트윗 검색, 특정 트윗과 스레드 조회, 사용자 검색, 프로필 타임라인, 팔로워, 트렌드를 Xquik API로 가져오는 방법을 안내합니다. 조회 범위와 결과 수를 먼저 정하고, 비공개 조회나 대량 작업은 사용자 확인을 받은 뒤 진행합니다. 대량 결과는 파일로 저장하고 요약만 보여 줍니다.",
+        "subcategory": "market-research",
+        "summary_ko": "Xquik API 키로 X(트위터) 공개 데이터를 검색하고 조회합니다. 키워드로 트윗을 찾거나, 특정 트윗의 스레드를 읽거나, 사용자와 프로필 타임라인, 팔로워, 트렌드를 가져올 수 있습니다. 조회 범위와 결과 수를 먼저 정한 뒤 진행하며, 개인 데이터 조회나 대량 작업은 사용자 확인을 거칩니다. 결과가 많으면 파일로 저장하고 경로와 행 수를 알려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher",
-            "marketer"
+            "marketer",
+            "researcher"
           ],
           "use_cases": [
             "X 트윗 검색",
-            "X 사용자 조사",
-            "X 트렌드 확인",
-            "소셜 미디어 자료 수집"
+            "사용자 및 팔로워 조사",
+            "트렌드 확인",
+            "스레드 읽기"
           ]
         },
-        "use_when": "특정 키워드나 계정의 X 게시물을 기간별로 모아 정리해야 할 때"
+        "use_when": "특정 키워드나 해시태그에 대해 최근 X 게시글을 기간과 개수를 정해 모아야 할 때"
       }
     },
     "xuanranl/loamwright-seo-skill:skills/phase-monitor/SKILL.md": {
