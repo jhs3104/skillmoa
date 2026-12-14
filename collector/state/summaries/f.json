@@ -854,31 +854,32 @@
     "adobe/skills:plugins/adobe-cja/skills/cja-dimension-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2d4f512fed998c3082a2d1893fefaf2095454af4",
+      "skill_md_hash": "0c5cceac0923996eb862df9acbf3dbbc9543ce10",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Works with the CJA MCP server.",
         "category": "data",
         "code_evidence": "python3 scripts/cja_dimension_analysis.py \\",
-        "network_evidence": "1. Call `findDataViews` to list available data views. If the user hasn't specified one,",
+        "network_evidence": "Phase 0 — Setup",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "Adobe Customer Journey Analytics(CJA)의 차원을 골라 값의 개수, 쏠림, 기간별 추세, 이상값, 누락 데이터 비율을 단계별로 점검하는 스킬입니다. 분석 결과는 차트가 들어간 HTML 대시보드나 표 중심의 마크다운 보고서로 정리되며, 주요 발견 사항과 우선 점검할 차원을 요약해 줍니다.",
+        "summary_ko": "Adobe CJA 데이터 뷰의 차원(dimension)을 대상으로 고유값 수, 분포와 편중, 기간별 추이, 이상 징후, 결측·오류 값, 예측을 한꺼번에 점검해 줍니다. 분석 결과는 대화형 HTML 대시보드나 마크다운 보고서로 정리되며, 주요 발견과 주의할 차원을 요약해 알려 줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "data",
-            "product"
+            "marketer"
           ],
           "use_cases": [
-            "차원 분포 분석",
+            "CJA 차원 분석",
             "데이터 품질 점검",
-            "이상값 탐지",
-            "기간별 추세 비교"
+            "분포 편중 확인",
+            "이상 징후 탐지",
+            "분석 보고서 생성"
           ]
         },
-        "use_when": "CJA 데이터뷰의 특정 차원에 어떤 값이 얼마나 들어 있는지, 이상 징후나 데이터 품질 문제가 있는지 한눈에 파악해야 할 때"
+        "use_when": "Adobe CJA에서 특정 차원의 값 분포가 치우쳐 있는지, 결측 데이터가 많은지 한눈에 점검하고 싶을 때"
       }
     },
     "adriannoes/awesome-agentic-ai:cursor-claude-codex/skills/archify/SKILL.md": {
@@ -1440,29 +1441,31 @@
     "agnogad/ohmyrust:skills/ohmyrust/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b6ea8ba273b87d1adac4635f593793424377324c",
+      "skill_md_hash": "40e1be6f20cbded438d4ace09bbee66ee4d2a059",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "ohmyrust doctor --json --cwd <root>",
-        "network_evidence": "ohmyrust mcp install         # or: ohmyrust install --mcp",
+        "code_evidence": "If the `ohmyrust` MCP server is connected, **automatically prefer its native MCP tools**",
+        "network_evidence": "## MCP-First Execution & Commands",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Rust 프로젝트를 새로 만들거나 기존 저장소에 맞춰 정리해 주는 도구입니다. 린트와 CI 설정을 갖춘 뼈대를 만들고, 코드에서 안티패턴과 우회 표시를 찾아 고칠 항목을 정리합니다. 마지막으로 검증 결과를 기록해 완료 상태를 확인할 수 있게 합니다.",
+        "summary_ko": "Rust 프로젝트를 새로 만들거나 기존 저장소에 맞춰 넣고, 린트 설정과 빌드 환경을 정리한 뒤 코드를 점검하는 작업을 AI 에이전트가 순서대로 진행하도록 돕습니다. 정적 검사로 프로덕션 unwrap, 잘못된 lint 억제 같은 문제를 찾고, 조사와 처방을 거쳐 승인된 수정을 적용하며, 마지막에 게이트 실행 결과를 검증 기록으로 남깁니다. 다른 언어 코드를 Rust로 옮기는 포팅 분석도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Rust 프로젝트 초기화",
-            "Rust 코드 점검",
-            "Rust 검증 게이트"
+            "Rust 프로젝트 설정",
+            "코드 점검",
+            "린트 정리",
+            "빌드 캐시 관리",
+            "Rust 포팅"
           ]
         },
-        "use_when": "기존 Rust 저장소의 린트, 빌드 캐시, 안티패턴 점검을 한꺼번에 정리해야 할 때"
+        "use_when": "기존 Rust 저장소의 빌드 캐시와 린트 설정을 정리하고 배포 전 품질 게이트를 통과시켜야 할 때"
       }
     },
     "agodianel/esp32-claude-workbench:skills/esp32-build-fix/SKILL.md": {
@@ -1995,17 +1998,17 @@
     "aikarjal/wilmai:skills/wilma-triage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ae172513ea4db9776eae2eed144d3a15744e86ca",
+      "skill_md_hash": "2186ed51bbfb66905560e175b467a5fd72bd4472",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "1. **Discover kids:** Call `wilma_account` or run `wilma students` to get student names and numbers",
+        "account_evidence": "Requires a Wilma login (~/.config/wilmai/config.json from `wilma login`, or WILMA_* environment variables)",
         "category": "productivity",
         "code_evidence": "wilma summary --since <last-run-date-or-yesterday>",
         "network_evidence": "wilma news <news-id> download <resource-id> --output <dir>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "communication",
-        "summary_ko": "핀란드 학교 알림 시스템 Wilma의 메시지, 시험, 가정통신문, 수업 메모를 매일 정리해 줍니다. 행동이 필요한 항목만 골라 보고하고, 시험과 행사는 가족 캘린더에 중복 없이 등록합니다. 중요한 첨부 문서는 열어 날짜와 준비물을 뽑아냅니다.",
+        "summary_ko": "Wilma에서 자녀들의 새 알림, 시험, 과제, 수업 메모, 가정통신문을 모아 필요한 항목만 골라 정리해 줍니다. 본문 없이 첨부 파일로만 안내되는 중요한 공지는 파일을 받아 읽고 날짜와 준비물을 뽑아냅니다. 연결된 캘린더가 있으면 시험 일정을 추가하고 취소된 행사는 지웁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2014,10 +2017,10 @@
           "use_cases": [
             "학교 알림 확인",
             "시험 일정 캘린더 등록",
-            "가정통신문 첨부 확인"
+            "가정통신문 첨부 읽기"
           ]
         },
-        "use_when": "자녀들의 학교 알림을 매일 아침 한눈에 확인하고 시험 일정을 캘린더에 옮겨야 할 때"
+        "use_when": "자녀의 학교 알림과 시험 일정을 매일 놓치지 않고 확인하고 싶을 때"
       }
     },
     "airtable/skills:plugins/airtable/skills/airtable-cli/SKILL.md": {
@@ -4844,17 +4847,17 @@
     "athevon/genjutsu:skills/bunshin/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "da0179832cefb396ecaeba09db729eadbf999490",
+      "skill_md_hash": "6df8b0d0f17a77573072dae6751917ae510a8ef4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Build, type check, captures and functional tests all run through the framework's binary and a headless Chrome; clones spawn parallel builds",
-        "network_evidence": "WebSearch, WebFetch and a research clone gather external material; npm and npx installs run when the stack is scaffolded",
+        "code_evidence": "Run `verdict.js` with the new packet (its list of captures written from the new round's",
+        "network_evidence": "- **A browser the session can drive**, for the harvest of a social profile and your own look at",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "한 사이트 전체를 처음부터 또는 전면 재설계로 만들 때 쓰는 파이프라인입니다. 클라이언트의 실제 자료를 수집하고 여러 방향 후보를 비교해 방향을 고른 뒤, 페이지들을 병렬로 만들고 검수와 수정을 반복합니다. 비용은 실행 전에 먼저 안내되며, 사용자는 두 번 확인을 받습니다.",
+        "summary_ko": "의뢰인이 가진 실제 자료를 모아 여러 페이지로 이루어진 웹사이트를 처음부터 만들거나 전면 리디자인하는 파이프라인입니다. 자료 수집과 조사를 나눠 진행한 뒤 디자인 방향을 함께 정하고, 페이지를 나눠 만든 다음 검수와 수정을 반복해 남은 문제를 줄여 나갑니다. 시작 전에 예상 비용을 안내하고 두 번 확인을 받습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -4862,13 +4865,13 @@
             "designer"
           ],
           "use_cases": [
-            "웹사이트 제작",
-            "랜딩 페이지 디자인",
-            "전면 재설계",
-            "다국어 사이트 구축"
+            "웹사이트 전체 제작",
+            "사이트 전면 리디자인",
+            "다국어 웹사이트 구축",
+            "디자인 검수 루프"
           ]
         },
-        "use_when": "클라이언트 자료를 바탕으로 여러 페이지짜리 웹사이트를 처음부터 또는 전면 재설계로 만들어야 할 때"
+        "use_when": "의뢰인 자료를 바탕으로 여러 페이지짜리 웹사이트를 처음부터 새로 만들거나 전면 리디자인해야 할 때"
       }
     },
     "auth0/agent-skills:plugins/auth0/skills/auth0/SKILL.md": {
@@ -12673,17 +12676,17 @@
     "fcakyon/claude-codex-settings:plugins/agent-browser/skills/dogfood/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7612c1d2f77a2f1e440b1fef548086044240ba5b",
+      "skill_md_hash": "e6d7efe82e46865e0f57e7b885fcb7d9397b8c74",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "agent-browser --session {SESSION} open {TARGET_URL}",
+        "code_evidence": "allowed-tools: Bash(agent-browser:*), Bash(npx agent-browser:*)",
         "network_evidence": "agent-browser --session {SESSION} open {TARGET_URL}",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "웹 애플리케이션을 사용자처럼 차례로 둘러보며 버그와 사용성 문제를 찾아 정리하는 QA 스킬입니다. 발견한 문제마다 단계별 스크린샷과 재현 영상, 재현 절차를 붙인 보고서를 만들어, 담당 팀에 바로 전달할 수 있는 형태로 남깁니다. 보고서에는 문제의 심각도별 집계도 함께 정리됩니다.",
+        "summary_ko": "웹 애플리케이션을 사용자처럼 차례로 둘러보며 버그, UX 문제, 콘솔 오류를 찾아 정리합니다. 발견한 문제마다 단계별 스크린샷과 재현 영상, 재현 절차를 함께 기록해 개발팀에 바로 전달할 수 있는 보고서를 만듭니다. 대상 주소만 주면 기본 설정으로 시작하며, 로그인이 필요하면 인증 정보를 받아 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12691,13 +12694,13 @@
             "product"
           ],
           "use_cases": [
-            "웹 앱 QA",
-            "버그 리포트 작성",
-            "탐색적 테스트",
-            "사용성 점검"
+            "웹 애플리케이션 버그 찾기",
+            "UX 문제 점검",
+            "재현 영상 기록",
+            "QA 보고서 작성"
           ]
         },
-        "use_when": "배포 전 웹 서비스의 기능 오류와 사용성 문제를 재현 자료와 함께 정리해 개발팀에 넘겨야 할 때"
+        "use_when": "웹 서비스 출시 전에 주요 화면을 직접 써 보며 결함을 찾고, 재현 증거가 붙은 보고서를 팀에 넘겨야 할 때"
       }
     },
     "fcakyon/claude-codex-settings:plugins/anthropic-office-skills/skills/docx/SKILL.md": {
@@ -17162,6 +17165,34 @@
         "use_when": "여러 개의 Bedrock 볼트 중 기본으로 쓸 볼트를 바꾸거나 더 이상 쓰지 않는 볼트를 목록에서 지워야 할 때"
       }
     },
+    "jakeschincariol/card-skill:card-budget/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6927243e6f21eee27787d6ae6e5b3ebeb04bec1b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/budget.py\" check --name \"Pokémon Day 2027 Collection\" --qty 2 --price 14.99",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "finance",
+        "summary_ko": "포켓몬 카드 구매 계획을 월 한도, 품목당 최대 금액, 제품별 수량 제한, 유보금, 선주문 허용 여부, 차단 목록에 비추어 검사하고, 기준을 넘으면 구매를 막아 줍니다. 구매, 판매, 수수료, 배송, 환불 내역을 장부로 기록하고, 이번 달 사용액과 남은 금액, 판매 기준 수익을 한눈에 보여 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "예산 관리",
+            "카드 구매 한도 확인",
+            "구매·판매 장부 기록"
+          ]
+        },
+        "use_when": "포켓몬 카드 제품을 주문하기 전에 이번 달 예산 안에서 살 수 있는지 확인해야 할 때"
+      }
+    },
     "jakeschincariol/chatgpt-youtube-agent-skill:skills/yt-seo/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -19327,6 +19358,37 @@
           ]
         },
         "use_when": "같은 질문을 매일 반복해서 입력하거나 프로젝트용 단축 명령이 필요할 때"
+      }
+    },
+    "kjagsadvisors/keeran.ai:control-center/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b1a092668c7b9bd965a38235119ebda7bad1134f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "audio",
+        "code_evidence": "python3 <skill>/ccrec.py plan.json --stills 0.5,2.5,4.2,5.6",
+        "network_evidence": "The Now Playing tile matters (the cover and title sell it). If the recording says \"Not Playing\", the script fills it from",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "audio",
+        "summary_ko": "아이폰 iOS 26 실제 제어 센터 화면 녹화를 바탕으로, 사용자의 영상이나 사진으로 만든 클립 위에 제어 센터 패널을 얹어 트렌드 릴을 만들어 줍니다. 집중 모드에서 방해 금지를 켜고 볼륨 슬라이더를 올리면, 음악이 먹먹한 소리에서 점차 또렷해지고 드롭에 맞춰 장면이 컷으로 넘어갑니다. 계획 파일을 만들어 렌더링하고 패널을 먼저 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "제어 센터 트렌드 릴",
+            "음악 드롭 맞춤 편집",
+            "숏폼 영상 제작",
+            "볼륨 연출"
+          ]
+        },
+        "use_when": "제어 센터 볼륨 올리기 같은 트렌드 릴을 음악 드롭에 맞춰 만들고 싶을 때"
       }
     },
     "kkkkhazix/khazix-skills:storage-analyzer/SKILL.md": {
@@ -22502,7 +22564,7 @@
     "maximhq/bifrost:.claude/skills/investigate-issue/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bca45d6d91bae5950b02377134cd8edf75f2ba05",
+      "skill_md_hash": "55ad43cacdf62d57a00b5bd2e78f7b2ea97e7636",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -22512,20 +22574,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "GitHub 이슈 번호를 받아 이슈 내용과 댓글을 읽고, 관련 코드를 찾아 원인이나 설계 공백을 정리한 뒤 변경 계획과 테스트 계획을 보고서로 만들어 줍니다. 버그 이슈라면 수정 전에 실패하는 회귀 테스트를 먼저 작성해 실패 여부를 확인하고, 수정 승인을 받은 뒤 변경을 적용합니다. Bifrost 저장소의 이슈를 점검할 때 쓰는 흐름입니다.",
+        "summary_ko": "GitHub 이슈 번호를 받아 이슈 내용을 가져오고, 관련 코드와 사용 중인 라이브러리 문서를 찾아 원인과 수정 방향을 정리합니다. 영향 범위, 필요한 테스트, 재실행할 기존 테스트를 함께 정리한 실행 계획을 보여 주며, 승인 후 변경을 하나씩 적용하도록 진행합니다. 버그 이슈는 수정 전에 실패하는 테스트를 먼저 작성해 실패 출력을 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "이슈 분석",
-            "버그 원인 찾기",
-            "수정 계획 작성",
-            "회귀 테스트 설계"
+            "이슈 원인 분석",
+            "버그 재현 테스트 작성",
+            "수정 계획 수립",
+            "회귀 테스트 범위 산정"
           ]
         },
-        "use_when": "Bifrost 저장소의 GitHub 이슈를 받아 수정 계획과 회귀 테스트 범위를 정해야 할 때"
+        "use_when": "Bifrost 저장소의 GitHub 이슈를 바로 고치기 전에 원인 분석과 테스트 계획을 받아야 할 때"
       }
     },
     "maxrave-dev/kotlin-footguns:skills/desktop-and-build-footguns/SKILL.md": {
@@ -22646,7 +22708,7 @@
     "mcollina/skills:skills/nodejs-core/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "00473a28f093381dc987f87641479764423e1d29",
+      "skill_md_hash": "2adcf003fcbf8016f90ab6c72078b39f1366d680",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -22655,8 +22717,8 @@
         "network_evidence": "npx core-validate-commit --no-validate-metadata HEAD",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Node.js 코어 저장소(nodejs/node)에 기여하는 과정을 돕습니다. 커밋 메시지와 PR 설명의 문체를 다듬고, 린트와 포맷 점검, DCO 서명 확인까지 커밋 전 절차를 안내합니다. 네이티브 크래시, V8 성능 저하, node-gyp 빌드 실패, libuv 이벤트 루프 문제도 원인을 찾도록 도와줍니다.",
+        "subcategory": "backend",
+        "summary_ko": "Node.js 코어 저장소(nodejs/node)에 기여할 때 필요한 커밋 메시지와 PR 설명 작성법, 린트와 빌드 절차를 안내합니다. 또한 네이티브 애드온의 충돌, binding.gyp 빌드 실패, V8 최적화 해제, 이벤트 루프 문제를 진단하는 방법을 정리합니다. 여러 내부 주제별 참고 문서를 함께 제공합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -22665,9 +22727,8 @@
           "use_cases": [
             "Node.js 코어 기여",
             "커밋 메시지 작성",
-            "PR 설명 작성",
             "네이티브 애드온 디버깅",
-            "빌드 실패 분석"
+            "빌드 실패 진단"
           ]
         },
         "use_when": "nodejs/node에 보낼 커밋이나 PR 설명을 작성하거나 리뷰해야 할 때"
@@ -24699,6 +24760,35 @@
         "use_when": "여러 단계로 나눠 검증까지 꼼꼼히 끝내야 하는 작업을 Sonnet으로 처리하고 싶을 때"
       }
     },
+    "mrxrobot26/whatsapp-impersonate:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dbcc59c01877398a5fc6db0f770d0acda2b7d73a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Answer people on the user's own personal WhatsApp as if the user typed it themselves.",
+        "category": "productivity",
+        "code_evidence": "Run every JS file with `python -X utf8 $S/cdp.py $S/<file>.js [--arg '<json>' | --arg-file <file>] [--out <file>]`.",
+        "network_evidence": "Poll `creative_get_flow_run_status`, then save each take's `url` into `$W/voice/` with curl.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "communication",
+        "summary_ko": "개인 WhatsApp에서 사용자 대신 대화 상대에게 답장 초안을 쓰는 스킬입니다. 상대와의 지난 대화와 사용자의 말투를 읽고 짧은 구어체 답장을 만들며, 기본적으로 사용자가 확인한 뒤에만 인용 답장이나 텍스트로 보냅니다. 음성 메시지는 글로 옮겨 내용을 파악하고, 축하 인사나 작업 채팅의 요청에도 같은 방식으로 답합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "WhatsApp 답장",
+            "메시지 초안 작성",
+            "음성 메시지 전사",
+            "대화 요약"
+          ]
+        },
+        "use_when": "친구나 가족, 동료가 보낸 개인 WhatsApp 메시지에 내 말투로 답해야 할 때"
+      }
+    },
     "msjs2333/mumaxwriter.skill:skills/mumax3/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25025,7 +25115,7 @@
     "nahumlitvin/prismantis:antigravity/skills/prismantis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d0c6570202ad4ae16e53cfe5a091c031e217c080",
+      "skill_md_hash": "b81d5c3f5bea78e0a5928f0bcdb19e35b3734fbb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -25035,19 +25125,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "prismantis는 Claude Code 답변을 색이 입혀진 마크다운으로 꾸며 주는 도구의 소개 화면입니다. 실행하면 굵은 글씨, 링크, 표, 코드 블록, 다이어그램이 터미널에서 어떻게 보이는지 예시로 보여 주고, 테마를 고르고 표시 방식을 설정하는 방법도 함께 안내합니다.",
+        "summary_ko": "prismantis는 Claude Code 답변을 색이 있는 마크다운으로 보여 주는 플러그인의 데모 화면입니다. /prismantis를 실행하면 굵은 글씨, 코드 블록, 표, 차트, 다이어그램이 어떻게 그려지는지 한 번에 보여 주고, 테마 변경과 설정 명령 안내도 함께 나옵니다. 화면을 보고 원하는 테마와 표시 방식을 골라 적용할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "답변 색상 꾸미기",
-            "터미널 마크다운 표시",
-            "테마 설정"
+            "마크다운 색상 표시",
+            "Claude Code 답변 꾸미기",
+            "터미널 테마 설정"
           ]
         },
-        "use_when": "Claude Code 답변을 색과 표로 보기 좋게 바꾸는 방법을 알고 싶을 때"
+        "use_when": "Claude Code 답변의 색과 표, 다이어그램 표시를 바꾸기 전에 미리 보고 싶을 때"
       }
     },
     "naive-kun/naive-video-skill:SKILL.md": {
@@ -25785,32 +25875,33 @@
     "nexu-io/opengame:skills-v2/media/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "02d11d2ac66b01c4b159cdb4e69ba4564d92fcfd",
+      "skill_md_hash": "7db7fa3637c7d84a413a4c61a2c5cfc1fd1fb4a4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Every distinct prompt, edit, or variant uses a fresh unique request identifier; identical retries reuse the exact same request identifier.",
         "category": "design",
         "code_evidence": null,
-        "network_evidence": "Check the active host's live available model/capability list before submitting generation requests",
+        "network_evidence": "Discover live models first — zero hardcoded model lists: Check the active host's live available model/capability list before submitting generation requests",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "image",
-        "summary_ko": "이미지, 짧은 영상, 음악·효과음·음성, 3D 소품 파일을 각각 독립된 결과물로 만들고, 이미지의 배경 제거나 조명 보정 같은 부분 편집도 해 줍니다. 여러 결과물을 만들 때는 인물이나 브랜드 요소가 흔들리지 않도록 기준 이미지를 맞추고, 각 파일이 비어 있지 않은지와 투명도, 3D 파일 상태를 확인한 뒤 저장된 결과물 목록을 알려 줍니다. 편집 가능한 모션 영상, 게임, 슬라이드는 이 스킬의 범위가 아닙니다.",
+        "summary_ko": "이미지, 짧은 영상 클립, 음악·효과음·음성, 3D 소품 자산을 독립된 파일로 생성하고 부분 편집하는 스킬입니다. 생성 전에 사용 가능한 모델을 확인하고, 같은 요청은 중복 과금되지 않도록 처리하며, 결과물은 열어 보거나 구조를 검사한 뒤 전달합니다. 여러 자산을 만들 때는 색감과 인물 등 시각 요소가 서로 어긋나지 않도록 기준을 맞춥니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
             "이미지 생성",
-            "배경 제거",
-            "짧은 영상 제작",
-            "효과음 제작",
+            "이미지 편집",
+            "짧은 영상 생성",
+            "음악·음성 생성",
             "3D 소품 생성"
           ]
         },
-        "use_when": "광고나 블로그에 쓸 이미지, 짧은 영상, 효과음이나 음성 같은 독립 소재를 여러 개 만들어야 할 때"
+        "use_when": "광고나 발표용 이미지, 짧은 영상, 배경음악이나 음성 안내 같은 단독 미디어 파일을 여러 개 만들어야 할 때"
       }
     },
     "nexu-io/openmotion:.agents/skills/add-byok-provider/SKILL.md": {
@@ -27407,33 +27498,30 @@
     "openartifactsai/open-artifacts:skills/open-artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a64c28d3a4f00e21cb8371e1f24d4b82ca5c2f8a",
+      "skill_md_hash": "4494b230962f207645bdc40faf3f9cb08b6de311",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "node <skill>/scripts/open-artifacts.mjs artifact '{\"action\":\"list\",\"scope\":\"types\"}'",
+        "category": "other",
+        "code_evidence": "Run `node <skill>/scripts/open-artifacts.mjs types check <id>` and fix every error.",
         "network_evidence": "`Artifact {action: \"import\", source: \"<the link>\"}` (or `open-artifacts import <the link>`) makes a local copy",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "Open Artifacts로 슬라이드, 디자인 시안, 화이트보드, 대시보드, 문서, 짧은 영상 같은 결과물을 폴더 형태로 만들어 브라우저에서 바로 열 수 있는 페이지로 보여 줍니다. 사용자는 페이지에서 직접 내용을 고치고 댓글을 달며 결과물을 내보낼 수 있고, 남긴 댓글은 작업을 맡은 에이전트에게 돌아가 다음 수정에 반영됩니다.",
+        "subcategory": "misc",
+        "summary_ko": "슬라이드, 디자인 시안, 화이트보드, 대시보드, 문서, 짧은 애니메이션처럼 계속 보고 고치고 공유할 결과물을 폴더 형태의 아티팩트로 만들어 줍니다. 결과는 로컬 페이지에서 열리며, 사용자는 제목 수정이나 항목 이동을 직접 하고 댓글을 남기거나 PDF, PNG 등으로 내보낼 수 있습니다. 남긴 댓글은 에이전트에게 전달되어 다음 수정에 반영됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "designer",
-            "writer"
+            "general"
           ],
           "use_cases": [
             "슬라이드 제작",
             "디자인 시안",
-            "문서 작성",
             "대시보드 만들기",
-            "댓글 기반 수정"
+            "문서 작성"
           ]
         },
-        "use_when": "발표 자료나 앱 화면 시안을 만들어 팀과 함께 검토하고 댓글로 수정 요청을 받아야 할 때"
+        "use_when": "발표 자료나 디자인 시안을 만들어 보고 직접 고치거나 팀원에게 댓글을 받아야 할 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/affiliate-marketing/SKILL.md": {
@@ -28317,17 +28405,17 @@
     "oxylabs/agent-skills:skills/proxies/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "070a027cad884fcafed44bf4ad1fbf62ef405022",
+      "skill_md_hash": "e598f292076d060ab260c640bfc75b5e96737e60",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Use credentials for the specific proxy product family:",
-        "category": "development",
-        "code_evidence": "  -U \"customer-$OXY_RES_USERNAME:$OXY_RES_PASSWORD\" \\",
-        "network_evidence": "  \"https://ip.oxylabs.io/location\"",
+        "category": "research",
+        "code_evidence": "curl -x \"pr.oxylabs.io:7777\" \\",
+        "network_evidence": "curl -x \"pr.oxylabs.io:7777\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Oxylabs 프록시 네트워크를 통해 요청을 보낼 때 필요한 설정을 정리한 스킬입니다. 레지덴셜, 모바일, 데이터센터, ISP, 전용 프록시의 접속 주소와 포트, 인증 형식을 안내하고, 국가·도시 지정이나 세션 유지 같은 옵션을 붙이는 방법을 알려 줍니다. curl 예시로 각 프록시를 바로 시험해 볼 수 있습니다.",
+        "subcategory": "web-research",
+        "summary_ko": "Oxylabs 프록시 네트워크를 통해 트래픽을 우회시키는 방법을 정리한 스킬입니다. 주거용, 모바일, 데이터센터, ISP 프록시의 접속 주소와 포트, 인증 형식을 제품별로 구분해 안내합니다. 국가나 도시를 지정하거나 같은 IP를 세션 동안 유지하는 설정 방법도 함께 다룹니다. 여러 프록시 제품 중 목적에 맞는 것을 고르고 바로 접속해 볼 수 있도록 curl 예시를 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -28335,13 +28423,13 @@
             "researcher"
           ],
           "use_cases": [
-            "프록시 설정",
-            "지역 제한 콘텐츠 접근",
-            "웹 스크래핑 연결",
-            "세션 유지 설정"
+            "프록시 연결 설정",
+            "지역별 IP 접속",
+            "IP 세션 유지",
+            "웹 스크래핑 프록시"
           ]
         },
-        "use_when": "지역별로 다른 웹 페이지를 확인하려고 프록시 주소와 인증 정보를 설정해야 할 때"
+        "use_when": "지역 제한이 걸린 콘텐츠를 특정 국가나 도시의 IP로 열어 봐야 할 때"
       }
     },
     "oxylabs/agent-skills:skills/video-data/SKILL.md": {
@@ -32896,7 +32984,7 @@
     "shinyobjectz/raea:skills/_template/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dc0e517ee2c1625b1297cadc78ee8e0e729673c9",
+      "skill_md_hash": "f19790858c790b76758f7886ab08d32c25af8fa3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -32906,18 +32994,18 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "이 저장소의 빈 템플릿으로, 새 raea 스킬을 만들 때 채워 넣을 목차와 안내 주석을 제공합니다. 작업 목적, 시작 전 확인 사항, 단계, 열어 둘 선택지, 결과 점검, 주의점 항목을 순서대로 적도록 안내합니다. 실제 작업 절차가 담긴 스킬이 아니라 작성 틀입니다.",
+        "summary_ko": "raea라는 영상 제작 도구로 프로젝트를 만들 때 에이전트가 따라야 할 절차를 안내하는 템플릿입니다. 작업 목적과 시작 전 확인 사항, 단계별 명령, 사용자가 직접 정해야 할 선택 항목, 결과 점검 방법을 한곳에 정리해 새 스킬을 작성하는 출발점으로 쓸 수 있습니다. 실제 작업 기능이 아니라 스킬 문서의 구조를 보여 주는 예시입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스킬 작성",
-            "SKILL.md 템플릿"
+            "스킬 문서 작성",
+            "스킬 템플릿"
           ]
         },
-        "use_when": "raea용 새 스킬 문서를 처음 작성하려고 기본 구조를 확인해야 할 때"
+        "use_when": "raea용 새 스킬 문서를 처음 작성하면서 항목별 틀이 필요할 때"
       }
     },
     "shopify/liquid-skills:plugins/liquid-skills/skills/liquid-theme-a11y/SKILL.md": {
@@ -34257,7 +34345,7 @@
     "srivarsank/glide:skills/glide-component-segregator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3b01ef4a94240abf8e276d5e6717117f6dd9d024",
+      "skill_md_hash": "d82a76a382a81bbea3f9e5cb3dfccc422cc13ef8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -34267,7 +34355,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Glide 편집기가 만든 glide-components.json 색인을 읽어 컴포넌트 이름으로 파일 위치와 요소를 빠르게 찾는 방법을 안내합니다. 배경이나 크기를 바꿀 루트 요소, 안쪽 요소, CSS 모듈 파일을 골라 줄과 열 위치에서 바로 수정할 수 있습니다. 색인이 없거나 오래되었을 때 확인할 점도 함께 다룹니다.",
+        "summary_ko": "Glide 시각 편집기가 만든 glide-components.json 색인을 읽어, 컴포넌트 이름이나 요소로 파일과 줄·열 위치를 바로 찾게 해 줍니다. 이후 배경, 여백, 크기 같은 스타일을 바꾸거나 특정 요소를 확인할 때 전체 소스를 뒤지지 않고 해당 위치를 짚어 수정할 수 있습니다. 색인이 없거나 오래되었을 때 원인을 확인하는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34275,12 +34363,12 @@
             "designer"
           ],
           "use_cases": [
-            "컴포넌트 찾기",
+            "컴포넌트 위치 찾기",
             "UI 스타일 수정",
             "요소 위치 확인"
           ]
         },
-        "use_when": "프로젝트에서 Card 같은 컴포넌트의 배경이나 버튼 스타일을 바꾸려는데 정의된 파일과 위치를 빨리 찾아야 할 때"
+        "use_when": "프로젝트의 Card 배경색을 바꾸거나 Header가 정의된 위치를 찾아야 할 때"
       }
     },
     "sshtomar/claude-code-skills-social-science:skills/descriptive-statistics/SKILL.md": {
@@ -38277,31 +38365,30 @@
     "wanshuiyin/auto-claude-code-research-in-sleep:skills/auto-review-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c0b9b23f2e1854096dab65f0fbd98d8783b11c32",
+      "skill_md_hash": "ed9da8a461d826b6d33aaaac6e1390a0e3a055e6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "기본 Codex 백엔드는 OpenAI 모델을 쓰는 외부 리뷰어 연동이 필요하며, 예: \"REVIEWER_MODEL = `gpt-6-astra` — Default model for the Codex backend.\"",
+        "account_evidence": "Default model for the Codex backend. Must be an OpenAI model (e.g., `gpt-6-astra`, `gpt-6.1-sol`).",
         "category": "research",
-        "code_evidence": "Bash(*) 허용과 검증 명령 실행 지시가 있으며, 예: \"python3 \\\"<resolved-helper>\\\" verify --challenge\"",
-        "network_evidence": "mcp__codex__codex 등 외부 리뷰어 MCP 호출이 정의되어 있으며, 예: \"mcp__codex__codex:\"",
-        "requires_external_account": true,
+        "code_evidence": "Run experiments: Deploy to GPU server via SSH + screen/tmux",
+        "network_evidence": "Use `mcp__codex__codex-reply` for follow-up rounds (reuse threadId).",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "Claude Code·Copilot 등에서 작성한 연구 원고나 코드를 독립된 다른 모델이 검토하고, 지적 사항을 고친 뒤 다시 검토하는 과정을 점수가 기준에 도달하거나 최대 라운드에 이를 때까지 반복합니다. 라운드마다 점수와 지적 사항, 수정 내역을 AUTO_REVIEW.md에 누적 기록하고, 검토자의 메모리 파일로 이전 라운드의 의심 사항을 이어갑니다. 연구 결과를 정리한 뒤 주장 목록을 만들어 다음 단계에 넘기는 마무리 작업까지 포함합니다.",
+        "summary_ko": "논문이나 연구 원고를 독립된 검토자가 여러 라운드에 걸쳐 평가하고, 지적된 약점을 고친 뒤 다시 검토받는 과정을 반복합니다. 점수와 판정, 주요 약점, 최소 수정안을 라운드마다 누적 기록하며, 검토자가 긍정 평가를 내리거나 최대 라운드에 도달하면 종료합니다. 결과는 검토 로그와 요약 문서로 남습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "researcher",
-            "developer"
+            "writer"
           ],
           "use_cases": [
             "논문 리뷰 반복",
-            "연구 결과 검증",
-            "제출 전 점검",
-            "검토 기록 관리"
+            "연구 원고 개선",
+            "실험 결과 검토"
           ]
         },
-        "use_when": "논문이나 실험 결과를 제출 전에 여러 차례 외부 모델의 엄격한 검토로 점검하고 고쳐야 할 때"
+        "use_when": "연구 결과와 원고를 제출 전에 여러 차례 자동으로 비판받고 보완하고 싶을 때"
       }
     },
     "warpdotdev/common-skills:.agents/skills/create-pr/SKILL.md": {
@@ -39914,7 +40001,7 @@
     "yonatangross/orchestkit:src/skills/api-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b72e1fff5748fe0a4a89d916669322f83ef686da",
+      "skill_md_hash": "22a365210ea138bd7212454589163cfe0393df46",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -39924,7 +40011,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "REST와 GraphQL API의 리소스 구조, 버전 관리와 폐기 정책, RFC 9457 형식의 오류 응답, OpenAPI 명세를 설계할 때 참고하는 계약 중심 가이드입니다. 엔드포인트의 URL과 응답 형태, 오류 형식을 정리해 주며 실제 서버 구현 코드는 다루지 않습니다. 메시징 연동과 실시간 스트리밍 규칙도 함께 제공합니다.",
+        "summary_ko": "REST와 GraphQL API의 리소스 구조, 버전 관리와 폐기 절차, RFC 9457 형식의 오류 응답, OpenAPI 명세를 설계하는 기준을 정리합니다. 엔드포인트 계약을 정하기 전에 URL 규칙, 버전 전략, 오류 형식을 함께 검토하도록 돕습니다. 실제 서버 구현 코드는 다루지 않고, 계약 문서 설계에 집중합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39932,13 +40019,13 @@
           ],
           "use_cases": [
             "API 설계",
-            "REST 엔드포인트 설계",
-            "OpenAPI 명세 작성",
+            "REST 엔드포인트 계약",
+            "오류 응답 형식",
             "API 버전 관리",
-            "오류 응답 설계"
+            "OpenAPI 명세"
           ]
         },
-        "use_when": "새 엔드포인트의 요청과 응답 형태, 오류 응답 형식을 문서로 먼저 정해야 할 때"
+        "use_when": "새 엔드포인트의 URL, 요청과 응답 형태, 오류 형식을 구현 전에 정해야 할 때"
       }
     },
     "yonatangross/orchestkit:src/skills/assess/SKILL.md": {
@@ -41177,11 +41264,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "4e2107e93f8c28b12bac7cd479718e863a942a25"
-    },
-    "wanshuiyin/auto-claude-code-research-in-sleep:skills/auto-review-loop/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "6c1fd859176148113c17972dc241a17147aff543"
     },
     "zubair-trabzada/geo-seo-claude:skills/geo-citability/SKILL.md": {
       "prompt_version": "v6",

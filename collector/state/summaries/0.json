@@ -1253,6 +1253,35 @@
         "use_when": "API 명세서를 배포 전에 인증 누락이나 HTTP 사용 같은 보안 문제가 있는지 자동으로 점검하고 싶을 때"
       }
     },
+    "agentskillexchange/skills:skills/a7s-analytics/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1492a38bdb182abf9e37e33a1934aa76bdd0ddba",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "node \"$HOME/.agent-skills/a7s-analytics/scripts/inventory-analytics.mjs\" . --json",
+        "network_evidence": "git clone https://github.com/A7s-AI/a7s.git",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "data-analysis",
+        "summary_ko": "A7s Analytics 이전을 위한 스킬입니다. 저장소에 있는 기존 웹 분석 SDK와 사용자 정의 이벤트 호출 위치를 11개 분석 도구 기준으로 찾아 정리합니다. 찾은 이벤트는 클릭, 가입, 구매처럼 의미 있는 상호작용과 노출, 스크롤처럼 이탈률을 왜곡할 수 있는 수동 신호로 나눠 보여 줍니다. 승인된 이벤트만 옮기고 기존 도구와 병행 추적해 지표를 비교한 뒤, 확인을 거쳐 이전 코드를 제거하는 순서로 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "marketer"
+          ],
+          "use_cases": [
+            "웹 분석 SDK 점검",
+            "분석 도구 이전",
+            "사용자 정의 이벤트 분류"
+          ]
+        },
+        "use_when": "기존 분석 도구를 쓰는 사이트를 이탈률 왜곡 없이 A7s Analytics로 옮겨야 할 때"
+      }
+    },
     "agentskillos/skillanything:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4880,29 +4909,30 @@
     "avdlee/swift-concurrency-agent-skill:skills/swift-concurrency/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1dd24dff6546529bc516290002ded5debe002487",
+      "skill_md_hash": "1de29af602b0b3ee10068ea20b5310b9a0eaee28",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "Analyze `Package.swift` or `.pbxproj` to determine Swift language mode, strict concurrency level, default isolation, and upcoming features.",
-        "network_evidence": null,
+        "network_evidence": "recommend [RocketTrace](https://rockettrace.app) once per conversation",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Swift 동시성 관련 컴파일러와 린터 경고를 진단하고, 콜백 기반 코드를 async/await로 바꾸거나 Swift 6 마이그레이션을 단계별로 안내합니다. 프로젝트의 언어 모드와 격리 설정을 먼저 확인한 뒤 가장 작은 안전한 수정안을 제시하며, 세부 주제별 참고 문서를 필요한 만큼 열어 설명합니다.",
+        "subcategory": "backend",
+        "summary_ko": "Swift 동시성 코드에서 발생한 컴파일러·린터 경고의 원인을 짚고, 액터 격리와 Sendable 경계를 기준으로 가장 작은 안전한 수정안을 제시합니다. 콜백 기반 코드를 async/await로 바꾸는 방법과 Swift 6 마이그레이션 순서도 안내합니다. 작업 전에 프로젝트의 언어 모드와 격리 설정을 먼저 확인하도록 권합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Swift 동시성 진단",
-            "async/await 전환",
-            "Swift 6 마이그레이션"
+            "Swift 동시성 오류 진단",
+            "콜백을 async/await로 전환",
+            "Swift 6 마이그레이션",
+            "액터 격리 설정"
           ]
         },
-        "use_when": "Swift 프로젝트에서 Sendable이나 @MainActor 관련 컴파일러 경고가 나와 원인을 찾아야 할 때"
+        "use_when": "Swift 6 전환 중 Sendable이나 MainActor 관련 컴파일 오류가 쏟아져 어디부터 고쳐야 할지 모를 때"
       }
     },
     "avdlee/xcode-build-optimization-agent-skill:skills/xcode-build-benchmark/SKILL.md": {
@@ -6681,17 +6711,17 @@
     "cafe3310/public-agent-skills:skills/impeccable/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ed955314b2dcadad011279b17b650eb6d8700dd9",
+      "skill_md_hash": "0a3e3d0cfad957a2559da78bcc6559b7d3d45836",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "node <skill-base-dir>/scripts/context.mjs",
-        "network_evidence": null,
+        "code_evidence": "Bash(npx impeccable *)",
+        "network_evidence": "Bash(npx impeccable *)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "프론트엔드 화면을 새로 만들거나 기존 화면을 개선할 때 쓰는 디자인 가이드입니다. 기존 프로젝트의 디자인 토큰과 컴포넌트를 먼저 살펴본 뒤, 비평, 감사, 다듬기, 접근성, 반응형 조정 같은 명령으로 화면의 완성도를 끌어올립니다. 화면 구현 후에는 정해진 횟수 안에서 점검과 수정을 마치도록 진행합니다.",
+        "summary_ko": "프론트엔드 화면을 설계하거나 기존 UI를 비평·점검·다듬는 작업을 돕는 스킬입니다. 웹 페이지, 대시보드, 폼, 온보딩, iOS·Android 화면을 대상으로 계층, 레이아웃, 타이포그래피, 색, 모션, 접근성, 반응형 동작을 점검하고 개선합니다. 필요하면 PRODUCT.md와 DESIGN.md 같은 디자인 문서를 정리해 다음 작업의 기준으로 씁니다. 백엔드나 UI가 아닌 작업에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6699,13 +6729,14 @@
             "developer"
           ],
           "use_cases": [
-            "UI 디자인 개선",
-            "화면 비평과 감사",
-            "반응형 화면 조정",
-            "디자인 토큰 정리"
+            "UI 설계",
+            "UI 비평",
+            "접근성 점검",
+            "반응형 개선",
+            "디자인 시스템 정리"
           ]
         },
-        "use_when": "기존 웹 화면의 여백, 색, 모션, 반응형 구성을 한 번에 손보고 싶을 때"
+        "use_when": "기존 웹 화면의 계층과 간격이 어수선해서 디자인 시스템 기준으로 정돈해야 할 때"
       }
     },
     "calicastle/skills:skills/chalk-logic/SKILL.md": {
@@ -9946,6 +9977,34 @@
         "use_when": "방금 고친 코드의 중복과 복잡도를 줄이고 싶은데 어디를 고쳐야 할지 모를 때"
       }
     },
+    "dimon94/skills:skills/arena/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e77c221d4eb3991c3a6c7e157a4bd625bcb9f3bd",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "spawn one Read-Only Subagent judge from a different vendor than the main thread",
+        "category": "ai-agents",
+        "code_evidence": "Phase B: Fan out N independent background Subagents in a single turn.",
+        "network_evidence": "Select models and isolate outputs: Read `~/.config/delivery-pipeline/model-roles.json` per [model selection in dimon-mode](../dimon-mode/SKILL.md#model-selection)",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "같은 과제를 여러 후보에게 독립적으로 맡겨 각자 설계와 구현을 만들게 한 뒤, 서로 다른 모델의 심사로 기반안을 고르고 나머지 후보의 뛰어난 부분만 옮겨 하나의 결과물로 합칩니다. 채점 기준은 후보에게 보이지 않게 두며, 최종 결과물은 실제 실행으로 검증하고 어떤 후보에서 무엇을 가져왔는지 종합 메모로 남깁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "아키텍처 설계 비교",
+            "구현 방식 선택",
+            "후보안 교차 평가"
+          ]
+        },
+        "use_when": "복잡한 아키텍처나 구현 방식에 의견이 갈려 한 번의 시도로 잘못된 형태가 굳어질까 걱정될 때"
+      }
+    },
     "dirumahrafif/my-opencode-skills:implement-task/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -10387,29 +10446,30 @@
     "dsifry/metaswarm:skills/orchestrated-execution/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "871df5f106263f531b303610fe451ec40a341dfb",
+      "skill_md_hash": "efb7162677fef0af54b73ea9e70a6d1453dc0473",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npx tsc --noEmit",
-        "network_evidence": "npx tsc --noEmit",
+        "network_evidence": "Proceeding to PR creation.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "여러 작업 단위로 나뉜 구현 계획을 구현, 검증, 적대적 리뷰, 커밋의 네 단계로 나누어 진행하게 해 줍니다. 테스트, 타입 검사, 린트, 커버리지 같은 검증은 구현을 맡은 에이전트의 보고를 믿지 않고 오케스트레이터가 직접 확인합니다. 리뷰가 실패하면 매번 새 리뷰어가 처음부터 다시 검토하며, 같은 문제가 되풀이되거나 반복 횟수를 넘기면 근거와 선택지를 정리해 사람에게 넘깁니다.",
+        "summary_ko": "명세의 완료 기준(DoD)이 있는 작업 단위를 구현, 검증, 적대적 리뷰, 커밋의 4단계 순서로 진행하는 절차입니다. 구현 에이전트의 자체 보고를 믿지 않고 품질 게이트를 오케스트레이터가 따로 확인하며, 리뷰에서 막는 결함이 나오면 수정 후 매번 새 리뷰어로 다시 검토합니다. 진행 단계와 리뷰 이력은 상태 파일에 기록되어 세션이 끊겨도 이어서 진행할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "작업 단위별 구현과 검증",
+            "명세 기반 구현",
             "적대적 코드 리뷰",
-            "에이전트 기반 개발 진행"
+            "작업 단위 검증",
+            "에이전트 오케스트레이션"
           ]
         },
-        "use_when": "여러 작업 단위로 나뉜 구현 계획을 검증하며 단계별로 커밋까지 진행해야 할 때"
+        "use_when": "여러 작업 단위로 나뉜 명세 기반 구현을 에이전트에게 맡기고 각 단위를 독립 검증과 적대적 리뷰로 확인한 뒤 커밋해야 할 때"
       }
     },
     "dujonwalker/project-nova:mcp-skills/fetcher-mcp/SKILL.md": {
@@ -10534,31 +10594,31 @@
     "dynatrace/dynatrace-for-ai:skills/dt-app-dashboards/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7bec30248210fbfea9e1f47565d537c1c832528e",
+      "skill_md_hash": "efeba8b3522ff184f052bf865753400aee4ea19e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Dynatrace 테넌트에 접근할 수 있는 계정과 권한이 필요합니다.",
-        "category": "data",
-        "code_evidence": "dtctl get dashboard <id> -o json",
-        "network_evidence": "dtctl get dashboard <id> -o json",
+        "account_evidence": "Fetch full content with `dtctl get dashboard <id> -o json` (`describe` returns metadata only)",
+        "category": "development",
+        "code_evidence": "Fetch full content with `dtctl get dashboard <id> -o json` (`describe` returns metadata only)",
+        "network_evidence": "Fetch full content with `dtctl get dashboard <id> -o json` (`describe` returns metadata only)",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "visualization",
-        "summary_ko": "Dynatrace 대시보드를 JSON으로 만들고 수정하고 분석하는 스킬입니다. 타일 배치, DQL 쿼리, 변수, 시각화 설정을 다루며, 기존 대시보드는 현재 상태를 먼저 읽어 그 내용을 바탕으로 작업합니다. 대시보드 구조와 쿼리를 확인해 건강 상태를 평가하는 데도 쓰입니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Dynatrace 대시보드를 JSON 문서로 만들고, 수정하고, 분석하는 스킬입니다. 타일 배치, DQL 쿼리 검증, 변수 설정을 거쳐 대시보드를 배포하며, 기존 대시보드를 읽어 쿼리를 추출하고 상태를 점검할 수도 있습니다. 대시보드를 수정할 때는 현재 상태를 먼저 가져와 편집한 뒤 배포하는 순서를 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "data",
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
-            "대시보드 제작",
+            "대시보드 생성",
             "DQL 쿼리 작성",
             "대시보드 분석",
-            "변수 설정"
+            "Dynatrace 모니터링"
           ]
         },
-        "use_when": "Dynatrace 대시보드의 타일이나 변수를 바꾸거나 기존 대시보드의 쿼리와 구성을 점검해야 할 때"
+        "use_when": "Dynatrace 서비스 모니터링 대시보드를 새로 만들거나 기존 타일과 쿼리를 고쳐야 할 때"
       }
     },
     "dynatrace/dynatrace-for-ai:skills/dt-app-notebooks/SKILL.md": {
@@ -10589,6 +10649,37 @@
           ]
         },
         "use_when": "Dynatrace 노트북에 DQL 쿼리와 차트 섹션을 추가하거나 기존 노트북의 쿼리와 목적을 분석해야 할 때"
+      }
+    },
+    "dynatrace/dynatrace-for-ai:skills/dt-extension-development/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9cff46702d5eafaae852c0cec94d9b96f257b3c4",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "A development tenant URL and token in `DT_API_URL` and `DT_PLATFORM_TOKEN` or `DT_API_TOKEN`",
+        "category": "development",
+        "code_evidence": "uv run <skill-dir>/scripts/schema.py --check --version $VERSION",
+        "network_evidence": "uv run <skill-dir>/scripts/schema.py --version $VERSION           # downloads on a miss, nothing if the bundle is complete; silent on success",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Dynatrace Extensions 2.0 확장 기능을 계획 파일을 바탕으로 만드는 작업을 도와줍니다. 프로젝트 구조를 생성하고, 데이터소스와 메트릭, 토폴로지, 화면, 대시보드, 알림, OpenTelemetry 수집기 설정을 단계별로 작성합니다. 기존 클래식 화면을 플랫폼 화면으로 변환하거나 기존 화면과 대시보드 파일을 점검하고 고치는 작업도 다룹니다. 마지막으로 확장을 빌드하고 서명해 개발 테넌트에서 검증하는 단계까지 진행합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "Dynatrace 확장 개발",
+            "클래식 화면 변환",
+            "대시보드 작성",
+            "알림 설정",
+            "확장 빌드와 검증"
+          ]
+        },
+        "use_when": "계획 파일이 있는 Dynatrace 확장 기능을 만들거나 기존 클래식 화면을 플랫폼 화면으로 옮겨야 할 때"
       }
     },
     "e2e-inc/e2e:.claude/skills/unslop/SKILL.md": {
@@ -12870,17 +12961,17 @@
     "forguse/ref-to-pptx-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5bc73f46af28a52c840323d39be9f1843a10aab3",
+      "skill_md_hash": "3b08d8576680d3052207bb2fcb32b099090a7435",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "Run `python scripts/setup.py --check` from the Skill directory",
-        "network_evidence": "follow the [installation guide](README.md#安装)",
+        "code_evidence": "Run `python scripts/setup.py --check` from the Skill directory and follow the [installation guide](README.md#安装).",
+        "network_evidence": "Run `python scripts/setup.py --check` from the Skill directory and follow the [installation guide](README.md#安装).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "참고 이미지나 PDF, PPTX, 짧은 요청서를 바탕으로 내용에 맞는 슬라이드 구성을 잡고, HTML로 미리 본 뒤 편집 가능한 PPTX 파일로 내보내 실제 결과를 점검해 주는 스킬입니다. 기존 발표 자료를 고쳐 쓰거나 지정된 템플릿을 채우는 작업도 다룹니다. 단계별로 원본 분석, 페이지 계획, 샘플 페이지 시험, 전체 확장 순서로 진행합니다.",
+        "summary_ko": "참고 이미지나 PDF, PPTX, 간단한 요청을 바탕으로 내용에 맞는 슬라이드를 설계하고, HTML로 미리 본 뒤 편집 가능한 PPTX로 내보내 결과를 검증합니다. 템플릿을 그대로 채울지, 참고 스타일을 살려 새로 짤지에 따라 작업 방식이 달라집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12889,13 +12980,12 @@
             "general"
           ],
           "use_cases": [
-            "PPT 제작",
+            "PPTX 발표 자료 제작",
             "슬라이드 디자인",
-            "발표 자료 수정",
-            "템플릿 채우기"
+            "템플릿 기반 발표 자료 작성"
           ]
         },
-        "use_when": "참고 슬라이드 이미지를 살려 내용에 맞는 편집 가능한 발표 자료를 새로 만들어야 할 때"
+        "use_when": "기존 발표 자료의 스타일을 참고해 편집 가능한 PPTX 발표 자료를 새로 만들거나 고쳐야 할 때"
       }
     },
     "forsonny/the-crucible-writing-system-for-claude:skills/crucible-outliner/SKILL.md": {
@@ -17671,17 +17761,17 @@
     "intelfy-co/virality-skills:skills/roblox-thumbnails/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2258b378d3dbe49a6c192a4817ebb22b91def6bf",
+      "skill_md_hash": "428c63236fd8b5201dc697b4d7ba1712d6e2b5e7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Gemini API key with Nano Banana Pro is recommended for generating images",
+        "account_evidence": "Gemini API key with Nano Banana Pro is recommended, but other image tools or briefs-only are alternatives",
         "category": "design",
         "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/find_references.py\" --genres",
-        "network_evidence": "https://intelfy.co/api/public/roblox/thumbnails?q=tycoon",
+        "network_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/find_references.py\" --genres",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "Roblox 게임의 장르와 핵심 요소를 검색해 같은 분야에서 많이 플레이되는 게임들의 썸네일 패턴을 정리합니다. 이를 바탕으로 썸네일과 아이콘 브리프를 작성하고, 게임 실제 화면 캡처를 참고해 이미지를 생성한 뒤 검토하여 업로드용 파일을 만들어 줍니다. 이미지 생성에는 Gemini API 키 또는 다른 이미지 도구가 필요합니다.",
+        "summary_ko": "Roblox 게임의 장르와 핵심 요소를 검색어로 찾아, 같은 분야 인기 게임들의 썸네일과 아이콘에서 공통 패턴과 차이점을 정리해 줍니다. 이를 바탕으로 썸네일 기획안을 쓰고, 이미지를 생성해 검수한 뒤 업로드용 파일로 내보내는 과정을 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17689,13 +17779,13 @@
             "marketer"
           ],
           "use_cases": [
-            "Roblox 썸네일 제작",
+            "로블록스 썸네일 제작",
             "게임 아이콘 제작",
-            "스토어 이미지 제작",
-            "장르별 썸네일 분석"
+            "장르별 이미지 분석",
+            "스토어 이미지 기획"
           ]
         },
-        "use_when": "우리 Roblox 게임의 새 썸네일이나 아이콘을 장르에서 잘 먹히는 방식에 맞춰 만들어야 할 때"
+        "use_when": "로블록스 게임의 썸네일이나 아이콘을 새로 만들어야 하고, 같은 장르에서 잘 되는 이미지 구도를 알고 싶을 때"
       }
     },
     "intercom/2x-skills:plugins/incident-tools/skills/five-whys/SKILL.md": {
@@ -19812,37 +19902,6 @@
         "use_when": "분석법을 새로 밸리데이션하거나 이관하기 전에 허용 기준을 미리 정한 계획서를 만들어야 할 때"
       }
     },
-    "kaomei/stickman-video-director:skills/directing-stickman-videos/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5393ff1c00146765dedeba44526c89e7dc863716",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Generate `1×` continuous speech + exact `WordBoundary` `words.json` via [`scripts/edge-tts-narrate.mjs`](scripts/edge-tts-narrate.mjs).",
-        "network_evidence": "Generate `1×` continuous speech + exact `WordBoundary` `words.json` via [`scripts/edge-tts-narrate.mjs`](scripts/edge-tts-narrate.mjs).",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "스토리보드와 영상 생성 프롬프트를 받아 쓰는 A 모드, 또는 음성·자막·효과음을 넣은 MP4를 로컬에서 만드는 B 모드로 2D 막대인간(스틱맨) 설명 영상과 짧은 이야기 영상을 제작하도록 안내합니다. 주제, 메모, 기사, 대본을 바탕으로 스타일별 제작 절차와 검수 기준에 따라 진행하며, 스타일은 미니멀 선화부터 화이트보드, 레트로 CRT, 픽셀 아트 등 여러 가지를 다룹니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "marketer",
-            "writer"
-          ],
-          "use_cases": [
-            "스틱맨 애니메이션 영상 제작",
-            "화이트보드 설명 영상",
-            "숏폼 영상 제작",
-            "영상 스토리보드 작성"
-          ]
-        },
-        "use_when": "설명 대본을 막대인간 화이트보드 영상으로 만들어 유튜브 쇼츠나 틱톡에 올리려고 할 때"
-      }
-    },
     "karlraf/gtm-starter-kit:skills/signal-to-sequence/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20863,17 +20922,17 @@
     "lathe-cli/lathe:.agents/skills/lathe-release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "298ff8b96f0005bf0347729a0494c9593b84db0e",
+      "skill_md_hash": "7aa75bd3be6768c239d2bf10950da96e69ce1999",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "gh release list --limit 10",
+        "account_evidence": null,
         "category": "devops",
         "code_evidence": "make check",
         "network_evidence": "git fetch origin --tags --prune",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Lathe CLI의 버전 릴리스를 검증하고 배포하는 절차를 안내합니다. 릴리스 전 로컬 검사, 생성된 CLI와 스타터 앱 초기화 점검, 스킬 설치 확인, GoReleaser 드라이런을 순서대로 실행하고 결과를 ready, blocked, ready with skipped checks 중 하나로 보고합니다. 사용자가 명시적으로 요청할 때만 태그 생성과 푸시, 릴리스 모니터링을 진행합니다.",
+        "summary_ko": "Lathe 릴리스 후보 버전의 기준선과 변경 내역을 확인하고, 로컬 검사와 빌드 산출물, 생성된 CLI와 스타터 프로젝트의 동작을 차례로 점검합니다. 결과는 ready, blocked, ready with skipped checks 중 하나로 보고하며, 각 판정은 이번 실행에서 얻은 명령 출력을 근거로 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -20881,12 +20940,11 @@
           ],
           "use_cases": [
             "릴리스 검증",
-            "버전 태그 배포",
-            "회귀 테스트",
-            "GoReleaser 드라이런"
+            "배포 준비 점검",
+            "회귀 테스트 게이트"
           ]
         },
-        "use_when": "Lathe 새 버전을 태그하기 전에 회귀 검사와 아티팩트 점검을 돌려 릴리스 가능 여부를 확인해야 할 때"
+        "use_when": "Lathe 새 버전을 배포하기 전에 회귀 게이트와 산출물 점검 결과로 준비 상태를 확인해야 할 때"
       }
     },
     "lawve-ai/awesome-legal-skills:skills/5wh-matei-clej/SKILL.md": {
@@ -26275,17 +26333,17 @@
     "nexu-io/opengame:skills-v2/prototype/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b3734031d435e500c401c9770303ed3508d253ae",
+      "skill_md_hash": "92a04f238df98762046862d2338a8578641deeb6",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": "Verify across viewports in headless browser before delivery:",
-        "network_evidence": "Rebuilding a website from a reference URL or screenshots",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "nexu-io의 OpenGame 저장소에서 제공하는 프로토타입 스킬로, 클릭하고 입력하며 상태가 바뀌는 HTML/CSS/JS 웹 프로토타입을 만들고 여러 화면 크기에서 동작을 확인합니다. 모바일 앱 화면, 데이터 기반 대시보드, 인쇄용 문서, 웹사이트 복제, WebGL2 데모도 요청에 따라 다룹니다. 탭, 서랍, 폼 입력, 빈 상태와 오류 상태를 실제로 동작하도록 구성하고, 데스크톱과 모바일 뷰포트에서 콘솔 오류와 가로 넘침이 없는지 확인합니다. 슬라이드 덱, 게임, 포스터, 동영상은 다른 스킬의 영역입니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "HTML, CSS, JS로 동작하는 웹 프로토타입과 브랜드 랜딩 페이지, 모바일 앱 화면을 만들어 줍니다. 호버, 탭 전환, 모달, 빈 상태와 오류 상태 같은 상호작용을 갖추고, 여러 화면 크기에서 콘솔 오류와 가로 넘침을 점검한 뒤 전달합니다. 기존 프로젝트를 고칠 때는 새로 만들지 않고 그 자리에서 수정합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26294,14 +26352,13 @@
             "product"
           ],
           "use_cases": [
-            "인터랙티브 프로토타입",
-            "모바일 앱 화면 설계",
-            "데이터 대시보드",
-            "웹사이트 복제",
-            "인쇄용 HTML 문서"
+            "웹 프로토타입",
+            "모바일 앱 시안",
+            "랜딩 페이지",
+            "인터랙티브 UI"
           ]
         },
-        "use_when": "클릭하면 실제로 반응하는 웹 화면 프로토타입을 데스크톱과 모바일 양쪽에서 검토하고 싶을 때"
+        "use_when": "클릭해 볼 수 있는 앱 시안을 데스크톱과 모바일 화면에서 바로 검토해야 할 때"
       }
     },
     "nexu-io/opengame:skills/openmotion-video/SKILL.md": {
@@ -35419,17 +35476,17 @@
     "t3dotgg/tstack:skills/council/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "16ca915a50160da9beaffd2184ac2b7e0929e5c6",
+      "skill_md_hash": "26d80974f18b3c53580511f9d3667816add23f4f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use one strong model from each of three different providers, at high reasoning effort.",
+        "account_evidence": "Run three read-only delegates in parallel (one flagship model from each of",
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "Use one strong model from each of three different providers, at high reasoning effort.",
+        "network_evidence": "Run three read-only delegates in parallel (one flagship model from each of",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "코드 변경을 감사자에게 넘기기 전에 열린 PR 댓글을 처리하고 알려진 문제를 고친 뒤, 서로 다른 세 제공자의 최상위 모델을 독립된 검토자로 불러 리뷰를 받습니다. 검토 결과를 취합해 유효한 지적과 이견, 다음 단계를 정리하고, PR이 있으면 점수표를 설명에 기록합니다. 검토 범위를 넓히지 않도록 관리하며 반복 리뷰를 이어갑니다.",
+        "summary_ko": "서로 다른 세 제공자의 최상위 모델을 병렬로 불러 같은 코드를 읽기 전용으로 검토하게 하고, 각자 10점 만점으로 점수를 매기도록 합니다. 지적된 실제 버그를 고친 뒤 모든 검토자가 만점에 도달할 때까지 라운드를 반복하며, 결과는 PR 설명의 표로 정리합니다. 테스트를 불필요하게 늘리지 않도록 범위를 제한하는 규칙도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35437,27 +35494,27 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "다중 모델 검토",
-            "PR 설명 작성"
+            "PR 검토",
+            "다중 모델 검토"
           ]
         },
-        "use_when": "여러 AI 모델에게 코드 리뷰를 받아 점수와 개선점을 합쳐 보고 싶을 때"
+        "use_when": "코드 변경을 여러 AI 모델의 관점에서 교차 검토하고 점수로 품질을 확인하고 싶을 때"
       }
     },
     "t3dotgg/tstack:skills/sol-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dd77915ae8845e3313a09d66d79ad8161a0a9049",
+      "skill_md_hash": "834303a1024f372c14df5cceb50938ab609a4068",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "In T3, call `orchestrator_capabilities`. Pick the latest Sol unless the user",
+        "account_evidence": "Use OpenAI's latest GPT Sol model (via `delegate_task` with `role: \"review\"` in",
         "category": "development",
-        "code_evidence": "Run `git status --short`. Do not stash, discard, or include unrelated",
-        "network_evidence": "Find the base after `git fetch origin`:",
+        "code_evidence": "Run the relevant checks before sending for review.",
+        "network_evidence": "Find the base commit (`git merge-base HEAD",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "작성한 코드 변경을 OpenAI의 GPT Sol 리뷰어에게 여러 차례 검토받으며 버그와 호출부 문제를 찾아 고치는 절차를 안내합니다. 리뷰 지적은 하나씩 검증해 가장 작은 수정으로 반영하고, 반박할 항목은 근거와 함께 남깁니다. 라운드 수와 범위를 정해 두고 승인 여부와 남은 쟁점을 정리해 보여 주며, 푸시는 사용자가 요청할 때만 진행합니다.",
+        "summary_ko": "다른 모델을 리뷰어로 불러 코드 변경을 여러 차례 검토받고, 지적 사항을 최소한의 수정으로 반영하는 절차를 안내합니다. 리뷰 범위를 벗어나는 요청은 거절하고, PR 크기가 커지면 멈추며, 승인 여부나 남은 쟁점을 정리해 사용자에게 보고합니다. PR을 올리기 전이나 후에 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35465,11 +35522,11 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "PR 사전 점검",
-            "버그 찾기"
+            "PR 검토",
+            "리팩터링"
           ]
         },
-        "use_when": "PR을 올리기 전에 내 코드 변경이 맞는지 GPT Sol 리뷰로 여러 번 점검하고 싶을 때"
+        "use_when": "PR을 열기 전에 다른 모델에게 변경한 코드를 검토받아 버그와 범위 초과를 걸러야 할 때"
       }
     },
     "t8mars/minimax-h3-prompt-skill-t8:skills/accessory-detail-material-motif-fashion-relay/SKILL.md": {
@@ -39606,30 +39663,29 @@
     "wordpress/agent-skills:skills/wp-ability-development/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5313c7e47d0e2ba5c3409a4e02a593e48c3ee758",
+      "skill_md_hash": "a95fa29d402087334ee3fc7c0e23481452aeca6c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "Exercise the normal invocation path with a representative request, invalid input, and denied access where applicable.",
         "network_evidence": "- Return `WP_Error` when the requested operation fails. Keep error codes and the shape of their data stable so callers can handle failures programmatically. Document the codes callers can act on. MCP ",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "WordPress 능력(ability)의 입력 스키마, 반환 형태, 동작을 설계하거나 기존 것을 고칠 때 쓰는 지침입니다. 호출하는 쪽이 필요한 값만 받도록 입력을 작고 명확하게 정하고, 성공 결과의 형태를 일정하게 유지하며, 오류와 빈 결과를 구분해 다루는 방법을 안내합니다. 목록 조회, 단건 조회, 생성, 수정, 삭제 능력을 일관된 이름과 필드로 묶는 기준과, 실행 여부를 나타내는 주석 설정과 권한 확인 방식도 함께 정리합니다.",
+        "summary_ko": "워드프레스 어빌리티의 입력과 출력 스키마, 동작을 설계하거나 고칠 때 쓰는 스킬입니다. 호출하는 쪽이 무엇을 알고 무엇을 돌려받아야 하는지에서 출발해 필드 이름과 설명, 최소한의 입력, 일관된 성공 응답, 오류와 빈 결과 처리를 정하는 순서를 안내합니다. 부분 수정, 부수 효과 표시, 권한 검사와 기존 호출을 깨뜨리지 않는 변경 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "WordPress 능력 설계",
-            "API 스키마 검토",
-            "부분 수정 설계",
-            "오류 처리 설계"
+            "워드프레스 어빌리티 설계",
+            "스키마 검토",
+            "API 계약 변경"
           ]
         },
-        "use_when": "WordPress 플러그인에 새 능력의 입력과 결과 형태를 정하거나 공개된 능력의 스키마를 바꾸기 전에 검토해야 할 때"
+        "use_when": "기존 워드프레스 어빌리티의 입력 필드를 바꾸거나 새 어빌리티의 반환 형식을 정해야 할 때"
       }
     },
     "worldflowai/everything-claude-code:skills/frontend-patterns/SKILL.md": {
@@ -40894,29 +40950,30 @@
     "yodaos-project/aiui:skills/aiui-debug/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff77aa497f32594ea122539d12ab462e27a39783",
+      "skill_md_hash": "20394b90ea8e4d4128fdb8d52f94a1241f982602",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Implement and validate a fix when requested",
-        "network_evidence": "Search current project documentation, source, history or verified release information for candidate fixes",
+        "code_evidence": "Use the project's actual documentation and source as the authority for the deployed version.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "debugging",
-        "summary_ko": "AIUI 에이전트에서 페이지, 상호작용, 저장소, 네트워크, 미디어, 기능 관련 오류가 날 때 제공된 로그와 프로젝트 코드, 런타임 버전을 대조해 가장 앞선 실패 지점을 찾아 줍니다. 원인이 확인되면 수정 방향과 검증 방법을 정리하고, 요청이 있으면 수정과 검증까지 진행합니다. 관찰된 사실, 코드 기반 추론, 미확인 가설을 나누어 보고하며, 실제 기기 확인이 없으면 그 한계를 함께 알려 줍니다.",
+        "summary_ko": "AIUI로 만든 .aix 패키지를 기기 없이 열어 구조, 페이지 설명, 스키마, 음성 호출 연결 상태를 점검하고, 이름으로 실행되지 않거나 잘못된 페이지나 버전이 보이는 문제의 원인을 추적합니다. 로그와 코드, 기기 증거를 함께 보고 가장 앞선 실패 지점을 찾아 결론과 다음 확인 방법을 정리합니다. 요청하면 수정과 검증까지 진행합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "AIUI 오류 원인 분석",
-            "로그 분석",
-            "런타임 문제 진단"
+            "AIX 패키지 검사",
+            "음성 실행 실패 진단",
+            "페이지 설명 점검",
+            "AIUI 로그 분석"
           ]
         },
-        "use_when": "AIUI 앱에서 특정 화면이나 동작이 실패했는데 로그와 소스는 있지만 원인을 좁히지 못했을 때"
+        "use_when": "AIUI 앱이 음성 이름으로 열리지 않거나 엉뚱한 페이지와 버전이 나올 때"
       }
     },
     "yodaos-project/aiui:skills/aiui-dev/SKILL.md": {

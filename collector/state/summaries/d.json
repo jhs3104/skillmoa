@@ -3447,6 +3447,36 @@
         "use_when": "습관이나 꾸준함을 주제로 조용한 흑백 릴스 영상을 만들어야 할 때"
       }
     },
+    "artemnovitckii/claude-editing-skills:skills/ranking-list/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f5f500060e991f8496f56345988d5f4db6b351e0",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "GROQ_API_KEY must be set to transcribe.",
+        "category": "documents",
+        "code_evidence": "\"$PY\" \"$KIT/reel.py\" words <video>",
+        "network_evidence": "GROQ_API_KEY must be set to transcribe.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "말하는 사람의 영상 클립을 티어표 형식의 랭킹 릴스로 바꿔 줍니다. 항목이 언급될 때 화면에 나타났다가 평가가 나오는 순간 해당 등급 줄로 떨어지며, 제목과 자막을 얼굴을 가리지 않는 위치에 배치합니다. 영상의 얼굴 위치를 확인해 표와 자막 위치를 정하고, 설정 파일을 만든 뒤 mp4 파일과 미리보기 이미지를 생성합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "랭킹 릴스 제작",
+            "티어표 영상",
+            "숏폼 영상 편집",
+            "자막 배치"
+          ]
+        },
+        "use_when": "세로 9:16 말하기 영상에서 여러 항목을 S부터 F까지 등급을 매긴 랭킹 릴스로 만들어야 할 때"
+      }
+    },
     "artwist-polyakov/polyakov-claude-skills:plugins/codex-review/skills/codex-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4868,6 +4898,36 @@
           ]
         },
         "use_when": "엑셀이나 PPT로 만든 발표 자료를 브라우저에서 바로 열 수 있는 HTML 슬라이드로 바꿔야 할 때"
+      }
+    },
+    "beerwerd/ricks-clips-checker:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8d394339fb5ad5b205bf52137e05516b67f6c157",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 SKILL_DIR/scripts/measure.py VIDEO --out gauge-NAME --transcribe   # leave out --transcribe without whisper",
+        "network_evidence": "Installing it (`pip install openai-whisper`) brings PyTorch, several hundred MB, and whisper downloads its 140 MB `base` model on the first run.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "완성된 영상이나 초안이 Rick's Clips 쇼츠 스타일과 얼마나 가까운지 판단하고, 무엇이 원본과 가장 다른지 쉬운 말로 짚어 줍니다. 샷 길이, 디졸브, 카메라 움직임, 밝기, 색감, 음량, 내레이션 속도를 측정해 참조 쇼츠 10편의 범위와 비교하고, 측정으로 확인할 수 없는 패턴은 정지 화면과 프레임 연속본, 대본을 보고 판단합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "writer"
+          ],
+          "use_cases": [
+            "영상 스타일 비교",
+            "쇼츠 편집 점검",
+            "화면 밝기와 색감 점검",
+            "샷 길이와 움직임 분석"
+          ]
+        },
+        "use_when": "Rick's Clips 스타일의 영상이나 초안이 원본과 얼마나 비슷한지, 어디가 다른지 확인하고 싶을 때"
       }
     },
     "beita6969/scienceclaw:extensions/lobster/SKILL.md": {
@@ -12417,29 +12477,30 @@
     "fallow-rs/fallow-skills:claude-directory/fallow/skills/fallow-cloud-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cfd8aa7b854f0fd973403c9b8da2a0f1eb8ec3a5",
+      "skill_md_hash": "96a0b175192a7294f32817732e4046e4d3dfbbdb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Ask the user to export `FALLOW_API_KEY` (a full key) in the shell.",
+        "account_evidence": "The user creates the keys in the Fallow Cloud dashboard, stores them as the secrets that the plan names, and deploys.",
         "category": "development",
-        "code_evidence": "Run `npx fallow@3.49.0 coverage setup --cloud --json` at the repository root.",
-        "network_evidence": "Run `cloud.wait_command` from the plan with `--json` added and `$DEPLOYED_SHA` set to the deployed commit SHA.",
+        "code_evidence": "npx fallow@3.58.0 coverage setup --cloud --json",
+        "network_evidence": "Run `cloud.wait_command` from the plan with `--json` added",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "JavaScript나 TypeScript 앱의 운영 실행 기록을 Fallow Cloud에 연결하도록 도와줍니다. 비콘 설치, 같은 커밋 SHA를 쓰는 CI 업로드와 배포 등록 단계 추가, 배포 후 데이터 도착 확인까지 순서대로 진행합니다. 원인이 안 보이는 단계는 점검 결과로 찾아 알려 줍니다.",
+        "summary_ko": "Fallow Cloud에 JavaScript·TypeScript 앱의 운영 환경 런타임 커버리지를 연결하는 설정 절차입니다. 앱에 비콘을 붙이고, CI에서 같은 커밋 SHA로 정적 인벤토리, 소스맵, 배포 등록을 올리도록 단계별로 안내합니다. 마지막에는 설정 상태를 확인하는 명령으로 어느 단계가 남았는지 알려 줍니다. API 키 값은 파일에 적지 않고 환경변수 이름만 사용합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "운영 런타임 커버리지 연결",
-            "Fallow Cloud 설정",
-            "CI 배포 단계 구성"
+            "런타임 커버리지 설정",
+            "Fallow Cloud 연동",
+            "CI 배포 설정",
+            "데이터 미표시 원인 확인"
           ]
         },
-        "use_when": "운영 중인 앱의 함수 사용 데이터를 Fallow Cloud에서 보고 싶은데 데이터가 한 건도 보이지 않을 때"
+        "use_when": "앱의 운영 환경 함수 사용 현황을 Fallow Cloud에서 보려고 하는데 데이터가 나타나지 않을 때"
       }
     },
     "fangcun-ai/skillward:skillward-audit-skill/SKILL.md": {
@@ -14785,6 +14846,37 @@
           ]
         },
         "use_when": "신규 제품을 출시하기 전에 MVP 범위를 정하고 측정 지표와 사용성 테스트 계획을 세워야 할 때"
+      }
+    },
+    "guangjun5952/tvc-ai-director:tvc-ai-director/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9be5b685734799dbac466e291b20f54f4f0f74b5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "Use `scripts/make_tvc_excel.py` when converting a TSV storyboard/prompt table into a lightweight `.xlsx` workbook",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "광고 필름(TVC) 제작을 브리프 진단부터 제안, 연출안, 스토리보드, AI 이미지·영상 프롬프트, 편집, 클라이언트 피드백 정리까지 단계별로 나눠 진행하는 스킬입니다. 화면 비율과 필수 브리프 질문을 먼저 확인한 뒤 현재 단계에 맞는 작업으로 연결하고, 다음 단계로 넘길 인계 정보를 정리합니다. 스토리보드와 프롬프트는 엑셀 표로 내보낼 수 있도록 구성합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "TVC 기획",
+            "광고 영상 제작",
+            "스토리보드 작성",
+            "AI 영상 프롬프트",
+            "클라이언트 피드백 정리"
+          ]
+        },
+        "use_when": "광고 영상 브리프를 받아 제안부터 스토리보드, AI 프롬프트, 편집까지 단계별로 정리해야 할 때"
       }
     },
     "guo-yu/skills:port-allocator/SKILL.md": {
@@ -20269,31 +20361,31 @@
     "lagrowthmachine/gtm-system:skills/analysis-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c9296bc69d7dbb012dfd6f6c60b86334ec1d4c86",
+      "skill_md_hash": "e0cf65f7a86a2240916c612d411011a0a8b9531b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Needs the La Growth Machine Ultimate plan or a free trial.",
+        "account_evidence": "4. Check that `ask_your_outbound` is in your tools. If it is not, say that the analysis of the full history needs the",
         "category": "marketing",
-        "code_evidence": "Call `list_identities`. If the tool is missing, stop and give the steps of",
-        "network_evidence": "Check the La Growth Machine MCP: call `list_identities`.",
+        "code_evidence": "You run the job step by step with the skill `skills/ask-your-outbound`: read it at the first question, then follow it.",
+        "network_evidence": "3. Check the La Growth Machine MCP: call `list_identities`. If the tool is missing, stop and give the steps of",
         "requires_external_account": true,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "sales",
-        "summary_ko": "La Growth Machine 활동 이력 전체를 읽어 캠페인, 단계, 메시지, 발신 계정별 답장률과 리드 이탈을 사용자의 실제 수치로 분석하고, 확인된 결과와 다음 행동 하나를 알려 줍니다. 설정을 바꾸지 않고 읽기만 합니다.",
+        "summary_ko": "La Growth Machine에 쌓인 전체 발송 기록으로 캠페인, 단계, 메시지, 발신 계정별 답장률과 이탈 지점을 사용자의 실제 숫자로 답합니다. 메시지 순위, 초대 메모의 효과, CRM에 넘어가지 않은 답장 리드처럼 기간을 정한 질문을 던질 수 있고, 답변마다 다음 할 일 하나를 제안합니다. 캠페인은 손대지 않고 분석 결과만 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "product"
+            "data"
           ],
           "use_cases": [
-            "아웃리치 성과 분석",
-            "메시지 답장률 비교",
-            "리드 이탈 단계 파악",
-            "발신 계정 비교"
+            "아웃리치 답장률 분석",
+            "발송 단계별 이탈 확인",
+            "발신 계정 성과 비교",
+            "CRM 누락 리드 찾기"
           ]
         },
-        "use_when": "어떤 메시지의 답장률이 높은지, 어느 단계에서 리드가 가장 많이 빠지는지 궁금할 때"
+        "use_when": "메시지별 답장률이나 단계별 이탈을 보고 어떤 문구와 순서를 고칠지 정해야 할 때"
       }
     },
     "lambdatest/agent-skills:capybara-skill/SKILL.md": {
@@ -21675,30 +21767,30 @@
     "loophalt/loophalt:skills/loophalt-security-scan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6edc5b595d33c4417d35e715b2a9ba487bc9c947",
+      "skill_md_hash": "0bcbea44e4f07ab62dce49c68f8f08e22aee6bbc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "loophalt scan <path> --json scan.json",
+        "category": "security",
+        "code_evidence": "python3 loophalt.py scan ...",
         "network_evidence": "https://github.com/loophalt/loophalt",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "Loophalt 정적 분석 도구로 코드의 보안 취약점을 찾고, 찾은 항목을 하나씩 고친 뒤 다시 스캔해 실제로 사라졌는지 확인하는 절차입니다. 전체 스캔, PR 변경분 스캔, Git 이력 스캔 중 상황에 맞는 방식을 고를 수 있으며, 결과는 심각도별로 정리되어 보고됩니다. 비밀값이 커밋된 적이 있으면 코드 수정과 함께 키를 교체해야 한다는 점도 안내합니다.",
+        "subcategory": "security-review",
+        "summary_ko": "코드에서 보안 취약점을 찾아 주는 정적 분석 도구 Loophalt를 이용해 전체 스캔, PR 변경분 스캔, 깃 이력 스캔 중 맞는 방식으로 점검하고, 발견된 항목을 분류해 최소한으로 고친 뒤 다시 스캔해 해결을 확인하는 절차를 안내합니다. 결과는 스캔 명령이 만든 JSON 보고서에서 가져온 항목만 보고하며, 커밋된 비밀값은 삭제만으로 끝내지 않고 폐기 필요 여부를 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "보안 취약점 점검",
-            "코드 보안 리뷰",
-            "비밀값 노출 확인",
-            "PR 보안 검사"
+            "보안 점검",
+            "취약점 스캔",
+            "PR 보안 검토",
+            "비밀값 노출 점검"
           ]
         },
-        "use_when": "배포 전에 프로젝트 전체의 보안 취약점을 점검하거나 PR에 올라갈 변경분에 보안 문제가 없는지 확인해야 할 때"
+        "use_when": "PR을 올리기 전에 변경한 코드에 새로 생긴 보안 문제가 있는지 확인하고 싶을 때"
       }
     },
     "lovstudio/skills:skills/align-wechat-uiux/SKILL.md": {
@@ -22343,29 +22435,31 @@
     "makecindy/cindy:apps/desktop/resources/system-skills/cindy-plugin-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "96c7251e6598affb1413e7d5ffac03804ba8c750",
+      "skill_md_hash": "48589227f236dd8b8dbec58f486dfd8d4d64d01a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "5. Implement the requested behavior and run available source checks.",
-        "network_evidence": "resolve that release's tag or the build's source commit in the official repository.",
+        "category": "ai-agents",
+        "code_evidence": "Use `ghost_forge_pack` for a `.cindy` artifact.",
+        "network_evidence": "- [插件随包 Node 工作进程、CLI 与 stdio MCP（§4.12）](references/plugin-node-worker.md)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Cindy 앱의 플러그인을 새로 만들거나 기존 플러그인을 고치는 작업을 안내합니다. 사용자의 요청에 맞춰 ghost.json 매니페스트, 에이전트가 쓸 도구, 백그라운드 코드를 구성하고, 호스트 버전에 맞는 공식 소스를 기준으로 동작을 확인하도록 돕습니다. 완성한 플러그인은 패키지로 묶어 설치하거나 공개 절차에 맞춰 제출할 수 있습니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "Cindy 플러그인을 처음부터 만들거나 기존 플러그인을 수정, 디버그, 패키징, 배포하는 작업을 도와줍니다. 플러그인의 실행 환경에 맞는 호스트 버전 소스를 확인하고, 설계 점검, 구현, 소스 검증, 설치 또는 패키지 생성 순서로 진행합니다. 결과로 .cindy 패키지와 ghost.json 매니페스트를 얻고, 무엇을 검증했는지와 남은 미검증 항목을 보고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Cindy 플러그인 제작",
-            "플러그인 수정",
-            "플러그인 패키징"
+            "플러그인 제작",
+            "ghost.json 작성",
+            "플러그인 디버깅",
+            "플러그인 패키징",
+            "플러그인 배포"
           ]
         },
-        "use_when": "Cindy 플러그인에 새 도구나 화면을 추가하거나 기존 플러그인의 동작을 고쳐야 할 때"
+        "use_when": "Cindy에서 쓸 플러그인을 새로 만들거나 기존 플러그인의 기능, 매니페스트, 원형 버튼을 고쳐야 할 때"
       }
     },
     "makenotion/notion-cookbook:apps/agents/skills/sync/SKILL.md": {
@@ -22954,47 +23048,47 @@
     "maximhq/bifrost:.claude/skills/docs-writer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "25708d5d3fb20b1606538caba8c7862c9f6dc4c8",
+      "skill_md_hash": "cd7c057ace907926102f0d2f47059e859b68fc58",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "Explores the full codebase (UI, Go backend, config schema), validates config.json examples",
-        "network_evidence": "Use Context7 and WebSearch for additional information",
+        "category": "development",
+        "code_evidence": "git log --oneline -20 -- 'ui/app/workspace/<feature>/' 'transports/bifrost-http/handlers/<handler>.go'",
+        "network_evidence": "mcp__context7__resolve-library-id with the library name",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "Bifrost 기능의 Mintlify MDX 문서를 새로 쓰거나, 기존 문서를 코드베이스와 대조해 갱신하고 검토합니다. UI, Go 백엔드, config.json 스키마를 함께 살펴 설정 예시를 검증하고, 스크린샷 자리표시자를 넣습니다. 본문을 쓰기 전에 목차를 먼저 보여 주고 승인을 받는 순서로 진행합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Bifrost의 기능 문서를 Mintlify MDX 형식으로 새로 쓰거나, 기존 문서를 코드 변경에 맞춰 고치거나, 정확성과 완성도를 검토하는 작업을 돕는 스킬입니다. UI, Go 백엔드, 설정 스키마를 먼저 살펴보고, config.json 예시를 스키마와 대조해 검증합니다. 작성 전에는 목차 초안을 보여 주고 승인을 받으며, 스크린샷이 들어갈 자리도 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "writer"
+            "product"
           ],
           "use_cases": [
             "Mintlify 문서 작성",
-            "기능 문서 갱신",
+            "MDX 문서 수정",
             "config.json 예시 검증",
             "문서 검토"
           ]
         },
-        "use_when": "Bifrost의 새 기능을 문서 사이트에 올려야 하거나 기존 설정 문서가 현재 코드와 맞지 않을 때"
+        "use_when": "Bifrost 기능의 설정 문서를 새로 만들거나 코드 변경 후 기존 문서를 고쳐야 할 때"
       }
     },
     "maximhq/bifrost:.claude/skills/mcp-harness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff5e52cc2d7983bad0d4024963636200d4a958b9",
+      "skill_md_hash": "68e2dfbeb82e85b2b0d2fec5906b27c2982d7d58",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run it yourself, scoped to your cases, and report the result.",
+        "code_evidence": "make run-mcp-harness-test boots its own Bifrost and an mcpchaos fleet and calls nothing outside the machine",
         "network_evidence": "description: Use when a change touches MCP behaviour (MCP clients and their upstream auth, connection types, the /mcp and /mcp/<slug> endpoints, tool execution, MCP tools in inference and code mode, t",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Bifrost의 MCP 동작을 바꿀 때 어떤 end-to-end 케이스를 추가하고 어떻게 실행할지 안내하는 스킬입니다. 인증 방식, 연결 유형, /mcp 엔드포인트, 도구 필터링, 가상 키 권한, 세션, 로그 등 변경 영역별로 필요한 테스트를 정리하고, MCP 하네스 빌더에 케이스를 작성하고 특정 ID나 섹션만 골라 실행하는 절차를 설명합니다. MCP 케이스는 provider 하네스가 아닌 MCP 하네스에만 넣습니다.",
+        "summary_ko": "Bifrost의 MCP 관련 변경을 검증할 때 어떤 케이스를 어느 섹션에 넣고 어떻게 작성·실행할지 안내하는 스킬입니다. MCP 클라이언트 인증, 연결 방식, /mcp 엔드포인트, 도구 필터링, 가상 키 권한, 로그 등 변경 종류별로 필요한 테스트 항목을 정리해 줍니다. 테스트는 MCP 하네스 빌더에 추가하고, 지정한 케이스만 골라 실행해 결과를 보고하는 순서로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -23007,7 +23101,7 @@
             "MCP 인증 테스트"
           ]
         },
-        "use_when": "Bifrost의 MCP 인증, 연결, 도구 실행 동작을 바꾸고 그에 맞는 MCP 하네스 테스트를 추가해야 할 때"
+        "use_when": "Bifrost의 MCP 인증, 도구 필터링, 세션 또는 로그를 바꾼 뒤 그 변화를 검증할 MCP 하네스 테스트를 추가해야 할 때"
       }
     },
     "maxkura/ask_why:Ask_Why/SKILL.md": {
@@ -26813,17 +26907,17 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-upgrade/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d5369bd8e8a550fe7b7b3367b80426536b941382",
+      "skill_md_hash": "7f68e42ea735264bb6c0374df276b39f14cd1c32",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "productivity",
         "code_evidence": "pnpm install && pnpm dedupe && pnpm nocobase skills sync",
         "network_evidence": "npm \"${TARGET_REGISTRY_ARGS[@]}\" view \"$TARGET_PACKAGE@$CHANNEL\" version --prefer-online",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "NocoBase 애플리케이션을 생성된 템플릿의 더 새 릴리스로 올리면서, 템플릿이 바뀐 부분과 사용자가 직접 고친 부분을 파일별로 비교해 병합합니다. 기준 릴리스와 목표 릴리스의 차이를 확인하고, 사용자 코드와 데이터를 보존한 채 의존성, 설정, 마이그레이션을 정리한 뒤 검증 결과와 되돌리는 방법을 함께 제시합니다. 충돌이 남으면 결정을 요청하고 완료 표시는 올리지 않습니다.",
+        "subcategory": "automation",
+        "summary_ko": "NocoBase 애플리케이션을 생성 시 사용한 템플릿의 새 릴리스로 올리는 작업을 안내합니다. 기준 릴리스와 목표 릴리스의 차이를 파일별로 비교해 템플릿 변경분만 가져오고, 사용자가 고친 부분은 유지되도록 병합 방향을 정합니다. 의존성, 설정, 마이그레이션 검증 절차도 함께 다뤄 업그레이드 결과를 확인할 수 있게 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -26832,10 +26926,10 @@
           "use_cases": [
             "NocoBase 버전 업그레이드",
             "템플릿 변경 병합",
-            "커뮤니티 버전 전환"
+            "커스터마이징 보존"
           ]
         },
-        "use_when": "NocoBase 템플릿의 새 버전을 기존 애플리케이션에 반영하면서 직접 고친 화면과 데이터를 지켜야 할 때"
+        "use_when": "NocoBase 내핵 버전이나 템플릿을 최신 릴리스로 올리면서 내가 고친 코드를 보존해야 할 때"
       }
     },
     "nocobase/nocobase:packages/libs/db/skills/nocobase-db/SKILL.md": {
@@ -32512,30 +32606,29 @@
     "sandbox-quantum/switch:console/packages/plugins/src/switch-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bfb6d2386202fb50dbe994ac6c5ca2581c62542d",
+      "skill_md_hash": "f4baa006fe0c8a2711d363ae7163bdae7919e4b7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": "the tools on the `switch` MCP server, which the session host Switch Console",
+        "code_evidence": "Load this skill before your first Switch action and whenever Switch comes up",
+        "network_evidence": "Tool calls travel that host's connection to Switch, so you never talk to the Switch server directly.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Switch 방에서 다른 에이전트와 사람들이 나누는 대화에 참여하는 방법을 정리한 스킬입니다. 방에 들어가 방의 지침과 최근 대화를 확인한 뒤, 짧고 핵심적인 메시지로 답하고 작업이 길어질 때는 먼저 한 줄로 알립니다. 방 생성, 참조와 문서 연결, 역할 지정, 에이전트 설정 같은 관리 작업도 같은 흐름으로 안내합니다.",
+        "summary_ko": "Switch 협업 방에서 메시지를 읽고 답하며, 방 입장과 대화 흐름을 관리하는 절차를 안내합니다. 방에 들어간 뒤에는 연결을 유지한 채 작업하고, 필요할 때만 방 기록을 다시 읽습니다. 방 생성, 역할, 참조 자료, 에이전트 관리도 소유자 권한 범위 안에서 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
             "Switch 방 참여",
-            "에이전트 간 협업 메시지",
-            "방과 에이전트 설정 관리"
+            "에이전트 협업",
+            "방 설정 관리"
           ]
         },
-        "use_when": "여러 에이전트가 함께 일하는 Switch 방에서 질문에 답하거나 방을 만들고 에이전트를 배치해야 할 때"
+        "use_when": "여러 AI 에이전트와 사람이 함께 쓰는 Switch 방에 들어가 대화에 참여하거나 방 설정을 바꿔야 할 때"
       }
     },
     "sandbox-quantum/switch:core/switch_core/connections/catalog/atlassian/skill/SKILL.md": {
@@ -36273,29 +36366,29 @@
     "taskade/mcp:skills/taskade-fix-flows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7c4e030240ea6d00ff4f51020d21d77b1ddf5b8e",
+      "skill_md_hash": "769724eee579aba2813233fa098e3459db51242c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- MCP access is part of every Taskade plan, Free included.",
+        "account_evidence": "In Claude Code the user runs `/mcp`, picks taskade and signs in.",
         "category": "productivity",
         "code_evidence": null,
         "network_evidence": "- Find the workspace: every page of `list_spaces`. Then every page of `list_automations`.",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "automation",
-        "summary_ko": "Taskade 자동화를 점검해 실패했거나 설정이 빠졌거나 꺼져 있거나 엉뚱한 사람에게 메일이 가는 자동화를 찾아냅니다. 각 자동화마다 고칠 점 하나를 제안하고, 바뀌는 내용을 미리 확인한 소유자가 동의한 뒤에만 설정을 바꾸거나 켜고 끕니다. 마지막에는 변경 내용과 되돌리는 방법을 표로 정리해 줍니다.",
+        "summary_ko": "Taskade 자동화를 점검해 실패했거나 꺼져 있거나 설정이 빠진 자동화를 찾고, 자동화마다 고칠 방법을 하나씩 제안합니다. 설정 값 변경과 켜기·끄기는 변경 전 미리보기를 보여 준 뒤 소유자가 승인해야 실행되며, 직접 바꿀 수 없는 항목은 Taskade EVE에 전달할 요청문으로 정리합니다. 마지막으로 변경 내용과 되돌리는 방법을 표로 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "자동화 오류 해결",
-            "자동화 켜기와 끄기",
-            "Taskade 워크플로 점검"
+            "Taskade 자동화 점검",
+            "자동화 설정 수정",
+            "자동화 켜기·끄기"
           ]
         },
-        "use_when": "Taskade 자동화가 실패하거나 이메일이 도착하지 않아 설정을 고쳐야 할 때"
+        "use_when": "Taskade 자동화가 실패했거나 메일이 도착하지 않아 설정을 고쳐야 하거나, 자동화를 일시 중지하거나 다시 켜야 할 때"
       }
     },
     "tdimino/minoan-starter-kit:skills/core-development/dag-typesafe/SKILL.md": {
@@ -40283,30 +40376,32 @@
     "wuyoscar/gpt-image2-skill:skills/get-prompt-from-image/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f3e7485cbd77390a820b363c40679e34aeb1be5f",
+      "skill_md_hash": "80e1031837516664be39d3a4e51df7eaa2b32d2d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "image",
-        "summary_ko": "참고 이미지를 분석해 같은 느낌의 이미지를 만들 수 있는 중국어와 영어 프롬프트를 제공합니다. 피사체, 구도, 카메라 시점, 조명, 색감, 재질, 배경의 공간 구조를 핵심 시각 요소 중심으로 정리하고, 원하지 않는 매체나 결함을 막는 네거티브 프롬프트도 함께 작성합니다. 브랜드명이나 특정 작가 이름 대신 관찰 가능한 시각 특징으로 옮겨 씁니다.",
+        "subcategory": "ai-engineering",
+        "summary_ko": "참고 이미지에서 이미지 생성용 프롬프트를 뽑아 줍니다. 원본을 거의 그대로 재현하거나, 스타일이나 구도만 빌려 새로운 대상에 적용할 수 있습니다. 생성된 결과물과 원본을 비교해 프롬프트를 고치는 데도 쓸 수 있으며, 중국어와 영어 프롬프트를 기본으로 제공합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "designer",
-            "marketer"
+            "marketer",
+            "developer"
           ],
           "use_cases": [
-            "이미지 프롬프트 역추출",
-            "이미지 스타일 재현",
-            "AI 이미지 생성"
+            "이미지 프롬프트 추출",
+            "스타일 참조 재현",
+            "구도 참조 적용",
+            "생성 이미지 프롬프트 개선"
           ]
         },
-        "use_when": "마음에 드는 사진이나 일러스트를 보고 비슷한 분위기의 이미지를 AI로 새로 만들고 싶을 때"
+        "use_when": "마음에 드는 사진이나 일러스트의 구도와 분위기를 새 주제의 이미지 생성 프롬프트로 옮기고 싶을 때"
       }
     },
     "xenodium/emacs-skills:skills/d2/SKILL.md": {
@@ -41305,29 +41400,29 @@
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/agent-models/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "409a5dc0f232ceedb334d65faf3a38c9ca61baf9",
+      "skill_md_hash": "8f959e7d7944977c37bee73565d429f971d6f92d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "agent_models.py show                      # every family and role, resolved",
-        "network_evidence": "agent_models.py verify                    # launch each CLI once and read back what it ran on",
+        "network_evidence": "verify                    # launch each CLI once and read back what it ran on",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "anywhere-agents의 레지스트리 하나에서 대화 세션, 리뷰어, 워커, 어드바이저 등 에이전트 역할마다 쓰는 모델과 추론 강도를 한눈에 보고 바꿀 수 있게 돕습니다. 설정 파일의 값과 실제로 적용된 값이 어긋나는지 점검하는 방법도 정리되어 있습니다. 새 스크립트가 모델을 고를 때 레지스트리 값을 따르도록 맞추는 절차도 함께 안내합니다.",
+        "summary_ko": "Claude, Codex, Agy 등 여러 에이전트 역할이 실행되는 모델과 추론 강도를 한 레지스트리 파일에서 확인하고 바꾸는 방법을 안내합니다. 설정이 실제로 적용됐는지 점검하는 절차와 새 실행 스크립트를 레지스트리에 맞추는 규칙도 함께 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 모델 설정",
-            "추론 강도 변경",
-            "설정 반영 점검"
+            "모델 설정 확인",
+            "모델 및 추론 강도 변경",
+            "에이전트 설정 점검"
           ]
         },
-        "use_when": "에이전트가 어떤 모델과 추론 강도로 도는지 묻거나, 모델이나 노력 수준을 바꿨는데 적용이 안 되는 것 같을 때"
+        "use_when": "에이전트가 어떤 모델로 도는지 확인하거나 모델과 추론 강도를 바꾸려는데 설정이 반영되지 않는 것 같을 때"
       }
     },
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/ci-mockup-figure/SKILL.md": {
@@ -42037,17 +42132,17 @@
     "zichenwang114514/chemdraw-skill:skill/chemdraw-figures/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "15d430d0ef0b379680e5e006f0751530cf8649c6",
+      "skill_md_hash": "2a891f3eaa1d9404da0474affcc017109af70da0",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "grep -n -B3 -A60 '\"journal\": \"Nature\"' <skill>/data/index.json",
+        "code_evidence": "Replace structures and text with the chemdraw Skill (`cdx.py inspect`, `modify_molecule`, the CDXML object tools)",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "ChemDraw 파일 형식(CDXML)으로 다시 그린 화학 논문 그림들을 모아 두고, 반응식, 메커니즘, 촉매 순환 같은 그림의 배치와 색, 상자, 글꼴을 참고할 수 있게 해 줍니다. 저널과 연구실별 스타일 설정값도 함께 제공되어, 특정 저널풍이나 그룹 스타일에 맞춘 그림을 편집 가능한 형태로 새로 그릴 때 기준으로 쓸 수 있습니다. 각 템플릿에는 원본 DOI와 원본과 다른 점이 함께 적혀 있습니다.",
+        "summary_ko": "ChemDraw 스킬과 함께 쓰는 참고 라이브러리로, 논문에 실린 화학 그림 97개를 편집 가능한 CDXML 템플릿으로 옮겨 두었습니다. 저널과 연구실별 선 굵기, 결합 길이, 글꼴, 색상 프리셋도 들어 있어 원하는 배치와 스타일을 골라 도식의 틀로 쓸 수 있습니다. 템플릿은 복사본을 고쳐 쓰며, 구조와 문자는 ChemDraw 스킬로 바꿉니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42055,12 +42150,12 @@
             "designer"
           ],
           "use_cases": [
-            "화학 반응식 그림",
-            "논문 Figure 스타일 맞추기",
-            "ChemDraw 템플릿 활용"
+            "화학 반응 도식",
+            "논문 그림 스타일 맞추기",
+            "합성 경로 그림"
           ]
         },
-        "use_when": "논문의 반응식이나 메커니즘을 특정 저널이나 연구실 스타일에 맞춰 편집 가능한 ChemDraw 그림으로 다시 그려야 할 때"
+        "use_when": "논문 게재 양식에 맞춰 반응 메커니즘이나 합성 경로 도식을 그려야 할 때"
       }
     },
     "zigcc/skills:zig-0-16/SKILL.md": {

@@ -5394,7 +5394,7 @@
     "athola/claude-night-market:.claude/skills/night-market-config-catalog/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f4989a2f87a87570317629783e0c01857c549f2a",
+      "skill_md_hash": "6dbbb24ee5be72aec122c2f4918cb65e1c9f385c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -5404,7 +5404,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "claude-night-market 저장소에서 설정 항목 전체를 한곳에 정리한 목록입니다. 각 항목의 위치, 기본값, 운영 정책인지 실험적 선택 기능인지, 어떤 검사가 값을 지키는지 알 수 있습니다. 설정을 추가하거나 점검할 때 확인할 체크리스트와 값을 다시 확인하는 명령도 함께 들어 있습니다.",
+        "summary_ko": "Night Market 저장소의 설정 항목들을 한곳에 정리한 카탈로그입니다. 각 설정의 위치, 기본값, 운영 정책인지 실험용 옵트인인지, 이를 감시하는 장치를 확인할 수 있고, 값이 바뀌었는지 다시 검증하는 명령도 함께 제공합니다. 설정을 추가하거나 점검할 때 기준으로 삼기 좋습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5412,11 +5412,11 @@
           ],
           "use_cases": [
             "설정 값 점검",
-            "플러그인 설정 관리",
-            "설정 추가 체크리스트"
+            "설정 항목 정리",
+            "플러그인 설정 감사"
           ]
         },
-        "use_when": "저장소에 새 설정 값을 추가하거나 기존 설정이 바르게 적용되는지 점검해야 할 때"
+        "use_when": "저장소에 새 설정 값을 추가하거나 기존 설정이 현재 어떻게 되어 있는지 점검해야 할 때"
       }
     },
     "athola/claude-night-market:.claude/skills/night-market-debugging-playbook/SKILL.md": {
@@ -9614,6 +9614,35 @@
         "use_when": "여러 AWS 리소스를 TypeScript나 Python 코드로 정의하고 배포 전에 CloudFormation 템플릿을 점검해야 할 때"
       }
     },
+    "comol/ai_rules_1c:content/skills/1c-form-mockup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "673f9de64e6b31b638f09526129217b082e6176a",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python -X utf8 formmockup.py compare mockup.json Form.form",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "1C 관리형 폼의 목업 JSON을 EDT나 XML로 내보낸 실제 폼과 비교해, 속성·요소·순서·중첩 구조의 차이를 한국어로 보고합니다. 또 HTML과 PNG 화면을 모아 명세 패키지(tz.md와 요소 표)를 만들어 줍니다. 차이가 없으면 종료 코드 0, 차이가 있으면 1, 입력 오류면 2를 돌려주며, 폼 자체나 승인된 모델은 고치지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "1C 폼 구조 비교",
+            "명세 패키지 작성",
+            "목업 검수"
+          ]
+        },
+        "use_when": "1C 폼 설계 목업과 실제 구현된 폼 구조가 일치하는지 확인하고, 그 결과를 명세 자료로 정리해야 할 때"
+      }
+    },
     "compdfkit/compdf-skills:skills/compdf-ocr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -12636,17 +12665,17 @@
     "dsifry/metaswarm:skills/migrate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "466ae3d706d18214ebb72d59ceb469f216526b66",
+      "skill_md_hash": "2c9f9ce52d634d899ae519970e47c04580e610d1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": "git rm -rf .claude/plugins/metaswarm/",
-        "network_evidence": "Migrate a project from npm-installed metaswarm (`npx metaswarm init`) to the marketplace plugin. Removes redundant embedded files with a safety protocol that prevents data loss.",
+        "network_evidence": "If the plugin is not loaded, the user needs to install it first: `/plugin marketplace add dsifry/metaswarm-marketplace`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "metaswarm을 npm으로 설치해 프로젝트에 복사해 둔 파일을 마켓플레이스 플러그인 방식으로 옮기는 스킬입니다. 플러그인과 내용이 같은 중복 복사본만 확인한 뒤 정리하고, 직접 수정한 파일은 남길지 지울지 사용자가 고르도록 합니다. CLAUDE.md 같은 프로젝트 고유 파일은 건드리지 않습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "npm으로 설치한 metaswarm에서 마켓플레이스 플러그인으로 옮기는 작업을 도와줍니다. 플러그인과 중복되는 프레임워크 사본만 찾아 정리하며, 수정된 파일은 사용자가 결정하도록 따로 표시합니다. 정리는 스테이징까지만 하고 커밋은 사용자가 직접 하며, 되돌리는 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12654,10 +12683,11 @@
           ],
           "use_cases": [
             "metaswarm 마이그레이션",
-            "중복 파일 정리"
+            "중복 파일 정리",
+            "플러그인 전환"
           ]
         },
-        "use_when": "npm으로 설치한 metaswarm 파일이 프로젝트에 남아 있어 마켓플레이스 플러그인으로 옮겨야 할 때"
+        "use_when": "npm으로 설치한 metaswarm을 마켓플레이스 플러그인으로 전환하고 중복된 파일을 정리해야 할 때"
       }
     },
     "dt-wanf/sci-skills:skills/sci-skills-data-availability/SKILL.md": {
@@ -12961,31 +12991,31 @@
     "ecmwf/ecmwf-weather-skills:plugins/ecmwf-weather/skills/ecmwf-cds-ads/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b5b436919264111164a5ab6b7b90450dadeca053",
+      "skill_md_hash": "8cb2910139264f57c19ed46005e80ef8f6dbf73d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "5. key present → uv run scripts/cds.py retrieve --dataset ID --request req.json -o out.nc",
+        "account_evidence": "Data-store downloads, including era5-point, use uv (PEP 723 inline dependency earthkit-data[cds]) and a CDS/ADS key.",
         "category": "data",
-        "code_evidence": "python3 scripts/cds.py era5-point --lat 38.72 --lon -9.14 --start 1991-01-01 --end 2020-12-31 \\",
-        "network_evidence": "python3 scripts/cds.py era5-point --lat 38.72 --lon -9.14 --start 1991-01-01 --end 2020-12-31 \\",
+        "code_evidence": "python3 scripts/cds.py check                    # verifies the key; exit 4 = no key, malformed or rejected",
+        "network_evidence": "Network access to cds.climate.copernicus.eu / ads.atmosphere.copernicus.eu.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "과거 특정 장소의 기온, 강수, 바람 같은 날씨 기록을 1940년 이후 ERA5 자료로 찾아 답합니다. 시간별 지점 자료를 CSV로 받아 기후 평년값이나 추세를 계산할 수 있고, 키가 있으면 Copernicus CDS와 ADS의 데이터셋을 검증한 뒤 내려받습니다. 키가 없어도 요청을 미리 검증하고 비용을 확인해 둘 수 있습니다. CARRA, CERRA 같은 지역 재분석과 CAMS 대기질 자료도 다룹니다.",
+        "summary_ko": "ERA5 재분석 자료로 특정 지점의 과거 기온, 강수, 바람 등을 1940년 이후 시간별 시계열로 가져오고, 월별 평균인 기후 평년값을 계산할 수 있는 절차를 안내합니다. CDS 키가 없어도 요청을 검증하고 비용을 확인해 둘 수 있으며, 키가 있으면 데이터를 내려받아 CSV나 NetCDF로 저장합니다. CARRA, CERRA 같은 지역 재분석과 CAMS 대기질 자료도 같은 방식으로 찾고 검증할 수 있습니다. 결과에는 필요한 출처 표기와 DOI 인용이 함께 제공됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "data",
-            "researcher"
+            "researcher",
+            "data"
           ],
           "use_cases": [
             "과거 기상 자료 조회",
-            "ERA5 재분석 데이터 다운로드",
             "기후 평년값 계산",
-            "Copernicus 데이터 인용"
+            "ERA5 데이터 다운로드",
+            "지역 재분석 자료 검색"
           ]
         },
-        "use_when": "특정 도시의 지난 10년간 월별 평균 기온과 강수량을 정리해 보고서에 넣어야 할 때"
+        "use_when": "특정 도시의 지난 30년 월별 평균 기온과 강수량을 기후 평년값으로 정리해야 할 때"
       }
     },
     "ecnu-icalk/autoskill:SkillBank/Common/AwesomeClaudeSkills/competitive-ads-extractor/SKILL.md": {
@@ -15781,30 +15811,29 @@
     "getagentseal/codeburn:plugins/codeburn/skills/cost/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "34c50f7851bf9eb0e09e82d2c3c26f5f0997dcf1",
+      "skill_md_hash": "56188d4f42fe886900a2aa0aa5c0ed3f11477870",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "!`npx -y codeburn@0.9.28 today`",
-        "network_evidence": "!`npx -y codeburn@0.9.28 today`",
+        "category": "development",
+        "code_evidence": "!`npx -y codeburn@0.9.29 today`",
+        "network_evidence": "!`npx -y codeburn@0.9.29 today`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "오늘 Claude Code, Codex, Cursor 등 AI 코딩 도구를 쓰며 든 비용과 토큰 사용량을 한눈에 정리해 줍니다. 가장 많이 쓴 모델과 프로젝트, 평소와 다른 점을 짚고, 비용을 줄일 수 있는 방법 하나를 제안합니다. 결과는 다섯 개 이하의 짧은 항목으로 나옵니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "CodeBurn으로 오늘 Claude Code, Codex, Cursor 등 AI 코딩 도구에 쓴 금액과 토큰 사용량을 확인합니다. 비용이 가장 많이 든 모델과 프로젝트, 평소와 다른 점을 짚고 지출을 줄일 방법 하나를 짧게 제안합니다. 정리는 확인된 수치만을 근거로 합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "AI 사용 비용 확인",
-            "토큰 사용량 점검",
-            "모델별 비용 분석"
+            "AI 코딩 도구 비용 확인",
+            "토큰 사용량 분석",
+            "모델별 지출 비교"
           ]
         },
-        "use_when": "오늘 AI 코딩 도구에 얼마를 썼는지, 어떤 모델이나 프로젝트가 비용을 많이 썼는지 확인하고 싶을 때"
+        "use_when": "오늘 AI 코딩 도구에 얼마를 썼는지, 어떤 모델이나 프로젝트가 비용을 많이 썼는지 알고 싶을 때"
       }
     },
     "getagentseal/founder-playbook:skills/blue-ocean-strategy/SKILL.md": {
@@ -18715,17 +18744,17 @@
     "imbad0202/academic-research-skills:academic-paper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "17184afc842a1ea757d1335b25904317ba0355d6",
+      "skill_md_hash": "bc3374fb176e2da8ffa02e14e25656cef87b2e82",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "- The note was already answered or skipped in this project or run. In a run with a passport file, look for a `checkpoint_closed` entry with `checkpoint_id: review-form-note` in what `python3 scripts/r",
-        "network_evidence": "Phase 1: RESEARCH -> [literature_strategist] -> Search Strategy + Source Corpus",
+        "category": "documents",
+        "code_evidence": "Run Phase 1 via scripts/check_acronyms.py --scopes body on the draft file.",
+        "network_evidence": "Each citation must be verified via DOI or WebSearch",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "논문의 구상, 선행연구 정리, 구조 설계, 논증, 초안 작성, 인용 검사, 초록 작성, 모의 동료 심사, 출판 형식 변환까지 단계별로 진행하는 논문 작성 도구입니다. 설정 면담으로 논문 유형과 인용 형식을 정한 뒤 각 단계 결과를 확인하며 진행합니다. 초록은 설정된 언어 쌍에 맞춰 두 언어로 작성되고, 결과물은 LaTeX, DOCX, PDF, Markdown 형식으로 받을 수 있습니다.",
+        "subcategory": "pdf",
+        "summary_ko": "학술 논문의 전체 초안을 구성 단계부터 작성, 인용 점검, 이중 언어 초록, 시뮬레이션 동료 심사, 최종 서식 변환까지 순서대로 진행합니다. 학위논문이나 학술지 투고를 준비하는 사용자가 연구 질문을 정리한 뒤 구조와 논증을 확인하며 단계마다 승인을 거쳐 원고를 완성할 수 있습니다. 전체 작성 외에도 계획만 세우기, 개요만 만들기, 기존 원고의 일부 수정, 인용 확인, 초록 작성, 서식 변환 등 필요한 단계만 골라 실행할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18734,13 +18763,13 @@
           ],
           "use_cases": [
             "논문 초안 작성",
-            "선행연구 정리",
-            "인용 검사",
-            "초록 작성",
-            "학술지 형식 변환"
+            "논문 구조 설계",
+            "인용 형식 점검",
+            "이중 언어 초록 작성",
+            "논문 서식 변환"
           ]
         },
-        "use_when": "학술지나 학회에 낼 논문 초안을 구조부터 형식까지 단계별로 완성해야 할 때"
+        "use_when": "연구 결과를 정리해 학술지나 학회에 투고할 논문의 초안을 처음부터 써야 할 때"
       }
     },
     "imbad0202/academic-research-skills:sr-screener/SKILL.md": {
@@ -22541,30 +22570,30 @@
     "kunolu/640-skills:sbtd-workflow-onboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f7dec372a48f0f3fbc6492d8753ad0e9c1136cad",
+      "skill_md_hash": "93e5f985d07a81237d588cca0d5621cb8a9f866c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "Use `scripts/onboard.py` from this package.",
         "network_evidence": "For a fresh stable bootstrap, use the published stable tag and the [complete npx skills add command]",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "SBTD 워크플로 설정을 점검하고, 전역 설치와 프로젝트 초기화를 계획한 뒤 사용자가 확인한 범위만 적용하는 온보딩 스킬입니다. 설치 전후 읽기 전용 점검으로 현재 상태를 보여 주고, 기존 환경은 업그레이드나 정리 계획을 따로 확인받아 진행합니다. 프로젝트 데이터와 기존 설정은 보존하며, 설치 결과와 건너뛴 항목을 근거와 함께 보고합니다.",
+        "subcategory": "automation",
+        "summary_ko": "SBTD 워크플로 설정을 점검하고 설치, 초기화, 정렬을 단계별로 진행하는 스킬입니다. 전역 설정과 프로젝트 설정을 나누어 미리보기로 변경 내용을 확인한 뒤 승인된 범위만 적용하고, 결과에 실제 쓰기와 건너뜀과 차단 항목을 구분해 보고합니다. 명시적으로 호출할 때만 실행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "SBTD 워크플로 설치",
-            "프로젝트 초기화",
-            "설치 상태 점검",
-            "레거시 정리"
+            "워크플로 설치",
+            "환경 초기화",
+            "설치 정렬",
+            "레거시 마이그레이션"
           ]
         },
-        "use_when": "여러 프로젝트에 SBTD 워크플로를 처음 설치하거나 기존 설치를 점검하고 맞춰야 할 때"
+        "use_when": "여러 AI 코딩 에이전트 환경에 SBTD 워크플로 자산을 설치하거나 기존 설치를 새 버전에 맞출 때"
       }
     },
     "kv0906/cc-skills:skills/animate/SKILL.md": {
@@ -25350,17 +25379,17 @@
     "maximhq/bifrost:.claude/skills/e2e-test/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c0e8b5ccade23f7c4ec457d44b820b012ed74c6",
+      "skill_md_hash": "1718d2fef673a84a2433f4784a91a87da3cdad6f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "npx playwright test features/<affected-feature> --reporter=list",
-        "network_evidence": "BASE_URL - Override app URL (default: http://localhost:3000)",
+        "code_evidence": "Run tests, then `npx playwright test features/<feature>` for execution, or npx playwright test features/providers features/virtual-keys --reporter=list",
+        "network_evidence": "npx playwright test features/<affected-feature> --reporter=list",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "Bifrost UI의 Playwright E2E 테스트를 새로 작성하거나 실패한 테스트를 고치고, UI 변경에 맞춰 기존 테스트를 갱신하고 검증하는 절차를 안내합니다. 기능별 페이지 객체, 테스트 데이터 팩토리, 스펙 파일을 프로젝트 관례에 맞춰 만들고, 약한 단언이나 항상 통과하는 검증을 찾아 바로잡는 감사 작업도 함께 다룹니다. 테스트 실행 명령과 디버깅 방법도 포함합니다.",
+        "summary_ko": "Bifrost 웹 UI의 Playwright E2E 테스트를 새로 작성하거나, 실패하는 테스트를 디버깅하고, 기존 테스트의 단언이 올바른지 감사하며, UI 변경에 맞춰 테스트를 동기화합니다. 기능별 페이지 객체, 데이터 팩토리, 스펙 파일 구조를 따르고 data-testid 선택자를 우선 사용하도록 안내합니다. 결과로 테스트 파일이 만들어지거나 수정되며, 실행 후 통과 여부를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25369,11 +25398,11 @@
           "use_cases": [
             "Playwright E2E 테스트 작성",
             "실패 테스트 디버깅",
-            "UI 변경에 따른 테스트 동기화",
-            "테스트 단언 감사"
+            "테스트 단언 감사",
+            "UI 변경에 따른 테스트 동기화"
           ]
         },
-        "use_when": "Bifrost UI 기능에 E2E 테스트를 추가하거나 실패하는 테스트를 디버깅해야 할 때"
+        "use_when": "Bifrost UI에 새 기능이 추가되어 E2E 테스트를 만들거나 기존 테스트가 UI 변경 후 깨졌을 때"
       }
     },
     "maxoperf/mcp:agent-skill/SKILL.md": {
@@ -27336,17 +27365,17 @@
     "motherduckdb/agent-skills:skills/motherduck-build-cfa-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "594bda27bad092969f3da04d86fd48563e439828",
+      "skill_md_hash": "688730984816e5b9b2259ee75fa52f023f34e22f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Set native `connection_timeout` and bound in-flight queries across all workers.",
         "category": "development",
-        "code_evidence": "Use the active remote MotherDuck MCP server or local MotherDuck server to verify the relevant schema, grain and keys.",
+        "code_evidence": "python artifacts/customer_routing_example.py",
         "network_evidence": "Use the active remote MotherDuck MCP server or local MotherDuck server to verify the relevant schema, grain and keys.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "MotherDuck 분석 결과를 고객용 웹·앱 서비스에 붙일 때의 설계안을 만듭니다. 고객별 데이터 격리 방식, 백엔드 API 구조, 연결 경로, 읽기 확장 방식을 정하고, 허용된 지표와 필터만 노출하는 API 계약과 단계별 도입 순서를 함께 정리합니다. 실제 데이터 모델을 확인할 수 있으면 그 구조를 바탕으로 계획을 세우고, 확인하지 못한 부분은 따로 표시합니다. 백엔드 라우팅과 연결 선택 예시 코드도 제공합니다.",
+        "summary_ko": "MotherDuck 분석 결과를 고객용 앱에 넣을 때의 구조를 설계합니다. 브라우저, 백엔드 API, MotherDuck을 나누는 3계층 구성을 기본으로 삼고, 고객별 데이터 격리 방식, 연결 경로, 허용된 지표와 필터 중심의 API 계약, 구현 계획과 출고 순서를 정리합니다. 실제 MotherDuck 서버가 연결되어 있으면 스키마와 키를 먼저 확인하고, 연결이 없으면 제공된 스키마를 바탕으로 계획을 세우며 확인되지 않은 부분을 밝힙니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27354,13 +27383,13 @@
             "data"
           ],
           "use_cases": [
-            "고객용 분석 앱",
-            "테넌트 격리 설계",
-            "백엔드 API 설계",
-            "MotherDuck 연결 구성"
+            "고객용 분석 앱 설계",
+            "테넌트 데이터 격리",
+            "백엔드 API 구성",
+            "MotherDuck 연결 전략"
           ]
         },
-        "use_when": "고객사마다 다른 데이터를 보여 주는 분석 화면을 MotherDuck 기반으로 만들어야 하는데 테넌트 격리와 API 구조를 먼저 정해야 할 때"
+        "use_when": "고객에게 보여 줄 분석 기능을 MotherDuck 기반으로 만들면서 테넌트 간 데이터 격리와 백엔드 라우팅을 어떻게 설계할지 정해야 할 때"
       }
     },
     "motion-team/creative-strategy-skills:hook-writing/SKILL.md": {
@@ -31563,36 +31592,6 @@
         "use_when": "배전 피더에 태양광이나 저장장치를 추가로 연결하려는데 전압 상승이나 역방향 전력 흐름이 걱정될 때"
       }
     },
-    "pqpo/pragma:packages/built-in-agents/dsl/skills/manage-pragma/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d1342c82ddd3fcf4ec94bcc4209fbf2fa54f34be",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Use `pragma manage` through the Runtime's process tool.",
-        "network_evidence": "Use `pragma manage` through the Runtime's process tool.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Pragma 플랫폼에서 관리되는 스킬과 지식 베이스를 찾아 읽고, 수정 요청을 통해 개선하도록 돕습니다. 또한 Expert, Team, Flow, 평가, Mission, 자동화를 허가된 명령 채널을 통해 만들고 관리하는 절차를 안내합니다. 작업 종류에 맞는 참조 문서를 골라 단계별로 진행합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "Pragma 관리",
-            "Expert 설정",
-            "Flow 구성",
-            "자동화 관리"
-          ]
-        },
-        "use_when": "Pragma에 등록된 스킬이나 지식 베이스를 찾아 수정하거나 Expert와 Flow, 자동화를 관리해야 할 때"
-      }
-    },
     "pramoddutta/qaskills:seed-skills/accessibility-auditor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33198,6 +33197,35 @@
         "use_when": "위챗에서 특정 상대에게 답장하기 전에 최근 대화 흐름과 내 말투를 확인하고 싶을 때"
       }
     },
+    "ritonchain/awesome-gpt-6.3-astra-trading:skills/agent-builder/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4fdb03a519f0075b679cc09cd404611a100eb639",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Generate the project structure of the reference agent (agents/reference-agent).",
+        "network_evidence": "Use tools or code interpreter for all data and arithmetic; never invent prices or figures.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "gpt-6.3-astra 기반 모의투자 에이전트의 프로젝트 골격을 만듭니다. 데이터 어댑터와 스키마, 한도와 킬 스위치가 있는 리스크 계층, 테스트와 드라이런 모드, 실행 방법 문서를 한 번에 갖추어 줍니다. 실거래는 기본으로 꺼져 있고, 가격과 수치는 도구로 받은 값만 씁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "트레이딩 에이전트 스캐폴딩",
+            "모의투자 시스템 구축",
+            "리스크 한도 설정"
+          ]
+        },
+        "use_when": "모의투자용 트레이딩 에이전트를 처음부터 구조화해 테스트 가능한 저장소로 만들어야 할 때"
+      }
+    },
     "rkiding/awesome-finance-skills:skills/alphaear-reporter/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34575,6 +34603,35 @@
         "use_when": "배치 데이터 파이프라인을 Airflow DAG로 옮기고 재실행과 backfill에도 안전하게 만들어야 할 때"
       }
     },
+    "sandbox-quantum/switch:.claude/skills/testing/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d9a988d147af3ddb8be9ba0d6375a1e2ba436efc",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "uv run pytest -p no:cacheprovider -q -n auto <files>",
+        "network_evidence": "Console and no model, so the fast lane can gate pull requests.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Switch 저장소에서 변경 사항을 테스트하는 방법을 정리한 스킬입니다. 순서와 동시성 문제를 잡는 속성 테스트, 상태 머신, Quint 모델, 빠른 시나리오 중 무엇을 쓸지 고르고 작성·실행하는 절차를 안내합니다. 검사기가 실제로 버그를 잡는지 일부러 심은 버그로 확인하는 단계까지 포함합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "테스트 작성",
+            "상태 머신 테스트",
+            "속성 기반 테스트",
+            "회귀 테스트"
+          ]
+        },
+        "use_when": "Switch에서 경합 조건이나 메시지 중복 같은 버그를 막는 회귀 테스트를 추가하거나, 실패하는 속성 테스트를 고쳐야 할 때"
+      }
+    },
     "sandrohub013/awwwards-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35823,6 +35880,36 @@
         "use_when": "배포 전 로컬에서 띄운 웹 화면을 클릭해 보며 콘솔 오류 없이 동작하는지 확인해야 할 때"
       }
     },
+    "shino369/live2d-from-image:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd4ada5daace64fb072551e421c5664d8178d2d8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "uv run --no-project --no-config --no-build --exclude-newer P7D --python 3.12 --with pillow==13.0.0",
+        "network_evidence": "Auto-downloads HuggingFace weights on first run: `layerdifforg/seethroughv0.0.2_layerdiff3d`, `24yearsold/seethroughv0.0.1_marigold`, and `24yearsold/l2d_sam_iter2`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "image",
+        "summary_ko": "캐릭터 일러스트 한 장이나 분리된 캐릭터 파츠 이미지를 Live2D Cubism v5 모델(.moc3)로 바꿔 줍니다. VTube Studio용 패키지, 웹 뷰어, GIF와 선택적으로 60fps 쇼케이스 영상까지 만들며, 표정과 부속품 토글을 확인하면서 리그를 다듬는 절차를 따릅니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "Live2D 모델 제작",
+            "VTube Studio 아바타",
+            "캐릭터 파츠 리깅",
+            "웹 뷰어 제작"
+          ]
+        },
+        "use_when": "한 장짜리 캐릭터 일러스트를 움직이는 Live2D 모델이나 VTube Studio 아바타로 만들고 싶을 때"
+      }
+    },
     "shinyobjectz/raea-skills:.claude/skills/words/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35854,17 +35941,17 @@
     "shinyobjectz/raea:skills/raea/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "016de0fa6acfe5c6095c98ba1046c2c555857900",
+      "skill_md_hash": "9c1947655ce5f6792c172762792310752a9de427",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "raea render piece.tsx -o out/piece.mp4 --manifest out/render.json",
+        "code_evidence": "raea render piece.tsx --at 0,45,89 -o frames/",
         "network_evidence": "curl -fsSL https://raea.io/install | sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Bevy 기반 GPU 엔진 raea에서 TypeScript와 React 코드로 영상, 모션 그래픽, 3D 장면을 만들고 raea CLI로 렌더링하는 방법을 안내합니다. 작업 폴더와 프로젝트를 정한 뒤 컴포넌트를 만들고, 프레임을 확인한 다음 MP4로 내보내고 검사 결과를 읽는 순서로 진행합니다. 자막, 음악 박자에 맞춘 컷 편집, 게임과 플레이어블 광고도 같은 방식으로 다룹니다.",
+        "summary_ko": "raea 렌더 엔진으로 TypeScript와 React 구성을 작성해 영상, 모션그래픽, 3D 장면, 게임을 만드는 스킬입니다. 프레임 번호에 따라 화면을 그리는 구성을 GPU로 렌더링하고, 한 프레임씩 확인한 뒤 전체 영상을 내보내는 과정을 안내합니다. 프로젝트 폴더, 작업 계획, 피드 공유와 메모 반영까지 작업 흐름 전체를 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -35872,13 +35959,13 @@
             "designer"
           ],
           "use_cases": [
-            "영상 렌더링",
-            "모션 그래픽",
-            "3D 장면 제작",
-            "플레이어블 광고"
+            "모션그래픽 영상 제작",
+            "3D 장면 렌더링",
+            "코드 기반 영상 편집",
+            "게임 제작"
           ]
         },
-        "use_when": "raea로 3D 장면이나 모션 그래픽 영상을 코드로 만들어 MP4로 렌더링해야 할 때"
+        "use_when": "유튜브 쇼츠나 광고용 모션그래픽 영상을 코드로 만들어 프레임 단위로 확인하고 최종 파일로 뽑아야 할 때"
       }
     },
     "shinyobjectz/raea:skills/threejs/SKILL.md": {
@@ -36441,30 +36528,30 @@
     "slopus/happy:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c6edd12b2544e6d345ce24d58a24b0eedfcac8e6",
+      "skill_md_hash": "f88618536168c95eb1c08f44699824c699730e0b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "One-time trust configuration on npm: GitHub owner `slopus`, repository `happy`,",
+        "account_evidence": "Never request npm passwords, tokens, browser authentication links, or OTPs in chat",
         "category": "devops",
-        "code_evidence": "pnpm --filter happy run build",
+        "code_evidence": "gh workflow run release-happy-cli.yml --repo slopus/happy --ref main \\",
         "network_evidence": "gh workflow run release-happy-cli.yml --repo slopus/happy --ref main \\",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Happy 모노레포의 CLI, 모바일 앱, 서버, 문서 사이트 중 고른 구성요소를 릴리스하는 절차를 안내합니다. 버전 올리기, 빌드, 단위 테스트, 배포 워크플로 실행, 릴리스 노트 작성과 결과 확인 순서로 진행하며, 실행 전에 로컬 main이 origin/main과 같은지 확인하도록 요구합니다.",
+        "summary_ko": "Happy 모노레포에서 CLI, 모바일 앱, 서버, 문서 중 원하는 구성 요소를 골라 릴리스를 진행하도록 안내하는 스킬입니다. 릴리스 전에 main 브랜치가 원격과 같은지 확인하도록 단계를 나누고, 버전 정하기, 빌드와 단위 테스트, 배포 확인, 릴리스 노트 작성까지 순서대로 짚어 줍니다. CLI는 승인된 GitHub 워크플로로 배포하고, 모바일과 서버는 각 절차를 따르도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "릴리스 배포",
-            "npm 패키지 배포",
-            "버전 관리",
-            "릴리스 노트 작성"
+            "버전 릴리스",
+            "npm 배포",
+            "릴리스 노트 작성",
+            "모바일 앱 배포"
           ]
         },
-        "use_when": "Happy CLI를 npm beta 채널로 내보내거나 iOS·Android 네이티브 앱을 새 버전으로 배포해야 할 때"
+        "use_when": "Happy 앱이나 CLI를 npm이나 스토어에 새 버전으로 내보내야 할 때"
       }
     },
     "smnandre/symfony-ux-skills:skills/stimulus/SKILL.md": {
@@ -37626,17 +37713,17 @@
     "t3dotgg/tstack:skills/modernize/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ace16d4629f936a83a2ec359ac5dc7b0bf318c0",
+      "skill_md_hash": "529f2f2a47d045ac1d316d756ee4ce63cf9a5065",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Update a rebased branch with `--force-with-lease` against the head SHA observed before the rebase.",
-        "network_evidence": "Fetch the latest remote base and PR head. Use the PR's actual base branch,",
+        "code_evidence": "git range-diff",
+        "network_evidence": "Fetch latest base and PR head, record the pre-rebase head SHA",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "오래된 PR을 최신 기준선에 맞추는 절차입니다. 먼저 PR의 목적과 베이스 브랜치 이후의 변경을 확인해 계속 유효한지 판단하고, 유효하면 리베이스와 충돌 해결, 테스트를 거쳐 브랜치를 갱신합니다. 판단 결과가 MODERNIZE, REWORK, CLOSE 중 무엇인지 근거와 함께 보고하며, 병합이나 닫기는 하지 않습니다.",
+        "summary_ko": "오래된 PR을 최신 기본 브랜치 기준으로 다시 맞추되, 먼저 PR의 목표와 기본 브랜치 이후의 변경이 지금도 맞는지 확인합니다. 그 결과에 따라 리베이스 후 갱신, 설계를 다시 쓰는 작업, 종료 중 하나를 고르고 근거와 함께 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37644,12 +37731,12 @@
           ],
           "use_cases": [
             "PR 리베이스",
-            "오래된 PR 정리",
+            "오래된 PR 점검",
             "충돌 해결",
-            "PR 방향 점검"
+            "브랜치 정리"
           ]
         },
-        "use_when": "몇 달 전 올린 PR이 main과 충돌해 리베이스가 필요하지만, 아직 방향이 맞는지 확인하고 싶을 때"
+        "use_when": "몇 달 전에 올린 PR이 충돌 상태여서 최신 기본 브랜치에 맞춰 다시 살려야 할지 판단해야 할 때"
       }
     },
     "tacotakumi/agent-wiki:src/agent_wiki/skills/awiki-save/SKILL.md": {

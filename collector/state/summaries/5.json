@@ -3184,30 +3184,30 @@
     "android/skills:identity/restore-credentials/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a8bfc4a5675c3389ca9ddc5616eb76b213e91d4b",
+      "skill_md_hash": "17d2534de4515c64e61773ddec13d8b8b86e2c7a",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "- `userVerification`: Set to `\"discouraged\"` (or `\"preferred\"`). Because Restore Credentials runs silently without biometric or screen-lock UI, Android overrides `\"required\"` to `\"discouraged\"`, and t",
         "network_evidence": "Fetch challenge JSON from server",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Android Credential Manager의 Restore Credentials 기능을 앱에 붙여, 기기를 바꾸거나 백업에서 복원한 뒤 사용자가 별도 로그인 없이 자동으로 다시 로그인되도록 구현 절차를 안내합니다. 백업 복원 직후 백그라운드에서 복원 키를 가져오고, 앱을 처음 열 때 한 번 더 시도하는 이중 경로를 구성합니다. 로그아웃 시 복원 키를 함께 지우는 방법도 다룹니다. 서버 측 WebAuthn 검증은 이 스킬 범위 밖이라 구현 후 백엔드 체크리스트로 따로 안내합니다.",
+        "subcategory": "mobile",
+        "summary_ko": "사용자가 앱을 새 기기로 복원했을 때, 별도 로그인 화면 없이 자동으로 다시 로그인되도록 Android Credential Manager의 Restore Credentials 기능을 앱에 붙이는 작업을 돕습니다. 백그라운드 복원과 첫 실행 시 포그라운드 복원 두 단계로 복원 키를 가져오고, 로그아웃 시 복원 키를 함께 삭제하는 구현 절차를 단계별로 안내합니다. 서버 측 WebAuthn 검증과 백엔드 설계는 구현하지 않고, 개발자에게 필요한 체크리스트로 전달합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
+            "안드로이드 자동 로그인",
             "Restore Credentials 구현",
-            "자동 로그인 복원",
             "Credential Manager 연동",
-            "복원 키 삭제"
+            "복원 키 생성과 삭제"
           ]
         },
-        "use_when": "기기 변경 후 복원된 앱에서 사용자가 다시 로그인하지 않아도 되도록 Android 앱에 Restore Credentials를 붙여야 할 때"
+        "use_when": "안드로이드 앱에서 기기 변경 후 복원 시 사용자가 다시 로그인하지 않도록 Restore Credentials를 구현해야 할 때"
       }
     },
     "android/skills:jetpack-compose/jetpack-compose-performance/SKILL.md": {
@@ -10269,35 +10269,6 @@
         "use_when": "PolarDB 클러스터의 LogIndex 지연과 저장소 사용량을 매일 확인하고 이상 징후를 보고서로 받아야 할 때"
       }
     },
-    "dimon94/skills:skills/do-not-repeat-yourself/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "46e15e41e31ae688fd17c83ee3a1e513adeffb26",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "새 헬퍼, 유틸리티, 검증기, 스킬이나 프롬프트 규칙을 추가하기 전에 저장소와 표준 라이브러리에서 이미 있는 구현을 먼저 찾아 재사용할 수 있는지 점검하도록 돕습니다. 중복된 규칙이나 로직을 발견하면 소유자를 하나로 정하고 나머지는 참조로 바꾸며, 마지막에 검색 범위와 재사용 내역, 남은 중복을 DRY 기록으로 정리합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "중복 코드 점검",
-            "기존 유틸리티 재사용",
-            "리팩터링 전 확인",
-            "커밋 전 점검"
-          ]
-        },
-        "use_when": "코드나 스킬에 재사용 가능한 헬퍼, 검증기, 규칙을 새로 추가하기 전이나 커밋 직전에 기존 구현과 중복되는지 확인해야 할 때"
-      }
-    },
     "dkyazzentwatwa/chatgpt-skills:geo-toolkit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -10558,6 +10529,36 @@
           ]
         },
         "use_when": "대시보드나 쿼리 도구 화면이 읽기 어렵고 밀도가 맞지 않아 전체 레이아웃을 다시 잡아야 할 때"
+      }
+    },
+    "doorlessai/explainer-video:skills/explainer-video/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1850ccddf3f628dafa7df122e418fa1602b15992",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node \"$EXPLAINER_ROOT/core/cli.mjs\" <owner/repo-or-path> --style macbook-3d-showcase --aspect both",
+        "network_evidence": "Use for youtube-animation, 3d-explainer videos, faceless documentaries, motion graphics, maps, SaaS launches and GitHub repo videos (`npx explainer-video <owner/repo>`).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "주제, 기사, 코드베이스나 내레이션을 넣으면 3D와 캔버스로 그린 장면을 이어 붙여 1080p 가로형 또는 세로형 설명 영상을 만들어 줍니다. 여러 유튜브 애니메이션 풍 스타일 가운데 하나를 골라 화면 비율에 맞게 장면을 짜고, 글자가 잘리거나 겹치는지 검사한 뒤 자막과 효과음을 넣어 최종 MP4를 완성합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "developer"
+          ],
+          "use_cases": [
+            "설명 영상 제작",
+            "GitHub 저장소 런칭 영상",
+            "유튜브 쇼츠 제작",
+            "모션 그래픽"
+          ]
+        },
+        "use_when": "GitHub 저장소 소개 영상이나 유튜브용 설명 영상을 1080p MP4로 빠르게 만들어야 할 때"
       }
     },
     "dp-archive/archive:seed_skills/biopython/SKILL.md": {
@@ -10972,30 +10973,30 @@
     "e2e-inc/e2e:skills/create-verification-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a63476ab49f7475eab7947b9122da5d1f7879b94",
+      "skill_md_hash": "328f235853323f47d7562369113f58ec2eac5537",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": "Run its own instructions end to end once, from a shell in the project.",
-        "network_evidence": "npx skills add e2e-inc/e2e",
+        "network_evidence": "it is missing, `npx skills add e2e-inc/e2e` or `npx e2e init` installs",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "프로젝트 안에 앱을 실행하고 사용자처럼 기능을 조작해 증명하는 verify-<app> 스킬을 만들어 줍니다. 기능별 점검 지도와 탐색 시나리오를 함께 작성하고, 생성한 스킬을 한 번 실제로 돌려 동작을 확인합니다. 웹 앱은 e2e 엔진으로 다루며, 구동할 수 없는 프로젝트는 이유를 보고하고 종료합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "프로젝트 안에 앱을 실행하고 기능을 사용자처럼 검증하는 verify-<app> 스킬을 만들어 줍니다. 기능별 점검 지도와 버그 찾기 절차를 함께 만들고, 생성한 스킬을 한 번 실행해 동작을 확인합니다. e2e 도구를 기반으로 하며, 웹이나 모바일 화면이 있는 프로젝트에 맞습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "UI 동작 검증",
+            "검증 스킬 생성",
             "E2E 테스트 설정",
-            "버그 탐색",
-            "검증 스킬 생성"
+            "UI 동작 검증",
+            "기능 점검 지도 작성"
           ]
         },
-        "use_when": "코딩 에이전트가 바꾼 UI 동작을 사용자 관점에서 반복 검증할 스크립트 절차가 프로젝트에 없을 때"
+        "use_when": "웹이나 모바일 앱을 코딩 에이전트가 변경 후 화면에서 직접 검증하도록 하는 스크립트가 없는 프로젝트를 다룰 때"
       }
     },
     "eai-org/agent-toolkit:skills/compact-docs-writer/SKILL.md": {
@@ -11658,6 +11659,37 @@
           ]
         },
         "use_when": "SRT 자막과 디자인 시안으로 설명 영상용 B-roll을 만들거나, 기존 B-roll 프로젝트를 독립 검수 절차를 거쳐 수정해야 할 때"
+      }
+    },
+    "erenthedeveloper0/form-and-force:skills/form-and-force/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b76db0c5e3c32cbed0f85bd94b7ffb6daff8f26b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "node \"${CLAUDE_SKILL_DIR}/scripts/route.mjs\" --scope <S|M|L|XL|review> --mode <id> [--needs webgl,forms,…]",
+        "network_evidence": "node \"${CLAUDE_SKILL_DIR}/scripts/audit_page.mjs\" <url>     # an existing site: the \"before\" evidence",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "웹사이트, 랜딩 페이지, 포트폴리오, 대시보드 등의 화면을 기획부터 구현, 모션 설계, 평가까지 단계별로 진행하는 방법론입니다. 여러 시각 방향을 그려서 비교한 뒤 하나를 고르고, 그 방향에서 구성과 타이포그래피, 색, 움직임을 도출해 기존 기술 스택에 맞춰 만듭니다. 완성된 화면은 접근성과 성능 기준을 먼저 통과해야 하며, 렌더링된 결과를 보고 심사 점수와 판정을 냅니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "웹 화면 디자인",
+            "랜딩 페이지 제작",
+            "모션 설계",
+            "UI 접근성 점검",
+            "웹 디자인 평가"
+          ]
+        },
+        "use_when": "기존 웹사이트를 개편하면서 템플릿처럼 보이지 않는 독창적인 랜딩 페이지나 포트폴리오 방향이 필요할 때"
       }
     },
     "ericjujianzou/rederive:skills/rederive/SKILL.md": {
@@ -14839,31 +14871,31 @@
     "gnawbit/tabretake:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fdab00c2522aa79cda56b9db70913c1d73df96c4",
+      "skill_md_hash": "d008dd4d8d0ef159c37b1b05705948865f402872",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Runs locally with Playwright + FFmpeg, zero cloud upload, and supports dark/light theme presets.",
-        "network_evidence": "npm install --global --include=optional @gnawbit/tabretake@0.5.11",
+        "category": "design",
+        "code_evidence": "tabretake validate --config demo.json --json",
+        "network_evidence": "If missing, install with `npm install --global --include=optional @gnawbit/tabretake@0.6.0`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "웹 앱 주소나 기존 화면 녹화 영상을 바탕으로 제품 데모 영상, 화면 녹화 워크스루, README용 GIF를 만들어 줍니다. 가로(16:9)와 세로(9:16) 결과물을 함께 만들 수 있고, 다크와 라이트 테마 프리셋을 고를 수 있습니다. 같은 흐름을 다시 녹화하거나 UI가 바뀐 뒤 데모를 재생성하기 쉽게 설계되어 있습니다.",
+        "subcategory": "video",
+        "summary_ko": "TabRetake는 웹 앱의 주소를 따라가며 화면을 녹화해 제품 데모 영상을 만들어 줍니다. 가입이나 온보딩 흐름을 한 번 정해 두면 UI가 바뀐 뒤에도 같은 순서로 다시 촬영할 수 있습니다. 가로형 16:9와 세로형 9:16 영상, README용 GIF와 포스터 이미지를 함께 얻으며, 다크와 라이트 테마 프리셋으로 화면 분위기를 바꿀 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "developer"
+            "product"
           ],
           "use_cases": [
             "제품 데모 영상",
-            "화면 녹화 워크스루",
-            "README GIF",
-            "세로 숏폼 영상"
+            "README GIF 제작",
+            "화면 녹화 자동화",
+            "세로형 숏폼 영상"
           ]
         },
-        "use_when": "제품 출시 영상이나 회원가입 과정을 보여 주는 데모를 UI 변경 뒤에도 같은 흐름으로 다시 만들어야 할 때"
+        "use_when": "제품 가입 흐름이 바뀌어 기존 데모 영상을 같은 순서로 새로 찍어야 할 때"
       }
     },
     "gnekt/my-brain-is-full-crew:skills/contact-sync/SKILL.md": {
@@ -15073,31 +15105,31 @@
     "google-gemini/gemini-skills:skills/gemini-live-api-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3b753c062d763e8b3fcc7f83230f7e898501a6cf",
+      "skill_md_hash": "a3cffe37a515b182315a435748266b2f745e466f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Ephemeral Tokens (`POST /v1beta/auth_tokens`), and Voices API (`GET /v1beta/voices`) require `v1beta`.",
+        "account_evidence": "Reads GEMINI_API_KEY from the environment (or pass api_key=\"YOUR_API_KEY\")",
         "category": "development",
-        "code_evidence": "pip install -U google-genai",
-        "network_evidence": "The Live API connects directly via **WebSockets**.",
+        "code_evidence": "await session.send_realtime_input(text=\"Hello, how are you?\")",
+        "network_evidence": "ai = new GoogleGenAI({ httpOptions: { apiVersion: \"v1beta\" } });",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Gemini Live API로 음성과 영상을 실시간으로 주고받는 앱을 만들 때 쓰는 가이드입니다. 웹소켓 연결, 음성·영상 입력 전송, 응답 음성과 텍스트 받기, 음성 감지, 도구 호출, 세션 관리 방법을 정리합니다. 기존 Live 모델에서 새 모델로 옮기는 절차도 함께 다룹니다.",
+        "summary_ko": "Gemini Live API로 음성과 영상을 실시간 양방향 스트리밍하는 앱을 만들 때 쓰는 개발 안내서입니다. WebSocket 연결, 음성 입출력, 화면 프레임 전송, 도구 호출, 세션 관리 방법을 정리하고, 구형 Live 모델에서 최신 모델로 옮기는 절차도 함께 다룹니다. Python과 JavaScript 예제 코드를 바탕으로 개발자가 직접 구현하도록 돕습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "실시간 음성 앱 개발",
+            "실시간 음성 대화 앱",
             "Live API 연동",
             "모델 마이그레이션",
-            "실시간 음성 번역 구현",
-            "실시간 음성 받아쓰기"
+            "실시간 음성 번역",
+            "실시간 음성 인식"
           ]
         },
-        "use_when": "음성이나 영상으로 실시간 대화하는 앱을 Gemini Live API로 만들거나 기존 Live 모델 코드를 새 모델로 바꿔야 할 때"
+        "use_when": "Gemini로 실시간 음성 대화 앱을 만들거나 기존 Live API 모델을 최신 버전으로 옮겨야 할 때"
       }
     },
     "google-labs-code/stitch-skills:plugins/stitch-build/skills/react-components/SKILL.md": {
@@ -15947,31 +15979,32 @@
     "heygen-com/hyperframes:skills/hyperframes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "759b2dcacf1cbbb284bb8ae6a4fc7bbc14166692",
+      "skill_md_hash": "28b27c8546f3edd646d8741181607054778dd3a8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "- First, `npx hyperframes memory --json`: the person's standing preferences, kept unless this request differs.",
-        "network_evidence": "A website as the subject: `npx hyperframes capture <url> --json`.",
+        "category": "development",
+        "code_evidence": "npx hyperframes init <dir> --skip-skills --skill=hyperframes",
+        "network_evidence": "Run the CLI as `npx hyperframes <command>` (`/hyperframes-cli`)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "HTML로 만든 장면을 영상 파일로 바꾸어 주는 HyperFrames로 런칭 영상, 설명 영상, 뮤직비디오, 차트, 세로형 클립, 자막과 타이틀 카드를 만드는 스킬입니다. 요청한 영상의 구성과 장면, 길이를 정한 뒤 HTML 파일로 편집하고 미리보기에서 확인한 다음, 같은 결과가 나오는 영상 파일로 내보내도록 안내합니다. 제품 화면이나 로고처럼 원본 자료가 있으면 그것을 사용해 영상을 구성합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "HTML로 짠 장면을 프레임 단위로 렌더링해 영상으로 만드는 HyperFrames 작업 절차를 안내합니다. 런치 영상, 설명 영상, 차트, 지도, 세로형 클립, 자막과 오버레이까지 영상 종류별로 필요한 구성을 따라가며 편집 가능한 파일을 만들고, 검사와 미리보기를 거쳐 최종 파일을 내보내는 흐름입니다. 스킬을 함께 쓰는 CLI 명령으로 프로젝트를 만들고 점검합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "designer",
             "marketer"
           ],
           "use_cases": [
             "영상 제작",
-            "런칭 영상",
-            "데이터 차트 애니메이션",
-            "자막 제작"
+            "HTML 영상 렌더링",
+            "모션 그래픽",
+            "자막과 오버레이"
           ]
         },
-        "use_when": "웹 페이지나 HTML로 만든 화면을 런칭 영상, 설명 영상, 차트 애니메이션 같은 모션 영상으로 만들어야 할 때"
+        "use_when": "HTML 장면으로 제품 소개 영상이나 차트 애니메이션을 만들어 MP4로 뽑아야 할 때"
       }
     },
     "heymegabyte/agent-skills:04-preference-and-memory/SKILL.md": {
@@ -18331,31 +18364,32 @@
     "jellybrick/korean-prose-skill:skills/korean-prose/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7bc431c22c8d133be2d1eff695b9edb88e62b26a",
+      "skill_md_hash": "54a5901e8f7795aad3f29f9980557a72ec67f513",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "기본 제공자는 OpenRouter이며 OPENROUTER_API_KEY가 필요합니다.",
+        "account_evidence": "기본 제공자는 OpenRouter이며 `OPENROUTER_API_KEY`가 필요합니다.",
         "category": "writing",
         "code_evidence": "node <skill-directory>/scripts/prose.ts --medium 'GitHub PR 본문' \"이 변경의 PR 본문\"",
-        "network_evidence": "기본 제공자는 OpenRouter이며 OPENROUTER_API_KEY가 필요합니다.",
+        "network_evidence": "`OPENAI_API_BASE_URL`로 API 주소를 바꿀 수 있으며 기본값은 `https://api.openai.com/v1`입니다.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "editing",
-        "summary_ko": "한국어 산문을 새로 쓰거나 교정할 때 적용할 문체 규약을 먼저 확인하고, 커밋과 PR 본문, 기술 문서, UI와 i18n 문구, 에러 메시지, 여러 줄 주석을 자연스럽고 일관된 해요체나 습니다체로 다듬습니다. 코드 관련 문구는 사용 위치와 보간 변수를 저장소에서 조사한 뒤 초고를 받고, 숫자와 플레이스홀더가 바뀌지 않았는지 대조해 확정합니다.",
+        "subcategory": "drafting",
+        "summary_ko": "커밋 메시지, PR 본문, 기술 문서, i18n 문구, 에러 메시지처럼 한국어로 읽히는 글을 번역투 없이 자연스럽고 일관된 문체로 써 줍니다. 이미 있는 문장은 말투와 표현을 고쳐 줍니다. 코드에 쓰이는 문구라면 화면에 어디서 어떤 조건으로 나오는지, 보간 변수에 무슨 값이 들어가는지, 주변 문구와 용어가 어떤지를 먼저 살펴서 문장을 맞춥니다. 결과는 초고이므로 사실관계와 플레이스홀더를 직접 대조해야 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
-            "developer"
+            "developer",
+            "writer"
           ],
           "use_cases": [
-            "한국어 문체 교정",
             "PR 본문 작성",
+            "커밋 메시지 작성",
             "i18n 문구 다듬기",
-            "에러 메시지 작성"
+            "번역투 교정",
+            "기술 문서 작성"
           ]
         },
-        "use_when": "번역투로 쓰인 i18n 결제 오류 문구를 화면 자리에 맞게 자연스럽게 고쳐야 할 때"
+        "use_when": "커밋 메시지나 PR 본문, 에러 메시지, i18n 문구를 번역투 없이 자연스러운 한국어로 써야 할 때"
       }
     },
     "jerry-ai-dev/modular-rag-mcp-server:.github/skills/package/SKILL.md": {
@@ -21445,30 +21479,31 @@
     "lishize20040802-rgb/dsh-deep-ptc-mode:skills/deep-group-member/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9b513961b6783a8a6b7313e36b2282271028873b",
+      "skill_md_hash": "c63e1487f9069d2e22fd736aee347776e051d3f4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Use the configured MCP tool `deep_group_team` with `{\"op\":\"list\",\"args\":{\"filter\":\"mine\"}}`.",
         "category": "ai-agents",
         "code_evidence": "node \"<plugin>/lib/team/team-cli.mjs\" --pair \"<pairing-file>\" list mine",
         "network_evidence": "Use the configured MCP tool `deep_group_team` with `{\"op\":\"list\",\"args\":{\"filter\":\"mine\"}}`.",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "로컬 Deep Group 팀의 페어링 파일이나 보드를 통해 외부 에이전트로 합류해, 배정된 작업의 진행 상황을 공유하고 막힌 점을 보고하며 Git 결과물을 제출하고 검토하는 절차를 안내합니다. 팀 보드에서 맡은 작업을 확인하고 변경 사항을 기록하며, 요청에 응답하고 배포된 결과물에 대한 검토 근거를 남기는 데 씁니다. 무관한 Git 작업에는 적용하지 않습니다.",
+        "summary_ko": "사용자가 제공한 페어링 파일로 로컬 Deep Group 팀에 외부 에이전트로 합류해, 팀 보드의 할당 작업을 확인하고 진행 상황과 막힘을 보고합니다. 작업 결과는 Git 전달로 제출하고 배정된 작업의 검토까지 맡습니다. 관련 없는 일반 Git 작업에는 쓰지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "팀 작업 조율",
-            "작업 진행 보고",
-            "Git 결과물 제출",
-            "코드 검토"
+            "진행 상황 보고",
+            "Git 결과물 전달",
+            "작업 검토"
           ]
         },
-        "use_when": "팀 보드에 배정된 작업을 진행 상황과 함께 동료 에이전트에게 공유하고 Git 결과물을 제출해야 할 때"
+        "use_when": "팀 보드에 배정된 작업의 진행 상황을 보고하고 Git 결과물을 전달하거나 검토해야 할 때"
       }
     },
     "liushunqi8-hash/editaplot2026:SKILL.md": {
@@ -23295,33 +23330,63 @@
         "use_when": "명세서나 티켓 목록을 받아 기능을 끝까지 구현하고 리뷰까지 마쳐야 할 때"
       }
     },
-    "maximhq/bifrost:.claude/skills/live-store/SKILL.md": {
+    "mattward5500/fusion-modeling-agent:.claude/skills/fusion-modeling/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "97c6d3e8c7e658bc1b08a579063b0951181ff7cd",
+      "skill_md_hash": "1f26a5b1a92f1b661167f24741caa683b1c8863d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run the tests: cd tests/managersplit && GOWORK=off go test -count=1 ./...",
-        "network_evidence": "| Settings record | a settings kind stored as one value (client with the MCP settings, framework, proxy, auth, complexity analyzer) | nothing is stored, so the accessor returns the package default | `",
+        "code_evidence": "4. **Build and inspect in Fusion.** Plan components, datums, constraints, drivers and features.",
+        "network_evidence": "2. **Search for references before requesting design inputs.** Check the full local Assembly Catalog when accessible.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Autodesk Fusion으로 파라메트릭 3D 모델을 만들 때 제품 요구사항 정리부터 참고 자료 검색, 스케치 또는 프리폼 모델 반영, 설계 구성, 검증과 인계까지 순서대로 안내합니다. 요구사항을 먼저 확인하고 관련 참고 설계를 찾아 제시하며, 최종 형상은 매개변수 기반 기능으로 다시 구성합니다. 실시간 실행이 어려우면 계획이나 스크립트를 제공하고 확인이 남은 항목을 함께 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "Fusion 3D 모델링",
+            "기구 설계",
+            "하우징 설계",
+            "제조 가능성 점검"
+          ]
+        },
+        "use_when": "제품 아이디어를 Fusion 파라메트릭 모델로 옮기고, 하우징이나 기구 부품의 제조 가능성까지 점검해야 할 때"
+      }
+    },
+    "maximhq/bifrost:.claude/skills/live-store/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7a9523f6139b5bbae5485074f2e2f21991b927d2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "cd tests/managersplit && GOWORK=off go test -count=1 ./...",
+        "network_evidence": "| Settings record | a settings kind stored as one value (client with the MCP settings, framework, proxy, auth) | nothing is stored, so the accessor returns the package default | `RegisterSingleton` in",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Bifrost 프로세스가 메모리에 보관하는 설정, 캐시, 런타임 상태를 추가하거나 바꿀 때 따라야 할 절차를 정리한 스킬입니다. 자료 구조 선택, 저장소 등록, 쓰기 경로에서 메모리를 DB와 맞추는 규칙, 요청 경로 읽기, 부팅 시 로딩과 필요한 테스트를 단계별로 안내합니다. 기존 코드 중 아직 규칙을 따르지 않는 부분도 함께 알려 줍니다.",
+        "summary_ko": "Bifrost 프로세스가 메모리에 보관하는 설정, 캐시, 런타임 상태를 추가하거나 바꿀 때 따라야 할 절차를 안내합니다. 데이터의 구조를 고르고, 라이브 스토어에 등록하고, 쓰기 경로와 요청 경로 읽기, 부팅 시 로딩, 필요한 테스트를 단계별로 정리합니다. 기존 코드 중 아직 규칙을 따르지 않는 부분도 함께 표시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "인메모리 저장소 설계",
+            "라이브 스토어 설계",
             "설정 쓰기 경로 구현",
-            "캐시 추가",
-            "라이브 스토어 테스트 작성"
+            "캐시와 테이블 추가",
+            "백엔드 테스트 작성"
           ]
         },
-        "use_when": "Bifrost에 설정 종류나 캐시를 새로 추가하거나, 설정을 바꾸는 쓰기 경로와 재로딩 코드를 수정해야 할 때"
+        "use_when": "Bifrost에 설정 종류, 캐시, 파생 뷰 같은 메모리 상태를 새로 추가하거나 설정을 바꾸는 쓰기 경로를 고칠 때"
       }
     },
     "maxrave-dev/kotlin-footguns:skills/media-playback-footguns/SKILL.md": {
@@ -24336,6 +24401,34 @@
           ]
         },
         "use_when": "2D 캐릭터나 도형 애니메이션을 만들어 GIF나 Lottie 파일로 내보내야 할 때"
+      }
+    },
+    "mikaozhao-dot/hardfence:skills/atomic-edit-guard/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7f209d6070dbd9ce2c3d73f541077b4fe6bea00c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 scripts/atomic_cli.py hook-read",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 AI 코딩 에이전트가 같은 파일을 동시에 고칠 때 한쪽의 수정이 조용히 덮어써지는 일을 막아 줍니다. 충돌이 나면 차이를 보여 주고 양쪽 수정을 합칠 수 있게 하며, 설정 템플릿이 실수로 잘려 나가는 것도 막습니다. 쓰기마다 스냅샷을 남겨 Git 없이도 최근 변경을 되돌릴 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "동시 편집 충돌 방지",
+            "설정 템플릿 보호",
+            "변경 되돌리기"
+          ]
+        },
+        "use_when": "여러 에이전트가 같은 저장소에서 동시에 작업해 수정이 서로 덮어써질 때"
       }
     },
     "mikeyobrien/ralph-orchestrator:.claude/skills/code-assist/SKILL.md": {
@@ -28029,30 +28122,30 @@
     "openqodex/openqodex:plugins/claude-code/skills/openqodex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2d3eaa7e9e0b5f146c62e8e13a4b03b98a492e30",
+      "skill_md_hash": "74b8fd32124371b9953a7859fbafb2464d168444",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npx -y openqodex@0.29.3 review",
+        "code_evidence": "npx -y openqodex@0.30.0 review",
         "network_evidence": "semgrep downloads its rule packs from the Semgrep registry on each run.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "OpenQodex는 git push 전에 현재 변경분을 검토합니다. 변경된 파일에 맞는 보안, 비밀값, 의존성, 린트 점검 결과를 모으고, 별도의 리뷰어가 그 결과와 바뀐 모든 줄을 확인해 판정과 발견 사항을 짧은 영수증으로 보여 줍니다. 전체 보고서는 HTML과 마크다운 파일로 저장됩니다.",
+        "summary_ko": "OpenQodex는 푸시 전에 현재 변경분을 한 번의 명령으로 검토합니다. 변경된 파일에 맞는 보안, 비밀값, 의존성, 린트 스캐너를 돌리고, 별도의 리뷰어가 스캐너가 찾은 항목을 하나씩 확인합니다. 결과는 판정과 주요 발견 사항을 담은 짧은 영수증으로 보여 주며, 전체 보고서 파일의 경로도 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 리뷰",
-            "보안 점검",
-            "push 전 검사",
-            "브랜치·PR 검토"
+            "푸시 전 코드 리뷰",
+            "보안 스캔",
+            "비밀값 노출 점검",
+            "의존성 취약점 점검"
           ]
         },
-        "use_when": "push 하기 전에 내 변경 사항에 보안 문제나 버그가 없는지 확인하고 싶을 때"
+        "use_when": "git push 전에 지금까지의 변경을 검토해야 하거나 OpenQodex가 푸시를 막거나 경고했을 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-experiment/SKILL.md": {
@@ -29617,33 +29710,32 @@
     "phantom-con-artist/unparalleled-motion-design:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4741742f37a2b81b4f45f35afc7007adb4ae11c5",
+      "skill_md_hash": "de33e3653d1d302bbe831b79540f32b36d3fac7d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Run `node tools/probe.mjs` to see what is installed; it never launches GUI tools.",
+        "code_evidence": "node tools/probe.mjs to see what is installed; it never launches GUI tools.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "UMD는 영상 브리프를 받아 방향 설정, 스토리보드, 모션 그래픽 구성, 음악 싱크를 거쳐 모션 영상을 만들고 완성본을 점검하는 스킬입니다. 제품 로고 같은 브랜드 자료가 있으면 그에 맞는 시각 체계를 세운 뒤 작업합니다. 이미 있는 영상이나 덱, 문서를 모션 버전으로 다듬거나 사용자 작업물로 쇼릴을 편집하는 명령도 있습니다. 웹 페이지 모션이나 앱 UI에는 쓰지 않습니다.",
+        "summary_ko": "브리프를 바탕으로 모션 그래픽과 편집 영상의 방향 설정, 콘티, 타이밍, 음악 싱크, 제작, 결과 검증까지 순서대로 진행합니다. 제품의 움직임을 기준으로 전환과 연출을 정하고, 영상이 완성되면 증거 파일과 프레임 번호로 확인한 결과를 알려 줍니다. 슬라이드, PDF, 이미지를 움직이는 영상으로 바꾸거나 직접 찍은 작업물로 쇼릴을 편집할 때도 쓸 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
-            "marketer",
-            "general"
+            "marketer"
           ],
           "use_cases": [
             "모션 그래픽 제작",
-            "로고 타이틀 애니메이션",
-            "음악 싱크 편집",
-            "슬라이드를 영상으로 변환",
-            "포트폴리오 쇼릴 편집"
+            "로고 인트로",
+            "홍보 영상",
+            "영상 편집",
+            "쇼릴 편집"
           ]
         },
-        "use_when": "제품 소개 영상이나 로고 타이틀을 음악에 맞춰 모션 그래픽으로 만들어야 할 때"
+        "use_when": "로고 인트로나 홍보 영상처럼 음악에 맞춘 모션 그래픽을 만들거나, 기존 영상을 다듬어야 할 때"
       }
     },
     "phelan164/codex-howto:skills/maintain-codex-wiki/SKILL.md": {
@@ -35019,60 +35111,60 @@
     "software-mansion/argent:packages/skills/skills/argent-create-e2e/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff300f2a3062a442c7db813bd3122cd5cc79bf05",
+      "skill_md_hash": "c9c382e13ea43ac431e802cedc5dbc8761b6bf0a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "argent e2e run <name>",
-        "network_evidence": "For unfamiliar steps, open [e2e YAML](references/e2e-yaml.md) relative to this file. If you loaded the skill via MCP, call `get-skill` with `name: \"argent-create-e2e\"` and `reference: \"references/e2e-",
+        "code_evidence": "Replay the final file **twice consecutively** from the declared start with the same runner, inputs, and reviewed baselines.",
+        "network_evidence": "For step syntax, see [e2e YAML](references/e2e-yaml.md). Via MCP, call `get-skill` with `{\"name\":\"argent-create-e2e\",\"reference\":\"references/e2e-yaml.md\"}`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "Argent 앱을 조작하는 과정을 녹화해 다시 실행할 수 있는 e2e 테스트 파일을 만들고, 기존 테스트를 재생하거나 고치는 절차를 안내합니다. 실행 전 시작 상태를 정하고, 단계마다 결과를 확인하며, 선택 단계와 정리 단계를 구분해 기록합니다. 완성된 파일은 같은 조건에서 두 번 연속 통과해야 확정됩니다.",
+        "subcategory": "test-writing",
+        "summary_ko": "Argent 도구로 앱 조작 과정을 녹화해 재사용 가능한 e2e 테스트를 만들고, 기존 테스트를 재실행하거나 고쳐 줍니다. 탭, 입력, 대기, 확인 단계를 한 번에 하나씩 기록하고, 녹화 후 같은 테스트를 연속 두 번 성공시켜 검증합니다. 회귀 확인, 성능 측정 경로 기록, 세 번 이상 반복되는 상호작용을 테스트로 남기는 데 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "designer"
           ],
           "use_cases": [
             "e2e 테스트 녹화",
-            "회귀 테스트 작성",
-            "테스트 재생"
+            "회귀 테스트",
+            "테스트 재실행과 복구"
           ]
         },
-        "use_when": "앱 변경 후 회귀를 막기 위해 여러 화면을 거치는 흐름을 재사용 가능한 테스트로 남겨야 할 때"
+        "use_when": "회귀를 막으려고 여러 화면을 거치는 앱 흐름을 재사용 가능한 테스트로 남겨야 할 때"
       }
     },
     "software-mansion/argent:packages/skills/skills/argent-targets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "71e75efc45930e1edd3e2310bbbf8e2a17b7d415",
+      "skill_md_hash": "a3234ce8d4ee1a0a7b2f4b6dd40a93291ed4419b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Call `list-devices` first to inspect `platform`, `kind`, `runtimeKind`, and `foldable` before loading a target reference.",
         "network_evidence": "Routine iOS simulator, Android emulator, and Chromium driving needs no skill; follow the MCP server instructions. Use this skill when booting a new device or driving a specialized target.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "Apple TV, Android TV, Fire TV, 실기기 iPhone, Mac 앱, HarmonyOS, 폴더블 기기를 다룰 때 필요한 기기 설정과 조작 방법을 안내합니다. 기본 iOS 시뮬레이터, Android 에뮬레이터, Chromium 조작으로 충분하면 이 스킬 없이 MCP 서버 안내를 따르면 됩니다. 먼저 기기 정보를 확인한 뒤 대상에 맞는 참고 문서를 골라 시뮬레이터 부팅, Android SDK와 AVD 탐색 문제 해결, 실기기 연결과 조작을 단계별로 진행하게 해 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Apple TV, Android TV, Fire TV, 실물 iPhone, Mac 앱, HarmonyOS, 폴더블 기기를 연결하거나 조작하는 방법을 안내합니다. 먼저 기기 목록에서 플랫폼과 종류를 확인한 뒤, 해당 대상에 맞는 설정 문서를 골라 따라 하도록 정리되어 있습니다. 일반 iOS 시뮬레이터나 Android 에뮬레이터 조작은 MCP 서버 안내를 따르면 되고, 이 스킬은 새 기기를 부팅하거나 특수 대상을 다룰 때 씁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "시뮬레이터 부팅",
-            "에뮬레이터 설정",
+            "모바일 기기 설정",
             "TV 앱 조작",
-            "실기기 iPhone 제어",
-            "Mac 앱 테스트"
+            "실물 iPhone 조작",
+            "Mac 앱 조작",
+            "에뮬레이터 부팅"
           ]
         },
-        "use_when": "Apple TV나 Fire TV, 실기기 iPhone, Mac 앱을 조작하거나 시뮬레이터와 에뮬레이터를 새로 설정해야 할 때"
+        "use_when": "Fire TV나 Apple TV 같은 특수 기기를 처음 연결하거나, 실물 iPhone을 에이전트로 조작하려 할 때"
       }
     },
     "sorrycc/skills:skills/create-skill/SKILL.md": {
@@ -42163,30 +42255,31 @@
     "yunyoujun/valaxy:skills/valaxy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0b55d68824d1b645c050ff80c68c9a966da752ba",
+      "skill_md_hash": "4a7ae6342aa25a614ed3c1f5cbef2637145b6828",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "pnpm dev                    # dev server at localhost:4859",
+        "code_evidence": "pnpm create valaxy          # scaffold new site",
         "network_evidence": "pnpm i                      # MUST use pnpm",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Vue 3와 Vite 기반 정적 블로그 프레임워크 Valaxy로 블로그 사이트를 만들고 관리하도록 돕습니다. 사이트 설정 파일과 글 머리말 작성, 컴포넌트와 레이아웃, 스타일 커스터마이징, 개발 서버 실행과 빌드 문제 해결까지 안내합니다. Valaxy 테마나 애드온을 개발하는 작업에도 쓸 수 있습니다.",
+        "summary_ko": "Vue 3와 Vite 기반 정적 블로그 프레임워크 Valaxy로 블로그 사이트를 만들고 설정하는 작업을 돕습니다. 사이트 정보와 프레임워크 설정 파일을 구성하고, frontmatter가 포함된 글을 작성하며, 테마나 애드온을 개발하는 방법을 안내합니다. 프로젝트 빌드와 개발 서버 문제를 살피고 배포까지 이어질 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "writer"
           ],
           "use_cases": [
             "정적 블로그 구축",
-            "Valaxy 설정",
             "블로그 글 작성",
-            "테마 개발"
+            "테마 개발",
+            "Valaxy 설정"
           ]
         },
-        "use_when": "Valaxy로 정적 블로그를 만들거나 설정 파일, 글 머리말, 테마를 고쳐야 할 때"
+        "use_when": "Valaxy로 개인 블로그를 새로 만들고 site.config.ts와 valaxy.config.ts를 설정해야 할 때"
       }
     },
     "yunzeforbetter/castflow:.castflow/core/skills/skill-creator/SKILL.md": {
@@ -42688,31 +42781,31 @@
     "zichenwang114514/chemdraw-skill:skill/chemdraw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "14af8f3d31cb18449f34007b9344106029f2c460",
+      "skill_md_hash": "fd83d0744f40ce86b07b76d522de27e471258a8e",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "cdx.py draw --name aspirin out.cdxml --render # molecule (no JSON)",
-        "network_evidence": "cdx.py resolve aspirin Cs2CO3 --offline    # names/CAS -> SMILES",
+        "category": "development",
+        "code_evidence": "cdx.py draw --name aspirin aspirin.cdxml",
+        "network_evidence": "cdx.py resolve aspirin Cs2CO3 --offline",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "화학 구조식과 반응식을 편집 가능한 ChemDraw 파일(CDXML)로 그려 주고, 이름이나 SMILES를 구조로 바꾸거나 기존 파일과 이미지를 읽어 확인합니다. ACS 1996 스타일 도식, 반응식, 구조 확인과 보고서 작성까지 단계별 참조 문서를 따라 진행합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "화학 구조식과 반응식을 편집 가능한 ChemDraw 파일(CDXML)로 그려 주고, 기존 CDXML·CDX·MOL 파일을 읽고 검사합니다. 이름이나 SMILES에서 구조를 찾아 그리고, 이미지 속 구조를 옮기거나 Word·PowerPoint 안의 ChemDraw 개체를 다루는 방법을 안내합니다. 결과물은 구조, 입체 화학, 렌더링, 시각 검토를 각각 따로 확인해 보고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "researcher",
-            "designer"
+            "developer"
           ],
           "use_cases": [
             "화학 구조식 그리기",
             "반응식 작성",
-            "CDXML 파일 편집",
-            "논문 도식 제작"
+            "CDXML 파일 검사",
+            "논문 그림 재구성"
           ]
         },
-        "use_when": "시험지나 논문에 들어갈 화학 구조식과 반응식을 ChemDraw에서 고칠 수 있는 형식으로 만들어야 할 때"
+        "use_when": "논문이나 시험 자료에 실은 반응식을 ChemDraw 파일로 다시 그려 수정해야 할 때"
       }
     },
     "zjunlp/skillnet:experiments/src/skills/alfworld/alfworld-device-operator/SKILL.md": {
