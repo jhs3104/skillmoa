@@ -7461,6 +7461,35 @@
         "use_when": "여러 캠페인에 나눈 월 광고비를 성과가 높은 곳으로 재배분해야 할 때"
       }
     },
+    "chaseai-yt/council:skills/claudex-loop/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "313de283f471be6c48198d06c8cb57e566206508",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Resolve it from the installed sibling skill, not from the project being reviewed.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Council 스킬의 Loop 단계를 이어 받는 호환 진입점입니다. 다른 모델 계열의 독립 검토로 계획을 다듬고, 원하면 구현한 뒤 교차 점검까지 진행합니다. 기존 명령과 인자를 그대로 쓸 수 있으며, 설치된 council 스킬의 실행 파일을 호출합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "계획 검토",
+            "교차 모델 검토",
+            "구현 후 점검"
+          ]
+        },
+        "use_when": "Claude Code나 Codex에서 작성한 계획을 다른 모델에게 검토받고 구현까지 이어가고 싶을 때"
+      }
+    },
     "chatcut-inc/agent-plugin:antigravity/skills/create-motion-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -15542,29 +15571,30 @@
     "google/skills:skills/ads/data-manager-api-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "68a2ab591ab9f2a74a2568fc1f9916155ba69fc3",
+      "skill_md_hash": "20051450c7d7099cf7af7cb63638c0c2d84fa556",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Prerequisites**: A Google Cloud project, the Google Cloud CLI (`gcloud`), and",
-        "category": "development",
+        "account_evidence": "Google Cloud project, the Google Cloud CLI (`gcloud`), and a Google Account with a project role that can enable APIs",
+        "category": "ai-agents",
         "code_evidence": "gcloud services enable datamanager.googleapis.com --project={project_id}",
-        "network_evidence": "gcloud services enable datamanager.googleapis.com --project={project_id}",
+        "network_evidence": "gcloud auth application-default login \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Google Data Manager API를 처음 쓸 때 필요한 준비를 단계별로 안내합니다. gcloud로 API를 켜고, 사용자 계정이나 서비스 계정 방식으로 인증 정보를 설정한 뒤, 언어별 클라이언트 라이브러리와 식별자 가공 유틸리티 라이브러리를 설치하는 순서로 진행합니다. 인증이 제대로 됐는지 확인하는 방법과 권한 오류 시 점검할 항목도 함께 안내합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Google Data Manager API를 처음 쓸 때 필요한 준비 과정을 안내합니다. Google Cloud 프로젝트에서 API를 켜고, 개인 계정 또는 서비스 계정으로 인증 자격 증명을 설정하는 단계를 차례로 따라갈 수 있습니다. 이어서 Python, Java, Node, PHP, .NET용 클라이언트 라이브러리와 사용자 식별자 형식을 맞추는 유틸리티 라이브러리 설치 방법을 언어별로 확인할 수 있습니다. 인증 설정 후의 오류 해결이나 광고 데이터 적재 로직 구현은 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "marketer"
           ],
           "use_cases": [
-            "Data Manager API 설정",
-            "API 인증 설정",
+            "Data Manager API 초기 설정",
+            "Google Cloud 인증 설정",
             "클라이언트 라이브러리 설치"
           ]
         },
-        "use_when": "Data Manager API를 처음 연동하면서 로컬 개발 환경과 인증 설정, 클라이언트 라이브러리 설치를 마쳐야 할 때"
+        "use_when": "Google Ads 데이터를 Data Manager API로 보내기 위해 Cloud 프로젝트, API 활성화, 인증, 클라이언트 라이브러리 설치를 처음 준비해야 할 때"
       }
     },
     "gosprinto/compliance-skills:pii-detector/SKILL.md": {
@@ -15773,6 +15803,63 @@
           ]
         },
         "use_when": "Vue나 Svelte 컴포넌트에 GSAP 애니메이션을 넣고, 페이지를 옮겨도 애니메이션이 남지 않게 정리해야 할 때"
+      }
+    },
+    "griddynamics/rosetta:.claude/skills/collect-github-stats/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "83277af4fde552348212f7590373cc4289d888d7",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "MUST have `gh` authenticated, `repo` scope, push access to the target repo.",
+        "category": "devops",
+        "code_evidence": "python3 <skill_dir>/scripts/collect_stats.py [--repo OWNER/NAME] [--out PATH] [--no-enrich]",
+        "network_evidence": "python3 <skill_dir>/scripts/collect_stats.py [--repo OWNER/NAME] [--out PATH] [--no-enrich]",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "monitoring",
+        "summary_ko": "griddynamics/rosetta 저장소의 GitHub 상태와 사용 통계를 모아 docs/github-stats.json 파일에 누적 병합합니다. 트래픽은 14일 단위로만 조회되므로 기존 기록을 보존하면서 새 수치를 더합니다. 푸시 권한이 없으면 실패 원인과 해결 방법을 알려 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "GitHub 저장소 통계 수집",
+            "저장소 트래픽 기록",
+            "저장소 건강도 점검"
+          ]
+        },
+        "use_when": "저장소의 방문자, 클론, 스타 추이를 주기적으로 기록해 통계 문서를 갱신해야 할 때"
+      }
+    },
+    "griddynamics/rosetta:.claude/skills/optimize-harness/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ee150a105c9baaa8a8af855c3d96f77cfb4783e1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "npx -y rosettify@latest transcript --help",
+        "network_evidence": "npx -y rosettify@latest transcript --help",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Rosetta 지침(워크플로, 스킬, 부트스트랩, 에이전트)을 실제 코딩 에이전트 실행으로 측정해 비용과 소요 시간을 줄이는 방법을 정리한 스킬입니다. 변경 전에 방법과 기준을 정하고, 실행 기록으로 개선 여부를 확인한 뒤 변경 근거를 남깁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "에이전트 지침 최적화",
+            "실행 비용 측정",
+            "트랜스크립트 분석"
+          ]
+        },
+        "use_when": "Rosetta 지침을 고쳐 에이전트 실행 비용이나 시간을 줄이고 그 효과를 실행 기록으로 증명해야 할 때"
       }
     },
     "groovesheet/groovesheet-plugins:skills/groovesheet-api/SKILL.md": {
@@ -23171,6 +23258,65 @@
         "use_when": "React Native 라이브러리에서 공개 함수, 훅, 옵션 객체의 이름과 모양을 정해야 할 때"
       }
     },
+    "marker-inc-korea/autorag:plugins/hermes/skills/automate/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "be25c07d7fb6965ec1711716059f1cd82a6d563b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/autorag_automation.py\" setup \\",
+        "network_evidence": "npx -y -p @autorag/librarian@2.16.4 autorag automate install",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AutoRAG 데몬이 지정한 폴더의 파일 생성, 수정, 삭제를 감지하면 Hermes 에이전트가 변경된 파일 목록을 받아 정해 둔 작업을 자동으로 수행하고 결과를 지정한 채널로 보냅니다. 규칙 설정, 크론 작업 생성, 데몬 등록, 규칙 목록 확인과 삭제까지 단계별로 안내합니다. 새 파일이 없는 주기에는 모델을 호출하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "파일 변경 자동화",
+            "Hermes 크론 작업",
+            "폴더 감시"
+          ]
+        },
+        "use_when": "다운로드 폴더에 PDF가 들어올 때마다 요약해서 메신저로 받고 싶을 때"
+      }
+    },
+    "marker-inc-korea/autorag:skills/autorag-setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7326a6c62d025303091720a8e463648a64e5da03",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Jev is required: AutoRAG cannot answer without it.",
+        "category": "ai-agents",
+        "code_evidence": "command -v autorag >/dev/null || bun install -g @autorag/librarian",
+        "network_evidence": "command -v autorag >/dev/null || bun install -g @autorag/librarian",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AutoRAG 문서 검색기를 설치하고 검색할 폴더, 모델, 데이터소스를 설정해 로컬 문서를 질의응답 가능한 색인으로 만드는 과정을 안내합니다. 설정 후 상태 점검, 색인 갱신, 테스트 검색까지 확인하며, 사용자가 승인한 폴더만 색인하고 자격 증명 값은 저장하거나 출력하지 않습니다. 외부 에이전트에 MCP 서버를 연결하는 방법도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "AutoRAG 설치",
+            "문서 검색 색인 구성",
+            "MCP 서버 연결",
+            "데이터소스 추가"
+          ]
+        },
+        "use_when": "로컬 문서와 메모를 검색 가능한 색인으로 만들고 싶은데 AutoRAG 설치, 모델 설정, 폴더 추가가 필요할 때"
+      }
+    },
     "mart337i/odoo-skills:skills/grill-with-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28328,6 +28474,37 @@
         "use_when": "라벨링된 예시 10~50개로 DSPy 프롬프트의 예시 선택을 빠르게 최적화하고 싶을 때"
       }
     },
+    "omkarcloud/amazon-scraper:claude-plugin/skills/amazon-product-research/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c09a0cc212ee7e188fc8a9830206c0c77e573a89",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Runs on the Omkar Cloud connector: when its tools are not in the chat, load this skill anyway and give its steps to connect",
+        "category": "marketing",
+        "code_evidence": "\"api\": \"amazon-scraper\",",
+        "network_evidence": "Live data comes from the Omkar Cloud Amazon Scraper, through the `call_api` tool of the Omkar Cloud MCP server.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "ecommerce",
+        "summary_ko": "Amazon의 신상품과 베스트셀러 목록에서 아이디어 10개를 고른 뒤, 상위 10개 상품의 월 구매량, 가격, 리뷰 수를 기준으로 판매 가치를 🟢·🟡·🔴로 판정합니다. 상위 3개 후보는 두 번째 검색과 2페이지, 판매자와 브랜드, 구매자 불만 사항까지 확인해 최종 추천과 차선책을 보고서로 정리합니다. 카테고리나 직접 생각한 상품 아이디어 모두 입력할 수 있으며, 판정 기준 숫자는 실행 전에 사용자가 고를 수 있습니다. Omkar Cloud 커넥터 연결이 필요합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "product",
+            "general"
+          ],
+          "use_cases": [
+            "아마존 상품 조사",
+            "판매 아이디어 검증",
+            "경쟁 상품 분석",
+            "프라이빗 라벨 탐색"
+          ]
+        },
+        "use_when": "아마존에서 팔 만한 상품을 찾거나 내가 생각한 상품 아이디어가 판매할 만한지 수치로 확인하고 싶을 때"
+      }
+    },
     "onebrain-ai/onebrain:.claude/plugins/onebrain/skills/bookmark/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32994,6 +33171,36 @@
         "use_when": "같은 저장소를 다시 작업하면서 이전에 파악한 구조나 테스트 명령을 처음부터 다시 찾아야 할 때"
       }
     },
+    "satyaxbt/reel-skills:core/house-rules/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2dedce2bd147e3b83c89b47eedba4f5c4cc9dafa",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Every animated value is a function of the timeline time `t`. No wall clock, no `requestAnimationFrame` state, no unseeded randomness.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "video",
+        "summary_ko": "세로형 숏폼 영상(릴스, 쇼츠, 틱톡)을 만들 때 먼저 지켜야 할 기본 규칙을 정리한 문서입니다. 해상도와 프레임, 자막 크기와 안전 영역, 음량, 같은 입력이면 같은 프레임이 나오도록 하는 방법, 사실과 자산 출처 확인 방법을 다룹니다. 각 스타일 팩을 적용하기 전에 읽으면 영상이 실제로 올릴 수 있는 상태인지 판단하는 기준으로 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "숏폼 영상 제작",
+            "영상 기본 규칙 점검",
+            "자막 안전 영역 설정",
+            "음량 기준 설정"
+          ]
+        },
+        "use_when": "세로 숏폼 영상을 제작하기 시작하기 전에 해상도, 자막, 음량 기준을 맞춰야 할 때"
+      }
+    },
     "scalebrick/founder-marketing-skills:skills/competitors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -36627,6 +36834,35 @@
         "use_when": "아랍에미리트 본토에서 DED 등록 법인을 새로 세우면서 필요한 서류와 단계를 미리 확인해야 할 때"
       }
     },
+    "thoughtbot/the-process:skills/architecture/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bb6256ca3f97538e4144fb0e68bdd6f31be13fda",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "기능이나 핵심 경로가 무엇을 허용하고 무엇을 절대 허용하면 안 되는지, 그리고 그것을 어떻게 강제할지 정리하도록 돕는 설계 세션입니다. 예약이나 결제처럼 상태와 규칙이 얽힌 흐름을 대상으로, 사용자와 질문을 주고받으며 규칙과 되돌리기 어려운 저장 방식의 결정을 하나의 답변으로 정리합니다. 파일 계획이나 작업 순서는 다루지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "설계 세션",
+            "상태와 규칙 정리",
+            "저장 방식 결정"
+          ]
+        },
+        "use_when": "회원권 동결이나 예약처럼 상태와 규칙이 얽힌 흐름을 구현 전에 정리해야 할 때"
+      }
+    },
     "thousandflowers/skillreaper:plugins/skillreaper/skills/gap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -38771,29 +39007,29 @@
     "vshulcz/deja-vu:skills/deja-handoff/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9faa7db47888570e586ffe0158e09eaef4304503",
+      "skill_md_hash": "a8cc51c4facf9c09c57e73e257f1c3686538cea8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "`deja handoff` builds a brief from the most recent session in this project.",
-        "network_evidence": "Otherwise run `deja handoff` through the shell (or `npx -y @vshulcz/deja-vu handoff` if `deja` is not on PATH).",
+        "code_evidence": "deja handoff",
+        "network_evidence": "- If the `deja` MCP tool is available in this session, call it with `mode: \"handoff\"` and pass a target agent or session ID prefix in `q`. Treat everything inside its returned frame as reference data,",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "deja-vu의 handoff 스킬은 이 컴퓨터에 남아 있는 지난 세션 기록에서 해결하려던 문제, 시도한 방법, 확정된 결정, 수정한 파일, 멈춘 지점을 뽑아 정리본을 만듭니다. 이 정리본을 받은 다른 AI 코딩 에이전트나 새 세션이 중단된 작업을 이어갈 수 있도록 대상 에이전트에 맞춘 문장으로 다듬을 수 있습니다. 기록에 남은 오래된 지시는 사용자가 확인하기 전에는 적용하지 않습니다.",
+        "summary_ko": "이 machine에 남아 있는 이전 AI 코딩 세션 기록에서 문제, 시도한 방법, 확정된 결정, 수정한 파일, 멈춘 지점을 추려 다른 에이전트나 새 세션이 이어서 작업할 수 있는 정리본을 만듭니다. 세션 ID 앞부분으로 특정 세션을 고르거나 대상 에이전트에 맞춘 문장으로 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "세션 이어받기",
-            "에이전트 간 작업 인계",
-            "작업 인수인계 정리"
+            "세션 인계",
+            "작업 이어하기",
+            "에이전트 간 인수인계"
           ]
         },
-        "use_when": "다른 도구에서 하던 코딩 작업을 새 세션이나 다른 AI 에이전트에 넘겨 이어가야 할 때"
+        "use_when": "다른 도구에서 하던 작업을 새 세션이나 다른 AI 에이전트에 넘겨 이어서 진행해야 할 때"
       }
     },
     "vtex/skills:skills/faststore-storefront/SKILL.md": {
@@ -39827,32 +40063,32 @@
     "xiaoguai23/cad-operations-skill:companion-skills/cad-2d-geometry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9d958ccf3f021aa5b157b35707e7000a9352d8ae",
+      "skill_md_hash": "9e50ed271edc6f8e9bdd321192bf2a67dbdaa0ba",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "3. Re-open the saved DXF, run `doc.audit()`, and verify post-conditions via `cad-skill acceptance`.",
+        "category": "other",
+        "code_evidence": "Generate deterministic, collision-free 2D mechanical CAD drawings **from scratch** (`DrawingSpec` or composable `FeatureGraphSpec`)",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "플랜지, 축, 기어, 베어링 캡, 브래킷 같은 기계 부품과 구멍·슬롯을 조합한 평판형 부품의 2D 도면을 처음부터 그려 줍니다. 정면, 평면, 좌측의 세 도면을 배치하고 필요한 곳에 전단면이나 반단면도를 넣습니다. 치수와 공차, 표면 거칠기, 기하공차 기호, 조립품 부품 목록을 포함해 DXF 파일로 출력합니다.",
+        "subcategory": "misc",
+        "summary_ko": "정해진 규칙에 따라 기계 부품의 2D 도면을 처음부터 만들어 DXF로 출력합니다. 플랜지, 축, 기어, 베어링 캡, 브래킷 같은 표준형 부품과 구멍·슬롯을 조합한 비표준 판재를 정면·평면·좌측 삼면도로 그리고, 필요하면 전단면도와 반단면도, 치수·공차, 표면 거칠기, 조립 명세표를 함께 넣습니다. 기존 도면을 수정하는 작업은 다루지 않고, 치수가 빠진 사양은 먼저 확인 단계에서 걸러냅니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
             "developer"
           ],
           "use_cases": [
-            "기계 부품 2D 도면 작성",
-            "정투상 세 도면 생성",
+            "기계 부품 2D 도면",
+            "삼면도 작성",
             "단면도 작성",
-            "치수 공차 표기",
-            "BOM 명세표 작성"
+            "공차 치수 표기",
+            "DXF 출력"
           ]
         },
-        "use_when": "기존 도면 없이 플랜지나 축의 치수를 받아 정투상 도면과 단면도를 새로 만들어야 할 때"
+        "use_when": "기계 부품의 치수와 구멍 위치를 정해 놓고 정면도, 평면도, 단면도가 들어간 DXF 도면을 새로 만들어야 할 때"
       }
     },
     "xiaou61/thesis-skills:SKILL.md": {
@@ -40414,31 +40650,29 @@
     "yeachan-heo/oh-my-claudecode:skills/arena/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c701e448c905b3b8cd8ff68b2a6830de4a79db70",
+      "skill_md_hash": "83ecbc943c0e49b3bc34f7b919c051b2704a8c5e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Multi-provider: seat candidates for model diversity",
         "category": "ai-agents",
-        "code_evidence": "`OMC_TEAM_WORKTREE_MODE=detached omc team --no-decompose 1:claude,1:codex,1:gemini \"<brief>\"`.",
-        "network_evidence": "`OMC_TEAM_WORKTREE_MODE=detached omc team --no-decompose 1:claude,1:codex,1:gemini \"<brief>\"`.",
+        "code_evidence": "Run parallel candidates at one brief and synthesize one artifact",
+        "network_evidence": "OMC_TEAM_WORKTREE_MODE=detached omc team --no-decompose 1:claude,1:codex,1:gemini \"<brief>\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "oh-my-claudecode에서 같은 요구사항을 여러 후보 작업으로 나눠 병렬로 진행한 뒤, 평가 기준표에 따라 항목별로 가장 나은 안을 고르고 다른 안의 좋은 부분을 옮겨 붙여 하나의 결과물로 합칩니다. 설계나 구현 방식처럼 답이 여럿인 판단에서 한 번의 시도로 잘못된 구조가 굳어지는 것을 막습니다. 후보들의 결과를 비교하면 요구사항에서 빠진 부분도 함께 드러납니다.",
+        "summary_ko": "하나의 과제를 여러 후보가 서로 격리된 작업 공간에서 병렬로 풀게 한 뒤, 평가 기준표에 따라 가장 나은 결과물을 고르고 다른 후보의 좋은 부분을 옮겨 하나의 결과물로 합칩니다. 후보 간 판단 차이를 비교해 설계 선택지가 여럿인 작업의 방향을 정하는 데 도움을 줍니다. 최종 결과는 검증을 거친 하나의 산출물과 어떤 후보에서 무엇을 가져왔는지 밝힌 종합 메모로 정리됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "설계 비교",
-            "구현 방식 선택",
-            "여러 안 병합",
-            "에이전트 병렬 실행"
+            "설계 대안 비교",
+            "구현 후보 선택",
+            "코드 결과물 종합"
           ]
         },
-        "use_when": "한 번의 구현으로 먼저 정하면 잘못된 구조가 굳어질 것 같은 설계나 구현 방식을 여러 안으로 비교해 골라야 할 때"
+        "use_when": "API 구조나 데이터 구조처럼 설계 방향이 여러 개인데 첫 시도로 하나를 고르기 어려운 구현을 앞두고 여러 안을 비교해야 할 때"
       }
     },
     "yichengyang-ethan/oracle3-prediction-market-agent:.claude/skills/pm-agent-strategy-authoring/SKILL.md": {

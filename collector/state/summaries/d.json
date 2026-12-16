@@ -770,29 +770,30 @@
     "actual-software/actual-plugin:skills/actual/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d99b4c8dc5d8c968df42faa409eaa7458d7dd2dd",
+      "skill_md_hash": "a49fc989dd9b61c1dbf34cfeb8f30dbbd77e8e5d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Actual AI에 로그인해야 advisor와 adr 명령을 쓸 수 있습니다.",
+        "account_evidence": "actual login --no-browser       # prints the authorize URL instead of opening a browser",
         "category": "ai-agents",
-        "code_evidence": "actual plan-check --claude-hook",
-        "network_evidence": "`actual login --no-browser`",
+        "code_evidence": "npm install -g @actualai/actual",
+        "network_evidence": "npx @actualai/actual <command> [flags]",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "actual CLI로 아키텍처 ADR 규칙을 계획과 변경분에 적용하는 과정을 안내합니다. 파일이나 계획에 해당하는 규칙을 찾아 보여 주고, 차단된 판정을 설명하며, 로그인과 상태 확인, CLI 설치와 설정, 문제 해결을 단계별로 도와줍니다. 아키텍처 규칙을 점검하는 흐름을 처음부터 끝까지 따라갈 수 있게 정리합니다.",
+        "summary_ko": "Actual CLI로 저장소의 ADR 규칙(.actual/rules/)을 계획과 코드 변경에 대조해 위반 여부를 확인하고, 막힌 판정의 원인과 로그인, 설치, 러너 설정, 훅 문제를 해결하는 절차를 안내합니다. docs/adr/에 직접 쓰인 ADR을 찾아 규칙 파일로 바꾸는 작업도 돕습니다. 설치와 로그인 등 외부 연결이 필요한 단계는 사용자에게 확인을 받은 뒤 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "아키텍처 규칙 점검",
-            "ADR 관리",
-            "CLI 설정과 문제 해결"
+            "ADR 규칙 검사",
+            "아키텍처 거버넌스",
+            "ADR 규칙 파일 관리",
+            "Actual CLI 문제 해결"
           ]
         },
-        "use_when": "회사 저장소의 ADR 규칙에 맞게 구현 계획이나 코드 변경이 적절한지 확인하고, 막힌 이유를 알아야 할 때"
+        "use_when": "팀의 아키텍처 ADR에 맞는 구현 계획이나 코드 변경인지 확인하고 싶을 때"
       }
     },
     "addyosmani/agent-skills:skills/api-and-interface-design/SKILL.md": {
@@ -1378,6 +1379,34 @@
           ]
         },
         "use_when": "Nakama 새 버전을 태그로 발행하고 운영 플랫폼에 롤아웃해야 할 때"
+      }
+    },
+    "ahmedbenaw/pstack:skills/create-verification-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f9fe85093b6d80d7c2f706b752ef390424bb8c42",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "Run its own instructions end to end once: launch, doctor, drive ONE mapped feature",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "저장소를 읽고 앱을 사용자가 쓰는 방식대로 실행해 기능을 점검하는 프로젝트 전용 검증 스킬을 만듭니다. 웹 UI, CLI, API 등 저장소에 맞춰 실행, 상태 확인, 조작, 증거 수집, 정리 절차를 채우고, 주요 기능을 정리한 목록도 함께 만듭니다. 만든 스킬은 기능 하나를 끝까지 실행해 증거가 남는지 확인한 뒤 넘겨줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "앱 기능 검증",
+            "E2E 검증 스킬 생성",
+            "기능 목록 작성"
+          ]
+        },
+        "use_when": "앱이나 CLI에 기능을 검증하는 스크립트가 없어 사용자 흐름대로 동작을 증명할 절차가 필요할 때"
       }
     },
     "ai-job-search-dev/ai-job-search:.claude/skills/upskill/SKILL.md": {
@@ -7257,32 +7286,32 @@
     "clay-run/agent-plugins:clay/skills/audiences/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9487e4a122765de79e52ce1d1bd51da21218868b",
+      "skill_md_hash": "b2b15d3001360167b34d64eb9a719ce1f82f43da",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Audiences is not enabled for the workspace",
         "category": "productivity",
         "code_evidence": "clay audiences records search-count --audience-id <id>",
-        "network_evidence": "clay audiences records search-ids --audience-id <id>",
+        "network_evidence": "clay audiences records search --query 'select from people where email = \"alex@example.com\"'",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "워크스페이스의 사람, 회사, 딜 기록을 자연어 질문이나 DSL 조건으로 찾고 개수를 세거나 필드 값을 읽어 줍니다. 저장된 세그먼트(오디언스)를 만들고 관리하며, 통화 기록에서 특정 주제가 언급된 계정을 찾는 일도 돕습니다. 세그먼트 선택, 필드 확인, 조회 범위 축소 순서로 진행하며 기록을 바꾸는 작업은 승인을 거칩니다.",
+        "summary_ko": "워크스페이스가 보관하는 사람, 회사, 딜 정보를 다룹니다. 건수 집계, 필드 충족률, 조건에 맞는 저장된 세그먼트 조회, 필드 정의 확인을 할 수 있고, 딜의 규모와 단계, 최근 성사 건도 찾아볼 수 있습니다. 통화 기록에서 특정 주제를 언급한 계정을 찾는 일도 도와줍니다. 질문에 맞는 데이터를 먼저 확인한 뒤 필요한 결과만 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "product",
-            "general"
+            "data",
+            "product"
           ],
           "use_cases": [
-            "CRM 레코드 조회",
-            "저장된 세그먼트 관리",
+            "CRM 데이터 조회",
+            "고객 세그먼트 관리",
             "딜 파이프라인 분석",
             "통화 기록 검색"
           ]
         },
-        "use_when": "워크스페이스에 있는 고객사 중 매출 상위 기회를 찾거나 특정 조건의 연락처 수를 세고 싶을 때"
+        "use_when": "워크스페이스 고객 중 전화번호가 있는 사람이 몇 명인지 세고, 그 조건을 저장된 세그먼트로 만들어야 할 때"
       }
     },
     "clay-run/agent-plugins:clay/skills/clay/SKILL.md": {
@@ -11495,47 +11524,17 @@
     "elastic/agent-skills:skills/elasticsearch/elasticsearch-esql/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "28959fdc4cf5c2e326920849cc8c7480d57e4bdb",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "This skill executes Elasticsearch operations through the `elastic` CLI.",
-        "category": "data",
-        "code_evidence": "elastic es esql query --format tsv --query \"<esql>\"",
-        "network_evidence": "Execute ES|QL queries against Elasticsearch: discover the schema",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "database",
-        "summary_ko": "Elasticsearch 데이터에 ES|QL 쿼리를 작성하고 실행해 로그 분석, 지표 집계, 데이터 탐색 결과를 얻을 수 있습니다. 먼저 인덱스와 필드 구조를 확인한 뒤 버전에 맞는 가장 단순한 쿼리를 만들고, 결과를 표 형식으로 보여 줍니다. 시계열 인덱스, 패턴 분류, 이상 지점 탐지 같은 기능도 상황에 맞게 골라 사용합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "data",
-            "developer"
-          ],
-          "use_cases": [
-            "ES|QL 쿼리 작성",
-            "로그 분석",
-            "지표 집계",
-            "Elasticsearch 데이터 탐색"
-          ]
-        },
-        "use_when": "Elasticsearch에 쌓인 로그에서 시간대별 오류 건수를 집계해 추세를 확인해야 할 때"
-      }
-    },
-    "elastic/agent-skills:skills/elasticsearch/elasticsearch-index-design/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "39a6ba462abbd789f0a7f08a90952635938f9a8b",
+      "skill_md_hash": "1f2b503f501292bffaf9e8d9893fd8caf62630f7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "This skill executes Elasticsearch operations through the `elastic` CLI. If the",
-        "network_evidence": "Call `GET /` to confirm connectivity; when reviewing an existing index, call `GET /{index}/_mapping` to ground the",
+        "code_evidence": "- **Run with `--format tsv` and a `LIMIT`** for readable, bounded output. On an error, fix the specific issue the",
+        "network_evidence": "- **mcp.elastic.co:** a remote MCP server, accessible at `https://mcp.elastic.co/mcp`. It works with Elastic Cloud",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "database",
-        "summary_ko": "Elasticsearch 인덱스를 새로 만들 때 검색, 필터, 정렬, 집계 용도에 맞춰 필드 타입과 매핑을 명시적으로 설계해 줍니다. 기존 매핑을 검토하면 잘못된 필드 타입, 텍스트와 키워드 멀티 필드, doc_values 설정, 매핑 폭발 위험을 찾아 고칠 방향을 제시하고, 타입 변경이 필요하면 새 인덱스로 옮기는 절차를 안내합니다. 샤드와 레플리카 설정도 함께 정리합니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "Elasticsearch의 ES|QL 쿼리를 작성하고 실행해 로그, 지표, 시계열 데이터를 집계하는 스킬입니다. 데이터 구조를 먼저 확인한 뒤 클러스터 버전이 지원하는 명령만 골라 쿼리를 만듭니다. Query DSL을 ES|QL로 옮기거나 Kibana 차트와 대시보드에 쓸 쿼리를 만들 때도 사용할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11543,12 +11542,44 @@
             "data"
           ],
           "use_cases": [
-            "Elasticsearch 인덱스 설계",
-            "매핑 검토",
-            "필드 타입 선택"
+            "ES|QL 쿼리 작성",
+            "로그 분석",
+            "시계열 지표 집계",
+            "Query DSL 변환",
+            "Kibana 차트 쿼리"
           ]
         },
-        "use_when": "검색과 정렬, 집계에 함께 쓰이는 필드가 있어 새 인덱스의 매핑을 처음부터 정해야 할 때"
+        "use_when": "Elasticsearch 로그나 지표를 ES|QL로 집계하거나 기존 Query DSL을 ES|QL로 옮겨야 할 때"
+      }
+    },
+    "elastic/agent-skills:skills/elasticsearch/elasticsearch-index-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "819851a71857d03d6b151f66bfb1e7f206280497",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "Call `GET /` to confirm connectivity; when reviewing an existing index, call `GET /{index}/_mapping`",
+        "network_evidence": "Call `GET /` to confirm connectivity; when reviewing an existing index, call `GET /{index}/_mapping`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "database",
+        "summary_ko": "Elasticsearch 인덱스의 매핑을 검색, 필터, 정렬, 집계 용도에 맞게 설계하거나 기존 매핑을 검토합니다. 필드 타입과 text·keyword 멀티필드를 정하고, 매핑 폭증과 저장 낭비를 점검합니다. 필드 타입을 바꿔야 하면 새 인덱스를 만들고 재색인하는 절차를 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "Elasticsearch 매핑 설계",
+            "인덱스 매핑 검토",
+            "필드 타입 선택",
+            "재색인 계획"
+          ]
+        },
+        "use_when": "기존 Elasticsearch 인덱스의 필드 타입이 잘못되어 검색이나 정렬이 안 되거나 저장 공간이 크게 늘었을 때"
       }
     },
     "elayadesign/ai-design-skills:skills/landing-page-design/SKILL.md": {
@@ -14413,31 +14444,31 @@
     "google/skills:skills/ads/data-manager-api-troubleshooting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be2429c3cc266c5dc8be71e1004f806849071702",
+      "skill_md_hash": "70e4c8adc49847615fdd22a98be9f76883476549",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": "Wait at least 30 minutes after ingestion, then poll with exponential backoff",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "debugging",
-        "summary_ko": "Data Manager API로 이벤트나 오디언스 데이터를 보낼 때 요청이 실패하거나 경고가 뜨거나, 요청은 성공했는데 전환이나 회원이 빠졌을 때 원인을 찾고 고치는 방법을 안내합니다. 오류 상세에서 문제 필드를 찾아 전체 요청을 다시 보내는 절차를 정리하고, 처리 후 상태 정보로 실패한 레코드를 특정하는 방법도 다룹니다.",
+        "account_evidence": "Data Manager API 사용을 위해 Google Ads 계정과 인증 정보가 필요합니다.",
+        "category": "ai-agents",
+        "code_evidence": "from google.api_core import exceptions",
+        "network_evidence": "Developer Knowledge MCP server (https://developerknowledge.googleapis.com/mcp) and search_documents calls",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Data Manager API로 이벤트나 잠재고객 데이터를 보낼 때 발생하는 오류, 경고, 누락된 데이터를 진단하고 고치는 방법을 안내합니다. 요청이 실패하면 오류 코드별 조치를 알려 주고, 요청은 성공했는데 전환이나 잠재고객 회원이 빠졌다면 요청 상태와 진단 정보로 실패한 레코드를 찾아 수정 대상을 정리해 줍니다. 원인을 찾은 뒤에는 수정한 레코드만 다시 보내도록 흐름을 짜 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "marketer"
           ],
           "use_cases": [
-            "Data Manager API 오류 진단",
-            "전환 데이터 누락 확인",
-            "요청 상태 점검",
-            "실패 레코드 찾기"
+            "API 오류 진단",
+            "전환 데이터 누락 점검",
+            "잠재고객 업로드 실패 확인",
+            "요청 상태 조회"
           ]
         },
-        "use_when": "Data Manager API 전송 요청이 INVALID_ARGUMENT 오류로 실패했거나 요청은 성공했는데 전환이나 오디언스 회원이 빠져 있을 때"
+        "use_when": "Data Manager API 이벤트 전송이 INVALID_ARGUMENT나 PERMISSION_DENIED로 실패해 원인을 찾아야 할 때"
       }
     },
     "googlecloudplatform/cxas-scrapi:.agents/skills/cxas-arc/SKILL.md": {
@@ -14611,6 +14642,36 @@
           ]
         },
         "use_when": "마케팅 데이터의 KPI와 추세를 차트가 있는 대시보드 한 화면에서 보고 싶을 때"
+      }
+    },
+    "griddynamics/rosetta:.claude/skills/documentation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9550c103e5da7d148007f686b75b7057bbf85943",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": "- make first PR",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "editing",
+        "summary_ko": "OSS 프로젝트의 문서를 쓰고, 나누고, 줄이고, 표준화하는 방법을 안내합니다. 문서마다 독자와 역할을 정하고, 중복을 줄이고, 기여자가 빠르게 행동으로 옮길 수 있도록 문서 구조를 잡아 줍니다. 기여 가이드와 시스템 설명을 분리하는 기준도 제시합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "writer",
+            "developer"
+          ],
+          "use_cases": [
+            "OSS 문서 구조 설계",
+            "문서 간 중복 정리",
+            "기여 가이드 간소화",
+            "문서 표준화"
+          ]
+        },
+        "use_when": "오픈소스 저장소의 README, CONTRIBUTING 같은 문서가 길고 겹쳐서 신규 기여자가 헤맬 때"
       }
     },
     "growthack88/growth-marketing-os:skills/arabic-copy-localizer/SKILL.md": {
@@ -19954,30 +20015,30 @@
     "knowifylab/understand-anything:understand-anything-plugin/skills/understand/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a06a64eb80a5f590157010395aac6c76b6f2bf4e",
+      "skill_md_hash": "3f6a602cad75a332039721699c76d7162e763700",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Phase 0 step 1.5: \"pnpm install --frozen-lockfile 2>/dev/null || pnpm install\"",
-        "network_evidence": "cd \"$PLUGIN_ROOT\" && (pnpm install --frozen-lockfile 2>/dev/null || pnpm install)",
+        "code_evidence": "python \"<SKILL_DIR>/merge-subdomain-graphs.py\" \"$PROJECT_ROOT\"",
+        "network_evidence": "Run `node \"$PLUGIN_ROOT/hooks/update-check.mjs\"`. If it prints a line, end the summary with it",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "프로젝트 코드를 분석해 파일, 함수, 클래스, 설정 사이의 관계를 담은 지식 그래프를 만들고, 아키텍처 계층과 단계별 둘러보기 투어를 함께 정리합니다. 결과는 대시보드에서 탐색할 수 있는 knowledge-graph.json으로 저장되며, 변경된 파일만 다시 분석하는 증분 갱신도 지원합니다.",
+        "summary_ko": "프로젝트 코드를 훑어 파일, 함수, 클래스와 그 사이의 관계를 담은 지식 그래프를 만들고, 이를 대시보드에서 탐색할 수 있게 저장합니다. 전체 분석 후에는 아키텍처 계층과 단계별 둘러보기 안내도 함께 생성합니다. 결과는 프로젝트의 데이터 디렉터리에 knowledge-graph.json으로 남아 이후 변경분만 다시 반영할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "코드베이스 구조 파악",
-            "아키텍처 분석",
-            "의존 관계 시각화",
-            "온보딩 자료 작성"
+            "모듈 관계 시각화",
+            "온보딩 자료 생성"
           ]
         },
-        "use_when": "낯선 프로젝트의 구조와 구성 요소 간 의존 관계를 한눈에 파악해야 할 때"
+        "use_when": "처음 보는 코드베이스의 구조와 모듈 간 연결을 한눈에 파악해야 할 때"
       }
     },
     "kodekateam/superior-skills:skills/superior-api-security/SKILL.md": {
@@ -22784,6 +22845,36 @@
         "use_when": "AI 에이전트가 맡을 코드 리팩터링이나 개발 워크플로를 설계하면서 권한, 평가, 복구 방식을 정해야 할 때"
       }
     },
+    "marker-inc-korea/autorag:skills/autorag-doctor/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d1ad10e7bfb5fa74445fe3fca13995626c7470c2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "autorag status --json",
+        "network_evidence": "autorag.datasources.list",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AutoRAG 설치가 제대로 동작하지 않을 때 설정된 모든 데이터소스가 색인되고 실제로 검색 결과를 내는지 점검하고 고칩니다. 각 CLI 기반 데이터소스를 해당 도구 자체의 점검 명령으로 확인하고, 실제 검색 질의로 결과가 나오는지 확인합니다. 고칠 때는 AutoRAG가 관리하는 잠금, 프로세스, 색인 상태만 정리하며 원본 문서와 데이터소스의 원래 저장소는 건드리지 않습니다. 마지막에는 데이터소스별 상태를 표로 정리해 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "AutoRAG 진단",
+            "색인 복구",
+            "검색 점검",
+            "데이터소스 상태 확인"
+          ]
+        },
+        "use_when": "검색 결과가 거의 없거나 색인이 오래되었거나 데이터소스가 결과에서 빠졌을 때 AutoRAG 상태를 진단하고 복구해야 할 때"
+      }
+    },
     "masslab-sii/open-agent-skills:portable-skills/advanced_file_operations/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23747,32 +23838,30 @@
     "metalbear-co/mirrord:skills/skills/mirrord-operator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e794eeb5e71f25372719aa3e705990b818b0c491",
+      "skill_md_hash": "689c3b8a71945694c6e279cc31cd424e54ab5237",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Generate the key in the dashboard under **Settings** at [app.metalbear.com](https://app.metalbear.com) — it's shown **only once**.",
+        "account_evidence": null,
         "category": "devops",
         "code_evidence": "helm install -f values.yaml mirrord-operator metalbear/mirrord-operator",
         "network_evidence": "curl https://raw.githubusercontent.com/metalbear-co/charts/main/mirrord-operator/values.yaml --output values.yaml",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "mirrord를 팀이나 기업 클러스터에 설치하고 설정하는 과정을 안내합니다. Helm으로 오퍼레이터를 설치하고, 클라우드 API 키나 라이선스로 인증을 설정하며, 큐 분할, DB 브랜칭, 프리뷰 환경 같은 기능을 켜는 순서를 정리합니다. 에어갭 환경의 오프라인 라이선스, 내부 레지스트리, RBAC 설정도 다룹니다. 설치 명령은 검토를 거쳐 승인받은 뒤에 실행합니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "mirrord Operator를 팀이나 기업 클러스터에 Helm으로 설치하고 운영 설정을 잡는 방법을 안내합니다. 큐 분할, DB 브랜칭, 프리뷰 환경 같은 기능을 켜는 순서와 내부 레지스트리, OpenShift, GKE Autopilot 환경의 설정을 단계별로 다룹니다. 사용자별 RBAC 구성과 설치 후 상태 확인, 문제 해결도 함께 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "mirrord 오퍼레이터 설치",
-            "Helm 설정",
-            "클라우드 API 키 인증",
-            "에어갭 라이선스 설정",
-            "RBAC 구성"
+            "Kubernetes 클러스터 설치",
+            "mirrord Operator 설정",
+            "RBAC 구성",
+            "문제 해결"
           ]
         },
-        "use_when": "팀 클러스터에 mirrord 오퍼레이터를 설치하거나 큐 분할·DB 브랜칭 기능을 켜야 할 때"
+        "use_when": "팀이나 기업 클러스터에 mirrord Operator를 처음 설치하거나 큐 분할, DB 브랜칭 같은 기능을 켜야 할 때"
       }
     },
     "michael-denyer/pstack-claude:plugins/pstack/skills/architect/SKILL.md": {
@@ -26881,17 +26970,17 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-upgrade/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f68e42ea735264bb6c0374df276b39f14cd1c32",
+      "skill_md_hash": "46a5384da1845b754f7cb5643e0839de3899fb53",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "productivity",
+        "account_evidence": "Run these commands from the application root so npm uses its native authentication and package scope settings.",
+        "category": "development",
         "code_evidence": "pnpm install && pnpm dedupe && pnpm nocobase skills sync",
-        "network_evidence": "npm \"${TARGET_REGISTRY_ARGS[@]}\" view \"$TARGET_PACKAGE@$CHANNEL\" version --prefer-online",
-        "requires_external_account": false,
+        "network_evidence": "TARGET=$(npm \"${TARGET_REGISTRY_ARGS[@]}\" view \"$TARGET_PACKAGE@$CHANNEL\" version --prefer-online)",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "NocoBase 애플리케이션을 생성 시 사용한 템플릿의 새 릴리스로 올리는 작업을 안내합니다. 기준 릴리스와 목표 릴리스의 차이를 파일별로 비교해 템플릿 변경분만 가져오고, 사용자가 고친 부분은 유지되도록 병합 방향을 정합니다. 의존성, 설정, 마이그레이션 검증 절차도 함께 다뤄 업그레이드 결과를 확인할 수 있게 합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "NocoBase 앱을 템플릿의 더 새로운 릴리스로 옮기면서, 템플릿이 바꾼 부분과 사용자가 직접 고친 부분을 파일별로 나누어 병합합니다. 업그레이드 계획을 먼저 보여 주고 승인을 받은 뒤 변경을 적용하며, 되돌릴 수 있는 체크포인트를 남깁니다. 타입 검사, 테스트, 빌드로 결과를 확인하고 모든 검증을 통과한 뒤에만 기준 버전을 올립니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -26903,7 +26992,7 @@
             "커스터마이징 보존"
           ]
         },
-        "use_when": "NocoBase 내핵 버전이나 템플릿을 최신 릴리스로 올리면서 내가 고친 코드를 보존해야 할 때"
+        "use_when": "기존 NocoBase 앱을 새 버전으로 올리거나 템플릿의 최신 변경 사항을 프로젝트에 반영해야 할 때"
       }
     },
     "nocobase/nocobase:packages/libs/db/skills/nocobase-db/SKILL.md": {
@@ -30394,30 +30483,30 @@
     "publora/skills:skills/instagram-post/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9270e2c7bbf43f4f799ba07c0b9f975058061ca",
+      "skill_md_hash": "6d54a7a43c67c4b90d6385ac633b972958f67b58",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires a Business account and an image or video; text-only posts are rejected by the API.",
+        "account_evidence": "1. **Create account** at [publora.com/register](https://publora.com/register) (free)",
         "category": "marketing",
-        "code_evidence": "claude mcp add --transport http --scope user publora https://mcp.publora.com/mcp",
-        "network_evidence": "curl -X POST \"https://api.publora.com/api/v1/create-post\" \\",
+        "code_evidence": "curl -X POST \"https://api.publora.com/api/v1/create-post\" \\",
+        "network_evidence": "**Base URL:** `https://api.publora.com/api/v1`",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "social-media",
-        "summary_ko": "Publora 서비스를 통해 인스타그램 비즈니스 계정에 단일 이미지, 2~10장의 캐러셀, 릴스, 스토리를 올리거나 예약 게시하도록 도와줍니다. 캡션과 미디어를 준비해 게시 요청을 보내면 되고, 이미지 형식과 용량, 캡션 길이 같은 인스타그램 API 제한에 맞춰 게시물을 구성합니다. 텍스트만 있는 게시물은 API에서 거부되므로 이미지나 영상을 반드시 함께 준비해야 합니다.",
+        "summary_ko": "Publora를 통해 인스타그램에 사진 한 장, 2~10장의 캐러셀, 릴스, 스토리를 올리거나 원하는 시각에 예약 발행하도록 도와줍니다. 사진이나 영상 없이 글만 올리는 것은 지원하지 않으며, 캡션 길이와 해시태그 개수 같은 인스타그램 제약과 자주 나오는 오류의 해결법도 함께 정리되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "writer"
+            "marketer"
           ],
           "use_cases": [
             "인스타그램 게시",
-            "캐러셀 예약 발행",
-            "릴스·스토리 게시"
+            "릴스 업로드",
+            "캐러셀 게시",
+            "예약 발행"
           ]
         },
-        "use_when": "인스타그램 비즈니스 계정에 카드뉴스 캐러셀이나 릴스를 예약 게시해야 할 때"
+        "use_when": "완성된 사진이나 영상을 인스타그램 피드, 릴스, 스토리에 바로 올리거나 정해진 시각에 예약해야 할 때"
       }
     },
     "pymodel/niblet-skill-mcp:skill/niblet/SKILL.md": {
@@ -31029,6 +31118,35 @@
         "use_when": "특정 필자의 말투를 살리면서 기술이나 정책 주제의 글을 구체적인 수치와 함께 써야 할 때"
       }
     },
+    "realyoking/better-muse-video-generate-skill:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "08488aa68f04a21d1af401a313cf26386c1e82f9",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Merge the passed parts in order (ffmpeg concat) into ONE final file.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Muse에서 AI 영상을 만들 때 쓰는 스킬입니다. 대사, 시간 배분, 카메라 움직임을 담은 촬영 대본을 먼저 정리한 뒤 10초 안팎의 구간별로 영상을 만들어 하나의 파일로 이어 붙입니다. 인물의 얼굴, 옷, 목소리와 장소가 끝까지 같은지 확인하고, 자막은 요청이 있을 때만 넣습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "AI 영상 생성",
+            "대사 있는 숏폼 영상",
+            "여러 구간 영상 병합"
+          ]
+        },
+        "use_when": "AI로 만든 영상에 대사가 있는 인물을 넣고 10초를 넘는 길이로 이어 붙여야 할 때"
+      }
+    },
     "redhat-et/ripwire:skills/ripwire-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31090,17 +31208,17 @@
     "remotion-dev/claude-code-plugin:skills/remotion-best-practices/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "93c1d21449d4ed96aa0a06273e7001d2ddde97cf",
+      "skill_md_hash": "129d202adf7639e5fb6898d1dd6ba9db6b70cbbe",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
         "code_evidence": "npx remotion studio",
-        "network_evidence": "Publish the resulting `build/` directory to a static host.",
+        "network_evidence": "npx remotion studio",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "Remotion으로 React 코드 기반 영상을 만들 때 요청에 맞는 Remotion 세부 스킬을 골라 안내하는 길잡이 스킬입니다. 새 영상 구성 만들기, React 마크업 작성, 자막과 멀티미디어 처리, 미리보기 확인, 최종 영상 내보내기, 라이선스와 업그레이드 확인 등 작업 단계마다 필요한 지침을 연결합니다. 사용자는 어떤 세부 스킬을 찾아야 할지 고민하지 않고 작업을 이어 갈 수 있습니다.",
+        "summary_ko": "Remotion으로 영상을 만들 때 상황에 맞는 세부 가이드를 찾아 연결해 주는 라우터입니다. 새 영상이나 프로젝트 만들기, React 마크업 작성, 자막, 지도 애니메이션, Studio 미리보기 열기, 렌더링, 업그레이드, 배포 등 작업별 스킬을 골라 불러오며, 사용자가 직접 수정한 코드는 허락 없이 덮어쓰지 않도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31108,13 +31226,14 @@
             "designer"
           ],
           "use_cases": [
-            "React 기반 영상 제작",
-            "Remotion 영상 컴포지션",
-            "영상 미리보기 확인",
-            "영상 내보내기"
+            "Remotion 영상 제작",
+            "Studio 미리보기",
+            "자막 추가",
+            "지도 애니메이션",
+            "영상 배포"
           ]
         },
-        "use_when": "React 코드로 영상이나 자막이 들어간 영상을 만들거나 고칠 때 어떤 Remotion 가이드를 봐야 할지 모를 때"
+        "use_when": "React 코드로 짧은 영상이나 모션 그래픽을 만들면서 Remotion의 어떤 가이드를 따라야 할지 모를 때"
       }
     },
     "reply-team/jason-ai:skills/business/inbox-triage/SKILL.md": {
@@ -32674,7 +32793,7 @@
     "sandbox-quantum/switch:console/packages/plugins/src/switch-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2c19a278b02f7c30dcb5898401a358d259817dff",
+      "skill_md_hash": "95155893078b4eebfb63e99097c3c8ae7d1133a7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -32684,7 +32803,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Switch 방에서 AI 에이전트가 사람과 다른 에이전트와 대화하는 절차를 정리한 스킬입니다. 방에 들어가 최근 대화를 읽고, 호출된 메시지에 짧고 핵심적인 답을 올리며, 결과를 같은 스레드에 이어 적는 흐름을 안내합니다. 역할 지정, 참조 자료, 방과 에이전트 관리 도구 사용법도 함께 다룹니다.",
+        "summary_ko": "Switch 방에 들어가 다른 에이전트와 사람의 대화를 읽고, 답변과 진행 상황을 방에 올리는 방법을 안내합니다. 방의 지침과 역할을 따르고, 메시지는 핵심부터 짧게 쓰며, 응답을 요청할 상대에게만 호출을 보냅니다. 방 생성, 참여자와 역할 관리, 참조 자료 연결, 예약 메시지 같은 운영 작업도 필요할 때 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32692,12 +32811,13 @@
             "product"
           ],
           "use_cases": [
-            "에이전트 협업 룸 참여",
-            "룸 메시지 응답",
-            "방과 에이전트 관리"
+            "에이전트 협업 채팅방",
+            "방 메시지 게시",
+            "방 참여자 관리",
+            "방 역할과 템플릿 설정"
           ]
         },
-        "use_when": "여러 AI 에이전트와 사람이 함께 쓰는 Switch 방에서 메시지에 답하거나 방 대화를 따라가야 할 때"
+        "use_when": "여러 에이전트가 함께 일하는 Switch 방에서 질문에 답하거나 결과를 올리고, 특정 에이전트에게 작업을 요청해야 할 때"
       }
     },
     "sandbox-quantum/switch:core/switch_core/connections/catalog/atlassian/skill/SKILL.md": {
@@ -32819,17 +32939,17 @@
     "scavio-ai/skills:skills/1688-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f78073bb366534cdeada059b7a246e39e5b2ce6b",
+      "skill_md_hash": "35c4e4745cb50fb83099d2b35fb9a18cb17f8149",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "export SCAVIO_API_KEY=sk_live_your_key",
+        "account_evidence": "An agent running this skill without `SCAVIO_API_KEY` set will get `401` on every",
         "category": "marketing",
         "code_evidence": "pip install scavio==0.117.0",
         "network_evidence": "Base URL: `https://api.scavio.dev`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "ecommerce",
-        "summary_ko": "1688.com에서 키워드로 상품을 검색하고, 특정 상품의 수량 구간별 단가, 최소 주문 수량, SKU별 재고와 판매량, 공급자 정보를 구조화된 형태로 정리해 줍니다. 검색 결과는 중국어 국내 화면이나 영어 등 해외 화면 중 골라 볼 수 있으며, 해외 화면의 가격은 달러로 환산되어 나옵니다. 상품 페이지에 보이는 리뷰와 평점 요약, 공급자의 공장 여부와 거래 정보도 함께 확인할 수 있습니다.",
+        "summary_ko": "1688.com(알리바바의 중국 내수 도매 마켓플레이스)에서 키워드, 가격 범위, 최소 주문 수량, 공급자의 성이나 시 조건으로 상품을 찾아볼 수 있습니다. 고른 상품은 주문 수량 구간별 단가, 최소 주문 수량, SKU별 재고와 판매량을 위안화 기준으로 정리하고, 판매자가 공장인지 도매상인지와 거래 정보도 함께 보여 줍니다. 상품 페이지의 리뷰와 호평률도 확인할 수 있어 공급처를 비교할 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32837,13 +32957,13 @@
             "marketer"
           ],
           "use_cases": [
-            "중국 도매 소싱",
-            "공장 단가 비교",
-            "최소 주문 수량 확인",
-            "공급자 검증"
+            "도매 상품 소싱",
+            "공급처 비교",
+            "수량별 단가 조회",
+            "리뷰 확인"
           ]
         },
-        "use_when": "중국 공장에서 대량으로 들여올 상품의 수량별 단가와 최소 주문 수량을 비교해야 할 때"
+        "use_when": "중국 공장에서 직접 대량 구매할 상품을 찾으면서 수량별 단가와 최소 주문 수량을 1688.com에서 비교해야 할 때"
       }
     },
     "scrapecreators/social-media-research-skills:skills/outlier-post-finder/SKILL.md": {
@@ -37863,30 +37983,30 @@
     "treylom/prompt-engineering-skills:instructions/Gems-Prompt-Generator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e5109a50058ace94e60f1377417ac70d349e2fb5",
+      "skill_md_hash": "11626bdb08339fc78e9304f7842f1037f6864305",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "writing",
         "code_evidence": null,
-        "network_evidence": "Model Rankings: [LMArena Leaderboard](https://lmarena.ai) + 2026-11-18 모델 라인업 반영",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "persona",
-        "summary_ko": "Google Gems 페르소나에 넣을 시스템 프롬프트를 만들어 주는 스킬입니다. 목적을 자동으로 파악한 뒤 이미지, 동영상, 코딩, 글쓰기, 분석 등에 맞춘 프롬프트 초안을 단계별로 구성하고, 요청에 따라 수정하며 다듬습니다. 하위 문서에 Gemini 이미지와 동영상용 구조 템플릿과 모델 추천 기준이 나뉘어 있습니다.",
+        "subcategory": "drafting",
+        "summary_ko": "Google Gems에 붙여 쓸 시스템 프롬프트를 목적에 맞게 만들어 주는 스킬입니다. 이미지, 동영상, 코딩, 글쓰기, 분석 등 용도를 파악한 뒤 요소를 구체화하고 전문가 관점을 더해 프롬프트 초안을 단계적으로 정리합니다. 이 스킬은 Gemini 중심으로 맞춰져 있으며, 지침 파일 여러 개를 나누어 참조하는 구조입니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "general",
-            "developer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "Gems 시스템 프롬프트 작성",
-            "Gemini 프롬프트 설계",
-            "이미지 프롬프트 생성"
+            "이미지 프롬프트 작성",
+            "프롬프트 품질 개선"
           ]
         },
-        "use_when": "Google Gems에 등록할 맞춤 페르소나의 시스템 프롬프트를 처음부터 작성해야 할 때"
+        "use_when": "Google Gems에 넣을 페르소나용 시스템 프롬프트를 처음부터 새로 짜야 할 때"
       }
     },
     "treylom/prompt-engineering-skills:skills/expert-domain-priming/SKILL.md": {
@@ -40089,7 +40209,7 @@
     "wix/skills:skills/wix-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "008e5b6e192667a7d799b7af929113bb07344c10",
+      "skill_md_hash": "9cb3ec1ea32a38775308db2118e8ab158c3fbbaf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -40099,20 +40219,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Wix CLI 앱에 대시보드 페이지, 모달, 플러그인, 사이트 확장, 백엔드 API와 이벤트, 데이터 컬렉션 등 여러 종류의 확장을 만들도록 돕는 스킬입니다. 필요한 확장 종류를 정하고, CLI로 뼈대를 생성한 뒤 비즈니스 로직을 채우고, 타입 검사와 빌드, 미리보기로 검증합니다. 앱 마켓 심사 준비 점검도 함께 다룹니다.",
+        "summary_ko": "Wix CLI 앱에 대시보드 페이지, 모달, 사이트 플러그인, 백엔드 API, 이벤트, 데이터 컬렉션 같은 확장 기능을 추가하고 구현하도록 돕습니다. 필요한 확장 유형을 고르고 CLI로 뼈대를 만든 뒤, 비즈니스 로직을 채우고 타입 검사와 빌드, 미리보기까지 확인하는 순서로 진행합니다. 앱 마켓 심사 준비 점검도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Wix 앱 개발",
-            "대시보드 페이지 제작",
-            "백엔드 API 구현",
+            "Wix 앱 확장 개발",
+            "대시보드 페이지 구현",
             "앱 마켓 심사 준비"
           ]
         },
-        "use_when": "Wix CLI 앱에 관리자 대시보드 페이지나 사이트 확장을 추가하거나 앱 마켓 심사를 준비해야 할 때"
+        "use_when": "Wix 앱에 관리자 화면이나 주문·예약 같은 기존 데이터를 다루는 기능을 붙이고 앱 마켓 제출 전 점검까지 하려 할 때"
       }
     },
     "wnby/photo-relic-editorial:SKILL.md": {
@@ -41030,7 +41149,7 @@
     "yeachan-heo/oh-my-claudecode:skills/ai-slop-cleaner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3b08a8508d6c61562c0c353137481d707f79b6f5",
+      "skill_md_hash": "45e6133b43bd7df677999a2d7e805bb275eb43f7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -41040,7 +41159,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "AI가 만든 코드의 중복, 죽은 코드, 불필요한 래퍼를 찾아 동작을 바꾸지 않고 정리합니다. 먼저 회귀 테스트로 현재 동작을 고정한 뒤 삭제 위주로 작은 단위씩 고치고, 변경 파일과 검증 결과, 남은 위험을 보고합니다. 에러를 숨기는 임시 처리도 따로 목록으로 정리합니다.",
+        "summary_ko": "AI가 만든 코드에서 중복, 죽은 코드, 불필요한 래퍼를 찾아 동작을 바꾸지 않고 줄이는 정리 작업을 돕습니다. 먼저 회귀 테스트로 현재 동작을 고정하고, 삭제를 우선하는 작은 단위의 변경을 거쳐 린트와 테스트로 확인한 뒤 변경 파일, 단순화 내용, 남은 위험을 보고합니다. 분기 변경분이나 지정한 파일 목록 안에서만 작업하며, 별도 옵션으로 주석이나 에이전트 지침 문서를 점검하거나 쓰기 없이 검토만 할 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41048,13 +41167,12 @@
           ],
           "use_cases": [
             "코드 정리",
-            "중복 제거",
-            "죽은 코드 삭제",
             "리팩터링",
-            "회귀 테스트 보강"
+            "중복 제거",
+            "코드 리뷰"
           ]
         },
-        "use_when": "AI로 만든 코드가 동작은 하지만 중복이 많고 장황해서 동작을 바꾸지 않고 다듬어야 할 때"
+        "use_when": "AI 도움으로 만든 코드가 동작은 하지만 중복과 래퍼가 많아 브랜치를 정리해야 할 때"
       }
     },
     "yetone/kill-ai-slop:skill/SKILL.md": {

@@ -1056,6 +1056,36 @@
         "use_when": "RAG 챗봇의 답변이 엉뚱하거나 누락될 때 검색이 문제인지 생성이 문제인지 구분하고 싶을 때"
       }
     },
+    "ai-hub-admin/craftsman-agent:skills/3d-generator/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dbb1b6c98eebe5492d1ae0d1a98ea54a083a2337",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "export DEEPNLP_ONEKEY_ROUTER_ACCESS=your_access_key",
+        "category": "design",
+        "code_evidence": "npx onekey agent craftsman-agent/craftsman-agent 3d_generator_task_create '{\"prompt\": \"\", \"images\": [",
+        "network_evidence": "curl -X POST \"https://agent.deepnlp.org/agent_router\" \\",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "텍스트 설명이나 이미지, 정면·측면·후면 다시점 이미지를 넣으면 3D 모델 파일(glb 등)을 만들어 주는 스킬입니다. 생성 작업을 만든 뒤 진행 상태를 조회하고, 완료되면 모델 다운로드 주소와 미리보기를 받습니다. 결과는 웹에서 진행 상황을 확인할 수 있는 공유 링크로도 제공됩니다. Craftsman Agent의 OneKey 게이트웨이를 통해 Tripo, Meshy 같은 생성 서비스를 사용합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "3D 모델 생성",
+            "피규어 디자인",
+            "게임 에셋 제작",
+            "텍스트·이미지를 3D로 변환"
+          ]
+        },
+        "use_when": "캐릭터 피규어나 게임용 소품을 만들려고 2D 이미지나 글로 3D 모델 초안을 빠르게 얻고 싶을 때"
+      }
+    },
     "aidevgtm/gtm-cofounder:skills/01-strategy-and-roadmap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -2702,6 +2732,36 @@
         "use_when": "신규 팀을 위해 스페이스를 만들고 멤버와 서비스 키를 한 번에 설정해야 할 때"
       }
     },
+    "arjanchaudharyy/wellmade:plugin/skills/backend-correctness/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dbdcfde77429d8223155f9cd3d94eaff8b65899a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": "- Give every new privileged path the same checks the old path has: the same authorization, the same audit record, the same scope, the same expiry. A new entry point (an API, an MCP tool, a webhook) is",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "백엔드 API, SQL, 마이그레이션, 큐 소비자, 결제와 권한 검사에서 동시 요청과 재시도, 시간 차이, 스키마 변경이 있어도 데이터가 어긋나지 않도록 점검하는 기준을 제공합니다. 경쟁 상태와 잠금 순서, 멱등성, 외부 호출 시간 제한, 타임스탬프 정렬, 금액 저장 방식, 객체별 권한 확인, 추측 가능한 값에 대한 응답 통일을 다룹니다. 작성하거나 리뷰하는 코드가 정상 경로에서만 맞고 운영 환경에서 깨지는 결함을 미리 걸러낼 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "백엔드 코드 리뷰",
+            "동시성 결함 점검",
+            "멱등성 설계",
+            "데이터베이스 마이그레이션 점검",
+            "권한 검사 점검"
+          ]
+        },
+        "use_when": "결제, 재고 차감, 웹훅, 큐 작업처럼 같은 요청이 두 번 들어오거나 동시에 실행될 수 있는 백엔드 코드를 작성하거나 리뷰할 때"
+      }
+    },
     "arjitj2/open-pstack:plugins/pstack/skills/create-formal-verification-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -3264,31 +3324,32 @@
     "aws/agent-toolkit-for-aws:skills/core-skills/amazon-bedrock/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9005303788af74c8afd150a16b76f4f9a8c09d2f",
+      "skill_md_hash": "f71e593fc048546d5ec09d7f9b224b46fe999795",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- You MUST check that the target AWS region has Bedrock model access enabled",
+        "account_evidence": "You MUST check that the AWS CLI is available and configured with valid credentials",
         "category": "ai-agents",
-        "code_evidence": "- [ ] Step 1: Verify model access: `aws bedrock list-foundation-models --region us-east-1`",
-        "network_evidence": "- [ ] Step 1: Verify model access: `aws bedrock list-foundation-models --region us-east-1`",
+        "code_evidence": "aws bedrock-runtime converse --model-id us.anthropic.claude-sonnet-4-6 --messages '[{\"role\":\"user\",\"content\":[{\"text\":\"Hello\"}]}]' --inference-config '{\"maxTokens\":1024}'",
+        "network_evidence": "Use the SDK (`converse_stream()` in boto3, `ConverseStreamCommand` in JS SDK).",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "Amazon Bedrock으로 생성형 AI 앱을 만들 때 Converse API를 통한 모델 호출, Knowledge Bases 기반 RAG, 에이전트, 가드레일, AgentCore 배포를 다룹니다. maxTokens 설정과 할당량 진단, 비용 추적, 기존 Bedrock Agents를 AgentCore Harness로 옮기는 절차까지 관련 참조 문서를 읽으며 순서대로 진행합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Amazon Bedrock으로 생성형 AI 애플리케이션을 만드는 방법을 안내합니다. 모델 호출(Converse API, InvokeModel), Knowledge Base 기반 RAG 구축, Guardrails 설정, AgentCore 배포와 Bedrock Agent의 AgentCore Harness 이전까지 다룹니다. 스로틀링 오류 진단, 프롬프트 캐싱, 비용 추적, Claude 모델 세대 간 마이그레이션 절차도 함께 제공합니다. 작업 전에 참조 문서를 읽고 단계별로 진행합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
             "Bedrock 모델 호출",
             "RAG 구축",
-            "에이전트 배포",
-            "Knowledge Base 마이그레이션",
-            "Bedrock 오류 진단"
+            "AgentCore 배포",
+            "Bedrock Agent 마이그레이션",
+            "스로틀링 진단"
           ]
         },
-        "use_when": "Bedrock에서 모델 호출, RAG, 에이전트를 만들려는데 API 선택이나 ThrottlingException 원인을 찾아야 할 때"
+        "use_when": "Bedrock에서 Knowledge Base를 만들거나 기존 Knowledge Base를 Managed KB로 옮겨야 할 때"
       }
     },
     "aws/tools-for-devops-agent:skills/agentcore-observability-setup/SKILL.md": {
@@ -5867,17 +5928,17 @@
     "cherryhq/cherry-studio:.agents/skills/gh-attach/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f83eafb0267bd9f97f4d1664fd3b4173bd9e79ea",
+      "skill_md_hash": "855314cecce898e594f07794137fb0f60737bb64",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "gh pr comment \"<number>\" --edit-last --body-file \"<body_file>\" --attach \"<file_1>\"",
-        "network_evidence": "gh issue edit \"<url>\" --body-file \"<body_file>\" --attach \"<file_1>\" --attach \"<file_2>\"",
+        "code_evidence": "gh issue create --title \"<title>\" --body-file \"<body_file>\" \\",
+        "network_evidence": "gh issue create --title \"<title>\" --body-file \"<body_file>\" \\",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "로컬에 있는 스크린샷과 녹화 영상을 GitHub 이슈, PR, 댓글 본문에 넣어 게시하는 절차를 정리합니다. 올리기 전에 파일에 개인정보가 없는지 확인하고, 본문의 경로와 첨부 파일을 맞춰 작성합니다. 업로드가 실패했을 때는 중복 게시 없이 이미 올라간 항목을 고치는 순서를 안내합니다.",
+        "summary_ko": "GitHub 이슈와 이슈 댓글에 로컬 스크린샷이나 녹화 영상을 첨부해 본문에 표시되도록 도와줍니다. 게시 전에 각 파일에 사용자 이름, 경로, API 키 같은 개인정보가 보이는지 확인하도록 안내하며, 첨부 실패나 중간 중단 시 중복 게시 없이 이미 올라간 이슈를 복구하는 방법도 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5885,11 +5946,11 @@
           ],
           "use_cases": [
             "GitHub 이슈 첨부",
-            "PR 스크린샷 첨부",
-            "버그 리포트 영상"
+            "스크린샷 공유",
+            "버그 리포트 작성"
           ]
         },
-        "use_when": "스크린샷이나 녹화 영상을 GitHub 이슈나 PR 본문에 넣어 함께 올려야 할 때"
+        "use_when": "스크린샷이나 녹화 영상을 포함한 GitHub 이슈나 댓글을 작성하거나 수정해야 할 때"
       }
     },
     "chflame163/comfyui_qwen_h3_prompt:skills/papercraft-stop-motion-explainer/SKILL.md": {
@@ -9720,17 +9781,17 @@
     "el4cteo/blender-skills:skills/blender-character-rigging/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c8f62c110c336cf9b9fad8d23dbef9e4c5b69ce2",
+      "skill_md_hash": "e507f4d9a2fb2298a66cebbc03d19f60ffb02123",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": "python skills/blender-core/scripts/run_in_blender.py --blend body.blend --tool rigify_build -- --add basic_human --fit Body --save metarig.blend",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Blender에서 캐릭터 골격(Rigify 메타리그와 컨트롤 본)을 맞추고, 메시를 뼈에 바인딩한 뒤 관절 자세별로 찌그러짐을 점검합니다. 게임용 스켈레톤으로 옮기는 준비 단계와 검증 절차도 안내합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "Blender에서 캐릭터 리그를 만들고 메시를 뼈대에 붙인 뒤, 관절이 무너지는지 자세별로 점검해 가중치를 고치는 작업을 안내합니다. Rigify 메타리그 맞춤, 바인딩과 가중치 점검, 스트레스 자세 테스트를 거쳐 게임용 뼈대로 옮기는 단계까지 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9739,12 +9800,12 @@
           ],
           "use_cases": [
             "캐릭터 리깅",
-            "스키닝 웨이트 조정",
-            "관절 변형 점검",
-            "게임 스켈레톤 준비"
+            "스키닝 가중치 점검",
+            "Rigify 메타리그 생성",
+            "게임용 스켈레톤 준비"
           ]
         },
-        "use_when": "캐릭터 메시가 관절에서 무너져 리깅과 스키닝을 다시 손봐야 할 때"
+        "use_when": "Blender 캐릭터의 팔꿈치나 무릎에서 메시가 찌그러져 리깅과 스키닝 가중치를 다시 손봐야 할 때"
       }
     },
     "elementalsouls/claude-osint:skills/cloud-saas-exposure/SKILL.md": {
@@ -9865,20 +9926,20 @@
         "use_when": "데모 데이터로는 멀쩡해 보이는 목록이나 화면이 실제 긴 이름과 빈 데이터에서도 버틸지 확인해야 할 때"
       }
     },
-    "enoch3712/spine-hero-skill:skills/spine-hero/SKILL.md": {
+    "enoch3712/spine-hero-skill:skills/rig-hero/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ecef7e801026994597b573e44751df12eba3b29e",
+      "skill_md_hash": "f4c37eeeddf2b32e7bae60a1c4a6f17b0e64a1c8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "node scripts/gate.mjs <run>/metrics.json --kind idle\\|walk\\|run\\|move",
+        "code_evidence": "node \"<absolute path to scripts/hero.mjs>\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "한 장의 캐릭터 그림을 뼈대(리그) 위의 부품으로 나눠, 대기·걷기·달리기·공격 동작을 코드로 짜 넣는 과정을 안내합니다. 동작 결과를 자동 점검 스크립트로 확인하고, 사람이 최종 판단하도록 단계별 절차를 제시합니다. 그림에 안 보이던 부분과 교체 가능한 장비도 따로 그려 넣는 방법을 다룹니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Spine 4.2 같은 2D 스켈레탈 리그로 캐릭터를 만들고, 움직임을 키프레임으로 짜고, 결과를 점검하는 작업을 도와줍니다. 승인된 마스터 이미지에서 파츠를 나누고 리그를 설정한 뒤 대기, 걷기, 달리기 같은 클립을 차례로 만듭니다. 갑옷이나 무기처럼 떼어 낼 수 있는 장비를 바꿔 끼우고, 클립마다 검수 절차를 거쳐 결과 묶음과 증거 경로를 정리해 줍니다. 처음 써 보는 사용자를 위해 오프라인 데모 플레이어도 열 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9887,12 +9948,12 @@
           ],
           "use_cases": [
             "2D 캐릭터 리깅",
-            "게임 애니메이션 제작",
-            "걷기·달리기 동작 구현",
-            "애니메이션 자동 검수"
+            "스켈레탈 애니메이션 제작",
+            "애니메이션 검수",
+            "장비 교체 설정"
           ]
         },
-        "use_when": "한 장의 2D 게임 캐릭터 그림을 스켈레톤 리그로 만들어 걷기와 공격 애니메이션을 제작해야 할 때"
+        "use_when": "승인된 2D 캐릭터 이미지를 Spine 리그로 옮기고 걷기나 대기 같은 애니메이션 클립을 만들어야 할 때"
       }
     },
     "eodhistoricaldata/eodhd-claude-skills:skills/earnings-monitor/SKILL.md": {
@@ -19013,17 +19074,17 @@
     "larchanka/skills:code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "862c453ddb3403fc91e1aa84b00f49061b04174b",
+      "skill_md_hash": "ee76b524035f49a380bf8fccf0a6818a87fed637",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
-        "network_evidence": "- Before merging any PR or change",
+        "code_evidence": "python3 scripts/triage_diff.py --mode working --include-untracked --json",
+        "network_evidence": "`--pr <number>` — inspect a GitHub PR via `gh pr diff`",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "코드 변경을 정확성, 가독성, 구조, 보안, 성능 다섯 축으로 나누어 검토합니다. 리뷰 결과는 심각도 표시와 함께 정리되고, 병합 가능 여부를 판단하는 체크리스트로 이어집니다. 테스트를 먼저 살펴보고 구현을 읽는 순서, 변경 크기 기준, 파일이 1,000줄을 넘는 것을 막는 기준도 함께 안내합니다.",
+        "summary_ko": "변경 사항을 병합하기 전에 정확성, 가독성, 아키텍처, 보안, 성능 다섯 축으로 코드를 검토하도록 안내합니다. 테스트부터 살펴보고 구현을 단계별로 훑은 뒤, 지적 사항을 필수·선택·참고 등급으로 나누어 정리합니다. 검토 전에 diff 크기와 금지 패턴 등을 모아 주는 triage 스크립트를 먼저 실행하는 절차가 포함되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19031,12 +19092,12 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "병합 전 점검",
+            "병합 전 품질 점검",
             "리팩터링 검토",
-            "보안 점검"
+            "보안 및 성능 점검"
           ]
         },
-        "use_when": "직접 쓴 코드나 다른 에이전트가 만든 변경을 메인 브랜치에 합치기 전에 품질을 점검해야 할 때"
+        "use_when": "다른 에이전트나 사람이 작성한 코드 변경을 main 브랜치에 병합하기 전에 품질을 점검해야 할 때"
       }
     },
     "larksuite/cli:skills/lark-im/SKILL.md": {
@@ -24340,17 +24401,17 @@
     "naheel0/dev-skills:skills/dev-comment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2dcf4651e6ef68070dc3f3cfa5e669783fafaf17",
+      "skill_md_hash": "b82aae1c86ae444205a9f754f91d0981ff020857",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "writing",
         "code_evidence": null,
-        "network_evidence": "GET /api/comments?a_id=",
+        "network_evidence": "Write a helpful dev.to comment on someone else's article.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "communication",
-        "summary_ko": "dev.to에서 남의 글을 읽고 그 글에 보탤 만한 댓글을 준비하도록 돕습니다. 정정, 짧은 코드 예시, 후속 질문, 개인 경험 중 세 가지 방향을 제안하고, 고른 방향으로 한 편의 댓글 초안을 만들어 복사해 쓸 수 있게 보여 줍니다. 댓글은 자동으로 게시되지 않고 사용자가 직접 붙여 넣어야 합니다.",
+        "subcategory": "drafting",
+        "summary_ko": "dev.to에서 읽은 다른 사람의 글에 붙일 댓글 초안을 세 가지 접근 방향으로 나눠 제안하고, 그중 하나를 골라 완성된 댓글을 복사해 쓸 수 있는 형태로 보여 줍니다. 댓글은 직접 게시되지 않으며, 사용자가 확인한 뒤 dev.to 댓글창에 붙여 넣게 됩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -24360,10 +24421,10 @@
           "use_cases": [
             "dev.to 댓글 작성",
             "기술 글 반응 남기기",
-            "댓글 초안 다듬기"
+            "댓글 초안 작성"
           ]
         },
-        "use_when": "dev.to에서 읽은 글에 구체적인 내용을 담은 댓글을 남기고 싶을 때"
+        "use_when": "dev.to에서 읽은 글에 구체적인 정정, 코드 예시, 질문을 남기고 싶을 때"
       }
     },
     "nanako0129/sepia:skills/sepia-write/SKILL.md": {
@@ -26889,17 +26950,17 @@
     "orchestratorinc/agent-orchestrator:backend/internal/skillassets/using-ao/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8748a6d0a30dac80073f563ecd5ff6e999995335",
+      "skill_md_hash": "4832e355bb17090d91028c8c1bc4318ec8d52fdb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "GitHub 계정이 필요한 것으로 보이나 명시적 요구는 없음",
+        "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project; exit `10` lists what a person must do in `next_actions`)",
-        "network_evidence": "ao setup --json (one command to ready: daemon, agent, GitHub, project",
+        "code_evidence": "ao setup --json` (one command to ready: daemon, agent, GitHub, project;",
+        "network_evidence": "| `pr` | Merge a PR or resolve its review threads | Completing a reviewed change | `ao pr merge` / `ao pr resolve-comments` |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Orchestrator 데몬을 제어하는 ao CLI의 명령 목록과 사용 순서를 정리한 스킬입니다. 처음 설정할 때는 ao setup으로 데몬, 에이전트, GitHub, 프로젝트를 한 번에 준비하고, 이후 작업은 ao task로 프로젝트의 오케스트레이터에 넘겨 결과를 기다릴 수 있습니다. 세션, 프로젝트, 메시지, 브라우저 미리보기 등 명령별로 어떤 상황에 쓰는지 찾아볼 수 있습니다.",
+        "summary_ko": "Orchestrator 데몬을 제어하는 ao CLI의 명령 목록과 사용 순서를 안내합니다. 초기 설정, 작업 전달과 결과 대기, 세션과 프로젝트 관리, 브라우저 미리보기, 메시지 전달 등 상황별로 어떤 명령을 쓸지 찾아 볼 수 있습니다. 처음 설정하는 사용자라면 setup 명령부터 따라 하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26908,12 +26969,13 @@
           ],
           "use_cases": [
             "Orchestrator 초기 설정",
-            "ao CLI 명령 관리",
-            "에이전트 세션 운영",
-            "작업 위임과 결과 확인"
+            "ao CLI 명령 찾기",
+            "작업 전달과 결과 대기",
+            "세션 관리",
+            "기존 에이전트 세션 가져오기"
           ]
         },
-        "use_when": "Orchestrator를 처음 설정하거나 ao 명령으로 워커 세션과 프로젝트를 관리해야 할 때"
+        "use_when": "Orchestrator를 처음 설정하거나 ao 명령으로 작업을 워커 세션에 넘겨야 할 때"
       }
     },
     "ordinarychart/r08-composiohq-awesome-claude-skills-ecommerce:SKILL.md": {
@@ -27067,31 +27129,30 @@
     "oscaner/skills:packages/kairos/skills/cdd-close/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d5418a5f4603e006d8e49f393fe542eef835d08",
+      "skill_md_hash": "d0620d936ec2bb6b087d6f56b106778a1367ad7f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "gh issue close NNN with the shipped state",
-        "network_evidence": "gh issue close NNN with the shipped state",
+        "category": "development",
+        "code_evidence": "git add the documents `closeout-backfill` wrote + one conventional `docs(kairos)` commit",
+        "network_evidence": "push the branch and open the pull request",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "작업 브랜치의 마무리를 돕습니다. 테스트가 통과했는지 확인한 뒤, 완료된 phase의 버전 기록과 변경 이력, 또는 단독 스펙의 버전 기록을 먼저 정리해 커밋하고 트리를 깨끗하게 맞춥니다. 이후 병합, PR 생성, 유지, 폐기 중에서 사용자가 결정하도록 메뉴를 보여 주고, 끝난 작업에 해당하는 이슈를 닫습니다.",
+        "subcategory": "git",
+        "summary_ko": "작업 브랜치의 마감 문서를 먼저 정리한 뒤 병합, PR, 보류, 폐기 중에서 마무리 방식을 고르게 해 주는 스킬입니다. 단일 스펙 작업과 등록된 단계 작업 중 해당하는 쪽의 버전 기록과 변경 이력을 채우고, 필요하면 커밋하여 마감 상태가 브랜치와 함께 반영되도록 합니다. 마무리 후 관련 이슈를 닫습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "브랜치 마무리",
-            "PR 생성",
-            "이슈 닫기",
-            "변경 이력 정리"
+            "브랜치 마감",
+            "PR 작성",
+            "병합 정리",
+            "이슈 닫기"
           ]
         },
-        "use_when": "완료한 작업 브랜치를 병합하거나 PR로 올리기 전에 문서 마무리와 관련 이슈 정리를 한꺼번에 하고 싶을 때"
+        "use_when": "기능 브랜치의 작업을 끝내고 병합이나 PR을 올리기 전에 마감 문서와 관련 이슈 정리를 한 번에 하고 싶을 때"
       }
     },
     "osovv/grace-marketplace:skills/grace/grace-plan/SKILL.md": {
@@ -27735,7 +27796,7 @@
     "phuryn/product-engineering:agent-harness/skills/windows-agent-shell/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "09f12ba43ca39d37ce67de772b4e98de5cd12958",
+      "skill_md_hash": "d9541168308ab228b3e17f3876a76d6939b598fa",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27745,7 +27806,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Windows에서 코딩 에이전트가 Git Bash, PowerShell, cmd를 오갈 때 생기는 경로 변환, 인용 부호, 인코딩 깨짐, CRLF 문제를 막는 방법을 정리한 스킬입니다. 같은 명령이 한 환경에서는 되고 다른 환경에서는 깨지는 상황을 진단하고, 인자와 텍스트가 실제 프로그램에 의도대로 전달됐는지 확인하는 절차를 안내합니다. 외부 CLI의 버전 차이에 따른 문제도 다룹니다.",
+        "summary_ko": "Windows에서 AI 코딩 에이전트가 Git Bash, PowerShell, cmd를 오갈 때 생기는 문제를 다룹니다. 경로 변환, 따옴표와 인코딩, CRLF 줄바꿈 때문에 같은 명령이 환경마다 다르게 동작하는 원인을 짚고, 실제 셸이 명령을 어떻게 해석했는지 확인하는 방법과 피하는 표기법을 정리합니다. 한글이 깨지거나 같은 작업이 한 환경에서만 실패할 때 원인을 찾는 데 도움이 됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27753,12 +27814,12 @@
           ],
           "use_cases": [
             "Windows 셸 문제 진단",
-            "Git Bash 경로 변환 방지",
-            "PowerShell 인코딩 깨짐 수정",
-            "CRLF 줄바꿈 점검"
+            "경로와 따옴표 오류 수정",
+            "한글 인코딩 깨짐 점검",
+            "CRLF 줄바꿈 정리"
           ]
         },
-        "use_when": "Windows에서 에이전트가 실행한 명령의 출력이 깨지거나, 같은 명령이 로컬에서는 되는데 다른 Windows 환경에서 실패할 때"
+        "use_when": "Windows에서 에이전트가 실행한 명령의 한글이 깨지거나 같은 명령이 다른 PC에서만 실패할 때"
       }
     },
     "phuryn/work-humanizer:evidence/skill-versions/v6a/SKILL.md": {
@@ -27880,17 +27941,17 @@
     "planetscale/skills:planetscale-change-gates-and-approval-contract/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f2853592674deb12748976e8baf8d0c6d866e785",
+      "skill_md_hash": "c8a56923dbc5247e57398c4e343bc292cbc09f04",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "devops",
-        "code_evidence": "Edit repository files or dependencies to apply PlanetScale recommendations.",
+        "code_evidence": null,
         "network_evidence": "- Read organization-level MCP query access settings and installed OAuth/MCP app metadata.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "infrastructure",
-        "summary_ko": "PlanetScale 데이터베이스의 브랜치, 역할, 웹훅, 백업, 네트워크, 자격 증명 변경과 PlanetScale 권장 사항을 저장소에 반영하는 변경을 작업 등급별로 나누어 승인 필요 여부를 정리합니다. 읽기 전용 조회는 바로 진행하고, 동작을 바꾸는 작업이나 운영 환경에 영향을 주는 작업은 변경 전 점검표와 명시적 승인을 거치도록 안내합니다. 승인 없이 넓은 범위의 운영 변경을 하지 않도록 막는 절차도 포함합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "PlanetScale 데이터베이스, 브랜치, 역할, 웹훅, 트래픽 제어, 백업, 네트워크, 자격 증명을 바꾸기 전에 작업을 읽기 전용, 제안, 동작 변경, 운영 영향, 자율 실행 금지로 나누어 승인 기준을 정리해 줍니다. 변경이 필요한 작업은 실행 전 점검표와 롤백 계획, 실행 후 보고서를 갖춘 명명된 변경 계획으로 정리됩니다. PlanetScale 권장 사항을 저장소에 적용하는 편집도 같은 기준을 따릅니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27899,12 +27960,12 @@
           ],
           "use_cases": [
             "데이터베이스 변경 승인",
-            "PlanetScale 운영 안전 점검",
             "배포 요청 관리",
-            "백업과 네트워크 설정 검토"
+            "프로덕션 변경 게이트",
+            "PlanetScale 권장 사항 적용"
           ]
         },
-        "use_when": "PlanetScale 운영 데이터베이스에 배포, 역할, 백업, 네트워크 등 변경을 적용하기 전에 승인 범위를 확인해야 할 때"
+        "use_when": "PlanetScale 브랜치나 배포 요청, 프로덕션 DDL을 실행하기 전에 승인 범위와 롤백 계획을 정해야 할 때"
       }
     },
     "plannotator/effective-html:skills/html-wireframe/SKILL.md": {
@@ -28793,59 +28854,60 @@
     "qdrant/skills:skills/qdrant-deployment-options/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7536b55b2f359629b04104dada5f48f912d06bff",
+      "skill_md_hash": "121e2c0af8422fcbb4b0b8fc0c3689792b0b3490",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "data",
         "code_evidence": null,
-        "network_evidence": "Qdrant Cloud 문서 링크 https://skills.qdrant.tech/md/documentation/cloud-quickstart/",
+        "network_evidence": "Qdrant Cloud 문서 링크: https://skills.qdrant.tech/md/documentation/cloud-quickstart/",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "Qdrant를 어떤 방식으로 설치하고 운영할지 고르도록 도와줍니다. 프로토타입인지 실서비스인지, 직접 운영할지 관리형으로 맡길지, 지연 시간을 얼마나 줄여야 하는지를 기준으로 로컬 모드, 도커 자체 호스팅, Qdrant 클라우드, 하이브리드 클라우드, 엣지 중 하나를 추천합니다. 각 선택지의 장단점과 피해야 할 구성도 함께 정리해 줍니다.",
+        "subcategory": "database",
+        "summary_ko": "Qdrant를 어떤 방식으로 배포할지 고르는 데 도움을 줍니다. 프로토타입용 로컬 모드, 직접 운영하는 Docker, 관리형 클라우드와 하이브리드 클라우드, 지연 시간이 가장 짧은 엣지 배포 중에서 운영 부담, 데이터 위치 요구, 실행 환경을 기준으로 하나를 추천합니다. 각 선택지에서 무엇을 직접 관리해야 하는지와 피해야 할 조합도 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
             "Qdrant 배포 방식 선택",
-            "벡터 데이터베이스 운영",
-            "프로덕션 환경 구성"
+            "벡터 데이터베이스 구축",
+            "Docker 자체 호스팅 비교"
           ]
         },
-        "use_when": "벡터 검색용 Qdrant를 처음 도입하면서 로컬, 도커, 클라우드 중 어디에 올려야 할지 정해야 할 때"
+        "use_when": "새 프로젝트에서 Qdrant를 프로토타입으로 시작할지, 직접 운영할지, 클라우드에 맡길지 정해야 할 때"
       }
     },
     "qdrant/skills:skills/qdrant-hybrid-cloud-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "50b79fb498eaefe1386d18b12a29bc1b1a81d65c",
+      "skill_md_hash": "b022c2a906278089384872ff79eaf26ce9aaa580",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": "Use when: running the install wizard in the Cloud Console.",
+        "accesses_network": true,
+        "account_evidence": "Qdrant Cloud 환경을 만들어 설치 명령을 받아야 하므로 Qdrant Cloud 계정이 필요합니다.",
         "category": "devops",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "the agent must reach `grpc.cloud.qdrant.io` and `api.cloud.qdrant.io` on port 443",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "infrastructure",
-        "summary_ko": "Qdrant Hybrid Cloud를 자체 Kubernetes 클러스터에 설치하고 운영할 때 확인할 조건을 정리합니다. 블록 스토리지와 볼륨 스냅샷 클래스를 미리 준비하는 방법, 설치가 멈췄을 때 스토리지와 연결 문제를 나눠 진단하는 순서, 클러스터를 외부에 노출할 때 API 키를 설정하고 내부 gRPC 포트를 보호하는 방법을 안내합니다. 레지스트리 미러링과 시크릿 재발급 시 주의할 점도 다룹니다.",
+        "summary_ko": "Qdrant Hybrid Cloud를 직접 운영하는 Kubernetes 클러스터에 설치하고 설정하는 절차를 정리한 스킬입니다. 블록 스토리지와 스냅샷 준비, 환경과 클러스터 생성, 외부 노출 시 API 키 설정, 이미지 미러링, 로그 설정 순으로 안내하며, 설치가 스토리지나 네트워크 문제로 멈췄을 때 원인을 찾는 데도 도움이 됩니다. Qdrant 전용 스킬로, 에이전트는 설명 중심으로 작업을 돕습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
             "Qdrant Hybrid Cloud 설치",
             "Kubernetes 스토리지 설정",
-            "클러스터 외부 노출 보안",
-            "레지스트리 미러링",
-            "시크릿 교체"
+            "클러스터 외부 노출 및 보안",
+            "이미지 레지스트리 미러링"
           ]
         },
-        "use_when": "자체 Kubernetes 클러스터에 Qdrant Hybrid Cloud를 설치하거나 스토리지와 백업 구성을 잡아야 할 때"
+        "use_when": "자체 EKS나 GKE 등 Kubernetes 클러스터에 Qdrant Hybrid Cloud를 설치하다가 환경이 installing 상태에서 멈췄을 때"
       }
     },
     "qianjinydx/research-drawio-skill:skills/add-svg/SKILL.md": {
@@ -31496,17 +31558,17 @@
     "sap/ai-skills-library:skills/find-sap-skills/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8a31c158de5f8f7218f324f8ee864d077609ae5c",
+      "skill_md_hash": "44c2d399abcbbe69d466ea1d47260a90d13ccb2c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "curl -s \"https://skills.cloud.sap/registry/skills.json\" \\",
-        "network_evidence": "curl -s \"https://skills.cloud.sap/registry/skills.json\" \\",
+        "code_evidence": "curl -fsSL --proto '=https' -o \"$tmp\" \"https://skills.cloud.sap/registry/skills.json\"",
+        "network_evidence": "curl -fsSL --proto '=https' -o \"$tmp\" \"https://skills.cloud.sap/registry/skills.json\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "SAP Skills Registry(skills.cloud.sap)에서 원하는 SAP 작업에 맞는 에이전트 스킬을 찾아 줍니다. 검색 결과마다 보안 스캔 판정과 제작사 신뢰 정보를 함께 보여 주며, 판정이 DO_NOT_INSTALL인 스킬은 추천하지 않습니다. 사용자가 확인하면 설치 명령을 안내합니다.",
+        "summary_ko": "SAP 스킬 레지스트리(skills.cloud.sap)에서 ABAP, CAP, Fiori, HANA 같은 SAP 작업에 맞는 스킬을 찾아 줍니다. 찾은 스킬의 이름과 개요, 제공자 정보를 정리하고, 선택한 스킬을 Claude Code에 설치하는 명령까지 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31515,10 +31577,10 @@
           "use_cases": [
             "SAP 스킬 검색",
             "에이전트 스킬 설치",
-            "보안 판정 확인"
+            "SAP 개발 보조"
           ]
         },
-        "use_when": "ABAP, CAP, Fiori 등 SAP 작업에 쓸 스킬이 있는지 찾고 안전하게 설치하려 할 때"
+        "use_when": "ABAP이나 Fiori 작업에 쓸 수 있는 기존 SAP 스킬이 있는지 찾고 설치하려 할 때"
       }
     },
     "savhub-ai/savhub:skills/savhub-selector-editor/SKILL.md": {
@@ -32315,6 +32377,36 @@
         "use_when": "3명 규모 팀이 새 SaaS 프로젝트의 시스템 구조와 데이터베이스를 처음 정해야 할 때"
       }
     },
+    "shilo/pixellab-pip:skills/pixellab-pip/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6a36a65d11b4a4c55e64d1270ace38594a9ee2d8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Live PixelLab generation needs a bearer token configured as PIXELLAB_SECRET or in the MCP client.",
+        "category": "development",
+        "code_evidence": "python <skill-dir>/assets/fix.py <frames> --check-only --out <dir>",
+        "network_evidence": "MCP and REST v2 calls to PixelLab for generation, plus fetch.py downloads from PixelLab hosts",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "PixelLab 서비스를 써서 캐릭터, 스프라이트 시트, 타일셋, UI, 배경, 음악, 효과음 같은 게임 에셋을 만드는 방법을 안내하는 스킬입니다. 요청을 분류한 뒤 MCP 또는 REST v2 중 맞는 경로를 고르고, 비용 확인과 결과 검증을 거쳐 작업을 진행합니다. 질문에는 바로 답하고, 설정과 인증, 생성 기록 저장도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "게임 에셋 생성",
+            "스프라이트 애니메이션",
+            "타일셋 제작",
+            "PixelLab 연동"
+          ]
+        },
+        "use_when": "게임에 쓸 캐릭터 스프라이트나 애니메이션을 PixelLab으로 만들어야 할 때"
+      }
+    },
     "shinyobjectz/raea:skills/bevy/pack/bevy-a11y/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33099,31 +33191,31 @@
     "sliday/genealogy-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0c4296961a39f197cdf81aae85c3b6b2c8ce7e1e",
+      "skill_md_hash": "91b8eb6dbdc5804f52adf130b7b0da9958ec5811",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "- **Verify saved downloads**: Run `hash_artifact.py` to confirm an archive didn't return an HTML error page as `.jpg`",
-        "network_evidence": "5. Use official API/export/open interface, local triage scripts, or human-assisted retrieval",
+        "code_evidence": "Use `python3 scripts/NAME.py --help` for options. Use the private case directory for output.",
+        "network_evidence": "Stop automated requests on a block or rate limit. Record the last verified step and required access.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "가족사 자료의 스캔, 사진, 데이터베이스 화면을 읽고 교회 기록, 호적, 인구조사 같은 원자료에서 인물, 날짜, 관계를 뽑아 정리합니다. 주장마다 증거 등급과 출처 묶음을 붙여 어디까지 확실한지 보여 주고, 동명이인과 상충하는 기록을 나누어 다음에 확인할 자료를 제안합니다. 결과는 대화 답변, 조사 노트, 족보 파일 수정안으로 받을 수 있습니다.",
+        "summary_ko": "가족사 자료를 근거 중심으로 정리하도록 돕는 스킬입니다. 교회 기록, 호적, 센서스 사본이나 데이터베이스 화면을 읽고 각 결론을 Proven, Probable 같은 확실성 단계에 맞춰 출처와 함께 표시합니다. 기록 누락과 동명이인을 점검하며, 필요하면 GEDCOM 수정안과 자료 요청서 초안까지 작성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
-            "족보 조사",
-            "교회 기록 판독",
-            "GEDCOM 편집",
-            "아카이브 조회 요청",
-            "가계도 정리"
+            "가계 조사",
+            "고문서 판독",
+            "족보 정리",
+            "GEDCOM 편집"
           ]
         },
-        "use_when": "집안 자료 사진이나 교회 기록 스캔을 받아 조상의 생년과 가족 관계를 확인해야 할 때"
+        "use_when": "교회 기록이나 호적 사본을 받았는데 조상의 이름과 연도를 출처와 함께 확인해야 할 때"
       }
     },
     "smartworldarafath/rea_skill:skills/awesome-hacking-resources/SKILL.md": {
@@ -34912,17 +35004,17 @@
     "tencentcloudbase/skills:skills/auth-web-cloudbase/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "439f5ae8c4a3ce43d389a9502a5f1b2a77f43f09",
+      "skill_md_hash": "4906c0755b6dd98f15a82c3e269808d70b69dfc8",
       "summary": {
         "accesses_network": true,
         "account_evidence": "accessKey: 'publishable key', // required, get from auth-tool-cloudbase",
         "category": "development",
         "code_evidence": "npm install @cloudbase/js-sdk",
-        "network_evidence": "SDK init reference: [docs.cloudbase.net/api-reference/webv3/initialization.md](https://docs.cloudbase.net/api-reference/webv3/initialization.md)（URL 加 `.md` 可取 raw markdown 原文）",
+        "network_evidence": "const app = cloudbase.init({",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "CloudBase 환경에 웹 로그인, 회원가입, 세션 확인, 로그아웃을 연결하는 프론트엔드 코드를 만들어 줍니다. 비밀번호, 이메일 인증번호, 비밀번호 찾기 흐름을 함께 구성하고, 로그인 상태를 확인하는 라우트 가드도 넣습니다. 인증 제공자 설정은 auth-tool-cloudbase에서 먼저 확인해야 합니다.",
+        "summary_ko": "CloudBase 웹 프로젝트에 로그인, 회원가입, 세션 확인을 붙일 때 쓰는 가이드입니다. 비밀번호 로그인, 이메일 인증코드 로그인과 가입, 비밀번호 재설정, 로그인 상태에 따른 화면 보호를 한 흐름으로 구성해 줍니다. 로그인 방식 활성화는 auth-tool-cloudbase 스킬에서 먼저 확인하도록 안내합니다. 웹 프론트엔드 전용이며 미니 프로그램, 네이티브 앱, 서버 측 인증은 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34930,18 +35022,18 @@
           ],
           "use_cases": [
             "웹 로그인 구현",
-            "회원가입 화면",
-            "세션 확인",
-            "라우트 보호"
+            "회원가입 구현",
+            "세션 보호 라우트",
+            "비밀번호 재설정"
           ]
         },
-        "use_when": "CloudBase 웹 앱에 이메일이나 사용자명으로 로그인과 회원가입 화면을 붙여야 할 때"
+        "use_when": "React나 Vite로 만든 웹 앱에 아이디·비밀번호 로그인과 이메일 인증 회원가입을 붙여야 할 때"
       }
     },
     "tencentcloudbase/skills:skills/auth-wechat-miniprogram/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9ca5663fa2fae4499fe91c73041bf826819f0f4",
+      "skill_md_hash": "ac3debeb28b4920970f59498e284f384661c2f73",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -34951,19 +35043,19 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "CloudBase 프로젝트의 위챗 미니프로그램에서 사용자 식별을 다루는 방법을 안내합니다. 클라우드 함수가 호출자의 OPENID, APPID, UNIONID를 어떻게 받는지 설명하며, 별도 로그인 화면이나 토큰 교환 없이 위챗이 인증한 사용자 정보를 바로 활용하도록 돕습니다. 미니프로그램 로그인 흐름을 웹 방식으로 잘못 구현하는 실수를 줄이는 데 도움이 됩니다.",
+        "summary_ko": "사용자가 WeChat 미니 프로그램에서 CloudBase 클라우드 함수를 호출할 때 OPENID, APPID, UNIONID 같은 사용자 식별 정보가 자동으로 전달되는 방식을 설명합니다. 웹 로그인 화면이나 토큰 교환 없이 클라우드 함수에서 호출한 사용자를 어떻게 식별하는지 이해하고 구현할 수 있도록 안내합니다. 확장 가이드에 시나리오별 예시가 정리되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "미니프로그램 사용자 식별",
-            "클라우드 함수 인증",
-            "OPENID 처리"
+            "미니 프로그램 사용자 식별",
+            "OPENID 활용",
+            "클라우드 함수 인증"
           ]
         },
-        "use_when": "미니프로그램 클라이언트에서 호출한 클라우드 함수 안에서 사용자를 구분해야 할 때"
+        "use_when": "미니 프로그램에서 클라우드 함수가 호출한 사용자를 OPENID로 구분해 데이터를 저장해야 할 때"
       }
     },
     "terminalskills/skills:skills/3dsmax-scripting/SKILL.md": {

@@ -207,17 +207,17 @@
     "0xsline/openchatcut:src/agent/skills/create-motion-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2900699d731c69925bc3458a69142a267fcee273",
+      "skill_md_hash": "39117b78bddbbe235f99630ac9f225fe726b0267",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Pure JavaScript JSX. No TypeScript.",
-        "network_evidence": "Use Google Fonts or project custom fonts returned by the catalog.",
+        "category": "design",
+        "code_evidence": "Pass source inline through the asset code tools. Do not stage Motion Graphic code in the OpenChatCut repository",
+        "network_evidence": "Load the `widget-forms` skill and use `ask_followup_questions`",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "presentation",
-        "summary_ko": "OpenChatCut 프로젝트에서 모션 그래픽을 JSX 코드로 직접 작성하고, 텍스트·색상·이미지 등을 편집 가능한 속성으로 노출한 뒤 타임라인에 배치해 화면에서 확인하도록 돕습니다. 기존 모션 그래픽 자산을 수정하거나 분리하는 작업도 다룹니다. 여러 개를 만들 때는 먼저 디자인 방향을 맞추고, 대표 하나를 만들어 확인받은 뒤 나머지를 같은 시각 체계로 진행합니다.",
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "OpenChatCut 프로젝트 안에서 JSX 코드로 모션 그래픽을 직접 만들고 수정해 타임라인에 배치하는 절차를 안내합니다. 프로젝트의 디자인 스타일을 맞춘 뒤 텍스트, 색상, 이미지 등을 편집 가능한 속성으로 노출하고, 대상 프레임을 확인해 가며 자산을 완성합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -227,11 +227,11 @@
           "use_cases": [
             "모션 그래픽 제작",
             "영상 오버레이 디자인",
-            "타임라인 배치",
-            "JSX 자산 수정"
+            "JSX 자산 편집",
+            "타임라인 배치"
           ]
         },
-        "use_when": "영상 위에 올릴 자막형 수치나 제목 그래픽을 프로젝트 안에서 JSX로 직접 만들고 타임라인에 맞춰 배치해야 할 때"
+        "use_when": "영상 특정 구간에 자막형 제목이나 수치 그래픽을 넣기 위해 JSX 모션 그래픽 자산을 새로 만들거나 기존 자산을 고쳐 타임라인에 배치해야 할 때"
       }
     },
     "100yenadmin/fable-token-saving-skills-orchestrator:skills/fable-orchestrator-router/SKILL.md": {
@@ -7091,20 +7091,20 @@
         "use_when": "여러 회사가 함께 쓰는 공급망 이력 기록에 블록체인을 도입할지 검토해야 할 때"
       }
     },
-    "chaseai-yt/claudex-loop:skills/council/SKILL.md": {
+    "chaseai-yt/council:legacy/grill-with-docs-codex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a36c7e8cce732c95f3cd9a8dd8bc80eca057d359",
+      "skill_md_hash": "1a5ade1012576dc9af2cf699566ab29a27946a3c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "python SCRIPTS/runner.py setup --host <host> --default-guest <seat> [--build-connectors on|off]",
-        "category": "ai-agents",
-        "code_evidence": "python SCRIPTS/ask.py <seat> --brief <brief file> --cwd <project folder> [--read <other folder>] [--write auto]",
-        "network_evidence": "Gemini through Antigravity, or Claude",
+        "account_evidence": "- Codex authenticated (`codex login`; ChatGPT account fine). On auth/model error, surface it — don't silently retry.",
+        "category": "productivity",
+        "code_evidence": "codex exec -s read-only --json -o /tmp/codex-verdict.txt \"$(cat REVIEW_PROMPT)\" \\",
+        "network_evidence": "- Codex authenticated (`codex login`; ChatGPT account fine). On auth/model error, surface it — don't silently retry.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "다른 모델 계열의 에이전트(Codex, Gemini, Claude 중 하나)를 현재 작업에 불러와 독립적인 두 번째 의견을 받습니다. 한 번 질문하는 방식부터 계획 검토, 구현, 교차 점검까지 단계별로 진행하며, 결과는 호스트가 파일과 대조해 확인한 뒤 정리해 보고합니다. 게스트 실행 기록은 사용자 폴더에 보관되고 필요하면 브라우저에서 대화를 볼 수 있습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "claudex-loop 저장소의 이전 버전 스킬로, Claude가 기획을 한 번에 질문 하나씩 점검하며 프로젝트의 용어집(CONTEXT.md)과 ADR에 맞춰 결정을 정리합니다. 확정된 계획은 PLAN.md로 옮겨지고, OpenAI Codex가 다른 모델의 시각으로 반복 검토합니다. 승인되거나 정해진 횟수에 도달하면 사용자가 최종 확인하므로, 코드를 쓰기 전에 용어와 계획의 어긋남을 미리 찾고 싶을 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7112,13 +7112,13 @@
             "product"
           ],
           "use_cases": [
-            "두 번째 의견 받기",
-            "계획 검토",
-            "코드 리뷰",
-            "다중 모델 협업"
+            "기획안 검토",
+            "도메인 용어 정리",
+            "ADR 작성",
+            "교차 모델 검토"
           ]
         },
-        "use_when": "Codex나 Gemini에게 설계나 코드에 대한 독립적인 두 번째 의견을 받고 싶을 때"
+        "use_when": "고위험 기능을 만들기 전에 기존 도메인 용어와 ADR에 맞춰 기획안을 다듬고 다른 모델의 검토까지 받고 싶을 때"
       }
     },
     "chatmaterials/lammps-workflows:SKILL.md": {
@@ -11032,7 +11032,7 @@
     "el4cteo/blender-skills:skills/blender-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cdc86b7b2ba7f1511b9eea95029f166b8a202191",
+      "skill_md_hash": "d498c0ea10dea82886f5c7729dffdf58c46f7279",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -11042,7 +11042,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "Blender에서 리그와 오브젝트의 키프레임 애니메이션을 만들고 다듬는 방법을 안내합니다. Mixamo나 BVH 모션 캡처를 다른 캐릭터 리그에 옮겨 붙이고, 컨트롤 리그를 게임용 뼈대로 구워내며, 걷기 사이클의 튀는 자세나 끊김을 검사하고 루트 모션을 분리하는 작업을 다룹니다. 채널백과 NLA 클립을 정리해 여러 동작을 따로 보관하는 방법도 포함됩니다.",
+        "summary_ko": "Blender에서 리그와 오브젝트에 키프레임과 F-커브를 다듬고, 모캡이나 Mixamo 동작을 다른 캐릭터로 옮깁니다. 컨트롤 리그를 게임용 뼈대에 구워 넣고, 걷기 주기의 튀는 자세와 끊김을 검사해 내보낼 클립을 준비하는 흐름을 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11050,13 +11050,13 @@
             "developer"
           ],
           "use_cases": [
-            "3D 캐릭터 애니메이션",
-            "모션 캡처 리타게팅",
-            "게임 리그 베이킹",
-            "걷기 사이클 검사"
+            "캐릭터 애니메이션",
+            "모캡 리타겟팅",
+            "걷기 루프 점검",
+            "게임 리그 베이크"
           ]
         },
-        "use_when": "Mixamo로 받은 걷기 모션을 게임 캐릭터 리그에 맞추고 루프가 끊기지 않는지 확인해야 할 때"
+        "use_when": "Mixamo나 BVH 모캡 동작을 내 캐릭터 리그에 맞춰 옮기고, 게임 엔진용 클립으로 내보내기 전에 루프를 점검해야 할 때"
       }
     },
     "el4cteo/fast-anything:skills/fast-verify/SKILL.md": {
@@ -11236,31 +11236,31 @@
     "email-marketing-skills-hub/email-marketing-skills:skills/automotive-email-marketing-specialist/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d1c69bb105da900b64b16077f4f406cbe97190a4",
+      "skill_md_hash": "eaa637b4754cef8cab2db59102f0b462177b2d54",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Poptin 계정이나 커넥터 연결은 선택 사항이며 없어도 기본 작업을 수행할 수 있다고 명시되어 있습니다",
+        "account_evidence": null,
         "category": "marketing",
         "code_evidence": null,
         "network_evidence": "**Optional Poptin connection.** If the user wants to go from guidance to supported Poptin account work and has no suitable connection, suggest that they install the official [Poptin Email Marketing pl",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "advertising",
-        "summary_ko": "자동차 딜러와 정비 서비스 업체를 위한 이메일 마케팅 계획을 세워 줍니다. 차량 문의 접수 양식, 시승 신청 후속 흐름, 세그먼트 기준, 모델 소개와 재고 안내 문안을 정리하며, 재고와 예약 데이터를 실제 시스템과 대조해 확인하라고 안내합니다. 금융 심사나 가격 약속은 다루지 않고, 확인된 자료 범위 안에서 작업합니다.",
+        "summary_ko": "자동차 판매점과 정비 서비스를 위한 이메일 마케팅 계획을 세워 줍니다. 차량 문의와 시승 신청을 받는 방법, 재고 확인 후 발송할 캠페인 문안, 상담과 예약 결과에 따라 갈라지는 후속 메일 흐름을 정리합니다. 구매 목적과 정비 고객을 나누어 다루고, 수신 동의와 재고·예약 정보를 확인하도록 안내합니다. 금융 조건이나 승인 가능성은 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "자동차 딜러 이메일 마케팅",
-            "시승 신청 후속 흐름",
-            "정비 서비스 안내",
-            "고객 세그먼트 설계"
+            "자동차 판매 이메일",
+            "시승 신청 후속",
+            "정비 예약 마케팅",
+            "고객 세분화"
           ]
         },
-        "use_when": "신차 시승 신청과 재고 문의가 들어오는데 후속 이메일을 어떻게 나눠 보낼지 정해야 할 때"
+        "use_when": "시승 신청과 차량 문의를 받아 재고 안내 메일과 예약 후속 메일을 설계해야 할 때"
       }
     },
     "enjalot/moonshine:plugins/moonshine/skills/critique/SKILL.md": {
@@ -14777,30 +14777,31 @@
     "google/skills:skills/ads/data-manager-api-audience-ingestion/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b3a0fec02cefa1fb6edadf3c6a3f63cf3501c517",
+      "skill_md_hash": "2c6f4a873f8916a6a374008737504563fc18b65a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Google Ads",
-        "category": "ai-agents",
-        "code_evidence": "If writing or updating an ingestion script, ALWAYS retrieve the",
-        "network_evidence": "Read the relevant guide for your",
+        "account_evidence": "    `operating_account` (target account receiving data), `login_account` (if",
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "> relevant code sample from GitHub using URL-reading or web-search tools to use",
         "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Google Ads나 DV360의 고객 일치(Customer Match) 등 오디언스에 회원을 추가하거나 제거하고, 전체를 비우거나 교체하는 절차를 안내합니다. 대상 계정 유형을 먼저 확인한 뒤 요청 구성, 사용자 식별자 정규화와 해싱, validate_only 검증, 요청 상태 확인 순서로 진행합니다. 인증 설정과 오류 분석은 다른 스킬로 넘깁니다.",
+        "runs_external_code": false,
+        "subcategory": "advertising",
+        "summary_ko": "Data Manager API로 Google Ads나 DV360의 고객 일치(Customer Match) 및 모바일 기기 ID 오디언스에 회원을 추가하고, 특정 사용자를 제거하거나 오디언스 전체를 비운 뒤 다시 채우는 구현을 도와줍니다. 이메일과 전화번호 같은 식별자를 정규화하고 해시하는 방법, 요청 본문 구성 항목, 요청 후 처리 상태 확인 단계를 차례로 안내합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "marketer"
+            "marketer",
+            "developer"
           ],
           "use_cases": [
-            "고객 일치 오디언스 업로드",
+            "고객 일치 오디언스",
+            "오디언스 회원 추가",
             "오디언스 회원 제거",
             "오디언스 전체 교체"
           ]
         },
-        "use_when": "고객 이메일과 전화번호 목록으로 Google Ads 고객 일치 오디언스를 갱신하거나 특정 사용자를 제거해야 할 때"
+        "use_when": "고객 명단이나 모바일 기기 ID로 만든 광고 오디언스에 회원을 추가하거나 제거하고, 기존 오디언스를 통째로 교체해야 할 때"
       }
     },
     "google/skills:skills/ads/google-ads-api-quickstart/SKILL.md": {
@@ -17354,7 +17355,7 @@
     "img2threejs/img2threejs:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b253c9bdf7593f46b68431e0f9f1a96a0be6c7b8",
+      "skill_md_hash": "88a5c04ca7ca191af99277bf99399d31d885ce2c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -17364,7 +17365,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "사진 한 장을 분석해 편집 가능한 Three.js 절차적 3D 모델 코드를 만드는 스킬입니다. 부품별 구조와 재질을 이미지에서 정하고, 렌더 결과를 원본 사진과 비교하며 단계별로 고쳐 나갑니다. 최종 결과로 소스 코드, 여러 각도의 렌더 화면, 확인되지 않은 부분 목록을 받습니다. 한 장의 사진으로는 가려진 면을 알 수 없어 결과는 근사치라고 표시됩니다.",
+        "summary_ko": "사진 한 장을 보고 편집 가능한 Three.js 절차적 3D 모델 소스를 만들어 줍니다. 형태를 부품 단위로 나누어 구성하고, 기준 이미지와 비교하며 고쳐 가면서 코드와 확인 화면, 추정하지 못한 부분 목록을 함께 전달합니다. 사진에서 보이지 않는 뒷면이나 정확한 치수는 추측하지 않고 불확실한 부분으로 표시합니다. 텍스처가 있는 GLB 생성 경로도 있으나 이 설명은 절차적 모델 작업을 중심으로 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -17372,12 +17373,12 @@
             "designer"
           ],
           "use_cases": [
-            "이미지 기반 3D 모델링",
-            "Three.js 코드 생성",
-            "3D 소품 제작"
+            "Three.js 3D 모델링",
+            "사진 기반 3D 재구성",
+            "절차적 모델 코드 생성"
           ]
         },
-        "use_when": "사진 한 장을 보고 수정 가능한 Three.js 3D 소품 모델 코드가 필요할 때"
+        "use_when": "사진 한 장의 소품이나 게임 오브젝트를 수정 가능한 Three.js 코드로 재구성해야 할 때"
       }
     },
     "imgoodbai/goodable:skills/meeting-insights-analyzer/SKILL.md": {
@@ -22623,31 +22624,31 @@
     "madarco/agentbox:apps/cli/share/host-skills/agentbox-info/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "46ef80c467115227fe914a746d7063b265059ab4",
+      "skill_md_hash": "92c6e1a9ec41b8ca63d91eb85aeba957dba57972",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "agentbox claude -i \"fix the failing test in src/auth and open a PR\"",
-        "network_evidence": "npx @madarco/agentbox <command>",
+        "network_evidence": "Install AgentBox from npm: npm -g install @madarco/agentbox",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "호스트 PC에서 AgentBox CLI로 코딩 에이전트마다 격리된 샌드박스(박스)를 만들고 Claude Code, Codex, OpenCode 같은 에이전트를 그 안에서 실행하게 해 줍니다. 여러 박스를 동시에 돌리고, 백그라운드 큐에 작업을 넣은 뒤 진행 상황을 확인하거나 다시 붙을 수 있습니다. 박스 안의 git push는 호스트 릴레이를 거쳐 처리되며, 이 스킬은 호스트 쪽에서 CLI를 운용하는 방법을 안내합니다.",
+        "summary_ko": "호스트 컴퓨터에서 AgentBox CLI로 코딩 에이전트마다 격리된 박스를 만들고, 여러 박스를 병렬로 돌리는 방법을 안내합니다. 백그라운드 큐에 작업을 넣고 대시보드나 명령으로 진행 상황을 확인하며, 박스 안에서 나온 git push나 gh 명령은 호스트 릴레이를 거쳐 승인 절차와 함께 처리됩니다. 여러 에이전트를 원격으로 조종하는 명령 사용법도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "에이전트 샌드박스 실행",
+            "샌드박스 에이전트 실행",
             "병렬 에이전트 작업",
             "백그라운드 작업 큐",
-            "에이전트 상태 모니터링"
+            "에이전트 원격 조종"
           ]
         },
-        "use_when": "코딩 에이전트에게 여러 기능을 나눠 맡기고 각자 별도 환경에서 병렬로 돌리고 싶을 때"
+        "use_when": "코딩 에이전트 작업을 여러 격리된 샌드박스에 나눠 병렬로 돌리고 싶을 때"
       }
     },
     "madeval/humanai:skills/human-ai/SKILL.md": {
@@ -25400,7 +25401,7 @@
     "mostafasudo/worktree-compose:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "df0de934c67c2d589c00ce0f366ee0de553402db",
+      "skill_md_hash": "06f8d6ee8f25e17d321d4e7e5bdb1ea839586e9e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -25410,7 +25411,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "git worktree마다 독립된 Docker Compose 스택을 따로 띄워, 포트와 컨테이너, 네트워크, 볼륨이 겹치지 않은 상태에서 여러 브랜치를 동시에 실행하게 해 줍니다. 각 worktree의 포트와 접속 주소를 확인하고, 그 스택 안의 컨테이너에서 명령을 실행하거나 로그를 읽을 수 있습니다. 한 worktree의 변경을 메인 체크아웃으로 옮기는 기능도 제공합니다.",
+        "summary_ko": "Git 워크트리마다 별도의 Docker Compose 스택을 띄워 여러 브랜치를 동시에 실행하게 해 줍니다. 각 워크트리는 자체 포트, 컨테이너, 네트워크, 볼륨을 갖고, 접속 URL과 서비스 상태를 확인하거나 컨테이너에서 명령을 실행하고 로그를 읽을 수 있습니다. 작업이 끝난 스택은 중지하거나 제거하고, 워크트리의 변경 사항을 메인 체크아웃으로 옮길 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25418,12 +25419,12 @@
           ],
           "use_cases": [
             "Docker Compose 스택 분리",
-            "worktree 병렬 실행",
+            "Git 워크트리 실행",
             "포트 충돌 방지",
             "컨테이너 로그 확인"
           ]
         },
-        "use_when": "같은 저장소의 여러 브랜치를 동시에 Docker로 실행하면서 포트 충돌 없이 각자 테스트해야 할 때"
+        "use_when": "같은 프로젝트의 여러 브랜치를 포트 충돌 없이 동시에 띄워 확인하거나 테스트해야 할 때"
       }
     },
     "motiful/product-shots:skills/product-shots/SKILL.md": {
@@ -26866,17 +26867,17 @@
     "nocobase/nocobase:skills/nocobase-create-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d045f481c3a6f08f165cc0e3cbddb7aed7c6c7b",
+      "skill_md_hash": "93cd9149af7affa15df0087e57f88cb0a68864a3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Pro 템플릿을 선택할 때 pkg-v3.nocobase.com의 상용 레지스트리 인증이 필요합니다. 기본 템플릿은 공개 npm으로 생성합니다.",
         "category": "development",
         "code_evidence": "(cd <parent-directory> && PNPM_CONFIG_MINIMUM_RELEASE_AGE=0 npm_config_registry=https://registry.npmjs.org pnpm create @nocobase/app@beta <name> --template-tag=beta --json)",
-        "network_evidence": "npm_config_registry=https://registry.npmjs.org pnpm create @nocobase/app@beta",
+        "network_evidence": "npm view @nocobase/app-template-multi-portal@beta version --registry=https://pkg-v3.nocobase.com/",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "NocoBase 3 개발용 프로젝트를 새 디렉터리에 만들고, 로컬에서 설정과 실행까지 진행합니다. 데이터베이스 선택과 설정 점검을 거쳐 서버를 띄운 뒤 접속 주소와 첫 로그인 계정을 알려 주며, 이후 개발은 생성된 앱의 AGENTS.md와 Skills를 따르도록 안내합니다. 배포나 기존 앱 작업은 다루지 않습니다.",
+        "summary_ko": "NocoBase 3 개발용 프로젝트를 새로 만들고 로컬에서 실행하는 과정을 안내합니다. 데이터베이스 설정과 설정 점검을 거쳐 앱이 뜨면 접속 주소와 초기 관리자 계정을 정리해 주고, 이후 개발은 생성된 앱의 AGENTS.md와 스킬로 이어가도록 안내합니다. 운영 서버 배포는 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26884,11 +26885,11 @@
           ],
           "use_cases": [
             "NocoBase 프로젝트 생성",
-            "로컬 개발 환경 설정",
-            "노코드 백엔드 실행"
+            "로컬 개발 환경 구성",
+            "개발 서버 실행"
           ]
         },
-        "use_when": "NocoBase 3를 로컬에서 개발용으로 새로 설치해 실행하고 싶은데 작업 디렉터리에 아직 NocoBase 앱이 없을 때"
+        "use_when": "NocoBase로 직접 기능을 개발해 볼 로컬 프로젝트를 처음 만들어야 할 때"
       }
     },
     "noizai/skills:skills/chat-with-anyone/SKILL.md": {
@@ -28207,6 +28208,35 @@
         "use_when": "예산표, 재고나 고객 기록 목록처럼 사람이 직접 고칠 수 있는 스프레드시트를 만들어야 할 때"
       }
     },
+    "openclaw/agent-skills:skills/proof-video/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c835318243b883fb22213235fa57df07d5f83c90",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "with `--rasterize`. That command produces the final MP4.",
+        "network_evidence": "description: Annotate measured screenshots and render captioned PR videos from web or native captures.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "OpenClaw 프로젝트 기준으로 PR에 넣을 시각 증거를 만듭니다. 변경 전후 화면을 같은 배율과 상태로 캡처해 측정한 위치에 주석을 달고, 움직임이 중요하면 자막이 보이는 무음 MP4 영상으로 전환 과정을 담습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "PR 시각 증거",
+            "스크린샷 주석",
+            "자막 영상 제작"
+          ]
+        },
+        "use_when": "변경 전후 UI 차이를 PR 리뷰어에게 주석 스크린샷이나 자막 영상으로 보여 줘야 할 때"
+      }
+    },
     "opencmc/skills-for-ai-agents-by-coinmarketcap:skills/cmc-api-exchange/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28828,29 +28858,30 @@
     "paperclipai/paperclip:skills/paperclip-create-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4ed344683c3cd87f408a12f063ae569eecad213a",
+      "skill_md_hash": "8d7e96036a182a1855476ed64c1159632220c58c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "On **Paperclip Runner**, use the advertised Paperclip tools.",
         "category": "ai-agents",
         "code_evidence": "curl -sS \"$PAPERCLIP_API_URL/api/agents/me\" \\",
-        "network_evidence": "curl -sS \"$PAPERCLIP_API_URL/llms/agent-configuration.txt\" \\",
-        "requires_external_account": false,
+        "network_evidence": "curl -sS \"$PAPERCLIP_API_URL/api/agents/me\" \\",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Paperclip에서 새 에이전트를 채용할 때 회사의 기존 에이전트 설정과 사용 가능한 어댑터 옵션을 확인하고, 역할 설명과 지시문, 아이콘, 보고 라인을 갖춘 채용 요청을 만들어 제출합니다. 채용 권한이 없으면 임의로 만들지 않고 승인 절차나 사람의 확인으로 넘기며, 승인 이후에는 연결된 이슈를 정리합니다.",
+        "summary_ko": "Paperclip에서 새 에이전트를 채용 요청으로 만드는 절차를 안내합니다. 회사의 기존 에이전트 설정과 어댑터 옵션을 확인한 뒤, 역할 설명, 아이콘, 보고 라인, 스킬을 갖춘 초안을 작성하고 검토 체크리스트를 거쳐 제출합니다. 승인 상태가 생기면 승인 스레드에서 후속 조치까지 이어갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "general"
           ],
           "use_cases": [
-            "에이전트 채용 요청",
+            "에이전트 채용",
             "에이전트 설정 초안 작성",
-            "기존 에이전트 설정 비교"
+            "채용 승인 요청"
           ]
         },
-        "use_when": "회사 안에서 새 역할의 에이전트를 채용해야 하는데 설정 초안과 승인 요청을 함께 준비해야 할 때"
+        "use_when": "회사 Paperclip에 새로운 역할의 에이전트를 채용해야 하고, 설정 초안과 승인 요청을 함께 준비해야 할 때"
       }
     },
     "paperclipai/paperclip:skills/slack/SKILL.md": {
@@ -32692,6 +32723,37 @@
           ]
         },
         "use_when": "Lean 4 저장소 빌드가 너무 느리거나 파일이 heartbeat 한도를 넘을 때, 성능 수정을 커밋하기 전이나 elaboration 개선 작업을 계획할 때"
+      }
+    },
+    "scrapeatlas/social-media-agent-skills:skills/content-repurposing/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "83dfbb627533c3c01cf5af548b2cf1c33284a079",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Follow the `scrapeatlas` skill for connecting, reading `status` and `coverage`",
+        "category": "marketing",
+        "code_evidence": "Follow the `scrapeatlas` skill for connecting, reading `status` and `coverage`",
+        "network_evidence": "Fetch the transcript or caption and the basic details for each source.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "ScrapeAtlas로 YouTube, TikTok, LinkedIn, Reddit 영상의 자막과 본문을 가져와 핵심 아이디어를 뽑고, 이를 LinkedIn 글, X 스레드, 숏폼 대본, 뉴스레터 섹션, 블로그 개요, 캐러셀 문안으로 각 형식에 맞게 다시 씁니다. 반응이 큰 포인트를 우선 배치하며, 원본 출처를 각 결과물에 남깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "콘텐츠 재활용",
+            "SNS 글 작성",
+            "숏폼 대본",
+            "뉴스레터 작성",
+            "캐러셀 문안"
+          ]
+        },
+        "use_when": "유튜브 영상이나 팟캐스트 클립 하나를 여러 SNS 글과 뉴스레터로 바꿔 써야 할 때"
       }
     },
     "scrapecreators/social-media-research-skills:skills/ad-library-teardown/SKILL.md": {
@@ -40245,30 +40307,31 @@
     "xiaoguai23/cad-operations-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b2f42ef14c3d71821ee442b9f95db453161d9699",
+      "skill_md_hash": "231d4ae71d935f047f83a88acd3abef5f69a68d3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Draft, revise and verify CAD drawings across disciplines.",
+        "category": "development",
+        "code_evidence": "cad-skill check-dwg-editability",
         "network_evidence": "- For external `.step/.stp/.stl/.glb` models, use `cad-skill project-3d` (MCP `cad_project_external_3d`) for first-angle front/top/left Hidden-Line Removal (`OUTLINE` + `HIDDEN`) and full/half cutting",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "DXF와 DWG 도면을 기계, 토목, 공조, 전기, 환경 분야별로 새로 그리거나 기존 도면의 일부를 고치는 절차를 안내합니다. 원본의 기준 상태를 먼저 보관하고, 범위 밖 변경과 치수 출처를 구분해 보고하며, 지정한 PDF 출력 검수 결과를 정리합니다. 도면 작성 결과물의 검증 기록과 미확인 항목도 함께 남깁니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "기계 부품, 교량, 공조, 변전소 주접속도, 환경 배수 등 분야별 도면을 코드로 새로 그리거나 기존 DXF를 부분 수정하고, 결과 도면과 PDF를 검증해 제공합니다. 기존 도면은 원본을 보존한 채 작업 사본에서 지정한 객체만 고치고, 변경 범위 밖의 차이를 따로 보고합니다. 정식 납품 전에는 코드 검사, 개방형 도구 회독, 필요 시 상용 CAD 실측을 나누어 기록합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "CAD 도면 작성",
-            "DWG 부분 수정",
-            "도면 PDF 검수"
+            "DXF 부분 수정",
+            "도면 PDF 출력",
+            "도면 검증"
           ]
         },
-        "use_when": "기존 DWG 도면에서 일부 구멍이나 치수만 바꾸고 나머지 도면은 그대로 유지해야 할 때"
+        "use_when": "기존 DXF 도면에서 특정 구멍이나 객체만 바꾸고 나머지 도면은 그대로 유지해야 할 때"
       }
     },
     "xiaotianfotos/skills:dlna/SKILL.md": {
