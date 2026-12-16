@@ -2660,6 +2660,35 @@
         "use_when": "AMD MI300X나 MI355X에서 특정 LLM을 서빙하려는데 어떤 AIM 컨테이너와 프로파일을 써야 할지 모를 때"
       }
     },
+    "amd/skills:skills/geak-kernel-optimizer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2bfcceaaf76620737c57c22fd5645d2f93e0b336",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "node \"$GEAK_ROOT/interface/runtime/engine/run_workflow.mjs\" \\",
+        "network_evidence": "git clone https://github.com/AMD-AGI/GEAK.git",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "backend",
+        "summary_ko": "AMD GPU에서 돌아가는 커널과 융합 연산자를 GEAK 워크플로로 최적화하거나 새로 작성합니다. 지연 시간을 측정하고 정확성을 검증한 뒤, 기준선 대비 개선 여부와 최종 결과를 보고합니다. HIP, Triton, FlyDSL, CK 같은 백엔드를 같은 기준에서 비교하는 작업도 지원합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "GPU 커널 최적화",
+            "HIP·Triton 백엔드 비교",
+            "융합 연산자 작성",
+            "커널 지연 시간 튜닝"
+          ]
+        },
+        "use_when": "AMD GPU에서 실행되는 커널의 지연 시간을 줄이거나 HIP·Triton 등 여러 백엔드 구현을 비교해야 할 때"
+      }
+    },
     "amd/skills:skills/intellikit-accordo-validation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9129,6 +9158,36 @@
         "use_when": "d1v.ai 프로젝트의 프리뷰 배포를 만들고 상태를 확인하거나 로컬 작업 폴더를 원격 작업 공간과 동기화해야 할 때"
       }
     },
+    "dagster-io/skills:plugins/dagster/skills/migrating-airflow-to-dagster/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4d576ea6cd82fb384b89106c66d42d232757da7d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "python3 scripts/inventory.py <airflow_repo> --out manifest.json",
+        "network_evidence": "uv pip install dagster dagster-webserver dagster-dg-cli jinja2 croniter pyyaml",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "database",
+        "summary_ko": "Airflow DAG를 Dagster로 옮기는 단계를 안내합니다. 스캐너로 DAG와 태스크 목록을 만들고, 변환기가 스케줄, 센서, 데이터셋 트리거, 풀, XCom 같은 구성 요소를 Dagster 자산과 스케줄로 바꿉니다. 변환하지 못한 부분은 이유와 함께 보류 목록에 남기며, 병행 실행 비교와 DAG별 전환 체크리스트를 거쳐 이관을 진행합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "data",
+            "developer"
+          ],
+          "use_cases": [
+            "Airflow에서 Dagster로 이관",
+            "DAG 변환",
+            "워크플로 오케스트레이션 전환",
+            "이관 전환 체크리스트"
+          ]
+        },
+        "use_when": "기존 Airflow DAG 여러 개를 Dagster로 옮기기로 정하고 어떤 순서로 무엇을 바꿔야 할지 계획할 때"
+      }
+    },
     "daleseo/korean-skills:skills/humanizer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9921,6 +9980,36 @@
           ]
         },
         "use_when": "데일리 UI 영감 캡처 기사의 다섯 가지 참고 디자인을 각각 새 브랜드의 랜딩 페이지로 바꿔 만들어야 할 때"
+      }
+    },
+    "dgtldept/claude-marketing:skills/brand-dna/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a7f99d87529c337849005c51fd785f79a767c1b9",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": "Use the **WebFetch tool** to retrieve page content. For each URL, request:",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "misc",
+        "summary_ko": "웹사이트 주소를 주면 홈페이지와 소개, 제품 페이지의 글과 디자인을 읽어 브랜드의 말투, 색상, 서체, 이미지 분위기, 핵심 가치, 타깃 고객을 정리한 brand-profile.json 파일을 만들어 줍니다. 빠른 모드에서는 홈페이지만 살펴봅니다. 만든 프로필은 다른 마케팅 스킬이 브랜드에 맞는 글과 디자인을 만들 때 참고 자료로 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "브랜드 아이덴티티 분석",
+            "브랜드 보이스 정리",
+            "브랜드 컬러와 서체 추출",
+            "타깃 고객 파악"
+          ]
+        },
+        "use_when": "기존 웹사이트의 브랜드 톤과 색상을 정리해 후속 글이나 발표 자료에 같은 기준을 적용해야 할 때"
       }
     },
     "dheerg/swarms:skills/suggest-members/SKILL.md": {
@@ -11181,17 +11270,17 @@
     "e2e-inc/e2e:.dev/skills/authoring-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "059558839d92e9cde7105f0a8c375a5e40a46112",
+      "skill_md_hash": "16100dc12e31cf159807bb07754ef8033ccc0b98",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "| picks a package manager | `CodeGroup` with `npm`, `pnpm`, `bun` | every shell block that runs `npx` or `npm install`/`ci`, checked by `docs:check` |",
-        "network_evidence": "description: Use when writing, editing, rewriting, or shortening any page on the docs site (docs/**/*.mdx), including cleanup passes on legacy pages, requests to make a page shorter, a page or entry u",
+        "code_evidence": "- `CodeGroup` with `npm`, `pnpm`, and `bun` tabs for every shell block running `npx` or `npm install`/`ci` (`docs:check` enforces this).",
+        "network_evidence": "description: Use when writing, editing, rewriting, or shortening any page on the docs site (docs/**/*.mdx), including reference pages, vendor integrations, and docs updates in fix or feature PRs.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "e2e 문서 사이트의 페이지를 쓰거나 고칠 때 따를 기준을 정리한 스킬입니다. 어떤 사실을 가이드와 레퍼런스 중 어디에 둘지 정하고, 긴 섹션을 줄이는 순서와 확인 항목을 안내합니다. 오래된 페이지를 정리하는 방법과 아직 배포되지 않은 API에 버전을 표시하는 규칙도 함께 다룹니다.",
+        "summary_ko": "문서 사이트의 가이드와 레퍼런스 페이지를 쓰거나 고칠 때 따를 작성 규칙을 정리한 내부 스킬입니다. 사용자 관점의 자연스러운 문장, 짧은 가이드와 세부 레퍼런스의 역할 분담, MDX 컴포넌트 사용법, 내비게이션과 번역, 코드 예제 점검 기준을 안내합니다. 이 저장소 안에서 문서를 작성하는 사람을 위한 내부 작업 지침입니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -11199,13 +11288,13 @@
             "developer"
           ],
           "use_cases": [
-            "문서 작성",
-            "문서 편집",
-            "문서 축약",
-            "레퍼런스 정리"
+            "문서 작성 규칙",
+            "MDX 문서 편집",
+            "문서 구조 정리",
+            "레퍼런스 페이지 작성"
           ]
         },
-        "use_when": "docs/ 아래 문서 페이지를 새로 쓰거나 줄이거나, 기능 수정 PR에서 가이드에 사실을 추가해야 할 때"
+        "use_when": "docs 사이트의 가이드나 레퍼런스 페이지를 새로 쓰거나 줄여야 할 때"
       }
     },
     "earlyaidopters/claudeclaw:skills/google-calendar/SKILL.md": {
@@ -11476,17 +11565,17 @@
     "el4cteo/blender-skills:skills/blender-core/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7c87d45ff6c22c80a8281be3b103e8ff14608c92",
+      "skill_md_hash": "078811c7cbeecf4654a5015246cd13468b0c7ea8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "python skills/blender-core/scripts/run_in_blender.py --list",
-        "network_evidence": "description: Run bpy in Blender 5.2 LTS or 5.3 through live MCP or a headless CLI. Inspect a .blend, find installed tools, resolve context and API errors, or route a Blender task to a specialist.",
+        "category": "development",
+        "code_evidence": "python skills/blender-core/scripts/run_in_blender.py --blend input.blend --tool env_report -- --limit 20",
+        "network_evidence": "description: Run bpy in Blender 5.2 LTS or 5.3 via MCP or headless CLI. Inspect a .blend, find tools, resolve API errors or plan a complete project from blockout or generated mesh to a game-ready char",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "Blender 5.2 LTS와 5.3에서 bpy 작업을 수행하고, .blend 파일의 장면 상태와 설치된 도구를 점검하며, API나 컨텍스트 오류를 해결하는 데 도움을 줍니다. 모델링, 텍스처, 리깅, 렌더링 같은 세부 작업은 맞는 전문 스킬로 나눠 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Blender의 bpy 스크립트를 에이전트가 실행해 .blend 파일을 점검하고, 도구 목록과 API 오류를 확인하며, 블록아웃이나 생성된 메시에서 게임용 캐릭터, LOD를 갖춘 베이크 소품, 완성된 샷까지 단계별 작업 흐름을 계획하고 진행합니다. 각 단계 결과를 JSON과 QA 검사로 확인하고, 다음 단계로 넘길 저장 파일 경로를 정리해 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11494,13 +11583,13 @@
             "developer"
           ],
           "use_cases": [
-            "3D 장면 점검",
-            "Blender 스크립트 실행",
-            "3D 작업 분배",
-            "오류 해결"
+            "Blender 자동화",
+            "3D 에셋 제작",
+            "bpy 스크립트 실행",
+            "메시 품질 점검"
           ]
         },
-        "use_when": "Blender 장면이나 .blend 파일을 점검하거나 3D 모델링, 렌더링 작업을 전문 스킬로 나눠 진행해야 할 때"
+        "use_when": "Blender 파일을 자동으로 수정하거나 메시 검사, UV 패킹, 에셋 내보내기처럼 여러 단계를 거치는 3D 작업을 에이전트에게 맡겨야 할 때"
       }
     },
     "elementalsouls/claude-agenthunter:skills/ai-agent-methodology/SKILL.md": {
@@ -15514,6 +15603,35 @@
         "use_when": "지난 세션에서 정한 프로젝트 선호나 결정을 이번 작업에서도 이어서 써야 할 때"
       }
     },
+    "hashgraph-online/awesome-codex-plugins:plugins/Moaz-Khur/look-first/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a62ac736af68f16d2c1f3ce8611464678a6d9768",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "- **Run every check the push will run:** tests, linter, secret scan, build.",
+        "network_evidence": "- **Go to the original source:** the law itself, the company's own page, the official documentation. Summaries drift.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "짧고 두서없는 질문도 의도를 먼저 헤아리고, 답하기 전에 실제 자료를 확인하며, 완성된 결과물을 내놓도록 돕는 AI 작업 습관 모음입니다. 이미지나 슬라이드처럼 되돌리기 어려운 작업은 먼저 짧은 개요를 보여 주고 확인을 받으며, 답변에는 무엇을 확인했고 무엇을 확인하지 못했는지 표시합니다. 숫자와 날짜가 틀렸을 때 짚어 주고, 근거 없이 동의하지 않도록 돕습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "AI 답변 품질 높이기",
+            "결과물 확인",
+            "작업 전 개요 확인",
+            "AI 작업 규칙 설정"
+          ]
+        },
+        "use_when": "짧고 애매한 요청을 AI에게 맡기면서 답변과 결과물의 품질을 일정하게 높이고 싶을 때"
+      }
+    },
     "hashgraph-online/awesome-codex-plugins:plugins/ValkyrLabs/GrayMatter/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17817,30 +17935,30 @@
     "itallstartedwithaidea/agent-skills:skills/ai-agent-engineering/continuous-learning/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ca3b8193730903358cd2ac625af418fa82f441f",
+      "skill_md_hash": "0c0dcd22bf8a4bf32860cc39c3c1746aa7f80ff3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": null,
+        "code_evidence": "python -m pip install — no; the SKILL.md contains no executed command for the agent; code samples are illustrative",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "세션이 끝날 때마다 성공적으로 진행된 도구 호출 순서, 정확도를 높인 프롬프트 수정, 오류에서 회복한 방법을 기록합니다. 여러 세션에서 반복해 나타난 패턴을 찾아 새 스킬이나 규칙, 프롬프트 개선안으로 정리하고, 따로 떼어 둔 세션으로 검증한 뒤 버전을 붙여 적용합니다. 기존 방식과 비교해 성과가 나은 쪽을 남기는 흐름이라, 스킬을 일일이 손으로 쓰지 않고 에이전트 역량을 점진적으로 키우려는 팀에 맞습니다.",
+        "summary_ko": "완료된 세션에서 잘 된 작업 흐름을 찾아 재사용할 수 있는 스킬, 규칙, 프롬프트 수정안으로 정리해 줍니다. 세션 기록을 모아 반복되는 도구 호출 순서와 오류 복구 방식을 분석하고, 성공률이 높은 패턴만 후보로 골라 SKILL.md 형식의 초안을 만듭니다. 초안은 별도 세션으로 검증한 뒤 버전을 붙여 적용하는 흐름입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 역량 개선",
-            "반복 작업 패턴 정리",
             "스킬 자동 생성",
+            "세션 패턴 분석",
             "프롬프트 개선"
           ]
         },
-        "use_when": "같은 종류의 작업을 여러 세션에서 반복하며 효과적이었던 방법을 매번 다시 찾아 정리해야 할 때"
+        "use_when": "같은 수정 지시를 여러 번 반복하고 있어서 그 교정 내용을 스킬이나 규칙으로 남겨야 할 때"
       }
     },
     "itamarzand88/awesome-agent-conventions:conventions/skill-md/examples/content-comms/ad-creative-paid-ads/SKILL.md": {
@@ -18897,34 +19015,6 @@
           ]
         },
         "use_when": "흩어진 메모와 문서를 한곳에 모아 AI가 정리하는 개인 지식 베이스를 처음 만들어야 할 때"
-      }
-    },
-    "jeongjaesoon/agent-guard:plugins/agent-guard/codex-skills/setup-agent-guard/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b08db9179ba113856723a5685ec563230ee2966c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "Agent Guard 플러그인의 바이너리, jq와 gitleaks 의존성, 현재 사용 중인 호스트 연동, 실시간 훅 보호 상태를 진단하고 설치와 검증까지 진행합니다. 보호가 약화되었다는 경고나 훅 실패가 보일 때 설치를 끝내거나 복구하는 데 도움이 됩니다. 정식 안내는 상위 스킬 문서를 따릅니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Agent Guard 설치 복구",
-            "훅 보호 상태 점검",
-            "의존성 설치 검증"
-          ]
-        },
-        "use_when": "Agent Guard가 보호 저하를 알리거나 훅이 실패해 설치를 복구해야 할 때"
       }
     },
     "jetbrains/thinkrail:packages/pi-thinkrail-workflow/skills/starting-a-new-project/SKILL.md": {
@@ -20859,17 +20949,17 @@
     "knowifylab/understand-anything:understand-anything-plugin/skills/understand-dashboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3f6bf5da1faec4fcddbe80e3bb38e77c1956196a",
+      "skill_md_hash": "7ad9ac05903e9d47130018663470dc1201225bcd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npx --yes \"$VIEWER_URL\" \"$PROJECT_DIR\"",
-        "network_evidence": "VIEWER_URL=\"https://github.com/Egonex-AI/Understand-Anything/releases/download/v${PLUGIN_VERSION}/understand-anything-viewer.tgz\"",
+        "network_evidence": "VIEWER_URL=\"https://github.com/KnowifyLab/Understand-Anything/releases/download/v${PLUGIN_VERSION}/understand-anything-viewer.tgz\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "프로젝트의 지식 그래프를 브라우저에서 시각적으로 살펴볼 수 있는 대시보드를 띄워 줍니다. 먼저 분석 결과 파일이 있는지 확인한 뒤, 미리 빌드된 뷰어를 실행하고 접속 토큰이 포함된 주소를 알려 줍니다. 뷰어 실행이 안 되면 대시보드를 설치하고 개발 서버를 띄우는 방식으로 이어서 진행합니다.",
+        "summary_ko": "프로젝트의 지식 그래프를 브라우저에서 시각적으로 살펴볼 수 있는 대시보드를 띄워 줍니다. 먼저 미리 빌드된 뷰어를 시도하고, 실행되지 않으면 의존성 설치와 개발 서버 실행으로 대체합니다. 실행 후에는 접근 토큰이 포함된 주소를 알려 주며, 그래프 파일이 없으면 먼저 분석을 하라고 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20881,7 +20971,7 @@
             "지식 그래프 탐색"
           ]
         },
-        "use_when": "분석이 끝난 프로젝트의 파일 구조와 모듈 관계를 그래프 화면으로 한눈에 보고 싶을 때"
+        "use_when": "분석된 프로젝트의 파일과 모듈 관계를 그래프로 한눈에 보고 싶을 때"
       }
     },
     "koala73/whoopskill:SKILL.md": {
@@ -23170,31 +23260,30 @@
     "luongnv89/asm:skills/refresh-index/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "327bc5d3d5e8e0356efb657d48ebeeeeccea65d5",
+      "skill_md_hash": "491b43f51ecce0a10066273429d2731fc0ba6166",
       "summary": {
         "accesses_network": true,
         "account_evidence": "`gh` on PATH and authenticated (`gh auth status`) — required for PR creation",
-        "category": "data",
-        "code_evidence": "npm run preindex",
+        "category": "ai-agents",
+        "code_evidence": "npm run preindex > \"$LOG\" 2>&1",
         "network_evidence": "Network access to `github.com` (each ingest clones the upstream repo)",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "데이터 디렉터리에 등록된 활성 저장소들의 스킬 목록을 원본과 다시 동기화하고, 변경·동일·실패·건너뜀으로 분류합니다. 카탈로그가 정상적으로 다시 만들어지는지 확인한 뒤 사용자가 승인하면 데이터 파일만 담은 PR을 엽니다. 실행 전에 원격 브랜치를 최신으로 맞추고 로컬 변경은 보존합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "활성화된 저장소들의 스킬 인덱스를 최신 상태로 다시 가져와, 변경된 저장소, 변경 없는 저장소, 실패한 저장소, 건너뛴 저장소를 나눠 정리해 줍니다. 카탈로그가 정상적으로 다시 만들어지는지 확인한 뒤, 사용자가 확인하면 데이터 파일만 담긴 PR을 엽니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "data",
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "스킬 인덱스 갱신",
-            "저장소 일괄 동기화",
-            "카탈로그 검증",
+            "카탈로그 동기화",
             "데이터 PR 작성"
           ]
         },
-        "use_when": "인덱싱된 스킬 저장소들의 메타데이터를 한꺼번에 최신 상태로 갱신하고 PR로 올려야 할 때"
+        "use_when": "인덱스에 이미 등록된 저장소들의 스킬 정보를 한꺼번에 최신으로 맞춰야 할 때"
       }
     },
     "luongnv89/asm:skills/skill-changelog/SKILL.md": {
@@ -25281,34 +25370,33 @@
         "use_when": "Dataverse 테이블이나 데이터를 처음 다루면서 어떤 스킬과 도구를 어떤 순서로 써야 할지 정해야 할 때"
       }
     },
-    "microsoft/hve-core:.github/plugins/base/skills/rpi/rpi/SKILL.md": {
+    "microsoft/hve-core:plugins/base/skills/hve-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4538996c651d0ec667dde4db459def5de880c659",
+      "skill_md_hash": "83b3b372a4cb8037c002fcd53a14238c6f9570cd",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Execute approved scope (`full plan`/`Pxx`/`Pxx-Txx`); no standalone review",
-        "network_evidence": "Fallback to inline ONLY when dispatch is unavailable or `subagents=none`.",
+        "category": "other",
+        "code_evidence": "npx",
+        "network_evidence": "Clone-based methods require git on PATH and network access.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "이 스킬은 소프트웨어 변경을 조사, 계획, 도전 질문, 비판, 구현, 검토, 정제, 설명 중 한 단계만 수행하거나 전체 수명주기를 이어서 진행하게 해 줍니다. 각 단계 결과는 .copilot-tracking 폴더에 기록되어 나중에 이어서 작업할 수 있습니다. 계획과 검토는 이전 맥락을 물려받지 않은 새 하위 에이전트에게 맡겨 편향을 줄입니다. 구현은 승인된 범위 안에서만 진행됩니다.",
+        "subcategory": "misc",
+        "summary_ko": "VS Code와 Copilot CLI에 HVE-Core를 설치하는 방법을 골라 안내하고, 설치 후 구성과 검증까지 이어서 확인합니다. 플러그인, 팀 기본 설정, 저장소 복사, 확장, 클론 중에서 상황에 맞는 경로를 추천하며, 설치 전에는 사용자 동의를 받고 파일을 바꾸기 전에는 매번 허가를 구합니다. 이미 설치된 HVE-Core가 있으면 업그레이드 여부도 묻습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "변경 계획 수립",
-            "구현 범위 관리",
-            "코드 변경 검토",
-            "작업 기록 관리"
+            "HVE-Core 설치",
+            "VS Code 설정",
+            "Copilot 플러그인 구성",
+            "설치 검증"
           ]
         },
-        "use_when": "기능 변경이나 버그 수정을 계획부터 구현, 검토까지 단계별 기록을 남기며 진행해야 할 때"
+        "use_when": "VS Code나 Copilot CLI에 HVE-Core 에이전트와 스킬을 처음 설치하거나 기존 설치를 업그레이드하려 할 때"
       }
     },
     "microsoft/power-platform-skills:plugins/code-apps/skills/add-connector/SKILL.md": {
@@ -26098,30 +26186,31 @@
     "modelengine-group/nexent:.agents/skills/nexent-spec-coding/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "494a1d01fff43c52ee68705ba4cadd32edbf8938",
+      "skill_md_hash": "720f62e5088c587891071784293b468cde338f98",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run relevant traditional UT locally before a product-code PR",
+        "code_evidence": "Run the unified formal-asset validator, deterministic Excel check, affected tests, and relevant product checks.",
         "network_evidence": "- Traditional UT is a permanently maintained PR obligation, not a temporary baseline. Assess it for every product-code change, using nexent-python-tests. Preserve all existing D1 Cases/scripts; new D1",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Nexent 저장소에서 기능 요구사항과 버그 수정을 SPEC 문서로 정리한 뒤, 단위 테스트와 D1-D5 형식의 테스트 설계, 구현, 로컬 검증, 전달 증빙까지 이어지는 개발 절차를 안내합니다. 제품 동작 명세와 테스트 자산, 구현 코드가 서로 어긋나지 않도록 맞춰 가며 작업할 수 있습니다. 단순 수정은 가벼운 절차로 처리하고, 나머지 버그와 요구사항은 단계별 검증 게이트를 거칩니다.",
+        "summary_ko": "Nexent 저장소에서 기능 요구사항과 버그 수정을 SPEC 문서로 정리하고, 단위 테스트와 D1-D5 형식 테스트 설계, 구현, 로컬 검증 결과까지 하나의 흐름으로 맞춰 관리하도록 안내합니다. 단순 수정은 가벼운 절차로 처리하고, 그 밖의 변경은 인수 기준과 증거 기록을 남기며 진행합니다. API, UI, 모델, 에이전트 동작 변경에 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "기능 명세 작성",
-            "버그 수정 절차",
+            "SPEC 작성",
+            "기능 개발 절차",
+            "버그 수정 검증",
             "테스트 설계",
-            "검증 증빙 정리"
+            "Nexent 기여"
           ]
         },
-        "use_when": "Nexent에 기능을 추가하거나 버그를 고치면서 SPEC 문서와 테스트 증빙을 함께 남겨야 할 때"
+        "use_when": "Nexent에서 기능 추가나 버그 수정을 하면서 인수 기준과 테스트 증거를 SPEC으로 남겨야 할 때"
       }
     },
     "modelengine-group/nexent:test-e2e/infra/assets/tool-fastpath/skill/SKILL.md": {
@@ -26858,32 +26947,32 @@
     "n1arko/redaktura-skills:ux-copy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8648e85640d3690131e17870e4a403f4ecbd220e",
+      "skill_md_hash": "93c03ce5325cfa05d243844a609ed49063563f75",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": null,
-        "network_evidence": "[gladlax.ru](https://gladlax.ru)",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "editing",
-        "summary_ko": "사용자가 화면에서 보는 버튼, 폼 라벨, 오류 메시지, 빈 상태, 알림 문구를 상황에 맞게 다듬거나 새로 쓰도록 돕습니다. 사용자가 무엇을 하려 했는지, 그다음 무엇이 일어나는지를 먼저 확인하고, 그에 맞는 문구 후보와 이유를 표로 정리합니다. 문구가 없는 알림은 보내지 않는 쪽을 제안하며, 시스템 사실은 확인되지 않으면 임의로 쓰지 않고 자리표시자로 남깁니다.",
+        "subcategory": "drafting",
+        "summary_ko": "러시아어 UX 문구를 쓰고 고치는 스킬입니다. 버튼, 폼, 오류, 빈 화면, 온보딩, 확인 창, 알림 문구를 사용자가 겪는 상황부터 따져 보고, 무슨 일이 일어났는지와 다음에 무엇을 해야 하는지가 드러나는 문장을 제안합니다. 문구 옵션 제시, 기존 문구 수정, 화면 문구 점검 중에서 골라 쓸 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "designer",
             "writer",
+            "designer",
             "product"
           ],
           "use_cases": [
-            "UI 문구 작성",
+            "UX 문구 작성",
             "오류 메시지 개선",
-            "버튼 텍스트 다듬기",
-            "알림 문구 작성"
+            "버튼 문구 수정",
+            "알림 문구 검토"
           ]
         },
-        "use_when": "버튼이나 오류 메시지가 사용자를 헷갈리게 해서 화면 문구를 새로 정해야 할 때"
+        "use_when": "러시아어 앱 화면의 오류 메시지나 버튼 문구를 사용자가 이해하기 쉽게 고쳐야 할 때"
       }
     },
     "nagisanzenin/production-grade:skills/code-reviewer/SKILL.md": {
@@ -28289,6 +28378,34 @@
           ]
         },
         "use_when": "추론 결과 증거 팩을 MLflow 실험에 기록해 두고 나중에 재현 조건을 확인해야 할 때"
+      }
+    },
+    "nvidia-omniverse/usd-brep:.agents/skills/smlib-kernel-tessellation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "19d473dd9a013f107abf108193e70b5ca67b851a",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "uv run --locked --group gui python tools/scripts/smlib_gui_render.py INPUT \\",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "SMLib 커널에서 BRep을 폴리곤 메시로 바꾸는 테셀레이션 문제를 점검합니다. 입력 BRep의 면과 엣지 구조, 유효성을 먼저 확인한 뒤 원시 PolyBrep 토폴로지, 메시 배열, USD 결과물을 차례로 비교해 문제가 테셀레이션 단계에서 생겼는지 가려냅니다. 같은 모델을 여러 시점에서 헤드리스로 렌더링해 시각적 회귀를 확인하는 방법도 함께 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "BRep 테셀레이션 디버깅",
+            "메시 토폴로지 검증",
+            "USD 메시 누락 추적"
+          ]
+        },
+        "use_when": "SMLib에서 BRep을 메시로 변환한 결과가 비다양체이거나 면이 빠져, 원인이 테셀레이션 단계인지 확인해야 할 때"
       }
     },
     "nvidia/skillevaluator:src/skillevaluator/tier3/reference_skills/api-caller/SKILL.md": {
@@ -30443,6 +30560,36 @@
         "use_when": "중국어로 분량이 있는 연재 소설이나 장편 이야기를 장별로 완성해야 할 때"
       }
     },
+    "perrylink/dsh-industry-research:skills-en/company-research-method/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b5cf3b85c8964545b95b8d2cdf84f2ce5ae61a5d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": "3. Authoritative media and industry associations; search snippets are leads, not evidence until the page is fetched.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "market-research",
+        "summary_ko": "사용자가 제공한 연간보고서 발췌나 데이터 파일을 우선 근거로 삼아 한 기업의 카드를 만듭니다. 사업 구조, 재무 수치, 리스크를 정리하고, 각 수치에는 출처 파일의 줄이나 URL과 기준 시점을 붙입니다. 근거가 없는 항목은 추측으로 채우지 않고 보류로 남기며, 결론은 투자 자문이 아닌 리서치 결과로만 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "기업 분석 카드",
+            "연간보고서 요약",
+            "기업 재무 지표 정리",
+            "기업 리스크 검토"
+          ]
+        },
+        "use_when": "한 기업의 사업 구조와 재무 지표를 출처와 함께 정리한 카드나 리스크 검토가 필요할 때"
+      }
+    },
     "peterfriese/stratos:stratos-core/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30763,6 +30910,35 @@
           ]
         },
         "use_when": "T3 Code에 올라온 PR이 기여 정책을 지켰는지 일괄 점검하고, 위반 PR을 정리하거나 리뷰 대상을 정해야 할 때"
+      }
+    },
+    "pingdotgg/t3code:.repos/alchemy/.agents/skills/audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3ad17bb97fa101a6fbcae6d21678f474a094413f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "gh pr view <n> --json number,title,author,state,isDraft,mergeable,additions,deletions,changedFiles,updatedAt,isCrossRepository,maintainerCanModify,headRefName,baseRefName,url",
+        "network_evidence": "gh pr view <n> --json number,title,author,state,isDraft,mergeable,additions,deletions,changedFiles,updatedAt,isCrossRepository,maintainerCanModify,headRefName,baseRefName,url",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "git",
+        "summary_ko": "사용자가 지정한 여러 풀 리퀘스트를 하나씩 점검하는 스킬입니다. 기존 코드를 최신 메인 브랜치와 맞추고 충돌을 해결한 뒤, 테스트와 JSDoc을 점검하고 테스트 스위트를 실행합니다. 이후 PR 설명을 개발자 경험 중심의 예시로 다시 쓰고, 병합할지 닫을지 추천합니다. 병합은 사용자가 직접 합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "풀 리퀘스트 검토",
+            "충돌 해결",
+            "테스트 점검",
+            "PR 설명 작성"
+          ]
+        },
+        "use_when": "검색 조건이 아니라 PR 번호나 URL을 직접 주며 여러 PR을 차례로 검토하고 병합 여부를 정해야 할 때"
       }
     },
     "pipeshub-ai/pipeshub-ai:backend/python/app/agents/agent_loop/skills/builtin_packs/file-conversion/SKILL.md": {
@@ -32838,17 +33014,17 @@
     "rrrrrredy/research-toolkit:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9133f520e87e19d690fd2dc05dff31ba644f6941",
+      "skill_md_hash": "d0ebb03b63f563d9ec7bb60ea7e9ab8deaf2922d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "Route | Use | --- | --- | `review_only` | For an opinion on a supplied manuscript, keep it read-only.",
+        "category": "research",
+        "code_evidence": "Run `python3 scripts/research_workflow.py start --request brief.json`.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "영어나 중국어 자료를 바탕으로 긴 분석 보고서를 쓰고 고치는 작업을 돕습니다. 질문과 독자, 자료 범위를 먼저 정리한 뒤 조사와 분석을 진행하고, 독립된 검토와 감사를 거쳐 완성된 보고서를 전달합니다. 기존 원고의 의견만 받고 싶을 때는 원고를 수정하지 않고 검토 의견만 제공하는 경로도 있습니다.",
+        "runs_external_code": true,
+        "subcategory": "web-research",
+        "summary_ko": "영어나 중국어로 출처에 근거한 장문 리서치 보고서를 쓰고 고치는 스킬입니다. 요구 사항을 정리한 뒤 자료를 분석해 초안을 쓰고, 독립 검토와 감사를 거쳐 최종 보고서를 완성합니다. 기존 원고를 검토만 하거나 이어 쓰고 수정하는 작업에도 같은 절차를 적용할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32856,13 +33032,12 @@
             "writer"
           ],
           "use_cases": [
-            "자료 조사 보고서 작성",
-            "긴 글 집필",
-            "원고 검토와 수정",
-            "중국어 보고서 작성"
+            "장문 리서치 보고서",
+            "출처 기반 글쓰기",
+            "원고 검토와 수정"
           ]
         },
-        "use_when": "여러 출처를 근거로 긴 조사 보고서를 영어나 중국어로 써야 하거나 기존 원고를 이어서 고쳐야 할 때"
+        "use_when": "영어나 중국어 자료를 근거로 장문 보고서를 써야 하거나 기존 원고를 검토하고 수정해야 할 때"
       }
     },
     "rshankras/claude-code-apple-skills:skills/apple-intelligence/SKILL.md": {
@@ -33942,6 +34117,35 @@
           ]
         },
         "use_when": "랜딩 페이지나 관리자 대시보드의 색상, 폰트, 레이아웃 방향을 정해야 할 때"
+      }
+    },
+    "sepehr071/iran-mcp:plugins/abzarreza/skills/abzarreza/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "20d82901616570c7ccb1040fd96a7d2b88b388a7",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "\"abzarreza\": {\"command\": \"uvx\", \"args\": [\"abzarreza-mcp@0.1.0\"]} under `mcpServers` in your client configuration.",
+        "network_evidence": "Use public data for lookups. Give the user the source link to complete any booking, order or payment.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ecommerce",
+        "summary_ko": "비공식 Abzar Reza 카탈로그에서 공구와 하드웨어 제품의 재고, 가격, 전원 방식, 전압, 척 크기, 보증 정보를 확인하고 선택한 제품들을 원하는 순서대로 비교해 줍니다. 키워드나 카테고리로 검색하고 재고, 할인, 가격 조건으로 결과를 좁힐 수 있습니다. 구매와 결제는 제공되는 원본 링크에서 직접 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "공구 가격 비교",
+            "하드웨어 재고 확인",
+            "전동 공구 스펙 확인",
+            "보증 조건 비교"
+          ]
+        },
+        "use_when": "Abzar Reza에서 드릴이나 전동 공구의 가격, 재고, 보증 조건을 여러 제품끼리 비교해야 할 때"
       }
     },
     "sequenzia/agent-alchemy:claude/cs-tools/skills/dp-patterns/SKILL.md": {
@@ -39753,17 +39957,17 @@
     "volcengine/openviking:agent-plugins/skills/openviking-skills/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2ba77b8e973f8710e5d0d559dfec7c9c6aabdae7",
+      "skill_md_hash": "e9183e92f99aaaf198326b15effb421b003f4569",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "OpenViking 서버에 연결된 계정이 필요하며 add_skill 도구를 사용합니다",
+        "account_evidence": "OpenViking 서버에 연결된 계정이 필요하며, 스킬은 계정 전체에 공유될 수 있습니다.",
         "category": "ai-agents",
-        "code_evidence": "python -m pip install",
-        "network_evidence": "curl -sS -F \"file=@/tmp/<name>.zip\" \"<upload url>\"",
+        "code_evidence": "add_skill(path=\"https://github.com/org/repo\")",
+        "network_evidence": "add_skill(path=\"https://github.com/org/repo\")",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "OpenViking에 저장된 에이전트 스킬을 찾아 읽고, 새 스킬을 작성하거나 Git 저장소·로컬 폴더에서 설치하며, 계정 전체에 공유하는 방법을 안내합니다. 로컬 스킬을 OpenViking으로 옮길 때 플러그인에 묶인 스킬이나 외부 도구가 필요한 스킬은 로컬에 남기고, 나머지는 사용자 승인 후 업로드하는 절차를 따릅니다.",
+        "summary_ko": "OpenViking에 저장된 에이전트 스킬을 찾아 읽고, 새 스킬을 작성하거나 Git 저장소·로컬 폴더에서 설치하며, 계정 안에서 공유하는 방법을 정리한 가이드입니다. 로컬에 있는 스킬 중 어떤 것을 옮기고 어떤 것을 남겨야 하는지도 판단하는 절차를 함께 다룹니다. 여러 하네스와 기기에서 같은 스킬을 쓰고 싶을 때 참고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39771,13 +39975,14 @@
             "general"
           ],
           "use_cases": [
-            "스킬 검색과 설치",
-            "스킬 작성과 수정",
-            "로컬 스킬 마이그레이션",
-            "스킬 계정 공유"
+            "스킬 작성",
+            "스킬 설치",
+            "스킬 공유",
+            "로컬 스킬 이전",
+            "스킬 검색"
           ]
         },
-        "use_when": "여러 기기나 여러 에이전트에서 같은 스킬을 쓰려고 로컬 스킬을 OpenViking으로 옮기거나 새 스킬을 저장해야 할 때"
+        "use_when": "여러 기기나 도구에서 같은 스킬을 쓰려고 로컬 스킬 폴더를 OpenViking으로 옮겨야 할 때"
       }
     },
     "volcengine/openviking:examples/skills/ov-server-operate/SKILL.md": {
@@ -40134,33 +40339,33 @@
     "wapsyed/aesthetic-science:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "74dbb536e8d1b59dd1c3eb1e9fce0c9a545a8400",
+      "skill_md_hash": "a7614dba9722707d77f3a50fcbbf246aad99ebc5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Render deterministically with `hyperframes render --output <filename>.mp4`.",
-        "network_evidence": "(1) `https://raw.githubusercontent.com/wapsyed/aesthetic-science/main/SKILL.md`",
+        "code_evidence": "Generate the Nature-style PNG first, then isolate every icon and mini-icon",
+        "network_evidence": "Try, in this order: (1) `https://raw.githubusercontent.com/wapsyed/aesthetic-science/main/SKILL.md`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "논문의 연구 내용을 학술지 뉴스 앤 뷰스 풍의 과학 일러스트, 그래픽 초록, 4:5 카드뉴스, 슬라이드, 포스터로 옮겨 줍니다. 먼저 PNG 시안으로 디자인을 확정한 뒤, 원하면 아이콘을 개별 분리해 Canva에서 편집할 수 있는 PDF로 묶습니다. 차트는 실제 표 데이터로 600 DPI 그림을 만들고, 같은 결과를 재현하는 Python과 R 코드를 함께 제공합니다.",
+        "summary_ko": "논문이나 과학 주제를 Nature News and Views 풍의 개념 일러스트, 그래픽 초록, 차트, 슬라이드, 캐러셀, 애니메이션 설명 영상으로 만드는 방법을 안내합니다. 사용자가 원하는 결과물 형식과 편집 가능 여부를 먼저 정한 뒤, 흰 배경이나 크림 배경 위에 정돈된 시각 자료를 생성합니다. 편집이 필요하면 PNG 원본을 먼저 만들고 아이콘을 분리해 Canva용 PDF로 옮기는 절차를 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
             "researcher",
-            "marketer"
+            "writer"
           ],
           "use_cases": [
             "과학 일러스트",
             "그래픽 초록",
-            "카드뉴스 제작",
-            "슬라이드와 포스터",
-            "Canva 편집 파일"
+            "학술 발표 슬라이드",
+            "과학 콘텐츠 캐러셀",
+            "Canva 편집용 PDF"
           ]
         },
-        "use_when": "논문 결과를 학술지 풍의 그래픽 초록이나 카드뉴스로 만들어 SNS에 올리거나 발표 자료에 넣어야 할 때"
+        "use_when": "논문 내용을 한 장짜리 그래픽 초록이나 학술 발표용 이미지로 바꿔 Canva에서 수정해야 할 때"
       }
     },
     "warpdotdev/oz-for-oss:.agents/skills/bootstrap-issue-config/SKILL.md": {
@@ -42863,11 +43068,6 @@
       "reason": "copied from source",
       "skill_md_hash": "4f842c6bc44e37032e049cb1df3c22e3527f8a0a"
     },
-    "e2e-inc/e2e:.dev/skills/authoring-docs/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "8833c1c69c2e93dc1db2414bab91135f1f476357"
-    },
     "equalang/equalang-skill:SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
@@ -42923,6 +43123,11 @@
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "f16bcf120e7ea2ff3124abc3e49affdd429ff597"
     },
+    "mvanhorn/panda-panda-panda:skills/panda-panda-panda/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "8bcb93cf61300cd9238e2c93553d1b6106ab004b"
+    },
     "nimachu/xhs-imagen:SKILL.md": {
       "prompt_version": "v6",
       "reason": "han characters outside brackets",
@@ -42942,6 +43147,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "60aae3212777f55028850b113df96b0733e68830"
+    },
+    "simoneavogadro/android-reverse-engineering-skill:plugins/android-reverse-engineering/skills/tracker-analysis/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "1a5d413a43bca539cb17bac9e49ea415bd6cc29d"
     },
     "skilltoai/skillto-ai-studio:skills/skillto-ai-studio-douyin-xhs-crawler/SKILL.md": {
       "prompt_version": "v6",
