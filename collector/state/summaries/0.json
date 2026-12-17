@@ -4760,17 +4760,17 @@
     "auriti-labs/geo-optimizer-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e13497104c472d3c2950e1ce15b85fce0ca9945f",
+      "skill_md_hash": "b5192592e547ee467aee7977661ae984719377b4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "marketing",
-        "code_evidence": "geo audit --url https://yoursite.com",
+        "category": "research",
+        "code_evidence": "geo --version   # expect: geo-optimizer, version 4.32.1 or later",
         "network_evidence": "geo audit --url https://yoursite.com",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "seo",
-        "summary_ko": "사이트 주소를 넣으면 AI 검색 엔진이 페이지를 찾고 인용할 수 있는지 점검하고 0~100점으로 채점합니다. 점수와 함께 우선순위가 매겨진 개선 목록을 받고, robots.txt의 AI 크롤러 허용 규칙, llms.txt, JSON-LD 구조화 데이터, 메타 태그를 미리보기로 만들어 볼 수 있습니다. 실제 사이트 파일은 사용자가 승인한 뒤에만 쓰도록 안내합니다.",
+        "subcategory": "web-research",
+        "summary_ko": "사이트의 AI 검색 노출 상태를 0~100점으로 진단하고, robots.txt의 AI 크롤러 허용 규칙, llms.txt, JSON-LD 구조화 데이터, 메타 태그를 점검해 개선안을 만들어 줍니다. 먼저 진단 결과와 우선순위 목록을 보여 주고, 수정 파일은 미리보기로 확인한 뒤 승인할 때만 저장합니다. 본문 콘텐츠를 인용되기 쉬운 형태로 다듬는 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4778,14 +4778,13 @@
             "developer"
           ],
           "use_cases": [
-            "AI 검색 노출 점검",
-            "GEO 점수 측정",
-            "robots.txt 점검",
-            "JSON-LD 구조화 데이터 생성",
-            "llms.txt 생성"
+            "AI 검색 노출 진단",
+            "robots.txt 수정",
+            "llms.txt 생성",
+            "JSON-LD 구조화 데이터 추가"
           ]
         },
-        "use_when": "배포 전에 우리 사이트가 ChatGPT 검색이나 Perplexity에서 찾히고 인용될 수 있는지 확인하고 싶을 때"
+        "use_when": "우리 사이트가 ChatGPT 검색이나 Perplexity에서 인용될 수 있는지 점검하고 개선할 때"
       }
     },
     "av/skills:anneal/SKILL.md": {
@@ -7356,32 +7355,33 @@
         "use_when": "X 계정 소개를 3D 캐릭터 영상으로 만들어 짧게 자기 소개를 해야 할 때"
       }
     },
-    "christitustech/titstack:.agents/skills/autofix/SKILL.md": {
+    "christitustech/titstack:.agents/skills/quickshell/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "599f91d9d4ed2c44b0e2ed4ff94083598a3ea1c9",
+      "skill_md_hash": "0eea8f5d7dfed60aeae723e4d093c5b5ba2eb75b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Require `git`, `gh`, an authenticated GitHub session, an open PR for the current",
+        "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run publication and repeated review cycles only within the user's authorized scope.",
-        "network_evidence": "Use GitHub GraphQL review threads with cursor pagination.",
-        "requires_external_account": true,
+        "code_evidence": "\"$quickshell_skill_dir/scripts/quickshell-qmllint\"",
+        "network_evidence": "Install missing dependencies; disable an optional feature only when the",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "CodeRabbit이 남긴 풀 리퀘스트 리뷰 지적을 하나씩 검증해 타당한 항목만 최소 범위로 고치고, 관련 검사를 돌려 결과를 정리합니다. 로컬 커밋까지 진행하며, 푸시나 답글, 스레드 해결은 사용자가 허용한 범위에서만 수행합니다. 완료 시에는 수정, 거절, 보류된 항목과 검사 결과, 남은 차단 요소를 보고합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Quickshell 설정 파일과 QML 모듈을 만들고 점검하는 작업을 돕습니다. qmllint 린트 환경을 맞추고, 설정을 실행해 화면에서 동작을 확인하며, 오류가 나면 원인을 찾아 고칩니다. 프로젝트의 Quickshell 버전에 맞는 공식 문서를 골라 따르고, 필요하면 소스에서 직접 빌드하는 절차도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 리뷰 피드백 반영",
-            "코드 리뷰 대응",
-            "자동 수정과 검증"
+            "Quickshell 설정 작성",
+            "QML 린트 설정",
+            "런타임 검증",
+            "Quickshell 소스 빌드"
           ]
         },
-        "use_when": "CodeRabbit 리뷰 코멘트가 달린 PR을 검토해 타당한 지적만 반영하고 검증 결과를 확인해야 할 때"
+        "use_when": "Wayland 화면에 패널이나 위젯을 띄우는 shell.qml 설정을 만들거나 고쳐야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-showcase-clips/SKILL.md": {
@@ -14748,30 +14748,31 @@
     "google-labs-code/stitch-skills:plugins/stitch-build/skills/remotion/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "082ff20a316baf3c6dd01421730e7162f221d419",
+      "skill_md_hash": "85634e325da398556eabe9b80bd49961686fd992",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Access to the Stitch MCP Server",
-        "category": "documents",
-        "code_evidence": "npm create video@latest -- --yes --blank video",
-        "network_evidence": "Call `[stitch_prefix]:project_list` (V1: `list_projects`) with `filter: \"view=owned\"`",
+        "category": "design",
+        "code_evidence": "npx remotion render WalkthroughComposition output.mp4",
+        "network_evidence": "Call `[stitch_prefix]:file_get` (V2, passing each screen's `sourceUri` in `paths`) or `[stitch_prefix]:download_file` (V1, passing `htmlCode.name`) to retrieve each screen's HTML content",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "Google Stitch 프로젝트의 화면 이미지를 가져와 Remotion으로 화면 전환, 확대, 텍스트 오버레이가 들어간 앱 둘러보기 영상을 만들어 줍니다. 화면 목록을 정리한 manifest를 기준으로 컴포넌트를 짜고, 미리보기를 거쳐 MP4로 렌더링하는 순서로 진행됩니다.",
+        "subcategory": "video",
+        "summary_ko": "Stitch 프로젝트의 화면 이미지를 가져와 줌, 페이드 전환, 화면 제목 자막이 들어간 앱 둘러보기 영상을 Remotion으로 만드는 스킬입니다. 화면 순서를 정리한 manifest를 만든 뒤 React 컴포넌트를 구성하고, 미리보기를 거쳐 MP4로 렌더링하는 흐름으로 진행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "designer",
+            "marketer",
             "product"
           ],
           "use_cases": [
-            "앱 시연 영상 제작",
-            "화면 둘러보기 영상",
-            "Remotion 영상 렌더링"
+            "앱 둘러보기 영상",
+            "화면 시연 영상",
+            "Remotion 영상 제작"
           ]
         },
-        "use_when": "Stitch에서 만든 앱 화면들을 순서대로 보여주는 시연 영상을 만들어야 할 때"
+        "use_when": "Stitch에서 디자인한 앱 화면들을 순서대로 보여 주는 홍보나 발표용 영상이 필요할 때"
       }
     },
     "google/skills:skills/ads/data-manager-api-audience-ingestion/SKILL.md": {
@@ -17236,30 +17237,31 @@
     "igorwarzocha/howaboua-agent-stuff:.cursor/skills/pi-stuff-delivery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b65f3c3b97717c59194ffed989aca00e2ee995de",
+      "skill_md_hash": "bb4cd8f4d67f885503d8dcc183ca44834ffa778a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "When Igor explicitly asks to drive a release through admin overrides, use the GitHub account he authorises, verify its identity, and merge the reviewed head with `--admin --match-head-commit`.",
         "category": "development",
-        "code_evidence": "Read back the GitHub PR body before landing, then verify the issues closed after merge.",
+        "code_evidence": "Read before splitting modules, changing branches, committing work, writing changesets, or opening, updating or landing a pull request.",
         "network_evidence": "Read back the GitHub PR body before landing, then verify the issues closed after merge.",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "브랜치를 확인하고 작업 브랜치를 나누는 방법부터, 커밋과 PR을 올리기 전 이슈 연결을 점검하는 절차, 사용자가 체감하는 변화를 짧게 적는 변경 기록 작성법, 릴리스 PR을 머지하고 npm 배포를 확인하는 과정까지 정리합니다. 모듈을 나눈 뒤 기존 동작과 같은지 입력을 맞춰 비교하는 방법과, 해결된 이슈를 PR 본문에 어떻게 적을지도 안내합니다.",
+        "summary_ko": "모듈 분리, 브랜치 변경, 커밋, changeset 작성, PR 생성·갱신·머지 전에 따라야 할 저장소 전달 절차를 정리한 스킬입니다. 리팩터링 전후 결과를 비교하는 검증, 이슈 해결 여부를 PR 본문에 반영하는 방법, 릴리스 PR과 npm 배포 확인 절차를 안내합니다. changeset은 설치한 사용자가 체감하는 변화를 짧은 항목으로 쓰도록 요구합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 작성",
-            "브랜치 관리",
-            "변경 기록 작성",
-            "릴리스 관리"
+            "PR 작성과 머지",
+            "릴리스 관리",
+            "changeset 작성",
+            "리팩터링 검증",
+            "이슈 연결"
           ]
         },
-        "use_when": "브랜치를 나눠 작업하거나 모듈을 분리한 뒤 PR을 올리고 릴리스까지 이어가야 할 때"
+        "use_when": "리팩터링한 모듈을 기존 동작과 비교 검증한 뒤 여러 이슈를 닫는 PR을 머지하고 npm 배포까지 확인해야 할 때"
       }
     },
     "igorwarzocha/howaboua-agent-stuff:packages/pi-pulses/skills/pulses/SKILL.md": {
@@ -22418,6 +22420,34 @@
         "use_when": "paper-deconstruction의 OSDI 초록 데모를 실행하거나 이 예제 스킬을 이름으로 요청해 영문 초록을 새로 쓰거나 고쳐야 할 때"
       }
     },
+    "lusor-ai/lusor:skills/ebay/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7d3072dc71474851ec40ddff9f137514801f887e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Open it with `device_openApp({app: \"com.ebay.mobile\"})` on Android or `device_openApp({app: \"com.ebay.iphone\"})` on iPhone.",
+        "network_evidence": "Search and compare listings in the eBay app on Android and iPhone.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "eBay 앱에서 원하는 물건을 검색하고 정렬과 필터를 적용해 후보 상품을 비교하도록 돕습니다. 상품 페이지에서 제목, 가격, 배송비, 배송 예상일, 상태를 확인해 정리해 줍니다. 구매, 입찰, 제안은 요청이 명확할 때만 진행하고, 그 밖의 구매나 결제 창이 뜨면 멈춰 확인을 요청합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "온라인 쇼핑 비교",
+            "상품 검색",
+            "eBay 매물 확인"
+          ]
+        },
+        "use_when": "여러 판매자의 eBay 매물을 배송비와 상태까지 비교해 가격이 가장 나은 후보를 골라야 할 때"
+      }
+    },
     "lusor-ai/lusor:skills/google-account/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27563,17 +27593,17 @@
     "oldred-byte/ec-visual-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "84eb81c212b115de1074be515a2c5ead86765f4a",
+      "skill_md_hash": "9168f17409fd9ff0349af42aba9334af7fe3e1ff",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "Directly generating: Generate each requested deliverable as its own independent model-native image.",
-        "network_evidence": null,
+        "code_evidence": "Create a task folder first before any generation. Default location: `~/Desktop/`.",
+        "network_evidence": "Generate each requested deliverable as its own independent model-native image.",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "ecommerce",
-        "summary_ko": "상품 이미지와 참고 이미지를 바탕으로 마켓플레이스 대표 이미지 5장과 세로형 상세페이지 10장의 기획안을 만듭니다. 화면마다 소비자가 궁금해하는 점에 맞춘 문구와 장면을 제안하고, 이를 한 번에 검토할 수 있는 표로 정리합니다. 승인 후에는 화면별 이미지 생성 프롬프트를 작성하고 결과 파일을 검증합니다.",
+        "summary_ko": "상품 사진과 참고 이미지를 바탕으로 마켓플레이스 대표 이미지 5장과 세로형 상세페이지 10장의 기획안을 만들고, 승인 후 이미지 생성 프롬프트와 최종 이미지를 만드는 도구입니다. 각 화면이 소비자에게 전할 메시지를 정하고 그 메시지를 증명하는 장면을 짜며, 문구는 소비자 입장에서 한 줄 주제문으로 씁니다. 기획표를 한 번에 확인한 뒤 대표 샘플 두 장을 먼저 검토하는 순서로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27581,13 +27611,12 @@
             "designer"
           ],
           "use_cases": [
-            "상품 대표 이미지",
+            "상품 대표 이미지 제작",
             "상세페이지 기획",
-            "이커머스 이미지 생성",
-            "소비자 문구 작성"
+            "쇼핑몰 이미지 생성"
           ]
         },
-        "use_when": "온라인 쇼핑몰에 올릴 상품 대표 이미지와 상세페이지를 한 세트로 기획하고 만들어야 할 때"
+        "use_when": "온라인 쇼핑몰에 올릴 상품 대표 이미지와 상세페이지를 한 세트로 만들어야 할 때"
       }
     },
     "olegtsvetkov/3x-ui-vpn-skill:skills/3x-ui-vps/SKILL.md": {
@@ -29518,6 +29547,36 @@
           ]
         },
         "use_when": "기존 코드에 임시방편을 덧대기 전에 새 기능이나 큰 변경의 구조를 먼저 잡아야 할 때"
+      }
+    },
+    "postgres-ai/postgresai:plugins/dblab/skills/dblab-cloud-setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2a15397027d1b64895584d5f262bcd98fa42b28c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Or call the MCP tool `dblab_probe` with `db_url`, which also returns pricing, billing status, and `next`:",
+        "category": "devops",
+        "code_evidence": "PGPASSWORD='...' pgai dblab probe 'postgresql://user@host:5432/db' --json",
+        "network_evidence": "The CLI returns a `{ok, code, data}` envelope",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "infrastructure",
+        "summary_ko": "PostgreSQL 데이터베이스를 PostgresAI 클라우드의 DBLab 환경에 올리는 과정을 안내합니다. 원본 DB의 버전, 확장, 개인정보 후보를 먼저 점검해 보여 주고, 월 비용을 확인받은 뒤에만 배포를 진행합니다. 배포가 끝나면 상태 확인과 에이전트 연동 방법까지 이어서 알려 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "DBLab 설정",
+            "데이터베이스 복제본 생성",
+            "운영 DB 테스트 복사",
+            "PostgreSQL 클라우드 배포"
+          ]
+        },
+        "use_when": "운영 DB를 에이전트나 테스트에서 안전하게 쓰기 위해 Cloud DBLab 복제본을 만들어야 할 때"
       }
     },
     "postzen-dev/instagram-agent-skill:skills/ig-carousel/SKILL.md": {
@@ -37994,7 +38053,7 @@
     "vaibhavarora14/job-application-agent:job-application-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "60859f01d152611c208b234ca12596e331b3b5c9",
+      "skill_md_hash": "0d25c3f862f4421aca05a5f8ec46042114bbb3fa",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -38004,19 +38063,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "이력서를 한 번 가져온 뒤, 공고 본문을 기준으로 직무 적합도와 자격 요건 충족 정도를 판단해 지원할 만한 공고를 골라 줍니다. 지원서 입력 전에 중복 지원 여부를 확인하고, 제출 직전에는 사용자의 확인을 받습니다. 지원 결과와 면접, 탈락 기록을 로컬 장부에 남겨 진행 상황을 추적할 수 있습니다.",
+        "summary_ko": "JobAppAgent는 후보자 본인의 채용 지원을 돕습니다. 이력서를 가져와 프로필에 저장하고, 공고를 평가해 적합도와 자격 충족 여부를 점수로 보여 줍니다. 지원서 페이지는 채우되 제출 직전에 멈추고, 후보자가 확인한 뒤 제출합니다. 지원 내역과 결과도 로컬 장부에 기록합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "구직 공고 평가",
-            "채용 지원서 작성",
-            "지원 현황 관리"
+            "채용 지원",
+            "공고 적합도 평가",
+            "지원 이력 관리"
           ]
         },
-        "use_when": "여러 채용 공고 중 내 이력서와 맞는 자리를 골라 지원서를 채우고 지원 현황을 기록해야 할 때"
+        "use_when": "여러 채용 공고를 비교해 지원할 곳을 고르고, 제출 전 확인까지 거치며 지원 기록을 관리해야 할 때"
       }
     },
     "valuecell-ai/clawx:resources/skills/computer-use/SKILL.md": {
@@ -41243,17 +41302,17 @@
     "yonatangross/orchestkit:src/skills/auto/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "11c47cae5254d710298f3803f394a342ba28ba03",
+      "skill_md_hash": "27c1652c01471fe211e3cd489fcb4205f7ada9fd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Skill-tool invocation, not a recommendation.",
+        "code_evidence": "node tests/skills/structure/test-auto-routing-benchmark.mjs   # cases match the table",
         "network_evidence": "| **review** | review, PR, MR, pull request, #N, diff | `review-pr` |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "목표를 평범한 문장으로 적으면 의도를 분류해 맞는 전문 스킬로 넘겨 주는 진입점 역할을 합니다. 수정, 원인 진단, 커버리지 확보, 구현, 리뷰, PR 작성, 검증 같은 작업 중 어느 경로인지 한 줄로 확인받은 뒤 해당 스킬을 호출합니다. 스킬 목록을 둘러보려면 help를 쓰는 편이 맞습니다.",
+        "summary_ko": "목표를 평범한 말로 설명하면 그 일을 가장 잘 처리할 전문 스킬을 골라 연결해 주는 진입점입니다. 먼저 요청을 수정, 진단, 커버리지, 빌드, 리뷰, PR 등 범주 중 하나로 분류하고 이유를 한 줄로 밝힌 뒤, 확인을 받고 해당 스킬에 작업을 넘깁니다. 라우터가 직접 작업을 수행하지는 않으며, 모호한 경우에는 질문 하나로 확인합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -41261,12 +41320,12 @@
             "general"
           ],
           "use_cases": [
-            "목표별 스킬 라우팅",
-            "작업 의도 분류",
-            "스킬 진입점"
+            "스킬 라우팅",
+            "목표 기반 작업 분류",
+            "작업 위임"
           ]
         },
-        "use_when": "무엇을 해야 할지 스킬 이름은 모르고 '로그인 페이지가 안 돼' 같은 목표만 있을 때"
+        "use_when": "무엇을 어떤 스킬로 해야 할지 모르겠는데 '버그를 고쳐 줘'나 '커버리지를 90% 이상으로 올려야 할 때'처럼 목표만 떠오를 때"
       }
     },
     "ypares/agent-skills:cursor-agent-supervisor/SKILL.md": {
@@ -42309,11 +42368,6 @@
       "reason": "reassurance in prose",
       "skill_md_hash": "7bc8b3d6301b85ab60795f75cfabc2e87c97f7ef"
     },
-    "auriti-labs/geo-optimizer-skill:SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "6d9ffeb7a39b01b7af8c1f327c42913c6c188825"
-    },
     "codemistake/human-writing:SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
@@ -42413,6 +42467,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "c525d171eb905a4c8df2368b3c7d97f85a0ef056"
+    },
+    "pickleboxer/pstack:skills/arena/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "bd260a064d6e07a06073df6841e3d180d643372a"
     },
     "quodsoler/unreal-engine-skills:skills/ue-actor-component-architecture/SKILL.md": {
       "prompt_version": "v6",

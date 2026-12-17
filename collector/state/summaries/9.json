@@ -8114,17 +8114,17 @@
     "christitustech/titstack:.agents/skills/dwm-titus-debug/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7545f9011e43e736a69a404b086ec3f9e564b5fd",
+      "skill_md_hash": "4062543222d3b6507920963e5012e731be524878",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "pid=$(pidof -s dwm) &&",
+        "code_evidence": "dwm-diagnostics",
         "network_evidence": "preview-status`, and `dwm-desktop-update check`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "dwm-titus 데스크톱에서 앱이나 화면 구성 요소가 제대로 동작하지 않을 때 원인을 진단하는 스킬입니다. 최근 변경 사항을 찾고, 시스템 상태 점검 명령으로 문제 계층을 나눈 뒤 증거를 모아 확인된 사실과 추정을 구분해 보고합니다. 진단 중에는 파일이나 설정을 바꾸지 않으며, 수정은 사용자가 요청할 때만 진행합니다.",
+        "summary_ko": "dwm-titus 데스크톱에서 앱이나 화면 요소가 고장 났을 때 원인을 진단하는 스킬입니다. 시작 문제, Quickshell 패널, 단축키, 창 규칙, 자동 시작, 포털, 잠금 화면, 충돌을 계층별로 나누어 로그와 설정을 살펴보고, 확인된 사실과 추정을 구분해 보고합니다. 사용자가 요청하지 않으면 수정하지 않고 점검과 보고만 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8132,12 +8132,40 @@
             "general"
           ],
           "use_cases": [
-            "데스크톱 환경 오류 진단",
-            "dwm 설정 점검",
-            "로그 분석"
+            "데스크톱 환경 문제 진단",
+            "로그 분석",
+            "설정 점검"
           ]
         },
-        "use_when": "dwm-titus에서 패널, 단축키, 잠금 화면, 자동 시작 등이 고장 나 원인을 찾아야 할 때"
+        "use_when": "dwm-titus 데스크톱에서 패널이나 단축키가 멈추거나 잠금 화면이 작동하지 않아 원인을 찾아야 할 때"
+      }
+    },
+    "christitustech/titstack:.agents/skills/pr-readiness/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4b87ef52ecf7a200b8d367d6623cf0965b2fa6c4",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "codex review --uncommitted",
+        "network_evidence": "Inspect thread-level resolution state rather than relying only on flat",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "git",
+        "summary_ko": "로컬 검증, PR 게시, 병합 준비 중 요청된 단계에 맞춰 변경 사항을 점검합니다. 로컬 테스트와 Codex 리뷰를 거쳐 발견 사항을 확인하고, CI·독립 리뷰·미해결 스레드·수동 테스트 상태를 최신 커밋 기준으로 확인해 병합 가능 여부를 보고합니다. 병합은 사용자가 명시적으로 요청할 때만 수행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "PR 준비 점검",
+            "코드 리뷰",
+            "병합 가능 여부 확인"
+          ]
+        },
+        "use_when": "PR을 올리거나 병합하기 전에 로컬 검증, 리뷰, CI, 미해결 리뷰 스레드를 한꺼번에 확인해야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-dialogue/SKILL.md": {
@@ -11341,30 +11369,30 @@
     "dmccreary/ibook-skills:skills/book-chapter-generator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9828a7facd190ad4aeeb29a2b57343c778dacf8e",
+      "skill_md_hash": "bd64b6cdfda3ee59a7ef5105074964140a7d8117",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Validate that:",
+        "code_evidence": "    prereqs[edge['from']].add(edge['to'])  # CORRECT: dependency direction",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "학습 그래프의 개념 의존 관계를 분석해 교재의 장(챕터) 구조를 설계합니다. 각 개념이 한 장에만 들어가고 선행 개념이 먼저 나오도록 배치한 목차안을 먼저 보여 주고, 승인을 받은 뒤 장별 폴더와 index.md 파일, mkdocs 내비게이션을 만듭니다. 장마다 다루는 개념 표도 함께 작성합니다.",
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "학습 그래프의 개념 의존 관계를 분석해 교과서의 장(챕터) 구조를 설계하고, 승인을 받은 뒤 챕터별 폴더와 목차 파일, 사이트 내비게이션을 만들어 줍니다. 각 챕터에는 포함된 개념과 중요도 점수가 표로 정리되며, 본문 작성은 이후 단계에서 따로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
+            "writer",
             "product"
           ],
           "use_cases": [
-            "교재 장 구조 설계",
-            "개념 의존 관계 정렬",
-            "mkdocs 내비게이션 구성"
+            "교재 챕터 구성",
+            "학습 그래프 분석",
+            "챕터 목차 생성"
           ]
         },
-        "use_when": "학습 그래프 JSON이 완성되어 장 구조를 정하고 본문 작성을 시작하기 전에"
+        "use_when": "학습 그래프가 완성된 뒤 교재의 챕터 구성을 정하고 본문 작성 전에 뼈대를 만들어야 할 때"
       }
     },
     "docker/skills:skills/docker-project-foundations/SKILL.md": {
@@ -12734,35 +12762,6 @@
           ]
         },
         "use_when": "기술 개념을 그림과 조작 가능한 시각화로 설명하는 글을 웹에 올리고 싶을 때"
-      }
-    },
-    "enoch3712/spine-hero-skill:skills/rig-create/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8e2be0a9ca616ed11af8a4822f15d586beaf3d2d",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Run `node \"<absolute path to ../rig-hero/scripts/hero.mjs>\"` from the user's project.",
-        "network_evidence": "Gemini requires the user's explicit consent to cost and uploads before `hero generate courier --allow-paid`.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "리깅 전에 쓸 원본 캐릭터 마스터 이미지를 만듭니다. 텍스트 설명이나 고른 참고 이미지를 바탕으로 생성 요청서를 준비하고, 받은 결과물의 해상도, 가장자리, 관절 분리, 바닥 위치, 전신 구도를 확인합니다. 사람이 승인한 파일만 다음 리깅 단계로 넘길 수 있도록 정리합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "캐릭터 마스터 이미지 제작",
-            "리깅용 캐릭터 준비",
-            "이미지 생성 요청 관리"
-          ]
-        },
-        "use_when": "리깅할 2D 캐릭터의 기준이 되는 전신 원본 이미지를 새로 만들어야 할 때"
       }
     },
     "erfnzdeh/arvancloud-agent-skill:skills/arvancloud-api/SKILL.md": {
@@ -15759,17 +15758,17 @@
     "google-gemini/gemini-skills:skills/gemini-api-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "03b82153324916ef7d01039d568671a4587169bc",
+      "skill_md_hash": "25eb4aea38cabe30bc1e49566772179b66b004f4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Gemini API 키가 필요하다는 표시는 본문에 명시되지 않았지만 Interactions API 호출에 외부 서비스 접속이 필요합니다",
+        "account_evidence": "Requires v1beta and environment=\"remote\" (or an environment ID / config object) to provision a sandbox.",
         "category": "development",
-        "code_evidence": "npm install @google/genai",
-        "network_evidence": "Fetch the relevant documentation page from the list below that matches the user's task",
-        "requires_external_account": false,
+        "code_evidence": "- **Python**: `google-genai` >= 3.8.0 → `pip install -U google-genai`",
+        "network_evidence": "Fetch the [Managed Agents Quickstart](https://aistudio.google.com/docs/managed-agents-quickstart.md) before writing agent code.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Gemini API로 텍스트 생성, 멀티턴 대화, 이미지·영상·음악·음성 생성, 전사, 구조화 출력, 함수 호출 등을 구현할 때 쓰는 개발 가이드입니다. 최신 모델과 Python·TypeScript SDK 사용법, 레거시 API에서 옮겨가는 절차를 안내하며, 모델별 파라미터와 주의점은 공식 문서를 먼저 확인하도록 권합니다.",
+        "summary_ko": "Gemini API로 텍스트 생성, 멀티턴 대화, 이미지·영상·음악·음성 생성, 전사, 구조화 출력, 함수 호출 등을 구현하는 코드를 작성할 때 쓰는 가이드입니다. 최신 모델 목록과 Python·TypeScript SDK 사용법을 정리하고, 작업별로 공식 문서 페이지를 먼저 확인하도록 안내합니다. 기존 generateContent 코드를 최신 Interactions API로 옮기는 절차도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15778,10 +15777,10 @@
           "use_cases": [
             "Gemini API 연동",
             "멀티모달 생성",
-            "SDK 마이그레이션"
+            "코드 마이그레이션"
           ]
         },
-        "use_when": "Gemini API로 텍스트나 이미지, 음성을 다루는 앱을 짧은 코드로 만들어야 할 때"
+        "use_when": "Gemini API로 이미지 생성이나 음성 전사 기능을 Python이나 TypeScript 앱에 붙여야 할 때"
       }
     },
     "google/elephant-goldfish-model:skills/egm-review-loop/SKILL.md": {
@@ -25922,29 +25921,31 @@
     "modular/skills:migrate-max-v2-to-v3/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "21c2894e023015d9f9640b9f276b1af5a2f9738f",
+      "skill_md_hash": "fc4b5e7c4e1ff6e5f196c6d11ce7cbccc8c22285",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "grep -rn \"max.experimental\" <model-path>",
+        "code_evidence": "grep -rn \"max\\.nn\\.legacy\\|TensorValue\" <model-path>",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "MAX의 V2 그래프 API로 작성된 모델을 ModuleV3(max.nn)로 옮기는 과정을 안내합니다. 임포트와 forward() 시그니처를 고치고, 그래프 빌드를 F.lazy()와 compile(weights=...)로 바꾸며, 가중치 이름과 KV 캐시 처리, 샤딩을 정리합니다. 마지막으로 그리디 출력이 V2 구현과 일치하는지 비교하는 단계까지 다룹니다.",
+        "summary_ko": "기존 MAX 모델의 V2 그래프 API 코드를 ModuleV3(max.nn) 방식으로 옮기는 과정을 안내합니다. 임포트와 forward() 시그니처를 바꾸고, Graph 구성 대신 F.lazy()와 compile(weights=...)를 쓰도록 정리하며, 가중치 이름과 KV 캐시, 샤딩을 새 구조에 맞춥니다. 마지막으로 V2와 V3의 그리디 출력을 비교해 마이그레이션이 맞는지 확인하도록 돕습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
-            "ModuleV3 마이그레이션",
-            "MAX 모델 포팅",
-            "V2 to V3 변환"
+            "MAX 모델 마이그레이션",
+            "ModuleV3 전환",
+            "V2 그래프 API 변환",
+            "출력 일치 검증"
           ]
         },
-        "use_when": "기존 max.nn.legacy 기반 모델을 V3 API로 포팅해야 하고, V2와 V3 출력이 같은지 확인하려 할 때"
+        "use_when": "기존 MAX 모델이 max.nn.legacy와 TensorValue로 짜여 있어 ModuleV3 API로 옮겨야 할 때"
       }
     },
     "modulate-ai/velma-skills:velma-detect-skill/SKILL.md": {
@@ -28282,6 +28283,36 @@
         "use_when": "여러 기기나 서버에서 Obsidian 노트를 동기화하거나 노트를 공개 사이트로 게시해야 할 때"
       }
     },
+    "officecli/officedex:skills/research-report/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0e9e476a095d9026aa0f5a9c886f34ee04481291",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": "`web_search` for discovery and `web_fetch` to inspect primary evidence.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "market-research",
+        "summary_ko": "경쟁사와 업계 동향을 조사해 결정할 사안을 맨 앞에 둔 Word 보고서로 정리합니다. 경쟁사와 산업을 나란히 비교하는 표, 주요 트렌드와 위험, 우선순위가 붙은 실행 과제와 성과 지표를 담고, 본문의 근거마다 출처 번호를 붙이며 URL과 발행일을 정리한 출처 목록을 함께 제공합니다. 발행일을 알 수 없는 출처는 그렇다고 표시합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "researcher",
+            "product"
+          ],
+          "use_cases": [
+            "경쟁사 비교",
+            "산업 조사",
+            "시장 분석 보고서",
+            "의사결정 자료"
+          ]
+        },
+        "use_when": "경쟁사와 업계 동향을 비교해 출처가 붙은 Word 보고서로 의사결정 자료를 만들어야 할 때"
+      }
+    },
     "oh-my-mermaid/oh-my-mermaid:skills/omm-view/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30520,6 +30551,36 @@
           ]
         },
         "use_when": "패키지 새 버전의 NEWS 내용을 tidyverse.org나 shiny.posit.co에 올릴 릴리스 공지 글로 바꿔야 할 때"
+      }
+    },
+    "postgres-ai/postgresai:plugins/dblab/skills/dblab-daily-agent/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a37b3cfe0584d026a896d849940af05ee206a501",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "pgai dblab verify-analyze --file migrations/0042.sql --json",
+        "network_evidence": "pgai dblab pull cloud main --dry-run --json",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "database",
+        "summary_ko": "DBLab 5의 씬 클론(thin clone)에서 스키마 변경을 안전하게 검증하고 느린 쿼리를 분석하는 작업을 돕습니다. 마이그레이션은 savepoint를 만든 뒤 검증·비교하고 되돌리며, 인덱스 후보는 클론에서 전후 성능을 측정해 증거 묶음으로 정리합니다. 또한 CDC와 PII 마스킹 설정, Supabase 인증과 RLS 점검을 다룹니다. 작업마다 클론을 따로 만들어 원본 운영 데이터를 건드리지 않도록 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "DB 마이그레이션 검증",
+            "느린 쿼리 튜닝",
+            "PII 마스킹 설정",
+            "Supabase RLS 점검"
+          ]
+        },
+        "use_when": "스키마 변경을 운영에 올리기 전에 클론에서 락 위험과 잠금 영향을 확인해야 할 때"
       }
     },
     "postgres-ai/postgresai:skills/postgres-operations/SKILL.md": {
@@ -43249,6 +43310,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "d244d67bc8a974bb4b088c062249f117be6ddbc0"
+    },
+    "hyperfx-ai/marketing-skills:skills/ad-creative-generation/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "c83fc20105dd7579e743d94469b6f53041675317"
     },
     "joeseesun/qiaomu-codex-imagegen:SKILL.md": {
       "prompt_version": "v6",

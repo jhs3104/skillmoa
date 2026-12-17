@@ -4130,17 +4130,17 @@
     "antiburn/antiburn:apps/cli/skills/antiburn/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9a7930aa839317690c71807b6dc20624eb6d3661",
+      "skill_md_hash": "9da42d99af0c281dadcbab319b6ca4f68fd0695b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "The CLI needs Antiburn Desktop running and signed in for workspace reads.",
-        "category": "productivity",
+        "account_evidence": null,
+        "category": "ai-agents",
         "code_evidence": "antiburn search 'invoice retry' --source local --json",
-        "network_evidence": "antiburn search 'invoice retry' --source cloud --workspace '<workspace_id>' --json",
-        "requires_external_account": true,
+        "network_evidence": "antiburn search 'chart labels' --source cloud --workspace '<workspace_id>' --json",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Antiburn에 저장된 로컬 및 공유 세션을 검색해 이전 작업에서 무엇을 시도했는지, 결정이 왜 바뀌었는지, 무엇이 배포되었는지 찾아 줍니다. 찾은 메시지와 도구 실행 결과를 근거로 답하고, 실패 횟수와 API 비용 추정도 정리합니다. 근거가 없는 항목은 확인되지 않은 것으로 구분해 알려 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Antiburn 세션 기록에서 과거 작업을 찾아, 누가 무엇을 시도했고 왜 결정이 바뀌었는지, 무엇이 실제로 반영되었는지 정리해 줍니다. 답변은 세션의 메시지와 도구 실행 결과를 근거로 달고, 확인하지 못한 부분은 따로 밝힙니다. 로컬 작업과 팀 워크스페이스 기록을 함께 검색할 수 있어 반복되는 오류나 특정 파일의 변경 경위를 추적할 때 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4148,13 +4148,13 @@
             "product"
           ],
           "use_cases": [
-            "세션 기록 검색",
-            "이전 작업 추적",
-            "API 비용 추정",
-            "실패 원인 확인"
+            "에이전트 세션 검색",
+            "작업 이력 확인",
+            "반복 오류 추적",
+            "AI 사용 비용 추정"
           ]
         },
-        "use_when": "팀원이 예전에 시도한 수정 방법과 그 결과를 세션 기록에서 확인해야 할 때"
+        "use_when": "팀원이 지난주 진행한 결제 재시도 로직 변경의 이유를 세션 기록에서 확인해야 할 때"
       }
     },
     "antithesishq/antithesis-skills:antithesis-research/SKILL.md": {
@@ -7462,19 +7462,19 @@
     "byttrade-org/bytx-skills:crypto-broker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ba4b0d232ac91a46c8d41af0b7c763a466e81c32",
+      "skill_md_hash": "73da2e322e03506619c0b45cd5580cadc3748e66",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Demo needs `BYTX_API_KEY`, `BYTX_SECRET` (and `BYTX_PASSWORD` for OKX/KuCoin/Bitget; for Hyperliquid",
         "category": "finance",
         "code_evidence": "bytx-trader execute 1            # ticket + one-time token, sends nothing",
-        "network_evidence": "Demo needs `BYTX_API_KEY`, `BYTX_SECRET` (and `BYTX_PASSWORD` for OKX/KuCoin/Bitget; for Hyperliquid",
+        "network_evidence": "bytx-trader confirm <token> \"<the user's reply, word for word>\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "investing",
-        "summary_ko": "사용자가 직접 확인한 뒤에만 주문이 나가도록 거래 티켓을 보여 주고 승인 토큰을 받아 주문을 실행하는 스킬입니다. 기본은 모의 거래이며, 체결 결과를 기록하고 포지션 청산과 미확인 주문의 상태 대조도 처리합니다. 실제 주문은 이 팩이 직접 보내지 않고 호스팅된 BYTtrade MCP를 거칩니다.",
+        "subcategory": "finance",
+        "summary_ko": "암호화폐 주문을 실제 거래소에 넣기 전 마지막 단계로, 주문 티켓을 쉬운 말로 보여 주고 사용자가 이번 주문에만 승인할 때만 전송합니다. 기본은 모의 거래이며, 열린 포지션 조회와 전량 청산, 결과 불명 주문의 대조도 맡습니다. 리스크 점검을 통과한 티켓에만 사용할 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "general"
           ],
@@ -7484,7 +7484,7 @@
             "주문 상태 대조"
           ]
         },
-        "use_when": "리스크 점검을 통과한 거래 티켓을 실제로 주문하거나 열린 포지션을 정리해야 할 때"
+        "use_when": "리스크 점검을 통과한 매수 티켓을 실제로 실행하거나 열린 포지션을 정리해야 할 때"
       }
     },
     "caliber-labs/ai-setup:.agents/skills/find-skills/SKILL.md": {
@@ -11301,30 +11301,31 @@
     "denissergeevitch/ex-ussr-kinship-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f0399a2e3bc935f73be9cb3c19aae57bacd6d1d8",
+      "skill_md_hash": "2951ce19a1da143f12c4d455662e0e5770b308c1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 \"/path/to/installed-skill/scripts/audit_evidence.py\" --case-dir \"/path/to/case\"",
-        "network_evidence": "- **FamilySearch MCP:** When available, use task-scoped tools under `references/familysearch-mcp.md`.",
+        "code_evidence": "Run the audit with `python3 \"/path/to/installed-skill/scripts/audit_evidence.py\" --case-dir \"/path/to/case\"`",
+        "network_evidence": "Check the [canonical repository](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) for updates.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "구소련 지역과 러시아 제국의 기록을 바탕으로 가족사를 조사하고 친족 관계 주장을 검증합니다. 교회 장부, 민사·군사·이주 기록과 아직 색인되지 않은 스캔본을 찾아 읽고, 동명이인을 구별하며 출처를 단 증거 사슬을 만듭니다. 결과는 증거 강도 등급과 함께 정리하고, 요청하면 출처가 붙은 GEDCOM 가계도 파일로 내보냅니다.",
+        "subcategory": "academic",
+        "summary_ko": "구소련과 러시아 제국 지역의 가계를 조사하면서 동명이인을 구분하고, 기록을 근거로 친족 관계 주장을 검증해 결과를 보고서로 정리합니다. 교회 대장, 민사, 군사, 이주, 강제이주 기록과 색인되지 않은 스캔 자료를 활용하며, 기존 가계도는 단서로 참고하고 출처를 단 GEDCOM 파일로 내보낼 수 있습니다. 살아 있는 사람의 현재 연락처나 주소 추적은 제외됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
             "가계 조사",
             "족보 검증",
-            "옛 교회 기록 분석",
+            "교회 대장 판독",
             "GEDCOM 내보내기"
           ]
         },
-        "use_when": "구소련이나 러시아 제국 출신 조상의 교회 기록과 민사 기록을 찾아 친족 관계가 실제로 맞는지 확인해야 할 때"
+        "use_when": "러시아 제국이나 소련 시기 조상의 출생, 혼인, 사망 기록을 찾고 동명이인 사이에서 같은 사람인지 가려야 할 때"
       }
     },
     "denysdovhan/home-assistant-developer:skills/home-assistant-card/SKILL.md": {
@@ -24357,6 +24358,34 @@
         "use_when": "데이터베이스 스키마나 저장 엔진을 고르거나 복제·샤딩 전략을 비교해야 할 때"
       }
     },
+    "lusor-ai/lusor:skills/doordash/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c5e2be81bdc4a2163d608ae3d275563366702c22",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Use when the task involves finding restaurants or stores, reading menus, prices, delivery fees or delivery times, or checking an order",
+        "category": "health-lifestyle",
+        "code_evidence": "Open it with `device_openApp({app: \"com.dd.doordash\"})` on Android or `device_openApp({app: \"doordash.DoorDashConsumer\"})` on iPhone.",
+        "network_evidence": "Open and browse the DoorDash food delivery app on Android and iPhone.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "lifestyle",
+        "summary_ko": "도어대시(DoorDash) 음식 배달 앱에서 매장을 검색하고 메뉴, 가격, 배달비, 배달 시간을 확인해 정리합니다. 로그인 화면이 뜨면 로그인이 필요하다고 알려 주고, 요청이 없으면 주문이나 구독은 진행하지 않습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "음식 배달 매장 검색",
+            "메뉴와 가격 비교",
+            "배달비와 배달 시간 확인"
+          ]
+        },
+        "use_when": "배달 앱에서 근처 식당의 메뉴와 배달비, 배달 시간을 비교해야 할 때"
+      }
+    },
     "lusor-ai/skills:skills/apps/airbnb/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28339,17 +28368,17 @@
     "neondatabase/agent-skills:plugins/antigravity/skills/neon-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "af7d248c63978d823b4bbbd192ca0377153d59c6",
+      "skill_md_hash": "0cfef067922f3450523acda228422fa5ee7df90f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Confirm the user's Neon project is in one of these regions.",
+        "account_evidence": "Neon Functions is currently available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. Confirm the user's Neon project is in one of these regions.",
         "category": "development",
         "code_evidence": "neon dev      # serves every function in neon.ts with hot reload; injects DATABASE_URL & friends",
-        "network_evidence": "If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md or install it with:",
+        "network_evidence": "Each branch has its own URL: `https://<NEON_BRANCH_ID>-<slug><NEON_FUNCTION_HOST_SUFFIX>`. Run `neon functions get <slug>` (`invocation_url`)",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Neon 브랜치에 올라가는 장시간 실행 Node.js HTTP 함수를 정의하고 관리하는 방법을 안내하는 스킬입니다. API, 스트리밍 AI 에이전트, WebSocket이나 SSE 서버, 웹훅 처리기, MCP 서버처럼 짧은 서버리스 함수에서 시간 초과가 날 수 있는 작업에 맞고, 크론이나 객체 업로드 이벤트로 함수를 호출하는 트리거 설정도 다룹니다.",
+        "summary_ko": "Neon 브랜치 옆에 올라가는 장시간 실행 Node.js HTTP 함수를 만들고 배포하는 방법을 안내합니다. DATABASE_URL이 자동으로 주입되어 데이터베이스 가까이에서 API, 스트리밍 에이전트, WebSocket·SSE 서버, 웹훅 핸들러, MCP 서버를 운영할 수 있습니다. 로컬 개발 루프와 배포, 크론 및 객체 저장소 이벤트 트리거 설정까지 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -28357,12 +28386,13 @@
           ],
           "use_cases": [
             "서버리스 API 배포",
-            "스트리밍 AI 에이전트",
-            "WebSocket 서버",
-            "예약 작업 트리거"
+            "스트리밍 AI 에이전트 호스팅",
+            "WebSocket·SSE 서버",
+            "MCP 서버 배포",
+            "크론 트리거 설정"
           ]
         },
-        "use_when": "LLM 호출과 도구 실행이 여러 번 이어지는 AI 에이전트나 긴 스트리밍 응답을 데이터베이스 옆에서 처리하는 API를 만들어야 할 때"
+        "use_when": "짧은 시간 제한이 있는 서버리스 함수에서 타임아웃이 나는 긴 스트리밍 AI 에이전트를 데이터베이스 옆에 배포해야 할 때"
       }
     },
     "nesbo/dotnet-claude-code-skills:bdd-dotnet/SKILL.md": {
@@ -34773,17 +34803,17 @@
     "sandbox-quantum/switch:.claude/skills/testing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9a988d147af3ddb8be9ba0d6375a1e2ba436efc",
+      "skill_md_hash": "aba9e7ac2c47fd7e8c3da6f02a3256205c69850b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "testing",
         "code_evidence": "uv run pytest -p no:cacheprovider -q -n auto <files>",
-        "network_evidence": "Console and no model, so the fast lane can gate pull requests.",
+        "network_evidence": "property, state machine, or fast-lane scenario — or state explicitly in the PR",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Switch 저장소에서 변경 사항을 테스트하는 방법을 정리한 스킬입니다. 순서와 동시성 문제를 잡는 속성 테스트, 상태 머신, Quint 모델, 빠른 시나리오 중 무엇을 쓸지 고르고 작성·실행하는 절차를 안내합니다. 검사기가 실제로 버그를 잡는지 일부러 심은 버그로 확인하는 단계까지 포함합니다.",
+        "subcategory": "test-writing",
+        "summary_ko": "Switch 저장소에서 기능을 바꾸거나 버그를 고칠 때, 속성 기반 테스트, 상태 기계, Quint 모델, 빠른 경로 시나리오 중 어떤 방식으로 검증할지 고르고 작성하는 절차를 안내합니다. 검사기가 실제 버그를 잡는지 일부러 버그를 심어 확인하는 방법도 담겨 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -34791,12 +34821,13 @@
           ],
           "use_cases": [
             "테스트 작성",
-            "상태 머신 테스트",
+            "회귀 테스트",
             "속성 기반 테스트",
-            "회귀 테스트"
+            "상태 기계 검증",
+            "Quint 모델 검사"
           ]
         },
-        "use_when": "Switch에서 경합 조건이나 메시지 중복 같은 버그를 막는 회귀 테스트를 추가하거나, 실패하는 속성 테스트를 고쳐야 할 때"
+        "use_when": "Switch의 전송, 소유권, 테넌트 격리 경로를 고치면서 경쟁 상태를 잡는 회귀 검사를 추가해야 할 때"
       }
     },
     "sandbox-quantum/switch:core/switch_core/connections/catalog/box/skill/SKILL.md": {
@@ -39037,17 +39068,17 @@
     "tielixir/blender-anything:skills/blender-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b093a6994b66e12aad8f57ebd8ceeb16752b8736",
+      "skill_md_hash": "b4a8d3de0e03e6db1ba870e47dcbcdf2e55d911f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "python scripts/frames.py extract clip.mp4 work/frames --fps 4",
-        "network_evidence": "- Build in **background Blender** (`blender -b`). It is faster, and it leaves any Blender the person has open alone. A Blender MCP server is handy for showing the result, not needed for the work.",
+        "code_evidence": "python scripts/solve_scene.py work/scene.json work/solution.json",
+        "network_evidence": "A Blender MCP server is handy for showing the result, not needed for the work.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "휴대폰으로 찍은 영상이나 겹치는 사진에서 공간을 추출해 실제 축척의 Blender 3D 장면을 만들어 줍니다. 카메라 경로와 조명, 노출을 영상에 맞춘 뒤 치수를 재고, 장면을 만들고 렌더링해 원본 프레임과 비교하는 과정을 거칩니다. 각 물체에는 측정값인지 추정인지 추측인지 표시된 근거표가 함께 나옵니다.",
+        "summary_ko": "블렌더(Blender)에서 휴대폰 영상이나 겹치는 사진으로 실제 공간을 실제 크기에 맞춰 다시 만들어 주는 스킬입니다. 영상 속 카메라 이동 경로와 조명, 노출을 맞추고, 치수는 측정값, 추정값, 추측값을 구분한 표와 함께 정리합니다. 렌더 결과를 원본 프레임과 나란히 비교하며 어긋난 부분을 반복해서 고칩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -39055,13 +39086,13 @@
             "developer"
           ],
           "use_cases": [
-            "영상 기반 3D 공간 복원",
-            "Blender 장면 제작",
-            "치수 측정",
-            "조명과 색감 매칭"
+            "3D 공간 재현",
+            "디지털 트윈",
+            "영상 정합 렌더링",
+            "영상 기반 치수 측정"
           ]
         },
-        "use_when": "휴대폰으로 찍은 집이나 매장 영상을 실제 크기의 3D 모델이나 평면도로 만들어야 할 때"
+        "use_when": "휴대폰으로 찍은 방이나 가게 영상을 바탕으로 치수가 맞는 3D 모델을 블렌더에서 만들어야 할 때"
       }
     },
     "tikoci/routeros-skills:routeros-command-tree/SKILL.md": {
@@ -44341,6 +44372,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "94826dc3c2edad817d4305e3bf2d7e185fa469fe"
+    },
+    "thedotmack/claude-mem:.claude/skills/community-sweep/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 3 errors",
+      "skill_md_hash": "d14a666134f57821b4e4b15587c0b46bbc235941"
     },
     "thesmokedev/geo-skills:skills/ai-seo/SKILL.md": {
       "prompt_version": "v6",

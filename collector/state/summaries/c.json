@@ -4857,17 +4857,17 @@
     "backnotprop/plannotator:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "daa43b712c83371b03aa2f4c41228d25d4695ea5",
+      "skill_md_hash": "9084fed888906cff44fe18f677919194c5387544",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Find the run by its commit and event, never with `--limit 1`",
+        "account_evidence": "gh pr view <number> --json title,author,body,closedIssues,labels",
         "category": "devops",
-        "code_evidence": "Run builds in dependency order:",
+        "code_evidence": "bun run build:review    # 1. Code review editor (standalone Vite build)",
         "network_evidence": "gh pr view <number> --json title,author,body,closedIssues,labels",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Plannotator 릴리스를 준비하는 절차를 안내합니다. 변경 내역으로 릴리스 노트 초안을 쓰고 기여자를 빠짐없이 적으며, 여러 패키지 파일의 버전을 함께 올리고 의존 순서대로 빌드한 뒤 태그 기반 배포 파이프라인을 시작하는 데까지 단계별로 진행합니다. 각 단계마다 검토 시점과 확인 항목이 정리되어 있습니다.",
+        "summary_ko": "Plannotator 저장소의 새 버전을 준비하는 절차를 안내합니다. 지난 태그 이후 변경된 PR과 이슈를 모아 기여자 크레딧을 포함한 릴리스 노트 초안을 작성하고, 여러 패키지 파일의 버전을 함께 올린 뒤 의존 순서대로 빌드하고 태그 기반 릴리스 파이프라인을 시작하는 단계까지 다룹니다. 릴리스 노트 초안은 검토를 받은 뒤 다음 단계로 넘어갑니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -4875,12 +4875,11 @@
           ],
           "use_cases": [
             "릴리스 노트 작성",
-            "버전 범프",
-            "빌드 순서 관리",
-            "태그 배포"
+            "버전 올리기",
+            "릴리스 빌드와 태그"
           ]
         },
-        "use_when": "Plannotator 새 버전을 내보내기 전에 릴리스 노트와 버전 번호, 빌드, 태그 배포를 한꺼번에 준비해야 할 때"
+        "use_when": "Plannotator를 새 버전으로 내보내기 전에 릴리스 노트를 쓰고 버전을 올려야 할 때"
       }
     },
     "backnotprop/rg_history:skill/rg_history/SKILL.md": {
@@ -7804,35 +7803,6 @@
           ]
         },
         "use_when": "완성된 사이트의 dist나 build 결과물을 Dock에서 바로 열 수 있는 앱으로 만들고 싶을 때"
-      }
-    },
-    "christitustech/titstack:.agents/skills/code-review/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "454d0894734b79892828900acb1c500407c5d7bc",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "coderabbit auth login",
-        "category": "development",
-        "code_evidence": "coderabbit review --agent",
-        "network_evidence": "coderabbit review --agent",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "CodeRabbit CLI로 현재 변경된 코드를 검토해 버그, 보안 문제, 품질 위험을 심각도별(Critical, Warning, Info)로 묶어 보여 줍니다. 스테이징, 커밋, 지정한 브랜치나 디렉터리 범위를 골라 검토할 수 있고, 발견 사항을 바탕으로 수정과 재검토를 반복하는 흐름도 지원합니다. 검토 결과는 작업 목록으로 정리됩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드 리뷰",
-            "보안 점검",
-            "버그 찾기",
-            "변경 사항 검토"
-          ]
-        },
-        "use_when": "사용자가 CodeRabbit 리뷰를 요청했거나 저장소 정책이 CodeRabbit 검토를 지정했을 때 변경 코드를 검토받고 싶을 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/voice-input/SKILL.md": {
@@ -12800,30 +12770,30 @@
     "ertugrulakben/cashclaw:skills/cashclaw-guard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "776493b79f9e7d01fa6dad2ed55d9f6b96587407",
+      "skill_md_hash": "b1a4a2c7a793225674e4bd53fb7e89871bdf8393",
       "summary": {
         "accesses_network": true,
         "account_evidence": "bot_token: ${TELEGRAM_BOT_TOKEN}",
         "category": "ai-agents",
         "code_evidence": "npm install cashclaw",
-        "network_evidence": "webhook:",
-        "requires_external_account": true,
+        "network_evidence": "npm install cashclaw",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "CashClaw 패키지의 가드 기능으로, 무인으로 돌아가는 AI 에이전트의 LLM 호출 비용과 재귀 호출을 실행 중에 제한합니다. 일일·호출당 비용 한도와 토큰 한도를 넘으면 예외를 던지고, 같은 호출이 반복되면 중단하며, 도구 허용·차단 목록과 분당·시간당 호출 제한도 적용합니다. 정책은 YAML 파일로 설정하고, 차단이 발생하면 Telegram 등으로 알림을 보냅니다.",
+        "summary_ko": "CashClaw 프로젝트의 런타임 보호 스킬입니다. AI 에이전트의 LLM 호출 비용과 토큰 상한을 정하고, 같은 호출이 반복되면 멈추며, 허용되지 않은 도구 호출을 차단합니다. 한도를 넘으면 예외를 던지고 Telegram 등으로 알림을 보내도록 설정할 수 있습니다. YAML 정책 파일을 만들고 테스트하는 흐름으로 진행됩니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 비용 제한",
-            "무한 루프 방지",
+            "에이전트 비용 상한",
+            "무한 루프 차단",
             "도구 호출 제한",
-            "알림 설정"
+            "에이전트 운영 알림"
           ]
         },
-        "use_when": "무인으로 도는 AI 에이전트가 밤사이 API 비용을 무한정 쓰거나 스스로를 반복 호출하는 일을 막아야 할 때"
+        "use_when": "무인으로 돌아가는 AI 에이전트의 API 비용이 밤새 치솟거나 무한 루프에 빠지는 것을 막아야 할 때"
       }
     },
     "escapeboy/claude-code-kit:01-global-optimization/skills/cache-inspector/SKILL.md": {
@@ -13379,6 +13349,35 @@
           ]
         },
         "use_when": "쇼츠 영상에 나레이션과 맞는 자막을 넣되, 편집 프로그램에서 따로 조정할 수 있도록 그린스크린 클립으로 받아야 할 때"
+      }
+    },
+    "fallow-rs/fallow-skills:fallow/skills/fallow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "86ecadd167032989265dbe3d2d80573d918e24ed",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "fallow dead-code --format json --quiet",
+        "network_evidence": "npm install -g fallow      # prebuilt binaries (fastest, recommended)",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "TypeScript·JavaScript 프로젝트에서 미사용 파일, export, 타입, 의존성을 찾아내고, 코드 중복, 순환 의존성, 아키텍처 경계 위반, 복잡도가 높은 함수를 함께 점검합니다. PR이나 커밋 단위로 변경분의 위험을 통과·경고·실패로 판정하고, 항목마다 위치를 알려 줍니다. 자동 수정은 미리보기로 변경 내용을 확인한 뒤에만 적용됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "미사용 코드 정리",
+            "PR 변경 점검",
+            "중복 코드 탐지",
+            "순환 의존성 점검"
+          ]
+        },
+        "use_when": "커밋이나 PR을 올리기 전에 이번 변경이 미사용 코드나 순환 참조를 새로 만들었는지 확인해야 할 때"
       }
     },
     "fcakyon/claude-codex-settings:plugins/agent-browser/skills/derive-client/SKILL.md": {
@@ -22914,7 +22913,7 @@
     "magickaichen/knowledge-loom:skills/audit-knowledge-vault/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a5efa7ea821a955c7b1a2051e329a579390cc21e",
+      "skill_md_hash": "81c6a53ba890966ecb026c26e89d6b763746e241",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -22924,7 +22923,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "지정한 지식 볼트의 계약, 레지스트리, 메타데이터, 주제·초점·개인정보, Git 상태, 링크, 수명주기를 점검하고 결과를 오류, 경고, 참고 정보로 나눠 보고합니다. 점검 중에는 볼트의 파일과 Git 상태를 바꾸지 않으며, 가장 먼저 고칠 항목과 후속 작업 후보를 제안합니다.",
+        "summary_ko": "지정한 지식 볼트를 수정하지 않고 계약, 레지스트리, 메타데이터, 주제 분류, 개인정보, Git 상태, 링크, 수명주기 규칙을 점검합니다. 결과는 통과, 경고 포함 통과, 실패 중 하나로 정리되며 오류, 경고, 참고 정보로 나뉩니다. 가장 먼저 고칠 문제 하나와 바로 이어서 할 일 최대 두 가지도 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22932,12 +22931,11 @@
           ],
           "use_cases": [
             "지식 볼트 점검",
-            "계약 검증",
-            "메타데이터 검사",
-            "링크 검사"
+            "메타데이터 검증",
+            "읽기 전용 감사"
           ]
         },
-        "use_when": "지식 볼트의 구조와 정책 준수 여부를 쓰기 작업 전에 확인하고 싶을 때"
+        "use_when": "볼트 구조나 메타데이터가 규칙에 맞는지 쓰기 작업 전에 읽기 전용으로 확인해야 할 때"
       }
     },
     "majiayu000/claude-skill-registry:skills/agent/0000-dorgonman-kano-agent-backlog-s-59370436/SKILL.md": {
@@ -26164,17 +26162,17 @@
     "mykpono/ultimate-seo-geo:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "546c154836ce75668c4eb61139171b22d6679353",
+      "skill_md_hash": "1edcf207b342147a36645d8600b36f581ac52c67",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
         "code_evidence": "python scripts/brief.py internal_links.py https://example.com --json",
-        "network_evidence": "Audits and optimizes websites for search engine visibility (SEO)",
+        "network_evidence": "python scripts/brief.py internal_links.py https://example.com --json",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "seo",
-        "summary_ko": "웹사이트의 검색 노출 상태를 점검하고 기술 건강도, 콘텐츠 품질, 구조화 데이터, 인덱싱 문제를 찾아 수정안과 함께 정리합니다. 점수가 매겨진 전체 진단 보고서와 우선순위별 개선 계획을 만들고, 필요하면 메타 태그나 스키마 마크업 같은 수정 결과물도 작성합니다. AI 검색 답변에 인용되기 위한 점검도 함께 다룹니다. 유료 광고나 소셜 미디어 전략은 범위에 포함되지 않습니다.",
+        "summary_ko": "웹사이트의 검색 노출 상태를 기술 점검, 콘텐츠 품질, 구조화 데이터, 링크 신호 등으로 나눠 진단하고, 발견된 문제마다 수정 방향을 함께 제시합니다. 전체 감사, 트래픽 하락 원인 분석, Schema.org JSON-LD 생성, AI 검색 인용을 위한 점검도 다룹니다. 결과는 우선순위가 붙은 개선 목록 형태로 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26182,14 +26180,13 @@
             "developer"
           ],
           "use_cases": [
-            "SEO 진단",
+            "SEO 감사",
             "GEO 최적화",
-            "구조화 데이터 작성",
-            "사이트 기술 점검",
-            "트래픽 하락 분석"
+            "구조화 데이터 생성",
+            "트래픽 하락 진단"
           ]
         },
-        "use_when": "사이트 트래픽이 떨어진 원인을 찾고 검색 순위 회복을 위한 수정 순서를 정해야 할 때"
+        "use_when": "사이트 트래픽이 떨어진 원인을 찾고 검색 순위와 AI 답변 노출을 함께 개선해야 할 때"
       }
     },
     "myr-aya/gouvernai-claude-code-plugin:gouvernai/skills/gouvernai/SKILL.md": {
@@ -26748,7 +26745,7 @@
     "neondatabase/agent-skills:plugins/antigravity/skills/neon-ai-gateway/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6395c9a7319f1e8deed7794822cadd82338841b0",
+      "skill_md_hash": "9f0e76873b297ab5208428723a5bbc0d950b658c",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The AI Gateway is available on every Neon plan, including Free, and draws down prepaid AI Gateway credits.",
@@ -26758,20 +26755,20 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "ai-engineering",
-        "summary_ko": "Neon 브랜치에 연결된 AI 게이트웨이로 여러 제공자의 LLM과 임베딩 모델을 하나의 API와 하나의 자격 증명으로 호출하는 방법을 안내합니다. 모델 ID만 바꾸면 Claude, GPT, Gemini 사이를 전환할 수 있고, OpenAI와 Anthropic SDK는 기본 URL만 바꿔 연결합니다. Vercel AI SDK와 Mastra 에이전트 구성 예시도 함께 제공합니다.",
+        "summary_ko": "Neon AI 게이트웨이는 여러 제공사의 주요 LLM과 임베딩 모델을 하나의 API로 호출하게 해 줍니다. 모델 ID를 바꾸면 Claude, GPT, Gemini 사이를 옮길 수 있고, OpenAI·Anthropic SDK는 기본 URL을 바꾸면 기존 코드를 그대로 씁니다. Vercel AI SDK와 Mastra로 도구를 호출하는 에이전트를 만드는 방법, 이미지 생성과 벡터 임베딩 예시도 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "LLM API 호출",
+            "LLM 호출",
             "임베딩 생성",
-            "모델 전환",
-            "AI 에이전트 구축"
+            "AI 에이전트 구현",
+            "모델 전환"
           ]
         },
-        "use_when": "여러 제공자의 LLM을 하나의 자격 증명으로 호출하고 모델을 바꿔 가며 비교해야 할 때"
+        "use_when": "여러 LLM을 하나의 연결 정보로 바꿔 쓰고 싶거나 앱에 챗과 임베딩 기능을 넣어야 할 때"
       }
     },
     "neondatabase/agent-skills:plugins/neon-postgres/skills/neon-functions/SKILL.md": {
@@ -28179,6 +28176,35 @@
           ]
         },
         "use_when": "특정 상장 기업의 현금 창출 능력과 유동성 흐름이 해마다 어떻게 변했는지 빠르게 확인해야 할 때"
+      }
+    },
+    "officecli/officedex:skills/grill-me/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4bb66f577785718a515bf7de18ff8acf7adf74cd",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "작업을 시작하기 전에 목표, 제약, 산출물, 완료 기준을 한 번에 하나씩 질문해 정리하는 스킬입니다. 문서나 프로젝트 자료를 먼저 살펴보고 찾을 수 있는 내용은 묻지 않으며, 질문마다 추천 선택지를 보여 줍니다. 합의된 계획과 남은 가정을 요약한 뒤 작업을 이어가거나 계획만 제시하고 끝냅니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "요구사항 정리",
+            "작업 전 인터뷰",
+            "계획 수립"
+          ]
+        },
+        "use_when": "요구사항이 모호한 기획서나 보고서 작업을 시작하기 전에 목표와 기준을 먼저 확정해야 할 때"
       }
     },
     "ognjengt/founder-skills:skills/go-to-market-plan/SKILL.md": {
@@ -34571,6 +34597,35 @@
           ]
         },
         "use_when": "긴 작업 중 대화가 길어져 /compact 전에 현재 진행 상황을 남겨야 할 때"
+      }
+    },
+    "snap-stanford/snap-skills:skills/email/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4165fe53c16082049f8c05ae960da4c587fe619d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Stanford Office 365 tenant blocks the default MSAL public client",
+        "category": "productivity",
+        "code_evidence": "uv run \"<skill-base-dir>/scripts/office365_sync.py\" sync",
+        "network_evidence": "Works via the Microsoft Graph API — does NOT require Stanford IT to enable IMAP on the mailbox.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "communication",
+        "summary_ko": "스탠퍼드 Office 365 이메일을 명령줄이나 에이전트를 통해 읽고, 검색하고, 보내고, 초안을 쓸 수 있게 해 줍니다. 메일함을 로컬 Maildir로 내려받아 notmuch나 mutt 같은 도구로 색인하고 찾아볼 수 있습니다. 이 스킬은 아직 전체 흐름이 끝까지 검증되지 않았다고 명시되어 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "이메일 검색",
+            "이메일 발송",
+            "메일 로컬 동기화",
+            "notmuch 색인"
+          ]
+        },
+        "use_when": "스탠퍼드 메일을 명령줄이나 에이전트로 검색하거나 답장 초안을 작성해야 할 때"
       }
     },
     "sno-ai/agent-skills:plugins/sno-agent-skills-standalone/skills/python-coder/SKILL.md": {
@@ -42195,6 +42250,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "374cc8a7287a7d4cd9622a8acce6e47323f7acc2"
+    },
+    "socialpranker/deepdive:SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "reassurance in prose",
+      "skill_md_hash": "9143cd0c1c5a88aa9a04f870ca95922320944595"
     },
     "spencermarx/open-code-review:.claude/skills/github-release-management/SKILL.md": {
       "prompt_version": "v6",
