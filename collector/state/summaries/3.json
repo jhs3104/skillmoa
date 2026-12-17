@@ -3324,32 +3324,30 @@
     "aws/agent-toolkit-for-aws:skills/core-skills/amazon-bedrock/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f71e593fc048546d5ec09d7f9b224b46fe999795",
+      "skill_md_hash": "bc1640ac11e2748aa9c1f501d677b45221710ed0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "You MUST check that the AWS CLI is available and configured with valid credentials",
+        "account_evidence": "- You MUST check that the AWS CLI is available and configured with valid credentials",
         "category": "ai-agents",
-        "code_evidence": "aws bedrock-runtime converse --model-id us.anthropic.claude-sonnet-4-6 --messages '[{\"role\":\"user\",\"content\":[{\"text\":\"Hello\"}]}]' --inference-config '{\"maxTokens\":1024}'",
-        "network_evidence": "Use the SDK (`converse_stream()` in boto3, `ConverseStreamCommand` in JS SDK).",
+        "code_evidence": "- [ ] Step 1: Verify model access: `aws bedrock list-foundation-models --region us-east-1`",
+        "network_evidence": "- [ ] Step 1: Verify model access: `aws bedrock list-foundation-models --region us-east-1`",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Amazon Bedrock으로 생성형 AI 애플리케이션을 만드는 방법을 안내합니다. 모델 호출(Converse API, InvokeModel), Knowledge Base 기반 RAG 구축, Guardrails 설정, AgentCore 배포와 Bedrock Agent의 AgentCore Harness 이전까지 다룹니다. 스로틀링 오류 진단, 프롬프트 캐싱, 비용 추적, Claude 모델 세대 간 마이그레이션 절차도 함께 제공합니다. 작업 전에 참조 문서를 읽고 단계별로 진행합니다.",
+        "subcategory": "ai-engineering",
+        "summary_ko": "Amazon Bedrock에서 Converse API로 모델을 호출하고, 지식 베이스로 문서 기반 검색 응답을 구현하며, Bedrock Agent를 AgentCore Harness로 옮기는 절차를 단계별로 안내합니다. ThrottlingException 같은 오류의 원인과 쿼터, 프롬프트 캐싱, 비용 확인 방법도 함께 다룹니다. 모델 ID와 SDK 코드는 참조 문서를 읽고 맞춰 작성합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
             "Bedrock 모델 호출",
-            "RAG 구축",
-            "AgentCore 배포",
+            "지식 베이스 RAG 구축",
             "Bedrock Agent 마이그레이션",
-            "스로틀링 진단"
+            "Bedrock 오류 진단"
           ]
         },
-        "use_when": "Bedrock에서 Knowledge Base를 만들거나 기존 Knowledge Base를 Managed KB로 옮겨야 할 때"
+        "use_when": "Bedrock에서 문서 검색 기반 챗봇을 만들거나 ThrottlingException이 반복되어 maxTokens와 쿼터를 점검해야 할 때"
       }
     },
     "aws/tools-for-devops-agent:skills/agentcore-observability-setup/SKILL.md": {
@@ -11411,17 +11409,17 @@
     "garrytan/gstack:build-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8b2d885824372cdd0c48f9824f562eed513a0c6d",
+      "skill_md_hash": "741f84856100da52f83168adf9da394d758bb8fa",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "C=\"$HOME/.claude/skills/gstack/bin/gstack-checks\"; \"$C\" run",
+        "category": "development",
+        "code_evidence": "\"$C\" run",
         "network_evidence": "reviews, bumps a version, pushes, or opens a PR: that is /gstack-ship. A changelog entry",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "test-writing",
-        "summary_ko": "gstack의 build-check는 개발 중 저장소에 선언된 검사와 테스트가 모두 통과할 때까지 코드를 고쳐 주는 스킬입니다. 실패한 항목의 원인을 찾아 수정하고 다시 확인하는 과정을 반복하며, 테스트를 약화하거나 건너뛰지 않습니다. 리뷰, 버전 올리기, 푸시, PR 생성은 맡지 않고 끝나면 /gstack-ship으로 넘어가도록 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "작성 중인 코드에 대해 저장소가 선언한 검사와 테스트를 실행하고, 실패하면 코드를 고쳐 다시 실행하는 과정을 반복합니다. 검사가 모두 통과하면 /gstack-ship으로 넘길 수 있는 상태인지 알려 줍니다. 테스트를 약화하거나 건너뛰지 않고, 환경 문제는 보고만 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11429,11 +11427,11 @@
           ],
           "use_cases": [
             "테스트 통과",
-            "빌드 검사",
-            "커밋 전 점검"
+            "검사 실행",
+            "배포 전 점검"
           ]
         },
-        "use_when": "커밋이나 배포 전에 저장소의 테스트와 검사를 모두 초록불로 만들어야 할 때"
+        "use_when": "커밋이나 배포 전에 변경한 코드의 검사와 테스트를 통과하도록 고쳐야 할 때"
       }
     },
     "gauss314/skills:skills/finviz/SKILL.md": {
@@ -16640,6 +16638,35 @@
         "use_when": "완성한 글에 도표나 장면 그림을 넣어 읽기 쉽게 만들어야 할 때"
       }
     },
+    "jkdodin2003/inovance-autoshop-mcp:skills/inovance-autoshop/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "182261f33e483427a19e9136828e1715747a3809",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "autoshop_build_project",
+        "network_evidence": "description: Zero-GUI headless MCP engineering workflow for Inovance AutoShop PLCs (H5U, Easy500/300, H3U/H2U/H1U, ITU7000) covering hardware, motion axes, MC_*, IEC types, LD/ST/FB/FC/INT, native com",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "인오반스(Inovance) PLC의 래더와 구조화 텍스트 프로그램을 AutoShop 없이 명령줄에서 만들고, 컴파일해 실행 파일(.prg)을 얻는 데 쓰는 스킬입니다. 하드웨어 설정, 모션 축, MC 모션 블록, 데이터 타입과 FB·FC 같은 구성 요소를 정의하고, 완성된 프로젝트를 한 번에 빌드합니다. 컴파일 결과 오류가 0인지 확인하며, HMI 태그 목록도 CSV나 JSON으로 내보낼 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "PLC 프로그램 작성",
+            "PLC 프로그램 컴파일",
+            "모션 제어 설정",
+            "HMI 태그 내보내기"
+          ]
+        },
+        "use_when": "인오반스 H5U나 H3U 프로그램을 AutoShop 화면 조작 없이 코드로 만들고 컴파일해야 할 때"
+      }
+    },
     "jnmetacode/ai-shortfilm-prompts:skills/shortfilm-prompt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20067,17 +20094,17 @@
     "ljagiello/ctf-skills:ctf-similar-search/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "11754e99f391472ddb492eb29d538f914006b370",
+      "skill_md_hash": "e93c4b896c823ebfb1572c89f75e9fc6adb5ef55",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "export TAVILY_API_KEY='tvly-...'",
+        "account_evidence": "Set your Tavily API key (from https://tavily.com) before running:",
         "category": "research",
-        "code_evidence": "./search.sh search <keyword>",
-        "network_evidence": "./search.sh extract <url1> [url2] ...",
+        "code_evidence": "./search.sh search \"DASCTF URL Storage\"",
+        "network_evidence": "./search.sh extract \"https://example.com/writeup\"",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "CTF 문제 이름이나 단서를 넣으면 Tavily 검색으로 비슷한 문제의 풀이 글을 찾아 목록을 보여 줍니다. 마음에 드는 글은 본문을 추출해 공통 기법을 정리하고, 문제 유형에 맞는 다른 CTF 스킬로 이어서 풀 수 있게 돕습니다. 검색어는 대회명과 문제명을 3단어 이내로 줄이거나 코드 조각, 오류 문구처럼 고유한 문자열을 그대로 씁니다.",
+        "summary_ko": "CTF 문제 이름이나 코드 조각, 오류 메시지를 검색어로 삼아 비슷한 문제의 풀이 글을 찾아 줍니다. 유망한 글은 본문을 가져와 사용된 기법을 정리하고, 현재 문제에 그 기법이 맞는지 판단하도록 돕습니다. 대회명과 문제명을 3단어 이내로 줄여 검색하는 방식을 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20085,12 +20112,12 @@
             "researcher"
           ],
           "use_cases": [
-            "CTF 풀이 검색",
-            "유사 문제 찾기",
-            "풀이 글 추출"
+            "CTF 문제 풀이",
+            "유사 문제 검색",
+            "풀이 자료 조사"
           ]
         },
-        "use_when": "CTF 문제를 풀다가 여러 번 막혀 참고할 만한 기존 풀이를 찾아야 할 때"
+        "use_when": "풀리지 않는 CTF 문제와 비슷한 유형의 풀이 자료를 찾아 참고해야 할 때"
       }
     },
     "lllllllama/rigorpilot-skills:skills/ai-research-reproduction/SKILL.md": {
@@ -25119,36 +25146,6 @@
           ]
         },
         "use_when": "영어로 쓴 블로그 글이나 문서 초안이 AI가 쓴 것처럼 들려 사람이 쓴 문체로 고쳐야 할 때"
-      }
-    },
-    "ninehills/skills:pstack/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e75346ccdfd094772fad8a0f6e6bf70f0018ae8d",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Read `principles/<name>.md` and apply that principle to `[args]`.",
-        "network_evidence": "Host a local server-authenticated webhook trigger UI and expose it over Tailscale.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "pstack은 에이전트가 작업 전에 실행 환경을 고르게 하고, 환경에 맞는 플레이북을 골라 버그 수정, 기능 구현, 리팩터링, PR 준비 같은 엔지니어링 작업을 단계별로 진행하도록 돕는 워크플로 묶음입니다. 여러 하위 명령으로 설계 검토, 코드 주석 정리, 문장 다듬기, 성능 수치 점검 등을 나눠 실행할 수 있으며, 작업 결과는 실제 산출물을 기준으로 확인하도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "버그 수정",
-            "기능 구현",
-            "리팩터링",
-            "PR 준비",
-            "코드 리뷰"
-          ]
-        },
-        "use_when": "버그 수정이나 기능 구현을 여러 단계로 나눠 에이전트에게 맡기고 결과를 검증받아야 할 때"
       }
     },
     "ningzimu/codex-gpt-image:skills/codex-gpt-image/SKILL.md": {
@@ -33220,17 +33217,17 @@
     "sliday/genealogy-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "91b8eb6dbdc5804f52adf130b7b0da9958ec5811",
+      "skill_md_hash": "ad3da77c7e571bb9bfac29f852512ac6b08bbdd0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Leave login, payments and restricted downloads to the user.",
         "category": "research",
-        "code_evidence": "Use `python3 scripts/NAME.py --help` for options. Use the private case directory for output.",
-        "network_evidence": "Stop automated requests on a block or rate limit. Record the last verified step and required access.",
+        "code_evidence": "Run `python3 scripts/NAME.py --help` for options.",
+        "network_evidence": "Prefer permitted [APIs and exports](references/source-access-catalog.md) or [archive viewers and IIIF](references/iiif-views.md).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "가족사 자료를 근거 중심으로 정리하도록 돕는 스킬입니다. 교회 기록, 호적, 센서스 사본이나 데이터베이스 화면을 읽고 각 결론을 Proven, Probable 같은 확실성 단계에 맞춰 출처와 함께 표시합니다. 기록 누락과 동명이인을 점검하며, 필요하면 GEDCOM 수정안과 자료 요청서 초안까지 작성합니다.",
+        "subcategory": "academic",
+        "summary_ko": "조상, 성씨, 친족 관계를 여러 언어와 역사적 경계를 넘어 조사하는 스킬입니다. 교회 기록, 호적, 인구조사, 군적 같은 원자료를 찾고 손글씨 자료를 판독하며, 각 결론에 근거 등급과 출처 위치를 붙여 가족사 보고서나 GEDCOM 검토 자료로 정리합니다. 사건 파일은 사용자가 정한 추적 문서에 이어서 기록합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33239,12 +33236,13 @@
           ],
           "use_cases": [
             "가계 조사",
-            "고문서 판독",
-            "족보 정리",
-            "GEDCOM 편집"
+            "족보 기록 판독",
+            "출처 인용",
+            "GEDCOM 검토",
+            "가족사 보고서"
           ]
         },
-        "use_when": "교회 기록이나 호적 사본을 받았는데 조상의 이름과 연도를 출처와 함께 확인해야 할 때"
+        "use_when": "해외 교회 기록과 호적 스캔에서 조상의 출생이나 혼인 기록을 찾아 근거 등급과 함께 정리해야 할 때"
       }
     },
     "smartworldarafath/rea_skill:skills/awesome-hacking-resources/SKILL.md": {
