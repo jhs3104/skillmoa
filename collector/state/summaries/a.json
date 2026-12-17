@@ -4560,17 +4560,17 @@
     "bbuf/ai-infra-auto-driven-skills:skills/sglang-explainer-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "df4ea1921f92ed9b1aa92e40c579458d77418ca1",
+      "skill_md_hash": "1a9d89b81232f0792c0693ed2b295e777532eed4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "Run the next command below (pron_check, setup_env.sh, hf render, qa_sheet.sh) in the shell",
+        "code_evidence": "node $SKILL_DIR/scripts/fetch-pr.mjs --pr https://github.com/sgl-project/sglang/pull/<N> --out-dir ./capture",
         "network_evidence": "node $SKILL_DIR/scripts/fetch-pr.mjs --pr https://github.com/sgl-project/sglang/pull/<N> --out-dir ./capture",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "SGLang PR 번호나 기술 문서를 넣으면, 변경된 알고리즘과 코드 경로를 빠짐없이 짚는 한국어 내레이션 중심의 중국어 설명 영상을 만듭니다. 영상에는 중영 자막이 음성에 맞춰 나오고, 각 영상마다 새로 디자인한 표지와 원본 및 쿡북 링크가 마지막 장면에 담깁니다. 결과물은 바탕화면에 저장됩니다.",
+        "summary_ko": "SGLang PR 번호나 기술 문서를 넣으면 변경된 알고리즘과 코드 경로를 빠짐없이 풀어 설명하는 한국어 나레이션 영상을 만듭니다. 중국어 음성에 중영 자막을 단어 단위로 맞추고, 영상마다 새 표지를 디자인해 줍니다. 마지막 장면에는 원본 링크와 쿡북 링크가 붙습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -4580,7 +4580,8 @@
           "use_cases": [
             "PR 설명 영상",
             "기술 문서 영상화",
-            "중영 자막 제작"
+            "중영 자막 제작",
+            "영상 표지 제작"
           ]
         },
         "use_when": "SGLang PR이나 기술 문서를 중국어 설명 영상으로 만들어 공유해야 할 때"
@@ -10334,29 +10335,30 @@
     "doodledood/manifest-dev:.claude/skills/code-principles/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2e8bcde03abc68584e6786adabdf3c97dd4d64ec",
+      "skill_md_hash": "1f542bf716aaa0b8301b4f65f0cb9fd2c3680f63",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "manifest-dev 저장소에서 테스트, 스크립트, 검증 도구, 코드 스킬을 작성하고 고칠 때 따를 원칙과 그 이유를 정리한 문서입니다. 코드 설계나 리뷰 전에 이 원칙들에 비추어 결정을 점검하도록 돕습니다. 원칙마다 예외가 적용되는 조건도 함께 적혀 있습니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "manifest-dev 저장소에서 테스트, 스크립트, 검증 도구, 코드 스킬을 작성하고 고칠 때 따를 코드 원칙을 정리한 문서입니다. 설계나 구현, 리뷰 전에 근본 원인 수정, 작은 diff, 호출부 마이그레이션, 실제 동작 기반 테스트 같은 기준을 확인해 결정의 근거로 씁니다. 원칙에 어긋나는 제안이 나오면 어느 줄을 어떻게 어겼는지 짚어 주는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 리뷰",
-            "테스트 작성 원칙",
-            "리팩터링 기준"
+            "코드 설계 원칙 확인",
+            "코드 리뷰 기준",
+            "버그 수정 방식 점검",
+            "테스트 작성 원칙"
           ]
         },
-        "use_when": "manifest-dev 저장소에서 테스트나 검증 도구 코드를 설계하거나 리뷰하기 전에 기준을 확인해야 할 때"
+        "use_when": "manifest-dev 저장소에서 코드 설계나 버그 수정, 리뷰를 시작하기 전에 프로젝트의 코드 원칙을 확인해야 할 때"
       }
     },
     "dotslashsimran/simcraft:skills/coding/bisect-anything/SKILL.md": {
@@ -22166,6 +22168,36 @@
         "use_when": "PRD 기반 템플릿으로 만든 저장소가 최신 템플릿 버전과 달라져 설정과 에이전트 파일을 맞춰야 할 때"
       }
     },
+    "mattward5500/fusion-modeling-agent:.claude/skills/fusion-rendering/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "806c240b51681272029e66407bcb51bf48db3a9e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Discover the connected Fusion tools. If they expose the needed rendering controls, use them and verify results.",
+        "network_evidence": "Discover the connected Fusion tools. If they expose the needed rendering controls, use them and verify results.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "Autodesk Fusion에서 제품이나 설계 검토용 정지 이미지를 만드는 스킬입니다. 현재 설계 버전을 기준으로 여러 각도의 뷰, 재질, 조명, 배경을 정하고 렌더링한 뒤 결과 이미지를 확인합니다. 최종 결과물과 함께 설계 버전, 카메라, 조명, 마감 가정, 출력 설정을 정리해 남깁니다. 렌더링이 불가능하면 장면 설계안만 전달하고 렌더링은 보류로 표시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "Fusion 제품 렌더링",
+            "설계 검토 이미지",
+            "히어로 샷 제작",
+            "정면도 생성"
+          ]
+        },
+        "use_when": "Fusion으로 제품 설계의 히어로 샷이나 조립 정지 이미지를 만들어 설계 검토 자료로 써야 할 때"
+      }
+    },
     "mavcui/agent-skills-hunter:creative/ui-ux-pro-max/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33557,7 +33589,7 @@
     "software-mansion/argent:packages/skills/skills/argent-ui-testing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f9f7bb5f232c74b1eb5644b35391d534ffcfdc30",
+      "skill_md_hash": "2afb051c260860e4c9729d2cb9de270cdb3a54b6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -33567,7 +33599,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "앱 화면의 로그인이나 화면 이동 같은 흐름을 직접 확인하고, 저장된 화면이나 실시간 화면을 비교해 레이아웃, 색상, 글자, 잘림 같은 시각 변화를 찾아냅니다. 필요하면 iOS, Android, macOS 화면을 동영상으로 녹화하고, 앱이 직접 바꿀 수 없는 런타임 권한을 허용하거나 거부하거나 초기화하는 방법도 안내합니다. 반복되는 회귀 테스트는 전용 E2E 스킬로 넘기도록 안내합니다.",
+        "summary_ko": "모바일 앱 화면의 실제 동작을 확인하는 절차를 안내합니다. 수동 QA 흐름 점검, 스크린샷 비교로 레이아웃과 색상, 글꼴 변화 찾기, 화면 녹화, 런타임 권한 변경 방법을 상황에 맞는 참고 문서로 연결해 줍니다. 반복 회귀 테스트가 필요하면 별도 E2E 스킬을 먼저 불러오도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33575,13 +33607,13 @@
             "designer"
           ],
           "use_cases": [
-            "UI 흐름 검증",
+            "UI 기능 검수",
             "스크린샷 비교",
             "화면 녹화",
             "런타임 권한 설정"
           ]
         },
-        "use_when": "배포 전 로그인과 화면 이동이 제대로 동작하는지 수동으로 확인하거나 화면 디자인 변경 전후를 비교해야 할 때"
+        "use_when": "모바일 앱에서 로그인이나 화면 이동이 제대로 되는지 직접 확인하거나, 디자인 변경 전후 스크린샷을 비교해야 할 때"
       }
     },
     "solanabr/ai-kit:.claude/skills/token-extensions/SKILL.md": {

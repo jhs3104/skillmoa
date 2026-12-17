@@ -3070,32 +3070,32 @@
     "andrew-babo/muse4ai:agent-kit/muse4ai/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a522af1723ccfcc7927dc35517ddda4d66644af3",
+      "skill_md_hash": "56e8d1588137e24862bcd68645276a7f683eaa2d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "2. If no account is ready, stop and tell the user to open Muse4AI › Accounts. Do not retry in a loop.",
-        "category": "design",
-        "code_evidence": null,
-        "network_evidence": "Give the user the `download_url` of each output (links stay valid for 60 minutes) and save files they asked for.",
+        "account_evidence": "Muse4AI does not check facts: verify important claims yourself.",
+        "category": "ai-agents",
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "network_evidence": "Call `muse_generate` with `kind` (`image` or `video`), `prompt` and a **unique `request_id`**",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "image",
-        "summary_ko": "Muse4AI로 Meta Muse를 불러 이미지와 짧은 영상을 만들고, 질문에 대한 답변과 생성된 파일을 받아 줍니다. 기억과 기술을 가진 Muse 직원에게 이름으로 작업을 맡겨 결과물을 받을 수도 있습니다. 결과 파일 링크는 60분 동안만 유효합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Meta Muse 계정을 통해 이미지와 짧은 영상을 만들고, 질문에 대한 답변과 파일을 받아볼 수 있습니다. 사용자 PC에서 실행되는 Muse4AI 앱이 요청을 중계하며, 생성 작업 상태를 확인해 결과 링크를 전달합니다. 영상은 8~10초 분량의 짧은 클립 단위로 만들어지며, 긴 영상은 여러 클립으로 나눠 계획해야 합니다. Muse 직원에게 작업을 맡기면 직원별 기억과 스킬을 활용해 답변과 파일을 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
             "이미지 생성",
             "짧은 영상 생성",
-            "제품 사진",
-            "강의 시각 자료",
-            "Muse 질의응답"
+            "Muse 직원 작업 위임",
+            "강의 시각 자료"
           ]
         },
-        "use_when": "광고나 강의에 쓸 이미지, 짧은 영상, 제품 사진을 Muse로 만들어야 할 때"
+        "use_when": "B-roll, 스토리보드, 제품 사진, 강의용 시각 자료를 만들어야 하거나 이름으로 지정한 Muse 직원에게 작업을 맡겨야 할 때"
       }
     },
     "andrew-shwetzer/career-ops-plugin-do-not-fork-currently-updating-v2-:skills/apply/SKILL.md": {
@@ -3185,30 +3185,29 @@
     "android/skills:identity/restore-credentials/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "17d2534de4515c64e61773ddec13d8b8b86e2c7a",
+      "skill_md_hash": "f38fe827269a5cdc2197568ade7f1ebf0158b0bd",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "- `userVerification`: Set to `\"discouraged\"` (or `\"preferred\"`). Because Restore Credentials runs silently without biometric or screen-lock UI, Android overrides `\"required\"` to `\"discouraged\"`, and t",
+        "code_evidence": "Do ensure that the credential retrieval and login in `onRestoreFinished()` is performed synchronously (for example using `runBlocking`).",
         "network_evidence": "Fetch challenge JSON from server",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "mobile",
-        "summary_ko": "사용자가 앱을 새 기기로 복원했을 때, 별도 로그인 화면 없이 자동으로 다시 로그인되도록 Android Credential Manager의 Restore Credentials 기능을 앱에 붙이는 작업을 돕습니다. 백그라운드 복원과 첫 실행 시 포그라운드 복원 두 단계로 복원 키를 가져오고, 로그아웃 시 복원 키를 함께 삭제하는 구현 절차를 단계별로 안내합니다. 서버 측 WebAuthn 검증과 백엔드 설계는 구현하지 않고, 개발자에게 필요한 체크리스트로 전달합니다.",
+        "subcategory": "backend",
+        "summary_ko": "새 기기에서 앱을 복원했을 때 사용자가 별도 로그인 없이 자동으로 다시 로그인되도록 Android Credential Manager의 Restore Credentials 기능을 앱 클라이언트에 구현하는 과정을 안내합니다. 복원 키 생성, 가져오기, 로그아웃 시 삭제 코드를 단계별로 작성하고, 백엔드에서 따로 준비해야 할 사항도 정리해 알려 줍니다. 서버 측 검증 로직은 구현 범위에 포함되지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "안드로이드 자동 로그인",
-            "Restore Credentials 구현",
+            "Android 자동 로그인",
             "Credential Manager 연동",
-            "복원 키 생성과 삭제"
+            "복원 키 관리"
           ]
         },
-        "use_when": "안드로이드 앱에서 기기 변경 후 복원 시 사용자가 다시 로그인하지 않도록 Restore Credentials를 구현해야 할 때"
+        "use_when": "Android 앱에서 기기를 바꾼 뒤 복원했을 때 사용자가 다시 로그인하지 않도록 자동 로그인을 넣어야 할 때"
       }
     },
     "android/skills:jetpack-compose/jetpack-compose-performance/SKILL.md": {
@@ -10595,31 +10594,32 @@
     "doorlessai/explainer-video:skills/explainer-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2754792196fa433c81c2fe2254fdc4232cabf6f0",
+      "skill_md_hash": "513e44cd4118996553fb53ffc1e6d0ae5cc26515",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "documents",
         "code_evidence": "node \"$EXPLAINER_ROOT/core/render/readcheck.mjs\" <project-html-or-style> --aspect both",
         "network_evidence": "git clone --depth 1 https://github.com/doorlessai/explainer-video.git \"$HOME/.cache/doorlessai/explainer-video\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "주제나 글, 코드베이스, 내레이션 원고를 넣으면 Three.js와 Canvas로 그린 1080p MP4 설명 영상을 만들어 줍니다. 유튜브 애니메이션 채널풍, 지도, 제품 런칭, 세로형 쇼츠 등 여러 템플릿 가운데 스타일을 고르고, 장면마다 카메라 움직임과 자막, 효과음을 맞춥니다. 완성 전에는 텍스트 잘림과 겹침을 자동으로 검사해 16:9와 9:16 두 화면비에서 확인합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "유튜브 채널 스타일을 참고해 설명 영상을 만드는 스킬입니다. 주제나 원고를 주면 Three.js와 Canvas 코드로 장면을 그리고, 나레이션 음성과 자막을 맞춘 뒤 16:9 또는 9:16 형식의 1080p MP4 파일을 만들어 줍니다. 렌더링 전에 텍스트가 잘리거나 겹치는지 자동으로 점검하는 과정이 들어 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
             "설명 영상 제작",
-            "유튜브 애니메이션",
+            "쇼츠 제작",
             "모션 그래픽",
-            "제품 런칭 영상"
+            "나레이션 자막 생성"
           ]
         },
-        "use_when": "제품 소개나 오픈소스 프로젝트를 유튜브 가로 영상과 쇼츠 세로 영상으로 함께 만들어야 할 때"
+        "use_when": "유튜브 스타일의 설명 영상이나 쇼츠를 코드로 만들어 MP4로 뽑아야 할 때"
       }
     },
     "dp-archive/archive:seed_skills/biopython/SKILL.md": {
@@ -21567,31 +21567,31 @@
     "lishize20040802-rgb/dsh-deep-ptc-mode:skills/deep-group-member/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c63e1487f9069d2e22fd736aee347776e051d3f4",
+      "skill_md_hash": "b29e95f1255bdc7803ccf5fd79805618e0353085",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use the configured MCP tool `deep_group_team` with `{\"op\":\"list\",\"args\":{\"filter\":\"mine\"}}`.",
+        "account_evidence": "The pairing file is a credential. Give its path only to the local helper.",
         "category": "ai-agents",
         "code_evidence": "node \"<plugin>/lib/team/team-cli.mjs\" --pair \"<pairing-file>\" list mine",
         "network_evidence": "Use the configured MCP tool `deep_group_team` with `{\"op\":\"list\",\"args\":{\"filter\":\"mine\"}}`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "사용자가 제공한 페어링 파일로 로컬 Deep Group 팀에 외부 에이전트로 합류해, 팀 보드의 할당 작업을 확인하고 진행 상황과 막힘을 보고합니다. 작업 결과는 Git 전달로 제출하고 배정된 작업의 검토까지 맡습니다. 관련 없는 일반 Git 작업에는 쓰지 않습니다.",
+        "summary_ko": "Deep Group 팀 보드에 외부 에이전트로 합류해, 배정된 작업의 진행 상황과 막힌 부분을 기록하고 팀원과 인계 내용을 주고받을 수 있게 돕습니다. 작업 결과는 Git 전달로 제출하고, 할당된 산출물의 검토 기록도 남기는 흐름을 따릅니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
-            "팀 작업 조율",
-            "진행 상황 보고",
-            "Git 결과물 전달",
-            "작업 검토"
+            "팀 보드 협업",
+            "작업 진행 보고",
+            "Git 산출물 전달",
+            "산출물 검토"
           ]
         },
-        "use_when": "팀 보드에 배정된 작업의 진행 상황을 보고하고 Git 결과물을 전달하거나 검토해야 할 때"
+        "use_when": "사용자가 준 페어링 파일로 Deep Group 팀에 참여해 배정된 작업의 진행 보고와 Git 산출물 전달을 보드에서 처리해야 할 때"
       }
     },
     "liushunqi8-hash/editaplot2026:SKILL.md": {
@@ -30942,36 +30942,6 @@
         "use_when": "그룹별 효과가 있는 회귀 모형을 수식으로 적합하고 예측값과 효과 크기를 실제 단위로 설명해야 할 때"
       }
     },
-    "pythonnotjava/remindai:assets/scripts/archify/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "389283e31f32530630333cd3aae14f9847bee600",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Render: `node renderers/architecture/render-architecture.mjs <input>.json <output>.html`.",
-        "network_evidence": "npm install",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "시스템 구성도, 워크플로, 시퀀스, 데이터 흐름, 상태 전이 다이어그램을 SVG로 그려 하나의 독립 HTML 파일로 만들어 줍니다. 다크와 라이트 테마를 전환할 수 있고, 완성된 그림을 PNG, JPEG, WebP, SVG로 내보낼 수 있습니다. 평이한 설명을 입력하거나 Mermaid 코드를 붙여 넣으면 흐름의 구조를 읽어 archify 스타일로 새로 배치합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "아키텍처 다이어그램",
-            "시퀀스 다이어그램",
-            "Mermaid 변환",
-            "다이어그램 이미지 내보내기"
-          ]
-        },
-        "use_when": "시스템 구성도나 CI/CD 흐름을 발표 자료에 넣을 수 있는 HTML 다이어그램으로 만들어야 할 때"
-      }
-    },
     "q00/ouroboros:skills/brownfield/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32553,7 +32523,7 @@
     "rominirani/antigravity-skills:skills_tutorial/database-schema-validator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ebb1c9bab7954293f6b90423a9a5db3f27bba2eb",
+      "skill_md_hash": "c6c40bfc570813c34e9c5f53579ded931852204c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -32563,7 +32533,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "database",
-        "summary_ko": "SQL 스키마 파일이 내부 안전 및 명명 규칙을 지키는지 검사합니다. DROP TABLE 사용 여부, 테이블 이름의 snake_case 형식, 모든 테이블의 id 기본 키 존재를 확인하고, 위반 사항이 있으면 어떤 항목이 문제인지 알려 주고 고칠 방법을 제안합니다. 검사는 함께 배포된 검증 스크립트가 맡습니다.",
+        "summary_ko": "SQL 스키마 파일을 사내 정책에 맞춰 검사합니다. DROP TABLE 사용 여부, 테이블 이름의 snake_case 규칙, 모든 테이블에 id 기본 키가 있는지를 확인하고 위반 항목을 알려 주며 수정 방향을 제안합니다. 자동 검사가 통과해도 보안이나 마이그레이션 안전성은 보장하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32571,12 +32541,12 @@
             "data"
           ],
           "use_cases": [
-            "SQL 스키마 검증",
+            "SQL 스키마 검사",
             "DB 명명 규칙 점검",
             "DROP TABLE 방지"
           ]
         },
-        "use_when": "팀의 DB 표준에 맞는지 SQL 스키마 파일을 배포 전에 확인해야 할 때"
+        "use_when": "DB 스키마 SQL 파일을 배포 전에 사내 명명 규칙과 안전 정책에 맞는지 빠르게 점검해야 할 때"
       }
     },
     "ronyfadel/lochness:skills/lochness/SKILL.md": {
@@ -34039,62 +34009,32 @@
         "use_when": "SEO 에이전트의 무료 진단 제안으로 처음 방문한 잠재 고객을 상담 신청까지 이끌 랜딩 페이지가 필요할 때"
       }
     },
-    "serejaris/personal-corp-os:skills/claude-sessions-sync/SKILL.md": {
+    "serejaris/personal-corp-os:skills/harness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f9757cabb0e78569e3eb619dadfbc0bf99acde16",
+      "skill_md_hash": "a6a5bdab6c1155908a44971fa74be55420bcafd6",
       "summary": {
         "accesses_network": false,
-        "account_evidence": "스킬을 실행하는 에이전트의 구독 외에 별도 외부 계정이나 API 키는 필요하지 않습니다. 사용자가 두 Anthropic 계정을 이미 사용 중이라는 전제만 있습니다.",
-        "category": "ai-agents",
-        "code_evidence": "pgrep -f \"/Applications/Claude.app/Contents/MacOS\"",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "macOS Claude 데스크톱 앱에서 계정을 바꿀 때 사라져 보이는 Claude Code 세션 기록을 두 계정 사이에서 맞춰 줍니다. 앱을 완전히 닫은 뒤 양쪽 세션 기록을 최신 기준으로 동기화하고, 보관 목록과 삭제 표시도 함께 합칩니다. 대화 기록 파일은 건드리지 않으며, 예약 작업과 백로그는 계정별로 따로 둡니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "Claude 세션 동기화",
-            "계정 전환",
-            "세션 목록 복구"
-          ]
-        },
-        "use_when": "계정 사용량 한도에 걸려 다른 Anthropic 계정으로 바꾸었더니 이전 Claude Code 세션이 목록에서 사라졌을 때"
-      }
-    },
-    "serejaris/personal-corp-os:skills/corp-new/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "96e5629d0c1938d014bb588618ecb22018a0f03a",
-      "summary": {
-        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "git -C \"$D\" init -b main",
-        "network_evidence": "git clone https://github.com/serejaris/agent-starter.git \"$HQ\"",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "지금 작업하는 영역에 새 전문 부서 폴더를 만들어 주는 스킬입니다. 부서용 규칙 파일, 스킬 폴더, 작업 폴더를 준비하고 본부의 규칙과 서로 연결합니다. 본부가 없으면 먼저 설치하고, 기본 틀 대신 준비된 부서 템플릿을 고를 수도 있습니다. 규칙의 빈칸은 사람이 채우도록 남겨 둡니다.",
+        "summary_ko": "세션 시작 시 한 줄 헤더로 에이전트의 작업 방식을 정합니다. 직접 실행할지, 작업을 나눠 하위 에이전트에게 맡기고 결과를 취합할지, 결과를 독립적으로 검토할지 고를 수 있고, 하위 에이전트의 모델과 추론 강도, 동시에 돌릴 최대 개수도 함께 설정합니다. 설정은 새 헤더를 입력하거나 세션이 끝날 때까지 유지됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "general",
             "developer"
           ],
           "use_cases": [
-            "부서 폴더 생성",
-            "본부 연결",
-            "에이전트 작업 구조 설정"
+            "에이전트 작업 모드 설정",
+            "서브에이전트 위임",
+            "완료 결과 검증"
           ]
         },
-        "use_when": "새 업무 영역을 본부 아래 독립된 부서로 나누고 싶을 때"
+        "use_when": "여러 파일에 걸친 작업을 나눠 맡기고 완료 결과를 검증받고 싶을 때"
       }
     },
     "serenakeyitan/citation-check-skill:SKILL.md": {
@@ -41772,7 +41712,7 @@
     "xberg-io/xberg:skills/xberg-picking-a-format/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "939ce444db65366ba78f9461e0457b1a90042a96",
+      "skill_md_hash": "c162344d14c29d1558526440b0a28f9b770d9a3f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -41781,8 +41721,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "office",
-        "summary_ko": "PDF, 워드, 엑셀 같은 문서에서 뽑은 내용을 LLM 입력, RAG 색인, 사람 검토, 웹 표시 등 용도에 맞는 출력 형식으로 고르는 방법을 안내합니다. 소비자별로 --format과 --content-format을 짝지어 주고, 기본값으로 마크다운을 권하며, 토큰 절감 단계도 함께 설명합니다.",
+        "subcategory": "pdf",
+        "summary_ko": "추출한 문서를 LLM 프롬프트, 벡터 저장소 색인, 사람이 읽는 보관본, 웹 표시 등 어디에 쓸지에 따라 출력 형식을 고르는 방법을 정리합니다. 용도별로 어떤 출력 형식과 내용 형식을 조합할지 판단 기준을 제시하고, 기본으로는 마크다운을 추천합니다. 토큰 제한이 있는 파이프라인에서는 공백과 반복 머리글을 줄이는 옵션을 함께 쓰는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41790,12 +41730,13 @@
             "data"
           ],
           "use_cases": [
-            "문서 추출 형식 선택",
+            "문서 텍스트 추출",
             "RAG 색인 준비",
-            "LLM 입력 최적화"
+            "LLM 입력 준비",
+            "출력 형식 선택"
           ]
         },
-        "use_when": "추출한 문서 내용을 LLM 프롬프트나 RAG 색인에 넣기 전에 어떤 출력 형식으로 만들지 정해야 할 때"
+        "use_when": "추출한 문서를 LLM 입력, 벡터 색인, 웹 표시 등 어디에 쓸지 정해 출력 형식을 골라야 할 때"
       }
     },
     "xbtlin/ai-berkshire:codex-skills/deep-company-series/SKILL.md": {
@@ -42357,17 +42298,17 @@
     "yonatangross/orchestkit:src/skills/browser-tools/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "403eac0b02edf186884f487229320ad988270bda",
+      "skill_md_hash": "e93995a72ff2e47053fdc0767b0ab88a12e28d0e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Use **Portless** (`npm i -g portless`) for stable local dev URLs instead of guessing ports. When Portless is running, navigate to `myapp.localhost` instead of `localhost:3000`. Nothing in OrchestKit b",
-        "network_evidence": "allowedDomains",
+        "code_evidence": "agent-browser open \"https://myapp.localhost\"",
+        "network_evidence": "agent-browser open \"https://myapp.localhost\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "agent-browser 브라우저 자동화를 쓸 때 지켜야 할 안전 규칙을 정리한 래퍼 스킬입니다. 스크래핑 윤리, 인증 정보 취급, 요청 간격 조절, 로컬 개발 URL 사용 원칙을 안내하며, 명령 사용법은 상위 agent-browser 스킬을 따르도록 합니다. 자동화 작업 중 자격 증명 하드코딩, 과도한 요청, 인증 파일 커밋 같은 실수를 줄이는 데 쓰입니다.",
+        "summary_ko": "agent-browser 명령으로 웹 페이지를 자동 조작할 때 지켜야 할 안전 수칙을 정리한 래퍼 스킬입니다. 스크래핑 윤리, 인증 정보 취급, 요청 간격 조절, 로컬 개발 URL 사용법을 안내하며, 명령어 사용법은 상위 agent-browser 스킬을 참조하도록 안내합니다. 자격 증명을 코드에 넣지 않고, 캡처한 HAR 파일을 저장소에 커밋하지 않도록 점검 기준을 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42376,11 +42317,12 @@
           ],
           "use_cases": [
             "브라우저 자동화",
-            "웹 스크래핑 안전 점검",
-            "인증 상태 관리"
+            "웹 스크래핑 안전 수칙",
+            "로그인 세션 관리",
+            "로컬 개발 URL 접근"
           ]
         },
-        "use_when": "웹 페이지를 브라우저로 자동 수집하거나 로그인이 필요한 사이트를 조작하면서 안전 기준을 확인해야 할 때"
+        "use_when": "웹 페이지를 브라우저로 자동 조작하거나 크롤링하면서 로그인 정보와 요청 빈도를 안전하게 관리해야 할 때"
       }
     },
     "youmind-openlab/skills:skills/youmind-blog-cover/SKILL.md": {

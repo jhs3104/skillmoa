@@ -3177,17 +3177,17 @@
     "atelier-fashion/adlc-toolkit:architect/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c168468af50836eafe32f47ea6146d08c558d022",
+      "skill_md_hash": "5d5beb818894615b9524d1a188ffcc25c46a3ead",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "echo '--- Task template'",
+        "code_evidence": "Run this block first, with your shell tool, and read its output before you continue.",
         "network_evidence": "### Step 5: Publish the File Footprint to the Draft PR(s) (REQ-483 BR-4 / REQ-484)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "요구사항 문서를 읽고 기존 코드베이스를 탐색해 구현 설계를 정리한 뒤, 구현 가능한 작은 작업 단위(TASK 파일)로 나눠 줍니다. 각 작업에는 수정할 파일, 완료 기준, 의존 관계가 담기며, 요구사항의 규칙과 기준이 어느 작업에서 검증되는지도 함께 표시됩니다. 설계 결과를 확인한 뒤 검토 단계로 넘길 수 있도록 요구사항 상태를 승인 상태로 바꿉니다.",
+        "summary_ko": "요구사항 하나를 받아 기존 코드베이스를 탐색한 뒤 아키텍처 설계 문서와 구현 가능한 작업 목록을 만들어 줍니다. 작업마다 대상 파일, 수용 기준, 의존 관계가 정리되고, 요구사항의 비즈니스 규칙과 수용 기준이 어떤 작업에서 검증되는지도 함께 표시됩니다. 마지막으로 작업 간 의존 그래프와 구현 계획을 보여 주어 검토 후 구현을 시작할 수 있게 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3197,10 +3197,10 @@
           "use_cases": [
             "아키텍처 설계",
             "작업 분해",
-            "요구사항 추적"
+            "구현 계획 수립"
           ]
         },
-        "use_when": "승인된 요구사항을 실제 구현 전에 아키텍처 설계와 작업 목록으로 나눠야 할 때"
+        "use_when": "승인된 요구사항을 실제 구현 가능한 작업 단위로 나누고 설계를 먼저 정리해야 할 때"
       }
     },
     "athola/skrills:assets/demo-skills/api-designer/SKILL.md": {
@@ -7762,6 +7762,35 @@
         "use_when": "디버깅 중인 프로그램의 현재 메모리와 레지스터 상태를 보관해 나중에 오프라인으로 분석해야 할 때"
       }
     },
+    "darkroomengineering/engine:skills/1password/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bb9b4ecbc1d6daa4eb1c88fac23d5ae28912c142",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Use a service account token scoped to the vaults the job needs, exported as `OP_SERVICE_ACCOUNT_TOKEN` in the CI secret store.",
+        "category": "other",
+        "code_evidence": "bun ~/.claude/skills/1password/scripts/vercel-sync.ts --env-file .env.op --environment production",
+        "network_evidence": "It is a dry run by default and lists only the KEY names it would push. Show the user that list, then rerun with `--apply`.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "business-ops",
+        "summary_ko": "1Password에 저장된 API 키와 환경 변수를 값을 직접 보지 않고 프로세스에 연결해 주는 스킬입니다. .env.op에는 참조만 남기고 op run이나 op inject로 필요한 실행에 값을 넘기며, Darkroom의 금고와 항목 명명 규칙을 따릅니다. 기존 항목을 새 규칙으로 옮기고 1Password의 환경 변수를 Vercel 프로젝트에 한 방향으로 동기화하는 스크립트도 포함합니다. 동기화는 먼저 키 이름 목록만 보여 주고 확인 후에 적용합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "환경 변수 관리",
+            "API 키 관리",
+            "1Password 연동",
+            "Vercel 환경 변수 동기화"
+          ]
+        },
+        "use_when": "1Password에 있는 API 키를 로컬 실행이나 Vercel 배포 환경에 안전하게 연결해야 할 때"
+      }
+    },
     "dashhuang/openclaw-chat-history-import:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -7823,17 +7852,17 @@
     "databricks/databricks-agent-skills:experimental/databricks-lakeflow-extract/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aec79f8c269ed28bae4613e3399f817aa3165f33",
+      "skill_md_hash": "a47a8653c7a466efd411dc0900dc473f37393aeb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Requires a current Databricks CLI plus suitable compute and access.",
         "category": "data",
-        "code_evidence": "Run the bundled evaluation notebook",
-        "network_evidence": "Deploy the workflow",
-        "requires_external_account": false,
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "network_evidence": "Validate the bundle and deploy the authorized development target.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "Databricks 워크스페이스의 Unity Catalog 볼륨 파일이나 Delta 테이블에 있는 문서를 AI Function 태스크로 처리하는 워크플로 폴더를 만들고 배포하도록 돕습니다. 설계 시 입력과 출력 행의 의미, 필드 타입과 설명을 정리하고, 실행 결과와 함께 제공되는 평가 노트북으로 정답 데이터 기준 추출 품질을 따로 측정할 수 있습니다. 데이터 수집과 커넥터 설정은 다루지 않습니다.",
+        "summary_ko": "Unity Catalog 볼륨의 문서 파일이나 Delta 테이블의 내용을 읽어 문서를 처리하는 Lakeflow Job 워크플로 폴더를 만들고 배포하도록 돕습니다. 샘플을 확인해 추출 필드와 출력 형식을 함께 설계하며, 준비된 정답 데이터로 추출 품질을 평가하는 노트북도 포함합니다. 원천 데이터 수집과 커넥터 설정은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -7842,11 +7871,12 @@
           ],
           "use_cases": [
             "문서 데이터 추출",
-            "Lakeflow 워크플로 배포",
-            "추출 품질 평가"
+            "Lakeflow Job 배포",
+            "추출 품질 평가",
+            "Unity Catalog 볼륨 처리"
           ]
         },
-        "use_when": "볼륨에 쌓인 PDF나 스캔 문서에서 필요한 값을 뽑아 Delta 테이블로 정리하고 정답 데이터로 정확도를 확인해야 할 때"
+        "use_when": "볼륨에 쌓인 PDF나 스캔 문서에서 필요한 값을 뽑아 Delta 테이블로 정리하는 배치 작업을 Databricks에 구성해야 할 때"
       }
     },
     "databricks/databricks-agent-skills:skills/databricks-ai-functions/SKILL.md": {
@@ -15258,33 +15288,32 @@
     "innei/artideck:skills/artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d922055cfda7a5372bba07a5f49e160854e5e3e7",
+      "skill_md_hash": "0557585320dd97d938320dbd3b3b121ca0e9f748",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Signing in prints a code and an address: give both to your human partner, who",
         "category": "productivity",
         "code_evidence": "node app/adeck.cjs start --background --project-dir /path/to/project --artifact document/retry-policy",
-        "network_evidence": "For a pasted Cloud link, use `get <link>`; `--detail` reads it whole. It reads the",
+        "network_evidence": "Publish only when requested. First publication for others: `publish --artifact",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Artideck은 설계 문서, 기획서와 리뷰, 슬라이드, 화이트보드, UI 시안, 인터랙티브 HTML 페이지, 데이터 리포트와 대시보드, 검증 보고서, 영상 콘티처럼 눈으로 보고 함께 검토할 결과물을 만들어 페이지로 보여 줍니다. 페이지에서 고른 선택이나 남긴 댓글을 에이전트가 반영해 내용을 고치고 답변을 달며, 같은 주제라면 같은 페이지를 이어서 다듬습니다.",
+        "summary_ko": "Artideck 앱에서 설계 문서, 슬라이드, 화이트보드, UI 목업, HTML 페이지, 데이터 리포트 같은 결과물을 페이지로 만들어 사람이 작업 도중에 열어 보고 검토하게 합니다. 사람이 남긴 댓글과 선택을 읽어 내용을 고치고, 각 스레드에 반영 내용을 답한 뒤 닫습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer",
-            "product"
+            "product",
+            "designer"
           ],
           "use_cases": [
-            "설계 문서 작성",
-            "기획 리뷰",
-            "UI 시안 검토",
-            "데이터 리포트",
-            "슬라이드 제작"
+            "설계 문서 검토",
+            "UI 목업 검토",
+            "프레젠테이션 초안",
+            "데이터 리포트"
           ]
         },
-        "use_when": "팀과 함께 볼 기획서나 UI 시안을 만들어 페이지에서 보고 댓글로 고쳐야 할 때"
+        "use_when": "기획안이나 기술 설계를 문서로 정리해 사람과 함께 읽고 댓글로 검토해야 할 때"
       }
     },
     "innei/skill:skills/automation/profiling-electron-startup/SKILL.md": {
@@ -17255,29 +17284,29 @@
     "jup-ag/agent-skills:.plugins/integrate-jupiter/claude/skills/jupiter-swap-migration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e64b1ba179a39bd5f5c197f7950dc52a449bda09",
+      "skill_md_hash": "eeb6e93b70c854450be0358d8b0f6799701a48ef",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
+        "accesses_network": true,
+        "account_evidence": "**Auth**: `x-api-key` from [developers.jup.ag](https://developers.jup.ag/) (unchanged)",
         "category": "development",
-        "code_evidence": "Each path has a dedicated example with before/after code, parameter mappings, and response changes:",
-        "network_evidence": "- [Migration: Ultra → /order](https://developers.jup.ag/docs/swap/migration/ultra-to-order.md)",
-        "requires_external_account": false,
+        "code_evidence": "Migrating code that calls `api.jup.ag/swap/v1/quote`, `api.jup.ag/swap/v1/swap-instructions`, or `ultra-api.jup.ag`.",
+        "network_evidence": "Target Base URL**: `https://api.jup.ag/swap/v2`",
+        "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "Jupiter의 Metis(v1)나 Ultra로 만든 스왑 연동을 Swap API v2로 옮기는 방법을 정리합니다. 기존 코드에서 바꿔야 할 주소와 파라미터, 응답 필드를 점검 목록으로 짚어 주고, 경로별 전환 예시 문서를 연결합니다. 새로 연동을 만드는 경우에는 다른 스킬을 쓰라고 안내합니다.",
+        "summary_ko": "Jupiter의 Metis(v1)나 Ultra 기반 스왑 연동을 Swap API v2로 옮길 때 따라야 할 절차를 안내합니다. 기존 방식에 따라 Ultra는 /order 주소 변경, Metis는 /build 또는 /order 중 하나로 전환하는 경로를 고르고, 파라미터 이름, 응답 필드, 주소 조회 테이블 처리 등 바뀐 부분을 체크리스트로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Jupiter 스왑 API 마이그레이션",
-            "v1 엔드포인트 교체",
-            "API 파라미터 매핑"
+            "Jupiter 스왑 마이그레이션",
+            "API 엔드포인트 변경",
+            "스왑 연동 업그레이드"
           ]
         },
-        "use_when": "기존 Jupiter 스왑 코드가 v1 엔드포인트나 Ultra 도메인을 쓰고 있어 v2로 옮겨야 할 때"
+        "use_when": "기존 Jupiter 스왑 코드가 swap/v1이나 ultra-api.jup.ag를 호출하고 있어 v2 엔드포인트로 옮겨야 할 때"
       }
     },
     "justxor/claude-code-pro-course:starter-kit/.claude/skills/pr-description/SKILL.md": {
@@ -18423,32 +18452,32 @@
     "kineticvideo/kinetic-skill:skills/kinetic-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "31139e4e3415334dc78def1ae612eaa3c1d4c994",
+      "skill_md_hash": "f7035a4af01bed17817b4faac95a063dc93d89e9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Never ask for the ElevenLabs key in chat: tell the user",
+        "account_evidence": "\"ELEVENLABS_API_KEY=...\" in ~/.kinetic/.env themselves (or use the free fake voice)",
         "category": "ai-agents",
         "code_evidence": "kinetic <command> …     (help lists them)",
         "network_evidence": "Each section's motion design is",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Kinetic 스튜디오 도구로 내레이션이 들어간 모션 그래픽 영상을 만듭니다. 리서치와 대본, 음성, 스토리보드를 거쳐 구간별로 움직이는 화면을 디자인하고, 구간 사이를 자연스럽게 이어 최종 MP4로 내보냅니다. 유튜브용 가로 장편과 세로 짧은 영상 중 고를 수 있으며, 대본과 구간마다 사용자 검토를 받으며 진행합니다.",
+        "summary_ko": "Kinetic 스튜디오 도구로 나레이션이 들어간 모션그래픽 영상을 만듭니다. 주제를 조사해 대본을 쓰고, 음성을 입히고, 절마다 스토리보드와 모션 디자인을 거쳐 최종 MP4로 내보내는 과정을 안내합니다. 유튜브용 가로 장편과 세로형 짧은 영상을 모두 지원하며, 대본과 스타일은 사용자 검토를 거쳐 확정합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
             "marketer",
-            "writer"
+            "writer",
+            "designer"
           ],
           "use_cases": [
-            "모션 그래픽 영상 제작",
-            "내레이션 영상 대본 작성",
-            "유튜브 영상 제작",
-            "숏폼 영상 제작"
+            "모션그래픽 영상 제작",
+            "나레이션 대본 작성",
+            "유튜브 영상 편집",
+            "세로형 숏폼 제작"
           ]
         },
-        "use_when": "유튜브에 올릴 설명형 영상이나 세로 숏폼을 대본부터 내레이션이 얹힌 모션 그래픽 영상으로 만들고 싶을 때"
+        "use_when": "유튜브에 올릴 설명형 모션그래픽 영상을 대본부터 최종 파일까지 만들어야 할 때"
       }
     },
     "klotzkette/claude-fuer-deutsches-recht:agb-recht-pruefer/skills/abtretung-adversarial-test/SKILL.md": {
@@ -29141,30 +29170,31 @@
     "qwencloud/qwencloud-ai:skills/audio/qwencloud-audio-tts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "baa0818af96a1dd9625f8740b87b01fcc79bd910",
+      "skill_md_hash": "c326cf49a7ed288c27a5f894acb8cce59e9463dd",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Check QWENCLOUD_API_KEY, QWEN_API_KEY, then DASHSCOPE_API_KEY using a **non-plaintext** check only",
+        "account_evidence": "If not set: run the **qwencloud-ops-auth** skill if available; otherwise guide the user to obtain a key from [QwenCloud Console](https://home.qwencloud.com/api-keys)",
         "category": "audio",
         "code_evidence": "python3 <this-skill-dir>/scripts/tts.py \\",
-        "network_evidence": "audio_url: valid 24h — download promptly.",
+        "network_evidence": "Requires Python 3.9+; curl is PAYG-only.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "speech",
-        "summary_ko": "입력한 텍스트를 Qwen TTS 모델로 자연스러운 음성 파일로 만들어 줍니다. 음성과 말투, 속도 같은 옵션을 요청에 담아 보내면 결과 오디오 파일을 지정한 폴더에 저장합니다. 여러 파일을 만들 때는 파일 이름에 번호를 붙여 덮어쓰기를 막습니다. 모델을 직접 지정하지 않으면 카탈로그에 정해진 기본 모델과 음성이 쓰입니다.",
+        "summary_ko": "입력한 텍스트를 Qwen TTS 모델로 읽어 음성 파일로 만들어 줍니다. 내레이션, 안내 음성, 영상용 보이스오버처럼 텍스트를 소리로 바꿔야 할 때 쓰며, 목소리와 말투, 말하기 속도와 음높이를 요청에 맞춰 조정할 수 있습니다. 결과는 지정한 출력 폴더에 오디오 파일로 저장됩니다. 모델과 목소리는 사용자가 지정하지 않으면 모델 목록의 기본값을 씁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
+            "designer",
+            "marketer",
             "general"
           ],
           "use_cases": [
             "텍스트 음성 변환",
-            "나레이션 제작",
-            "음성 안내 파일 생성"
+            "내레이션 제작",
+            "보이스오버 생성"
           ]
         },
-        "use_when": "완성된 대본을 나레이션 음성 파일로 만들어야 할 때"
+        "use_when": "완성된 대본을 내레이션 음성 파일로 만들어 영상에 넣어야 할 때"
       }
     },
     "qzhang2111/research-pilot:skills/gap-driven-search/SKILL.md": {
@@ -32108,34 +32138,6 @@
         "use_when": "ServiceNow에서 상담원용 Agent Workspace 화면과 우측 패널, 유사 인시던트 추천을 설정해야 할 때"
       }
     },
-    "serejaris/personal-corp-os:skills/cc-analytics/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "0c6b21acb00e64436ab9633351e9119527c51370",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "data",
-        "code_evidence": "Run this Python script to generate the report:",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "visualization",
-        "summary_ko": "Claude Code 사용 기록에서 최근 7일간의 프롬프트 수, 작업 세션 수, 프로젝트별 커밋 수를 집계해 터미널 스타일의 HTML 보고서로 만들어 줍니다. 프로젝트별 표와 막대 차트로 어떤 프로젝트에 작업을 많이 했는지 한눈에 보여 주며, 각 프로젝트의 원격 저장소 주소도 함께 정리합니다. 집계 기간은 기본값인 7일을 기준으로 합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Claude Code 사용량 분석",
-            "주간 작업 보고서",
-            "프로젝트 활동 요약"
-          ]
-        },
-        "use_when": "지난 한 주 동안 Claude Code로 어떤 프로젝트를 얼마나 진행했는지 보고서 형태로 정리하고 싶을 때"
-      }
-    },
     "sergebulaev/instagram-skills:.codex-marketplace/instagram-skills/skills/ig-hook-extractor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35031,17 +35033,17 @@
     "tencentcloudbase/skills:skills/auth-web-cloudbase/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4906c0755b6dd98f15a82c3e269808d70b69dfc8",
+      "skill_md_hash": "4949977f40663faa2c4c59affaa70e3bc2ebb0f3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "accessKey: 'publishable key', // required, get from auth-tool-cloudbase",
+        "account_evidence": "Publishable key readiness (do not skip): call `queryAppAuth(action=\"getPublishableKey\")`.",
         "category": "development",
-        "code_evidence": "npm install @cloudbase/js-sdk",
-        "network_evidence": "const app = cloudbase.init({",
+        "code_evidence": "import cloudbase from '@cloudbase/js-sdk'",
+        "network_evidence": "- **Writing `auth.signInWithPassword(...)` or `auth.signUp(...)` code without first confirming the provider is enabled via MCP.** Before writing any sign-in or sign-up code in the browser, call `query",
         "requires_external_account": true,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "CloudBase 웹 프로젝트에 로그인, 회원가입, 세션 확인을 붙일 때 쓰는 가이드입니다. 비밀번호 로그인, 이메일 인증코드 로그인과 가입, 비밀번호 재설정, 로그인 상태에 따른 화면 보호를 한 흐름으로 구성해 줍니다. 로그인 방식 활성화는 auth-tool-cloudbase 스킬에서 먼저 확인하도록 안내합니다. 웹 프론트엔드 전용이며 미니 프로그램, 네이티브 앱, 서버 측 인증은 다루지 않습니다.",
+        "summary_ko": "CloudBase 기반 웹 프로젝트에 로그인, 회원가입, 세션 확인, 로그아웃을 붙일 때 쓰는 가이드입니다. 비밀번호, 이메일·문자 인증 코드, 비밀번호 재설정 흐름과 로그인 상태에 따른 화면 보호 방법을 코드 예시와 함께 정리합니다. 인증 제공자 설정은 auth-tool-cloudbase 스킬에서 먼저 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35049,18 +35051,17 @@
           ],
           "use_cases": [
             "웹 로그인 구현",
-            "회원가입 구현",
-            "세션 보호 라우트",
-            "비밀번호 재설정"
+            "회원가입과 인증 코드 검증",
+            "세션 기반 화면 보호"
           ]
         },
-        "use_when": "React나 Vite로 만든 웹 앱에 아이디·비밀번호 로그인과 이메일 인증 회원가입을 붙여야 할 때"
+        "use_when": "CloudBase로 만든 웹 앱에 이메일이나 아이디 로그인과 회원가입 화면을 붙여야 할 때"
       }
     },
     "tencentcloudbase/skills:skills/auth-wechat-miniprogram/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ac3debeb28b4920970f59498e284f384661c2f73",
+      "skill_md_hash": "419521be68197ea4878266a7c0d26510fedf791f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -35070,19 +35071,20 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "사용자가 WeChat 미니 프로그램에서 CloudBase 클라우드 함수를 호출할 때 OPENID, APPID, UNIONID 같은 사용자 식별 정보가 자동으로 전달되는 방식을 설명합니다. 웹 로그인 화면이나 토큰 교환 없이 클라우드 함수에서 호출한 사용자를 어떻게 식별하는지 이해하고 구현할 수 있도록 안내합니다. 확장 가이드에 시나리오별 예시가 정리되어 있습니다.",
+        "summary_ko": "CloudBase로 만든 위챗 미니프로그램에서 사용자를 식별하는 방법을 정리한 스킬입니다. 미니프로그램이 클라우드 함수를 호출하면 사용자의 OPENID와 APPID, 조건에 따라 UNIONID가 자동으로 전달되므로, 별도 로그인 화면이나 토큰 교환 없이 이 값을 바로 활용하는 코드 작성을 돕습니다. 웹 로그인이나 인증 서비스 설정은 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "미니 프로그램 사용자 식별",
+            "미니프로그램 사용자 식별",
             "OPENID 활용",
-            "클라우드 함수 인증"
+            "클라우드 함수 인증",
+            "UNIONID 연동"
           ]
         },
-        "use_when": "미니 프로그램에서 클라우드 함수가 호출한 사용자를 OPENID로 구분해 데이터를 저장해야 할 때"
+        "use_when": "미니프로그램 클라우드 함수에서 호출한 사용자를 OPENID로 구분해 데이터를 저장해야 할 때"
       }
     },
     "terminalskills/skills:skills/3dsmax-scripting/SKILL.md": {
@@ -36608,17 +36610,17 @@
     "uizze/uizze:plugins/claude-directory/skills/anti-ui-slop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "79de6caf7401c25e5167b936aab4420be3b481e3",
+      "skill_md_hash": "e045adf0a941181d638406bf7eba0901555f88d8",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Optional access to the paid Uizze MCP for focused references and hosted materials.",
-        "category": "development",
-        "code_evidence": "Run `node <skill>/scripts/count-finish.mjs --radius <scale> <changed files>` when Node is available and feed its output to the critique",
-        "network_evidence": "optional access to the paid Uizze MCP for focused references and hosted materials.",
+        "category": "design",
+        "code_evidence": "Count them in the changed files and give the counts to the critique; a failed count is a fix, not a judgment call.",
+        "network_evidence": "fetch one real screen of this kind and keep it as the comparison target for step 5.",
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "웹 페이지나 iOS 화면을 만들거나 고칠 때 AI 코딩 에이전트가 범용적인 UI를 내놓지 않도록 돕는 가이드입니다. 제품의 대상 사용자와 핵심 작업을 먼저 정리하고, 기본 화면에서 제품의 고유한 아이디어가 드러나도록 구성합니다. 로딩, 빈 상태, 오류 상태를 갖춘 뒤 색상, 모서리, 이모지 등을 점검하고, 렌더링한 결과를 별도 문맥에서 비평하여 가장 큰 문제 하나씩 고치는 순서로 진행합니다. 필요하면 유사 화면을 참고 자료로 찾아 비교 기준을 세웁니다.",
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "웹 페이지나 iOS 화면을 만들거나 고칠 때, 제품 고유의 화면 설계 기준을 먼저 세우고 실제 화면 사례를 참고해 평범한 템플릿 느낌을 줄이도록 돕습니다. 로딩, 빈 상태, 오류 상태를 빠짐없이 다루고, 데스크톱과 모바일 크기에서 렌더링한 결과를 별도 맥락의 검토로 확인해 가장 큰 차이 한 가지씩 고치는 절차를 따릅니다. 결과물은 변경 내용, 실제로 확인한 항목, 남은 한계를 담은 간결한 보고로 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -36626,13 +36628,13 @@
             "developer"
           ],
           "use_cases": [
-            "웹 UI 설계",
-            "iOS 화면 설계",
-            "UI 최종 점검",
-            "화면 비평"
+            "UI 설계",
+            "화면 재설계",
+            "UI 검수",
+            "상태 화면 점검"
           ]
         },
-        "use_when": "새 웹 페이지나 iOS 화면을 디자인하거나 기존 화면을 재설계한 뒤 출시 전에 범용적인 UI인지 점검해야 할 때"
+        "use_when": "기존 제품 화면을 새로 설계하거나 재설계하면서 AI가 만든 일반적인 UI 느낌을 벗어나고 싶을 때"
       }
     },
     "umairalipathan1980/claude-skill-for-multimodal-report-generation:documenting-meetings/SKILL.md": {
@@ -40271,31 +40273,31 @@
     "zal4dw/career-helper:career-helper/skills/application-optimiser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3e6425469b5142d54222695e3f4c3cff30f0072c",
+      "skill_md_hash": "d8b9c9510d63c95a5664d05868e1bc99406882eb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "**Scripts:** `generate_cv_pdf.py` and `verify_cv_pdf.py`, held in @references/cv-pdf-scripts.md",
+        "category": "documents",
+        "code_evidence": "Renders the markdown to a deliberately plain, single-column, ATS-safe PDF",
         "network_evidence": "Uses parallel WebSearch, WebFetch, and Task sub-agents for the research.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "채용 공고에 맞춰 이력서를 ATS가 잘 읽도록 고치고, 지원할 회사와 직무를 조사한 뒤 지원 전략과 커버레터, 지원용 이력서 PDF까지 한 흐름으로 정리해 줍니다. 문장마다 실제 경력 정보에 근거하는지 확인하며, PDF는 글자가 제대로 읽히는지와 레이아웃을 함께 점검합니다.",
+        "subcategory": "pdf",
+        "summary_ko": "특정 직무에 지원할 때 이력서를 채용 시스템(ATS)에 맞게 다듬고, 회사와 직무를 조사하고, 지원 전략과 일정을 짜고, 자기소개서나 역량 기술서를 쓰도록 돕습니다. 이력서는 단일 단 구성의 평이한 PDF로 만들고, 텍스트가 제대로 읽히는지와 페이지 배치를 확인한 뒤 제출용 파일로 내보냅니다. 모든 내용은 확인된 정보에서 가져오며, 결과물은 지원 폴더에 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "이력서 ATS 최적화",
-            "커버레터 작성",
-            "기업 및 직무 조사",
-            "지원 전략 수립",
-            "이력서 PDF 제작"
+            "이력서 최적화",
+            "ATS 대응",
+            "자기소개서 작성",
+            "회사 조사",
+            "제출용 PDF 제작"
           ]
         },
-        "use_when": "특정 직무에 지원하면서 이력서를 채용 공고에 맞게 고치고 제출용 PDF까지 만들어야 할 때"
+        "use_when": "특정 채용 공고에 지원하면서 이력서를 ATS 통과용으로 고치고 제출용 PDF를 만들어야 할 때"
       }
     },
     "zane456/pcb-agent-teams:.claude/skills/setup/SKILL.md": {
