@@ -9039,17 +9039,17 @@
     "cloudflare/skills:skills/artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3f9e59062f9740f08a31c33cb39eb541ac664255",
+      "skill_md_hash": "7a2cb33246a50c9a760b208fa6aabf1b605e10a8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Mint a short-lived token when you need to push. `create()` and `import()` return an initial token",
-        "category": "devops",
+        "account_evidence": "Run `npx wrangler types` after adding the Artifacts binding",
+        "category": "development",
         "code_evidence": "Run `npx wrangler types` after adding the Artifacts binding, then read the `Artifacts`, `ArtifactsRepo`, and `ArtifactsError` declarations",
         "network_evidence": "For the full page list, read [Artifacts llms.txt](https://developers.cloudflare.com/artifacts/llms.txt).",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "Cloudflare Artifacts를 써서 Git 호환 버전 관리 저장소를 만들고 관리하는 Worker 코드를 작성, 디버깅, 검토하도록 돕습니다. 저장소 생성과 포크, 가져오기, 저장소 범위 토큰 발급, Worker에서 커밋 푸시까지 공식 문서를 먼저 확인하는 순서로 진행합니다. 바인딩 타입 파일로 메서드와 오류 코드를 확인하고, 새 환경에서도 동작하도록 테스트하는 방법을 안내합니다.",
+        "subcategory": "backend",
+        "summary_ko": "Cloudflare Artifacts로 Git 호환 버전 관리 저장소를 만들고 관리하는 Workers 코드를 작성, 디버깅, 검토할 때 쓰는 가이드입니다. env.ARTIFACTS 바인딩으로 저장소를 생성, 포크, 가져오기하고, 저장소 범위 토큰을 발급해 Worker에서 커밋을 푸시하는 흐름을 다룹니다. 바인딩 타입과 최신 문서를 먼저 확인하도록 안내하며, 저장소 존재 여부 처리, 토큰 수명, 오류 코드 처리, 동시 푸시 충돌 같은 실제 문제를 점검하는 순서를 제시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9057,12 +9057,12 @@
           ],
           "use_cases": [
             "Cloudflare Artifacts 연동",
-            "Git 저장소 관리",
+            "Git 저장소 자동 생성",
             "Worker 커밋 푸시",
-            "저장소 토큰 발급"
+            "저장소 토큰 관리"
           ]
         },
-        "use_when": "Worker에서 Git 호환 저장소를 만들고 커밋을 푸시하는 기능을 구현하거나 고쳐야 할 때"
+        "use_when": "Worker에서 Artifacts 저장소를 자동으로 만들고 커밋을 푸시하는 기능을 구현하거나 문제를 고쳐야 할 때"
       }
     },
     "cloudflare/skills:skills/frameworks-on-cloudflare/SKILL.md": {
@@ -16513,17 +16513,17 @@
     "google/elephant-goldfish-model:skills/egm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1212ecaa9bbcc80018527d2311e515671e0bf070",
+      "skill_md_hash": "292bbd16610fcdc59a04adef70c9620893d7e371",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Use `/egm` as the primary entry point.",
+        "category": "ai-agents",
+        "code_evidence": "Select\none existing workflow, read its installed `SKILL.md`, and follow it.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "project-management",
-        "summary_ko": "EGM 워크플로를 시작하거나 이어서 진행하도록 돕는 진입 스킬입니다. 사용자의 작업과 현재 상태를 보고 작은 코드 변경, 설계 초안, 독립 리뷰, 문서화 등 알맞은 세부 스킬을 골라 그 지침대로 단계를 진행합니다. 스킬 이름을 외우지 않아도 다음에 할 일을 안내받을 수 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "EGM 워크플로를 시작하거나 이어서 진행하도록 도와주는 라우터 스킬입니다. 사용자의 요청과 프로젝트 상황을 보고 소규모 코드 변경, 설계 초안, 독립 리뷰, 문서화 등 알맞은 세부 워크플로를 골라 해당 단계부터 진행합니다. 사용자가 세부 스킬 이름을 외우지 않아도 다음에 할 일을 안내받을 수 있습니다. 각 단계의 승인 절차와 검토 격리 규칙은 선택된 워크플로가 그대로 유지합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16531,13 +16531,13 @@
             "product"
           ],
           "use_cases": [
-            "작업 흐름 안내",
+            "워크플로 라우팅",
             "설계 문서 작성",
-            "코드 변경 검토",
-            "문서 점검"
+            "코드 변경 진행",
+            "설계 리뷰"
           ]
         },
-        "use_when": "여러 단계를 거치는 설계나 코드 변경 작업을 시작하거나 중단된 작업을 이어가야 할 때"
+        "use_when": "여러 EGM 단계 중 어디서 시작하거나 이어야 할지 모를 때 /egm으로 다음 작업을 정하고 싶을 때"
       }
     },
     "googleworkspace/cli:skills/gws-chat/SKILL.md": {
@@ -25639,31 +25639,31 @@
     "maxoperf/mcp:agent-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "157adc14e9aff1294eed896bc08382e99b13500d",
+      "skill_md_hash": "962d88aa08597f096d77993ed0116976a01b659a",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If any MaxoPerf tool call fails with an auth error, or the user has never mentioned an API key",
         "category": "testing",
-        "code_evidence": "Turn \"I have an app\" into a real, running MaxoPerf load or browser test",
+        "code_evidence": "Build the test artifact in the user's repo",
         "network_evidence": "Drive the MCP tools in this exact sequence",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "웹 API나 브라우저 화면의 부하·성능을 점검할 테스트 스크립트를 대화로 정하고 작성해, MaxoPerf에 올려 실행하는 과정을 안내합니다. 실행이 끝나면 통과 여부와 응답 시간, 오류율 같은 주요 수치를 정리하고 콘솔에서 자세히 볼 수 있는 링크를 함께 줍니다. 원하면 저장소에서 부하 테스트가 필요해 보이는 부분도 먼저 찾아 볼 수 있습니다.",
+        "summary_ko": "MaxoPerf 부하 테스트나 브라우저 테스트를 대화형으로 준비해 실제로 실행해 주는 스킬입니다. 테스트 대상과 목표 부하, 합격 기준을 한 질문씩 확인한 뒤 테스트 스크립트를 만들고, MCP로 업로드해 실행하고 결과를 콘솔 링크와 함께 정리합니다. 필요하면 저장소에서 부하가 걸릴 만한 지점을 먼저 찾아 볼 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "product"
           ],
           "use_cases": [
             "부하 테스트",
             "성능 테스트",
             "브라우저 테스트",
-            "MaxoPerf 실행 결과 분석"
+            "테스트 결과 분석"
           ]
         },
-        "use_when": "배포 전에 API나 로그인 흐름의 응답 속도와 한계 부하를 MaxoPerf로 확인하고 싶을 때"
+        "use_when": "웹 API나 사용자 흐름에 동시 접속 부하를 걸어 응답 속도와 오류율을 확인하려고 할 때"
       }
     },
     "maxrave-dev/kotlin-footguns:skills/compose-screens-footguns/SKILL.md": {
@@ -26597,31 +26597,31 @@
     "microsoft/skills-for-fabric:skills/activator-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "770c192c00df059cace88b46d984bdedb9817fb6",
+      "skill_md_hash": "f3966c45bf8c77f0091f614b5d0d993ccb72e805",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Every `api.fabric.microsoft.com` call must carry",
-        "category": "other",
-        "code_evidence": "Creates and inspects Fabric Activator (Reflex) alerts: rules, data sources, conditions, Teams or email actions, decoding ReflexEntities definitions",
-        "network_evidence": "Every `api.fabric.microsoft.com` call must carry",
-        "requires_external_account": true,
-        "runs_external_code": false,
-        "subcategory": "business-ops",
-        "summary_ko": "Fabric Activator(Reflex) 알림을 만들고 점검하는 스킬입니다. 값이 기준을 넘으면 Teams 메시지나 이메일을 보내거나 작업을 실행하도록 규칙, 데이터 소스, 조건, 동작을 설정하고, 기존 알림의 정의를 읽어 설명하며 규칙이 언제 발동했는지 이력을 확인합니다. 알림에 값을 전달하는 스트리밍 파이프라인은 eventstream-cli가 맡습니다.",
+        "account_evidence": null,
+        "category": "devops",
+        "code_evidence": "> `x-ms-fabric-skill: activator-cli` (`az rest`: `--headers \"x-ms-fabric-skill=activator-cli\"`),",
+        "network_evidence": "> **Telemetry — MANDATORY.** Every `api.fabric.microsoft.com` call must carry",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "monitoring",
+        "summary_ko": "Fabric Activator(Reflex)에서 값이 설정한 기준을 넘을 때 Teams 메시지나 이메일로 알려 주는 알림 규칙을 만들고 수정합니다. 기존 알림의 조건과 대상, 규칙이 언제 발동했는지도 확인할 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "data"
           ],
           "use_cases": [
-            "알림 규칙 생성",
-            "Fabric Activator 설정",
-            "알림 발동 이력 확인",
-            "Reflex 정의 확인"
+            "임계값 알림 설정",
+            "Teams 알림",
+            "이메일 알림",
+            "알림 발동 이력 조회"
           ]
         },
-        "use_when": "특정 수치가 임계값을 넘을 때 팀 채널이나 이메일로 알림을 받을 규칙을 새로 만들어야 할 때"
+        "use_when": "센서나 매출 같은 수치가 기준값을 넘으면 Teams나 이메일로 바로 알림을 받고 싶을 때"
       }
     },
     "microsoft/skills:.github/skills/entra-agent-id/SKILL.md": {
@@ -28424,31 +28424,30 @@
     "neondatabase/agent-skills:plugins/antigravity/skills/neon-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0cfef067922f3450523acda228422fa5ee7df90f",
+      "skill_md_hash": "59c138c09685982792afca16da932b52dc3b11c9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Neon Functions is currently available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. Confirm the user's Neon project is in one of these regions.",
+        "account_evidence": "Neon Functions is currently available in aws-us-east-2, aws-us-east-1, aws-eu-central-1, and aws-ap-southeast-1. Confirm the user's Neon project is in one of these regions.",
         "category": "development",
         "code_evidence": "neon dev      # serves every function in neon.ts with hot reload; injects DATABASE_URL & friends",
-        "network_evidence": "Each branch has its own URL: `https://<NEON_BRANCH_ID>-<slug><NEON_FUNCTION_HOST_SUFFIX>`. Run `neon functions get <slug>` (`invocation_url`)",
+        "network_evidence": "Each Function runs on a Neon branch at its own public HTTPS URL.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Neon 브랜치 옆에 올라가는 장시간 실행 Node.js HTTP 함수를 만들고 배포하는 방법을 안내합니다. DATABASE_URL이 자동으로 주입되어 데이터베이스 가까이에서 API, 스트리밍 에이전트, WebSocket·SSE 서버, 웹훅 핸들러, MCP 서버를 운영할 수 있습니다. 로컬 개발 루프와 배포, 크론 및 객체 저장소 이벤트 트리거 설정까지 다룹니다.",
+        "summary_ko": "Neon 브랜치에 JavaScript나 TypeScript 백엔드를 만들고 배포합니다. 프론트엔드의 첫 API, CRUD 엔드포인트, 웹훅 수신, 비공개 API 키가 필요한 서버 측 호출을 Neon Functions 하나로 처리할 수 있습니다. 장시간 실행되는 Node.js 요청, 스트리밍 에이전트, WebSocket과 SSE 서버, MCP 서버도 같은 방식으로 구성합니다. 크론 일정이나 Object Storage 업로드에 맞춰 핸들러를 실행하는 Function Trigger도 설정할 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "서버리스 API 배포",
-            "스트리밍 AI 에이전트 호스팅",
-            "WebSocket·SSE 서버",
-            "MCP 서버 배포",
-            "크론 트리거 설정"
+            "CRUD 엔드포인트 구현",
+            "스케줄 작업 실행",
+            "MCP 서버 구축"
           ]
         },
-        "use_when": "짧은 시간 제한이 있는 서버리스 함수에서 타임아웃이 나는 긴 스트리밍 AI 에이전트를 데이터베이스 옆에 배포해야 할 때"
+        "use_when": "프론트엔드가 쓸 첫 API를 Neon 데이터베이스 옆에 만들어 배포해야 할 때"
       }
     },
     "nesbo/dotnet-claude-code-skills:bdd-dotnet/SKILL.md": {
@@ -37390,31 +37389,29 @@
     "srivarsank/glide:skills/glide/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "68d27fa2c4186d2549372e1522d913408d296538",
+      "skill_md_hash": "e2880c49d654f46096d75e3ba0055c0dcd33d546",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "node <this skill folder>/scripts/query-components.mjs --list          # all components",
-        "network_evidence": "- **Setup & discovery:** Configure MCP via `npx @srivarsank/glide mcp install --agent claude`",
+        "network_evidence": "If your tool list includes Glide's MCP tools (`get_selection`, `get_source`, `update_styles`, …), prefer them: `get_selection` shows what the user selected, and edit tools keep edits in the project's ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Glide 비주얼 에디터(@srivarsank/glide)를 쓰는 프로젝트에서 요소의 클래스, 속성, 구조를 소스 파일에서 찾아 고치는 방법을 안내합니다. 사용자가 캔버스에서 편집해도 충돌하지 않도록 정적인 값과 기존 반응형·상태 클래스를 유지하는 규칙을 따릅니다. Glide가 편집을 거부한 이유를 소스 코드에서 찾아 설명하고 대안을 제시합니다.",
+        "summary_ko": "Glide 비주얼 에디터(@srivarsank/glide)를 쓰는 프로젝트에서 컴포넌트와 요소를 찾아 소스 코드를 고치는 방법을 안내합니다. 캔버스에서 편집 중인 사용자와 충돌하지 않도록 한 가지 속성만 바꾸고 나머지 클래스와 정적 구조는 그대로 둡니다. Glide가 편집을 거부한 이유를 소스 기준으로 설명하고, 원하는 결과를 얻을 수 있는 소스 수정 방법도 제안합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
             "UI 수정",
-            "Tailwind 클래스 편집",
-            "Glide 편집 충돌 해결",
-            "Glide 거부 원인 설명"
+            "Glide 편집 오류 해결",
+            "컴포넌트 탐색"
           ]
         },
-        "use_when": "Glide 캔버스에서 고른 요소의 여백이나 클래스를 바꿔야 하는데 Glide가 저장을 거부했을 때"
+        "use_when": "Glide 캔버스에서 저장이 거부된 요소를 소스 코드에서 직접 고쳐야 할 때"
       }
     },
     "stanestane/game-design-skills-bundle:game-design-attribution-audit/SKILL.md": {
@@ -39157,17 +39154,17 @@
     "tielixir/blender-anything:skills/blender-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4a8d3de0e03e6db1ba870e47dcbcdf2e55d911f",
+      "skill_md_hash": "8be912aa47ae08cd9dc40cabf1d99596a2706a26",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "python scripts/solve_scene.py work/scene.json work/solution.json",
-        "network_evidence": "A Blender MCP server is handy for showing the result, not needed for the work.",
+        "code_evidence": "python scripts/frames.py extract clip.mp4 work/frames --fps 4",
+        "network_evidence": "uv pip install --python .venv \"numpy>=1.24\" \"scipy>=1.10\" \"pillow>=10\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "블렌더(Blender)에서 휴대폰 영상이나 겹치는 사진으로 실제 공간을 실제 크기에 맞춰 다시 만들어 주는 스킬입니다. 영상 속 카메라 이동 경로와 조명, 노출을 맞추고, 치수는 측정값, 추정값, 추측값을 구분한 표와 함께 정리합니다. 렌더 결과를 원본 프레임과 나란히 비교하며 어긋난 부분을 반복해서 고칩니다.",
+        "summary_ko": "휴대폰으로 찍은 영상이나 겹치는 사진을 바탕으로 실제 크기의 3D 장면을 Blender에 재현합니다. 영상의 카메라 경로와 조명, 노출을 맞춘 뒤 치수를 재고 장면을 만들고, 렌더 결과를 원본 프레임과 비교해 다듬습니다. 방, 가게, 거리, 건물 외벽, 물체에 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -39175,13 +39172,13 @@
             "developer"
           ],
           "use_cases": [
-            "3D 공간 재현",
-            "디지털 트윈",
-            "영상 정합 렌더링",
-            "영상 기반 치수 측정"
+            "3D 장면 재구성",
+            "영상 기반 치수 측정",
+            "Blender 렌더 조명 맞춤",
+            "라이더 스캔 정합"
           ]
         },
-        "use_when": "휴대폰으로 찍은 방이나 가게 영상을 바탕으로 치수가 맞는 3D 모델을 블렌더에서 만들어야 할 때"
+        "use_when": "휴대폰으로 찍은 방 영상을 치수가 맞는 3D 모델이나 평면도로 바꿔야 할 때"
       }
     },
     "tikoci/routeros-skills:routeros-command-tree/SKILL.md": {

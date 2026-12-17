@@ -8142,30 +8142,29 @@
     "christitustech/titstack:.agents/skills/pr-readiness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e9c747d7fc1c4a97ed9b6a768a687e9760a8dac6",
+      "skill_md_hash": "43ec6286887a026e337085730ae6f2d919ccba41",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Before running CodeRabbit\n   CLI, verify the selected diff scope",
         "category": "development",
         "code_evidence": "\"/absolute/path/to/coderabbit\" review --agent --uncommitted",
-        "network_evidence": "3. **Wait for hosted CI and hosted review:** Wait on the exact pushed `HEAD` SHA",
+        "network_evidence": "Wait on the exact pushed `HEAD` SHA",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "변경 사항이 머지해도 되는 상태인지 단계별로 점검하는 스킬입니다. 로컬 검증과 리뷰를 거친 뒤 PR을 올리고, 최신 커밋의 검사 결과와 리뷰 쓰레드를 확인해 아직 남은 차단 요소를 정리해 줍니다. 최종 보고에는 HEAD, 작업 트리 상태, 남은 문제가 담깁니다.",
+        "summary_ko": "로컬 변경과 GitHub 풀 리퀘스트가 병합 가능한 상태인지 단계별로 점검하는 스킬입니다. 로컬 검증과 리뷰를 먼저 끝낸 뒤 원격 CI, 리뷰 스레드, 수동 테스트 기록을 최신 커밋 기준으로 확인하고, 남은 차단 요소를 보고합니다. 리뷰 도구가 한도에 걸리면 대체 리뷰어로 전환하는 절차도 포함합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 머지 준비 점검",
-            "코드 리뷰 루프",
-            "로컬 검증",
-            "리뷰 쓰레드 확인"
+            "풀 리퀘스트 점검",
+            "코드 리뷰 반복",
+            "병합 준비 확인"
           ]
         },
-        "use_when": "작업 브랜치를 PR로 올리거나 머지하기 전에 남은 검증과 리뷰 항목을 한꺼번에 확인해야 할 때"
+        "use_when": "여러 커밋을 로컬에서 검증하고 PR로 올리기 전후로 리뷰 지적과 CI 상태를 확인해 병합 준비 여부를 판단해야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-dialogue/SKILL.md": {
@@ -8311,6 +8310,36 @@
           ]
         },
         "use_when": "/send나 /trade로 받은 미서명 트랜잭션을 Base 체인에 실제로 실행해야 할 때"
+      }
+    },
+    "chuongmep/bim-skills:plugins/analysis/skills/embodied-carbon/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "31f327abfb22621a384f4c9a2b640af6694dc284",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "uv run scripts/carbon_from_ifc.py model.ifc factors.csv --floor-area 5400",
+        "network_evidence": "uv run scripts/carbon_from_ifc.py model.ifc factors.csv --floor-area 5400",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "BIM 모델의 재료와 수량으로 건물의 내재 탄소(착공부터 철거까지)를 계산하는 방법을 안내합니다. 생애주기 범위와 EPD, 일반 데이터베이스에서 계수를 고르고, 계수표를 점검한 뒤 IFC 파일에서 kgCO2e를 집계해 핫스팟과 설계안 비교를 정리하는 데 쓸 수 있습니다. 계산 결과는 범위, 계수 출처, 모듈별 내역과 함께 보고서로 정리하도록 되어 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "내재 탄소 계산",
+            "BIM 자재 계수 매핑",
+            "탄소 핫스팟 분석",
+            "LCA 보고서 작성"
+          ]
+        },
+        "use_when": "IFC 모델의 재료 수량으로 건물 내재 탄소를 계산하거나 두 설계안의 탄소를 비교해야 할 때"
       }
     },
     "ciembor/agent-rules-books:refactoring-guru/SKILL.md": {
@@ -8578,30 +8607,30 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d21700f802af1125a2b60d0934ba4baaf5701b06",
+      "skill_md_hash": "16512533d746ddd79baf993e836e85964590bae2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "Use `run_command` only after verifying the source and obtaining permission.",
-        "network_evidence": "coddy plugin install <owner/repo-or-url>",
+        "network_evidence": "Prefer Coddy's installer for remote sources: it writes the operator's marketplaces.json for you.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자신의 설정을 대화로 바꿔 주는 스킬입니다. 현재 값을 확인한 뒤 모델, 제공자, 권한, 로그 같은 변경안을 먼저 준비하고, 사용자가 저장에 동의하면 설정 파일에 반영합니다. MCP 서버와 스킬을 찾아 추가하거나 제거하고, 저장한 설정을 이전 버전으로 되돌리는 일도 다룹니다.",
+        "summary_ko": "Coddy 자신의 설정을 대화로 바꿔 줍니다. 모델, 제공자, 로그, 권한 같은 값을 확인하고 바꿀 내용을 먼저 정리해 보여 준 뒤, 사용자가 저장에 동의해야 설정 파일에 반영합니다. MCP 서버와 스킬을 찾아 추가, 갱신, 제거하는 일도 함께 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 설정 변경",
-            "MCP 서버 추가",
-            "스킬 설치",
-            "설정 롤백"
+            "Coddy 설정 변경",
+            "MCP 서버 관리",
+            "스킬 설치"
           ]
         },
-        "use_when": "Coddy의 모델이나 로그 설정을 바꾸고 싶거나, MCP 서버나 스킬을 추가·제거하거나, 저장한 설정을 이전 상태로 되돌려야 할 때"
+        "use_when": "모델을 바꾸거나 MCP 서버, 스킬을 추가·제거하고 싶은데 설정 파일을 직접 고치기 번거로울 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -11986,17 +12015,17 @@
     "e2e-inc/e2e:.dev/skills/writing-changesets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "79cd7ddadb9456d6ff55f8cffb2a1f12597f5915",
+      "skill_md_hash": "737fe4bcafed45db8aace2118a0051921f197b76",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "pnpm check",
+        "category": "devops",
+        "code_evidence": "Run `pnpm check:peer-ranges` with release tags available.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "e2e 저장소에서 패키지 변경 사항을 CHANGELOG.md와 GitHub 릴리스 노트에 실을 .changeset 항목을 작성하는 기준을 알려 줍니다. 사용자에게 보이는 변경만 골라 공개 함수나 옵션 이름을 앞에 두고, 버그 수정, 새 기능, 호환성 깨짐 변경에 맞는 짧은 문장과 예시 형식을 따르도록 돕습니다. 0.x 버전에서 patch와 minor를 고르는 규칙도 함께 확인할 수 있습니다.",
+        "subcategory": "release",
+        "summary_ko": "e2e 저장소에서 패키지 변경을 .changeset 파일로 남길 때, CHANGELOG와 GitHub 릴리스 노트에 실릴 사용자 대상 문구를 쓰도록 안내합니다. 0.x 버전 올림 규칙, 공개 API 이름 표기, Breaking 변경의 마이그레이션 예시 형식을 따르도록 돕고, 리뷰 시 빠진 changeset이나 잘못된 버전 올림을 짚어 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12008,7 +12037,7 @@
             "CHANGELOG 관리"
           ]
         },
-        "use_when": "e2e 패키지에 사용자에게 보이는 변경을 넣으면서 .changeset 항목의 버전 범위와 문장 형식을 정해야 할 때"
+        "use_when": "e2e 패키지의 공개 기능을 고치거나 추가해 changeset 파일을 새로 쓰거나 검토해야 할 때"
       }
     },
     "eaiconsulting/cowork-skills-library:skills/delegation-coach/SKILL.md": {
@@ -43351,6 +43380,11 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "5a31b673c4d7745ebc559489ac4c148937e6c376"
+    },
+    "michael-denyer/agent-formal-verify:skills/formal-verify/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "058b1e1c7f2265143792324c2a30420b87f42c5a"
     },
     "microsoft/skills-for-fabric:skills/azmon-mirroredcatalogs-operations-cli/SKILL.md": {
       "prompt_version": "v6",

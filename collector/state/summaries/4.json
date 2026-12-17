@@ -10280,17 +10280,17 @@
     "distil-labs/distil-cli-skill:skills/distil-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "106ab2cc4fce32e057b6fbe5fee5b44e73b2db94",
+      "skill_md_hash": "45f5c11288c5116d212b3f8fcfbf981b811fe83c",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Before the first platform call, install or update the `distil` CLI and this skill and sign in",
-        "category": "ai-agents",
-        "code_evidence": "python -m pip install distil 또는 distil CLI 설치 명령을 실행하도록 안내합니다",
+        "category": "data",
+        "code_evidence": "distil feedback \"$(cat <<'EOF'",
         "network_evidence": "Before the first platform call, install or update the `distil` CLI and this skill and sign in",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "distil labs 플랫폼에서 작업 전용 소형 언어모델을 만드는 과정을 단계별로 안내합니다. 과제 정의, 테스트 세트 구성, 학습 데이터 생성과 반복 개선, 배포 평가까지 사용자와 합의하며 진행하고, 각 단계의 결과와 점수를 작업 기록에 남깁니다. 대화 단위로 시뮬레이션해야 하는 도구 호출 모델도 같은 흐름으로 다룹니다.",
+        "subcategory": "machine-learning",
+        "summary_ko": "distil labs 플랫폼에서 특정 작업에 맞는 작은 언어 모델을 만드는 스킬입니다. 업무 범위와 작업 설명을 사용자와 함께 정한 뒤 테스트셋을 구축하고, 학습 데이터를 반복해서 늘리며 교사 모델 수준에 가까워질 때까지 학습합니다. 마지막으로 모델을 배포해 다른 구성과 비교하고 남은 차이를 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -10298,13 +10298,14 @@
             "data"
           ],
           "use_cases": [
-            "소형 언어모델 학습",
-            "테스트 세트 구성",
-            "합성 학습 데이터 생성",
-            "모델 평가와 배포"
+            "소형 언어 모델 학습",
+            "증류 기반 모델 개발",
+            "테스트셋 구축",
+            "모델 성능 평가",
+            "학습 데이터 생성"
           ]
         },
-        "use_when": "LLM 호출을 더 작은 전용 모델로 대체하려고 학습 데이터 생성부터 배포 평가까지 전 과정을 진행해야 할 때"
+        "use_when": "대형 LLM 호출을 작은 전용 모델로 바꾸고 싶은데 정답 기준과 테스트셋을 어떻게 세울지 정해야 할 때"
       }
     },
     "dkm0315/frappe-agent:skills/frappe-bench/SKILL.md": {
@@ -11273,29 +11274,31 @@
     "elastic/agent-skills:skills/cloud/onboarding/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9f27b4b36bbbfbf1a582f4d7738b84f826814554",
+      "skill_md_hash": "3196ead30ea32695178098622b54fe6dffaccc99",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloud control-plane access is authenticated by an **Elastic Cloud API key** (organization scope), stored in a CLI",
-        "category": "security",
-        "code_evidence": "`elastic config context add cloud --cloud-url https://api.elastic-cloud.com --cloud-api-key <KEY>`, then make it",
-        "network_evidence": "Discover the organization ID from `GET cloud:/api/v1/organizations`; do not ask the user for it.",
+        "account_evidence": "Generate an Organization-level key at",
+        "category": "ai-agents",
+        "code_evidence": "elastic config context add cloud --cloud-url https://api.elastic-cloud.com --cloud-api-key <KEY>",
+        "network_evidence": "Requires `elastic` CLI (>= 0.2) with `cloud` support and network access to the",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "auth",
-        "summary_ko": "Elastic Cloud 조직에 접근할 수 있도록 elastic CLI의 Cloud 컨텍스트와 API 키를 설정하고 기본 리전을 정합니다. 이후 사용자를 초대하고 Serverless 프로젝트에 사전 정의 역할이나 직접 만든 역할을 부여하며, Cloud API 키를 발급하거나 폐기하는 과정을 단계별로 안내합니다. 기존 멤버와 키를 먼저 확인해 중복을 피하고, 삭제 전에는 사용자의 확인을 받습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Elastic Cloud 조직에 처음 접근할 수 있도록 elastic CLI의 Cloud 컨텍스트와 API 키를 설정하고 기본 리전을 정합니다. 이후 사용자를 초대해 Serverless 프로젝트 역할을 부여하거나 변경하고, Cloud API 키를 만들고 폐기하며, 필요하면 커스텀 역할까지 구성하는 과정을 안내합니다. 자연어로 말한 접근 요청을 초대, 역할, API 키 작업으로 나누어 처리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "Elastic Cloud 접근 권한 관리",
-            "사용자 초대와 역할 부여",
-            "Cloud API 키 발급과 폐기"
+            "Elastic Cloud 접근 설정",
+            "사용자 초대와 역할 관리",
+            "Cloud API 키 관리",
+            "커스텀 역할 구성"
           ]
         },
-        "use_when": "새 팀원에게 Elastic Cloud 프로젝트 접근 권한을 주거나 기존 사용자의 역할과 API 키를 점검해야 할 때"
+        "use_when": "새 Elastic Cloud 조직에서 팀원에게 Serverless 프로젝트 접근 권한을 주거나 바꿔야 할 때"
       }
     },
     "elastic/elastic-docs-skills:.claude/skills/create-skill/SKILL.md": {
@@ -12353,17 +12356,17 @@
     "expo/skills:plugins/expo-experiments/skills/expo-migrate-module/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8fd995f4f3b82a4648cac9ad409b878a97afb38b",
+      "skill_md_hash": "c3747015c51bf95d3499b4a3982ad2b215daf109",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run the [Gradle and runtime checks](references/compatibility.md#android-build) and the available JS/TS tests.",
+        "code_evidence": "3. Run native unit tests and JS/TS tests.",
         "network_evidence": "The `feedback` command of the agent CLI sends a report.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mobile",
-        "summary_ko": "Expo 네이티브 모듈을 기존 1.0 DSL 정의에서 2.0 방식으로 옮깁니다. Swift 쪽은 @ExpoModule, @JS, @Event 같은 매크로로, Kotlin 쪽은 어노테이션으로 바꾸며, 자바스크립트와 타입스크립트 인터페이스는 그대로 유지하도록 단계별로 진행합니다. 옮기기 전후로 노출된 함수와 이벤트 이름을 대조해 호환성을 확인합니다.",
+        "summary_ko": "Expo 네이티브 모듈의 Swift와 Kotlin 코드를 Expo Modules API 1.0 DSL에서 2.0 매크로·어노테이션 방식으로 옮깁니다. 기존 JS·TypeScript 인터페이스의 함수 이름, 이벤트 페이로드, 에러 코드가 바뀌지 않도록 항목별로 대조하고, 2.0으로 옮길 수 없는 부분은 DSL에 남기는 혼합 방식을 제안합니다. 마이그레이션 후에는 빌드와 가능한 경우 예제 앱 실행으로 노출 항목과 동작이 이전과 같은지 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -12375,7 +12378,7 @@
             "Kotlin 어노테이션 전환"
           ]
         },
-        "use_when": "기존 Expo 네이티브 모듈의 Swift 또는 Kotlin 정의를 2.0 매크로나 어노테이션 방식으로 바꿔야 할 때"
+        "use_when": "기존 Expo 네이티브 모듈을 1.0 DSL에서 2.0 매크로나 어노테이션으로 바꿔야 하는데 JS 쪽 API는 그대로 유지해야 할 때"
       }
     },
     "expo/skills:plugins/expo/skills/eas-observe/SKILL.md": {
@@ -14125,17 +14128,17 @@
     "getstream/agents:.claude/skills/connectors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "62ef9e3d056eff6df0cbe0d20664676963793a08",
+      "skill_md_hash": "00c4c6e80ba6aaad73886a491ee715082fc387b4",
       "summary": {
         "accesses_network": true,
         "account_evidence": "1. **Create the Slack app** in your workspace at https://api.slack.com/apps. In **OAuth &",
         "category": "ai-agents",
         "code_evidence": "Check the router log first (`docker compose logs -f router` locally).",
-        "network_evidence": "| A connection | `POST /v1/agents/connections` (`connector_id`, `owner`, `auth_scheme`) |",
+        "network_evidence": "| Check it | `POST /v1/agents/connections/{id}/validate`, then `GET /v1/agents/connections/{id}/tools` |",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Stream 에이전트 라우터에서 GitHub, Linear, Slack 같은 서비스의 도구를 에이전트에 붙이는 전체 과정을 안내합니다. 커넥터 활성화부터 연결 생성, 앱 공용 또는 사용자별 도구 설정, Slack 봇 채널 구성까지 다루고, 에이전트가 응답하지 않을 때 확인할 항목도 정리합니다.",
+        "subcategory": "mcp",
+        "summary_ko": "에이전트가 GitHub, Linear, Slack 같은 외부 서비스의 도구를 쓸 수 있도록 커넥터를 설정하는 과정을 정리합니다. 라우터에서 커넥터를 켜고 앱이나 사용자별 계정을 연결한 뒤, 에이전트마다 허용할 도구를 고르는 방법을 다룹니다. Slack 봇 채널 설정과 연결이 멈췄을 때 확인할 항목도 포함합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -14143,11 +14146,12 @@
           ],
           "use_cases": [
             "외부 서비스 도구 연결",
-            "Slack 봇 설정",
-            "커넥터 문제 진단"
+            "OAuth 계정 연동",
+            "Slack 봇 채널 설정",
+            "커넥터 문제 해결"
           ]
         },
-        "use_when": "외부 서비스 도구를 에이전트에 붙여야 하거나 커넥터가 동작하지 않아 원인을 찾아야 할 때"
+        "use_when": "에이전트가 GitHub나 Linear 계정으로 작업하도록 커넥터를 연결해야 하거나, 연결 후 응답이 없을 때 원인을 찾아야 할 때"
       }
     },
     "ghost-in-the-droid/android-agent:skillhub/ghost/antimine/SKILL.md": {
@@ -15292,31 +15296,30 @@
     "graphed-inc/marketing-skills:skills/ai-story-shorts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0ed968da52eaa3ef0c086cbd81ddbb5c36d7fe62",
+      "skill_md_hash": "aaed2e3710928a9a289f318912f35ee52ddc8d45",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use the person logged into the Graphed CLI.",
-        "category": "marketing",
+        "account_evidence": "Use the person logged into the Graphed CLI. Do not hardcode an account id or a project slug.",
+        "category": "design",
         "code_evidence": "python3 <skill>/scripts/make.py run shorts/<slug>",
-        "network_evidence": "Every vendor call goes through Graphed Tools.",
+        "network_evidence": "Check every fact with a web search.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "social-media",
-        "summary_ko": "실화, 전설, 또는 '믿기 어려운 사실' 주제를 30~60초짜리 세로형 애니메이션 쇼츠로 만들어 줍니다. 사실 확인을 거쳐 짧은 내레이션 대본을 쓰고, 등장인물 시트와 장면별 그림을 만든 뒤 각 장면을 짧은 영상으로 움직여 나레이션, 단어 단위 자막, 음악, 효과음을 붙여 편집합니다. 결과는 MP4 파일 하나입니다.",
+        "subcategory": "video",
+        "summary_ko": "Graphed 도구로 실화, 전설, 흥미로운 사실을 30~60초짜리 세로형 손그림 만화 쇼츠로 바꿉니다. 먼저 사실 여부를 확인하고 짧은 내레이션 대본을 쓴 뒤, 등장인물과 장면 그림을 만들어 각 장면을 움직이는 영상으로 바꿉니다. 마지막으로 내레이션, 단어 단위 자막, 배경음악과 효과음을 붙여 완성합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "writer"
+            "designer"
           ],
           "use_cases": [
-            "숏폼 영상 제작",
-            "애니메이션 스토리 영상",
-            "역사 일화 콘텐츠",
-            "세로형 영상 편집"
+            "애니메이션 쇼츠 제작",
+            "스토리텔링 영상",
+            "내레이션 영상 제작"
           ]
         },
-        "use_when": "실존 인물의 짧은 일화나 역사 속 기이한 사건을 1분 이내 세로 애니메이션 영상으로 만들어야 할 때"
+        "use_when": "실화나 전설을 짧은 애니메이션 쇼츠로 만들어 올리고 싶을 때"
       }
     },
     "graphify-labs/graphify:skills/graphify/SKILL.md": {
@@ -21336,32 +21339,32 @@
     "krocean/pphtml-bd:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0a833e0648e291bd5dd7fbc8f3d8f1b0b6001848",
+      "skill_md_hash": "4ce0c8ab844cfbdac2d359f2e5e5d7f4da3f5055",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<스킬>\\scripts\\html2ppt.ps1\" -Job \"C:\\작업\\내덱\\job.json\"",
-        "network_evidence": "gh 로 로그인돼 있으면 그 GitHub 계정으로 바로 누르고",
+        "network_evidence": "star.ps1 을 인자 없이 돌린다(몇 초. GitHub 에서는 읽기만 한다: `gh` 로그인과 이미 Star 했는지).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "사용자의 내용을 웹 페이지로 만들어 PowerPoint 슬라이드 쇼 안에서 스크롤, 애니메이션, 차트 등이 움직이는 .pptm 파일로 만들어 줍니다. 발표 중 글자 수정, 원하는 장으로 건너뛰기, 펜 그리기 기능이 함께 들어가며, Windows와 Mac에서 같은 파일을 쓸 수 있습니다.",
+        "summary_ko": "HTML로 만든 웹 페이지를 PowerPoint 슬라이드에 넣어 슬라이드 쇼 중에 스크롤, 애니메이션, 차트가 움직이게 하는 발표 자료를 만듭니다. 내용과 디자인을 정하면 페이지를 쓰고 .pptm 파일로 빌드하며, 발표 중 글자 고치기와 펜 그리기 기능도 함께 들어갑니다. Windows와 Mac에서 함께 열리는 두 파일을 만듭니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "general",
             "designer",
+            "marketer",
             "product"
           ],
           "use_cases": [
-            "PPT 제작",
+            "인터랙티브 PPT 제작",
             "발표 자료 제작",
-            "인터랙티브 슬라이드",
-            "HTML을 PPT로 변환"
+            "HTML을 PPT로 변환",
+            "PPT를 HTML로 변환"
           ]
         },
-        "use_when": "웹처럼 움직이는 대시보드나 인터랙티브 요소가 들어간 발표 자료를 PowerPoint로 만들어야 할 때"
+        "use_when": "웹처럼 움직이는 인터랙티브 발표 자료를 PowerPoint 슬라이드 쇼 안에서 실행해야 할 때"
       }
     },
     "krumjahn/threads-growth-skill:SKILL.md": {
@@ -23468,6 +23471,34 @@
         "use_when": "앱 제출을 앞두고 iPhone·iPad·Mac용 App Store 스크린샷과 헤더 이미지를 한 세트로 만들어야 할 때"
       }
     },
+    "lusor-ai/lusor:kits/amazon-price-compare/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fe2a1accb355f949b9f4a54444bad379b8a7f6f2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "| `LUSOR_API_KEY` | Yes | | Lusor API key from the workspace sidebar |",
+        "category": "marketing",
+        "code_evidence": "LUSOR_API_KEY=\"lusor_...\" PRODUCT_QUERY=\"Sony WH-1000XM5\" npm start",
+        "network_evidence": "Optionally switch the phone's exit country through Lusor Internet before opening Amazon to check regional pricing.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "ecommerce",
+        "summary_ko": "Amazon 앱에서 상품을 검색해 Buy Box 가격, 정가, 평점, 리뷰 수와 새 상품·중고 판매자 제안 중 상위 항목을 정리된 JSON으로 뽑아 줍니다. 국가 코드를 지정하면 그 나라 기준으로 가격을 확인할 수 있어 지역별 가격 차이를 비교하기 좋습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "상품 가격 비교",
+            "해외 가격 확인",
+            "Amazon 판매자 비교"
+          ]
+        },
+        "use_when": "여러 나라나 판매자별로 같은 상품의 Amazon 가격과 평점을 한눈에 비교해야 할 때"
+      }
+    },
     "luukalleman/premium-design-skill:skills/premium-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25205,17 +25236,17 @@
     "meowa-ai/meowa-skills:skills/game-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "531ef3742cb24fbb0b3708a57b4e784b66fc6d74",
+      "skill_md_hash": "fa61161e4b7a70d3b55b45d8ad06e1c67fac4682",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "python3 <skill-dir>/meowa.py check --offline",
-        "network_evidence": "# Cloud AIGC tasks: verifies deps, package integrity, API reachability, skill version freshness, and API key + balance",
+        "code_evidence": "python3 <skill-dir>/meowa.py check",
+        "network_evidence": "python3 <skill-dir>/meowa.py check",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "게임 엔진에서 바로 쓸 수 있는 픽셀 아트와 HD 캐릭터 이미지, 프레임 애니메이션, 타일셋과 텍스처, UI 레이어, 효과음과 배경음을 한 흐름으로 만들 수 있습니다. 픽셀 아트는 정수 배율 확대에 맞는 크기와 팔레트 기준을 지켜 제작하며, Godot에서 쓰기 위한 출력 방식도 안내합니다. 팔레트 변경, 스프라이트 분할, 맵 미리보기처럼 직접 돌릴 수 있는 도구도 함께 제공합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "게임에 넣을 픽셀 아트, 캐릭터 스프라이트, 프레임 애니메이션, 타일셋, UI 레이어, 효과음과 음악을 한 도구 모음에서 만들 수 있습니다. 로컬 도구와 가이드는 계정 없이 쓸 수 있고, 클라우드 생성 기능은 Meowa 계정이 있을 때 쓸 수 있습니다. Godot 엔진에 맞춘 내보내기도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25225,12 +25256,12 @@
           "use_cases": [
             "픽셀 아트 제작",
             "캐릭터 프레임 애니메이션",
-            "게임 타일셋",
-            "게임 UI 레이어",
-            "게임 효과음"
+            "타일셋 제작",
+            "게임 효과음 제작",
+            "Godot 에셋 내보내기"
           ]
         },
-        "use_when": "게임에 들어갈 픽셀 캐릭터와 걷기 애니메이션을 엔진에 맞는 크기로 한 번에 준비해야 할 때"
+        "use_when": "픽셀 캐릭터의 걷기나 공격 동작을 프레임 애니메이션으로 만들어 게임 엔진에 넣어야 할 때"
       }
     },
     "metalbear-co/mirrord:skills/skills/mirrord-beyond/SKILL.md": {
@@ -25959,30 +25990,29 @@
     "microsoft/hve-core:plugins/base/skills/hve-builder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6bc29baffd799354af39651c0ed8b9eb84926df5",
+      "skill_md_hash": "7385faad21b55293ac74a39a7ed32e7ff6fa12c6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "npm run plugin:sync, npm run docs:generate, npm run extension:prepare",
-        "network_evidence": null,
+        "code_evidence": "Run fast, targeted local checks covering changed files (`lint:frontmatter`, `validate:skills`, `lint:artifact-portability`, `lint:md`, `lint:tables`, `plugin:validate`).",
+        "network_evidence": "Dispatch a read-only `general-purpose` subagent against canonical disk files and `git diff` per [references/stage-dispatch.md](references/stage-dispatch.md) using live same-family model parameters.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "hve-core 저장소의 Copilot 지침, 에이전트, 서브에이전트, 스킬 파일을 새로 만들거나 개선, 리팩터링, 검토, 검증하는 작업을 돕습니다. 작성 후에는 독립된 문맥의 검토를 거쳐 형식과 규칙 위반을 확인하고, 필요하면 Vally 적합성 테스트 자극을 추가합니다. 결과는 변경 파일, 검토 판정, 검증 결과로 정리됩니다.",
+        "summary_ko": "Copilot 지침, 에이전트, 서브에이전트, 스킬 파일을 새로 만들거나 개선, 리팩터링, 검토, 검증하는 작업을 도와줍니다. 결과물은 완성된 파일, 읽기 전용 검토 보고서, 검증 결과, 또는 Vally 0.23.0 적합성 테스트 자극물 중 하나이며, 기계적 검증과 독립적인 새 문맥 검토를 거쳐 정리됩니다. 작업 모드에 따라 쓰기 권한과 참조 문서 범위가 달라집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스킬 만들기",
-            "에이전트 파일 작성",
-            "스킬 검토",
-            "Vally 적합성 테스트"
+            "에이전트 스킬 작성",
+            "Copilot 지침 개선",
+            "적합성 테스트 작성"
           ]
         },
-        "use_when": "Copilot 에이전트나 스킬 파일의 frontmatter와 구조를 새로 만들거나 고쳐야 할 때"
+        "use_when": "Copilot 에이전트 스킬이나 지침 파일을 새로 만들거나 고쳐야 하는데 프론트매터와 플러그인 규칙을 맞춰야 할 때"
       }
     },
     "microsoft/win-dev-skills:plugins/windbg/skills/windbg-diagnostic-method/SKILL.md": {
@@ -29834,32 +29864,32 @@
     "openartifactsai/open-artifacts:artifact-types/whiteboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7fc6e8314c06a6b1a45701ee6440430148790055",
+      "skill_md_hash": "206adbfd4e09e719f708563fe11f5254301d8710",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "documents",
         "code_evidence": "Standalone, `open-artifacts check` once at the end is enough.",
-        "network_evidence": "**With the Artifact tool** (an Open Artifacts host runs this type for you): create a board with",
+        "network_evidence": "elements back to front, at most 500 writes in one batch. Upload pictures before you write the elements",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Open Artifacts의 화이트보드 타입으로, 포스트잇, 도형, 화살표, 표, 그림, 링크 카드를 올린 공유 보드를 만들거나 고칩니다. 브레인스토밍, 순서도, 구조도, 회고, 마인드맵처럼 함께 생각을 정리하는 내용을 읽기 쉬운 배치로 보드에 그리고, 이미 사람들이 작업한 보드는 기존 요소를 건드리지 않고 바뀌는 부분만 고칩니다. 보드에서 온 댓글이나 선택 영역 요청에도 같은 방식으로 답합니다.",
+        "subcategory": "diagram",
+        "summary_ko": "Open Artifacts에서 여러 사람과 에이전트가 함께 생각을 펼치는 무한 화이트보드를 만들고 고칩니다. 포스트잇, 도형, 화살표, 표, 그림을 배치해 브레인스토밍, 순서도, 구조도, 회고 보드, 마인드맵, 스토리보드를 바로 고칠 수 있는 형태로 만듭니다. 이미 사람들이 작업한 보드라면 읽은 뒤 바뀌는 부분만 추가하거나 고칩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "product",
-            "designer"
+            "developer"
           ],
           "use_cases": [
             "브레인스토밍",
-            "순서도 그리기",
+            "순서도 작성",
             "회고 보드",
             "마인드맵",
-            "구조도 작성"
+            "스토리보드"
           ]
         },
-        "use_when": "팀과 함께 볼 순서도나 브레인스토밍 보드를 편집 가능한 형태로 만들어야 할 때"
+        "use_when": "팀과 함께 브레인스토밍이나 순서도, 구조도를 편집 가능한 화이트보드로 그려야 할 때"
       }
     },
     "openclaw/agent-skills:skills/agent-transcript/SKILL.md": {
@@ -31370,6 +31400,35 @@
           ]
         },
         "use_when": "분기 목표를 정해야 하는데 팀 목표를 회사 전략과 연결하는 방법이 막막할 때"
+      }
+    },
+    "pihu26112005/claude-editing-skills:skills/103-graphics-thread-word-relay/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3b130c8ddcb1b196b89fb80f36d084c573c54582",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "- Step 4: Check: a contact sheet (fps 4) plus a strip around one word change. Look at them.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "여섯 단어로 된 문장을 한 단어씩 서로 다른 가상의 댓글 작성자가 차례로 적어 완성하는 4.8초짜리 정사각형 영상을 만듭니다. 사용자가 정한 단어, 가상의 아이디, 아바타, 강조 색을 넣을 수 있고, 빠뜨린 항목은 기본값으로 채웁니다. 한 단어가 바뀔 때마다 프로필이 빠르게 교체되어 여러 사람이 같은 말을 하는 듯한 장면을 보여 줍니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "SNS 짧은 영상",
+            "댓글 효과 영상",
+            "밈 영상 제작"
+          ]
+        },
+        "use_when": "여러 사람이 같은 말을 한 단어씩 이어 쓰는 것처럼 보이는 댓글 영상을 SNS에 올리려고 할 때"
       }
     },
     "pinchbench/skill:.agents/skills/building-dashboards/SKILL.md": {
@@ -35324,29 +35383,31 @@
     "seekskyworld/open-browser:skills/open-browser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "760c95c16e664db4f311974c58660b2e1f8c463c",
+      "skill_md_hash": "69a6867394771c8690887d4a46cec84d70fbda5a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": "Use MCP or `scripts/open-browser session` (JSON lines). Call `open`, `observe`, `act` directly.",
-        "network_evidence": "description: Operate local Chromium via MCP or CLI. 打开网页、接收授权标签或继续任务。",
+        "network_evidence": "Use MCP or `scripts/open-browser session` (JSON lines). Call `open`, `observe`, `act` directly.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "로컬 크롬 계열 브라우저를 MCP나 CLI로 조작해 열려 있는 웹페이지를 이어서 다루거나 새 페이지를 엽니다. 화면을 관찰한 뒤 필요한 동작을 수행하고, 결과를 확인하며 다운로드 파일이 있으면 보관하고 작업 공간을 정리하는 절차를 안내합니다. 개인 인증이 필요한 단계에서는 사용자에게 한 번 넘기고 직접 처리한 뒤 돌아오기를 기다립니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "로컬에 설치된 Chromium 브라우저를 MCP나 CLI로 조작해 웹 페이지를 열고, 관찰, 클릭과 입력 같은 동작, 결과 확인을 순서대로 진행합니다. 비정상 종료 후에는 같은 프로필로 다시 열어 기존 탭을 이어받고, 사람이 직접 쓰던 탭은 사용자에게 남겨 둡니다. 로그인 같은 개인 확인이 필요하면 한 번 넘겨 주고 돌아올 때까지 기다립니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "general"
           ],
           "use_cases": [
             "브라우저 자동화",
-            "웹페이지 조작",
-            "다운로드 파일 확인"
+            "웹 페이지 조작",
+            "다운로드 확인",
+            "브라우저 복구"
           ]
         },
-        "use_when": "이미 열어 둔 브라우저 탭을 이어서 작업하거나 로그인 뒤 페이지에서 자료를 내려받아야 할 때"
+        "use_when": "이미 열려 있는 로컬 브라우저 탭을 이어받아 웹 작업을 자동으로 진행하고 다운로드 파일까지 확인해야 할 때"
       }
     },
     "sekolah76/syadagentic:arsenal-skills/automation/SKILL.md": {
@@ -38484,17 +38545,17 @@
     "tencent/browserskill:crates/bsk-cli/skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "986e0ae8032f46935877654d17f16e2a4ceda8b8",
+      "skill_md_hash": "4b2fa7cb222a7c0e754e4f5c6f187ffab8470563",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "- One action: `bsk step --action click --params '{\"ref\":\"eN\"}'` (`--expect`, `--until-visible '<css>'`).",
-        "network_evidence": "1. **Navigate**: `bsk open \"<url>\"` syncs.",
+        "category": "development",
+        "code_evidence": "bsk open \"<url>\" syncs (`navigate`/`goto`, `navigate-back`/`back`, `forward`, `reload`).",
+        "network_evidence": "`bsk open \"<url>\"` syncs (`navigate`/`goto`, `navigate-back`/`back`, `forward`, `reload`).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "Chromium이나 Firefox 브라우저를 자동으로 조작해 웹 페이지를 읽고, 양식 입력과 클릭을 진행하며, 목록과 표를 추출합니다. 작업은 배경 창에서 이루어지고, 사용자의 탭은 명시적으로 빌려 쓰며, 쓰기 동작의 결과가 불확실하면 상태를 먼저 확인하고 같은 동작을 반복하지 않습니다. 여러 브라우저나 프로필이 있을 때는 대상을 확인하고, 작업이 끝나면 브라우저를 닫아 정리합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Chromium이나 Firefox 브라우저를 bsk CLI 또는 MCP로 자동 조작하는 스킬입니다. 페이지를 열고 이동하며 입력, 클릭, 선택 같은 동작을 여러 개 묶어 실행하고, 표와 목록 데이터를 추출하거나 스크린샷과 다운로드, 업로드를 처리합니다. 실패하거나 시간이 초과되면 상태를 먼저 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38502,13 +38563,12 @@
             "researcher"
           ],
           "use_cases": [
-            "웹 페이지 자동화",
-            "목록·표 추출",
-            "양식 입력",
-            "브라우저 테스트"
+            "브라우저 자동화",
+            "웹 데이터 추출",
+            "E2E 동작 확인"
           ]
         },
-        "use_when": "로그인이나 필터가 있는 웹 사이트에서 여러 페이지의 목록이나 표를 모아 정리해야 할 때"
+        "use_when": "웹 양식 입력이나 목록 수집처럼 브라우저에서 반복되는 작업을 명령으로 자동화해야 할 때"
       }
     },
     "tencentedgeone/edgeone-makers-tools:skills/edgeone-makers-tools/references/makers-frameworks/SKILL.md": {

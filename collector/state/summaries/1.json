@@ -875,6 +875,34 @@
         "use_when": "매물 링크 하나로 집 안을 미리 걸어 다니듯 둘러보고 싶을 때"
       }
     },
+    "aels/redcat:library/ad-attacks/ad-methodology--active-directory-technique/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fe40fa46dcb218271d1b685344d25b3c7ed154a2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "certipy find -u <user>@domain.local -p <pass> -dc-ip <dc_ip> -vulnerable -stdout",
+        "network_evidence": "bloodhound-python -u <user> -p <pass> -d <domain> -ns <dc_ip> -c All",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "도메인에 발을 들인 뒤 Active Directory 공격 경로를 단계별로 정리하는 스킬입니다. 도메인 열거와 BloodHound 그래프로 도메인 관리자까지 가장 짧은 경로를 먼저 찾고, Kerberos 계정 공격, NTLM 릴레이, ADCS 인증서 악용, ACL 권한 경로를 근거에 따라 하나씩 검증합니다. 잠금 정책을 확인하고 진행 내용을 기록하는 점검 절차를 안내합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "AD 침투 테스트",
+            "Kerberos 공격 검증",
+            "ADCS 취약점 점검"
+          ]
+        },
+        "use_when": "도메인에 가입된 호스트나 낮은 권한의 도메인 계정을 확보한 뒤 도메인 관리자까지 이어지는 AD 공격 경로를 검증해야 할 때"
+      }
+    },
     "aeternalabshq/pullmd:skill/pullmd/skills/pullmd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4006,30 +4034,30 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d5a5a0e33d1d1f8886412de317b431dea22e7488",
+      "skill_md_hash": "cd99242fc6491266e0be200280cefcdbb16216df",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Claude Code (the `claude` CLI) is the default. With only `ANTHROPIC_API_KEY` set and no CLI login, the same `--provider claude` runs on the bundled Anthropic Agent SDK.",
-        "category": "ai-agents",
-        "code_evidence": "loki start --detach \"<task>\"          # or an issue ref or PRD path",
-        "network_evidence": "loki start --detach owner/repo#123` or the issue URL (`https://github.com/o/r/issues/42`)",
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run `loki doctor` once; it checks the provider CLI, auth, git and runtime, and prints the fix for each failure.",
+        "network_evidence": "The engine refuses `--model` and `--parallel` with exit 2",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "자율형 소프트웨어 공장 Loki 10 엔진에 작업을 넘기고 실행 끝까지 지켜본 뒤, 결과와 생성된 풀 리퀘스트, 서명된 영수증을 쉬운 말로 정리해 줍니다. 작업 내용으로 검증 기준을 먼저 세우고, 구현과 검증을 거쳐 결과를 영수증으로 남깁니다. 실행이 막히면 엔진이 던지는 질문을 사용자에게 보여 주고 답을 전달해 실행을 이어 갑니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Loki Mode 엔진에 작업을 넘겨 자율적으로 소프트웨어를 만들거나 고치고 검증까지 끝내는 스킬입니다. 과제에서 납품 기준을 정하고 코드를 쓰기 전에 검사 항목을 만든 뒤, 실행이 끝나면 결과와 풀 리퀘스트 링크, 서명된 영수증을 쉬운 말로 정리해 알려 줍니다. 실행 중에 엔진이 질문을 하면 그 질문을 전달하고 답을 받아 작업을 이어갑니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 코드 구현",
-            "버그 수정 자동화",
-            "구현 결과 검증",
-            "풀 리퀘스트 생성"
+            "자율 코드 작성",
+            "소프트웨어 검증",
+            "풀 리퀘스트 생성",
+            "실행 결과 영수증"
           ]
         },
-        "use_when": "기능 추가나 버그 수정을 자율 실행으로 맡기고 결과를 검증 가능한 형태로 받고 싶을 때"
+        "use_when": "기능 추가나 버그 수정을 맡기고 완료 여부를 증명된 결과로 받아야 할 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -9002,35 +9030,6 @@
           ]
         },
         "use_when": "Flow를 따로 작성하지 않고 도구를 가진 Agent 하나로 사용자와 여러 번 대화하는 챗봇을 만들어야 할 때"
-      }
-    },
-    "criccomini/write-like-paul-graham:SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e2fd2c2d62cffe0ad78bdf6fd62f5706e870afaa",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "글을 쓸 때 먼저 답을 분명히 세우고, 구체적인 예시와 간결한 비유로 논리를 전개하도록 돕는 글쓰기 지침입니다. 에세이, 블로그 글, 메모처럼 주장이 중심인 글을 평이하고 대화하듯 다듬을 때 쓸 수 있습니다. 원작자의 말투를 흉내 내지 않고 논리 구조와 문단 운영만 참고하며, 필요할 때만 각주로 단서를 덧붙입니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "writer",
-            "marketer"
-          ],
-          "use_cases": [
-            "에세이 작성",
-            "블로그 글 초안",
-            "논증형 글 다듬기"
-          ]
-        },
-        "use_when": "주장이 분명한 블로그 글이나 에세이 초안을 평이한 문장으로 다시 써야 할 때"
       }
     },
     "crystian/skill-map:.claude/skills/sm-tutorial/fixtures-data/sets/harness/en/__PROVIDER__/skills/check-links/SKILL.md": {
@@ -23449,6 +23448,34 @@
         "use_when": "AI 엔지니어 이직을 준비하면서 내 경력과 지역 조건에 맞는 공개 채용 공고를 회사 제품 조사와 함께 추리고 싶을 때"
       }
     },
+    "lusor-ai/lusor:kits/airbnb-stay-finder/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b3a8d3c7bd66bc0c09204c55beec6b1ac0bb7f43",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Lusor API key from the workspace sidebar",
+        "category": "health-lifestyle",
+        "code_evidence": "npm install",
+        "network_evidence": "LUSOR_API_KEY=\"lusor_...\" DESTINATION=\"Alfama, Lisbon\" NIGHTS=3 GUESTS=2 MAX_NIGHTLY_USD=120 npm start",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "lifestyle",
+        "summary_ko": "Airbnb 앱에서 목적지, 날짜, 인원, 1박 최대 요금을 조건으로 숙소를 검색하고, 카드에 표시된 총액과 1박 요금을 구분해 순위가 매겨진 숙소 목록을 구조화된 JSON으로 정리해 줍니다. 예약이나 메시지 발송 없이 검색 결과만 확인하는 방식입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "숙소 검색",
+            "여행 숙소 비교",
+            "1박 요금 필터"
+          ]
+        },
+        "use_when": "여행 날짜와 1박 예산이 정해진 상태에서 여러 숙소의 1박 가격을 같은 기준으로 비교해야 할 때"
+      }
+    },
     "lusor-ai/lusor:skills/best-buy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25007,17 +25034,17 @@
     "melvynx/kit-cerveau-ia:skills/connect-tool/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "914cc70f485a99758ed0036bea4093e71738789e",
+      "skill_md_hash": "31f206d500501e9f9723e9c5610250ceb7d3aad0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Tell the user where to create the key, with the narrowest permissions that fit, and to run `python3 ~/.agents/skills/<tool>-cli/scripts/<tool>.py login` in their terminal (hidden input).",
+        "account_evidence": "Tell the user where to create the key, with the narrowest permissions that fit",
         "category": "ai-agents",
-        "code_evidence": "Run `<run> <command>`; check `--help` before a command you have not used.",
-        "network_evidence": "download a file it links only when a step needs it, with `curl -fsSL https://raw.githubusercontent.com/Melvynx/ai-sprint-skills/main/skills/connect-tool/<path> -o <scratch>/<file>`",
+        "code_evidence": "Copy [scripts/cli_template.py](scripts/cli_template.py) to `~/.agents/skills/<tool>-cli/scripts/<tool>.py` and fill the constants",
+        "network_evidence": "download a file it links only when a step needs it, with `curl -fsSL https://raw.githubusercontent.com/Melvynx/kit-cerveau-ia/main/skills/connect-tool/<path> -o <scratch>/<file>`",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "mcp",
-        "summary_ko": "Notion, Stripe 같은 외부 도구를 어떤 폴더에서든 에이전트가 쓸 수 있도록 연결해 줍니다. 공식 CLI가 있으면 설치하고 로그인해 확인하고, 없으면 공식 API 문서를 바탕으로 간단한 Python CLI를 만듭니다. 마지막에는 해당 도구의 명령을 정리한 전역 스킬을 만들어 주며, 진행은 질문을 하나씩 주고받으며 이루어집니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "Notion, Stripe 같은 외부 도구를 어느 폴더에서든 쓸 수 있도록 연결해 주는 스킬입니다. 공식 CLI가 있으면 설치하고 로그인까지 안내하며, 없으면 API 문서를 바탕으로 한 파일짜리 Python CLI를 만들어 줍니다. 연결이 끝나면 확인용 읽기 명령을 실행해 동작을 검증하고, 해당 도구 전용 스킬 파일을 작성해 Claude Code에서 바로 호출할 수 있게 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25027,11 +25054,11 @@
           "use_cases": [
             "외부 도구 연결",
             "CLI 설치",
-            "API 키 설정",
-            "에이전트 전역 스킬 생성"
+            "API용 CLI 제작",
+            "스킬 파일 작성"
           ]
         },
-        "use_when": "Notion이나 Stripe 같은 서비스를 에이전트에서 바로 쓰고 싶은데 연결 방법을 모를 때"
+        "use_when": "Notion이나 Stripe 같은 도구를 여러 프로젝트의 에이전트에서 공통으로 쓰고 싶을 때"
       }
     },
     "mengto/skills:agent-skills/3d/3d-four-seasons/SKILL.md": {
@@ -25478,17 +25505,17 @@
     "microsoft/hve-core:plugins/base/skills/hve-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "83b3b372a4cb8037c002fcd53a14238c6f9570cd",
+      "skill_md_hash": "36252c046eede1b9544e00a4bc31acd372d9628d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "npx",
+        "code_evidence": "Run environment detection:",
         "network_evidence": "Clone-based methods require git on PATH and network access.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "VS Code와 Copilot CLI에 HVE-Core를 설치하는 방법을 골라 안내하고, 설치 후 구성과 검증까지 이어서 확인합니다. 플러그인, 팀 기본 설정, 저장소 복사, 확장, 클론 중에서 상황에 맞는 경로를 추천하며, 설치 전에는 사용자 동의를 받고 파일을 바꾸기 전에는 매번 허가를 구합니다. 이미 설치된 HVE-Core가 있으면 업그레이드 여부도 묻습니다.",
+        "summary_ko": "VS Code와 Copilot CLI에 HVE-Core를 설치하고 설정하는 과정을 단계별로 안내합니다. 플러그인, 팀 기본 설정, 저장소 복사, 확장 프로그램, 클론 중에서 상황에 맞는 방법을 고르게 하고, 선택한 경로에 맞춰 설치 후 검증까지 진행합니다. 기존 설치가 있으면 업그레이드나 점검만 따로 수행할 수 있습니다. 파일을 바꾸기 전에는 사용자의 명시적 승인을 받습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25496,12 +25523,12 @@
           ],
           "use_cases": [
             "HVE-Core 설치",
-            "VS Code 설정",
-            "Copilot 플러그인 구성",
-            "설치 검증"
+            "Copilot 설정",
+            "설치 검증",
+            "HVE-Core 업그레이드"
           ]
         },
-        "use_when": "VS Code나 Copilot CLI에 HVE-Core 에이전트와 스킬을 처음 설치하거나 기존 설치를 업그레이드하려 할 때"
+        "use_when": "HVE-Core 에이전트와 스킬을 VS Code의 Copilot에 설치하거나 설치 상태를 점검해야 할 때"
       }
     },
     "microsoft/power-platform-skills:plugins/code-apps/skills/add-connector/SKILL.md": {
@@ -27492,30 +27519,31 @@
     "neuralinitiative/claude-dnd-skill:skills/dnd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2f7849647d231bf5c248e1aa27240155e75d02ed",
+      "skill_md_hash": "b8af6efa3e0e39378af4095d476c96e671875d00",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "health-lifestyle",
-        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/xp.py award \\",
-        "network_evidence": null,
+        "category": "other",
+        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/dice.py d20+5 --silent",
+        "network_evidence": "Install: npm install or pip install may be required for display companion; display/send.py sends data to a local Flask SSE display",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "lifestyle",
-        "summary_ko": "D&D 5e 캠페인을 여러 세션에 걸쳐 진행하도록 돕는 던전 마스터 도우미입니다. 캠페인 생성과 불러오기, 캐릭터와 전투 관리, NPC 생성, 주사위 굴림, 세션 상태 저장을 맡으며, 2014년판과 2024년판 규칙 중 캠페인별로 고른 규칙을 따릅니다. 화면 표시 도구와 함께 쓸 수 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "D&D 5e 캠페인을 여러 세션에 걸쳐 진행하도록 돕는 던전 마스터 도우미입니다. 캠페인 생성과 불러오기, 캐릭터 관리, 전투 추적, NPC 생성, 주사위 굴림, 세션 상태 저장을 맡으며 진행 상황은 캠페인 파일에 남습니다. 2014년판과 2024년판 규칙을 캠페인별로 구분해 적용합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
             "D&D 캠페인 진행",
-            "TRPG 던전 마스터",
-            "전투 관리",
-            "NPC 생성"
+            "전투 추적",
+            "NPC 생성",
+            "주사위 굴림",
+            "세션 상태 저장"
           ]
         },
-        "use_when": "여러 회차에 걸쳐 이어지는 D&D 5e 캠페인을 AI와 함께 진행하고 싶을 때"
+        "use_when": "친구들과 D&D 5e 캠페인을 여러 번에 나눠 이어서 진행하고 싶고, 전투와 주사위와 NPC를 AI 진행자가 맡아 주길 원할 때"
       }
     },
     "neuron-one/godmode:skills/ai-training/ml-training/SKILL.md": {
@@ -30815,17 +30843,17 @@
     "phuryn/product-engineering:agent-harness/skills/flight-deck/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b148aafd2d14a9c01537fb9c4c2037f843f5bbdf",
+      "skill_md_hash": "4c4bf0baa413e018d4b8de48936ef45cbd636c5b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Rewrite `STATUS.md` in place to describe only what is true now.",
-        "network_evidence": null,
+        "category": "productivity",
+        "code_evidence": "Use `assets/owner-page.html`, following `references/owner-page.md`; use `OWNER.md` only when the tool does not exist.",
+        "network_evidence": "Refresh the owner's page at each milestone, closed stage or phase, and new ask.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "긴 작업이나 여러 세션에 걸친 작업의 현재 상태를 STATUS.md와 LOG.md에 기록하고, 컨텍스트가 압축된 뒤에도 무엇이 실행 중이고 무엇이 막혔는지 바로 파악하도록 돕습니다. 소유자가 답할 질문만 모은 상태 페이지를 만들어 진행 보고서로 쓸 수 있습니다. 짧은 작업에는 맞지 않고, 백그라운드 작업이나 여러 시간 걸리는 실행을 다룰 때 씁니다.",
+        "subcategory": "project-management",
+        "summary_ko": "긴 작업을 여러 세션에 걸쳐 이어갈 때 현재 상태를 STATUS.md와 LOG.md에 기록하고, 소유자가 답하고 확인할 수 있는 페이지를 만들어 진행 상황을 한눈에 정리하도록 돕는 스킬입니다. 컨텍스트가 압축된 뒤에도 실행 중인 작업, 대기 중인 항목, 막힌 이유를 파일에서 바로 확인할 수 있게 하고, 상태 보고서나 진행 덱도 이 기록에서 만듭니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30834,12 +30862,12 @@
           ],
           "use_cases": [
             "작업 상태 기록",
-            "진행 보고서 작성",
-            "장기 작업 재개",
-            "소유자 확인 질문 관리"
+            "진행 상황 보고",
+            "장기 작업 이어가기",
+            "소유자 결정 요청"
           ]
         },
-        "use_when": "여러 시간 걸리는 빌드나 백그라운드 작업이 컨텍스트 압축을 넘어 이어져 상태를 잃을 위험이 있을 때"
+        "use_when": "여러 시간 걸리는 작업이나 위임한 빌드와 리뷰가 컨텍스트 압축 뒤에도 상태를 잃지 않아야 할 때"
       }
     },
     "phuryn/work-humanizer:skills/work-humanizer/SKILL.md": {
@@ -32070,30 +32098,30 @@
     "redhat-et/ripwire:skills/ripwire-graph-query/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "92497e6bd2c1ed1c712e4dd907acaeb91705cde4",
+      "skill_md_hash": "ebc921026d6fa29ad740163f50f4b88f3f5963da",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "ripwire <dir> --graph-query='fanin(all,10)'",
+        "code_evidence": "ripwire <dir> --graph-query='and(cx(all,15),file(all,\"src/\"))'",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "복잡도가 높은 함수가 특정 심볼에 닿는지처럼 단일 명령으로 답하기 어려운 호출 그래프 질문을, 종류·복잡도·호출자 수·파일 경로·홉 수 조건을 조합해 풀어 줍니다. 조건에 맞는 심볼이 중요도 순으로 정렬되어 나오며, 전체 개수와 표시된 개수를 비교해 결과가 상한에 걸렸는지 확인할 수 있습니다. 호출 관계는 이름을 기준으로 따라가므로 동적 디스패치나 콜백은 빠질 수 있고, 잘못된 식은 구문 오류만 보고합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "ripwire의 --graph-query 표현식으로 호출 관계 그래프에서 여러 조건을 조합해 함수나 심볼을 찾아 줍니다. 복잡도, 호출 수, 파일 경로, 종류를 함께 걸러 중요도 순으로 목록을 보여 주며, 호출자나 피호출자를 몇 단계까지 따라갈지 제한할 수 있습니다. 결과가 상한에 걸렸는지와 이름 기반 연결의 한계도 함께 확인하도록 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "리팩터링 범위 파악",
-            "호출 관계 분석",
-            "영향 범위 확인",
-            "공개 API 식별"
+            "호출 그래프 분석",
+            "리팩터링 후보 찾기",
+            "영향 범위 파악",
+            "API 표면 확인"
           ]
         },
-        "use_when": "복잡도가 높은 함수 중 특정 디렉터리 안에서 호출 범위가 넓은 것을 리팩터링 전에 골라야 할 때"
+        "use_when": "복잡도가 높은 함수 중 특정 경로 아래에 있는 것만 골라 리팩터링 후보를 정해야 할 때"
       }
     },
     "redhat-et/ripwire:skills/ripwire-layers/SKILL.md": {
@@ -33119,17 +33147,17 @@
     "rrrrrredy/research-toolkit:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "77ae87f646966948864534c7ec2fcd079be711cd",
+      "skill_md_hash": "3e0e68123d8db49d7f5eaabf31a75ef14657fc46",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "printf '%s\\n' '{\"task\":\"study\",\"language\":\"en\",\"route\":\"deep\",\"brief\":{\"question\":\"TOPIC\"}}' | python3 scripts/research_workflow.py start --workspace \"../research-work\" --request -",
-        "network_evidence": "Scout unfamiliar ground before splitting questions. Without search permission or tools, say which external evidence you cannot check.",
+        "code_evidence": "python3 scripts/research_workflow.py start --workspace \"../research-work\" --request -",
+        "network_evidence": "Research a topic from scratch in English or Chinese, turn evidence into a traceable report",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "주제 하나를 받아 새로 조사하고, 찾은 근거를 출처 위치와 함께 추적 가능한 보고서로 정리합니다. 이미 가진 초안을 다듬거나 독립적인 검토를 받는 용도로도 쓸 수 있습니다. 질문 정리, 자료 수집과 검증, 초안 작성, 독립 검토, 전달 순서로 진행하며 확인하지 못한 부분은 공백으로 남겨 보고합니다.",
+        "summary_ko": "주제를 처음부터 조사해 근거를 추적 가능한 보고서로 정리하고, 기존 초안을 고치거나 독립적인 검토 의견을 받을 수 있습니다. 조사 질문을 나누고 출처와 반대 근거를 확인한 뒤, 작성자와 다른 검토자가 초안을 점검하는 절차로 진행합니다. 근거가 부족하거나 검토를 마치지 못하면 남은 한계와 공백을 보고서에 함께 밝힙니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33137,13 +33165,12 @@
             "writer"
           ],
           "use_cases": [
-            "자료 조사",
-            "보고서 작성",
-            "초안 검토",
-            "근거 검증"
+            "주제 조사",
+            "출처 기반 보고서 작성",
+            "초안 검토"
           ]
         },
-        "use_when": "특정 주제를 출처가 붙은 보고서로 정리해야 하거나, 이미 쓴 원고에 대해 독립적인 검토가 필요할 때"
+        "use_when": "특정 주제의 최신 자료를 모아 출처가 달린 보고서가 필요할 때"
       }
     },
     "rshankras/claude-code-apple-skills:skills/apple-intelligence/SKILL.md": {
@@ -39220,32 +39247,32 @@
     "uipath/skills:skills/uipath-admin/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f6fda498f4b8002352b4806b29069442557e6a63",
+      "skill_md_hash": "e9494663c8c736494b541bdc38fffc7a859aca9f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Run `uip login status --output json`. If unauthenticated, stop and ask the user to run `uip login`; it opens an interactive browser flow and must not run in automated/non-interactive sessions.",
+        "account_evidence": "Verify login first: Run `uip login status --output json`. If unauthenticated, stop and ask the user to run `uip login`; it opens an interactive browser flow",
         "category": "other",
         "code_evidence": "Run `uip login status --output json`. If unauthenticated, stop and ask the user to run `uip login`",
-        "network_evidence": "Find public IP | `ip-restriction my-ip --output json`; return `Data.ipAddress`",
+        "network_evidence": "Resolve region before tenant creation: Run `organizations regions list` first because `--region` is required and region-aware.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "business-ops",
-        "summary_ko": "UiPath 조직의 사용자, 그룹, 역할, 권한, IP 제한, 감사 로그를 uip admin 명령으로 관리하고 접근 거부나 로그인 문제를 진단하도록 돕습니다. 역할 할당 전에 주체를 확인하고 권한 범위를 검증하며, 감사 조회는 조직과 테넌트 범위를 나누어 처리합니다. 쓰기 작업 전에는 영향을 설명하고 확인을 받습니다.",
+        "summary_ko": "UiPath 조직의 사용자, 그룹, 로봇 계정, 역할과 권한, 테넌트, IP 제한, 감사 로그를 uip admin 명령으로 관리하고 점검합니다. 권한 거부나 로그인 실패, IP 차단 같은 접근 문제의 원인을 단계별로 찾아 줍니다. 감사 이벤트 조회와 내보내기, 특정 이벤트를 기록에서 제외하는 규칙 관리도 함께 다룹니다. 쓰기 작업 전에는 대상을 확인하고 영향 범위를 알린 뒤 승인을 받습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general",
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "사용자 및 그룹 관리",
-            "역할 권한 설정",
-            "접근 거부 진단",
+            "UiPath 사용자 관리",
+            "역할 및 권한 점검",
             "감사 로그 조회",
-            "IP 제한 설정"
+            "IP 제한 설정",
+            "접근 오류 문제 해결"
           ]
         },
-        "use_when": "UiPath 사용자에게 역할을 부여했는데 접근이 거부될 때, 또는 특정 기간의 로그인과 관리 활동을 감사 로그로 확인해야 할 때"
+        "use_when": "사용자 권한이 적용되지 않아 403 오류가 날 때, 특정 기간의 로그인이나 리소스 변경 감사 기록을 뽑아야 할 때"
       }
     },
     "unbrowse-ai/unbrowse:unbrowse-browser/skill-data/protected-vercel-deployments/SKILL.md": {
@@ -43349,6 +43376,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "8f4770a57b3a3e830e83127eef7586e42c583cc3"
+    },
+    "wapsyed/aesthetic-science:SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "cbdc783fa30a83b5e88986eb56f9d58536292b21"
     },
     "yuan1z0825/nature-skills:skills/nature-paper-to-patent/SKILL.md": {
       "prompt_version": "v6",

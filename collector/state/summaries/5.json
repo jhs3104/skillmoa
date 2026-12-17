@@ -8330,17 +8330,17 @@
     "cloudflare/skills:skills/cloudflare-one/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "61493c0980fdbc39306f68d4cd4b5cc16682ad7e",
+      "skill_md_hash": "097161416827023fed41b4e8b7b3c8c212ffcac6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Access service tokens are a separate credential from Cloudflare API tokens. Use the service token's Client ID and Client Secret, not an API token, to authenticate to an Access application.",
+        "account_evidence": "Check whether an Access service token is available and authorized for the application.",
         "category": "devops",
-        "code_evidence": "Retrieve current information from the [Cloudflare One docs]",
-        "network_evidence": "Retrieve current information from the [Cloudflare One docs](https://developers.cloudflare.com/cloudflare-one/index.md), the Cloudflare docs MCP server, or the Cloudflare API schema.",
+        "code_evidence": "Send both service-token credentials as headers on the original request:",
+        "network_evidence": "Before citing limits, settings, API fields, category IDs, or exact UI paths, retrieve current information from the [Cloudflare One docs]",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "infrastructure",
-        "summary_ko": "Cloudflare One 기반 Zero Trust와 SASE 환경의 설계, 설정, 장애 점검, 검토를 도와주는 스킬입니다. 현재 구성과 리소스를 먼저 확인한 뒤 변경안, 검증 방법, 롤백 절차를 정리해 줍니다. 에이전트나 스크립트가 Cloudflare Access로 보호된 웹페이지나 API에 접근해야 할 때 서비스 토큰을 헤더로 보내 인증하는 방법도 안내합니다.",
+        "summary_ko": "Cloudflare One 제로 트러스트와 SASE 배포를 설계하고 설정하며 문제를 진단하고 검토하는 데 필요한 절차를 안내합니다. Access, Gateway, 기기 클라이언트, Tunnel 등 관련 제품을 확인하고, 변경안에 사전 조건, 검증 방법, 롤백 계획을 함께 정리합니다. 에이전트나 스크립트가 Cloudflare Access 보호 웹페이지나 API에 접근해야 할 때 서비스 토큰을 헤더로 보내는 방법도 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -8348,13 +8348,14 @@
             "general"
           ],
           "use_cases": [
-            "Cloudflare Access 설정",
-            "Zero Trust 정책 점검",
+            "Cloudflare Zero Trust 설정",
+            "Access 정책 설계",
+            "프라이빗 네트워크 연결",
             "서비스 토큰 인증",
-            "사이트 연결 설계"
+            "Gateway 트래픽 정책"
           ]
         },
-        "use_when": "사내 웹앱이나 API를 Cloudflare Access 뒤에 두었는데 스크립트나 에이전트가 로그인 페이지에서 막힐 때"
+        "use_when": "Cloudflare Access나 Zero Trust 정책을 새로 설계하거나 기존 설정의 문제를 찾아야 할 때"
       }
     },
     "cloudwave818/ieee-skills:skills/ieee-experiment/SKILL.md": {
@@ -19587,32 +19588,31 @@
     "kanghelyu/dsh-deepseek-flow:skills/deepseek-flow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "573532b4bac39f827dc4d06780b41c753144710c",
+      "skill_md_hash": "530d5dc894c3da8dcff06da4084d79158680dc5d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "- **Run** a named DSF skill with `flow_use` first, once per invocation. Use its exact technical name or flow ID.",
+        "account_evidence": "DeepSeek Harness",
+        "category": "ai-agents",
+        "code_evidence": "Run a named DSF skill with `flow_use` first, once per invocation.",
         "network_evidence": "- **Capture** repeated tasks, recurring corrections, fixed checklists, templates or reusable scripts. Check `flow_list` across sessions first. Reuse or update a match. For a clear new procedure, brief",
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "DeepSeek Harness에서 반복되는 작업 절차를 재사용 가능한 워크플로로 만들어 저장하고, 저장된 워크플로를 찾아 단계별로 실행하거나 편집합니다. 각 단계의 입력, 분기, 확인 기준을 정해 두고 실행 결과를 평가하며, 문제가 드러나면 워크플로 전체를 고쳐 씁니다.",
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "DeepSeek Harness에서 반복되는 절차를 재사용 가능한 DSF 스킬이나 시각적 Markdown 워크플로로 설계하고 실행하도록 돕습니다. 기존 흐름을 찾아 호출하거나, 반복 작업을 새 흐름으로 저장하고, 단계와 분기 조건을 편집할 수 있습니다. 실행 결과는 한 번에 전달되며, 이후 평가 기록을 바탕으로 다음 실행에 쓸 개선안을 준비합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
             "워크플로 설계",
             "반복 절차 저장",
-            "SOP 편집",
-            "워크플로 실행",
-            "실행 결과 평가"
+            "SOP 실행",
+            "워크플로 평가"
           ]
         },
-        "use_when": "같은 절차를 매번 처음부터 지시하고 있어 단계와 확인 기준이 정해진 워크플로로 저장해야 할 때"
+        "use_when": "같은 입력과 검증 절차로 반복되는 작업을 DeepSeek Harness의 워크플로로 저장하거나 기존 워크플로를 실행해야 할 때"
       }
     },
     "kar2phi/video-lens:skills/video-lens/SKILL.md": {
@@ -22094,6 +22094,34 @@
         "use_when": "풀 리퀘스트나 변경된 코드를 보안과 성능 관점까지 포함해 체계적으로 검토해야 할 때"
       }
     },
+    "lusor-ai/lusor:kits/authenticated-purchase/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6e8742cf1b371b81e1f2c5c3999ed801522f706c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Save the referenced credentials in the Lusor app under **Vault** before starting the run.",
+        "category": "ai-agents",
+        "code_evidence": "npm start",
+        "network_evidence": "LUSOR_API_KEY=\"lusor_...\" \\",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "쇼핑 앱에서 저장된 계정 정보로 로그인해 결제 직전까지 진행하는 스킬입니다. 계정 정보는 모델에 전달되지 않고 휴대폰에 직접 입력되며, 주문 확정 전에 상품명과 소계, 세금, 총액을 보여 주고 사람이 승인해야 주문을 넣습니다. 총액이 설정한 상한을 넘거나 확인할 수 없으면 결제를 취소합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "쇼핑 앱 결제 자동화",
+            "휴대폰 자동화",
+            "주문 승인 절차"
+          ]
+        },
+        "use_when": "쇼핑 앱에서 로그인 후 특정 상품을 결제 직전까지 자동으로 준비하고 최종 주문만 직접 확인하고 싶을 때"
+      }
+    },
     "lusor-ai/lusor:skills/settings/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24263,17 +24291,17 @@
     "microsoft/hve-core:plugins/delivery/skills/documentation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6468d0a8826ae663dec186b57bb202fcd65b7b08",
+      "skill_md_hash": "1b61262b19dd754e2d33cd728f9a65cabeca68a4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "Run the narrowest applicable local-safe validators (`references/validation-toolchain.md`)",
+        "category": "other",
+        "code_evidence": "Run applicable local-safe checks from `references/validation-toolchain.md`",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "editing",
-        "summary_ko": "저장소의 문서를 감사하고, 코드 변경으로 생긴 문서 불일치를 찾고, 문서를 검증하고, 가이드와 레퍼런스 문서를 작성하고, cspell 맞춤법 검사 설정을 정리하는 절차를 한 스킬에서 다룹니다. 모드를 고르면 해당 모드에 필요한 참고 자료만 읽어 점검하고, 로컬에서 실행 가능한 검사 결과와 CI 상태를 구분해 기록합니다. 접근성이나 RAI처럼 정식 평가가 필요한 항목은 전용 스킬로 넘깁니다.",
+        "subcategory": "misc",
+        "summary_ko": "저장소의 문서를 감사하고, 코드 변경으로 생긴 문서 불일치를 찾고, 문서를 검증하고, 가이드와 레퍼런스 문서를 작성하며, cspell 철자 검사 설정을 정리합니다. 모드를 고르면 해당 모드에 필요한 참고 자료만 읽고 진행하며, 로컬에서 실행 가능한 검사 결과와 CI 상태를 구분해 보고합니다. 정식 접근성 평가, 책임 있는 AI 평가, 보안 평가는 해당 전문 스킬로 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24285,10 +24313,10 @@
             "문서 불일치 점검",
             "문서 검증",
             "문서 작성",
-            "cspell 맞춤법 설정"
+            "철자 검사 설정"
           ]
         },
-        "use_when": "코드를 고친 뒤 README나 가이드가 실제 동작과 어긋났는지 확인하고 수정해야 할 때"
+        "use_when": "저장소 문서가 최신 코드와 맞는지 확인하고, 어긋난 부분을 수정 제안으로 정리해야 할 때"
       }
     },
     "microsoft/postgres-skills:plugin/skills/migrate-oracle-app/SKILL.md": {
@@ -24411,31 +24439,31 @@
     "microsoft/skills-for-fabric:skills/eventhouse-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6350af89d9cdc522d40eda0d2e3801bab5b61b4b",
+      "skill_md_hash": "de685d9e1020af2579e41b2fbdfdb1c948502b52",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "> `x-ms-fabric-skill: eventhouse-cli` (`az rest`: `--headers \"x-ms-fabric-skill=eventhouse-cli\"`),",
-        "network_evidence": "> **Telemetry — MANDATORY.** Every `api.fabric.microsoft.com` call must carry",
+        "code_evidence": "Run the matching command against the live workspace",
+        "network_evidence": "Every `api.fabric.microsoft.com` call must carry",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "database",
-        "summary_ko": "Fabric Eventhouse와 KQL 데이터베이스에서 테이블, 함수, 보존 정책, 머티리얼라이즈드 뷰를 만들고 데이터 적재를 관리합니다. 읽기 전용 KQL로 실시간과 시계열 데이터를 분석하고, 레이크하우스나 웨어하우스 테이블을 OneLake 바로가기로 연결해 KQL에서 조회할 수 있게 합니다. 요청에 맞는 작업 모드를 고른 뒤 해당 참조 문서를 읽고 단계별로 진행합니다.",
+        "summary_ko": "Fabric Eventhouse와 KQL 데이터베이스에서 테이블, 함수, 정책, 구체화된 뷰를 만들고 관리하며 데이터를 수집합니다. 또한 OneLake 테이블을 KQL 데이터베이스에 바로가기로 연결해 external_table()로 조회하도록 돕고, 읽기 전용 KQL로 데이터를 분석합니다. 요청 종류에 따라 작성, 조회, 바로가기 중 하나의 절차를 골라 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "data"
+            "data",
+            "developer"
           ],
           "use_cases": [
-            "KQL 테이블 생성",
-            "KQL 쿼리 실행",
-            "데이터 적재 관리",
-            "OneLake 바로가기 연결"
+            "KQL 테이블 관리",
+            "데이터 수집",
+            "KQL 쿼리 분석",
+            "OneLake 바로가기"
           ]
         },
-        "use_when": "실시간 센서 데이터를 담을 KQL 테이블과 보존 기간 정책을 만들어야 할 때"
+        "use_when": "Eventhouse에 센서 데이터 테이블을 만들고 보존 기간 정책을 설정해야 할 때"
       }
     },
     "microsoftdocs/agent-skills:skills/azure-anyscale-on-azure/SKILL.md": {
@@ -29775,17 +29803,17 @@
     "pengxiaoan/autocad-dwg-redraw-skill:skills/autocad-image-redraw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca2f2f080cf7edd951a894921df560ed58b2d5e4",
+      "skill_md_hash": "90757dd2458fb1b5d6a71c3ead7508c28cee891d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python scripts\\preflight_image_redraw.py --image input.jpg --mode general --output reports\\input-preflight.json",
-        "network_evidence": "python -m pip install pywin32 pillow numpy opencv-python ezdxf pymupdf",
+        "network_evidence": "python -m pip install pillow numpy opencv-python ezdxf pymupdf scikit-image",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "스크린샷, 스캔, 사진, 손그림 같은 이미지 도면을 편집 가능한 DWG/DXF 도면으로 다시 그려 줍니다. 입력 이미지의 품질을 먼저 점검하고, 치수와 보정 기준을 명세로 정리해 검증한 뒤 AutoCAD에서 도면을 만듭니다. 결과 도면은 원본과 비교해 어긋난 부분을 찾고, 최종 상태와 근거 보고서를 함께 남깁니다. 픽셀 유사도만으로 실제 치수가 맞다고 보지 않습니다.",
+        "summary_ko": "사진, 스캔, 스케치, 스크린샷 속 도면을 수정 가능한 AutoCAD DWG/DXF로 다시 그려 줍니다. 기울어 찍힌 종이는 네 꼭짓점 기준으로 바로잡고, 알려진 치수나 보정 기준으로 축척을 맞춥니다. 결과는 사전 점검, 사양 검증, CAD 파일 검사, 원본과의 비교 단계를 거쳐 pass, needs_review, blocked 중 하나의 판정으로 정리됩니다. 치수가 명확하지 않은 이미지는 물리적 정확도를 보장하지 않으며, 실제 치수 근거가 부족하면 시각적 추적으로 제한됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -29793,13 +29821,13 @@
             "designer"
           ],
           "use_cases": [
-            "이미지 도면 재작성",
-            "DWG 도면 생성",
-            "DXF 변환",
-            "도면 검증"
+            "이미지 도면 CAD 변환",
+            "사진 도면 보정",
+            "DWG 재작도",
+            "치수 검증"
           ]
         },
-        "use_when": "스캔한 도면 사진을 치수 근거를 기록하면서 편집 가능한 DWG 도면으로 다시 그려야 할 때"
+        "use_when": "기울어 찍은 기계 도면 사진을 치수가 맞는 편집 가능한 DWG로 바꿔야 할 때"
       }
     },
     "pennantpholeap/r18-anthropics-claude-code-security:SKILL.md": {
