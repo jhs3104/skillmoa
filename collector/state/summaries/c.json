@@ -13412,17 +13412,17 @@
     "fallow-rs/fallow-skills:fallow/skills/fallow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "20dd24ad6cb570a52149407cf0c085403d30371b",
+      "skill_md_hash": "08cfe4ff641527f013e026240e0c19adc562f82c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "fallow dead-code --format json --quiet",
-        "network_evidence": "npm install -g fallow      # prebuilt binaries (fastest, recommended)",
+        "code_evidence": "fallow audit --format json --quiet --base main",
+        "network_evidence": "description: Keep TypeScript and JavaScript codebases clean without reading every line. Catches changed-code PR risk, dead code, duplication, architecture rule violations, import cycles, complexity ho",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "TypeScript와 JavaScript 프로젝트에서 사용되지 않는 파일, export, 의존성을 찾아 정리할 후보를 보여 줍니다. 순환 의존, 중복 코드, 복잡도가 높은 함수, 아키텍처 경계 위반도 함께 점검하며, 지원되는 항목은 미리보기를 거쳐 자동으로 고칠 수 있습니다. 변경한 코드의 PR 위험을 확인하거나 테스트가 잡지 못하는 변경을 찾는 데도 쓰입니다. 결과는 분석 근거를 담은 JSON으로 받아 에이전트가 읽을 수 있습니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "TypeScript와 JavaScript 프로젝트에서 쓰이지 않는 파일, export, 의존성을 찾고, 중복 코드, 순환 참조, 아키텍처 경계 위반, 복잡도가 높은 함수를 함께 점검합니다. 변경된 코드의 PR 위험도를 판정하고, 자동 수정은 미리보기를 먼저 보여준 뒤 사용자 승인을 받아 적용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13430,13 +13430,12 @@
           ],
           "use_cases": [
             "미사용 코드 정리",
-            "순환 의존 점검",
+            "PR 위험도 점검",
             "코드 중복 탐지",
-            "PR 위험 점검",
-            "아키텍처 경계 검사"
+            "순환 참조 확인"
           ]
         },
-        "use_when": "프로젝트에서 사용되지 않는 코드와 의존성을 찾아 정리하거나 커밋 전에 변경 코드의 위험을 점검해야 할 때"
+        "use_when": "PR을 올리기 전에 변경된 코드에 미사용 export나 순환 참조 같은 문제가 없는지 확인해야 할 때"
       }
     },
     "fcakyon/claude-codex-settings:plugins/agent-browser/skills/derive-client/SKILL.md": {
@@ -13818,30 +13817,30 @@
     "firebase/agent-skills:skills/firebase-crashlytics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c54b3db987ba0babe5b1057429ed26a0385c920",
+      "skill_md_hash": "4e5066d28988a6596aa4db6f1c5b15d35327f09b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Provisioning Crashlytics requires both a Firebase project and a Firebase app,",
+        "account_evidence": "Web apps additionally require Blaze (pay-as-you-go) billing and backend provisioning via `firebase crashlytics:setup` or the",
         "category": "devops",
-        "code_evidence": "compatibility: This skill is best used with the Firebase CLI, but does not require it. Firebase CLI can be accessed through `npx -y firebase-tools@latest`.",
+        "code_evidence": "npx -y firebase-tools@latest",
         "network_evidence": "Use your web-fetching tooling to read [https://firebase.google.com/docs/crashlytics/llms.txt](https://firebase.google.com/docs/crashlytics/llms.txt).",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "monitoring",
-        "summary_ko": "Firebase Crashlytics를 Android, iOS, 웹 앱에 설정하고 충돌 보고를 수집하도록 안내합니다. 플랫폼별 SDK 설정 절차를 참고 문서로 연결하고, 커스텀 키와 로그, 사용자 식별자, 비치명적 예외 보고처럼 충돌 보고를 더 쓸모 있게 만드는 방법을 정리해 줍니다. Firebase CLI의 MCP 서버를 설치하면 앱에서 모인 충돌 데이터를 읽는 방법도 함께 안내합니다.",
+        "summary_ko": "Android, iOS, 웹(공개 미리보기)에서 앱 충돌과 오류를 수집하는 Crashlytics를 설정하고 활용하는 방법을 안내합니다. 프로젝트와 앱 준비, 플랫폼별 SDK 설정 절차를 따라가며, 사용자 식별자와 커스텀 키·로그, 비치명적 예외 보고를 더해 충돌 리포트를 분석하기 쉽게 만드는 법을 설명합니다. 터미널이나 에이전트에서 Firebase CLI로 충돌 데이터를 조회하는 방법도 포함됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Crashlytics 설정",
-            "앱 충돌 보고",
+            "충돌 리포트 설정",
+            "앱 오류 모니터링",
             "비치명적 예외 기록",
-            "충돌 데이터 조회"
+            "Crashlytics SDK 연동"
           ]
         },
-        "use_when": "앱에 충돌 보고를 처음 붙이거나 Crashlytics로 수집한 충돌 정보를 디버깅에 활용해야 할 때"
+        "use_when": "앱에 충돌 리포트를 붙이거나 웹 자바스크립트 오류를 모니터링하려고 Crashlytics를 처음 설정해야 할 때"
       }
     },
     "firecrawl/cli:skills/firecrawl-interact/SKILL.md": {
@@ -13988,6 +13987,36 @@
           ]
         },
         "use_when": "배포 후 특정 입력에서 앱이 멈추는데 원인을 모를 때 최소 수정과 회귀 테스트가 필요할 때"
+      }
+    },
+    "flaplaunchpad/flap-sh:skills/launch-bnb-token-on-flap/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f55a085a48233394ccea6137f43bada434f4c669",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": "Follow `references/meta-upload.md` to upload the image and metadata JSON to Flap's upload API.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "web3",
+        "summary_ko": "Flap(BNB 체인)에서 세금 부과형 토큰(Tax Token V3)을 발행하는 절차를 단계별로 안내합니다. 기준 토큰과 금고 설정, 세율과 분배 비율, 토큰 이름과 이미지, 주소 패턴을 차례로 정하고 발행에 필요한 트랜잭션 데이터를 구성합니다. 발행이 끝나면 토큰 주소와 확인 링크를 받을 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "토큰 발행",
+            "BNB 체인 토큰",
+            "세금 토큰 설정",
+            "토큰 메타데이터 등록"
+          ]
+        },
+        "use_when": "BNB 체인에서 세금 토큰을 새로 발행하려는데 기준 토큰, 세율, 메타데이터 설정을 단계별로 정해야 할 때"
       }
     },
     "florianbruniaux/claude-code-ultimate-guide:.agents/skills/source-command-ccguide-init-docs/SKILL.md": {
@@ -21975,6 +22004,37 @@
         "use_when": "코드로 만든 제품 영상이나 애니메이션에 클릭, 타이핑, 전환 소리와 음악을 넣어야 하는데 합성음처럼 들리는 사운드를 실제 녹음으로 바꿔야 할 때"
       }
     },
+    "leonxlnx/taste-skill:skills/taste-copywriting/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a58eb576c3fdbbbc4e00be518e1ee9751dfd1df7",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "drafting",
+        "summary_ko": "랜딩 페이지, 포트폴리오, 제품 설명, 버튼, 양식, 오류 메시지, 대시보드 문구를 쉬운 말로 새로 쓰거나 고쳐 줍니다. 히어로 영역은 3초 안에 무엇에 관한 것인지 알 수 있도록 주제를 밝히고 그림으로는 알 수 없는 사실 하나를 더하게 정리합니다. 버튼은 2~4단어로 동작과 대상을 분명히 쓰고, 날짜와 가격은 조건과 함께 정확하게 맞춥니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "writer",
+            "product"
+          ],
+          "use_cases": [
+            "랜딩 페이지 문구",
+            "버튼과 오류 메시지",
+            "제품 설명 작성",
+            "대시보드 문구 정리"
+          ]
+        },
+        "use_when": "랜딩 페이지나 버튼, 오류 메시지 문구를 읽는 사람이 헷갈리지 않도록 쉽고 정확하게 고쳐야 할 때"
+      }
+    },
     "leoyeai/agent-master-skills:skills/1password/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23115,30 +23175,30 @@
     "makson179/bello:plugins/bello/skills/bello-config-advisor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8ba174ecf6b087675b2eac0efb49ba19ba0040b9",
+      "skill_md_hash": "dd954e2259ac3cde05cb3c3be1ab6db3099745e7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Account for the user's available subscriptions/API connections and spending preferences; never read or print credentials.",
         "category": "ai-agents",
-        "code_evidence": "python <SKILL_DIR>/scripts/inspect_models.py",
-        "network_evidence": "Refresh the relevant official model pages for price, capability, speed, and effort.",
+        "code_evidence": "Run `python <SKILL_DIR>/scripts/inspect_models.py`, using the Python executable available in the host.",
+        "network_evidence": "Refresh the relevant official model pages for price, capability, speed, effort, and context window.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "작업 파일과 프로덕션 저장소, 사용 가능한 모델 정보를 살펴본 뒤 Bello 실행 전에 쓸 설정 하나를 추천합니다. 계획 단계를 따로 둘지도 함께 판단하며, 비용과 시간을 고려해 품질이 충분한 구성을 고릅니다. 설정은 요청 전까지 적용하지 않고 읽기 전용으로 검토합니다.",
+        "summary_ko": "작업 파일과 프로젝트 코드, 사용자의 품질·비용·시간 우선순위를 살펴 Bello 실행에 쓸 설정 하나를 추천합니다. 계획 단계를 따로 둘지, 리뷰와 서브에이전트를 어떻게 구성할지도 함께 정합니다. 추천만 하며 설정을 적용하거나 작업을 시작하지는 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "Bello 설정 추천",
-            "에이전트 실행 구성",
+            "에이전트 실행 설정",
             "모델 선택",
-            "계획 단계 판단"
+            "계획 단계 결정"
           ]
         },
-        "use_when": "Bello로 코딩 작업을 실행하기 전에 모델과 검토 구성을 골라야 할 때"
+        "use_when": "Bello로 코딩 작업을 돌리기 전에 어떤 모델과 설정 조합이 맞는지 고르고 싶을 때"
       }
     },
     "malob/nix-config:configs/claude/skills/docx/SKILL.md": {
@@ -40826,29 +40886,31 @@
     "yeachan-heo/oh-my-claudecode:skills/arena/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "83ecbc943c0e49b3bc34f7b919c051b2704a8c5e",
+      "skill_md_hash": "ecd88739c2a1a8f84725292afe135871647bfce6",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Multi-provider: seat candidates for model diversity",
         "category": "ai-agents",
-        "code_evidence": "Run parallel candidates at one brief and synthesize one artifact",
-        "network_evidence": "OMC_TEAM_WORKTREE_MODE=detached omc team --no-decompose 1:claude,1:codex,1:gemini \"<brief>\"",
+        "code_evidence": "OMC_TEAM_WORKTREE_MODE=detached omc team --no-decompose 1:claude,1:codex,1:gemini \"<brief>\"",
+        "network_evidence": "Multi-provider: seat candidates for model diversity",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "하나의 과제를 여러 후보가 서로 격리된 작업 공간에서 병렬로 풀게 한 뒤, 평가 기준표에 따라 가장 나은 결과물을 고르고 다른 후보의 좋은 부분을 옮겨 하나의 결과물로 합칩니다. 후보 간 판단 차이를 비교해 설계 선택지가 여럿인 작업의 방향을 정하는 데 도움을 줍니다. 최종 결과는 검증을 거친 하나의 산출물과 어떤 후보에서 무엇을 가져왔는지 밝힌 종합 메모로 정리됩니다.",
+        "summary_ko": "같은 요구사항을 여러 후보가 독립적으로 구현하고, 루브릭 기준으로 가장 나은 결과물을 고른 뒤 다른 후보의 장점을 옮겨 하나의 결과물로 합칩니다. 후보마다 별도 작업 공간을 쓰고, 가능하면 다른 제공자의 모델이 교차 심사를 맡으며, 마지막에 검증 결과와 채택 이유, 후보별 출처를 정리해 줍니다. 명시적으로 호출했을 때만 실행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "설계 대안 비교",
-            "구현 후보 선택",
-            "코드 결과물 종합"
+            "여러 구현 후보 중 선택",
+            "결과물 통합",
+            "에이전트 병렬 실행"
           ]
         },
-        "use_when": "API 구조나 데이터 구조처럼 설계 방향이 여러 개인데 첫 시도로 하나를 고르기 어려운 구현을 앞두고 여러 안을 비교해야 할 때"
+        "use_when": "설계 방식이나 구현 접근이 여러 가지로 가능해 첫 시도가 잘못된 형태로 굳어질 것 같을 때"
       }
     },
     "yichengyang-ethan/oracle3-prediction-market-agent:.claude/skills/pm-agent-strategy-authoring/SKILL.md": {
@@ -42256,6 +42318,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "3aae9a301c6e211c0a720af89b0a77676267aab3"
+    },
+    "daxingvfx/ue-vfx-skill:en/guiyue-free/skills/guiyue-free/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "han characters outside brackets",
+      "skill_md_hash": "847c5d830d96f6eca5ffc5479051a0eab05baa31"
     },
     "dminghao12-dotcom/bluewhite-ppt-skills:blue-report-ppt/SKILL.md": {
       "prompt_version": "v6",

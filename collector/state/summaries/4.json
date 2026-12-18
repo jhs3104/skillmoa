@@ -14128,30 +14128,30 @@
     "getstream/agents:.claude/skills/connectors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "00c4c6e80ba6aaad73886a491ee715082fc387b4",
+      "skill_md_hash": "d43bad1282aee25337222210d475214651cb4673",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "1. **Create the Slack app** in your workspace at https://api.slack.com/apps. In **OAuth &",
+        "account_evidence": "A `slack` consent needs the app's own Slack app. Slack's MCP server admits only Marketplace",
         "category": "ai-agents",
         "code_evidence": "Check the router log first (`docker compose logs -f router` locally).",
-        "network_evidence": "| Check it | `POST /v1/agents/connections/{id}/validate`, then `GET /v1/agents/connections/{id}/tools` |",
+        "network_evidence": "| The catalog | `GET /v1/agents/connectors` |",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "mcp",
-        "summary_ko": "에이전트가 GitHub, Linear, Slack 같은 외부 서비스의 도구를 쓸 수 있도록 커넥터를 설정하는 과정을 정리합니다. 라우터에서 커넥터를 켜고 앱이나 사용자별 계정을 연결한 뒤, 에이전트마다 허용할 도구를 고르는 방법을 다룹니다. Slack 봇 채널 설정과 연결이 멈췄을 때 확인할 항목도 포함합니다.",
+        "summary_ko": "Stream Agents 라우터에서 GitHub, Linear, Slack 같은 외부 서비스의 계정을 에이전트 도구로 연결하는 방법을 안내합니다. 라우터 기능 켜기, 앱 계정 또는 사용자 본인 계정 연결, 에이전트에 허용할 도구 지정, Slack 봇 채널 설정, 연결이 응답하지 않을 때 점검할 항목을 단계별로 다룹니다. 설정 전후에 확인할 내용을 정리한 문서입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "외부 서비스 도구 연결",
-            "OAuth 계정 연동",
-            "Slack 봇 채널 설정",
-            "커넥터 문제 해결"
+            "외부 서비스 계정 연결",
+            "에이전트 도구 바인딩",
+            "Slack 봇 설정",
+            "OAuth 연결 문제 점검"
           ]
         },
-        "use_when": "에이전트가 GitHub나 Linear 계정으로 작업하도록 커넥터를 연결해야 하거나, 연결 후 응답이 없을 때 원인을 찾아야 할 때"
+        "use_when": "사용자 본인의 GitHub나 Linear 계정으로 에이전트가 이슈를 만들도록 라우터에 계정을 연결해야 할 때"
       }
     },
     "ghost-in-the-droid/android-agent:skillhub/ghost/antimine/SKILL.md": {
@@ -29110,7 +29110,7 @@
     "nvidia-omniverse/usd-brep:.agents/skills/smlib-kernel-healing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "419c0e40eb0807c4b1430bfbad46aaf1df2230df",
+      "skill_md_hash": "8d916f47aa367ba646ea9287f14e14ea36cf02dc",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -29118,9 +29118,9 @@
         "code_evidence": "Use $smlib-kernel-healing to find why heal_brep crashes on this imported STEP solid.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "USD 파일이나 STEP 솔리드를 가져올 때 SMLib의 BRep 복구(heal) 단계가 어디서 잘못되는지 찾아 줍니다. 복구 호출 후에도 틈이나 시임, 극점 루프가 남거나 토폴로지 편집 뒤 오래된 속성을 읽는 문제를 단계별로 추적하고, 위반 지점과 기대 상태를 보고하는 방식으로 진행합니다. 복구 단계 순서나 변경 추적을 고칠 때 확인할 항목과 검증 테스트도 안내합니다.",
+        "summary_ko": "SMLib의 BRep 복구(heal_brep, USD 가져오기 중 복구)가 충돌하거나 성공을 보고했지만 틈이나 극점이 남을 때, 어느 단계에서 처음 잘못되었는지 추적하도록 돕습니다. 복구 단계 순서, 변경 추적, 속성 갱신 지점을 점검하는 방법을 정리해 줍니다. 호출 방법 자체나 곡선 매듭 제거는 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -29128,11 +29128,11 @@
           ],
           "use_cases": [
             "BRep 복구 디버깅",
-            "토폴로지 편집 추적",
-            "USD 가져오기 복구 문제"
+            "USD 가져오기 문제 분석",
+            "위상 변경 추적 점검"
           ]
         },
-        "use_when": "heal_brep 실행 후 충돌하거나 성공이라면서 틈과 시임이 남아 있을 때"
+        "use_when": "heal_brep 복구 후에도 틈이나 극점이 그대로 남아 있을 때, 또는 USD 가져오기에서 복구 옵션을 켜자 모델이 예상과 다르게 바뀔 때"
       }
     },
     "nvidia-omniverse/usd-brep:.agents/skills/smlib-kernel-operations/SKILL.md": {
@@ -31810,34 +31810,6 @@
           ]
         },
         "use_when": "웹이나 API에 새로 넣은 A/B 테스트가 트래픽을 설계대로 나누는지와 결과 지표가 정확히 기록되는지 확인해야 할 때"
-      }
-    },
-    "prassanna-ravishankar/repowire:skills/repowire-install/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "96a8853fbf68af74da3ba0c18eb0931b99504e2e",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "repowire setup                  # daemon, hooks, MCP, service (the supported path)",
-        "network_evidence": "curl -sSfL https://raw.githubusercontent.com/prassanna-ravishankar/repowire/main/install.sh | sh",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "로컬 컴퓨터에 repowire CLI와 훅을 설치하거나 점검하고, 여러 에이전트가 서로 연결되는 메시 환경을 확인합니다. 이어서 repowire 스킬 묶음을 설치하거나 최신 버전으로 갱신하고, 필요하면 리뷰·계획·위임에 쓸 기본 백엔드를 설정 파일에 지정합니다. 마지막으로 연결 상태와 드리프트 점검 결과를 보여 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "repowire 설치",
-            "스킬 팩 설치와 갱신",
-            "에이전트 메시 연결 확인"
-          ]
-        },
-        "use_when": "새 컴퓨터에 repowire 에이전트 환경을 처음 구성하거나 설치된 repowire 스킬을 최신 버전으로 맞춰야 할 때"
       }
     },
     "prisma-labs-dev/apple-skills:disabled-skills/guide-swiftui-ui-patterns/SKILL.md": {
@@ -42625,31 +42597,30 @@
     "yeachan-heo/oh-my-claudecode:skills/autopilot/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b69c8763b69db6a38d3e5dd4a897d66ee1e09266",
+      "skill_md_hash": "1594bf1aef2ceeeef18b66613d79944d702c84c3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Cursor requires the `cursor-agent` CLI to be installed and authenticated.",
         "category": "ai-agents",
-        "code_evidence": "Phase 2 - Execution: Implement the plan using executor agents with Ralph persistence when needed",
+        "code_evidence": "Run `/oh-my-claudecode:cancel` for clean exit",
         "network_evidence": "- Budget stop (opt-in): when `OMC_RUN_BUDGET_TOKENS` is set, compare session token spend against it at each phase boundary — the `trace_summary` MCP tool reports token usage. At 90% of budget, finish ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "아이디어 한 줄이나 짧은 설명을 주면 요구사항 정리, 기술 설계, 작업 계획, 병렬 구현, QA 반복, 다관점 검토까지 단계별로 진행해 검증된 코드를 만들어 줍니다. 각 단계가 끝나면 다음 단계로 넘어가며, 테스트와 빌드 결과를 확인한 뒤 완료 보고를 받을 수 있습니다. 같은 오류가 세 번 반복되면 멈추고 원인을 보고합니다.",
+        "summary_ko": "요구사항 분석, 기술 설계, 계획 수립, 병렬 구현, QA 반복, 다관점 검증을 자동으로 이어서 진행해 짧은 제품 아이디어를 검증된 동작 코드로 만들어 줍니다. 각 단계가 끝나면 다음 단계로 넘어가며, 같은 오류가 세 번 반복되면 멈추고 근본 문제를 보고합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
-            "아이디어에서 코드까지 자동 구현",
-            "요구사항 분석과 설계",
-            "QA 반복 검증",
-            "다관점 코드 검토"
+            "아이디어에서 코드 생성",
+            "자율 구현 파이프라인",
+            "다단계 QA 반복"
           ]
         },
-        "use_when": "한두 줄짜리 제품 아이디어를 기획부터 동작하는 코드까지 사람이 단계마다 관여하지 않고 끝까지 맡기고 싶을 때"
+        "use_when": "두세 줄짜리 제품 아이디어를 계획, 구현, 테스트까지 사람이 단계별로 관리하지 않고 끝까지 맡기고 싶을 때"
       }
     },
     "yetone/native-feel-skill:SKILL.md": {

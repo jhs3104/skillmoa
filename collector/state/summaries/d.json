@@ -799,30 +799,30 @@
     "actual-software/actual-plugin:skills/actual/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "80eaa9947ed47f98d196a2dbd98db10340564296",
+      "skill_md_hash": "528ddd825c15c7ef396bc1eddb4c3da2a1896ee4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Sign in to Actual AI (browser OAuth)",
-        "category": "ai-agents",
-        "code_evidence": "npx @actualai/actual <command> [flags]",
-        "network_evidence": "actual login --no-browser       # prints the authorize URL instead of opening a browser",
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "bash scripts/diagnose.sh",
+        "network_evidence": "| npm/npx (quickest) | `npm install -g @actualai/actual` |",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Actual CLI로 저장소의 아키텍처 결정(ADR) 규칙을 계획과 코드 변경에 대조해 위반 여부를 확인하고, 규칙 조회와 거부 처리, Actual AI 로그인, ADR 작성과 정리, CLI 설치와 문제 해결을 단계별로 안내합니다. 외부에서 작성된 docs/adr/ 문서를 규칙 파일로 바꾸는 방법도 다룹니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "actual CLI의 아키텍처 거버넌스를 돕는 스킬입니다. 저장소의 ADR 규칙(.actual/rules/)에 비춰 실행 계획과 코드 변경을 점검하고, 특정 파일에 적용되는 규칙을 찾아 보여 줍니다. 차단된 이유를 설명하고, CLI 설치와 로그인, ADR 작성과 정리, 훅 문제 해결까지 단계별로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "아키텍처 규칙 검사",
-            "ADR 관리",
-            "CLI 설치와 문제 해결"
+            "아키텍처 규칙 점검",
+            "ADR 규칙 조회",
+            "차단 사유 확인",
+            "ADR 작성과 정리"
           ]
         },
-        "use_when": "계획이나 코드 변경이 저장소의 아키텍처 규칙을 어기는지 확인하고, 거부된 이유를 이해해야 할 때"
+        "use_when": "저장소의 ADR 규칙에 맞는지 계획이나 코드 변경을 확인해야 하거나, 차단된 이유를 알고 싶을 때"
       }
     },
     "addyosmani/agent-skills:skills/api-and-interface-design/SKILL.md": {
@@ -5339,6 +5339,35 @@
         "use_when": "블로그 글이나 기술 문서를 쓰기 전에 독자와 핵심 메시지를 먼저 정리해야 할 때"
       }
     },
+    "biomate-ai/biomate-bioconductor-kb:skills/enrichment/enrichplot/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0dc0c3c226b3b0e2087f165fb7d4bdec4d3e5906",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "academic",
+        "summary_ko": "clusterProfiler, DOSE 등에서 얻은 ORA나 GSEA 결과를 시각화하는 R 패키지 enrichplot의 사용법을 정리한 스킬입니다. 농축 분석 결과를 cnetplot, emapplot, treeplot, gseaplot2 같은 그림으로 바꾸어 유전자와 경로의 관계, 용어 간 유사성, GSEA running score를 확인하는 데 쓰입니다. 그림은 ggplot 객체로 만들어져 theme()과 labs()로 다듬을 수 있습니다. 농축 계산 자체는 다루지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "유전자 농축 결과 시각화",
+            "GSEA running score 그림",
+            "유전자-경로 네트워크 그림"
+          ]
+        },
+        "use_when": "clusterProfiler로 얻은 GO나 KEGG 농축 결과를 네트워크 그림이나 GSEA running score 그림으로 보여 줘야 할 때"
+      }
+    },
     "biosshot/easyeda-copilot:mcp/docs/spice/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -7752,28 +7781,29 @@
     "code-yeongyu/lazycodex:plugins/omo/skills/comment-checker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7ce7710158cebe2677917b4eb3e85fb4389b13f7",
+      "skill_md_hash": "3cb353231a333aafe6a4d673cfd7687d333d596c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "- Missing checker binaries emit no hook output so normal Codex work can continue.",
+        "code_evidence": "The plugin registers a `PostToolUse` hook for successful `apply_patch`, `write`, `edit`, `multi_edit`, and `multiedit` calls.",
         "network_evidence": "- No MCP tool is exposed.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "lazycodex의 omo 플러그인에 포함된 comment-checker는 Codex가 파일을 수정한 뒤 주석 점검 결과를 알려 주면, 지적된 주석을 고치거나 왜 그대로 두었는지 설명하도록 돕습니다. 수정 직후 주석 경고가 나오면 그 경고를 넘기지 않고 다음 작업으로 넘어가기 전에 정리하게 됩니다. 점검 도구가 없으면 경고 없이 평소 작업이 이어집니다.",
+        "summary_ko": "편집 도구가 실행된 뒤 자동으로 나오는 주석 검사 경고를 읽고, 지적된 주석을 고치거나 왜 그대로 두는지 설명하도록 돕습니다. 경고가 나오면 해당 주석을 수정한 뒤 다음 작업으로 넘어가도록 안내합니다. 검사 도구가 없으면 편집은 검사 없이 진행되며, 세션에서 처음 알림이 나올 때 LazyCodex 설치 상태와 npm 설치 스크립트 정책을 확인하도록 알려 줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "주석 점검",
-            "코드 품질 관리"
+            "주석 검사",
+            "코드 리뷰",
+            "주석 수정"
           ]
         },
-        "use_when": "코드를 수정한 뒤 주석 경고가 떠서 주석을 고치거나 그대로 둔 이유를 설명해야 할 때"
+        "use_when": "패치 후 주석 검사 경고가 떠서 어떤 주석을 고쳐야 할지 확인해야 할 때"
       }
     },
     "code-yeongyu/oh-my-openagent:.agents/skills/opencode-qa/SKILL.md": {
@@ -8902,6 +8932,35 @@
           ]
         },
         "use_when": "daily.dev 스쿼드에 글이나 링크를 올리기 전에 도달 가능성과 개선점을 확인하고 싶을 때"
+      }
+    },
+    "danicat/speedgrapher:skills/editor/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e960b8526dfea79ef1384dff7f7422c03b638553",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "editing",
+        "summary_ko": "Speedgrapher용 발달 편집 스킬로, 초고가 밋밋하거나 핵심이 흐릴 때 여는 문장 후보 세 가지, 덜어낼 군더더기, 글의 관점 전환안을 제시합니다. 작성자의 목소리는 유지하고, 검토 메모는 단락 아래에 HTML 주석 형식으로 남깁니다. 파일을 고치기 전에는 반드시 승인을 받습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "writer"
+          ],
+          "use_cases": [
+            "초고 검토",
+            "글 구조 개선",
+            "여는 문장 설계",
+            "여백 메모 작성"
+          ]
+        },
+        "use_when": "직접 쓴 초고가 밋밋하거나 핵심이 흐려져 여는 문장과 글의 구조를 바꿔 보고 싶을 때"
       }
     },
     "danielrosehill/claude-code-projects-index:.agents/skills/source-command-review-readme/SKILL.md": {
@@ -12269,6 +12328,63 @@
         "use_when": "게임 모드 메뉴 스크린샷을 보고 같은 형태의 UI 프로토타입을 로컬에서 만들어야 할 때"
       }
     },
+    "eust-w/open-robotics-plugin:skills/i2rt-yam-ik/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bca651bc3fbf00e8253118c2c3ca71a1a3c607be",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "Use bundled [`YamIk`](scripts/yam_ik.py) (`pip install mink daqp mujoco`, `<1 ms`/solve on Linux & macOS)",
+        "network_evidence": "Use bundled [`YamIk`](scripts/yam_ik.py) (`pip install mink daqp mujoco`, `<1 ms`/solve on Linux & macOS)",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "I2RT YAM과 YAM Pro 로봇팔의 목표 자세를 주면 관절 각도를 계산해 주는 역기구학 도구입니다. 수직 또는 기울어진 파지 자세와 손목 카메라 기준 좌표를 만들고, 계산 결과를 순운동학으로 다시 확인해 2mm 이내 오차를 넘으면 동작 전에 오류를 냅니다. 그리퍼 조합 모델을 기준으로 계산합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "로봇팔 역기구학",
+            "파지 자세 계산",
+            "관절 목표값 생성"
+          ]
+        },
+        "use_when": "I2RT YAM 또는 YAM Pro 로봇팔로 물체를 집을 관절 목표값이나 손끝 기준 로컬 이동 값을 계산해야 할 때"
+      }
+    },
+    "eust-w/open-robotics-plugin:skills/iteration/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ab8fa0c017f31d97b0e8b5d12bf4446facd7d690",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "timeout 300 python3 stage_1.py",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "로봇이나 MuJoCo 시뮬레이션 로봇의 긴 조작 작업을 단계별로 나누어 하나씩 실행하고 측정하는 방법을 안내합니다. 각 단계의 결과를 확인해 실패하면 궤적과 영상을 보며 코드를 고치고, 물체를 놓고 정지한 뒤의 측정값으로 완료 여부를 판단하도록 돕습니다. 반복되는 실패는 영상을 따로 검토하게 해서 원인을 찾는 데 씁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "로봇 조작 디버깅",
+            "시뮬레이션 검증",
+            "단계별 작업 분할"
+          ]
+        },
+        "use_when": "로봇 팔로 여러 물체를 상자에 차례로 옮기는 작업을 단계별로 나눠 디버깅해야 할 때"
+      }
+    },
     "eust-w/open-robotics-plugin:skills/mujoco-playground/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14410,65 +14526,6 @@
           ]
         },
         "use_when": "스크립트나 내레이션을 바탕으로 애니메이션 설명 영상이나 릴스용 모션 그래픽을 만들어야 할 때"
-      }
-    },
-    "google-deepmind/robotics-antigravity-plugin:plugins/robotics/skills/i2rt-yam-ik/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "bca651bc3fbf00e8253118c2c3ca71a1a3c607be",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Use bundled [`YamIk`](scripts/yam_ik.py) (`pip install mink daqp mujoco`, `<1 ms`/solve on Linux & macOS)",
-        "network_evidence": "Use bundled [`YamIk`](scripts/yam_ik.py) (`pip install mink daqp mujoco`, `<1 ms`/solve on Linux & macOS)",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "I2RT YAM과 YAM Pro 로봇팔에서 목표 위치와 자세에 맞는 관절 각도를 계산해 줍니다. 집기 자세를 만들거나 손목 카메라 기준에 맞춰 로봇을 움직여야 할 때 쓰며, 계산 결과는 MuJoCo 순운동학으로 2mm 이내인지 검증한 뒤에야 동작 명령으로 넘어갑니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "researcher"
-          ],
-          "use_cases": [
-            "로봇팔 역기구학",
-            "관절 목표값 계산",
-            "물체 집기 자세 생성"
-          ]
-        },
-        "use_when": "I2RT YAM 로봇팔에 물체 집기 자세를 계산해 관절 목표값을 만들어야 할 때"
-      }
-    },
-    "google-deepmind/robotics-antigravity-plugin:plugins/robotics/skills/motion-planning/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b2a1d26939d539ee916f827f0d9adcfa0c747ec5",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "other",
-        "code_evidence": "Import `import motion_planner as mp` (prepending `<skill_dir>/scripts` to `sys.path` if needed).",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "로봇 팔이 테이블 위 장애물, 용기, 문, 개구부 근처에서 충돌 없이 움직이도록 궤적을 계획합니다. 카메라 두 대의 픽셀 좌표로 지지면과 물체 위치를 삼각측량해 장면 모델을 만들고, 팔 시작 자세에서 충돌이 가까우면 먼저 빠져나오는 경로를 만듭니다. 잡은 물체를 포함한 자유 공간 경로와 직선 접근 경로를 구분해 단계별로 계획하고 실행한 뒤 카메라 화면에 장면을 겹쳐 확인합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "researcher"
-          ],
-          "use_cases": [
-            "로봇 팔 궤적 계획",
-            "충돌 회피",
-            "장면 모델링",
-            "카메라 기반 위치 추정"
-          ]
-        },
-        "use_when": "테이블 위 용기나 문틈 근처에서 로봇 팔이 물체를 집어 안쪽에 넣어야 하는데 충돌 여부를 미리 확인하고 싶을 때"
       }
     },
     "google/elephant-goldfish-model:skills/egm-brainstorm/SKILL.md": {
@@ -27111,17 +27168,17 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-upgrade/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7ed7a51b49ea2aa6ad88edbbc73eb066900f0097",
+      "skill_md_hash": "da418a0f880fb37c597ad0f396168b618c8aa437",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "devops",
+        "category": "development",
         "code_evidence": "pnpm install && pnpm dedupe && pnpm nocobase skills sync",
         "network_evidence": "npm \"${TARGET_REGISTRY_ARGS[@]}\" view \"$TARGET_PACKAGE@$CHANNEL\" version --prefer-online",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "NocoBase 애플리케이션을 생성에 쓰인 템플릿의 더 새로운 릴리스로 올리는 작업을 안내합니다. 기준 버전과 목표 버전의 차이를 파일별로 살펴 템플릿이 바꾼 부분을 가져오고, 사용자가 직접 고친 부분은 보존하도록 판단하며 병합합니다. 의존성, 설정, 데이터베이스 마이그레이션 확인과 롤백 경로를 함께 정리하고, 검증이 통과한 뒤에만 적용 버전을 기록합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "NocoBase 애플리케이션을 생성에 쓰인 템플릿의 더 새로운 릴리스로 올리는 과정을 안내합니다. 기준 버전과 목표 버전의 차이를 파일별로 검토해 템플릿 변경분을 가져오고, 사용자가 직접 수정한 코드와 데이터, 권한, 마이그레이션 기록은 보존하도록 병합합니다. 작업 전에 Git 브랜치와 복구 지점을 만들고, 계획에 대한 승인을 받은 뒤 의존성과 소스를 고칩니다. 마지막으로 타입 검사, 테스트, 빌드와 실제 동작 확인을 거쳐 성공한 뒤에만 기준 버전을 갱신합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27130,10 +27187,10 @@
           "use_cases": [
             "NocoBase 버전 업그레이드",
             "템플릿 변경 병합",
-            "에디션 전환"
+            "업그레이드 검증"
           ]
         },
-        "use_when": "NocoBase 내핵 버전을 최신 릴리스로 올리면서 직접 수정한 화면과 설정을 유지해야 할 때"
+        "use_when": "NocoBase 코어나 템플릿을 최신 릴리스로 올리면서 내 프로젝트의 커스터마이징을 유지해야 할 때"
       }
     },
     "nocobase/nocobase:packages/libs/db/skills/nocobase-db/SKILL.md": {
@@ -27463,30 +27520,30 @@
     "nvidia-omniverse/usd-brep:.agents/skills/smlib-python-api-use/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9c0753487360ce78a70e9abbe570f1c5467644d8",
+      "skill_md_hash": "1c69b845a5bcacc60f28b7e0093a1c15159ceef7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Use $smlib-python-api-use to write a Python repro for a boolean failure without reusing consumed inputs.",
+        "code_evidence": "python -c \"import _omni_solid\"",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "NVIDIA USD BRep 저장소의 _omni_solid Python API를 바이너리 바인딩을 건드리지 않고 올바르게 호출하는 방법을 정리한 스킬입니다. 연산 선택, 입력 변경 규칙, 진단 비용, RuntimeError 원인 추적 절차를 다뤄 스크립트와 테스트 코드를 작성하고 검토하는 데 도움을 줍니다. 바인딩이나 스텁 수정이 필요하면 다른 스킬로 넘기도록 안내합니다.",
+        "summary_ko": "usd-brep 저장소의 _omni_solid 파이썬 API를 기존 바인딩을 바꾸지 않고 올바르게 호출하는 방법을 안내합니다. 연산 선택, 원본 입력이 바뀌는지 여부, 진단 비용, 메시 변환과 .smb 파일 저장·불러오기, RuntimeError 원인 분석 순서를 다룹니다. 바인딩이나 스텁을 수정하는 작업은 다른 스킬의 몫입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Python 스크립트 작성",
-            "RuntimeError 진단",
-            "BRep 불리언 연산",
-            "메시 변환"
+            "파이썬 API 호출",
+            "불리언 연산 디버깅",
+            "BRep 파일 저장과 불러오기",
+            "RuntimeError 분석"
           ]
         },
-        "use_when": "기존 _omni_solid Python API로 불리언 연산이나 메시 변환 스크립트를 작성하거나 RuntimeError 원인을 찾아야 할 때"
+        "use_when": "_omni_solid로 불리언 연산이 실패해 재현 스크립트를 만들거나 RuntimeError의 원인을 좁혀야 할 때"
       }
     },
     "nvidia/geonemo:skills/skills/geonemo-gkb-research/SKILL.md": {
@@ -29768,7 +29825,7 @@
     "phuryn/product-engineering:agent-harness/skills/agent-instructions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f669413eea520e8466c97b94752c9f140fc6965e",
+      "skill_md_hash": "b5d695ed8ee88dfa616568ae9a0c17dfb59632ee",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -29778,7 +29835,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AGENTS.md나 CLAUDE.md 같은 지침 파일을 새로 쓰거나 정리할 때, 규칙이 실제로 적용되는 순간에 에이전트가 그 규칙을 떠올리도록 구조를 잡아 줍니다. 진입 파일은 짧은 라우터 표로 상황별로 읽을 문서를 안내하고, 기억에 의존하는 규칙은 테스트나 스크립트 같은 코드 경로로 바꾸는 방법을 제시합니다. 파일 단어 수 예산과 도달 가능성 검사 스크립트, 릴리스마다 파일을 점검하는 절차도 함께 제공됩니다.",
+        "summary_ko": "AGENTS.md나 CLAUDE.md 같은 프로젝트 지침 파일을 새로 만들거나 다시 짜고, 에이전트가 규칙을 어겼을 때 그 규칙이 실제로 지켜지는 시점에 떠오르도록 구조를 잡아 줍니다. 진입 파일은 짧게 유지하고 상황별 라우터 표로 세부 문서를 연결하며, 파일 길이 예산과 도달 가능성 점검 스크립트로 지침이 계속 읽히는 상태를 관리합니다. 원칙과 예시, 규칙마다 붙일 근거 기록 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29786,13 +29843,13 @@
             "product"
           ],
           "use_cases": [
-            "AGENTS.md 작성",
-            "에이전트 지침 정리",
-            "라우터 구성",
-            "규칙 검증 스크립트"
+            "에이전트 지침 파일 작성",
+            "AGENTS.md 구조화",
+            "규칙 라우팅 설계",
+            "지침 파일 유지보수"
           ]
         },
-        "use_when": "에이전트가 지침을 무시해서 AGENTS.md나 CLAUDE.md를 다시 짜야 할 때"
+        "use_when": "AI 에이전트가 프로젝트 규칙을 반복해서 무시해서 AGENTS.md나 CLAUDE.md를 정리해야 할 때"
       }
     },
     "phuryn/work-humanizer:evidence/skill-versions/v1/SKILL.md": {
@@ -43059,11 +43116,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "9760ae7f27bfde7a28f2b55a6e6d313a687ade42"
-    },
-    "biomate-ai/biomate-bioconductor-kb:skills/enrichment/enrichplot/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "han characters outside brackets",
-      "skill_md_hash": "1726d9e89b17a00c859f641f92d503188847d509"
     },
     "boom-vitt/claude-thai-skills:skills/thai-date-format/SKILL.md": {
       "prompt_version": "v6",

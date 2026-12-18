@@ -14794,34 +14794,93 @@
         "use_when": "에이전트 스킬이나 지시문 변경이 실제로 작업 성능을 높이는지 시험해 보고 싶을 때"
       }
     },
-    "google-deepmind/robotics-antigravity-plugin:plugins/robotics/skills/blender-creation/SKILL.md": {
+    "google-deepmind/robotics-antigravity-plugin:plugins/human_robot_interaction/skills/gesture-refinement/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c5583071a0fa7b71c51672a31db808893e062ec3",
+      "skill_md_hash": "5556d729eb9e67d2915ec2e4bec05107b801e02e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "uv run \"$PLUGIN_DIR/skills/mujoco-audit/scripts/audit_scenarios.py\" \\",
-        "network_evidence": "Invoke the read-only `browser` subagent to navigate to `<product_url>` on behalf of the user.",
-        "requires_external_account": false,
+        "account_evidence": "GEMINI_API_KEY",
+        "category": "ai-agents",
+        "code_evidence": "python scripts/gesture_sim.py describe --model scene.xml > describe.json",
+        "network_evidence": "python scripts/gesture_critic.py checklist --prompt \"<instruction>\"",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "제품 사진이나 설명을 바탕으로 MuJoCo 시뮬레이션에서 쓸 수 있는 관절 달린 3D 에셋을 처음부터 만듭니다. 치수와 질량을 맞춘 형태를 Blender로 모델링하고 PBR 질감과 충돌 형상을 붙인 뒤, 낙하와 접촉 같은 물리 시나리오로 결과를 점검합니다. 결과물은 model.xml과 메시, 텍스처 묶음이며 회전 영상과 비교 이미지로 확인할 수 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "MuJoCo 로봇이 사람이 찍은 제스처 영상을 따라 하도록 관절 자세 계획을 만들고, Gemini 평가자가 원본과 비교해 점수를 매기는 과정을 반복해 동작을 다듬습니다. 로봇 팔이 머리나 몸통에 부딪히지 않는지도 함께 확인합니다. 통과 기준에 이르거나 3회 수정 후 가장 나은 결과를 정직하게 보고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "designer"
+            "researcher"
           ],
           "use_cases": [
-            "MuJoCo 3D 에셋 제작",
-            "Blender 모델링",
-            "물리 시뮬레이션 에셋",
-            "PBR 텍스처 제작"
+            "로봇 제스처 모방",
+            "MuJoCo 시뮬레이션",
+            "영상 기반 동작 평가",
+            "자세 계획 수정"
           ]
         },
-        "use_when": "제품 사진이나 설명으로 MuJoCo 로봇 시뮬레이션에 넣을 물체 모델을 새로 만들어야 할 때"
+        "use_when": "사람이 찍은 손 흔들기나 인사 영상을 휴머노이드 로봇 시뮬레이션에서 똑같이 재현해야 할 때"
+      }
+    },
+    "google-deepmind/robotics-antigravity-plugin:plugins/robotics_overview/skills/share-example/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2c18a7b425f78477887574d0e4abb87de9f067f2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Packages a real-robot or simulation demo (compact transcript.jsonl, final",
+        "network_evidence": "with a pre-filled Show and tell GitHub Discussions URL",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "로봇 실제 작업이나 MuJoCo 시뮬레이션 데모를 정리해 스크러빙된 묶음 파일과 데모 영상으로 만들고, 제목과 본문이 미리 채워진 GitHub Discussions Show and tell 작성 링크를 제공합니다. 공유 전에 사용자가 묶음 내용과 영상을 확인하고 승인하는 단계를 거칩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "로봇 데모 공유",
+            "GitHub Discussions 게시",
+            "데모 파일 패키징"
+          ]
+        },
+        "use_when": "로봇 실행 데모를 GitHub Discussions Show and tell 게시판에 공유하려고 할 때"
+      }
+    },
+    "google-deepmind/robotics-antigravity-plugin:plugins/robotics_planning_and_control/skills/fr3-duo-control/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e1fe91d7c4c6b92adf28d6b6a6e1d8c9f8556e94",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "`uv run scripts/bringup.py probe --output-dir logs/probe` first (~2 s). If",
+        "network_evidence": "with `pylibfranka pyrealsense2 pyserial opencv-python numpy mujoco scipy",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "Franka Duo 이중 팔 로봇(FR3 Duo)을 실물과 MuJoCo 시뮬레이션에서 다루는 스킬입니다. 연결 상태 점검, 그리퍼와 카메라 보정, 홈 자세 복귀를 순서대로 안내하고, 양팔의 관절 궤적과 물체 접촉 동작을 제어합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "로봇 팔 제어",
+            "카메라 보정",
+            "시뮬레이션 테스트",
+            "물체 집기 동작"
+          ]
+        },
+        "use_when": "Franka Duo 이중 팔 로봇의 보정을 마친 뒤 양팔로 물체를 집어 옮기는 동작을 실물이나 시뮬레이션에서 제어해야 할 때"
       }
     },
     "google-deepmind/science-skills:skills/chembl_database/SKILL.md": {
@@ -21196,6 +21255,36 @@
           ]
         },
         "use_when": "UX 포트폴리오 링크를 보내고 채용 담당자 눈에 어떻게 보이는지, 무엇부터 고칠지 알고 싶을 때"
+      }
+    },
+    "leonxlnx/taste-skill:skills/taste-skill/subskills/data-picture/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "664f8ddb2e93ba4b00106dd39ef2d67056d17b8f",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "**Check** with `node check.mjs path/to/index.html` for a figure name, text values, SVG sizing and accessible names.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visualization",
+        "summary_ko": "페이지의 주장을 시간 흐름, 비교, 범위, 일정, 사용량 계기 같은 그림으로 바꿔 독자가 관계를 한눈에 읽을 수 있게 해 줍니다. 그림에 쓸 수치와 단위, 기준값을 먼저 정리한 뒤 변화나 차이가 드러나도록 막대, 선, 눈금을 배치합니다. 값은 직접 라벨로 적고, 같은 내용을 글이나 대체 설명으로도 읽을 수 있게 남깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "데이터 시각화",
+            "웹 페이지 그래프",
+            "SVG 차트",
+            "시간 흐름 표시"
+          ]
+        },
+        "use_when": "보고서나 랜딩 페이지에서 장애 전후의 변화나 두 가격의 차이를 한 장의 그림으로 보여 줘야 할 때"
       }
     },
     "leoyeai/openclaw-marketing-skills:SKILL.md": {
@@ -29648,6 +29737,34 @@
         "use_when": "여러 에이전트 종류를 섞어 쓰는 repowire 환경에서 peer 간 메시지 전달이 제대로 되는지 점검해야 할 때"
       }
     },
+    "prassanna-ravishankar/repowire:daemon-go/skills/cross-agent-plan/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7982dcb6287198aecf7c6d118c224457e4bd7486",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "repowire advanced config get skills.default_planner_backend",
+        "network_evidence": "`send(to=peer, message=\"Draft an implementation plan for: <task + constraints>\", expect_reply=true)`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "repowire 메시에 연결된 다른 백엔드의 에이전트에게 구현 계획 초안을 요청해, 내 계획과 독립적인 관점의 계획을 얻는 스킬입니다. 작업 목표와 제약을 전달하면 상대가 단계별 계획을 보내고, 이를 검토하거나 내 계획과 합쳐 더 나은 접근을 정리합니다. 상대 에이전트를 고르는 순서와 요청문을 짧고 비교 가능하게 쓰는 방법도 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "구현 계획 수립",
+            "계획 검토",
+            "다른 에이전트 의견 받기"
+          ]
+        },
+        "use_when": "구현에 들어가기 전에 다른 AI 에이전트의 독립적인 계획을 받아 내 접근법과 비교하고 싶을 때"
+      }
+    },
     "precious112/code-slowmo:skills/code-slowmo/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30969,17 +31086,17 @@
     "resend/resend-skills:skills/agent-email-inbox/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8be66e87bd409461beea6d464f6a4ed42de470e0",
+      "skill_md_hash": "446f58e68dbf14af0273f8abc86aacc4e7f6e7ed",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Resend API key for sending and receiving emails. Get yours at https://resend.com/api-keys",
-        "category": "ai-agents",
-        "code_evidence": "Install the `resend` npm package: `npm install resend` (or the equivalent for your language). For full sending docs, install the `resend` skill.",
+        "category": "productivity",
+        "code_evidence": "resend.webhooks.verify({",
         "network_evidence": "const { data: email, error } = await resend.inboxes.threads.emails.get({",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Resend 인박스로 받은 이메일을 웹훅으로 실시간 수신해 AI 에이전트가 처리하도록 만드는 방법을 안내합니다. 발신자 허용 목록을 먼저 검사해 승인되지 않은 메일은 거부하고, 통과한 메일만 에이전트에 넘기며 같은 스레드 안에서 답장하도록 구성합니다. 보안 수준은 엄격한 허용 목록부터 사람 승인 단계까지 다섯 단계로 나뉘어 있어 용도에 맞게 고를 수 있습니다. 도메인 설정, 인박스 생성, 웹훅 등록 절차도 함께 다룹니다.",
+        "subcategory": "automation",
+        "summary_ko": "Resend 인박스로 받은 이메일을 웹훅으로 실시간 전달받아 AI 에이전트가 처리하도록 구성하는 방법을 안내합니다. 발신자 허용 목록, 본문 필터링 같은 보안 단계를 먼저 고른 뒤 웹훅 엔드포인트를 만들고, 검증된 메일에만 스레드 안에서 답장하도록 설계합니다. 도메인이나 인박스가 없을 때는 수신 기능만 쓰는 대체 방식도 제시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -30987,12 +31104,12 @@
           ],
           "use_cases": [
             "이메일 수신 자동화",
-            "발신자 허용 목록 설정",
-            "이메일 기반 에이전트 응답",
+            "AI 에이전트 인박스",
+            "이메일 발신자 검증",
             "웹훅 이메일 처리"
           ]
         },
-        "use_when": "외부에서 받은 이메일 내용으로 에이전트나 자동화가 작업을 실행하게 만들어야 할 때"
+        "use_when": "외부에서 온 이메일 내용에 따라 에이전트가 작업을 실행하도록 받은편지함을 만들어야 할 때"
       }
     },
     "resend/resend-skills:skills/email-best-practices/SKILL.md": {

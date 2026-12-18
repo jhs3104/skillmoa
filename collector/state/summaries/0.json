@@ -5788,17 +5788,17 @@
     "biomate-ai/biomate-bioconductor-kb:skills/epigenomics/chipseeker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d203fa140c2adfead7c661c46748f59c017c6733",
+      "skill_md_hash": "5ea46a49f5f55b492247a4a68b13ffd94310c6dd",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "annotatePeak(peak,",
-        "network_evidence": "BiocManager::install(\"ChIPseeker\")",
+        "category": "data",
+        "code_evidence": "# GO enrichment",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "ChIP-seq이나 ATAC-seq에서 얻은 피크가 프로모터, 엑손, 인트론, 간기 영역 중 어디에 있는지 확인하고, 가장 가까운 유전자와의 거리와 방향을 정리해 줍니다. 피크 분포를 파이 차트와 막대 그래프로 그리고, TSS 주변 신호 프로파일과 히트맵을 만듭니다. 여러 실험의 피크 집합을 비교하고, 주석된 유전자에 대한 GO 농축 분석까지 이어서 할 수 있습니다.",
+        "subcategory": "machine-learning",
+        "summary_ko": "ChIP-seq이나 ATAC-seq에서 찾은 피크를 가장 가까운 유전자와 프로모터, 엑손, 인트론, 비암호화 영역 등 게놈 구역에 연결해 주는 R 패키지 사용법을 안내합니다. 피크 분포를 파이 차트나 막대 그래프로 보여 주고, TSS 주변의 신호 분포를 평균 프로파일과 히트맵으로 그립니다. 주석된 유전자로 GO 농축 분석까지 이어서 할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -5807,28 +5807,28 @@
           ],
           "use_cases": [
             "ChIP-seq 피크 주석",
+            "ATAC-seq 피크 분석",
             "TSS 신호 프로파일",
-            "피크 집합 비교",
-            "GO 농축 분석"
+            "유전자 농축 분석"
           ]
         },
-        "use_when": "ChIP-seq 피크 파일을 받아 유전자 근처 위치를 확인하고 TSS 주변 신호 그림을 그려야 할 때"
+        "use_when": "ChIP-seq 피크 파일을 받아 각 피크가 프로모터에 있는지 인핸서 같은 원위 영역에 있는지 구분해야 할 때"
       }
     },
     "biomate-ai/biomate-bioconductor-kb:skills/epigenomics/epigrahmm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "506663dd3a6ad945e2263c68a74bafd7887899dd",
+      "skill_md_hash": "596cd3004eca6a0ee5d8d52027f3b096da666b4c",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "    control <- controlEM(fileName = 'control-differential', criterion = 'MACPE')",
-        "network_evidence": null,
+        "code_evidence": "callPeaks(object = object_differential)",
+        "network_evidence": "install: `BiocManager::install(\"epigraHMM\")`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "epigraHMM은 은닉 마르코프 모델(HMM)로 ChIP-seq이나 ATAC-seq 같은 후성유전체 데이터에서 피크를 찾아 줍니다. 여러 생물학적 또는 기술적 반복에서 공통으로 나타나는 피크를 찾거나, 여러 조건을 비교해 차이가 나는 피크와 그 조합 패턴을 분류할 수 있습니다. BAM 파일과 샘플 정보를 준비하면 R 코드로 분석을 진행합니다.",
+        "summary_ko": "ChIP-seq이나 ATAC-seq 같은 후성유전체 실험의 BAM 파일로 은닉 마르코프 모델 기반 피크를 찾아 줍니다. 여러 반복 실험에서 공통으로 나타나는 컨센서스 피크를 찾거나, 여러 조건 사이에서 차이가 나는 차등 피크를 찾고 각 구간의 결합 패턴을 분류합니다. 결과는 피크 구간의 GRanges 객체로 얻습니다. 생물학적 반복 실험 데이터가 있어야 통계 분석이 가능합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -5839,10 +5839,10 @@
             "ChIP-seq 피크 분석",
             "ATAC-seq 분석",
             "차등 피크 검출",
-            "후성유전체 분석"
+            "컨센서스 피크 호출"
           ]
         },
-        "use_when": "여러 조건의 ChIP-seq 또는 ATAC-seq BAM 파일에서 조건 간 차이가 나는 피크를 찾아야 할 때"
+        "use_when": "ChIP-seq 또는 ATAC-seq BAM 파일에서 여러 조건 간 차등 결합 구간을 찾아 분류해야 할 때"
       }
     },
     "biotender-max/awesome-bio-agent-skills:skills/bio-agent-skills-hub/SKILL.md": {
@@ -8935,36 +8935,6 @@
         "use_when": "daily.dev 회사 페이지의 글 반응을 매일 확인하고 정해 둔 주기에 맞춰 글을 올리고 싶을 때"
       }
     },
-    "danicat/speedgrapher:skills/draft/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "a19fc0d9e5ce73db47c8b067007c840d079125bb",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "Run `fog`, `slop`, and `vale` once at the end as a smoke alarm to catch genuine trouble spots.",
-        "network_evidence": "Call the `open_speedgrapher` MCP tool with the draft's absolute `path` (and optional `mode`, `doc_type`, or `keyword`) so the author can read, comment, or edit the draft alongside the chat.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "기존 블로그 글, README, 스타일 가이드를 먼저 읽어 작성자의 문체와 말투를 맞춘 뒤, 기술 블로그 글이나 튜토리얼, 문서의 초안을 쓰고 확장해 줍니다. 글 첫머리에서 문제와 해결책, 결과를 먼저 밝히고 각 섹션은 핵심 사실로 시작하도록 구성합니다. 코드 예제는 왜 필요한지 먼저 설명한 뒤 보여 주고, 도구나 표준은 공식 출처 링크로 연결합니다. 마지막에 문장 가독성과 문체 점검을 한 번 실행해 눈에 띄는 문제만 다듬습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "writer"
-          ],
-          "use_cases": [
-            "기술 블로그 작성",
-            "튜토리얼 작성",
-            "README 작성",
-            "기술 문서 초안"
-          ]
-        },
-        "use_when": "개발 과정에서 정리한 메모를 팀 블로그에 올릴 기술 글이나 튜토리얼로 바꿔야 할 때"
-      }
-    },
     "danielroe/empathy:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8992,6 +8962,35 @@
           ]
         },
         "use_when": "오픈소스 프로젝트에 PR이나 이슈 댓글을 남기기 전에 AI 에이전트로서 정직하게 밝히고 짧게 써야 할 때"
+      }
+    },
+    "danielwh2/ply2d:skills/sprite-stacking/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "28872c3cc39c2c5056b231ac450297de5ed4472e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 scripts/views_to_slices.py views.png slices.png \\",
+        "network_evidence": "and publish it to any static host they prefer (GitHub Pages, Cloudflare Pages, Netlify Drop, or `deed.page`).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "game-dev",
+        "summary_ko": "위, 옆, 앞, 뒤 네 방향 픽셀 도면을 아래에서 위로 쌓이는 슬라이스 띠로 바꿔, 어느 각도에서 봐도 돌아가는 2D 픽셀 아트 스프라이트를 만듭니다. 만든 결과는 직접 렌더링해 확인한 뒤 Canvas, Godot, Unity, Phaser에서 쓸 수 있는 턴테이블 이미지로 정리합니다. 도면이 없으면 픽셀 도면을 그리는 방법도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "회전하는 픽셀 아트 스프라이트",
+            "2.5D 게임 에셋",
+            "턴테이블 렌더링"
+          ]
+        },
+        "use_when": "픽셀 아트 자동차나 소품을 여러 각도에서 돌아가게 만들어야 하는데 모든 각도를 따로 그릴 수 없을 때"
       }
     },
     "danjdewhurst/story-skills:skills/plot-structure/SKILL.md": {
@@ -37300,30 +37299,30 @@
     "topoteretes/cognee:.agents/skills/cognee-integrations/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "00bdf3f84573fd6d4cdb3d055468c5eb33443a52",
+      "skill_md_hash": "fe402af52eb9ae3f35b2d4f69c194b0c7bef83fc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "docker compose --profile mcp up",
-        "network_evidence": "description: Use when the user wants to connect cognee to external services — switching LLM or embedding providers (OpenAI, Azure, Gemini, Anthropic, Ollama, OpenRouter), changing databases (Postgres,",
-        "requires_external_account": false,
+        "account_evidence": "Default is OpenAI (`LLM_API_KEY` is all you need). To switch, set",
+        "category": "devops",
+        "code_evidence": "before switching a backend (e.g. `pip install cognee[postgres]`).",
+        "network_evidence": "- **Azure OpenAI**: `LLM_PROVIDER=azure`, `LLM_MODEL=azure/gpt-4o-mini`, endpoint + api version required.",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "mcp",
-        "summary_ko": "cognee가 쓰는 LLM과 임베딩 제공자, 관계형·벡터·그래프 데이터베이스, S3나 Azure Blob 저장소, 세션 캐시를 환경 변수로 바꾸는 방법을 정리합니다. 제공자를 바꾼 뒤 기존 데이터를 어떻게 처리해야 하는지와 IDE에서 cognee 메모리를 쓰기 위한 MCP 서버 연결 방법도 안내합니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "cognee가 사용하는 LLM과 임베딩 모델, 관계형·벡터·그래프 데이터베이스, 파일 저장소와 세션 캐시를 환경 변수 설정으로 바꾸는 방법을 정리한 문서입니다. 백엔드를 바꿀 때 확인할 설정 항목과 주의점을 안내하고, 프로젝트 도중 임베딩 모델을 바꾼 뒤 기존 데이터를 정리하고 다시 입력하는 절차도 포함합니다. IDE에서 cognee 메모리를 쓰기 위한 MCP 서버 설정도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "LLM 제공자 전환",
-            "데이터베이스 연결 설정",
-            "클라우드 저장소 연동",
-            "MCP 서버 설정"
+            "LLM 제공자 변경",
+            "데이터베이스 연결",
+            "S3 저장소 설정",
+            "MCP 서버 연동"
           ]
         },
-        "use_when": "cognee의 LLM이나 데이터베이스를 Postgres, Neo4j, Azure 등으로 바꾸거나 IDE에 MCP 서버를 연결하려고 할 때"
+        "use_when": "OpenAI 대신 Azure나 Ollama로 LLM을 바꾸거나 Postgres, Neo4j 같은 데이터베이스를 cognee에 연결해야 할 때"
       }
     },
     "tornikegomareli/uikit-agent-skill:uikit-max/SKILL.md": {

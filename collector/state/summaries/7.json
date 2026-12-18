@@ -7050,32 +7050,32 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aa4c4216a63d7beddbd4c7a0dbd49a11d3b0eb06",
+      "skill_md_hash": "99935748158ed907d4010c7dd28dbb2ed8aa2bfc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "npx -y kordoc@4.25.98 <command> ...",
+        "code_evidence": "npx -y kordoc@4.25.100 <command> ...",
         "network_evidence": "첫 실행 때 패키지를 내려받고, 이후에는 캐시에 있는 버전을 쓴다.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "한글(HWP·HWPX) 문서와 PDF·DOCX·XLSX를 Markdown으로 읽어 내용을 정리해 주고, Markdown 초안을 기안문·보고서 같은 공문서 HWPX로 만들어 줍니다. 서식의 빈칸을 채우거나 기존 문서의 서식을 유지한 채 글을 고치며, 신구대조표 비교와 구조 검증, 미리보기 렌더까지 한 흐름으로 다룹니다.",
+        "summary_ko": "kordoc은 한글(HWP·HWPX)과 PDF·DOCX·Excel 문서를 Markdown으로 바꾸고, Markdown 원고를 기안문·보고서 같은 공문서 HWPX로 만드는 도구입니다. 기존 서식의 빈칸을 채우거나 본문을 고쳐 원본 글꼴과 표를 유지한 채 새 파일로 저장할 수 있습니다. 신구대조표 비교, HWPX 구조 검증, 조판 미리보기도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "HWP 문서 변환",
-            "공문서 생성",
+            "공문서 작성",
             "서식 채우기",
-            "신구대조표 비교",
+            "문서 비교",
             "HWPX 검증"
           ]
         },
-        "use_when": "관공서에서 받은 HWP 공문을 Markdown으로 옮겨 내용을 검토하거나 수정한 뒤 다시 HWPX로 만들어야 할 때"
+        "use_when": "받은 HWP나 HWPX 공문서를 Markdown으로 읽어 내용을 검토하거나, 보고서 원고를 공문서 형식의 HWPX로 바꿔야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-actions/SKILL.md": {
@@ -7660,17 +7660,17 @@
     "code-yeongyu/lazycodex:plugins/omo/skills/github/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f8c250775e1b2362bc2d5966cbfdb1ede464deee",
+      "skill_md_hash": "0306bf3a2779b366e399b2e5ebd124c365ef103a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Auth needs no setup: `GH_TOKEN`, then `GITHUB_TOKEN`, then the existing gh login.",
-        "category": "development",
+        "account_evidence": "GH_TOKEN, then `GITHUB_TOKEN`, then the existing gh login",
+        "category": "devops",
         "code_evidence": "const { client, surface } = await import(\"<skill-root>/scripts/sdk.ts\")",
-        "network_evidence": "Typed GitHub operations that replace `gh` subprocesses: trimmed JSON, pagination followed, failures carry a `kind`.",
+        "network_evidence": "const pr = await client.pr.view({ repo: \"owner/name\", number: 123 })",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "GitHub 작업을 gh CLI 대신 타입이 정해진 SDK와 CLI로 처리해 PR 조회와 머지, CI 결과 대기, 이슈와 Actions 실행 로그 확인, 릴리스와 저장소 설정까지 다룹니다. 실패는 종류(kind)별로 구분되어 나오고, 목록 결과는 페이지를 끝까지 따라가 정리된 형태로 돌려줍니다.",
+        "subcategory": "deployment",
+        "summary_ko": "GitHub 작업을 gh CLI 대신 타입이 있는 SDK와 CLI로 처리합니다. PR 조회와 머지, 이슈와 Actions 실행 로그 확인, 릴리스, 검색, 저장소 설정까지 다루며, 실패 시 종류(kind)로 원인을 구분해 알려 줍니다. 머지는 확인된 head SHA를 함께 보내 검증 이후 바뀐 커밋이 합쳐지지 않도록 막고, CI 대기는 전용 대기 함수로 처리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7678,12 +7678,13 @@
           ],
           "use_cases": [
             "PR 관리",
-            "CI 상태 확인",
+            "CI 확인",
             "Actions 로그 분석",
+            "이슈 관리",
             "저장소 설정"
           ]
         },
-        "use_when": "PR의 CI 상태를 기다렸다가 머지해야 하거나 실패한 워크플로 로그의 원인을 찾아야 할 때"
+        "use_when": "PR을 올리거나 머지하기 전에 CI 통과 여부를 확인하고, 실패한 워크플로의 로그 원인을 찾아야 할 때"
       }
     },
     "code-yeongyu/oh-my-openagent:.agents/skills/get-unpublished-changes/SKILL.md": {
@@ -8910,35 +8911,6 @@
           ]
         },
         "use_when": "웹사이트를 빌드하거나 배포한 뒤 히어로 이미지나 섹션 이미지가 비어 있어 브랜드 분위기에 맞는 이미지를 채워야 할 때"
-      }
-    },
-    "danicat/speedgrapher:skills/ideate/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "a86d48771d833cadf3417b1e262f80c7821e2c8d",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "- **No Git Operations**: Never run `git commit`, `git push`, or other repository mutation commands.",
-        "network_evidence": "3. **User documentation and usage guides**: Document subcommands, UI modes, MCP tools, flags, and workflows using scannable tables.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "작성 전에 기술 경험을 질문으로 끌어내고, 그 내용을 독자에게 중요한 순서대로 배치한 글 개요와 브리프를 만들어 주는 스킬입니다. 한 번에 질문 하나씩 주고받으며 문제 발생 상황, 실패한 시도, 실제 로그와 벤치마크, 해결 방법과 한계를 정리합니다. 블로그 글, README, 문서의 구조를 잡을 때 쓸 수 있습니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "developer",
-            "writer"
-          ],
-          "use_cases": [
-            "기술 블로그 기획",
-            "README 구조 설계",
-            "기술 문서 개요 작성"
-          ]
-        },
-        "use_when": "블로그 글이나 기술 문서를 쓰기 전에 실제 경험을 정리하고 목차를 잡아야 할 때"
       }
     },
     "danielvm-git/bigpowers:skills/change-request/SKILL.md": {
@@ -21145,6 +21117,33 @@
         "use_when": "특정 투자 인플루언서가 다음에 어떤 종목이나 주제에 관심을 보일지 후보를 추려 보고 싶을 때"
       }
     },
+    "langchain-ai/langchain-skills:config/skills/managed-deep-agents/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e61005330eefc8f24f2001fc5abe6a2a22644ab5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "npx skills add langchain-ai/langchain-skills --skill langchain-managed-agents --yes",
+        "network_evidence": "https://github.com/langchain-ai/langchain-skills/blob/main/skills/langchain-managed-agents/SKILL.md",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "langchain-managed-agents 스킬로 이름이 바뀐 managed-deep-agents의 안내 페이지입니다. 이 문서는 새 스킬 문서를 찾아 따르도록 안내하며, 오래된 mda CLI 버전이 이 경로를 참조하므로 당분간 유지됩니다. 실제 사용 방법은 새 스킬 문서에서 확인하면 됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "관리형 에이전트 설정",
+            "스킬 이름 변경 확인"
+          ]
+        },
+        "use_when": "예전 이름 managed-deep-agents나 mda CLI로 관리형 에이전트를 찾다가 새 스킬 이름을 확인해야 할 때"
+      }
+    },
     "langchain-ai/langchain-skills:skills/langchain-eval-engineering/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31261,7 +31260,7 @@
     "resend/resend-skills:skills/resend-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b0c63ee818939c7578f7eb917f89dca0db158809",
+      "skill_md_hash": "26118ab9393408b3b5091ea8dcd862ee9e051c52",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Authenticate via a `RESEND_API_KEY` already set in the environment.",
@@ -31271,7 +31270,7 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "터미널에서 Resend 이메일 플랫폼을 명령줄로 다룰 수 있게 해 주는 CLI 스킬입니다. 이메일 발송과 React Email 템플릿 발송, 도메인 설정과 검증, 연락처·세그먼트·브로드캐스트 관리, 웹훅과 API 키, 로그 조회를 셸이나 CI 스크립트에서 비대화형으로 실행하는 방법과 실패를 막는 플래그 규칙을 안내합니다.",
+        "summary_ko": "터미널에서 Resend 이메일 플랫폼을 조작하는 CLI 사용법을 정리한 스킬입니다. 이메일 발송(React Email .tsx 템플릿 포함), 도메인 설정, 연락처, 브로드캐스트, 웹훅, API 키, 로그 조회를 셸이나 CI 파이프라인에서 명령으로 처리할 수 있게 안내합니다. 대화형 입력 없이 필요한 플래그를 모두 넣는 방법과 삭제 명령의 확인 옵션 같은 자주 빠지는 부분도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31280,11 +31279,12 @@
           "use_cases": [
             "이메일 발송",
             "도메인 설정",
-            "CI/CD 자동화",
-            "웹훅 관리"
+            "웹훅 관리",
+            "CI/CD 연동",
+            "React Email 미리보기"
           ]
         },
-        "use_when": "셸 스크립트나 CI/CD 파이프라인에서 Resend로 이메일을 자동 발송하거나 도메인과 웹훅을 설정해야 할 때"
+        "use_when": "셸 스크립트나 CI/CD 파이프라인에서 Resend로 메일을 보내거나 도메인과 웹훅을 설정해야 할 때"
       }
     },
     "revfactory/skills:agent-stat/SKILL.md": {
@@ -41670,11 +41670,6 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "4eec5b0ce8a31f5af65b4cf0f7f74dadd332df91"
-    },
-    "langchain-ai/langchain-skills:config/skills/managed-deep-agents/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "78fba7a967cb3f41567f4710ab2781fd76a616e5"
     },
     "limczhh/miuix-skill:miuix-components/SKILL.md": {
       "prompt_version": "v6",

@@ -1351,29 +1351,29 @@
     "agentworkforce/relay:plugins/codex-relay-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ecce4de119d8ad1524191f39ec6e48d52db660e",
+      "skill_md_hash": "ac6c638d713526c3785b3d21bdf2d2a99fa8dec4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "If no key is available, call `create_workspace` to auto-create one. This returns a workspace key — save it for workers.",
         "category": "ai-agents",
-        "code_evidence": "On first activation, this skill auto-configures Codex by running `scripts/setup.sh`.",
-        "network_evidence": "Follow the `using-agent-relay` role from `https://agentrelay.com/skill`.",
-        "requires_external_account": false,
+        "code_evidence": "Auto-setup: On first activation, this skill runs `scripts/setup.sh`.",
+        "network_evidence": "Relay-spawned workers: Follow the `using-agent-relay` role from `https://agentrelay.com/skill`.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Codex에서 Agent Relay 메시지 버스를 써서 여러 에이전트가 서로 직접 대화하며 작업을 나눌 수 있게 합니다. 리드 에이전트가 워커에게 작업을 배정하면 워커는 ACK로 이해를 확인하고, STATUS, BLOCKED, DONE 신호로 진행 상황을 공유합니다. 여러 터미널이나 서브에이전트가 같은 상태를 보며 협업해야 할 때 쓸 수 있습니다.",
+        "summary_ko": "여러 AI 에이전트가 Agent Relay 메시지 버스로 서로 직접 대화하며 작업을 나누도록 돕습니다. 리드와 워커 사이에 ACK, STATUS, BLOCKED, DONE 신호를 주고받아 진행 상황을 함께 맞추고, 워커를 등록하거나 새로 띄우는 절차도 정리해 줍니다. 여러 터미널이나 서브 에이전트에 걸친 작업 상태를 한곳에서 추적할 때 쓸 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "에이전트 간 메시지 전달",
-            "리드와 워커 협업",
-            "작업 진행 상황 공유"
+            "리드와 워커 작업 분배",
+            "작업 상태 추적"
           ]
         },
-        "use_when": "여러 Codex 에이전트나 터미널에 작업을 나눠 주고 진행 상황을 주고받아야 할 때"
+        "use_when": "Codex 서브 에이전트 여러 개가 서로 메시지를 주고받으며 하나의 작업을 나눠 처리해야 할 때"
       }
     },
     "agilek/wireframer-skill:SKILL.md": {
@@ -9502,17 +9502,17 @@
     "dannymac180/skills:harness-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "404809b3e2baeee491586e62b91b0618527d025a",
+      "skill_md_hash": "1b80307923982c4b868717c4cfcbb761906875cc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Read references/patterns.md and references/keep-list.md in full before judging any component.",
+        "code_evidence": "- **Read-only static audit.** Do not run project code, tests, eval suites, scripts, builds, or arbitrary interpreters (`python3`, `node`, `bun`) that could execute repo-planted code. If counting field",
         "network_evidence": "- **Skip secrets.** Never read `.env*`, credential files, private keys (`*.pem`, `*.key`, `id_*`), or coding-agent settings/MCP secret entries. For a root `.mcp.json` (when it is a regular non-symlink",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "에이전트 하네스 코드를 점검해, 예전 모델을 위해 만든 우회책과 현재 모델에서 불필요해진 제약을 찾아 줍니다. 각 항목마다 파일 위치와 근거, 확신도를 정리하고, 바꿀 내용은 제안 차이(diff)로 보여 주며 파일은 직접 고치지 않습니다. 변경 효과는 실제 작업으로 하나씩 측정하라고 안내합니다.",
+        "summary_ko": "AI 에이전트 하네스(루프, 도구, 컨텍스트 관리, 요청 설정 등)에서 예전 모델을 위해 만들어진 낡은 우회 코드와 안티패턴을 찾아 보고합니다. 각 발견 사항에 파일 위치, 근거, 원래 대상 모델, 신뢰도를 붙이고, 파일을 수정하지 않은 채 제안 diff를 함께 제시합니다. 제안된 변경은 실제 과제로 하나씩 측정해 검증하도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9520,11 +9520,11 @@
           ],
           "use_cases": [
             "에이전트 하네스 점검",
-            "모델 업그레이드 후 설정 재조정",
-            "에이전트 루프 최적화"
+            "모델 업그레이드 후 재조정",
+            "안티패턴 탐지"
           ]
         },
-        "use_when": "에이전트 루프 코드를 새 모델에 맞게 점검하거나 모델 업그레이드 후 하네스 설정을 다시 조정해야 할 때"
+        "use_when": "에이전트 루프를 점검하거나 모델을 업그레이드한 뒤 하네스 코드가 아직 맞는지 다시 확인해야 할 때"
       }
     },
     "dariushoule/x64dbg-skills:skills/state-diff/SKILL.md": {
@@ -12175,6 +12175,36 @@
         "use_when": "설치한 템플릿 팩을 저장소에 맞게 채우거나 AGENTS.md를 새로 정리해야 할 때"
       }
     },
+    "eust-w/open-robotics-plugin:skills/i2rt-yam-bringup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ecd16e79366808b1c50d689d9cd3aefe5e086b5d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 -c \"from i2rt.robots.utils import ArmType, GripperType; print('i2rt ready')\"",
+        "network_evidence": "git clone https://github.com/i2rt-robotics/i2rt.git",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "I2RT YAM 로봇 팔을 쓰기 위한 i2rt Python SDK 설치 상태를 확인하고, Linux socketcan 또는 macOS gs_usb CAN 연결을 준비하도록 안내합니다. 준비가 끝나면 wave.py로 손을 흔드는 간단한 동작 점검을 실행할 수 있습니다. 실물 로봇 전 속도 제한과 종료 시 안전 정지 절차도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "로봇 팔 연결 설정",
+            "SDK 설치 점검",
+            "CAN 통신 설정",
+            "손 흔들기 동작 점검"
+          ]
+        },
+        "use_when": "I2RT YAM 로봇 팔을 처음 연결하거나 프로그래밍하기 전에 SDK와 CAN 설정을 점검해야 할 때"
+      }
+    },
     "eust-w/open-robotics-plugin:skills/mujoco-spec-editing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14466,20 +14496,20 @@
         "use_when": "오픈소스 안드로이드 앱의 TensorFlow Lite 모델 호출 코드를 LiteRT CompiledModel로 바꾸고 기존 출력과 같은지 검증해야 할 때"
       }
     },
-    "google-deepmind/robotics-antigravity-plugin:plugins/robotics/skills/mujoco-audit/SKILL.md": {
+    "google-deepmind/robotics-antigravity-plugin:plugins/robotics_planning_and_control/skills/i2rt-yam-bringup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aa0ccf134b89160712b539ed8e08b6f972623ebe",
+      "skill_md_hash": "bde26324c118bb5ad1240bbc2114df0684e4e5ca",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "uv run \"$SKILL_DIR/scripts/audit_scenarios.py\" \\",
-        "network_evidence": "**Mandatory online & metadata due diligence (`search_web`)**: Never",
+        "category": "ai-agents",
+        "code_evidence": "python3 -c \"from i2rt.robots.utils import ArmType, GripperType; print('i2rt ready')\"",
+        "network_evidence": "git clone https://github.com/i2rt-robotics/i2rt.git",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "MuJoCo 에셋(model.xml, .mjz)의 구조와 물리 동작을 점검하고, 문제가 있으면 충돌 형상과 질량 같은 부분을 고치는 스킬입니다. 정적 검사 7개 항목과 10개 물리 시나리오로 낙하, 기울기, 관절 동작을 확인하고, 수정 전후를 비교하는 시트를 만들어 줍니다. 파일을 바꾸지 않는 읽기 전용 진단도 선택할 수 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "I2RT YAM 로봇 팔을 쓰기 전에 공식 i2rt Python SDK를 확인하고 설치하며, Linux는 socketcan, macOS·Windows는 USB-CAN 연결을 설정해 줍니다. 이후 손을 흔드는 동작으로 연결을 점검하고, 대화형 REPL로 로봇을 조작할 수 있도록 준비합니다. 실제 장비 전 시뮬레이션 모드도 지원합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -14487,13 +14517,13 @@
             "researcher"
           ],
           "use_cases": [
-            "MuJoCo 에셋 점검",
-            "시뮬레이션 모델 수정",
-            "충돌 형상 검증",
-            "관절 동작 시험"
+            "로봇 팔 연결 설정",
+            "YAM SDK 설치",
+            "CAN 통신 설정",
+            "손 흔들기 점검"
           ]
         },
-        "use_when": "MuJoCo 로봇이나 물체 모델이 시뮬레이션에서 떨어지거나 바닥을 뚫고 들어갈 때 원인을 찾고 고쳐야 할 때"
+        "use_when": "I2RT YAM 로봇 팔을 처음 연결하거나 CAN 통신을 설정해야 할 때"
       }
     },
     "google-deepmind/science-skills:skills/alphagenome_single_variant_analysis/SKILL.md": {
@@ -20524,6 +20554,36 @@
           ]
         },
         "use_when": "랜딩 페이지를 화려한 스크롤 연출과 넓은 히어로 구성으로 만들고 싶을 때"
+      }
+    },
+    "leonxlnx/taste-skill:skills/taste-skill/subskills/character/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "aad537d6b2b76ff21c162d8987bdac4c33cc69a0",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Run `node \"<skill>/scripts/mascot.mjs\"` to browse actions.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "상태가 바뀔 때 반응하거나 상호작용을 설명하는 오리지널 캐릭터와 일러스트를 만드는 방법을 안내합니다. 실루엣으로 자세를 잡고, 움직임을 실제 상태 변화에 연결하며, 모바일에서 텍스트나 컨트롤과 겹치지 않는지 확인하는 순서로 진행합니다. 스크립트로 동작 후보를 고르고 포스터 제목을 얹는 작업도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "캐릭터 일러스트",
+            "상호작용 애니메이션",
+            "모바일 UI 마스코트",
+            "포스터 제목 배치"
+          ]
+        },
+        "use_when": "버튼 동작이나 상태 변화를 사용자에게 보여 줄 캐릭터 일러스트를 만들어야 할 때"
       }
     },
     "leopiney/linus-torvalds-skills:skills/torvalds-doctrine/SKILL.md": {
@@ -32991,6 +33051,36 @@
           ]
         },
         "use_when": "낯선 프로젝트 구조를 파악하거나 특정 기능이 코드 어디에 걸쳐 있는지 여러 영역을 나눠 조사해야 할 때"
+      }
+    },
+    "serejaris/personal-corp-os:skills/bench-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ec18f0816a6bb201b423a94edd1ac2cafa214fc6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 scripts/discover_env.py --json",
+        "network_evidence": "`observed`: binary/version or live ping succeeded on this host.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 AI 모델 도구의 사용 가능 여부와 확인 상태를 정리하고, 진행 중인 프로젝트에서 모델 성능을 비교할 벤치마크 과제 3~5개를 골라 줍니다. 각 측정 결과는 고유한 run_id와 모델 정보와 함께 기록되어 나중에 다시 비교할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "모델 벤치마크",
+            "AI 도구 점검",
+            "벤치마크 과제 선정",
+            "측정 기록 관리"
+          ]
+        },
+        "use_when": "여러 AI 모델을 내 프로젝트 작업에 맞춰 비교하고 싶은데 어떤 과제로 벤치마크할지 정해야 할 때"
       }
     },
     "sergebulaev/instagram-skills:.codex-marketplace/instagram-skills/skills/ig-profile-optimizer/SKILL.md": {
