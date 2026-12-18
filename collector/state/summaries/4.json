@@ -504,7 +504,7 @@
     "aaronontheweb/dotnet-skills:skills/aot-trimming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f096afeb5730f216de77d6daca3154d60199d414",
+      "skill_md_hash": "01f17a1f3155fbaa6b005934fb7c6ab29c6e4df5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -514,19 +514,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "닷넷 라이브러리와 앱을 트리밍과 네이티브 AOT에 맞게 고치는 절차를 안내합니다. 프로젝트 속성을 설정하고, 리플렉션이 필요한 멤버를 트리밍 어트리뷰트로 드러내며, IL2xxx·IL3xxx 경고의 원인을 찾도록 돕습니다. 소스 제너레이터나 UnsafeAccessor로 리플렉션을 컴파일 시점 코드로 바꾸는 방법과, 경고를 꼭 필요한 범위에서만 억제하는 기준도 함께 다룹니다.",
+        "summary_ko": "라이브러리와 앱을 트리밍과 네이티브 AOT 환경에서 안전하게 동작하도록 만드는 방법을 안내합니다. 프로젝트 설정으로 경고를 확인하고, 리플렉션이 필요한 멤버를 어노테이션으로 드러내거나 소스 생성기와 UnsafeAccessor로 대체하는 절차를 따릅니다. 게시 결과에서 경고가 없는지 확인하는 검증 단계도 포함합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "트리밍 호환 라이브러리 만들기",
-            "Native AOT 배포",
-            "IL2xxx·IL3xxx 경고 해결"
+            "AOT 호환성",
+            "트리밍 경고 해결",
+            "리플렉션 정리",
+            "네이티브 AOT 배포"
           ]
         },
-        "use_when": "C# 라이브러리나 앱을 트리밍 또는 Native AOT로 배포하려는데 IL2xxx나 IL3xxx 경고가 나올 때"
+        "use_when": "라이브러리나 앱에 트리밍 또는 네이티브 AOT 지원을 추가하거나 IL2xxx·IL3xxx 경고를 해결해야 할 때"
       }
     },
     "abedegno/exhume:skills/carry-forward/SKILL.md": {
@@ -3324,29 +3325,30 @@
     "apache/magpie:plugins/magpie-contributor-growth/skills/contributor-to-committer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "adacde9dd87dd8b4c3c3d00ae11ce767e0f1e1dc",
+      "skill_md_hash": "b77449452b340b94c35de1d1ba0bfbcf8d152455",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "other",
-        "code_evidence": "uv run --directory <framework>/tools/contributor-metrics contributor-metrics fetch \\",
-        "network_evidence": "The handle reaches the code host only through a tempfile the tool writes, never a shell argument.",
-        "requires_external_account": false,
+        "account_evidence": "Step 1 — Pre-flight: Check that the code-host adapter is authenticated",
+        "category": "ai-agents",
+        "code_evidence": "uv run --directory <framework>/tools/contributor-metrics contributor-metrics score \\",
+        "network_evidence": "Activity comes from the code host (`contract:change-request`; the GitHub adapter today) and the tracker",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "business-ops",
-        "summary_ko": "Apache Magpie의 기여자 성장 도구로, 특정 기여자의 최근 기간 GitHub 활동을 프로젝트의 커미터나 PMC 참고 수준과 나란히 놓고 차이를 숫자로 정리합니다. 자동화된 반복 댓글이나 유지보수자가 반려한 기여는 낮게 반영한 조정 수치를 함께 보여 줍니다. 순위나 준비 여부 판정은 하지 않으며, 결과는 유지보수자가 검토하는 초안으로 제공됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Apache 프로젝트에서 특정 GitHub 계정의 PR 병합, 리뷰, 이슈, 메일링 리스트 활동을 집계해, 프로젝트의 committer·PMC 참고 기준 수치와 나란히 보여 줍니다. 결과는 읽기 전용 요약이며, 적격 여부를 판단하거나 순위를 매기지 않고 수치만 제시합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "커미터 승격 준비 추적",
-            "기여자 활동 점검",
-            "PMC 후보 검토 준비"
+            "기여자 활동 분석",
+            "committer 경로 추적",
+            "멘토링 준비"
           ]
         },
-        "use_when": "특정 기여자가 커미터 후보 기준에 얼마나 가까운지 활동 수치로 확인하고 싶을 때"
+        "use_when": "특정 기여자의 활동이 프로젝트 committer 참고 기준에 비해 어느 정도인지 수치로 확인하고 멘토링 대화를 준비할 때"
       }
     },
     "aparente/claude-skills:skills/d-school/SKILL.md": {
@@ -10341,31 +10343,31 @@
     "distil-labs/distil-cli-skill:skills/distil-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c3959ce9a73d19c42f6958e660ff3d68404e592",
+      "skill_md_hash": "5fbf9f86a63c7069a79ac5115fa4d1c92ef9ff1d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Before the first platform call, install or update the `distil` CLI and this skill and sign in",
+        "account_evidence": "distil labs 플랫폼 계정과 사용 잔액이 필요합니다",
         "category": "ai-agents",
-        "code_evidence": "distil feedback \"$(cat <<'EOF'",
-        "network_evidence": "Before the first platform call, install or update the `distil` CLI and this skill and sign in",
+        "code_evidence": "python tools.py",
+        "network_evidence": "distil labs 플랫폼의 API에 접속해 데이터셋 생성, 학습, 평가 작업을 실행합니다",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "distil labs 플랫폼에서 특정 업무에 맞춘 소형 언어 모델을 만드는 과정을 단계별로 안내합니다. 과제 설명 작성, 테스트 세트 구성, 학습 데이터 생성과 반복 개선, 배포와 평가까지 진행하며, 큰 모델이 학습 데이터를 만들고 작은 모델이 그 데이터로 학습합니다. 단일 답변 기준과 대화 시뮬레이션 기준 중 업무에 맞는 방식을 골라 진행합니다.",
+        "summary_ko": "distil labs 플랫폼에서 특정 작업에 맞춘 소형 언어 모델을 만드는 과정을 단계별로 안내합니다. 작업 설명과 테스트 세트를 정하고, 교사 모델이 만든 학습 데이터로 학생 모델을 훈련해 교사 수준에 가까워질 때까지 반복한 뒤 배포와 평가까지 진행합니다. 단일 답변 방식과 여러 턴의 대화 시뮬레이션 방식 중 작업에 맞는 쪽을 골라 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "product"
+            "data"
           ],
           "use_cases": [
-            "소형 모델 학습",
-            "테스트 세트 구성",
-            "합성 데이터 생성",
-            "모델 평가와 배포"
+            "소형 모델 훈련",
+            "학습 데이터 생성",
+            "모델 평가",
+            "모델 배포"
           ]
         },
-        "use_when": "대형 LLM 호출을 더 작고 저렴한 전용 모델로 바꾸고 싶은데 어떤 데이터와 평가 기준이 필요한지 모를 때"
+        "use_when": "고객 문의 분류처럼 반복되는 작업을 대형 모델 호출 대신 직접 만든 소형 모델로 바꾸고 싶을 때"
       }
     },
     "dkm0315/frappe-agent:skills/frappe-bench/SKILL.md": {
@@ -14188,30 +14190,30 @@
     "getstream/agents:.claude/skills/connectors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d43bad1282aee25337222210d475214651cb4673",
+      "skill_md_hash": "ba0f739a4bf32ab122d42ff6b58c823503c68eee",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A `slack` consent needs the app's own Slack app. Slack's MCP server admits only Marketplace",
+        "account_evidence": "Connect lists the connection's tools.",
         "category": "ai-agents",
-        "code_evidence": "Check the router log first (`docker compose logs -f router` locally).",
-        "network_evidence": "| The catalog | `GET /v1/agents/connectors` |",
+        "code_evidence": "staging E2E, 2026-10-22, session `01a16514-923c-7843-9214-40a94453f194`: `git ls-remote` of a public repo with",
+        "network_evidence": "Dashboard: open the agent › **Tools** › **Connectors** › **Add connector**.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "mcp",
-        "summary_ko": "Stream Agents 라우터에서 GitHub, Linear, Slack 같은 외부 서비스의 계정을 에이전트 도구로 연결하는 방법을 안내합니다. 라우터 기능 켜기, 앱 계정 또는 사용자 본인 계정 연결, 에이전트에 허용할 도구 지정, Slack 봇 채널 설정, 연결이 응답하지 않을 때 점검할 항목을 단계별로 다룹니다. 설정 전후에 확인할 내용을 정리한 문서입니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "에이전트가 GitHub, Linear, Slack 같은 외부 서비스의 도구를 사용자 계정으로 호출하도록 커넥터를 설정하는 방법을 단계별로 안내합니다. 라우터에서 커넥터를 켜고, 앱 또는 사용자별 계정을 연결한 뒤, 에이전트에 허용할 도구를 고르는 순서입니다. Slack 봇 채널 설정과 메시지에 답이 없을 때 확인할 항목도 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "외부 서비스 계정 연결",
-            "에이전트 도구 바인딩",
-            "Slack 봇 설정",
-            "OAuth 연결 문제 점검"
+            "커넥터 설정",
+            "외부 서비스 도구 연결",
+            "Slack 봇 채널 구성",
+            "커넥터 문제 해결"
           ]
         },
-        "use_when": "사용자 본인의 GitHub나 Linear 계정으로 에이전트가 이슈를 만들도록 라우터에 계정을 연결해야 할 때"
+        "use_when": "에이전트가 GitHub나 Slack 같은 외부 서비스 도구를 사용자 계정으로 호출하게 설정해야 하거나, 연결한 커넥터가 응답하지 않을 때"
       }
     },
     "ghost-in-the-droid/android-agent:skillhub/ghost/antimine/SKILL.md": {
@@ -17189,31 +17191,33 @@
     "hyperfx-ai/marketing-skills:skills/analytics-insights/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "988d75ffdb3417426a183e1ac6f9eb9be0deb576",
+      "skill_md_hash": "153dd148822bc901af60cb045c82d178cb20d921",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Hyper MCP installed and connected. [https://app.hyperfx.ai/mcp](https://app.hyperfx.ai/mcp)",
+        "account_evidence": "At least one of these connected at [https://app.hyperfx.ai/apps](https://app.hyperfx.ai/apps):",
         "category": "data",
         "code_evidence": "google_analytics_ga4_reports_run(",
-        "network_evidence": "google_analytics_ga4_reports_run(",
+        "network_evidence": "Hyper MCP installed and connected. [https://app.hyperfx.ai/mcp](https://app.hyperfx.ai/mcp)",
         "requires_external_account": true,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "visualization",
-        "summary_ko": "GA4, 구글 태그 매니저, 서치 콘솔 데이터를 채팅에서 바로 조회해 기간별 리포트 표를 만들고, 전환 이벤트와 커스텀 차원을 설정하거나 기존 추적 설정을 점검하는 일을 돕습니다. 원하는 결과가 보고서인지 추적 설계인지 감사인지에 따라 진행 순서가 달라지며, 대규모 데이터의 정밀 분석은 BigQuery 내보내기로 넘깁니다. 태그 변경은 작업공간 생성, 버전 작성, 게시 순으로 진행해야 실제 페이지에 반영됩니다.",
+        "summary_ko": "채팅에서 GA4, GTM, Search Console, BigQuery에 접근해 트래킹 계획을 세우고, GA4 리포트를 뽑고, 전환(핵심 이벤트)과 커스텀 차원·지표를 설정하고, GTM 설정을 점검하고, 사이트 검색 성과와 GA4 BigQuery 내보내기 데이터를 조회하도록 돕습니다. 리포트는 날짜 범위와 속성을 밝힌 표로 정리되며, GTM 변경은 작업공간, 버전, 게시 순서를 거칩니다. 키워드 리서치나 광고 성과처럼 범위를 벗어나는 요청은 다른 스킬로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "data"
+            "data",
+            "product"
           ],
           "use_cases": [
             "GA4 리포트",
-            "전환 이벤트 설정",
-            "GTM 감사",
-            "서치 콘솔 성과 조회"
+            "전환 설정",
+            "GTM 점검",
+            "검색 성과 조회",
+            "BigQuery 분석"
           ]
         },
-        "use_when": "GA4 전환이 잡히지 않아 원인을 찾아야 하거나 월간 사이트 성과 리포트를 표로 만들어야 할 때"
+        "use_when": "GA4 전환이 실제로 기록되는지 확인하거나 월간 사이트 성과 리포트를 만들어야 할 때"
       }
     },
     "iamzifei/james-design:SKILL.md": {
@@ -26224,30 +26228,31 @@
     "milind-soni/openmausbot:skills/social-posts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "95f6669b625b97f4956cf1aac91f3968d23dbcba",
+      "skill_md_hash": "0e7107f2885cdba620026b27c5cca9df8184159a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
         "code_evidence": null,
-        "network_evidence": "| An image on the web | Download it into the folder first. The chat blocks images from other sites, and the card says so. |",
+        "network_evidence": "When the person shares it, `publish_page` publishes the same folder; only do that when they ask.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "social-media",
-        "summary_ko": "SNS 게시글을 쓰면 인스타그램, 링크드인, X, 스레드, 페이스북, 틱톡, 릴스, 쇼츠에서 실제로 어떻게 보일지 미리보기 화면으로 보여 줍니다. 글마다 플랫폼별 글자 수와 미디어 규격을 함께 확인할 수 있고, 텍스트로 쓴 슬라이드로 캐러셀의 배치도 볼 수 있습니다. 미리보기는 실제 게시 화면과 완전히 같지는 않습니다.",
+        "summary_ko": "글을 쓰면 인스타그램, 링크드인, X, 스레드, 페이스북, 틱톡, 릴스, 쇼츠에서 실제로 어떻게 보일지 플랫폼별 미리보기 카드로 보여 줍니다. 텍스트와 이미지, 영상뿐 아니라 직접 작성한 슬라이드로 만든 캐러셀도 같은 화면에서 확인할 수 있고, 플랫폼별 글자 수와 미디어 규격 제한도 함께 표시합니다. 미리보기는 수정해 다시 보여 줄 수 있고, 사용자가 요청하면 공유용 페이지로 만들 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "marketer",
-            "writer"
+            "writer",
+            "designer"
           ],
           "use_cases": [
             "SNS 게시물 미리보기",
-            "캐러셀 슬라이드 제작",
+            "인스타그램 캐러셀 제작",
             "플랫폼별 글자 수 확인"
           ]
         },
-        "use_when": "SNS 게시글을 작성한 뒤 여러 플랫폼에서 어떻게 보일지 확인하고 싶을 때"
+        "use_when": "작성한 SNS 게시물이 플랫폼마다 어떻게 보일지 게시 전에 확인하고 싶을 때"
       }
     },
     "milind-soni/openmausbot:skills/video-studio/SKILL.md": {

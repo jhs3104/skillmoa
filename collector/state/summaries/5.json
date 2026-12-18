@@ -14786,6 +14786,36 @@
         "use_when": "GitHub Copilot 앱 사이드 패널에 띄울 캔버스 확장의 액션과 화면을 새로 만들거나 오류를 고쳐야 할 때"
       }
     },
+    "githubnext/pdd-kit:apps/skills/core/fstar-coder/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "17125cd2660847b63dd3cfa4f45de99b96bd84e0",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "Use `fstarverifier` for the check command and error meanings.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "F*와 Pulse로 명세, 인터페이스, 증명을 갖춘 코드를 단계별로 작성하는 스킬입니다. 순수 명세를 먼저 쓰고, .fsti 인터페이스에 호출자가 쓸 수 있는 계약을 적은 뒤, 구현과 증명을 작은 단위로 채워 admit과 assume 없이 검증 통과시키는 과정을 안내합니다. C로 추출될 코드나 C 단위를 Pulse로 다시 쓰는 작업에도 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "F* 명세 작성",
+            "Pulse 증명",
+            "C 코드 증명",
+            "형식 검증"
+          ]
+        },
+        "use_when": "C 함수를 Pulse로 다시 쓰면서 정확성 증명을 붙여야 할 때"
+      }
+    },
     "glebis/claude-skills:agency-meetup-publish/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18943,6 +18973,34 @@
           ]
         },
         "use_when": "풀 리퀘스트의 GitHub Actions 체크가 실패해서 로그를 보고 원인을 찾고 수정해야 할 때"
+      }
+    },
+    "joasasantos/artex-arsenal-kit:skills/ad-coercion-relay/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "87ff1570d348f009650f545583863815ad8b9274",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "netexec smb <cidr> --gen-relay-list relay-targets.txt",
+        "network_evidence": "netexec smb <cidr> --gen-relay-list relay-targets.txt",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Windows 머신이 공격자 쪽으로 인증하도록 강제하고, 그 인증을 SMB, LDAP, ADCS 웹 등록, MSSQL 같은 대상으로 중계하는 절차를 정리합니다. 먼저 SMB 서명과 LDAP 채널 바인딩이 빠져 있는지 확인하고, 중계가 가능하면 RBCD나 섀도 자격 증명, 인증서 발급 같은 권한 상승 경로를 단계별로 보여 줍니다. 모의 침투 테스트 담당자가 방어 설정의 누락을 증명할 때 씁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "NTLM 릴레이 점검",
+            "권한 상승 경로 확인",
+            "Active Directory 침투 테스트"
+          ]
+        },
+        "use_when": "SMB 서명이나 LDAP 채널 바인딩이 강제되지 않은 도메인에서 머신 계정 인증을 이용해 권한 상승 가능성을 점검해야 할 때"
       }
     },
     "joe-qai/qa-skills:agent-browser/SKILL.md": {
@@ -23599,30 +23657,30 @@
     "maximhq/bifrost:.claude/skills/live-store/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7a9523f6139b5bbae5485074f2e2f21991b927d2",
+      "skill_md_hash": "0aec407e96097574e60ab58daccdeda058f0dec5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "cd tests/managersplit && GOWORK=off go test -count=1 ./...",
+        "code_evidence": "- **Raw-map lint:** `cd tests/lint && GOWORK=off go test -count=1 ./...` (without `-count=1` Go reports a cached pass).",
         "network_evidence": "| Settings record | a settings kind stored as one value (client with the MCP settings, framework, proxy, auth) | nothing is stored, so the accessor returns the package default | `RegisterSingleton` in",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Bifrost 프로세스가 메모리에 보관하는 설정, 캐시, 런타임 상태를 추가하거나 바꿀 때 따라야 할 절차를 안내합니다. 데이터의 구조를 고르고, 라이브 스토어에 등록하고, 쓰기 경로와 요청 경로 읽기, 부팅 시 로딩, 필요한 테스트를 단계별로 정리합니다. 기존 코드 중 아직 규칙을 따르지 않는 부분도 함께 표시합니다.",
+        "summary_ko": "Bifrost 서버가 메모리에 두는 설정, 캐시, 런타임 상태를 live store에 등록하는 방법을 정리한 개발 가이드입니다. 데이터 성격에 맞는 구조를 고르고, 컬렉션 등록, 쓰기 시 메모리 갱신, 요청 경로의 읽기, 부팅 로드와 필요한 테스트를 단계별로 안내합니다. 규칙을 아직 따르지 않는 기존 코드도 함께 알려 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "라이브 스토어 설계",
+            "Go 서버 개발",
+            "인메모리 저장소 설계",
             "설정 쓰기 경로 구현",
-            "캐시와 테이블 추가",
-            "백엔드 테스트 작성"
+            "캐시 설계"
           ]
         },
-        "use_when": "Bifrost에 설정 종류, 캐시, 파생 뷰 같은 메모리 상태를 새로 추가하거나 설정을 바꾸는 쓰기 경로를 고칠 때"
+        "use_when": "Bifrost 서버에 메모리에 보관하는 설정 항목, 캐시, 상태를 새로 추가하거나 설정을 바꾸는 쓰기 경로를 고쳐야 할 때"
       }
     },
     "maxrave-dev/kotlin-footguns:skills/media-playback-footguns/SKILL.md": {
@@ -28832,32 +28890,30 @@
     "orkas-ai/orkas-videostudio:packages/skills/stage-decide/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bace91a86d557ca79d3c512783f4beeeb7516d84",
+      "skill_md_hash": "2086da8244aa6221ee743c649b1a9c0f855b957c",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Describe what to produce; the operations run through the CLI (or the equivalent MCP tool):",
-        "network_evidence": "Describe what to produce; the operations run through the CLI (or the equivalent MCP tool):",
+        "code_evidence": "ovs edit trim-silence",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "긴 원본 영상에서 쓸 구간을 골라 정리해 주는 편집 초안을 만듭니다. 무음 구간과 군더더기 말을 자동으로 잘라내고, 음성 전사와 장면 경계, 화질 점검 결과를 근거로 하이라이트를 고릅니다. 각 구간을 고른 이유와 근거가 계획 파일에 남아 검토와 수정이 가능합니다. 서사나 감정 흐름처럼 주관적인 선택은 검토용 초안으로 제시됩니다.",
+        "summary_ko": "긴 녹화 영상에서 침묵 구간과 'um', '어' 같은 군더더기를 자동으로 걸러내고, 말 단위 기록을 바탕으로 살릴 구간을 골라 짧은 러프 컷을 만들어 줍니다. 여러 번 반복된 발화는 완성된 테이크를 우선 남기며, 선택 근거와 불확실한 부분을 정리한 컷 목록을 함께 제공합니다. 최종 판단은 사용자가 검토하도록 초안 형태로 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "designer",
             "general"
           ],
           "use_cases": [
             "영상 편집",
-            "무음 구간 제거",
+            "녹화 정리",
             "하이라이트 추출",
-            "필러 워드 제거"
+            "군더더기 제거"
           ]
         },
-        "use_when": "40분짜리 녹화본을 2분 하이라이트로 줄이거나 팟캐스트의 '음', '어' 같은 말버릇과 공백을 정리해야 할 때"
+        "use_when": "40분짜리 인터뷰 녹화를 2분 하이라이트로 줄이거나 팟캐스트에서 군더더기를 덜어내야 할 때"
       }
     },
     "osaurus-ai/osaurus:Packages/OsaurusCore/BuiltInSkills/data-visualizer/SKILL.md": {
@@ -28982,31 +29038,30 @@
     "othmanadi/planning-with-files:skills/i18n/planning-with-files-ar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "64c5d757fd3bbbf9294102a9a63a0e720367e3e1",
+      "skill_md_hash": "52e26d5719a835df7939a4d967c3f8cc99172cb4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "في PowerShell استخدم `check-complete.ps1 -Validate -PlanFile path/to/task_plan.md`.",
+        "code_evidence": "sh \"$PWF_SKILL_DIR/scripts/check-complete.sh\" --validate path/to/task_plan.md",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "아랍어로 옮긴 다단계 작업용 파일 기반 계획 스킬입니다. 작업 계획, 단계별 상태, 조사 결과, 진행 기록을 프로젝트 폴더의 Markdown 파일에 남겨 두어, 세션이 끊겨도 이전 상태에서 작업을 이어갈 수 있습니다. 계획 파일의 단계 형식을 검증하고 여러 계획 목록을 보여 주며, 완료된 계획은 사용자 승인 후에만 보관 처리합니다.",
+        "summary_ko": "작업을 여러 단계로 나눠 진행하는 AI 에이전트가 task_plan.md, findings.md, progress.md 세 파일에 계획과 발견 사항, 진행 기록을 남기도록 돕습니다. 매번 작업 전에 해당 프로젝트의 계획을 다시 읽어 목표와 현재 단계를 잃지 않게 하고, 단계별 상태를 검증하는 스크립트를 함께 제공합니다. 세션 기록을 되짚는 기능은 사용자가 명시적으로 요청할 때만 동작합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher"
+            "product"
           ],
           "use_cases": [
-            "다단계 작업 계획",
-            "작업 진행 기록",
-            "세션 재개",
-            "조사 자료 정리"
+            "작업 계획 관리",
+            "진행 상황 기록",
+            "다단계 작업 추적"
           ]
         },
-        "use_when": "여러 단계에 걸친 조사나 구축 작업을 세션이 끊겨도 이어서 진행해야 할 때"
+        "use_when": "여러 번의 도구 호출이 필요한 조사나 구현 작업을 중단 없이 이어가야 하고 진행 상황을 파일로 남기고 싶을 때"
       }
     },
     "othmane-khadri/gtm-engineer-playbook:.claude/skills/gtm-playbook/icp-architect/SKILL.md": {
@@ -32756,30 +32811,31 @@
     "rorkai/app-store-connect-cli-skills:skills/asc-crash-triage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7a389aacdce3206fc1ef9a12fde9771b1482d5a1",
+      "skill_md_hash": "58dde8c384ec38c84c0038b1d4274da238da77cb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "asc apps list --name \"AppName\"",
-        "category": "development",
-        "code_evidence": "asc testflight crashes list --app \"APP_ID\" --sort -createdDate --limit 10",
-        "network_evidence": "asc testflight crashes list --app \"APP_ID\" --sort -createdDate --limit 10",
+        "account_evidence": "Apple",
+        "category": "testing",
+        "code_evidence": "1. Resolve the app ID if not provided (use `asc apps list`).",
+        "network_evidence": "Fetch data with the appropriate command, using `--output json` for responses that will be parsed.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "App Store Connect CLI(asc)로 TestFlight 충돌 보고서, 베타 테스터 피드백, 성능 진단(멈춤, 디스크 쓰기, 실행 지연)을 가져와 정리합니다. 충돌 시그니처를 발생 횟수 순으로 묶고 영향받은 빌드, 기기와 OS, 발생 시점을 요약해 줍니다. 출시 버전은 연결된 빌드 기준으로 골라 진단을 조회하며, 데이터가 없으면 그 사실을 알려 줍니다.",
+        "subcategory": "qa",
+        "summary_ko": "App Store Connect CLI(asc)로 TestFlight 충돌 보고서, 베타 테스터 피드백, 행(hang)·디스크 쓰기·실행 진단 데이터를 가져와 요약합니다. 충돌 신호를 예외 유형과 발생 횟수 순으로 묶고, 영향받은 빌드, 기기 모델과 OS 버전, 발생 시점을 정리해 보여 줍니다. 출시된 릴리스를 점검할 때는 그 버전에 연결된 빌드를 기준으로 진단을 조회합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "충돌 분석",
-            "TestFlight 피드백 정리",
-            "성능 진단",
-            "앱 멈춤 분석"
+            "TestFlight 충돌 분석",
+            "베타 피드백 정리",
+            "앱 행 진단",
+            "릴리스 빌드 점검"
           ]
         },
-        "use_when": "TestFlight 빌드에서 충돌이 늘었는데 어떤 기기와 OS에서 얼마나 자주 나는지 한눈에 파악해야 할 때"
+        "use_when": "TestFlight에 올린 빌드에서 충돌이 늘어난 원인을 기기와 OS 버전별로 정리해 파악해야 할 때"
       }
     },
     "rorkai/app-store-connect-cli-skills:skills/asc-id-resolver/SKILL.md": {

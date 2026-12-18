@@ -29162,31 +29162,30 @@
     "planetscale/skills:planetscale-best-practices-matrix/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0959d599d886074337ebb03a1329b42c23161c69",
+      "skill_md_hash": "b4d045ea88fee9d5ec5789d4faf3944dd886ebbc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Service tokens need `read_database` permission.",
-        "category": "data",
-        "code_evidence": "- Use `pscale insights queries samples` when pattern-level metrics are not",
-        "network_evidence": "- Use public Query Insights API endpoints when automation needs dashboard-backed",
+        "account_evidence": "Use MCP query-error tools or the Insights errors API to group failing",
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": "Use MCP query-error tools or the Insights errors API to group failing",
         "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "database",
-        "summary_ko": "PlanetScale 데이터베이스를 점검할 때 쿼리 인사이트, 브랜치 메트릭, 웹훅, 삭제 보호, MCP 접근 권한 등 기능별 적용 여부를 정리하는 체크리스트입니다. 항목마다 현재 상태, 부족한 부분, 측정된 근거, 권장 ID, 승인 필요 여부를 표로 나눠 확인할 수 있습니다. Postgres, Vitess, Neki 엔진별로 해당하는 권장 사항을 구분해 보여 줍니다.",
+        "runs_external_code": false,
+        "subcategory": "business-ops",
+        "summary_ko": "PlanetScale 데이터베이스의 진단 결과를 기능별 권장 사항으로 연결하는 매트릭스입니다. 엔진(Vitess, Postgres, Neki)별로 어떤 안전장치, 관측성, 자동화 기능이 해당되는지 판단하고, 적용 여부와 현재 상태, 공백, 승인 필요 여부를 항목별로 정리합니다. 변경은 제안만 하며 운영자가 변경 ID와 계획을 확인하기 전에는 적용하지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "data"
+            "product"
           ],
           "use_cases": [
-            "PlanetScale 데이터베이스 점검",
-            "쿼리 성능 분석",
-            "스키마 변경 승인",
-            "백업과 접근 권한 관리"
+            "데이터베이스 운영 점검",
+            "PlanetScale 기능 검토",
+            "배포 안전장치 설정"
           ]
         },
-        "use_when": "여러 PlanetScale 데이터베이스의 안전과 관측 설정을 엔진별로 점검하고 개선 항목을 정리해야 할 때"
+        "use_when": "PlanetScale 데이터베이스의 운영 점검에서 엔진별로 어떤 기능을 도입하거나 점검해야 할지 정리해야 할 때"
       }
     },
     "plannotator/effective-html:skills/html-plan/SKILL.md": {
@@ -31290,31 +31289,32 @@
     "resend/resend-skills:skills/resend-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "26118ab9393408b3b5091ea8dcd862ee9e051c52",
+      "skill_md_hash": "62994c357faefa0bbd948b0391fc44da140ed5e0",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Authenticate via a `RESEND_API_KEY` already set in the environment.",
-        "category": "devops",
+        "category": "productivity",
         "code_evidence": "resend emails send --from \"you@domain.com\" --to user@example.com --subject \"Hello\" --text \"Body\"",
         "network_evidence": "resend emails send --from \"you@domain.com\" --to user@example.com --subject \"Hello\" --text \"Body\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "터미널에서 Resend 이메일 플랫폼을 조작하는 CLI 사용법을 정리한 스킬입니다. 이메일 발송(React Email .tsx 템플릿 포함), 도메인 설정, 연락처, 브로드캐스트, 웹훅, API 키, 로그 조회를 셸이나 CI 파이프라인에서 명령으로 처리할 수 있게 안내합니다. 대화형 입력 없이 필요한 플래그를 모두 넣는 방법과 삭제 명령의 확인 옵션 같은 자주 빠지는 부분도 함께 다룹니다.",
+        "subcategory": "automation",
+        "summary_ko": "터미널에서 Resend 플랫폼을 조작하는 CLI 스킬입니다. 이메일 발송(React Email 템플릿 포함), 도메인 설정, 연락처와 세그먼트, 브로드캐스트, 웹훅, API 키, 로그, 자동화를 명령어로 처리할 수 있습니다. 대화형 입력 없이 필요한 플래그를 모두 넘기는 방식으로 셸 스크립트와 CI/CD 파이프라인에서 쓸 수 있도록 안내하며, 발송 전 드라이런으로 요청 내용을 미리 확인하는 흐름도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "marketer"
           ],
           "use_cases": [
             "이메일 발송",
             "도메인 설정",
+            "CI/CD 이메일 자동화",
             "웹훅 관리",
-            "CI/CD 연동",
-            "React Email 미리보기"
+            "브로드캐스트 발송"
           ]
         },
-        "use_when": "셸 스크립트나 CI/CD 파이프라인에서 Resend로 메일을 보내거나 도메인과 웹훅을 설정해야 할 때"
+        "use_when": "Resend로 보내는 메일을 스크립트나 CI/CD 파이프라인에 넣거나 터미널에서 도메인과 발송 설정을 관리해야 할 때"
       }
     },
     "revfactory/skills:agent-stat/SKILL.md": {
@@ -36698,6 +36698,36 @@
           ]
         },
         "use_when": "여러 열린 PR의 CI 실패와 리뷰 코멘트를 한꺼번에 점검하고 고쳐야 할 때"
+      }
+    },
+    "terralabai/geoai-skills:skills/cartography/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3e13f4f79d7d94554ecdbd74b72a2d2e468d88ed",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python3 scripts/choropleth_layout.py communes.gpkg density map_density \\",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "QGIS 지도 작업을 목적 정의부터 내보낸 파일 확인까지 순서대로 안내합니다. 데이터에 맞는 분류 방식과 색상 체계를 골라 PyQGIS로 단계별 색칠 지도를 만들고, 범례·축척·북쪽 화살표·출처를 갖춘 인쇄 레이아웃을 구성합니다. 내보낸 PNG나 PDF를 직접 열어 글자 크기와 잘림을 점검하도록 되어 있으며, 실행에 쓴 코드도 함께 남깁니다. 웹 지도 페이지 작성과 홍수·토지피복 지도 예시도 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "data",
+            "designer"
+          ],
+          "use_cases": [
+            "단계구분도 제작",
+            "QGIS 지도 스타일링",
+            "인쇄 레이아웃 PDF 내보내기",
+            "웹 지도 제작"
+          ]
+        },
+        "use_when": "엑셀이나 GeoPackage로 받은 지역별 인구 자료를 범례와 출처가 있는 A4 PDF 지도로 만들어야 할 때"
       }
     },
     "testdouble/han:han-atlassian/skills/markdown-to-confluence/SKILL.md": {

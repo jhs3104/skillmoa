@@ -12043,29 +12043,29 @@
     "e2e-inc/e2e:.dev/skills/pr-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e7977b8ce3c7f0ef05b284bd9df8d1e57c986147",
+      "skill_md_hash": "7ada39fa2bcfe6347e428b582d2bdd4d7b355f16",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "gh api repos/e2e-inc/e2e/pulls/<number>/reviews --input review.json",
-        "network_evidence": "gh api repos/e2e-inc/e2e/pulls/<number>/reviews --input review.json",
+        "code_evidence": "Post the review via `gh api repos/e2e-inc/e2e/pulls/<number>/reviews --input review.json`",
+        "network_evidence": "Find your existing PR issue comment containing `<!-- e2e-pr-review -->` (`gh api repos/e2e-inc/e2e/issues/<number>/comments --paginate`)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "e2e-inc/e2e 저장소의 PR을 리뷰해 사용자에게 실제로 문제가 될 버그와 구조상 맞지 않는 변경을 찾아냅니다. 변경이 원하는 방향인지, 범위가 과하지 않은지, 주변 코드와 호출부에 맞는지 살펴본 뒤 줄마다 짧은 인라인 코멘트를 달고, 한 개의 요약 코멘트에 머지 판단과 위험도 라벨을 정리합니다. 문제가 없으면 지적 사항을 비워 둡니다.",
+        "summary_ko": "e2e 저장소의 pull request를 검토해 변경이 필요한 이유가 맞는지, 범위가 벗어나지 않았는지, 주변 코드와 호출부에서 실제 사용자가 마주칠 버그가 있는지 확인합니다. 발견 사항은 해당 줄에 짧은 인라인 댓글로 남기고, PR마다 하나의 요약 댓글에 배포 판단과 병합 위험도를 정리합니다. 사람 검토자가 판단에 집중할 수 있도록 돕는 절차입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 코드 리뷰",
-            "머지 위험도 판단",
-            "리뷰 요약 작성"
+            "PR 검토",
+            "코드 리뷰",
+            "병합 위험도 판단"
           ]
         },
-        "use_when": "e2e-inc/e2e 저장소에 새로 올라온 PR을 자동으로 검토하거나 특정 PR 리뷰를 요청받았을 때"
+        "use_when": "e2e 저장소에 새로 올라온 PR을 사람이 보기 전에 자동 검토하거나, 특정 PR 검토를 요청받았을 때"
       }
     },
     "e2e-inc/e2e:.dev/skills/ship-pr/SKILL.md": {
@@ -12100,30 +12100,31 @@
     "e2e-inc/e2e:skills/e2e/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3626b204e6bc1cc899ebfa37b7e141714d09cb37",
+      "skill_md_hash": "f671a41be7f34082a21116ab17b6831137a70ad8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Model key for agent steps when the project's e2e config uses the Vercel AI Gateway; other providers read their own key.",
         "category": "testing",
-        "code_evidence": "`npx e2e run tests/<file>.e2e.ts:<line> --action-timeout 5000 --retries 0`",
-        "network_evidence": "`npx e2e feedback --type bug -m \"<summary>\" --repro \"<steps>\" --dry-run`",
+        "code_evidence": "npx e2e run tests/<file>.e2e.ts:<line> --action-timeout 5000 --retries 0",
+        "network_evidence": "Model key for agent steps when the project's e2e config uses the Vercel AI Gateway; other providers read their own key.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "e2e 프레임워크로 웹, 모바일, 데스크톱, Electron 앱의 종단 간 테스트를 작성하고 옮기고 실행하며 실패 원인을 찾습니다. 에이전트 단계와 정확한 locator 검증을 섞어 화면 흐름을 테스트로 만들고, 실행 중인 앱을 MCP로 직접 조작하거나 탐색형 버그 점검을 돌려 놓친 결함을 찾는 데도 쓸 수 있습니다.",
+        "summary_ko": "웹, 모바일, 데스크톱, Electron 앱의 end-to-end 테스트를 작성하고 옮기고 실행하고 디버깅합니다. 에이전트 단계와 고정 locator 검증을 섞어 화면 흐름을 확인하며, 실행 중인 앱을 MCP로 직접 조작하거나 버그 탐색 세션을 돌려 결함 재현 테스트를 만드는 데도 쓸 수 있습니다. 테스트는 앱을 열고 시작하며 각 테스트가 독립적으로 돌도록 데이터를 정리하는 방식으로 구성됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
             "E2E 테스트 작성",
-            "테스트 스위트 마이그레이션",
-            "실행 중인 앱 점검",
-            "버그 탐색 점검"
+            "UI 테스트 마이그레이션",
+            "버그 탐색 테스트",
+            "테스트 디버깅"
           ]
         },
-        "use_when": "웹이나 모바일 앱의 화면 흐름을 자동 테스트로 만들거나 실패한 E2E 테스트를 디버깅해야 할 때"
+        "use_when": "기존 웹이나 모바일 UI 테스트 스위트를 e2e로 옮기거나 새 end-to-end 테스트를 작성해야 할 때"
       }
     },
     "eachlabs/skills:skills/eachlabs-face-swap/SKILL.md": {
@@ -12771,30 +12772,31 @@
     "eugeniughelbur/obsidian-second-brain:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ac0536fafb270bc7c51eb2f8c41123628767b411",
+      "skill_md_hash": "4a80861dc1bb0cb3fd66312ed8ca62b201a53859",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "1. Run: `uv run --directory \"SKILL_ROOT\" scripts/vault_health.py --path ~/path/to/vault --json`",
-        "network_evidence": "2. Run `uv run -m scripts.research.x_read \"<url>\"` from the repo root",
+        "code_evidence": "python scripts/bootstrap_vault.py --path ~/path/to/vault --name \"Your Name\"",
+        "network_evidence": "**Method B - MCP server (optional, mainly for non-Claude-Code clients):**",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "옵시디언 볼트를 AI 에이전트가 읽고 고치는 개인 지식 베이스로 만들어 줍니다. 대화에서 나온 결정, 사람, 프로젝트, 할 일을 관련 노트와 칸반 보드, 일일 노트에 함께 반영하고, 새 자료가 들어오면 기존 페이지를 갱신하며 서로 어긋나는 내용을 정리합니다. 일일 노트 작성, 주간 리뷰, 볼트 건강 점검 같은 명령도 함께 제공합니다.",
+        "summary_ko": "Obsidian 볼트를 스스로 갱신되는 개인 지식 베이스로 운영합니다. 대화에서 나온 결정, 사람, 프로젝트, 할 일을 관련 노트와 보드, 일일 노트에 함께 반영하고, 새 자료가 들어오면 기존 페이지를 고치며 모순을 정리합니다. 볼트 상태 점검, 일정 노트 생성, 주간 리뷰 같은 정리 작업도 맡습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "product"
           ],
           "use_cases": [
-            "옵시디언 노트 관리",
+            "Obsidian 볼트 관리",
             "대화 내용 저장",
             "일일 노트 작성",
-            "볼트 상태 점검"
+            "지식 베이스 정리"
           ]
         },
-        "use_when": "대화 중 나온 결정과 사람 정보, 진행 중인 일을 옵시디언 볼트에 흩어지지 않게 모아 두고 싶을 때"
+        "use_when": "대화에서 나온 결정과 할 일을 Obsidian 볼트의 여러 노트에 나눠 정리해야 할 때"
       }
     },
     "eust-w/open-robotics-plugin:skills/blender-creation/SKILL.md": {
@@ -23993,35 +23995,6 @@
         "use_when": "알리페이 미니프로그램의 동작 원리를 근거와 함께 분석해 재현 가능한 보고서로 정리해야 할 때"
       }
     },
-    "maptiler/maptiler-skills:skills/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "eab6077bd86bfde2fef47f3b00533948f9388095",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Ask the user, or direct them to https://cloud.maptiler.com/account/keys/.",
-        "category": "development",
-        "code_evidence": "npm install @maptiler/sdk",
-        "network_evidence": "map.addSource('buildings', {",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "MapTiler 지도 플랫폼을 웹·모바일 앱에 붙이는 과정을 도와줍니다. 지도 표시, 마커와 경로, 지오코딩과 주소 검색, 고도와 날씨 조회, 좌표 변환, 3D 지형과 건물 표현까지 필요한 기능을 SDK와 API 기준으로 코드와 함께 안내합니다. 지도 스타일은 최신 버전 ID로 바꿔 쓰도록 맞춰 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "지도 연동",
-            "지오코딩",
-            "3D 지도 구현",
-            "좌표 변환"
-          ]
-        },
-        "use_when": "웹이나 앱 화면에 매장 위치와 배송 경로를 표시하는 지도를 넣어야 할 때"
-      }
-    },
     "mar-antaya/my-claude-skills:ci-cd-pipeline-builder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25541,30 +25514,30 @@
     "microsoft/hve-core:plugins/base/skills/rpi/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1d244dafeafcfaf7eff1349c1ded7e82d8648bcb",
+      "skill_md_hash": "7318202dbc077d3c3a47892200f0686092ec2f73",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Activate the `rpi` skill and read ONLY `references/<active-phase>.md`",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "RPI는 소프트웨어 변경 작업을 조사, 계획, 검토, 구현, 리뷰, 정제 단계로 나눠 진행하는 스킬입니다. 한 단계만 요청해도 되고 전체 흐름을 이어서 진행할 수도 있으며, 각 단계 결과는 .copilot-tracking/ 아래 문서로 남아 나중에 다시 이어갈 수 있습니다. 검토와 비판은 이전 맥락을 물려받지 않은 새 하위 에이전트에 맡깁니다.",
+        "summary_ko": "소프트웨어 변경을 조사, 계획, 질의 검토, 계획 비평, 구현, 리뷰, 정제, 단계별 설명 중 필요한 단계만 골라 진행하거나 전체 흐름을 이어서 진행하도록 돕습니다. 각 단계의 결과는 날짜별 문서로 남아 다음 단계에서 이어 쓰이며, 구현은 사용자가 직접 승인한 계획에 따라서만 시작합니다. 리뷰와 정제는 소스와 계획을 바꾸지 않고 읽기 전용으로 평가합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "계획 수립",
-            "코드 구현",
-            "변경 리뷰",
-            "작업 기록 관리"
+            "기능 계획 수립",
+            "코드 변경 구현",
+            "코드 리뷰",
+            "변경 사항 설명"
           ]
         },
-        "use_when": "기능 변경이나 버그 수정을 계획, 구현, 리뷰까지 기록을 남기며 단계별로 진행해야 할 때"
+        "use_when": "기존 코드 변경을 계획부터 구현과 리뷰까지 단계별로 나눠 진행하고 싶을 때"
       }
     },
     "microsoft/postgres-skills:plugin/skills/pg-graph/SKILL.md": {
@@ -27520,6 +27493,37 @@
           ]
         },
         "use_when": "말하는 영상의 원본을 받아 무음과 실수를 정리하고 자막과 그래픽을 넣어 완성본까지 만들어야 할 때"
+      }
+    },
+    "ndragun92/gamedev-craft:skills/gamedev-craft-concept/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d75dd960a842c139d3219c350b8336059cf66319",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": "Never install image software, download models or create accounts without asking.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "게임을 만들기 전에 컨셉과 디자인 바이블을 한 페이지씩 나누어 정리합니다. 개요, 기획 기둥, 핵심 루프, 스토리, 세계관, 화풍과 사운드, 시스템 항목을 소유자와 함께 확정하고 결정마다 날짜를 남깁니다. 승인된 이미지 도구가 있을 때만 컨셉 아트를 만들고, 이미지마다 출처와 프롬프트 기록을 보관합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer",
+            "product"
+          ],
+          "use_cases": [
+            "게임 기획서 작성",
+            "디자인 바이블 정리",
+            "컨셉 아트 기획",
+            "게임 방향 합의"
+          ]
+        },
+        "use_when": "새 게임 프로토타입 범위를 잡기 전에 방향, 스토리, 아트 기준이 아직 합의되지 않았을 때"
       }
     },
     "neo4j/agent-skills:neo4j-agent-memory-skill/SKILL.md": {
@@ -30719,31 +30723,31 @@
     "paperclipai/paperclip:skills/paperclip/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a7b16908f7ad66e42b33fa6c82bc080e2a18de5a",
+      "skill_md_hash": "1d8fc90d03544bc52cc9880f9146875f148898fc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "For non-local adapters, your operator should set `PAPERCLIP_API_KEY` in adapter config.",
-        "category": "productivity",
-        "code_evidence": "For non-native adapters, invoke `bash scripts/paperclip-upload-artifact.sh`.",
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "bash \"$paperclip_skill_dir/scripts/paperclip-issue-update.sh\" --issue-id \"$PAPERCLIP_TASK_ID\" --status done <<'MD'",
         "network_evidence": "curl -s -X POST -H \"Authorization: Bearer $PAPERCLIP_API_KEY\" \\",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Paperclip에서 배정받은 작업의 맥락을 읽고, 작업 문서와 결과 파일을 저장하며, 완료나 막힘 상태를 기록하도록 돕습니다. 상위 작업 요약과 최근 댓글을 먼저 확인해 다음에 할 일을 정하고, 승인이나 사람의 답변이 필요하면 대기 상태로 남깁니다. 하위 작업을 나누거나 다른 담당자에게 넘길 때도 회사의 규칙에 따라 진행합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Paperclip에 배정된 작업을 에이전트가 맡아 처리할 때 따를 절차를 안내합니다. 작업 맥락과 최근 댓글을 확인하고, 작업을 체크아웃한 뒤 진행 상황과 완료 여부를 댓글과 상태로 남기도록 돕습니다. 작업 문서 저장, 사람 승인 요청, 막힌 작업의 대기 처리 기준도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "product",
-            "developer"
+            "general"
           ],
           "use_cases": [
-            "작업 맥락 확인",
+            "작업 진행 관리",
+            "이슈 상태 보고",
             "작업 문서 저장",
-            "블로커 관리",
-            "승인 대기 처리"
+            "승인 요청",
+            "에이전트 협업"
           ]
         },
-        "use_when": "Paperclip에 배정된 작업의 완료 상태나 막힌 지점을 갱신하고 작업 문서를 저장해야 할 때"
+        "use_when": "Paperclip에 배정받은 작업을 이어서 처리하면서 진행 상황과 완료 또는 막힘 상태를 기록해야 할 때"
       }
     },
     "paperclipai/paperclip:skills/para-memory-files/SKILL.md": {
@@ -31476,30 +31480,29 @@
     "pixijs/pixijs-skills:skills/pixijs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "26719e325efad9a17fcf23281ba5e11554b98efb",
+      "skill_md_hash": "42e30e9206cf7942881a6046680436ffa093f67e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "so run `npx tsc --noEmit` to catch wrong option names.",
-        "network_evidence": "fetch the class's API page: `https://pixijs.download/release/docs/<module>.<Class>.html.md`",
+        "code_evidence": "These run without errors and draw the wrong thing, and a Vite build doesn't type-check, so run `npx tsc --noEmit` to catch wrong option names.",
+        "network_evidence": "To find a class's module, look it up in `https://pixijs.download/release/docs/llms.txt`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "PixiJS v8 코드를 작성하거나 고치거나 v7에서 옮길 때 참고하는 가이드입니다. Application, 장면 그래프, 텍스처, 텍스트, 이벤트, 필터처럼 작업에 해당하는 주제 파일을 찾아 읽게 하고, 오류 없이 잘못 그려지는 흔한 실수 목록으로 코드를 점검합니다. 한 줄 수정부터 앱이나 게임 전체까지 다룹니다.",
+        "summary_ko": "PixiJS v8 코드를 작성하거나 고치고 v7에서 옮길 때 참고하는 스킬입니다. 앱 초기화와 프레임 루프, 에셋과 텍스처 로딩, 스프라이트와 그래픽, 텍스트, 입력 이벤트, 필터와 블렌드 모드, 메모리 해제까지 작업에 해당하는 주제 문서를 먼저 확인하고, 자주 깨지는 함정을 피하도록 코드를 맞춰 줍니다. 3D가 필요한 경우에는 PixiJS 3D 스킬로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PixiJS 앱 개발",
-            "2D 그래픽 렌더링",
-            "PixiJS v7 마이그레이션",
-            "PixiJS 버그 수정"
+            "PixiJS 웹 그래픽",
+            "2D 게임 개발",
+            "인터랙티브 캔버스 화면"
           ]
         },
-        "use_when": "PixiJS v8 화면이나 게임 코드를 새로 짜거나, 그림이 잘못 그려지는 버그를 고치거나, v7 코드를 v8로 옮겨야 할 때"
+        "use_when": "PixiJS로 만든 화면이나 게임에서 스프라이트가 보이지 않거나 클릭 이벤트가 동작하지 않아 원인을 찾아야 할 때"
       }
     },
     "plateeocondense/r10-wshobson-commands-seo:SKILL.md": {

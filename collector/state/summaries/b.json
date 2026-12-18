@@ -24238,17 +24238,17 @@
     "microsoft/hve-core:plugins/delivery/skills/backlog/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ae8142df2c14e5482412f4dcaaad038cf1b70a25",
+      "skill_md_hash": "9c94d211e7c8d188d4f57cf708b51a9799df29ab",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires read/write access to the resolved tracker (Azure DevOps, GitHub, or Jira)",
+        "account_evidence": "Requires read/write access to the resolved tracker (Azure DevOps, GitHub, or Jira); Jira CLI requires Python 3.12+ and JIRA_BASE_URL plus JIRA_API_TOKEN or JIRA_PAT.",
         "category": "productivity",
-        "code_evidence": "Direct Jira CLI (`setup`, `search`, `get`, `fields`, `comments`, or guarded writes)",
+        "code_evidence": "Jira CLI requires Python 3.12+ and JIRA_BASE_URL plus JIRA_API_TOKEN or JIRA_PAT.",
         "network_evidence": "Requires read/write access to the resolved tracker (Azure DevOps, GitHub, or Jira)",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Azure DevOps, GitHub, Jira 중 대상 트래커의 백로그를 계획하고 정리합니다. PRD를 상위 항목부터 하위 작업까지 나누어 계층을 잡고, GitHub 이슈는 중복이나 오래된 항목을 점검해 정리 방향을 제안합니다. 스프린트 계획과 작업 분해 결과를 검토할 수 있는 목록으로 정리해 줍니다.",
+        "summary_ko": "Azure DevOps, GitHub, Jira 중 하나의 백로그를 계획, PRD 분해, 이슈 정리, 승인된 변경 실행까지 다루는 스킬입니다. 실행 전에는 대상 트래커와 프로젝트를 확인하고, 변경 내용을 미리 보기로 보여 준 뒤 승인을 받습니다. 작업 항목 제목과 본문에서 내부 식별자와 로컬 경로를 걷어내고 외부 공유에 맞게 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24256,13 +24256,14 @@
             "developer"
           ],
           "use_cases": [
-            "PRD 분해",
             "백로그 정리",
+            "PRD 분해",
+            "이슈 등록",
             "스프린트 계획",
-            "이슈 그루밍"
+            "Jira 작업 관리"
           ]
         },
-        "use_when": "여러 페이지짜리 PRD를 팀이 바로 집어 들 수 있는 작업 항목 목록으로 나눠야 할 때"
+        "use_when": "PRD를 Jira 에픽과 스토리로 나누어 팀 백로그에 등록해야 할 때"
       }
     },
     "microsoft/skills:.github/skills/applicationinsights-web-ts/SKILL.md": {
@@ -31145,17 +31146,17 @@
     "revylai/revyl-cli:skills/revyl-cli-atlas/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "952b978ea38cdbb32f09b11d6e7de125cc327c6d",
+      "skill_md_hash": "14552fd7b2c72d1cda6be0f9f0e88e757d1b673e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Revyl Atlas 앱 데이터를 조회하려면 Revyl 계정과 인증이 필요합니다.",
+        "account_evidence": "Revyl atlas apps --search \"<app name>\" --json",
         "category": "development",
         "code_evidence": "revyl atlas apps --search \"<app name>\" --json",
         "network_evidence": "revyl atlas apps --search \"<app name>\" --json",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "Revyl Atlas에 기록된 앱 화면과 화면 사이의 연결을 스크린샷, 전환 영상, 원본 테스트 리포트와 함께 따라가며 앱에 어떤 기능이 있고 화면들이 어떻게 이어지는지 알려 줍니다. 시작점 화면에서 출발해 관련 연결을 양방향으로 살펴보고, 실제 화면을 열어 확인한 뒤 답을 정리합니다. 이 스킬은 읽기 중심으로 동작하며, 피드백 수정이나 공유 링크 변경은 요청이 있을 때만 다른 절차로 넘어갑니다.",
+        "summary_ko": "Revyl 앱의 화면과 화면 사이 연결을 그래프로 탐색해, 앱에 어떤 기능이 있고 각 화면이 어떻게 이어지는지 정리해 줍니다. 시작 화면에서 연결을 따라가며 실제 스크린샷과 전환 영상을 열어 확인하고, 필요하면 해당 테스트 리포트까지 살펴봅니다. 사용자는 기능의 위치, 화면 구성, 이동 경로에 대한 근거 있는 답을 얻습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31163,12 +31164,12 @@
             "product"
           ],
           "use_cases": [
-            "앱 화면 구조 파악",
-            "화면 간 흐름 분석",
-            "Revyl Atlas 조회"
+            "앱 화면 구조 탐색",
+            "기능 위치 확인",
+            "화면 전환 경로 분석"
           ]
         },
-        "use_when": "앱의 특정 기능이 어느 화면에 있는지, 또는 결제 같은 흐름이 화면 사이에서 어떻게 연결되는지 실제 화면을 보고 확인해야 할 때"
+        "use_when": "앱의 특정 기능이 어느 화면에 있는지, 두 화면이 어떻게 연결되는지 확인해야 할 때"
       }
     },
     "rhyssullivan/skills:skills/no-ui-flash/SKILL.md": {
@@ -37241,36 +37242,35 @@
     "tt-a1i/archify:.agents/skills/archify-tuning/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f21c71c871aa86882d01f063ae32477e86244758",
+      "skill_md_hash": "abab28a3c416984b8d4f8c3a1112638347388c83",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run from the repository root; these tools supply evidence for the selected experiment, not a mandatory sequence every round.",
-        "network_evidence": "Refresh the target remote revision and record source, base and candidate identities.",
+        "code_evidence": "node .agents/skills/archify-tuning/scripts/replay.mjs --base <base>/archify [--bench <dir>] [--strip-evidence]",
+        "network_evidence": "4. **Verify transfer and hand over in one line.** Add an unseen project or topology only when claiming generalization, or a different model tier when claiming broad model support; once inspected and t",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Archify로 만든 다이어그램의 정확도, 시각적 완성도, 작성 속도를 실험으로 개선하는 과정을 안내합니다. 고정 입력 재현, 에이전트 작성 추적, 전체 다이어그램 스크린샷 비교를 바탕으로 원인을 찾고 변경을 검증합니다. 검사 규칙이 사용자에게 도움이 되는지도 함께 따져 봅니다. 원격 저장소 갱신과 로컬 튜닝 기록 관리도 포함하며, 병합이나 배포 권한은 주지 않습니다.",
+        "summary_ko": "Archify로 만든 다이어그램의 정확도, 가독성, 작성 속도를 실험으로 점검하고 개선하는 절차를 안내합니다. 고정된 입력으로 렌더링 변경을 비교하거나 새 지침과 검증 규칙을 실제 다이어그램과 에이전트 작업 기록으로 평가하며, 관계와 방향이 실제 코드 흐름과 맞는지 먼저 확인합니다. 불필요한 규칙은 덜어내고 원인이 되는 계층 하나만 고치는 방식으로 진행합니다. 실행 결과와 실패 기록은 튜닝 작업 폴더에 따로 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "다이어그램 생성 실험",
-            "레이아웃 튜닝",
-            "에이전트 작성 추적 분석",
-            "시각 회귀 비교"
+            "다이어그램 생성 품질 평가",
+            "레이아웃 변경 비교",
+            "에이전트 작성 지침 튜닝"
           ]
         },
-        "use_when": "Archify 다이어그램 생성 품질이나 작성 속도를 바꾸는 레이아웃, 라우팅, 검사 규칙 변경을 실험으로 검증해야 할 때"
+        "use_when": "Archify 다이어그램 생성 규칙이나 레이아웃을 바꾼 뒤 정확도와 가독성이 실제로 나아졌는지 비교 실험해야 할 때"
       }
     },
     "tt-a1i/archify:.agents/skills/test-value/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9d947cc5c89cd7bace4d4a1f5e17e9f746ee1bcd",
+      "skill_md_hash": "f04b73ed660f194b03ffe703706a1682fb8bb6c2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -37280,20 +37280,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "테스트가 느리거나 불안정하거나 중복되거나 구현 세부에 지나치게 묶여 있을 때, 각 테스트가 실제로 막고 있는 실패를 따져 보고 유지, 보강, 통합, 제거 중 무엇이 맞는지 판단하도록 돕습니다. 구현이나 커밋 전 검토에서는 바뀐 동작과 영향받는 테스트에 범위를 맞추고, 테스트가 통과했는지 실제로 실행됐는지도 확인합니다. 감사 요청은 읽기 전용으로 처리하고, 최적화 요청에서만 범위 안의 변경을 제안합니다.",
+        "summary_ko": "테스트가 느리거나 불안정하거나 중복되거나 쉽게 깨지는지 점검하고, 보호할 가치가 있는 동작은 지키면서 테스트 비용을 줄이도록 돕습니다. 구현이나 커밋 전 검토에서는 바뀐 동작과 영향받는 테스트만 살펴 추가, 수정, 재사용, 삭제 중 무엇이 맞는지 판단하고 실행 근거를 함께 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "테스트 최적화",
             "테스트 감사",
+            "테스트 최적화",
             "불안정한 테스트 점검",
             "커밋 전 테스트 검토"
           ]
         },
-        "use_when": "테스트 스위트가 느리고 자주 깨져서 어떤 테스트를 남기고 줄일지 정해야 할 때"
+        "use_when": "테스트 스위트가 느리거나 간헐적으로 실패해서 어떤 테스트를 남기고 줄일지 정해야 할 때"
       }
     },
     "tt-a1i/matt-skills-with-to-goal:skills/engineering/execute-spec-in-fork/SKILL.md": {
