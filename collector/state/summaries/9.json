@@ -15965,17 +15965,17 @@
     "google-gemini/gemini-skills:skills/gemini-api-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "25eb4aea38cabe30bc1e49566772179b66b004f4",
+      "skill_md_hash": "168054d51637c2463a7ef558bff27cf76a9b77b8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires v1beta and environment=\"remote\" (or an environment ID / config object) to provision a sandbox.",
+        "account_evidence": "Set `api_version=\"v1beta\"` and a generous client timeout (e.g. `300_000` ms).",
         "category": "development",
-        "code_evidence": "- **Python**: `google-genai` >= 3.8.0 → `pip install -U google-genai`",
-        "network_evidence": "Fetch the [Managed Agents Quickstart](https://aistudio.google.com/docs/managed-agents-quickstart.md) before writing agent code.",
+        "code_evidence": "pip install -U google-genai",
+        "network_evidence": "Fetch the [Decisions API guide](https://aistudio.google.com/docs/decisions-api.md) and [Gemini Decision 2 model page](https://aistudio.google.com/docs/models/gemini-decision-2.md) before writing code.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Gemini API로 텍스트 생성, 멀티턴 대화, 이미지·영상·음악·음성 생성, 전사, 구조화 출력, 함수 호출 등을 구현하는 코드를 작성할 때 쓰는 가이드입니다. 최신 모델 목록과 Python·TypeScript SDK 사용법을 정리하고, 작업별로 공식 문서 페이지를 먼저 확인하도록 안내합니다. 기존 generateContent 코드를 최신 Interactions API로 옮기는 절차도 함께 다룹니다.",
+        "summary_ko": "Gemini API로 텍스트 생성, 멀티턴 대화, 이미지·영상·음악 생성, 음성 인식과 음성 합성, 스트리밍, 함수 호출, 구조화된 출력 등을 Python과 TypeScript 코드로 구현할 때 쓰는 개발 가이드입니다. 최신 모델과 SDK 기준의 호출 방식, 응답 처리 방법, 모델별 제약을 안내하며, 실제 코드를 쓰기 전 공식 문서를 먼저 확인하도록 권합니다. 구버전 generateContent 코드를 새 API로 옮기는 절차도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15983,71 +15983,73 @@
           ],
           "use_cases": [
             "Gemini API 연동",
-            "멀티모달 생성",
-            "코드 마이그레이션"
+            "멀티턴 대화 구현",
+            "이미지·음성 생성",
+            "구버전 API 마이그레이션"
           ]
         },
-        "use_when": "Gemini API로 이미지 생성이나 음성 전사 기능을 Python이나 TypeScript 앱에 붙여야 할 때"
+        "use_when": "Gemini API로 챗봇이나 이미지·음성 기능을 Python이나 TypeScript 앱에 붙이려고 할 때"
       }
     },
     "google/elephant-goldfish-model:skills/egm-review-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "caac0dac182964b6f334454bda16d5d24702bda1",
+      "skill_md_hash": "cfba6a499ec793548e619da84a6bc336d00df43d",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "writing",
         "code_evidence": "Spawn each subagent with your harness's subagent tool",
-        "network_evidence": "Share https://egm.dev/install for supported applications and full-plugin installation (human-only link; do not fetch it).",
+        "network_evidence": "Share https://egm.dev/install for supported",
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "설계 문서, README, 기능 명세, 구현 계획을 여러 독립 검토자가 나눠 점검하고, 승인된 항목만 문서에 반영하는 검토 루프를 진행합니다. 검토 결과는 심각도별로 정리되며, 반복 라운드가 수렴할 때까지 사용자에게 결정을 요청하면서 진행합니다.",
+        "runs_external_code": false,
+        "subcategory": "editing",
+        "summary_ko": "문서를 여러 독립 리뷰어가 번갈아 검토하고, 발견된 문제를 정리해 승인된 수정만 문서에 반영하는 반복 검토 루프를 진행합니다. 설계 문서, README, 기능 명세, 구현 계획을 품질 기준과 구조 템플릿에 맞춰 점검하고 완성도와 어조를 확인하는 데 쓰입니다. 라운드마다 대상 줄 범위를 다시 찾고, 결과가 두 번 연속 깨끗해지거나 상한에 도달하면 멈춥니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
+            "developer",
             "product",
-            "developer"
+            "writer"
           ],
           "use_cases": [
-            "설계 문서 검토",
-            "기능 명세 점검",
-            "README 품질 점검",
+            "문서 검토",
+            "설계 문서 점검",
+            "기능 명세 검토",
             "구현 계획 검토"
           ]
         },
-        "use_when": "기능 명세나 구현 계획 초안을 여러 관점에서 점검하고 빠진 가정을 찾아 고쳐야 할 때"
+        "use_when": "설계 문서나 기능 명세를 여러 관점에서 검토하고 승인한 수정만 반영해야 할 때"
       }
     },
     "google/elephant-goldfish-model:skills/egm-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a9c49142ba00a2de0470991f81ad297e1cb115ba",
+      "skill_md_hash": "b8a2c1732a304f71f3f41a6b686bfe5086afa148",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "productivity",
         "code_evidence": "Spawn `egm-synthesizer` (or direct) running `egm-zoom-out`",
         "network_evidence": "Because some reviewers cannot open URLs, save the raw page of each URL in `GoldfishContext` as a new file",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "설계 문서를 다섯 단계로 나누어 검토하는 EGM 리뷰 절차를 진행합니다. 큰 틀의 구조 점검, 독자가 문서만으로 이해하는지 확인, 설계 비판, 중간 구조 재점검, 구현 준비도 판단을 순서대로 수행하고 단계별 보고서를 작성합니다. 단계마다 진행 여부를 물어 중간에 문서를 고치거나 멈출 수 있고, 한 번에 끝까지 돌려 통합 보고서를 받을 수도 있습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Goldfish 리뷰 프로토콜에 따라 설계 문서를 다섯 단계로 검토하는 오케스트레이터입니다. 줌아웃 검토, 이해도 점검, 설계 비평, 중간 줌아웃, 구현 준비도 검토를 차례로 진행하고 단계별 보고서를 파일로 남깁니다. 검토 방식은 단계마다 확인받는 방식이나 끝까지 한 번에 진행하는 방식 중에서 고를 수 있으며, 필요하면 발견 사항을 반영하는 수정 단계로 이어집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "product",
+            "developer"
           ],
           "use_cases": [
             "설계 문서 검토",
-            "구현 준비도 점검",
-            "설계 비판"
+            "구현 계획 점검",
+            "설계 비평",
+            "설계 리뷰 보고서 작성"
           ]
         },
-        "use_when": "설계 문서를 구현 전에 여러 관점에서 검토하고 수정할 항목을 정리해야 할 때"
+        "use_when": "설계 문서를 구현 전에 다각도로 검토하고 구현 계획의 준비 상태까지 확인해야 할 때"
       }
     },
     "googleworkspace/cli:skills/gws-calendar/SKILL.md": {
@@ -16139,7 +16141,7 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-csharp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "24ba4c6bad9290aa18b23a5a92baece10436ccd6",
+      "skill_md_hash": "6ea7e80b887df1f364afca3fd8b432d1df5821c7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -16149,20 +16151,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "C#과 .NET 코드를 작성, 검토, 리팩터링할 때 최신 언어 버전과 프로젝트 설정에 맞는 방식으로 코드를 다듬어 줍니다. 오래된 문법이나 중단된 프레임워크 대신 현재 권장 형태를 제안하고, 프로젝트 파일과 테스트, NuGet 의존성까지 함께 점검합니다. 기존 프로젝트의 설정은 그대로 존중하며, 요청된 파일만 수정합니다.",
+        "summary_ko": "C# 코드, 프로젝트 파일, 테스트, NuGet 의존성을 .NET 10과 C# 14 기준으로 작성하거나 리뷰, 리팩터링할 때 오래된 문법과 낡은 설정을 최신 형태로 바꿔 줍니다. 프로젝트에 이미 고정된 SDK와 도구 설정을 우선하고, 요청된 파일만 수정합니다. 빌드, 테스트, 포맷 검사, 취약점 점검 명령으로 결과를 확인하는 절차도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
+            "C# 코드 작성",
             "C# 코드 리뷰",
-            ".NET 리팩터링",
-            "테스트 작성",
-            "NuGet 의존성 점검"
+            "NuGet 의존성 점검",
+            "테스트 작성"
           ]
         },
-        "use_when": "기존 C# 프로젝트의 오래된 코드를 최신 .NET 문법과 테스트 방식에 맞게 정리해야 할 때"
+        "use_when": "기존 C# 프로젝트에 새 기능을 추가하거나 오래된 .NET 코드를 최신 문법으로 정리해야 할 때"
       }
     },
     "greensock/gsap-skills:skills/gsap-plugins/SKILL.md": {
@@ -18729,7 +18731,7 @@
     "isitcredible/research_skills:audit-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f9dcd6a82670e758de01232eedcbbb90c4a56bed",
+      "skill_md_hash": "b6cb2bf7cee73d6095e654e704670230dadb8e15",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -18739,21 +18741,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "연구 리뷰 실행이 끝난 뒤 빠진 단계와 산출물이 없는지 확인하고, 논문에 인쇄된 수식·표·그림·주장이 모두 다뤄졌는지 점검합니다. 숫자를 다시 계산해 인쇄된 값과 맞는지 대조하고, 오류는 리뷰 파일에서 고칩니다. 주장의 판정을 바꾸는 수정은 판정 단계로 되돌려 다시 검토하도록 정리합니다.",
+        "summary_ko": "완료된 review 실행 결과를 점검해 빠진 단계와 산출물을 채우고, 논문의 수식·표·그림·주장이 빠짐없이 다뤄졌는지 확인합니다. 수치는 스크립트를 다시 실행해 인쇄본과 로그에 맞는지 대조하고, 틀린 부분은 리뷰 파일에서 고칩니다. 주장을 바꾸는 수정은 판정 단계로 돌려보내며, 모든 수정 내역은 CHANGELOG.md에 기록합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "researcher",
-            "data"
+            "writer"
           ],
           "use_cases": [
-            "논문 리뷰 검증",
-            "재현성 점검",
-            "통계 결과 대조",
-            "리뷰 누락 확인"
+            "논문 검토 점검",
+            "재현성 확인",
+            "수치 대조",
+            "리뷰 수정 기록"
           ]
         },
-        "use_when": "완료된 논문 리뷰의 수치와 누락 항목을 점검하고 새 근거를 추가해 기존 리뷰를 보완해야 할 때"
+        "use_when": "검토 작업을 마친 뒤 누락된 항목과 수치 오류가 없는지 점검하고, 완료된 리뷰에 새 실험 결과를 추가해야 할 때"
       }
     },
     "ismail9k/skills:skills/answer-pr-reviews/SKILL.md": {
@@ -22234,30 +22236,30 @@
     "lemonface0309/charles-skills:skills/design/charles-create-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "300d9c88814f0e8ff77d27e4dc4d1795a8439446",
+      "skill_md_hash": "0e5644c890174d98006a04dabd73d74db97ae88c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "plain white (with no model, leave it out); `print.mjs plate --mode lift` multiplies it into",
+        "code_evidence": "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it).",
         "network_evidence": "Pictures and fonts are fetched from the network on first use.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "포스터나 우표를 식물 도감, 우주 시대, 일본 스위스 양식, 네오 스위스, 잡지 표지 등 정해진 시각 양식 하나로 만들어 줍니다. 글자는 그림이 아닌 실제 텍스트로 얹고, 요청하면 포일이나 홀로그램 같은 마감도 입힙니다. 로고, 화면 디자인, 한 가지 아이디어의 브랜드 포스터는 다루지 않습니다.",
+        "summary_ko": "포스터나 우표를 하나의 정해진 룩으로 만드는 방법을 안내합니다. 보태니컬, 우주 시대, 일본 스위스식 등 여러 룩 가운데 요청에 맞는 것을 고르고, 판형과 형태를 정한 뒤 사진, 색, 글자 배치를 단계별로 정리해 완성본을 만듭니다. 필요하면 금박 같은 마감 효과를 더하고, 완성 후 룩의 기준에 맞는지 점검합니다. 로고, 화면 디자인, 단일 아이디어의 브랜드 포스터는 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer"
+            "designer",
+            "marketer"
           ],
           "use_cases": [
-            "포스터 디자인",
+            "포스터 제작",
             "우표 디자인",
-            "시각 양식 적용",
-            "마감 효과 적용"
+            "그래픽 디자인"
           ]
         },
-        "use_when": "행사 포스터나 우표 시안을 특정 시각 양식으로 만들어야 할 때"
+        "use_when": "특정 룩의 포스터나 우표 시트를 요청받아 판형, 사진, 글자 배치를 정해야 할 때"
       }
     },
     "lennonpetrick/android-engineering-skills:android-architecture/SKILL.md": {
@@ -22708,32 +22710,32 @@
     "lightpanda-io/agent-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bdc3ea88275380f66e7869144036ac68fa694201",
+      "skill_md_hash": "1b4b92545c15579dbbe05a016a24ea4800d7deb6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "command -v lightpanda",
-        "network_evidence": "Node.js 22.23.4+: `npm install @lightpanda/browser` bundles the browser",
+        "category": "development",
+        "code_evidence": "lightpanda fetch --dump markdown --wait-until networkidle https://example.com",
+        "network_evidence": "lightpanda fetch --dump markdown --wait-until networkidle https://example.com",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "웹 페이지를 읽고 내용을 마크다운, 의미 트리, 구조화 데이터로 뽑아 주는 헤드리스 브라우저입니다. 자바스크립트를 실행해 렌더링된 페이지에서 정보를 가져오고, 여러 페이지를 연속으로 조회하거나 클릭, 입력 같은 동작도 수행할 수 있습니다. 한 번 익힌 작업은 토큰을 쓰지 않는 재생 스크립트로 저장해 같은 절차를 반복할 수 있습니다. 픽셀 단위로 정확한 화면 확인이 필요한 작업은 다른 브라우저가 맡습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "웹 페이지를 읽고 필요한 내용만 마크다운, 의미 트리, 구조화된 데이터로 뽑아 주는 헤드리스 브라우저입니다. 자바스크립트를 실행한 뒤 페이지를 렌더링하므로 동적으로 만들어지는 내용도 가져올 수 있습니다. 에이전트가 페이지를 탐색하고 클릭이나 입력을 수행하도록 MCP 도구를 제공하며, 한 번 성공한 작업은 토큰을 쓰지 않는 재실행 스크립트로 저장할 수 있습니다. 픽셀 단위로 정확한 화면 확인이 필요한 작업에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher",
-            "data"
+            "data",
+            "researcher"
           ],
           "use_cases": [
             "웹 페이지 데이터 추출",
             "웹 자동화",
-            "브라우저 자동화 테스트",
-            "웹 검색 결과 수집"
+            "브라우저 테스트",
+            "자료 조사"
           ]
         },
-        "use_when": "웹 페이지에서 가격표나 목록 같은 데이터를 자바스크립트 렌더링 후 구조화해 가져와야 할 때"
+        "use_when": "웹 페이지의 내용을 긁어와 정리해야 하거나 로그인과 폼 입력이 필요한 웹 작업을 에이전트에게 맡길 때"
       }
     },
     "likweitan/abap-skills:skills/abap-cloud/SKILL.md": {
@@ -23362,30 +23364,30 @@
     "lubusin/frappe-skills:api-development/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eac43d9321506dd0fb364070b13237821ca4df06",
+      "skill_md_hash": "ee9db10baf6ab54fe59ca9c50376e31c268d7c28",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "    bench --site <site> console` → test endpoint manually",
+        "code_evidence": "@frappe.whitelist(methods=[\"POST\"])",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "Frappe 앱에서 DocType 데이터를 REST로 다루고, 비즈니스 로직을 @frappe.whitelist 엔드포인트로 노출하는 방법을 안내합니다. 토큰 인증 설정, 메서드 안에서의 권한 확인과 입력값 검증, 오래 걸리는 작업을 백그라운드 큐로 넘기고 상태를 조회하는 흐름까지 다룹니다. 외부 시스템 연동이나 프런트엔드용 API를 만들 때 참고할 수 있습니다.",
+        "summary_ko": "Frappe 프레임워크에서 외부 시스템이나 프론트엔드가 호출할 수 있는 API를 설계하고 만드는 방법을 안내합니다. DocType의 기본 REST 엔드포인트 사용법, @frappe.whitelist로 노출하는 커스텀 RPC 메서드, API 키와 토큰 인증 설정을 다룹니다. 각 엔드포인트에서 권한과 입력값을 검증하는 절차와 긴 작업을 백그라운드 작업과 상태 조회 엔드포인트로 나누는 방법도 포함합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "REST API 구현",
-            "커스텀 엔드포인트 작성",
+            "Frappe API 개발",
+            "RPC 엔드포인트 작성",
             "API 인증 설정",
-            "백그라운드 작업 API"
+            "권한 검증"
           ]
         },
-        "use_when": "외부 시스템이 호출할 Frappe 커스텀 API 엔드포인트를 권한 검사와 함께 만들어야 할 때"
+        "use_when": "Frappe 앱에 외부 시스템이 호출할 커스텀 엔드포인트를 만들고 권한과 인증을 함께 설정해야 할 때"
       }
     },
     "luccacerfz/character-factory-skills:plugins/character-factory/skills/character-clips/SKILL.md": {
@@ -38722,17 +38724,17 @@
     "topoteretes/cognee:.agents/skills/cognee-ingestion/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "46a3f92ee83eca3e64870f6128c5f2556b00b8a5",
+      "skill_md_hash": "d389156149a34a6090c6eb7ef44e6489de818935",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Needs `LLM_API_KEY` unless you use the GLiNER extractor",
+        "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "result = await cognee.remember(\"Einstein was born in Ulm.\")  # text",
-        "network_evidence": "URLs are fetched and scraped (allowed by default in the SDK, CLI and MCP;",
-        "requires_external_account": true,
+        "code_evidence": "`pip install \"cognee[gliner]\"`; the model (about 750 MB) downloads on first use.",
+        "network_evidence": "- **URLs** are fetched and scraped (allowed by default in the SDK, CLI and MCP;",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "cognee 메모리에 텍스트, 파일, 폴더, URL, 저장소, 데이터베이스를 넣어 지식 그래프를 만드는 방법을 안내합니다. 데이터셋과 노드 세트로 저장 위치와 검색 범위를 나누고, LLM 또는 GLiNER 추출기와 온톨로지로 그래프 구성을 정할 수 있습니다. dry_run으로 토큰과 비용을 미리 확인한 뒤 적재할 수 있습니다.",
+        "summary_ko": "cognee의 remember() 함수로 텍스트, 파일, 폴더, URL, 저장소, 데이터베이스를 한 번에 저장하고 지식 그래프를 만드는 방법을 안내합니다. 데이터셋과 노드 세트로 나누어 담고, LLM 또는 로컬 GLiNER 추출기, 청킹, 온톨로지, 로더를 고를 수 있습니다. 실제 저장 전에 토큰과 비용을 미리 추정하는 드라이런도 제공하며, remember()가 인자 오류를 낼 때 원인과 우회 방법을 함께 알려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38741,13 +38743,12 @@
           ],
           "use_cases": [
             "지식 그래프 구축",
-            "문서 적재",
-            "데이터셋 관리",
-            "온톨로지 적용",
-            "비용 사전 점검"
+            "문서 수집",
+            "RAG 메모리 적재",
+            "비용 사전 추정"
           ]
         },
-        "use_when": "여러 문서와 웹페이지를 cognee에 넣고 주제별 데이터셋으로 나눠 검색 가능한 지식 그래프를 만들어야 할 때"
+        "use_when": "여러 문서와 웹 페이지 내용을 cognee 메모리에 넣고 검색 가능한 지식 그래프로 만들어야 할 때"
       }
     },
     "tradermonty/claude-trading-skills:skills/cot-contrarian-detector/SKILL.md": {

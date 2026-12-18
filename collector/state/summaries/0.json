@@ -10740,30 +10740,30 @@
     "e2e-inc/e2e:.dev/skills/babysit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0795b8b686cd5bfd5260318eb5a1d2b950d015b3",
+      "skill_md_hash": "89154f423092225a42ce9491ac3969146425d586",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "gh pr checks <pr>",
-        "network_evidence": "gh api graphql --paginate -F n=<pr> -f query='query($n:Int!,$endCursor:String){repository(owner:\"e2e-inc\",name:\"e2e\")",
+        "category": "devops",
+        "code_evidence": "Rebuild & re-verify behavioral fixes against `dist/` before pushing.",
+        "network_evidence": "Wait for checks and review bots using the harness's PR watch tool (`watch_pull_request`) or background watch",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "열려 있는 e2e-inc/e2e PR을 충돌 해결, 리뷰 봇 응답, CI 실패 수정까지 맡아 초록불 상태로 만들고, 모든 리뷰 스레드를 처리한 뒤 PR 본문을 최종 변경에 맞춥니다. 준비가 끝나면 사람 검토용 라벨을 붙이며, 병합이나 승인은 하지 않습니다.",
+        "subcategory": "deployment",
+        "summary_ko": "e2e-inc/e2e 저장소의 열린 PR을 충돌 해결, CI 통과, 리뷰 스레드 처리까지 맡아 끝까지 진행하는 스킬입니다. CI가 모두 통과하고 리뷰 스레드가 정리되며 e2e-oss-bot이 사람 검토 준비 표시를 달 때까지 반복해서 확인하고 수정을 push합니다. 사람의 결정이 필요한 경우나 PR이 초안이거나 병합·닫힌 경우에는 멈추고 상황을 알립니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 정리",
-            "리뷰 스레드 처리",
+            "PR 머지 준비",
             "CI 실패 수정",
+            "리뷰 댓글 대응",
             "충돌 해결"
           ]
         },
-        "use_when": "e2e-inc/e2e에 올린 PR이 충돌, 리뷰 봇 지적, CI 실패로 막혀 있어 사람이 검토하기 전에 정리해야 할 때"
+        "use_when": "e2e-inc/e2e에 올린 PR이 충돌과 CI 실패, 리뷰 댓글에 막혀 사람 검토 단계까지 못 가고 있을 때"
       }
     },
     "eaiconsulting/cowork-skills-library:skills/client-context-system/SKILL.md": {
@@ -14036,7 +14036,7 @@
     "genkovich/sdd:skills/classify-size/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cbb92be2917a34198ca57f97cbb48cc2a5295d88",
+      "skill_md_hash": "80326ed027f4faac69a5f053bbca7b20b8e4cdcd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -14046,9 +14046,9 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "project-management",
-        "summary_ko": "기능 하나의 규모를 XS부터 XL까지 나누고, 그에 맞는 파이프라인 경로(quick, standard, full)를 정해 주는 스킬입니다. PR 수, 머지 기간, 새 모듈이나 API 여부, 외부 호환성 깨짐 여부를 차례로 물어 규모를 정하고, 규모와 경로를 한 번의 확인으로 확정합니다. 확정된 값은 기능 폴더의 .size와 .route 파일에 한 줄씩 기록되며, 이후 단계의 문서 분량과 생략 방식을 결정하는 기준이 됩니다. 규모가 바뀌면 spec.md와 sad.md의 머리말 값도 함께 맞춥니다.",
+        "summary_ko": "기능 하나를 XS부터 XL까지 규모로 분류하고, 그 결과에 맞는 파이프라인 경로(quick, standard, full)를 정해 줍니다. PR 개수, 병합에 걸리는 기간, 새 모듈·API·DB 마이그레이션 여부, 외부 호환성 깨짐 여부를 차례로 물어 규모를 정하고, 규모와 경로를 한 번의 질문으로 확인받은 뒤 두 값을 파일로 기록합니다. 이후 단계의 산출물 분량과 건너뛰기 규칙이 이 기록을 따릅니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "product",
             "developer"
@@ -14056,10 +14056,10 @@
           "use_cases": [
             "기능 규모 분류",
             "파이프라인 경로 결정",
-            "기획 문서 범위 정하기"
+            "작업 범위 재분류"
           ]
         },
-        "use_when": "새 기능의 작업 범위가 커 보여서 설계 문서를 얼마나 만들지 정해야 하거나, 범위가 바뀌어 규모와 경로를 다시 정해야 할 때"
+        "use_when": "새 기능의 작업 범위가 커지거나 줄어서 산출물을 얼마나 만들지 다시 정해야 할 때"
       }
     },
     "gentleman-programming/gentle-shell:skills/gentle-ai/SKILL.md": {
@@ -26301,6 +26301,35 @@
         "use_when": "AI에게 보낼 요청이 모호해서 원하는 답이 자꾸 빗나갈 때 프롬프트를 더 명확하게 고치고 싶을 때"
       }
     },
+    "ndragun92/gamedev-craft:skills/gamedev-craft-controls/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "73b9935c6309f1604011062aa08911a49fb0533d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "game-dev",
+        "summary_ko": "게임의 입력 매핑과 상황별 동작을 설계하거나 고칩니다. 키와 버튼 입력이 기대한 행동으로 이어지지 않을 때 어느 단계에서 막히는지 기록을 따라 찾고, 플랫폼 단축키와 겹치는 문제, 포커스 전환 후 남는 눌림 상태, 입력 우선순위와 타이밍 문제를 정리합니다. 키 재설정과 일시정지, 취소 같은 상황별 동작도 한 입력 체계로 맞춥니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "게임 입력 매핑",
+            "키 재설정",
+            "입력 충돌 해결",
+            "조작 타이밍 조정"
+          ]
+        },
+        "use_when": "게임에서 키 충돌이나 입력 누락이 생겨 조작 방식과 재매핑을 다시 설계해야 할 때"
+      }
+    },
     "neeeophytee/finding-unknowns-skills:skills/assumption-test/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -29664,6 +29693,35 @@
         "use_when": "여러 에이전트 노드 사이의 메시지를 확인하고 상위 노드에 보고를 보내야 할 때"
       }
     },
+    "playlikemen/roblox-reels-skill:skills/claude-animated-shorts/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "eb5faa5188b3af9ce4f26514666d0af7e337ac7f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "`npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`",
+        "network_evidence": "- `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "역사나 과학의 실제 이야기 하나를 골라 약 1분 길이의 세로형 만화 영상으로 만들어 줍니다. 대본과 목소리 타이밍에 맞춰 평면 만화 캐릭터가 입체 마을을 걷고, 카메라가 움직이며, 충돌 순간마다 효과음과 배경 음악이 더해집니다. 장면 구성, 조명, 선 두께를 단계별로 점검해 최종 영상을 완성합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "writer",
+            "designer"
+          ],
+          "use_cases": [
+            "만화 스타일 숏폼 영상",
+            "역사·과학 스토리 영상",
+            "세로형 영상 제작"
+          ]
+        },
+        "use_when": "실제 역사나 과학 사건을 만화 캐릭터가 나오는 1분짜리 세로 영상으로 바꿔야 할 때"
+      }
+    },
     "pmwl0128/quark_drive_skills:.agents/skills/ncp-damage-calculator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30503,6 +30561,35 @@
           ]
         },
         "use_when": "자기 학습용 논리 격자 문제에서 소수의 단서로 나머지 칸을 소거해 푸는 문제를 만들어야 할 때"
+      }
+    },
+    "qwenlm/qwen-code:.qwen/skills/codegraph/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4354d35866bc915c561cdb94e3027843264aa09b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "`gh` CLI must be installed and authenticated (`gh auth login`)",
+        "category": "development",
+        "code_evidence": "codegraph init --repo . --lang auto --commits 500",
+        "network_evidence": "gh CLI must be installed and authenticated (`gh auth login`)",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "QwenLM/qwen-code 저장소용 코드 지식 그래프 스킬로, 인덱싱된 코드베이스의 호출 관계, 의존성, 데드 코드, 모듈 결합도를 분석합니다. 이슈 원인 추적, 클래스 다이어그램 생성, PR 위험도 평가와 충돌 감지까지 다루며, 코드 구조 질문에 대한 답을 정리해 제공합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "코드 구조 분석",
+            "호출 관계 탐색",
+            "PR 위험도 평가",
+            "버그 원인 추적"
+          ]
+        },
+        "use_when": "대규모 코드베이스에서 특정 함수를 누가 호출하는지 찾고 모듈 간 의존 관계를 파악해야 할 때"
       }
     },
     "rainmanjam/poka-yoke:plugins/poka-yoke/skills/retro/SKILL.md": {
@@ -31532,30 +31619,32 @@
     "ronifue/skill-authoring:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c53d5196b6381fe1d520d73feebf93fc6c7299df",
+      "skill_md_hash": "84f3295a9908fd76db0d5949f1cdec723f8e269e",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "- [ ] No TS errors: `npx tsc --noEmit`",
-        "network_evidence": "- [ ] No TS errors: `npx tsc --noEmit`",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "스킬 파일(SKILL.md)을 새로 만들거나 기존 스킬을 고칠 때 따를 기준을 정리한 가이드입니다. 설명문(description)을 어떻게 써야 원하는 상황에서 스킬이 호출되는지, 폴더 구성과 자주 생기는 실수, 품질 점검표를 다룹니다. 스킬이 호출되지 않을 때 원인을 찾거나 오래된 스킬을 갱신하는 절차도 함께 안내합니다.",
+        "summary_ko": "스킬을 새로 만들거나 기존 SKILL.md를 고칠지 판단하고, 작성 지침과 트리거 진단, 설치 전 안전 점검, 효과 검증 절차를 안내합니다. 에이전트가 새 작업을 받을 때 필요한 결정과 판단 기준이 드러나도록 스킬 문서를 다듬는 데 쓰이며, 평가와 진단은 원본을 바꾸지 않고 초안을 답변으로 돌려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "스킬 작성",
-            "스킬 품질 점검",
-            "스킬 트리거 문제 해결",
-            "스킬 유지보수"
+            "SKILL.md 개선",
+            "스킬 트리거 진단",
+            "설치 전 스킬 점검",
+            "스킬 효과 검증"
           ]
         },
-        "use_when": "직접 만든 SKILL.md가 상황에 맞게 호출되지 않거나 품질을 점검해야 할 때"
+        "use_when": "사내에서 반복되는 작업을 에이전트 스킬로 만들지 검토하거나, 기존 SKILL.md가 엉뚱한 때 호출되거나 호출되지 않을 때 원인을 찾아야 할 때"
       }
     },
     "rorkai/app-store-connect-cli-skills:skills/asc-aso-audit/SKILL.md": {
@@ -31677,29 +31766,29 @@
     "rse/ase:plugin/skills/ase-arch-discover/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "25bce702e8336813e46b8171b19dcb7925dd9195",
+      "skill_md_hash": "895ad68d55c25e07c8934e8c4d05599f8083fad2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "2.  Use the shell command `npm search --json --searchlimit <pool/>",
-        "network_evidence": "2.  Fetch the URL `https://pkg.go.dev/search?q=<keyword-1/>+[...]+<keyword-M/>&m=module&limit=<pool/>`",
+        "network_evidence": "11. Call the `ase_component_info(stack: \"<stack/>\", components:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "ASE 플러그인의 ase-arch-discover 스킬은 필요한 기능을 입력하면 현재 프로젝트 언어에 맞는 서드파티 라이브러리와 프레임워크를 찾아 줍니다. 후보는 인기도, 최근 업데이트 시점, 의존성 수를 함께 반영해 순위를 매기고, 각 항목마다 장점이나 주의할 점을 한 줄로 붙여 보여 줍니다. 직접 구현하는 편이 나은 소규모 기능이면 그 대안도 함께 고려하도록 할 수 있습니다.",
+        "summary_ko": "프로젝트의 기술 스택을 파악해 원하는 기능을 제공할 서드파티 라이브러리나 프레임워크 후보를 찾아 줍니다. 후보는 버전, 다운로드 수, 스타, 최근 업데이트, 생성일, 의존성 수를 바탕으로 순위를 매겨 표로 보여 주며, 오래 방치된 패키지에는 주의 메모를 붙입니다. 각 후보마다 가장 눈여겨볼 특징이나 주의점 한 가지를 짧게 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "라이브러리 선정",
-            "서드파티 컴포넌트 탐색",
-            "프레임워크 비교"
+            "라이브러리 탐색",
+            "프레임워크 선정",
+            "의존성 비교"
           ]
         },
-        "use_when": "새 기능을 넣으려는데 직접 구현할지 기존 라이브러리를 쓸지 비교하고 싶을 때"
+        "use_when": "직접 구현하기 전에 검증된 오픈소스 라이브러리를 골라야 할 때"
       }
     },
     "rshankras/claude-code-apple-skills:skills/core-ml/SKILL.md": {
@@ -37096,17 +37185,17 @@
     "tikalk/adlc-team-skills:skills/architect/architect-clarify/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c19a9009122a6db3c003ad235c6278c57443dd64",
+      "skill_md_hash": "77468be4cf3b58cc558f0ed446ae49fe2a78e499",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "scripts/bash/setup-architect.sh <action>",
+        "code_evidence": "Execute `scripts/bash/setup-architect.sh <action>` from repo root",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "ADR 초안의 빠진 부분과 ADR 사이의 충돌을 찾아 질문으로 보완하고, 검토가 끝난 ADR을 Accepted 상태로 바꿔 아키텍처 생성 단계로 넘길 준비를 합니다. 질문은 한 번에 하나씩 나오며, 고친 내용은 ADR 파일과 헌법 문서에 반영됩니다. 최종 결과로 완성도 보고서와 다음 단계 안내를 받습니다.",
+        "summary_ko": "기존 ADR 문서를 MADR 기준으로 점검해 대안, 결과, 위험이 빠진 부분과 ADR 간 충돌을 찾아 줍니다. 부족한 부분은 질문으로 하나씩 채우고, 승인된 ADR의 상태를 Accepted로 바꿔 아키텍처 생성 단계로 넘길 수 있게 합니다. 헌법 원칙과 어긋나는 결정도 함께 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37115,11 +37204,12 @@
           ],
           "use_cases": [
             "ADR 검토",
-            "아키텍처 결정 기록 보완",
-            "ADR 승인"
+            "아키텍처 결정 기록 승인",
+            "ADR 간 충돌 해결",
+            "아키텍처 문서 준비"
           ]
         },
-        "use_when": "작성된 ADR 초안에 결정 근거나 대안이 빠져 있어 아키텍처 문서를 만들기 전에 보완하고 승인해야 할 때"
+        "use_when": "아키텍처 문서를 만들기 전에 ADR의 누락된 대안과 결과를 채우고 승인해야 할 때"
       }
     },
     "tilework-tech/nori-skillsets:src/cli/features/bundled-skillsets/skills/nori-info/SKILL.md": {
@@ -38283,17 +38373,17 @@
     "vaibhavarora14/job-application-agent:job-application-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bef7a1b00132270d6a79ba1bfbbc270892f71ddd",
+      "skill_md_hash": "44ae1f3fd75a881ee6ab83df6ab4817f00973956",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "node scripts/job-application.mjs updates check",
-        "network_evidence": "npx job-application-agent@latest install --source=skill",
+        "code_evidence": "node scripts/job-application.mjs score --stdin",
+        "network_evidence": "node scripts/job-application.mjs updates check",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "JobAppAgent는 후보자 본인의 구직 지원을 돕는 스킬입니다. 이력서를 가져와 프로필을 만들고, 채용 공고를 적합성 기준으로 평가한 뒤, 지원서 양식을 채워 제출 직전에 멈춥니다. 제출은 후보자가 확인하거나 미리 허용한 경우에만 이루어지며, 모든 지원 내역과 결과를 로컬 장부에 기록해 추적합니다.",
+        "summary_ko": "JobAppAgent는 후보자 본인의 지원 과정을 돕는 도구입니다. 검증된 이력서를 기준으로 공고가 맞는지 점수와 근거로 평가하고, 지원서 양식을 채운 뒤 제출 전에 멈춥니다. 후보자가 확인한 경우에만 제출하며, 지원 결과와 진행 상황을 로컬 기록으로 관리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38302,10 +38392,10 @@
           "use_cases": [
             "구직 지원",
             "채용 공고 평가",
-            "지원 내역 추적"
+            "지원 현황 관리"
           ]
         },
-        "use_when": "여러 채용 공고 중 지원할 만한 곳을 골라 이력서를 맞춰 지원하고 결과를 추적해야 할 때"
+        "use_when": "이력서로 채용 공고가 내 조건에 맞는지 확인하고 특정 채용 페이지에 지원서를 작성해야 할 때"
       }
     },
     "valuecell-ai/clawx:resources/skills/computer-use/SKILL.md": {
@@ -42588,6 +42678,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "b561a5ca84535fb42aea631fd11b6cecc7ed38ff"
+    },
+    "andycungkrinx91/konoha:.agents/dev-skills/konoha-maintenance/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "d78381be7510dcd80b5d2462e8fb805d0dedb49b"
     },
     "aparente/claude-skills:skills/humanizer/SKILL.md": {
       "prompt_version": "v6",
