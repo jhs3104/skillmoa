@@ -3257,32 +3257,32 @@
         "use_when": "대지의 기후나 홍수·지진 같은 위험 조건을 초기 기획 단계에서 파악해야 할 때"
       }
     },
-    "alphagbm/skills:skills/core/alphagbm-investment-review/SKILL.md": {
+    "alphagbm/skills:skills/alphagbm-data-hk-filings/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0ffd02d23f3838232284be363b20e315873892b4",
+      "skill_md_hash": "f0571946a3f8e4dd9e95b8cd4b4523144f2721fa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "finance",
-        "code_evidence": "Use the bundled Python runner; never silently replace real results with demos.",
-        "network_evidence": null,
+        "category": "research",
+        "code_evidence": "python3 \"<skill-dir>/scripts/run.py\" run alphagbm-data-hk-filings --lang en",
+        "network_evidence": "Offer the official website; do not request payment for unavailable access or substitute generated records.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "investing",
-        "summary_ko": "AlphaGBM 스킬로, 사용자가 제공한 두 시점의 투자 연구 기록을 비교해 사실, 점수, 판단이 어떻게 달라졌는지 보여 줍니다. 비교할 수 있는 변화와 데이터 공백을 나누어 정리하고, 다시 확인해야 할 판단을 짚어 줍니다.",
+        "subcategory": "market-research",
+        "summary_ko": "AlphaGBM 홈페이지에서 홍콩 상장사 공시를 찾을 수 있도록 HKEXnews로 연결해 주는 안내 스킬입니다. 아직 공개되지 않은 AlphaGBM 데이터셋 API는 사용할 수 없으므로, 이 스킬은 공시 자료를 직접 가져오는 대신 공식 사이트 이용 방법을 안내합니다. 사용할 수 없는 기능의 결과를 만들어 내지는 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "researcher"
+            "researcher",
+            "data"
           ],
           "use_cases": [
-            "투자 연구 비교",
-            "판단 재검토",
-            "데이터 공백 확인"
+            "홍콩 상장사 공시 찾기",
+            "공시 원문 확인"
           ]
         },
-        "use_when": "이전 시점과 최근 시점의 투자 연구 결과를 나란히 놓고 달라진 점과 다시 검증할 판단을 확인해야 할 때"
+        "use_when": "홍콩 상장사의 최근 공시를 찾아 확인하려고 할 때"
       }
     },
     "alterlab-ieu/alterlab_gameforge:skills/agents/game-accessibility-specialist/SKILL.md": {
@@ -4130,17 +4130,17 @@
     "antiburn/antiburn:apps/cli/skills/antiburn/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9da42d99af0c281dadcbab319b6ca4f68fd0695b",
+      "skill_md_hash": "02c9cd1ae83ee245d41a202e8da6e64f93d9ea17",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "The CLI needs Antiburn Desktop running and signed in for workspace reads.",
         "category": "ai-agents",
         "code_evidence": "antiburn search 'invoice retry' --source local --json",
-        "network_evidence": "antiburn search 'chart labels' --source cloud --workspace '<workspace_id>' --json",
-        "requires_external_account": false,
+        "network_evidence": "antiburn search 'chart labels' --source cloud --workspace '<workspace_id>' --pr 'harbor/maps#71' --json",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Antiburn 세션 기록에서 과거 작업을 찾아, 누가 무엇을 시도했고 왜 결정이 바뀌었는지, 무엇이 실제로 반영되었는지 정리해 줍니다. 답변은 세션의 메시지와 도구 실행 결과를 근거로 달고, 확인하지 못한 부분은 따로 밝힙니다. 로컬 작업과 팀 워크스페이스 기록을 함께 검색할 수 있어 반복되는 오류나 특정 파일의 변경 경위를 추적할 때 쓰입니다.",
+        "summary_ko": "Antiburn 세션 기록에서 이전 작업 내용, 결정이 바뀐 이유, 배포된 변경 사항을 찾아 답합니다. 로컬 세션과 팀 워크스페이스를 검색하고, 답변마다 기록된 메시지와 도구 결과를 근거로 제시합니다. 세션 수, 작성자별 활동, API 환산 비용도 집계해 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4148,13 +4148,13 @@
             "product"
           ],
           "use_cases": [
-            "에이전트 세션 검색",
+            "세션 기록 검색",
             "작업 이력 확인",
-            "반복 오류 추적",
-            "AI 사용 비용 추정"
+            "API 비용 추정",
+            "팀 활동 집계"
           ]
         },
-        "use_when": "팀원이 지난주 진행한 결제 재시도 로직 변경의 이유를 세션 기록에서 확인해야 할 때"
+        "use_when": "지난달 결제 실패 오류를 어떻게 고쳤는지 팀원의 세션 기록에서 근거와 함께 확인해야 할 때"
       }
     },
     "antithesishq/antithesis-skills:antithesis-research/SKILL.md": {
@@ -8132,7 +8132,7 @@
     "charleswiltgen/axiom:axiom-codex/skills/axiom-analyze-crash/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d6397bdd59525b7bbef39f79f012a97ef412990d",
+      "skill_md_hash": "afb05973582570f441ef7810a83e57482bdacfbe",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -8142,7 +8142,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "iOS와 macOS 충돌 로그를 분석해 충돌 유형과 발생 위치를 찾아 줍니다. .ips, MetricKit JSON, 기존 .crash 텍스트, .xccrashpoint 번들이나 붙여넣은 로그를 다룹니다. 심볼 복원과 dSYM 문제를 확인한 뒤, 충돌 유형별로 먼저 점검할 항목과 수정 방향을 정리한 보고서를 만듭니다.",
+        "summary_ko": "iOS와 macOS 충돌 로그를 받아 원인 범주와 주요 호출 스택을 정리하고, 다음에 확인할 항목과 수정 방향을 알려 줍니다. 심볼 복원과 dSYM 문제도 함께 진단하며, 충돌 한 건을 기준으로 분석합니다. 여러 건이 묶인 집계 데이터는 다른 도구로 나눠 분석하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8150,12 +8150,12 @@
           ],
           "use_cases": [
             "충돌 로그 분석",
-            "크래시 원인 찾기",
-            "dSYM 점검",
+            "크래시 원인 파악",
+            "dSYM 진단",
             "심볼 복원"
           ]
         },
-        "use_when": "TestFlight나 실기기에서 받은 .ips 충돌 로그의 원인을 찾아야 할 때"
+        "use_when": "TestFlight나 기기에서 받은 .ips, .crash 파일이나 붙여넣은 충돌 로그의 원인을 알고 싶을 때"
       }
     },
     "charlieviettq/awesome-agent-skill:.claude/skills/algo-ad-ctr/SKILL.md": {
@@ -16273,6 +16273,34 @@
         "use_when": "버튼이나 제목이 묻혀서 사용자가 무엇을 먼저 봐야 할지 헷갈리는 화면을 점검하고 싶을 때"
       }
     },
+    "godot-fun/gai:.agents/skills/ai-text-to-music/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "523f60ab758d114435b232fdeb894728133913b5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "audio",
+        "code_evidence": ".dependency/python/python.exe .agents/skills/ai-text-to-music/scripts/run_song.py doctor",
+        "network_evidence": "If Hugging Face is slow, replace `huggingface.co` with `hf-mirror.com` in the URLs.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "music",
+        "summary_ko": "YuE2 엔진으로 스타일 태그와 구간 표시가 붙은 가사를 받아 보컬이 들어간 완성곡을 만듭니다. 결과는 48kHz 스테레오 WAV 파일이고, 모델이 작곡한 ABC 악보도 함께 저장되어 같은 가사로 여러 버전이나 여러 곡을 따로 뽑을 수 있습니다. 기존 결과물은 덮어쓰지 않고 새 폴더에 저장합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "AI 음악 생성",
+            "보컬 곡 제작",
+            "가사 기반 작곡"
+          ]
+        },
+        "use_when": "스타일 태그와 구간별 가사가 준비되어 보컬이 들어간 완성곡을 WAV로 만들어야 할 때"
+      }
+    },
     "gokapso/agent-skills:skills/automate-whatsapp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17684,6 +17712,34 @@
           ]
         },
         "use_when": "GitLab 머지 리퀘스트를 터미널에서 만들거나 리뷰하고 파이프라인 상태를 확인해야 할 때"
+      }
+    },
+    "hermes-labs-ai/lintlang:integrations/damar/skills/lintlang-compact/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fc37ab769eed8fdf905271c583d25622ab465869",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run `lintlang --version`. If it prints `lintlang 0.10.0` and succeeds, use",
+        "network_evidence": "with permission to fetch the package, check",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "에이전트 지침 파일을 로컬에서 정적으로 점검해 잘못된 스킬 헤더, 재시도 횟수 제한 누락, 상충하는 지시를 찾아냅니다. 사용자가 지정한 파일만 읽고 내용은 바꾸지 않으며, 결과로 판정과 규칙 코드, 위치를 정리해 줍니다. 공개되었거나 가상의 파일에만 쓰도록 안내하고, 비공개 파일은 사용자가 직접 로컬 터미널에서 실행하도록 고정 예시를 제공합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "에이전트 지침 점검",
+            "스킬 헤더 검사",
+            "지침 충돌 확인"
+          ]
+        },
+        "use_when": "배포 전에 여러 AGENTS.md나 CLAUDE.md 지침 파일이 서로 충돌하지 않는지 확인해야 할 때"
       }
     },
     "heygen-com/hyperframes:skills/figma/SKILL.md": {
@@ -21109,17 +21165,17 @@
     "jtydhr88/comfyui-custom-node-skills:plugins/comfyui-custom-nodes/skills/comfyui-node-frontend/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b978a84d683d007f5da4d716de80ded13f488ff0",
+      "skill_md_hash": "5422168d3d29566938475523172c90671140cb96",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "import { app } from \"../../scripts/app.js\";",
+        "code_evidence": "WEB_DIRECTORY = \"./js\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "ComfyUI 커스텀 노드에 자바스크립트로 프론트엔드 기능을 붙이는 방법을 정리한 스킬입니다. 노드 생명주기 훅, 커스텀 위젯, 사이드바 탭, 명령과 단축키, 설정 항목, 토스트 알림, 대화상자를 어떻게 등록하고 쓰는지 단계별 예제로 안내합니다. 기존 ComfyUI 화면에 원하는 UI를 추가하거나 노드 입력 칸을 직접 만들 때 참고할 수 있습니다.",
+        "summary_ko": "ComfyUI 커스텀 노드에 자바스크립트로 프론트엔드 기능을 붙이는 방법을 정리한 스킬입니다. 노드 생명주기 훅, 커스텀 위젯, 사이드바 탭, 명령어, 설정, 토스트 알림, 대화상자 등을 어떻게 등록하고 쓰는지 단계별로 안내해 줍니다. 버전별로 바뀐 동작과 제거된 API도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -21128,10 +21184,10 @@
           "use_cases": [
             "ComfyUI 프론트엔드 확장",
             "커스텀 위젯 제작",
-            "노드 UI 추가"
+            "사이드바 탭 추가"
           ]
         },
-        "use_when": "ComfyUI 커스텀 노드에 사이드바 패널이나 전용 입력 위젯을 추가해야 할 때"
+        "use_when": "ComfyUI 노드에 전용 입력 위젯이나 사이드바 패널을 추가하고 싶을 때"
       }
     },
     "julianoczkowski/designer-skills:brief-to-tasks/SKILL.md": {
@@ -27157,30 +27213,31 @@
     "mizchi/skills:cloudflare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b3258d6befb9c5ce16dc203e03e3440acb74793",
+      "skill_md_hash": "4f4852b3917009e8d949f9201798f0254424c139",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "Resolve assets and scripts from the guide's directory.",
-        "network_evidence": null,
-        "requires_external_account": false,
+        "accesses_network": true,
+        "account_evidence": "Gate a Worker behind Cloudflare Access with an email policy or service token",
+        "category": "development",
+        "code_evidence": "Validate generated MoonBit D1 bindings for BigInt conversion and placeholder styles",
+        "network_evidence": "Deploy Workers or static sites, migrate Wrangler configuration, or look up a platform binding",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "Cloudflare Workers 배포, Void·Vite+ 기반 풀스택 앱 구성, Cloudflare Access 설정, D1 바인딩 검증 등 Cloudflare 관련 작업을 상황별 가이드로 안내합니다. 작업 내용에 맞는 가이드를 골라 따라가면 배포 설정, 접근 제어, 데이터베이스 연결 점검을 진행할 수 있습니다. 가이드마다 함께 배포된 스크립트와 예제 프로젝트를 참조합니다.",
+        "subcategory": "backend",
+        "summary_ko": "Cloudflare Workers에 올릴 웹 앱을 만들고 배포하는 작업을 안내하는 스킬입니다. 작업 종류에 맞는 가이드를 골라 주며, Void, Vite+, Rust, MoonBit 기반 Worker 구성과 D1 바인딩 검증, Access 접근 제어, GitHub Actions 배포와 롤백, OpenTelemetry 계측 설정을 다룹니다. 각 가이드가 가리키는 참조 파일과 스크립트를 함께 사용합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Workers 배포",
-            "Cloudflare Access 설정",
+            "Cloudflare Workers 배포",
             "D1 바인딩 검증",
-            "CI 롤백 구성"
+            "Access 접근 제어",
+            "CI 롤백 설정",
+            "Workers 텔레메트리"
           ]
         },
-        "use_when": "Cloudflare Workers에 앱을 배포하거나 Access 정책으로 Worker를 보호하려고 할 때"
+        "use_when": "Cloudflare Workers에 서버나 정적 사이트를 배포하거나 D1, Access, CI 롤백 설정을 한 번에 맞춰야 할 때"
       }
     },
     "mjunaidca/polymarket-skills:polymarket-analyzer/SKILL.md": {
@@ -29756,47 +29813,46 @@
     "omagents/omagents:packages/core/skills/deep-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "237fee07b6901f75e025777ca8172dc244579501",
+      "skill_md_hash": "5b52879ad7bb722c5ef3a1e6aa3d390afbe1faa4",
       "summary": {
         "accesses_network": true,
         "account_evidence": "`OMAGENTS_SEARCH_PROVIDER` selects `auto` (the default when `OMAGENTS_SEARCH_PROVIDER` is unset or empty), `exa`, `keenable`, or `youcom`.",
         "category": "research",
-        "code_evidence": "Run the full pipeline with pause/resume:",
-        "network_evidence": "Explicit providers use only their own direct tools.",
+        "code_evidence": "deep_research.py run-all --query \"Research topic\" --mode standard --workspace research/topic",
+        "network_evidence": "Auto uses the local stdio `websearch` Search MCP Proxy; explicit providers use only their direct route.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "여러 웹 자료와 GitHub, 로컬 코드를 조사해 항목과 항목별 확인 항목을 표로 정리한 뒤, 빠진 부분을 반복해서 채워 인용이 달린 Markdown 리포트를 만듭니다. 조사 전에 현재 시점의 후보를 먼저 훑고, 계획 확인과 중간 점검 단계를 거치며, 리포트 다듬기와 무결성 점검, 산출물 목록 정리까지 이어집니다.",
+        "summary_ko": "주제를 입력하면 여러 자료를 찾아 근거를 모으고, 인용 번호가 달린 마크다운 리서치 보고서를 만들어 줍니다. 빠른 사실 확인, 표준 조사, 심층 조사 중 범위를 정해 진행하며, 중간에 멈춰도 이어서 작업할 수 있습니다. 근거 검증과 인용 확인을 거친 뒤 보고서를 정리합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "writer"
           ],
           "use_cases": [
-            "심층 자료 조사",
-            "비교 리포트 작성",
-            "출처 인용 보고서",
-            "조사 공백 점검"
+            "자료 조사",
+            "인용 보고서 작성",
+            "심층 리서치"
           ]
         },
-        "use_when": "여러 제품이나 기술을 항목별로 비교하고 출처가 붙은 조사 보고서가 필요할 때"
+        "use_when": "여러 출처를 인용한 조사 보고서가 필요하고, 조사 범위와 비용을 제한하면서 중간에 이어서 진행해야 할 때"
       }
     },
     "omagents/omagents:packages/core/skills/init-deep/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0ac46df0972d5de50e2048ef744e6b2b946eaf4e",
+      "skill_md_hash": "79de6eac4062d270acb2f3db0a887bea6c3e41ef",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Read the root directory structure (`ls`, `glob`)",
-        "network_evidence": null,
+        "code_evidence": "node <skill-dir>/scripts/init-deep.js --check .",
+        "network_evidence": "Validate all manifest paths as project-relative paths without parent traversal or symlink escape. Validate commands against actual project declarations. `validationCommands` contains only safe, local/",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "프로젝트를 훑어 루트와 주요 하위 디렉터리마다 AGENTS.md 파일을 만들어 줍니다. 기술 스택, 디렉터리 구조, 빌드·테스트 명령, 주의할 점을 정리해 에이전트가 해당 위치에서 필요한 맥락만 읽도록 돕습니다. 기존 AGENTS.md가 있으면 덮어쓰기 전에 차이를 보여 줍니다.",
+        "summary_ko": "프로젝트 각 디렉터리에서 상위 AGENTS.md와 겹치지 않는 로컬 예외, 결정, 명령만 담은 짧은 AGENTS.md를 만들어 줍니다. 기존 AGENTS.md는 승인 없이 바꾸지 않고, 생성된 파일과 원본 파일의 해시를 매니페스트에 기록해 이후 변경되었는지 결정적으로 점검합니다. 상위에서 하위까지 이어지는 컨텍스트 전체 크기도 예산 안에 맞춥니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29804,11 +29860,11 @@
           ],
           "use_cases": [
             "AGENTS.md 생성",
-            "프로젝트 맥락 정리",
-            "에이전트 설정"
+            "에이전트 컨텍스트 관리",
+            "컨텍스트 최신성 점검"
           ]
         },
-        "use_when": "새 프로젝트에 AI 에이전트를 붙이기 전에 디렉터리별 작업 맥락 파일을 한꺼번에 만들어야 할 때"
+        "use_when": "프로젝트 하위 폴더마다 에이전트가 알아야 할 지침이 달라서 계층형 AGENTS.md를 정리하고 오래되었는지 점검해야 할 때"
       }
     },
     "omergocmen/vibe-coder-kit:.agent/skills/github/SKILL.md": {
@@ -30104,19 +30160,19 @@
     "openartifactsai/open-artifacts:artifact-types/motion/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fd7c1b7fa7b5332c5592e0835c7177f472bfb701",
+      "skill_md_hash": "133a22542d0c07fc3bf369270397c5a9fea3c08c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "ai-agents",
         "code_evidence": "Scenes use HTML, CSS and JavaScript to draw at a given time.",
-        "network_evidence": "Artifact {action: \"publish\", type_url:",
+        "network_evidence": "For undo, restore, archives, LAN sharing or git, read `reference/cli.md`. Never commit, push or open a PR unless asked.",
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Motion 아티클로 짧은 애니메이션 영상을 만들거나 편집합니다. 장면마다 시간에 따라 그려지는 HTML, CSS, JavaScript 모듈을 쓰고, 페이지에서 바로 재생하며 확인합니다. 장면, 배경음, 키프레임 조정을 나눠 다듬을 수 있고, 완성되면 MP4나 GIF로 내보낼 수 있습니다.",
+        "runs_external_code": false,
+        "subcategory": "skill-authoring",
+        "summary_ko": "Motion 아티팩트로 장면을 HTML, CSS, JavaScript로 그려 편집 가능한 짧은 애니메이션 영상을 만들어 줍니다. 설명, 데모, 제품 소개, 소셜 영상, 타이틀 시퀀스, 일러스트 캐릭터 이야기를 다룹니다. 페이지에서 장면을 바로 재생하며 확인하고, 수정 후 MP4나 GIF로 내보낼 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
             "marketer",
@@ -30124,12 +30180,12 @@
           ],
           "use_cases": [
             "애니메이션 영상 제작",
-            "제품 데모 영상",
-            "설명 영상",
-            "소셜 미디어 영상"
+            "제품 소개 영상",
+            "소셜 미디어 영상",
+            "장면 편집"
           ]
         },
-        "use_when": "설명 영상, 제품 데모, 출시 영상, 소셜 영상처럼 짧은 애니메이션을 장면 단위로 고쳐 가며 만들어야 할 때"
+        "use_when": "제품 기능을 30초 안팎의 설명 영상으로 만들어 SNS에 올려야 할 때"
       }
     },
     "openbitfun/skill_tree:skill-tree-generator/SKILL.md": {
@@ -44379,11 +44435,6 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "7d8aa76286e80a2ecf914c9b48c116447fe28299"
-    },
-    "godot-fun/gai:.agents/skills/ai-text-to-music/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "177313dd8f2c1935c1e5256a0bf2d503eb5f2c94"
     },
     "goldziher/ai-rulez:skills/ai-rulez/SKILL.md": {
       "prompt_version": "v6",
