@@ -1320,6 +1320,37 @@
         "use_when": "여러 역할을 나눈 에이전트 팀을 설치 가능한 형태로 묶어 배포하고 싶을 때"
       }
     },
+    "agentphone-ai/skills:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3fc91a167397183abd8db25e46ebfd9b3609232c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Every request except `/v0/agent/sign-up` and `/v0/agent/verify` needs your API key:",
+        "category": "ai-agents",
+        "code_evidence": "curl -X POST https://api.agentphone.ai/v0/agent/sign-up \\",
+        "network_evidence": "curl -X POST https://api.agentphone.ai/v0/agent/sign-up \\",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트에게 미국·캐나다 전화번호를 발급해 음성 통화, SMS·iMessage·WhatsApp 메시지 송수신, 실제 전화 대화를 하게 해 줍니다. 가입 후 사람에게 받은 인증 코드로 계정과 번호를 만들고, REST API나 MCP 서버로 메시지를 보내거나 통화를 겁니다. 답장은 MCP에서 watch_messages로 기다리거나 REST에서 웹훅으로 받습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "전화번호 발급",
+            "음성 통화",
+            "SMS 발송",
+            "메시지 수신 대기",
+            "에이전트 연동"
+          ]
+        },
+        "use_when": "AI 에이전트가 직접 사용할 전화번호로 고객이나 지인에게 문자를 보내고 답장을 받아야 할 때"
+      }
+    },
     "agents-inc/skills:src/skills/ai-infrastructure-huggingface-inference/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -3197,6 +3228,35 @@
           ]
         },
         "use_when": "계약서 PDF에서 계약번호와 금액을 표로 정리하거나, 스캔한 보고서를 검색 가능한 Markdown으로 바꿔야 할 때"
+      }
+    },
+    "alokemajumder/wazuh-autopilot:backend/wazuh_autopilot/skills/action-verification/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6a8b64b685711c948ae168413af421698ed2be87",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Wazuh MCP 서버와 Wazuh 인스턴스 접속이 필요합니다.",
+        "category": "security",
+        "code_evidence": "wazuh_check_blocked_ip(ip_address, agent_id)",
+        "network_evidence": "Wazuh 서버의 점검 도구와 get_wazuh_alerts로 알림과 에이전트 상태를 조회합니다.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "Wazuh에서 실행된 격리·차단 조치가 실제 호스트에 적용됐는지 확인하는 스킬입니다. 차단 IP, 격리 상태, 프로세스, 사용자 비활성화, 파일 격리 항목마다 점검 도구로 결과를 보고 verified, failed, unknown으로 기록합니다. 효과가 없거나 공격이 이어지면 재시도나 추가 대응을 권고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "침해 대응 검증",
+            "Wazuh 조치 확인",
+            "차단 IP 점검",
+            "사고 대응 기록"
+          ]
+        },
+        "use_when": "Wazuh 대응 조치가 실행됐다고 보고됐지만 호스트에서 실제로 막혔는지 확인해야 할 때"
       }
     },
     "alpacalabsllc/skills-for-architects:skills/agreement/SKILL.md": {
@@ -13934,30 +13994,30 @@
     "erkamyaman/rust-anything:directory/skills/rust-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f2b31c187ca5f1801a983ef79c641c2f91f784d8",
+      "skill_md_hash": "4971a33f11bf137891968283bd705eea038ddbb0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby bench.rb,",
-        "network_evidence": "If `rust-anything` is not",
+        "code_evidence": "rust-anything go -- python3 app.py          # profile, bridge, record, write rust/<fn>-rs/TASK.md",
+        "network_evidence": "installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "기존 TypeScript, Python, Go, Ruby 등의 코드를 Rust로 한 함수씩 옮기면서, 원래 동작을 기록해 두고 결과가 같은지 비교하며 진행하도록 돕습니다. 느린 함수만 골라 Rust로 바꾸는 방법과 앱 전체를 Rust로 옮기는 방법을 함께 다룹니다. 작업 단계마다 사용자 승인을 받고 검증을 통과한 뒤에만 다음 단계로 넘어갑니다.",
+        "summary_ko": "기존 TypeScript, JavaScript, Python, Go, Ruby, Java 등의 코드를 Rust로 한 단위씩 옮기는 과정을 안내합니다. 원본 동작을 기록해 두고 포팅한 뒤 결과를 비교하며, 느린 핫 함수만 골라 빠르게 만들 수도 있습니다. 새로운 명령줄 도구를 Rust로 만들 때도 사용자가 승인한 사례를 기준으로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
+            "언어 간 코드 포팅",
             "Rust 마이그레이션",
-            "코드 포팅",
-            "성능 개선",
-            "동작 검증"
+            "성능 최적화",
+            "명령줄 도구 개발"
           ]
         },
-        "use_when": "기존 Python이나 TypeScript 프로그램의 느린 함수를 Rust로 바꿔 속도를 높이거나, 앱 전체를 Rust로 옮겨야 할 때"
+        "use_when": "기존 Python이나 TypeScript 코드를 성능과 안정성을 위해 Rust로 옮기거나 느린 함수 하나만 Rust로 빠르게 바꿔야 할 때"
       }
     },
     "erp-mafia/accounted-skills:.claude/skills/swedish-daily-bookkeeping/SKILL.md": {
@@ -16633,29 +16693,29 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/ast-grep/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "10c690cf5fd505751fb0f7dea58a6c6072d32fbe",
+      "skill_md_hash": "8b963c23adbf0050d46eefc86f17617fe6a67b52",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python3 scripts/ast_grep_helper.py validate '<pattern>' --lang <L>",
-        "network_evidence": "reproduce in the online playground. Touch no files until a correct match is confirmed.",
+        "network_evidence": "so install ast-grep before going further.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "ast-grep으로 코드의 문법 트리 구조를 기준으로 검색, 린트, 일괄 치환하는 방법을 안내합니다. 패턴을 먼저 검증한 뒤 검색하고, 치환은 변경될 내용을 미리 확인하는 단계를 거친 다음 승인된 내용만 적용하도록 진행합니다. 여러 역할에 걸친 구조 변경은 역할별 예시를 점검하게 해 누락을 줄입니다.",
+        "summary_ko": "ast-grep으로 함수 호출, 클래스, import처럼 코드의 구조를 찾아 검색하거나 일괄 변경합니다. 패턴을 먼저 검증해 잘못된 패턴을 걸러내고, 치환은 변경될 diff를 확인한 뒤에만 적용하도록 안내합니다. 여러 규칙을 다룰 때는 YAML 규칙 파일로 옮기는 방법과 언어별 패턴 참고 자료도 함께 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 구조 검색",
-            "구조 기반 리팩터링",
-            "코드 린트 규칙 적용"
+            "구조 기반 코드 검색",
+            "코드 일괄 리팩터링",
+            "린트 규칙 작성"
           ]
         },
-        "use_when": "정규식으로는 깨지기 쉬운 함수 호출이나 import 형태를 코드 구조 기준으로 찾거나 일괄 변경해야 할 때"
+        "use_when": "정규식으로는 깨지기 쉬운 코드 구조(호출, 함수, 클래스, import)를 찾거나 여러 파일을 일괄 리팩터링해야 할 때"
       }
     },
     "gotempsh/temps:skills/deploy-to-temps/SKILL.md": {
@@ -16775,6 +16835,36 @@
           ]
         },
         "use_when": "React나 Next.js 컴포넌트에 GSAP 애니메이션을 넣거나, 언마운트 후 애니메이션이 남는 문제를 고쳐야 할 때"
+      }
+    },
+    "grimesprg/paper-review-and-digest:paper-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cdce73ac9b142e5a1dd7cce19c03dce6dd658af5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "python argdown_lint.py argmap.json",
+        "network_evidence": "WebFetch `https://api.crossref.org/works/{doi}` (no key needed).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "하나의 학술 논문을 깊이 있게 평가해 임상 저널 클럽 발표용 노트를 만듭니다. 저널의 신뢰도와 주요 지표, 제1저자와 교신저자의 이력, 출간 과정의 시기, 연구 배경을 정리합니다. 핵심 주장에 인용된 참고문헌이 실제 내용과 맞는지 확인하고, 연구 설계에 맞는 비뚤림 위험 도구로 비판적 평가를 수행합니다. 결과는 연구 설계와 통계, 인용 반응을 담은 옵시디언 노트로 제공되며, 초록만 있을 때는 그 한계를 명시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "논문 비판적 평가",
+            "저널 클럽 발표 준비",
+            "참고문헌 검증",
+            "연구 신뢰도 점검"
+          ]
+        },
+        "use_when": "발표를 앞두고 특정 논문의 방법과 근거 수준, 인용 문헌의 정확성을 한 번에 점검해야 할 때"
       }
     },
     "growthack88/growth-marketing-os:skills/cod-operations-analyst/SKILL.md": {
@@ -18918,7 +19008,7 @@
     "imbad0202/academic-research-skills:sr-screener/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c1b2111b9928004611cac1b0d1289ff3cee8fe03",
+      "skill_md_hash": "e4339baed629ded68193469f6254bd2d01f35c7b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -18928,20 +19018,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "연구 프로토콜에서 포함·제외 기준을 확정한 뒤, 두 명의 독립 AI 심사자와 제3 심사자가 논문 제목·초록과 전문을 단계별로 검토해 포함 여부를 정리합니다. 제외 사유는 기준 순서대로 하나씩 기록되고, 불일치 건은 제3 심사자가 다시 확인합니다. 결과로 PRISMA 2020 집계, EndNote·Zotero용 RIS 파일, 엑셀 로그, 방법론 초안을 받을 수 있습니다. 최종 선별은 연구팀이 검증합니다.",
+        "summary_ko": "연구 질문에 맞는 제외 코드와 기준을 먼저 확정한 뒤, 두 명의 독립적인 AI 심사자와 제3 심사자가 제목·초록과 전문을 단계별로 선별합니다. 중복 제거, 파일럿 비교, 일치도 통계, PRISMA 2020 집계, 엔드노트·Zotero용 RIS 그룹, 엑셀 기록, 방법론 초안을 만들어 systematic review 선별 과정을 추적할 수 있게 해 줍니다. 최종 선별은 사람 연구팀이 검증합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
             "체계적 문헌고찰 선별",
             "제목·초록 스크리닝",
-            "PRISMA 집계",
-            "제외 사유 감사"
+            "PRISMA 흐름도 작성",
+            "문헌 중복 제거"
           ]
         },
-        "use_when": "논문 검색 결과를 연구 기준에 따라 선별하고 PRISMA 흐름도 숫자와 방법론 문단까지 준비해야 할 때"
+        "use_when": "체계적 문헌고찰에서 내보낸 수백 편의 논문 목록을 확정된 포함·제외 기준으로 제목·초록 선별하고 PRISMA 수치를 보고해야 할 때"
       }
     },
     "imoonkey/openweb:src/sites/airbnb/SKILL.md": {
@@ -25844,7 +25935,7 @@
     "mblode/agent-skills:skills/agents-md/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3b3df700c948c54b4d25445565c53a52283e5214",
+      "skill_md_hash": "f71586492b55ecd6504bbf3d2a416b0af48f3a37",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -25854,7 +25945,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "저장소의 AGENTS.md와 CLAUDE.md 같은 에이전트 지침 파일을 점검해, 여러 에이전트 도구가 같은 규칙을 읽도록 정리합니다. 깨진 명령과 오래된 경로를 찾아 고치고, 중복된 내용은 줄이며, 파일 크기 기준에 맞춰 줄 수를 조정합니다. 수정 전후 점수와 측정값을 함께 보고합니다.",
+        "summary_ko": "저장소의 AGENTS.md, CLAUDE.md 같은 에이전트 지침 파일을 점검하고 고칩니다. 명령어가 실제 매니페스트와 맞는지 확인하고, 지침이 길어지거나 중복되면 줄이며, 여러 에이전트 도구가 같은 규칙을 읽도록 AGENTS.md를 기준 파일로 정리하는 방향을 안내합니다. 파일 크기 예산과 로딩 위치도 함께 측정해 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25863,10 +25954,11 @@
           "use_cases": [
             "AGENTS.md 점검",
             "CLAUDE.md 마이그레이션",
-            "에이전트 지침 정리"
+            "에이전트 지침 정리",
+            "저장소 명령어 검증"
           ]
         },
-        "use_when": "여러 AI 코딩 도구를 쓰는 저장소에서 CLAUDE.md를 AGENTS.md로 옮기거나 지침 파일을 점검해야 할 때"
+        "use_when": "여러 AI 코딩 도구를 함께 쓰는 저장소에서 CLAUDE.md를 AGENTS.md로 옮기거나 지침 파일이 오래되고 길어져 에이전트가 규칙을 놓칠 때"
       }
     },
     "mcncarl/yichen-skills:yichen-chatgpt-web-research/SKILL.md": {
@@ -35483,6 +35575,35 @@
         "use_when": "특정 영상이나 게시물에 달린 댓글에서 고객이 실제로 묻는 질문과 반대 의견을 찾아 콘텐츠 주제를 정해야 할 때"
       }
     },
+    "scriptingapp/scripting-app-development:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "91f6401684e5a2fb401b5f7b60773980996de825",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "network_evidence": "For desktop agents without that tool, consult the official LLM documentation index:",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Scripting 앱용 TypeScript/TSX 스크립트 프로젝트를 만들고 수정하고 디버깅하도록 도와줍니다. 앱 내 페이지, 위젯, 라이브 액티비티, 알림, 단축어와 공유 시트 인텐트, Safari 브라우저 스크립트를 다루며, 공식 llms.txt 문서로 API를 확인한 뒤 구현합니다. 완료 후에는 변경 내용, 검사 결과, 기기에서 직접 확인해야 할 단계를 정리해 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Scripting 앱 스크립트 개발",
+            "iOS 위젯 제작",
+            "단축어 인텐트 구현",
+            "Safari 사용자 스크립트"
+          ]
+        },
+        "use_when": "iPhone의 Scripting 앱에서 홈 화면 위젯이나 단축어 인텐트 같은 스크립트를 만들거나 고쳐야 할 때"
+      }
+    },
     "seazhusp/tester-skills:skills/skill-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37020,29 +37141,30 @@
     "smallnest/goal-workflow:skills/goal-workflow-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e729ebbd0026991ac0bc830e4f413622932533b0",
+      "skill_md_hash": "2fa8b6b0f68e5d61c6f7970d788c8171b2154909",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "`gh auth status`, `glab auth status`",
         "category": "ai-agents",
-        "code_evidence": "- `git remote -v` and `git symbolic-ref refs/remotes/origin/HEAD` (fallback `main` / `master`)",
-        "network_evidence": "- **GitHub** (`gh` CLI)",
+        "code_evidence": "Run detected build/test/lint commands",
+        "network_evidence": "Detect default branch from `git remote -v`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "goal-workflow 스킬들이 매번 같은 설정을 다시 묻지 않도록, 저장소의 기본 브랜치, 이슈 트래커, 빌드·테스트 명령, 도메인 문서 위치를 한 번 정리해 docs/agents/workflow.md에 기록합니다. 이어서 CLAUDE.md나 AGENTS.md에 이 파일을 가리키는 안내 블록을 넣어, 이후 작업이 설정을 확인하지 않고 바로 진행되도록 합니다.",
+        "summary_ko": "저장소의 기본 브랜치, 이슈 트래커(GitHub, GitLab, 로컬 마크다운), 빌드와 테스트 명령을 확인해 작업 규칙 문서 docs/agents/workflow.md를 만들거나 갱신합니다. 이후 골 워크플로 스킬들이 이 문서를 같은 기준으로 읽도록 CLAUDE.md나 AGENTS.md에 안내 블록을 추가합니다. 기존 문서가 있으면 호환되는 사용자 설정과 섹션을 보존하고 바뀔 부분만 미리 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 작업 환경 설정",
-            "이슈 트래커 연동 설정",
-            "빌드·테스트 명령 정리"
+            "워크플로 설정",
+            "이슈 트래커 연동",
+            "검증 명령 구성",
+            "에이전트 지침 파일 관리"
           ]
         },
-        "use_when": "goal-workflow 스킬들을 쓰기 전에 이 저장소의 이슈 트래커와 검증 명령을 한 번 정해 두고 싶을 때"
+        "use_when": "여러 저장소에서 골 워크플로를 처음 쓰려고 이슈 트래커와 검증 명령을 한 번에 설정해야 할 때"
       }
     },
     "smnandre/symfony-ux-skills:skills/stimulus/SKILL.md": {
@@ -41478,6 +41600,34 @@
         "use_when": "Volcengine Ark에서 어떤 모델을 쓸지 고르고, 앱에 연결해 테스트 호출까지 해야 할 때"
       }
     },
+    "vstorm-co/agenticos:.claude/skills/authz-inventory/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e7aeac5a786b1735b55f5ba446af0f776067ef6f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "uv run python3 ../scripts/authz_inventory_check.py --area <area>   # errors, and which hits are still open",
+        "network_evidence": "`findings.yaml`. It is fixed in a separate PR, never here.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AgenticOS 인증 인벤토리(M0) 문서를 채우거나 검증하는 절차를 안내합니다. 인증 컨텍스트 생성 지점, resolve_access 밖의 권한 규칙, 과거 권한 버그를 영역별로 기록하고, 검증 스크립트 결과를 바탕으로 누락과 오류를 확인하도록 돕습니다. 코드는 수정하지 않고 발견 사항을 기록하며, 여러 에이전트에 작업을 나눌 때의 순서도 정리합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "권한 인벤토리 작성",
+            "인증 규칙 검증",
+            "검증 스크립트 오류 점검"
+          ]
+        },
+        "use_when": "AgenticOS의 권한 인벤토리 항목을 특정 영역으로 채우거나 검증해야 하고, 검증 스크립트가 오류를 보고할 때"
+      }
+    },
     "vtex/skills:skills/architecture-well-architected-commerce/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -44488,11 +44638,6 @@
       "reason": "han characters outside brackets",
       "skill_md_hash": "c9a108887fd449ebd02d4acdf5248c68ee2e142d"
     },
-    "erkamyaman/rust-anything:directory/skills/rust-anything/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "fd9132877ee5bb2f005bb00064ee4a5622389418"
-    },
     "ferdinandobons/awsbedrockagentcoreskill:skills/aws-bedrock-agentcore-skill/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
@@ -44622,11 +44767,6 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "fce30c8044d7a434050c77cc0b69e2d2cef7cbf7"
-    },
-    "scriptingapp/scripting-app-development:SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "768dccb8f694a86fb97ffd9ce2d2e0fa648c51e1"
     },
     "sonilo-ai/skills:audio-ducking/SKILL.md": {
       "prompt_version": "v6",

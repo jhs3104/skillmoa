@@ -7662,17 +7662,17 @@
     "code-yeongyu/lazycodex:plugins/omo/skills/github/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b453d393868ff165ed876c492cde13a326d2725c",
+      "skill_md_hash": "451d7878067fe58c07ddb2a7b404eef3a24aae34",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Auth needs no setup: `GH_TOKEN`, then `GITHUB_TOKEN`, then the existing gh login.",
         "category": "development",
-        "code_evidence": "const pr = await client.pr.view({ repo: \"owner/name\", number: 123 })",
-        "network_evidence": "Every request sends `X-GitHub-Api-Version: 2022-11-28`, supported until 2028-03-10.",
-        "requires_external_account": false,
+        "code_evidence": "const { client, surface } = await import(\"<skill-root>/scripts/sdk.ts\")",
+        "network_evidence": "const pr = await client.pr.view({ repo: \"owner/name\", number: 123 })",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "lazycodex 플러그인의 GitHub 스킬은 풀 리퀘스트 조회와 생성, 병합 전 상태 확인, CI 완료 대기, 이슈 댓글, Actions 실패 로그 확인, 릴리스와 저장소 설정까지 GitHub 작업을 한 번에 처리합니다. 결과는 구조화된 값으로 돌아와 다음 단계를 이어 가기 쉽게 정리되어 있습니다. 쓰기 작업이 실패했을 때는 실제로 반영되었는지 먼저 확인하도록 안내합니다.",
+        "summary_ko": "GitHub 작업을 gh CLI 대신 타입이 있는 SDK와 CLI로 처리합니다. PR 조회와 병합, CI 대기, 이슈 댓글, Actions 실패 로그 확인, 릴리스, 저장소 생성과 설정까지 다루며, 실패 시 종류(kind)를 함께 돌려줍니다. 병합 전에는 헤드 SHA를 검증해 확인하지 않은 커밋이 들어가지 않도록 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7683,10 +7683,10 @@
             "CI 대기",
             "Actions 로그 확인",
             "이슈 관리",
-            "릴리스 관리"
+            "릴리스"
           ]
         },
-        "use_when": "CI가 실패한 PR의 원인 로그를 확인하고 수정 후 병합까지 진행해야 할 때"
+        "use_when": "PR의 CI 결과를 기다렸다가 통과하면 병합하거나, 실패한 워크플로의 원인 로그를 찾아야 할 때"
       }
     },
     "code-yeongyu/oh-my-openagent:.agents/skills/get-unpublished-changes/SKILL.md": {
@@ -10968,30 +10968,30 @@
     "dustinlyons/nixos-config:.agents/skills/add-software/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e41cf96896f2733d6a84ec2a5179174cb1edccb8",
+      "skill_md_hash": "edc6af471e6f4b55b20fdfa66461eb9f8b9d623a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "devops",
         "code_evidence": "nix run .#verify",
         "network_evidence": "nix search nixpkgs <query>",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "이 저장소의 알맞은 설정 파일에 패키지, macOS 앱, 개발 도구, 데스크톱 환경을 추가하는 방법을 안내합니다. 패키지 이름이 nixpkgs나 Homebrew에 실제로 있는지 확인한 뒤 항목을 알파벳순으로 넣고, 필요하면 포맷과 git 스테이징까지 처리합니다. 마지막에는 검증 명령으로 빌드를 확인하고 변경 내용을 보여준 뒤 적용 여부를 묻습니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "이 저장소의 올바른 계층에 패키지, macOS 앱, Homebrew 캐스크, Home Manager 프로그램, NixOS 데스크톱 설정을 추가하는 절차를 안내합니다. 패키지 이름이 nixpkgs에 있는지 먼저 확인한 뒤 설정 파일에 항목을 넣고, 검증과 변경 내용 미리보기까지 진행합니다. 실제 적용은 사용자 확인을 받은 뒤에 실행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Nix 패키지 추가",
-            "macOS 앱 설치 설정",
-            "NixOS 데스크톱 설정",
+            "패키지 추가",
+            "NixOS 설정",
+            "Homebrew 캐스크 관리",
             "빌드 검증"
           ]
         },
-        "use_when": "새 CLI 도구나 macOS 앱을 Nix 설정에 추가하고 빌드가 깨지지 않았는지 확인해야 할 때"
+        "use_when": "새 CLI 도구나 맥 앱을 nix 설정 저장소에 추가하고 빌드가 깨지지 않는지 확인해야 할 때"
       }
     },
     "dvwinck/capybara-toolbox:plugins/housekeeping/skills/doc-truth/SKILL.md": {
@@ -21725,30 +21725,28 @@
     "leoyeai/agent-master-skills:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "102cf80f8e1370b09d58a35154406f31190faccd",
+      "skill_md_hash": "a255e5f6f974e9ce9fadf9fe49a41d08d8a920c1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "other",
         "code_evidence": "clawhub install agent-master-skills",
-        "network_evidence": "clawhub install agent-master-skills",
+        "network_evidence": "- GitHub: https://github.com/LeoYeAI/agent-master-skills",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 에이전트 환경에서 쓸 수 있는 3,250개 이상의 스킬을 개발, 문서, 마케팅, 리서치, 보안 등 분야별로 모아 둔 목록입니다. 주제별 범주를 훑어 내 작업에 맞는 스킬을 고르고, 목록은 매일 갱신됩니다.",
+        "subcategory": "misc",
+        "summary_ko": "여러 에이전트 환경에서 쓸 수 있는 큐레이션된 스킬 모음의 목록을 안내하는 스킬입니다. AI 도구, 생산성, 마케팅, 프론트엔드, 모바일, 백엔드, DevOps 등 분야별 스킬을 찾을 수 있게 분류해 보여 주고, 설치 명령과 출처 링크를 함께 제공합니다. 실제 작업을 수행하는 기능은 없고 스킬을 고를 때 참고하는 카탈로그 역할을 합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "developer",
             "general"
           ],
           "use_cases": [
-            "에이전트 스킬 찾기",
-            "스킬 설치",
-            "스킬 목록 탐색"
+            "스킬 찾기",
+            "스킬 목록 확인"
           ]
         },
-        "use_when": "여러 분야의 에이전트 스킬 중 내 작업에 맞는 것을 한곳에서 찾아 고르고 싶을 때"
+        "use_when": "여러 분야의 에이전트 스킬 중 내 작업에 맞는 스킬을 찾고 싶을 때"
       }
     },
     "letitbk/claude-academic-setup:skills/codex/SKILL.md": {
@@ -21927,29 +21925,30 @@
     "limczhh/miuix-skill:miuix-components/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8de030cb5243b538d258a4b6841aec07e11b4890",
+      "skill_md_hash": "82a06f3ac88e6f61d8bae3a61f05dc184d1aac0a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Local checkout: `git show v0.9.5-rc05:<path>` (or `git show a5e9370f2d553ff5c5c2c559df088a4312b0eced:<path>`)",
-        "network_evidence": "`https://raw.githubusercontent.com/compose-miuix-ui/miuix/a5e9370f2d553ff5c5c2c559df088a4312b0eced/<path>`",
+        "code_evidence": "1. Local checkout: `git show v0.9.5-rc06:<path>`",
+        "network_evidence": "`https://raw.githubusercontent.com/compose-miuix-ui/miuix/5c732e1181e5d7d1d19b36fcd1c93fdc6cc5014e/<path>`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mobile",
-        "summary_ko": "Miuix 0.9.5-rc05 Compose UI 라이브러리를 Android, Compose Multiplatform, Desktop 화면에 적용할 때 정확한 import 경로, MiuixTheme 색상과 텍스트 스타일, 팝업과 창 호스트, 버튼·입력·메뉴 파라미터를 확인해 줍니다. Material 3 코드를 옮길 때 생기는 파라미터 차이와 컴파일 오류의 원인을 찾아 고칠 수 있게 돕습니다.",
+        "summary_ko": "Miuix 0.9.5-rc06 안드로이드 Compose 화면을 만들 때 필요한 컴포넌트의 사용법을 안내합니다. 의존성 설정, import 경로, MiuixTheme 색상과 텍스트 스타일, Scaffold와 오버레이 호스트 구성을 정리하고, Material 3 코드를 Miuix 파라미터로 옮길 때 자주 생기는 불일치를 바로잡습니다. 컴파일 오류를 고치거나 블러, 글래스, 아이콘, 내비게이션 API를 찾을 때 해당 항목의 데모와 주의점을 짚어 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Compose UI 구현",
-            "Miuix 마이그레이션",
-            "컴파일 오류 해결"
+            "Android Compose UI",
+            "Miuix 컴포넌트 선택",
+            "컴파일 오류 수정",
+            "Material 3 마이그레이션"
           ]
         },
-        "use_when": "Material 3 기반 Compose 화면을 Miuix 0.9.5-rc05로 옮기거나 Miuix 컴포넌트에서 컴파일 오류를 고쳐야 할 때"
+        "use_when": "Material 3 코드를 Miuix 0.9.5-rc06 Compose 화면으로 옮기다 파라미터나 import에서 컴파일 오류가 날 때"
       }
     },
     "limelights-amsterdam/mckinsey-strategy-team:SKILL.md": {
@@ -23718,31 +23717,31 @@
     "maximhq/bifrost:.claude/skills/changelog-writer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "948f2e2c24dd4d68500c10bf44409622a9b7a518",
+      "skill_md_hash": "487c205518dd308a162205eaab6066d83c193aea",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Read the current version of every module:",
-        "network_evidence": "REPO=$(gh repo view --json nameWithOwner --jq '.nameWithOwner')",
+        "code_evidence": "git log ${BASE}..HEAD --oneline --no-merges -- <module>/",
+        "network_evidence": "gh api \"repos/$REPO/pulls/<PR_NUMBER>\" --jq '\"\\(.number) \\(.user.login) \\(.author_association)\"'",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Bifrost 릴리스의 변경 사항을 git 기록에서 찾아 core, framework, plugins, transports 순서로 모듈 버전을 올리고, 전체 변경 로그와 모듈별 changelog.md 파일을 작성합니다. 버전 변경 계획을 먼저 확인받은 뒤 파일을 쓰며, docs 폴더는 건드리지 않습니다. 마이그레이션의 되돌림 가능 여부도 정리해 줍니다.",
+        "subcategory": "automation",
+        "summary_ko": "Bifrost 릴리스의 변경 이력을 정리해 주는 스킬입니다. git 기록을 읽어 core, framework, plugins, transports 순서로 모듈 버전을 올리고, 전체 changelog와 모듈별 changelog 초안을 작성합니다. 버전 파일도 갱신하며, 작성 전에 변경 목록과 버전 계획을 확인받는 절차를 거칩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
-            "릴리스 노트 작성",
-            "모듈 버전 관리",
-            "changelog 정리",
-            "DB 마이그레이션 점검"
+            "릴리스 changelog 작성",
+            "모듈 버전 올리기",
+            "마이그레이션 정리",
+            "breaking change 점검"
           ]
         },
-        "use_when": "Bifrost 새 릴리스를 준비하면서 이번 기간의 변경 사항으로 버전과 changelog를 한 번에 정리해야 할 때"
+        "use_when": "Bifrost 새 릴리스를 준비하면서 모듈별 변경 내역과 버전 번호를 한꺼번에 정리해야 할 때"
       }
     },
     "maximhq/bifrost:.claude/skills/release-checklist/SKILL.md": {
@@ -41806,11 +41805,6 @@
       "reason": "stray letters",
       "skill_md_hash": "a0abe611b09320e869ee8b585439b25882059809"
     },
-    "gensecaihq/wazuh-autopilot:backend/app/skills/alert-triage/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 2 errors",
-      "skill_md_hash": "c8e20a6d7a3345d3fb66cdba1280dc7a856c5f30"
-    },
     "gentleman-programming/gentle-ai:skills/branch-pr/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
@@ -41850,11 +41844,6 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "4eec5b0ce8a31f5af65b4cf0f7f74dadd332df91"
-    },
-    "limczhh/miuix-skill:miuix-components/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "6ab12dd73e6cf4d427d3f2fd089007a2fb73cfdd"
     },
     "littleben/awesomeagentskills:shipany/SKILL.md": {
       "prompt_version": "v6",

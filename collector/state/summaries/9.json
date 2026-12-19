@@ -8403,31 +8403,32 @@
     "chuongmep/bim-skills:plugins/analysis/skills/embodied-carbon/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "31f327abfb22621a384f4c9a2b640af6694dc284",
+      "skill_md_hash": "62d68bb0e325fd8c265c378183496d7dc36974bb",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "other",
         "code_evidence": "uv run scripts/carbon_from_ifc.py model.ifc factors.csv --floor-area 5400",
-        "network_evidence": "uv run scripts/carbon_from_ifc.py model.ifc factors.csv --floor-area 5400",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "BIM 모델의 재료와 수량으로 건물의 내재 탄소(착공부터 철거까지)를 계산하는 방법을 안내합니다. 생애주기 범위와 EPD, 일반 데이터베이스에서 계수를 고르고, 계수표를 점검한 뒤 IFC 파일에서 kgCO2e를 집계해 핫스팟과 설계안 비교를 정리하는 데 쓸 수 있습니다. 계산 결과는 범위, 계수 출처, 모듈별 내역과 함께 보고서로 정리하도록 되어 있습니다.",
+        "summary_ko": "BIM 모델의 재료와 수량에 환산계수를 곱해 건물의 내재탄소(시공 단계와 생애주기)를 산정하는 방법을 안내합니다. 범위와 생애주기 모듈을 정하고, EPD와 일반 데이터베이스로 계수표를 만들며, IFC 파일에서 kgCO2e를 계산하는 스크립트와 계수표 점검 도구를 사용합니다. 결과로 핫스팟, 불확실성 범위, 보고서 항목을 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "researcher",
+            "product"
           ],
           "use_cases": [
-            "내재 탄소 계산",
-            "BIM 자재 계수 매핑",
-            "탄소 핫스팟 분석",
-            "LCA 보고서 작성"
+            "내재탄소 산정",
+            "IFC 수량 계산",
+            "환산계수표 점검",
+            "설계안 탄소 비교"
           ]
         },
-        "use_when": "IFC 모델의 재료 수량으로 건물 내재 탄소를 계산하거나 두 설계안의 탄소를 비교해야 할 때"
+        "use_when": "BIM 모델의 자재 수량으로 건물 내재탄소를 산출하거나 설계안끼리 비교해야 할 때"
       }
     },
     "ciembor/agent-rules-books:refactoring-guru/SKILL.md": {
@@ -15670,6 +15671,33 @@
         "use_when": "에이전트가 PR을 병합하거나 큐에 넣기 전, 또는 사용자가 병합 권한의 범위를 중간에 바꿀 때"
       }
     },
+    "githubnext/pdd-kit:apps/skills/.agent-only/pdd-graph/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "42dfa9f54605d13c3824ee4971d04d3306deb87d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "pdd-kit tool progress show --format graph",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "PDD Kit이 이 프로젝트에서 실행한 검증 과정을 단계별 그래프로 보여 줍니다. 진행 경로와 되돌아간 지점을 한눈에 확인할 수 있고, 그래프 모양은 인자로 고를 수 있습니다. 출력은 가공 없이 그대로 전달됩니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "검증 진행 확인",
+            "PDD Kit 그래프 보기"
+          ]
+        },
+        "use_when": "PDD Kit 검증이 어디까지 진행되었고 어디서 되돌아갔는지 그래프로 확인하고 싶을 때"
+      }
+    },
     "glebis/claude-skills:agency-docs-updater/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16170,17 +16198,17 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-csharp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6ea7e80b887df1f364afca3fd8b432d1df5821c7",
+      "skill_md_hash": "91176fdb5f07bb8f3fedbae90c5a203a054d5735",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "timeout 600s dotnet build -warnaserror",
+        "code_evidence": "timeout 600s dotnet test",
         "network_evidence": "timeout 300s dotnet package list --vulnerable --include-transitive",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "C# 코드, 프로젝트 파일, 테스트, NuGet 의존성을 .NET 10과 C# 14 기준으로 작성하거나 리뷰, 리팩터링할 때 오래된 문법과 낡은 설정을 최신 형태로 바꿔 줍니다. 프로젝트에 이미 고정된 SDK와 도구 설정을 우선하고, 요청된 파일만 수정합니다. 빌드, 테스트, 포맷 검사, 취약점 점검 명령으로 결과를 확인하는 절차도 안내합니다.",
+        "summary_ko": "C# 및 .NET 코드를 작성, 검토, 리팩터링할 때 최신 문법과 프로젝트 설정 기준을 따르도록 돕습니다. 기존 프로젝트의 SDK 버전과 설정을 먼저 확인하고, 빌드·테스트·포맷 검사 명령으로 결과를 검증합니다. 오래된 C# 문법과 폐기된 설정을 현재 형태로 바꾸는 안내를 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16189,11 +16217,12 @@
           "use_cases": [
             "C# 코드 작성",
             "C# 코드 리뷰",
-            "NuGet 의존성 점검",
-            "테스트 작성"
+            ".NET 프로젝트 설정",
+            "단위 테스트 작성",
+            "NuGet 의존성 점검"
           ]
         },
-        "use_when": "기존 C# 프로젝트에 새 기능을 추가하거나 오래된 .NET 코드를 최신 문법으로 정리해야 할 때"
+        "use_when": "기존 C# 프로젝트에 새 기능을 추가하거나 오래된 .NET 코드를 현재 문법으로 정리해야 할 때"
       }
     },
     "greensock/gsap-skills:skills/gsap-plugins/SKILL.md": {
@@ -22292,17 +22321,17 @@
     "lemonface0309/charles-skills:skills/design/charles-create-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f7734d1ac596413b92bd153869af912b48e13dfb",
+      "skill_md_hash": "138045272940197061d6f513121fcf99350089db",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "plain white (with no model, leave it out); `print.mjs plate --mode lift` multiplies it into",
+        "code_evidence": "Node 18+, Google Chrome and the npm package playwright-core (npm install in kit/, or run from a project that has it).",
         "network_evidence": "Pictures and fonts are fetched from the network on first use.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "이 스킬은 보태니컬, 우주 시대, 네오 스위스 등 이름 붙은 시각 스타일 하나를 골라 포스터나 우표 시안을 만들어 줍니다. 먼저 포스터인지 우표인지 형식을 정하고, 요청한 스타일이나 주제에 맞는 스타일을 찾은 뒤, 그 스타일의 규칙에 따라 사진과 색, 글자를 배치합니다. 요청하면 금박이나 홀로그램 같은 마감 효과도 더할 수 있습니다.",
+        "summary_ko": "포스터나 우표 한 장을 botanical, space age, 일본 스위스 양식 등 정해진 룩 중 하나로 만들어 줍니다. 원하는 룩이 없으면 주제에 맞는 룩을 골라 판형과 글자, 사진 처리를 순서대로 정하고, 마지막에 결과물을 점검합니다. 로고나 단일 아이디어 브랜드 포스터는 만들지 않으며, 그런 요청에는 그렇다고 한 줄로 답합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22312,11 +22341,10 @@
           "use_cases": [
             "포스터 디자인",
             "우표 디자인",
-            "타이포그래피 포스터",
-            "시각 스타일 적용"
+            "그래픽 시안"
           ]
         },
-        "use_when": "브랜드 로고나 한 가지 아이디어의 브랜드 포스터가 아니라, 특정 시각 스타일로 포스터나 우표를 만들어야 할 때"
+        "use_when": "여러 스타일 중 하나로 포스터나 우표 디자인을 만들어야 할 때"
       }
     },
     "lennonpetrick/android-engineering-skills:android-architecture/SKILL.md": {
@@ -24845,7 +24873,7 @@
     "mblode/agent-skills:skills/agent-skills-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "16e0fdee544a18180018d2330afa875b67751d20",
+      "skill_md_hash": "9fdd3fd4f9727b3897e5c14863ee31594af98b25",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -24855,21 +24883,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "Agent Skills 형식에 맞춰 새 스킬을 만들거나 기존 스킬을 감사하고 고치는 과정을 안내합니다. 검증 스크립트로 형식을 확인하고, 라우팅 시나리오와 전후 비교 평가로 스킬을 유지, 축소, 병합, 폐기할지 근거를 가지고 판단하게 돕습니다. 설명문과 본문 구성을 함께 다듬어 필요한 상황에서만 스킬이 호출되도록 조정합니다.",
+        "summary_ko": "Agent Skills 형식의 스킬을 새로 만들거나 기존 스킬을 감사·재작성하는 과정을 안내합니다. 패턴 선택, SKILL.md와 frontmatter 작성, 검증 스크립트 실행, README 반영, 설치 점검, 평가 시나리오 작성까지 순서대로 진행하며, 스킬을 유지할지 줄일지 합칠지 폐기할지를 비교 실험 결과로 판단하도록 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
             "스킬 작성",
             "SKILL.md 감사",
-            "스킬 라우팅 개선",
-            "스킬 검증"
+            "스킬 검증",
+            "스킬 평가"
           ]
         },
-        "use_when": "기존 SKILL.md가 잘 호출되지 않거나 엉뚱한 요청에 반응해서 설명문과 지침을 정리해야 할 때"
+        "use_when": "직접 만든 SKILL.md가 제대로 호출되지 않아 설명(description)을 고치거나 여러 스킬을 한꺼번에 점검해야 할 때"
       }
     },
     "mblode/agent-skills:skills/dx-audit/SKILL.md": {

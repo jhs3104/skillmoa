@@ -6075,29 +6075,30 @@
     "chrisbanes/skills:skills/gradle-run/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c989f139defc9f72124a68afe29041836e48be40",
+      "skill_md_hash": "4b7bd24fd1b9b1111f6ae6a0c912d7c7f89596b1",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "python3 <skill-dir>/scripts/gradle_run.py create",
+        "code_evidence": "python3 <skill-dir>/scripts/gradle_run.py run --scope targeted \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "Gradle 빌드와 테스트를 실행할 때 전체 로그 대신 요약된 결과만 받아 보는 래퍼 스크립트를 통해 작업합니다. 실패 원인을 같은 경고나 오류끼리 묶어 보여 주고 소스 위치와 다음에 실행할 최소 명령을 알려 줍니다. 중단되거나 상태가 불확실할 때 이전 작업을 이어서 확인하고, 끝나면 래퍼가 만든 임시 로그만 정리합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Gradle 빌드, 테스트, 린트 실행 결과를 전체 로그 대신 요약된 결과로 받아 실패 원인과 다음 실행 명령을 정리해 주는 스킬입니다. 실행마다 질문을 붙여 어떤 작업으로 무엇을 확인했는지 남기고, 같은 실패가 반복되면 소스 줄을 먼저 확인하도록 안내합니다. 중단된 작업이나 잠긴 워크플로도 상태를 확인해 이어서 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Gradle 빌드 실패 진단",
-            "테스트 결과 요약",
-            "경고 분석"
+            "Gradle 빌드 실행",
+            "테스트 실패 진단",
+            "빌드 경고 분석",
+            "빌드 결과 요약"
           ]
         },
-        "use_when": "Gradle 빌드나 테스트가 실패해 원인을 찾아야 하는데 전체 로그가 너무 길어 읽기 어려울 때"
+        "use_when": "Gradle 테스트가 실패해 어느 모듈과 소스 줄이 원인인지 요약으로 확인해야 할 때"
       }
     },
     "chrisblattman/claudeblattman:skills/goals-review/SKILL.md": {
@@ -6190,31 +6191,30 @@
     "chuongmep/bim-skills:plugins/analysis/skills/energy-modeling/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b17908e630f5dedac4a6d03715e68fb2966313e6",
+      "skill_md_hash": "080258f874064a23648751f2601a4da2c89dae23",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "uv run scripts/gbxml_check.py model.xml",
+        "code_evidence": "uv run scripts/gbxml_check.py model.xml                    # findings and WWR per orientation",
         "network_evidence": "Scripts need uv and Python 3.10+; dependencies install on first run.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "business-ops",
-        "summary_ko": "Revit이나 IFC에서 뽑은 건물 모델로 에너지 시뮬레이션을 준비하고, gbXML 구조와 창면적비를 점검하며, 실측 고지서와 비교한 보정 통계를 계산하도록 안내합니다. 모델의 목적에 맞는 상세도와 입력표, 결과 보고서 구성까지 다룹니다. 계산 결과가 실제 사용량과 다를 수 있다는 점도 보고서에 명시하도록 정리합니다.",
+        "subcategory": "misc",
+        "summary_ko": "Revit이나 IFC에서 뽑은 BIM 모델을 에너지 시뮬레이션용으로 정리하고 점검하는 방법을 안내합니다. gbXML 파일의 단위, 공간 참조, 창 면적비 등을 검사하는 스크립트를 제공하며, 입력값 정리, ASHRAE 90.1 기준 모델 비교, 실측 청구서와의 보정 통계(CV(RMSE), NMBE) 계산까지 다룹니다. 설계 모델의 예측 에너지는 실제 계측값보다 낮게 나올 수 있다는 점을 보고서에 명시하도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "general"
           ],
           "use_cases": [
-            "에너지 시뮬레이션",
+            "건물 에너지 모델링",
             "gbXML 점검",
             "에너지 모델 보정",
-            "설계안 비교"
+            "ASHRAE 90.1 기준 비교"
           ]
         },
-        "use_when": "BIM 모델로 설계안의 연간 에너지 사용량을 비교하거나 고지서 데이터에 맞춰 에너지 모델을 보정해야 할 때"
+        "use_when": "BIM 모델로 에너지 시뮬레이션을 세팅하고 gbXML 점검과 청구서 보정까지 해야 할 때"
       }
     },
     "ciembor/agent-rules-books:code-complete/SKILL.md": {
@@ -7944,19 +7944,19 @@
     "databricks/databricks-agent-skills:skills/databricks-ai-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e2c1e24b4fb72de03eb62e1e7701df1e3dde62ca",
+      "skill_md_hash": "c2e69236692b04b2e7b32131607d1eea304392e0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
         "code_evidence": "CREATE OR REFRESH STREAMING TABLE raw_parsed AS",
-        "network_evidence": "Models run under Apache 2.0 or LLAMA 3.3 Community License — you are responsible for compliance.",
+        "network_evidence": "ai_parse_document(content, map('version','2.0')) AS parsed",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "database",
-        "summary_ko": "Databricks SQL과 PySpark 파이프라인 안에서 텍스트 분류, 필드 추출, 요약, 번역, 감성 분석, PII 마스킹, 시계열 예측 같은 AI 작업을 함수 호출만으로 실행하게 해 줍니다. 문서를 파싱하고 검색용 청크로 나눠 RAG 인덱스를 만드는 흐름도 다룹니다. 결과는 Delta 테이블에 한 번 저장해 두고 재사용하는 방식으로 설계되어 있습니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "Databricks 파이프라인의 SQL이나 PySpark 안에서 텍스트 분류, 필드 추출, 요약, 번역, 감성 분석, PII 마스킹, 문서 파싱, 시계열 예측 같은 AI 작업을 엔드포인트 설정 없이 테이블 컬럼 단위로 실행하게 해 줍니다. 결과는 Delta 테이블에 한 번 저장해 두고 이후 조회에 쓰는 방식을 권장합니다. 문서를 파싱해 검색용 청크를 만들고 벡터 인덱스로 넘기는 RAG 준비 과정도 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "data",
             "developer"
@@ -7965,11 +7965,11 @@
             "텍스트 분류",
             "필드 추출",
             "PII 마스킹",
-            "시계열 예측",
-            "문서 RAG 파이프라인"
+            "문서 파싱",
+            "배치 AI 처리"
           ]
         },
-        "use_when": "고객 문의 텍스트를 분류하거나 PDF 송장에서 금액과 거래처 필드를 뽑아 Delta 테이블에 정리해야 할 때"
+        "use_when": "고객 문의 텍스트 수만 건을 카테고리별로 나누고 제품명과 날짜를 뽑아 Delta 테이블로 저장해야 할 때"
       }
     },
     "datawhalechina/agent-skills-with-anthropic:6.Creating Custom Skills（自定义skills）/analyzing-time-series/SKILL.md": {
@@ -15470,31 +15470,33 @@
     "innei/artideck:skills/artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "23b94e136686bc4980314d26348a6b7701ed1174",
+      "skill_md_hash": "49ecb79799743743701d41a49f711f100898d18d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
+        "account_evidence": "Signing in prints a code and an address: give both to your human partner, who",
+        "category": "documents",
         "code_evidence": "node app/adeck.cjs start --background --project-dir /path/to/project --artifact document/retry-policy",
         "network_evidence": "Publish only when requested. First publication for others: `publish --artifact",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Artideck 서버가 프로젝트 안의 네이티브 파일을 실시간으로 반영하는 페이지를 만들어, 설계 문서, 검토 보고서, 슬라이드, 화이트보드, UI 시안, 검증 보고서 등을 함께 보며 작성하고 수정하게 해 줍니다. 페이지의 댓글과 선택 결과를 읽어 반영하고, 필요하면 Artideck Cloud로 공유 링크를 발행합니다. 문서는 doc.xml을 직접 고치며, 변경 후 검사 결과를 확인하는 방식으로 진행합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "Artideck 앱에서 설계 문서, 기술 계획, 검토 보고서, 슬라이드, 화면 시안, 인터랙티브 HTML, 데이터 대시보드, 검증 보고서 같은 결과물을 로컬 파일로 만들고 페이지에서 실시간으로 확인하고 댓글로 피드백을 주고받게 해 줍니다. 에이전트는 파일을 직접 고치고, 서버가 바뀐 내용을 페이지에 반영하며, 댓글 확인과 답글, 검사 명령으로 작업을 마무리합니다. 필요하면 Artideck Cloud에 게시해 외부 링크로 공유할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "product",
+            "designer"
           ],
           "use_cases": [
             "설계 문서 작성",
-            "산출물 공유",
-            "댓글 피드백 반영",
-            "UI 시안 검토"
+            "화면 시안 검토",
+            "데이터 대시보드",
+            "발표 자료 제작",
+            "검증 보고서"
           ]
         },
-        "use_when": "기술 설계나 리팩터링 제안을 문서로 정리해 팀원이 링크로 열고 댓글을 달 수 있게 해야 할 때"
+        "use_when": "기술 설계나 조사 결과를 문서로 정리해 팀원의 댓글을 받아야 할 때"
       }
     },
     "innei/skill:skills/automation/profiling-electron-startup/SKILL.md": {
@@ -20127,17 +20129,17 @@
     "limczhh/miuix-skill:miuix-guidelines/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f5d9082f66fd38332f6b7a8a32bd50c1d28243ee",
+      "skill_md_hash": "77ebffa03cecb1c6cb716a58ff94fc27f3925f9d",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
         "code_evidence": null,
-        "network_evidence": "inspect pinned upstream `.kt` source & `Demo`/`example/` via GitHub Raw URL or local checkout rather than guessing",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "mobile",
-        "summary_ko": "Miuix 기반 Compose Multiplatform 페이지와 앱 셸을 설계하거나 리팩터링하고 리뷰할 때 화면 책임 분리, 간격 기준, 상태바와 인셋 처리, 설정 화면 구성 같은 UI 규칙을 정리해 줍니다. 작업 전에 기존 코드의 경계를 확인해 새로 만드는 부분과 건드리지 않을 부분을 나누고, 요청한 범위 안에서만 수정하도록 안내합니다. 정확한 API와 심볼 확인은 다른 스킬에 맡기고, 이 스킬은 구조와 규칙에 집중합니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Miuix 라이브러리로 만드는 안드로이드 화면과 앱 셸의 구조를 잡아 주는 디자인 가이드입니다. 페이지의 스크롤 주체, 제목과 카드 간격, 상태 표시줄 영역 처리, 화면 크기별 내비게이션, 설정 화면의 의존 항목과 팝업 규칙을 정리해 줍니다. 기존 화면을 검토하거나 리팩터링할 때 어떤 규칙을 지켜야 하는지 항목별로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20145,13 +20147,13 @@
             "designer"
           ],
           "use_cases": [
-            "Miuix 페이지 설계",
-            "Compose 앱 셸 구성",
-            "UI 코드 리뷰",
-            "설정 화면 정리"
+            "Miuix 화면 설계",
+            "안드로이드 UI 검토",
+            "설정 페이지 구성",
+            "앱 셸 내비게이션"
           ]
         },
-        "use_when": "기존 Miuix 화면의 간격과 구성이 어수선해서 설정 화면이나 일반 페이지를 규칙에 맞게 정리해야 할 때"
+        "use_when": "Miuix로 만든 안드로이드 설정 페이지나 탭 구조 화면의 간격과 내비게이션을 점검하고 고쳐야 할 때"
       }
     },
     "lingzhi227/agent-research-skills:skills/backward-traceability/SKILL.md": {
@@ -23310,17 +23312,17 @@
     "misakago/langcore-live2d-studio:.agents/skills/nb3-live2d-studio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c8d321b0e598f18af1ebf3fc35b6e1f71a03d4c6",
+      "skill_md_hash": "861788d13129c2dcb7c876ff103088b166031860",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npm run check:packs",
-        "network_evidence": "Publish a public GitHub repo using `Misakago/langcore-live2d-package-template`",
+        "code_evidence": "Run `uv run scripts/nb3-batch-split/check_rear_hair.py BACK.png FACE.png QA_DIR` on aligned full-canvas layers.",
+        "network_evidence": "Bundle MediaPipe Vision WASM + `face_landmarker.task` locally under `public/mediapipe/` (zero runtime CDN dependencies).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "캐릭터 설정 시트 한 장으로 Live2D 스타일의 웹 캐릭터와 데스크톱·모바일용 스튜디오를 만드는 단계별 작업 절차다. 레이어 분해, 얼굴 추적, 시각 점검, 패키징과 배포까지 여섯 단계를 순서대로 안내한다. 기존 캐릭터를 리그에 맞추거나 완성된 캐릭터를 패키지로 공유하는 경로도 함께 다룬다.",
+        "summary_ko": "캐릭터 설정 시트 한 장으로 웹에서 움직이는 Live2D 캐릭터와 데스크톱·모바일 스튜디오를 만드는 전 과정을 안내합니다. 레이어 분해, 리깅과 물리 움직임, 얼굴 추적, 시각 검증을 거쳐 정적 파일 묶음으로 배포할 수 있게 정리하는 흐름입니다. 기존 캐릭터를 스튜디오 저장소에 추가하는 경우에도 같은 검증 단계를 따릅니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -23329,12 +23331,12 @@
           ],
           "use_cases": [
             "Live2D 캐릭터 제작",
-            "웹 아바타 스튜디오 구축",
-            "얼굴 추적 연동",
-            "Cloudflare 배포"
+            "웹 아바타 스튜디오",
+            "얼굴 추적 리깅",
+            "정적 사이트 배포"
           ]
         },
-        "use_when": "한 장짜리 캐릭터 설정 시트로 웹에서 움직이는 Live2D 아바타를 처음부터 만들고 배포해야 할 때"
+        "use_when": "캐릭터 시트 한 장으로 웹에서 얼굴 추적이 되는 Live2D 아바타를 만들어 배포하려 할 때"
       }
     },
     "misterbrookt/zeroplot:skills/zeroplot/SKILL.md": {
@@ -25533,6 +25535,37 @@
           ]
         },
         "use_when": "우리 SaaS 제품의 데모 영상이나 런칭 영상을 음악에 맞춰 코드로 만들어야 할 때"
+      }
+    },
+    "nocodehack/animation-engine:.agents/skills/animation-engine/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e60406cfb711f8bf53474e7af35bfeca779f6fa1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "ElevenLabs API key is needed for the default voice route",
+        "category": "design",
+        "code_evidence": "PY -m engine still examples/quick-test --at 1 4 5.6",
+        "network_evidence": "clone `https://github.com/nocodehack/animation-engine` into `./animation-engine`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "NoCodeHack 애니메이션 엔진으로 이야기를 9:16 세로형 애니메이션 쇼츠로 만드는 과정을 안내합니다. 스토리와 대사를 쓰고, 단어 시간에 맞춘 음성과 자막을 붙인 뒤, 장면 코드를 작성해 렌더링하고 프레임 시트와 수치 검사로 결과를 확인합니다. 엔진 설치와 환경 점검도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer",
+            "writer"
+          ],
+          "use_cases": [
+            "애니메이션 쇼츠 제작",
+            "세로형 영상 렌더링",
+            "음성과 자막 동기화",
+            "스토리보드 작성"
+          ]
+        },
+        "use_when": "스토리 한 편을 세로형 애니메이션 쇼츠 영상으로 직접 만들어야 할 때"
       }
     },
     "noizai/skills:skills/characteristic-voice/SKILL.md": {

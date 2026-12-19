@@ -3693,30 +3693,29 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dfb3c3623cb78db996c45cca7cd6b33159589d6c",
+      "skill_md_hash": "635efb1c3a05bf19f118852b938fdec273d4f45a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Only `sign-package` and `intel-sign-package` receive Developer ID and notary credentials.",
+        "account_evidence": "It notarizes the app and the DMG with the `ardia` notarytool profile (an App Store Connect API key in the login keychain, set up 2026-09-26) and",
         "category": "ai-agents",
         "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
         "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Ardia 브라우저의 새 버전을 릴리스 노트 작성부터 빌드, 서명, 스모크 테스트, GitHub 배포, 사이트 반영까지 한 번에 진행해 줍니다. 안정판과 나이틀리 채널을 모두 다루며, 이전 버전과 비교한 성능 게이트와 자동 업데이트 피드 확인도 포함합니다. 사용자는 빌드 결과와 배포 상태를 단계별로 보고받습니다.",
+        "summary_ko": "Ardia 브라우저의 새 버전을 만들어 배포까지 한 번에 진행합니다. git 로그로 릴리스 노트를 쓰고, 버전과 빌드 번호를 올린 뒤 서명된 앱을 만들어 숨김 인스턴스에서 스모크 테스트합니다. 이어서 GitHub 릴리스와 Sparkle 업데이트 피드를 게시하고, 공개 사이트에 노트와 다운로드 링크를 반영합니다. 정식 버전과 나이틀리 버전을 나눠 처리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "앱 릴리스",
+            "앱 릴리스 배포",
             "릴리스 노트 작성",
-            "나이틀리 배포",
-            "자동 업데이트 배포"
+            "업데이트 피드 게시"
           ]
         },
-        "use_when": "여러 수정 사항이 쌓여서 Ardia의 나이틀리나 안정판 새 버전을 사용자에게 배포해야 할 때"
+        "use_when": "Ardia 수정 사항이 쌓여 새 정식 버전이나 나이틀리 빌드를 사용자에게 배포해야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -8960,7 +8959,7 @@
     "ctfysh/craft-of-research:skills/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "01e9ddf23a4ab518f64b99c34b289bc1695a6342",
+      "skill_md_hash": "8edf00678c88b9dc37631422f02994f0e6af6738",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -8970,20 +8969,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "academic",
-        "summary_ko": "연구 주제를 정하고 질문을 다듬는 과정을 소크라테스식 대화로 함께 진행하는 스킬입니다. 입력 언어를 보고 중문 또는 영문 안내 파일을 골라 대화를 이어 가며, 답은 대신 내주지 않고 연구자가 스스로 창의적인 질문과 기여점을 찾도록 돕습니다. 원서의 '연구는 대화'라는 관점을 바탕으로 합니다.",
+        "summary_ko": "연구 주제를 정하거나 아이디어를 점검할 때 질문으로 생각을 이끌어 주는 스킬입니다. 연구 질문을 다듬고, 이미 다뤄진 주제인지 조사하고, 연구의 기여점을 찾는 과정을 돕습니다. 사용자의 언어를 감지해 한국어가 아닌 중국어나 영어 안내 파일을 불러오므로, 한국어 사용자는 대화 언어를 따로 정해야 합니다. 최종 판단은 연구자가 내리도록 설계되어 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "researcher",
-            "writer"
+            "general"
           ],
           "use_cases": [
-            "연구 계획 수립",
             "연구 질문 설계",
-            "연구 기여점 탐색"
+            "연구 방향 탐색",
+            "연구 계획 수립",
+            "연구 아이디어 검토"
           ]
         },
-        "use_when": "연구 계획을 세우거나 개제 전에 어떤 질문을 던져야 할지 막막하고, 기존 연구와 차별되는 기여점을 찾고 싶을 때"
+        "use_when": "연구 주제가 이미 다뤄졌는지 확인하고 새로운 기여점을 찾고 싶을 때"
       }
     },
     "cth9191/motion-design:skills/motion-design/SKILL.md": {
@@ -14223,7 +14223,7 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-dart/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6dcbe6d39f984e8d93ff4c96042de7018266bc1c",
+      "skill_md_hash": "33597bd5f17c7c7d170778f23af0d49f62fe35a9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -14233,7 +14233,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Dart 3.10~3.14에서 바뀐 문법과 API를 반영해 CLI, 서버, 패키지 코드를 작성하거나 리뷰하고 리팩터링합니다. 분석기 설정과 라이브러리 선택을 함께 안내해 코드가 첫 분석에서 통과하도록 돕습니다. Flutter 위젯 구성이나 스토어 배포에는 쓰지 않습니다.",
+        "summary_ko": "Dart 3.10~3.14에서 바뀐 문법과 API를 반영해 Dart 코드를 작성, 리뷰, 리팩터링할 때 분석기를 한 번에 통과하도록 돕습니다. 생성자 선언 방식, 비동기 처리, JS 상호운용의 최신 형태를 안내하고, 분석 옵션과 패키지 선택 기준도 제시합니다. 작업 후에는 dart analyze, dart format, dart test를 시간 제한을 두고 실행해 결과를 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14246,7 +14246,7 @@
             "Dart 리팩터링"
           ]
         },
-        "use_when": "Dart로 된 CLI나 서버, 패키지 코드를 새로 쓰거나 SDK 버전을 올리면서 최신 문법에 맞춰 고쳐야 할 때"
+        "use_when": "서버나 CLI, 패키지를 Dart 3.14 기준으로 새로 작성하거나 기존 코드를 SDK 업그레이드에 맞게 고쳐야 할 때"
       }
     },
     "gotalab/goal-setter-skill:plugins/goal-setter/skills/goal-setter/SKILL.md": {
@@ -15190,32 +15190,32 @@
     "hanyuyuan6/remote-gpu-trainer:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "825bb49710ad1eeecac55b83472738d5566e42d6",
+      "skill_md_hash": "e0e71ccfcb4cb3fab4e974144f4d3a88a8a2c07b",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Keys live in environment variables or files, travel over stdin, and never appear in a command, a log or a shared disk.",
         "category": "data",
-        "code_evidence": "`scripts/node_run.sh.template` arms a dead-man timer (planned runtime × 1.5 +",
+        "code_evidence": "scripts/node_run.sh.template arms a dead-man timer (planned runtime × 1.5 +",
         "network_evidence": "Time a small transfer on each route (node ↔ object storage, node ↔ this machine) and take the faster;",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "machine-learning",
-        "summary_ko": "원격 GPU 서버에서 학습 실험을 시작해, 결과 수치를 근거 있게 말할 수 있을 때까지 상태를 점검하고 학습 결과와 체크포인트를 가져오는 과정을 안내합니다. 학습 속도를 재서 GPU 활용을 높이고, 멈춘 학습은 체크포인트에서 이어 가며, OOM·NaN·지표 0 같은 문제의 원인을 찾습니다. 성능 향상이 실제인지 누수나 버그인지 확인하는 검증 절차도 함께 다룹니다.",
+        "summary_ko": "원격 GPU 인스턴스에서 실험 하나를 명령 실행부터 검증된 결과 회수까지 끝까지 진행하도록 도와줍니다. 본격 학습 전에 CPU에서 짧게 검사하고, 데이터 로딩과 연산 병목을 줄인 뒤 학습을 돌리며, 손실이 멈추거나 NaN, OOM이 나면 원인을 찾아 고칩니다. 결과 파일은 해시와 체크포인트 로드, 평가 재계산으로 확인한 뒤 가져오고, 예산과 삭제 여부는 사용자에게 먼저 묻습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher",
-            "developer"
+            "data",
+            "researcher"
           ],
           "use_cases": [
             "원격 GPU 학습",
-            "학습 모니터링",
-            "체크포인트 재개",
-            "학습 속도 최적화",
-            "학습 결과 검증"
+            "GPU 비용 관리",
+            "학습 실패 진단",
+            "체크포인트 회수",
+            "실험 결과 검증"
           ]
         },
-        "use_when": "원격 GPU 서버에서 돌린 학습 실험의 수치를 믿을 수 있는지 확인하고 결과를 가져와야 할 때"
+        "use_when": "논문용 실험을 원격 GPU에서 돌리는데 비용을 아끼면서 결과를 믿을 수 있게 회수해야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/acid-labels/SKILL.md": {
@@ -23651,31 +23651,31 @@
     "maplibre/maplibre-agent-skills:skills/maplibre-cartography/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be19b79bd50ec601f20547e5057d384f3954b9af",
+      "skill_md_hash": "1c868f11c3874309d4f917e89d8da1bcace750d8",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": null,
-        "network_evidence": "when loading an SVG into a sprite image at runtime (fetch the SVG, decode it as an `Image`, then `map.addImage`)",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "visual-design",
-        "summary_ko": "MapLibre GL JS 지도에서 위성·항공 사진 위에서도 라벨, 마커, 도로가 잘 보이도록 텍스트 색, 헤일로, 채도를 고르는 방법을 정리합니다. 밝은 벡터 지도와 영상 지도에서 색 설정이 어떻게 달라야 하는지, 도로를 사진 위에 얹을 때 무엇을 낮춰야 하는지 설명합니다. 사용자 데이터 레이어를 기존 지도의 라벨 아래에 넣는 레이어 순서도 함께 다룹니다.",
+        "subcategory": "frontend",
+        "summary_ko": "MapLibre GL JS 지도에서 위성·항공 영상 위의 글자, 마커, 도로가 잘 보이도록 색과 선 굵기를 정하는 방법을 안내합니다. 기본 지도 종류에 맞는 글자색과 외곽선 색을 고르고, 글자 크기와 굵기로 정보의 우선순위를 나누며, 자체 데이터 레이어를 라벨 아래에 넣는 순서를 잡아 줍니다. 스타일을 배포하기 전에 대비와 접근성을 점검할 때 참고할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "지도 스타일링",
-            "위성 사진 위 라벨 가독성",
-            "도로 색 조정",
-            "데이터 레이어 순서"
+            "라벨 가독성",
+            "위성 영상 위 도로 표현",
+            "MapLibre 레이어 순서"
           ]
         },
-        "use_when": "위성이나 항공사진 위에 올린 지도에서 라벨, 마커, 도로가 묻혀 잘 보이지 않을 때"
+        "use_when": "위성 사진 위에 올린 지도 라벨이나 마커 색이 잘 안 보여 글자색과 외곽선을 다시 정해야 할 때"
       }
     },
     "marckohlbrugge/skills:skills/design-color-on-color/SKILL.md": {
