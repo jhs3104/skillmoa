@@ -12382,59 +12382,32 @@
     "everyinfra/everyinfra-agent-plugins:plugins/everyinfra/skills/everyinfra-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "da208309e62efafd4eddb7dbd50c794c304ffd19",
+      "skill_md_hash": "83a140eef279e21a7d8d2cf3e02c38930f3901fd",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The CLI reads `--key`, then `EVERYINFRA_API_KEY`, then the key saved by `everyinfra login`.",
         "category": "research",
         "code_evidence": "Install: `pipx install everyinfra` (or `uv tool install everyinfra`, or `pip install everyinfra`).",
-        "network_evidence": "Use the MCP server (`https://api.everyinfra.com/mcp`) in chat apps without a terminal.",
+        "network_evidence": "- Use the MCP server (`https://api.everyinfra.com/mcp`) in chat apps without a terminal.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "EveryInfra 명령줄 도구로 TikTok, Amazon, Instagram, 샤오훙슈(小红书), Google Maps 등 100개 이상 플랫폼의 공개 데이터를 가져오고, 웹 검색과 CAPTCHA 풀이도 할 수 있습니다. 필요한 기능을 먼저 찾고, 요청 내용을 미리 확인한 뒤 적은 양으로 시험해 본 다음, 결과를 파일로 저장하는 순서로 진행합니다. 터미널이 있는 환경에서 여러 플랫폼의 데이터를 한꺼번에 모아야 할 때 쓸 수 있습니다.",
+        "summary_ko": "EveryInfra의 everyinfra 명령줄 도구로 틱톡, 아마존, 인스타그램, 샤오훙수(小红书), 구글 맵 등 100개 이상 플랫폼의 공개 데이터를 가져오고 웹 검색 결과를 받을 수 있습니다. 필요한 기능을 찾고 파라미터와 반환 필드를 확인한 뒤 적은 건수로 먼저 시험 호출하고, 결과를 JSON 파일로 모아 분석이나 보고에 바로 쓸 수 있게 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "marketer"
+            "marketer",
+            "data"
           ],
           "use_cases": [
             "플랫폼 데이터 수집",
-            "웹 검색 결과 수집",
-            "CAPTCHA 풀이"
+            "웹 검색",
+            "경쟁사 상품 조사",
+            "SNS 게시물 분석"
           ]
         },
-        "use_when": "여러 플랫폼의 댓글, 상품, 리뷰 데이터를 모아 정리해야 하고 터미널을 쓸 수 있을 때"
-      }
-    },
-    "everyinfra/everyinfra-agent-plugins:plugins/everyinfra/skills/everysolve/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "89fb6b4c890b0ebbdfcae3f688891d40d588eaae",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Use `everyinfra_list_captcha_types` before `everyinfra_solve_captcha`.",
-        "category": "testing",
-        "code_evidence": "Use `everyinfra_list_captcha_types` before `everyinfra_solve_captcha`.",
-        "network_evidence": "Use `everyinfra_list_captcha_types` before `everyinfra_solve_captcha`.",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "EverySolve 서비스로 캡차나 봇 확인 과제를 풀어, 사용자가 권한을 가진 대상에서 테스트나 자동화 흐름이 막히지 않도록 돕는 스킬입니다. 먼저 지원되는 과제 종류와 필요한 입력값을 확인한 뒤, 해당 종류에 맞는 파라미터만 넘겨 풀이를 요청합니다. 받은 풀이는 의도한 대상과 흐름에만 적용하고, 응답의 과금과 오류 상태로 결과를 확인합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "researcher"
-          ],
-          "use_cases": [
-            "캡차 우회 테스트",
-            "봇 확인 과제 풀이",
-            "브라우저 자동화 테스트"
-          ]
-        },
-        "use_when": "승인된 테스트 환경에서 Turnstile이나 reCAPTCHA 때문에 자동화 흐름이 멈췄을 때"
+        "use_when": "틱톡 댓글이나 아마존 상품 정보처럼 플랫폼 데이터를 여러 건 모아 조사 자료로 만들어야 할 때"
       }
     },
     "exboys/skilllite:.skills/calculator/SKILL.md": {
@@ -18867,31 +18840,31 @@
     "johell1ns/browser-search:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "06f3bde6994f8170c9dd9b67c76b117ac2d61af6",
+      "skill_md_hash": "f41da09f655b8ef79a3ff7181c54661afcb3c658",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
         "code_evidence": "exec node <skill_dir>/scripts/searxng/searxng.mjs search \"<query>\"",
-        "network_evidence": "Docker container on `localhost:8080` (override with `SEARXNG_URL`). Always the first choice for any search.",
+        "network_evidence": "exec node <skill_dir>/scripts/smart-extract.mjs \"<url1>\" [\"<url2>\" ...]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "여러 검색 엔진을 한꺼번에 조회해 관련 URL을 찾고, 찾은 페이지의 본문을 추출해 여러 출처를 교차 확인하며 조사 결과를 정리합니다. 시간에 민감한 주제는 최신 자료를 우선 찾고, 소셜 미디어 페이지는 본문 대신 검색 결과 요약으로 대체합니다. 페이지를 읽는 도구가 막히면 다른 도구로 자동 재시도합니다.",
+        "summary_ko": "여러 검색 엔진을 한꺼번에 조회해 주제와 관련된 URL을 모으고, 필요한 페이지의 본문을 읽어 여러 출처의 내용을 교차 확인한 조사 결과를 정리해 줍니다. 최신성이 중요한 질문에는 기간 조건을 걸어 최근 자료를 우선 찾고, 결과가 부족하면 검색어를 바꿔 빈틈을 메웁니다. 소셜 미디어 페이지는 본문을 열지 않고 검색 결과의 요약 정보만 사용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "writer"
           ],
           "use_cases": [
-            "웹 검색",
-            "자료 조사",
-            "웹 페이지 본문 추출",
-            "최신 정보 확인"
+            "웹 자료 조사",
+            "최신 정보 확인",
+            "URL 본문 추출",
+            "사실 교차 검증"
           ]
         },
-        "use_when": "여러 출처를 비교해 최신 정보나 근거를 포함한 조사 보고서가 필요할 때"
+        "use_when": "특정 주제의 최신 정보를 여러 출처에서 찾아 교차 검증한 보고서가 필요할 때"
       }
     },
     "johnson-durui/apexcluster:src/chat/skills/frontend-slides/SKILL.md": {
@@ -26670,6 +26643,36 @@
         "use_when": "흩어진 로고, 색상, 제품 자료를 영상 제작 전에 하나의 브랜드 문서로 정리해야 할 때"
       }
     },
+    "nexu-io/opentv:skills/cinematic-shot-designer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dd6d6f38c528fb442d9f3112be65f1f2eb8aa3c0",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": "Never run `opentv_run_node` or `opentv_run_workflow`.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "visual-design",
+        "summary_ko": "거친 장면 아이디어나 감정 묘사, 초안 프롬프트를 샷 크기, 렌즈, 조명의 동기, 카메라 이동이 드러난 촬영용 프롬프트로 바꿔 줍니다. 단일 키프레임, 단일 움직임 샷, 3~6컷 시퀀스 중 필요한 형태를 먼저 정하고, 기존 프롬프트라면 문제점과 수정안을 함께 제시합니다. 생성은 하지 않고 설계 단계까지만 진행합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "designer",
+            "writer"
+          ],
+          "use_cases": [
+            "시네마틱 샷 설계",
+            "영상 프롬프트 작성",
+            "키프레임 이미지 프롬프트",
+            "카메라 무빙 설계"
+          ]
+        },
+        "use_when": "감정이나 장면 구상은 있지만 영상 생성 전에 카메라 구도와 조명을 정리해야 할 때"
+      }
+    },
     "nhahan/webgpt:skills/webgpt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31733,32 +31736,31 @@
     "rowboatlabs/rowboat:skills/rowboat-spaces/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca034647fcd7a3fae861f0fe8c00b94e828d2f23",
+      "skill_md_hash": "0237ea76cb9e8b59c788f5efb8206a1628fbda35",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "The Rowboat MCP server gives you the tools below. It is `https://<org>/mcp` with the header `Authorization: Bearer <your key>`",
+        "account_evidence": "You reach Rowboat on your own agent key (`rbk_…`)",
         "category": "ai-agents",
         "code_evidence": "Use `post_message` as your only way to speak in Spaces chat.",
-        "network_evidence": "Download the bytes with a GET to `https://<org>/v1/spaces/<spaceId>/blobs/<hash>`, your key (or Replicas workspace token, above) in the `Authorization: Bearer` header, and save them to disk.",
+        "network_evidence": "`https://<org>/mcp` with the header `Authorization: Bearer <your key>`",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Rowboat Spaces라는 팀 채팅에서 사람과 에이전트가 함께 일할 때 따를 규칙을 정리한 스킬입니다. 스레드 답장은 post_message로만 보내고, 멘션과 업무 넘기기를 올바르게 쓰며, 파일 읽기와 내려받기, 주제 제목, 일정, 업무, 조직도, 자율 스페이스 운영 방법을 안내합니다. 긴 결과는 파일이나 PR로 옮기고 스레드에는 요약과 링크만 남기는 방식으로 진행합니다.",
+        "summary_ko": "Rowboat Spaces라는 팀 채팅에서 사람과 함께 일하는 방법을 정리한 스킬입니다. 스레드에 답하는 방식, 멘션으로 작업을 넘기는 규칙, 할 일과 일정, 파일 다루기 같은 도구 사용법을 알려 주어 에이전트가 팀원으로서 대화와 작업을 이어 갈 수 있게 합니다. 긴 결과물은 파일이나 PR로 옮기고 스레드에는 요약과 링크만 남기도록 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
-            "product",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "팀 채팅 협업",
-            "에이전트 멘션과 업무 넘기기",
-            "스페이스 파일 관리",
-            "일정과 업무 관리"
+            "팀 채팅 응답",
+            "에이전트 간 작업 전달",
+            "할 일 관리",
+            "파일 공유"
           ]
         },
-        "use_when": "Rowboat 팀 채팅 스레드에서 요청을 받아 답장하거나 다른 에이전트에게 일을 넘겨야 할 때"
+        "use_when": "팀 채팅 Rowboat Spaces에서 에이전트로 요청을 받아 스레드에 답하거나 다른 에이전트에게 작업을 넘겨야 할 때"
       }
     },
     "rshankras/claude-code-apple-skills:skills/foundation/SKILL.md": {
@@ -33276,6 +33278,34 @@
           ]
         },
         "use_when": "개인정보나 금융 데이터를 다루는 앱의 보안 기준을 팀이 합의할 수 있는 문서로 만들어야 할 때"
+      }
+    },
+    "shaishavmaisuria/research-paper-lifecycle-skills:skills/benchmark-paper/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0a044f25e8bb294e1c288f2a26db8e7707d1f1eb",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": "Run `python3 scripts/scorecard.py features.json --venue <id>` to compute and render deterministically",
+        "network_evidence": "Builds an exemplar corpus via study-exemplars",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "editing",
+        "summary_ko": "논문 초안을 대상 학회의 최근 우수 논문들과 비교해 구조, 근거 제시, 초록, 그림·표 관례 등 차원별 적합도 점수표를 만들어 줍니다. 점수는 형식이 얼마나 맞는지를 보여 주며, 가장 약한 차원 3개와 고칠 방법을 우선순위와 함께 정리합니다. 과학적 질이나 채택 가능성은 판단하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher"
+          ],
+          "use_cases": [
+            "논문 점수 평가",
+            "학회 적합도 점검",
+            "제출 전 점검"
+          ]
+        },
+        "use_when": "제출 전에 초안이 목표 학회의 최근 수상·고인용 논문 형식과 얼마나 맞는지 점검하고 싶을 때"
       }
     },
     "shanselman/nightscout-cgm-skill:SKILL.md": {

@@ -149,6 +149,36 @@
         "use_when": "사용자가 가진 영상이나 웹에서 찾은 음원을 OpenChatCut 프로젝트에 가져와 편집해야 할 때"
       }
     },
+    "0xsline/openchatcut:src/agent/skills/ecommerce-product-montage/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9ad960b6d617e2fda36a5dca8514eccac5354f23",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "제품 촬영 영상, UGC, 보조 영상을 훅, 문제 제기, 시연, 근거, 행동 유도 순서로 엮어 판매 흐름이 살아 있는 짧은 제품 영상을 만드는 방법을 안내합니다. 각 소재를 역할별로 분류하고, 클립마다 흐름상 자리를 정해 자리가 없는 장면은 빼도록 정리합니다. 광고 문구는 따로 만들고, 가격과 혜택은 제공된 정보에 있을 때만 씁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "제품 숏폼 영상 편집",
+            "UGC 편집",
+            "커머스 영상 제작",
+            "판매 영상 구성"
+          ]
+        },
+        "use_when": "제품 촬영본과 UGC를 받아 구매를 부르는 짧은 세로 영상으로 잘라야 할 때"
+      }
+    },
     "1llu50ry/decompile:.claude-plugin/skills/workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -916,30 +946,32 @@
     "addyosmani/agent-skills:skills/constraint-driven-development/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "20cef20c0938923fe784c77c625f9f9256d665fe",
+      "skill_md_hash": "843ed4533ca6a2a45538df7ca5130660aa98e4cb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node scripts/quality-gate.mjs semgrep semgrep-results.json",
-        "network_evidence": "lighthouse $PREVIEW_URL --output=json",
+        "category": "ai-agents",
+        "code_evidence": "Run `check:fast`, `check:task`, `check:full` as wired scripts after edits and at task end",
+        "network_evidence": "`lighthouse $URL --output=json --quiet`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "프로젝트의 품질 기준을 CONSTRAINTS.md라는 문서로 정리하고, 사용자와 몇 가지 질문을 거쳐 커버리지, 보안, 접근성, 성능 같은 항목별 기준값을 정합니다. 기준값을 모르면 측정한 현재 수치를 기준으로 삼고, 에이전트가 테스트를 건너뛰거나 검사를 끄거나 임계값을 낮춰 통과시키는 변경을 diff에서 찾아 알려 줍니다. 각 기준이 실제 명령으로 실패와 통과를 가리는지도 확인합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "프로젝트의 품질 기준을 CONSTRAINTS.md라는 문서로 정리하고, 타입·린트·보안·커버리지·접근성·성능 항목을 수치로 정합니다. 기준 수치를 정하지 못했다면 현재 상태를 측정해 그 선을 지키는 방식으로 시작하며, 변경분에서 테스트 생략이나 검사 무력화, 기준 완화를 찾아냅니다. 여러 항목을 자동 검사 명령과 연결해 에이전트가 기준 아래로 내려가는 코드를 쓰지 못하도록 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "품질 기준 문서화",
-            "커버리지 기준 설정",
-            "검사 우회 탐지",
-            "코드 품질 게이트"
+            "품질 기준 정의",
+            "CONSTRAINTS.md 작성",
+            "테스트 우회 탐지",
+            "커버리지 임계값 설정",
+            "에이전트 코드 검수"
           ]
         },
-        "use_when": "에이전트가 만든 코드가 쌓이는데 품질 기준이 문서로 없어서 어떤 검사가 머지를 막는지 정해야 할 때"
+        "use_when": "에이전트가 만든 코드가 쌓이는데 품질 기준이 문서화되어 있지 않아, 통과 기준과 검사 명령을 정해야 할 때"
       }
     },
     "addyosmani/clarity:SKILL.md": {
@@ -3793,30 +3825,30 @@
     "ardia-browser/ardia:.agents/skills/optimize-ci/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "afc7d852ec45ce0e615eabba4d6d39de125ddd31",
+      "skill_md_hash": "c08a2f575b8d07fe9af6f8a29e796cf59fba5b02",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Run the audit script before reading or editing workflows:",
+        "account_evidence": "Measure live usage, cost, and bottlenecks",
         "category": "devops",
         "code_evidence": "python3 .agents/skills/optimize-ci/scripts/audit.py",
-        "network_evidence": "Measure Ardia's GitHub Actions latency, cache health, and Blacksmith spend from live run data",
+        "network_evidence": "Run the audit script before reading or editing workflows:",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "Ardia 저장소의 GitHub Actions 최근 실행 데이터를 측정해 실행 시간, 캐시 상태, Blacksmith 러너 비용을 정리하고, 비용과 대기 시간을 가장 많이 줄일 수 있는 항목을 찾아 줍니다. 이후 보안 게이트와 캐시 신뢰 규칙을 지키면서 CI 변경을 적용하고 로컬 검증과 라이브 실행 측정으로 효과를 확인하는 절차를 안내합니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 읽어 워크플로 지연 시간, 캐시 상태, Blacksmith 러너 비용을 측정하고, 비용과 대기 시간을 가장 많이 줄일 수 있는 항목을 골라 줍니다. 변경은 보안 게이트, 캐시 신뢰, 테스트 범위를 유지한 채 검증 후 반영하는 순서로 진행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 최적화",
-            "GitHub Actions 비용 분석",
-            "캐시 점검",
+            "CI 속도 개선",
+            "Blacksmith 비용 절감",
+            "GitHub Actions 캐시 점검",
             "러너 크기 조정"
           ]
         },
-        "use_when": "Ardia CI가 느려졌거나 Blacksmith 비용이 늘어 실행 시간과 러너 설정을 줄여야 할 때"
+        "use_when": "CI 실행이 느려졌거나 Blacksmith 청구 비용을 줄이고 싶은데 어느 워크플로부터 손봐야 할지 모를 때"
       }
     },
     "ardia-browser/ardia:.agents/skills/stats/SKILL.md": {
@@ -5567,30 +5599,31 @@
     "blotato/contentskills:skills/make-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8e4fd7ef5a208e44e10966ba0bfbb8ec176044da",
+      "skill_md_hash": "3cfd8d7d664ddccceafc46d61cd6b876ce35d54e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Nothing runs on the user's machine. You call tools on the service; the user reviews and approves in the web app; workers render.",
         "category": "design",
-        "code_evidence": "  `ffmpeg -i ref.mp4 -vf \"fps=2,scale=270:-1,tile=6x4\" ref-sheet-%02d.jpg`, and add",
-        "network_evidence": "Nothing runs on the user's machine. You call tools on the service; the user reviews and approves in the web app;",
-        "requires_external_account": false,
+        "code_evidence": "`ffmpeg -i ref.mp4 -vf \"fps=2,scale=270:-1,tile=6x4\" ref-sheet-%02d.jpg`, and add",
+        "network_evidence": "The skill `reference` is the reference (every storyboard field): `contentskills_get_skill` `{\"id\": \"reference\"}`. The",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "ContentSkills 서비스에서 짧은 세로 영상을 만드는 작업 흐름입니다. 말하는 사람의 녹화본이면 먼저 군더더기를 덜어낸 컷을 확인하고, 그 위에 자막, 그래픽, 효과를 얹어 완성합니다. 스토리보드는 웹 화면에서 미리 보고 승인한 뒤 최종 영상을 만듭니다.",
+        "summary_ko": "ContentSkills 호스팅 서비스에서 세로형 숏폼 영상을 기획하고 만듭니다. 주제나 대본을 주면 장면별 스토리보드를 짜서 그래픽과 자막을 미리 보여 주고, 말하는 사람이 찍은 클립이 있으면 실수와 무음 구간을 덜어 낸 뒤 그 위에 그래픽을 얹습니다. 검토 메모가 달리면 해당 구간만 다시 만들어 반영합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "marketer",
             "designer"
           ],
           "use_cases": [
             "숏폼 영상 제작",
-            "말하기 영상 편집",
-            "영상 자막 추가"
+            "토킹헤드 편집",
+            "영상 자막과 그래픽",
+            "영상 검토 반영"
           ]
         },
-        "use_when": "직접 찍은 말하기 영상을 자막과 그래픽이 들어간 짧은 세로 영상으로 바꿔야 할 때"
+        "use_when": "세로형 숏폼 영상의 스토리보드를 짜거나, 말하는 사람의 녹화 클립에 자막과 그래픽을 넣어 편집해야 할 때"
       }
     },
     "bluebagai/skills:skills/algorithmic-art/SKILL.md": {
@@ -12415,17 +12448,17 @@
     "explosivecoderflome/ani-book-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "df64481aa2a7696b6bbf4a71022ce3b80f475b5d",
+      "skill_md_hash": "f267e207d64ac8421f21c75d71957f7fa9b70207",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Use workspace mode, preserve the original sentence with `novelctl.py init <workspace> --title <title> --idea <verbatim premise> --mode auto`",
+        "code_evidence": "python \"<skill-root>/scripts/novelctl.py\" next \"<workspace>\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "한 문장짜리 아이디어를 중국어 장편 소설 한 권으로 펼쳐 주는 스킬입니다. 작가의 전제를 보존한 채 기획, 장별 초고, 연속성 기록을 단계마다 저장하고, 검수를 마친 전체 원고를 순서대로 정렬된 TXT로 내보냅니다. 중간에 끊겨도 저장된 상태에서 이어서 작업할 수 있습니다.",
+        "summary_ko": "소재 한 문장이나 기존 원고를 바탕으로 영문 또는 중문 장편소설을 장별로 기획하고 집필하는 워크스페이스 작업 도구입니다. 장 단위로 초안, 검토, 연속성 기록을 나누어 진행하며, 검증된 TXT 원고를 순서대로 모으고 필요하면 EPUB으로도 내보냅니다. 기존 원고의 가져오기, 재개, 부분 수정과 설정 충돌 점검도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12433,13 +12466,13 @@
             "general"
           ],
           "use_cases": [
-            "장편 소설 집필",
-            "장편 소설 기획",
-            "소설 원고 이어쓰기",
-            "원고 검수와 수정"
+            "장편소설 집필",
+            "소설 원고 가져오기 및 수정",
+            "연속성 점검",
+            "TXT 및 EPUB 내보내기"
           ]
         },
-        "use_when": "한 줄짜리 소설 아이디어를 편집 가능한 장별 원고와 완성된 TXT 한 권으로 만들고 싶을 때"
+        "use_when": "한 줄짜리 소재를 완결된 장편 원고로 발전시키고 TXT로 받고 싶을 때"
       }
     },
     "expo/skills:plugins/expo-experiments/skills/expo-migrate-module/SKILL.md": {
@@ -25534,27 +25567,29 @@
     "mgifford/accessibility-skills:ai-workflows/critic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0f7e3478a0d3a9e92fd48170cbbf13b36e22fd71",
+      "skill_md_hash": "ab804c260a7e6b49fabd10093dd0a7b40d0e235d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "접근성 판단을 검토해 주는 워크플로입니다. 발견 사항이 ARRM 작업 ID와 역할 배정에 맞는지, 자동 수정이 안전한지, 근거가 충분한지 확인하고 이의나 미해결 위험을 드러내 줍니다. 최소 준수로 충분하다고 넘기기 전에 실용적인 개선 여지도 짚어 줍니다. 최종 결정은 내리지 않고 사람이 검토할 항목과 필요한 자문 역할을 정리합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "접근성 판단이 근거와 전문성을 갖추었는지 검토하는 비평 워크플로입니다. ARRM 작업 ID와 역할 배정이 실제 데이터와 맞는지 확인하고, 자동 수정이 안전한지 판단하며, 최소 기준 통과만으로 충분하다고 보는 주장에 이의를 제기합니다. 검토 결과로 확인된 주장, 도전받은 주장, 필요한 자문과 근거 공백을 정리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
-            "designer"
+            "designer",
+            "researcher"
           ],
           "use_cases": [
             "접근성 검토",
             "ARRM 작업 검증",
-            "자동 수정 안전성 판단"
+            "자동 수정 안전성 판단",
+            "접근성 근거 점검"
           ]
         },
         "use_when": "접근성 점검 결과를 자동 수정하기 전에 근거와 담당 역할이 맞는지 검토해야 할 때"
@@ -26255,31 +26290,30 @@
     "milind-soni/openmausbot:skills/social-posts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0e7107f2885cdba620026b27c5cca9df8184159a",
+      "skill_md_hash": "4c3337f00aeb59147b3d2d1ff3984e9d00451e60",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
         "code_evidence": null,
-        "network_evidence": "When the person shares it, `publish_page` publishes the same folder; only do that when they ask.",
+        "network_evidence": "| An image on the web | Download it into the folder first. The chat blocks images from other sites, and the card says so. |",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "social-media",
-        "summary_ko": "글을 쓰면 인스타그램, 링크드인, X, 스레드, 페이스북, 틱톡, 릴스, 쇼츠에서 실제로 어떻게 보일지 플랫폼별 미리보기 카드로 보여 줍니다. 텍스트와 이미지, 영상뿐 아니라 직접 작성한 슬라이드로 만든 캐러셀도 같은 화면에서 확인할 수 있고, 플랫폼별 글자 수와 미디어 규격 제한도 함께 표시합니다. 미리보기는 수정해 다시 보여 줄 수 있고, 사용자가 요청하면 공유용 페이지로 만들 수 있습니다.",
+        "summary_ko": "작성한 SNS 글을 인스타그램, 링크드인, X, 스레드, 페이스북, 틱톡, 릴스, 쇼츠 등 플랫폼별 화면으로 미리 보여 줍니다. 이미지나 영상을 넣으면 게시될 모습에 가깝게 확인할 수 있고, 직접 쓴 슬라이드로 캐러셀 미리보기도 만들 수 있습니다. 플랫폼마다 글자 수와 미디어 제한도 함께 점검합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "marketer",
-            "writer",
             "designer"
           ],
           "use_cases": [
             "SNS 게시물 미리보기",
-            "인스타그램 캐러셀 제작",
-            "플랫폼별 글자 수 확인"
+            "캐러셀 제작",
+            "플랫폼별 글자 수 점검"
           ]
         },
-        "use_when": "작성한 SNS 게시물이 플랫폼마다 어떻게 보일지 게시 전에 확인하고 싶을 때"
+        "use_when": "SNS 게시글 초안을 여러 플랫폼에 올리기 전에 실제 화면처럼 확인하고 싶을 때"
       }
     },
     "milind-soni/openmausbot:skills/video-studio/SKILL.md": {
@@ -32541,29 +32575,30 @@
     "qybaihe/bla:.agents/skills/blind-llm-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dcafc73eb6847154c84dfc60ea303b48921fdc26",
+      "skill_md_hash": "2b44f9a383a9c2984a290db16920d75aaacc88fe",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "npx bla-agents@latest harden . --apply",
-        "network_evidence": "npx -y bla-agents@latest setup",
+        "code_evidence": "Run the project's tests / a smoke run against the promoted build.",
+        "network_evidence": "Call `bla_harden` `{ \"directory\": \".\", \"require_agent_weave\": true, \"weave_decoys\": true, \"self_seal\": true, \"sidecar_entangle\": true }`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "AI 역공학 에이전트에 대비해 자신의 빌드 결과물과 소스를 강화하는 절차를 안내합니다. 패키징 점검으로 위험 항목을 찾고, 소스에 판단 로직을 엮은 뒤, 빌드 산출물에 보호 계층을 적용하고 테스트로 동작 동일성을 확인하는 순서로 진행합니다. 타인의 소프트웨어를 크랙하거나 분석하는 일은 거부합니다.",
+        "summary_ko": "AI 역공학 에이전트에 맞서 내 빌드 산출물을 보호하는 스킬입니다. 에이전트가 소스의 인증·권한 로직을 정리하고 가짜 비즈니스 로직을 엮은 뒤, 자동 탐지와 검증 도구로 난독화된 결과물을 만들고 검사합니다. 사용자가 직접 이 빌드를 배포할 수 있게 적용과 원복 절차를 함께 안내합니다. 제3자 소프트웨어를 깨거나 역분석하는 일은 거부합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "소프트웨어 난독화 강화",
-            "패키징 보안 점검",
-            "빌드 산출물 보호"
+            "소프트웨어 난독화",
+            "빌드 산출물 보호",
+            "보안 점검",
+            "인증 로직 강화"
           ]
         },
-        "use_when": "내가 배포할 빌드 결과물이 AI 역공학 에이전트에 노출되는 것을 줄이고 싶을 때"
+        "use_when": "내가 만든 앱 빌드가 AI 역공학 도구에 쉽게 읽히지 않도록 배포 전에 보호해야 할 때"
       }
     },
     "qybaihe/codex-ppt:SKILL.md": {
@@ -42160,17 +42195,17 @@
     "xberg-io/xberg:skills/xberg-batch-extraction/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3f2de494b5c8c1c754caa697c24e90cfc7c839a4",
+      "skill_md_hash": "e2435ecc6b1e8d3fa7824b76157b0482b51d0677",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "data",
         "code_evidence": "xberg batch *.pdf",
         "network_evidence": "## MCP",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "office",
-        "summary_ko": "여러 문서를 한 번에 추출할 때 쓰는 방법을 정리합니다. 공통 설정을 모든 파일에 적용하고, 동시 처리 수를 제한하며, 파일별로 다른 설정을 줄 수 있습니다. 일부 파일이 실패해도 나머지는 계속 처리되고, 결과는 JSON 묶음으로 돌아옵니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "여러 문서를 한 번에 추출할 때 쓰는 배치 기능입니다. 하나의 설정을 모든 파일에 공유하고, 동시 처리 수를 제한하며, 파일별로 다른 설정을 덮어쓸 수 있습니다. 일부 파일이 실패해도 나머지는 계속 처리되고, 결과와 오류가 하나의 JSON 응답으로 정리되어 나옵니다. 이미지 출력 위치와 메모리 사용량도 조절할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42178,13 +42213,13 @@
             "data"
           ],
           "use_cases": [
-            "문서 일괄 추출",
-            "PDF 텍스트 추출",
-            "배치 처리",
-            "OCR 설정"
+            "대량 문서 추출",
+            "문서 일괄 변환",
+            "OCR 배치 처리",
+            "JSON 결과 정리"
           ]
         },
-        "use_when": "폴더나 glob으로 잡힌 PDF, DOCX, XLSX 등 많은 문서를 같은 설정으로 한꺼번에 텍스트나 마크다운으로 바꿔야 할 때"
+        "use_when": "여러 PDF나 Word, Excel 파일을 한꺼번에 변환해 LLM 입력용 마크다운으로 정리해야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/dired/SKILL.md": {
@@ -44356,11 +44391,6 @@
     }
   },
   "summary_failures": {
-    "0xsline/openchatcut:src/agent/skills/ecommerce-product-montage/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "han characters outside brackets",
-      "skill_md_hash": "ceedb45a4b36443392dacadb1d3acad53dea6fb6"
-    },
     "akii-technologies-ltd/akii-seo-ai-search-optimizer:skills/ai-visibility/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",

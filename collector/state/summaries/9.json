@@ -848,17 +848,17 @@
     "addyosmani/agent-skills:skills/ci-cd-and-automation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eab42601b1d0d780cdf3b998e11c48773b75a436",
+      "skill_md_hash": "4518d187e608e30df5c3d891bce34063c0296cd4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Deploy preview on PR (Vercel/Netlify/etc.)",
+        "account_evidence": null,
         "category": "devops",
-        "code_evidence": "run: npm ci",
-        "network_evidence": "- uses: actions/checkout@v6",
+        "code_evidence": "        run: npm run lint",
+        "network_evidence": "      - uses: actions/checkout@v6",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "코드를 올릴 때마다 린트, 타입 검사, 단위 테스트, 빌드, 보안 감사를 자동으로 돌리는 CI 파이프라인을 설정하거나 고치는 방법을 안내합니다. 실패한 CI 로그를 에이전트에게 넘겨 고치는 흐름, 프리뷰 배포와 단계적 배포, 롤백 절차, 파이프라인 속도를 높이는 방법까지 다룹니다. 이 스킬은 GitHub Actions 예시를 중심으로 설명합니다.",
+        "summary_ko": "프로젝트에 CI/CD 파이프라인을 설정하거나 고칠 때 쓰는 가이드입니다. 린트, 타입 검사, 단위 테스트, 빌드, 보안 감사 같은 품질 검사를 풀 리퀘스트마다 자동으로 돌리도록 GitHub Actions 설정을 제시합니다. CI가 실패하면 오류 출력을 에이전트에 넘겨 고치는 흐름, 미리보기 배포, 기능 플래그, 롤백 절차, 병렬 실행과 캐시로 파이프라인 시간을 줄이는 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -866,12 +866,12 @@
           ],
           "use_cases": [
             "CI 파이프라인 구성",
-            "자동 품질 검사",
-            "배포 자동화",
-            "CI 실패 디버깅"
+            "GitHub Actions 설정",
+            "품질 게이트 자동화",
+            "배포 롤백 설정"
           ]
         },
-        "use_when": "프로젝트에 자동 검사를 처음 붙이거나 배포 파이프라인이 느리고 실패가 잦아 손봐야 할 때"
+        "use_when": "프로젝트에 자동 검사와 배포 파이프라인을 처음 붙이거나 기존 CI가 자주 실패해 수정해야 할 때"
       }
     },
     "addyosmani/web-quality-skills:skills/best-practices/SKILL.md": {
@@ -13440,6 +13440,36 @@
         "use_when": "여러 공개 플랫폼에서 상품 리뷰나 게시물 같은 구조화된 데이터를 한 번에 모아야 할 때"
       }
     },
+    "everyinfra/everyinfra-agent-plugins:host-packages/claude/everyinfra/skills/everysearch/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b710afce164de0c9f5b7c1fe6c95341f12c2c5a8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": "Use the MCP tool `everyinfra_search`. Its live input schema is the source of truth for available",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "web-research",
+        "summary_ko": "EverySearch의 검색 도구를 써서 최신 웹 자료, 의미 기반 검색, 학술 자료, 포럼 글, 특정 페이지 내용을 찾아 정리합니다. 여러 검색 경로로 같은 사실을 교차 확인하고, 결과의 원래 출처를 인용해 사실 여부를 설명합니다. 이미 알고 있는 URL은 다시 검색하지 않고 페이지를 직접 읽습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "웹 자료 조사",
+            "사실 교차 확인",
+            "페이지 내용 읽기",
+            "학술 자료 검색"
+          ]
+        },
+        "use_when": "버전, 가격, 정책처럼 최신 사실을 출처와 함께 확인해야 할 때"
+      }
+    },
     "everyinfra/everyinfra-agent-plugins:plugins/everyinfra/skills/everymail/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20926,30 +20956,30 @@
     "kenryu42/cc-safety-net:skills/cc-safety-net/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "870174140314feadad1f2214c33127884d039123",
+      "skill_md_hash": "a12f4fe474114592e1a816e32499c41e769e5a82",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "npx -y cc-safety-net --help",
-        "network_evidence": "npx -y cc-safety-net rule add owner/repo --only <rulebook...>",
+        "network_evidence": "npm view \"cc-safety-net@<version>\" gitHead",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude Code 등 코딩 에이전트에서 위험한 명령이 차단된 이유를 풀어 설명하고, 잘못 막힌 경우를 분류해 규칙이나 설정을 조정하도록 돕는 도구입니다. 사용자 지정 규칙집과 보호 정책을 검증하고, 에이전트 연동 상태를 점검하는 절차도 안내합니다. 보호 기능을 우회하지 않고 운영하는 데 초점을 둡니다.",
+        "summary_ko": "Claude Code 같은 코딩 에이전트에서 차단된 명령의 이유를 풀어 설명하고, 잘못 막힌 명령을 가려내며, 사용자 정의 규칙과 정책을 설정하는 방법을 안내합니다. 설치 상태와 보호 기능의 동작을 점검하는 절차도 함께 다룹니다. 규칙과 정책 파일은 제안 형태로 만들어 사용자가 직접 적용하는 방식으로 진행됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "위험 명령 차단 원인 확인",
-            "오탐 분석",
-            "차단 규칙 설정",
-            "에이전트 보호 연동 점검"
+            "차단 명령 원인 분석",
+            "오탐 점검",
+            "보안 규칙 설정",
+            "에이전트 보호 설치 점검"
           ]
         },
-        "use_when": "에이전트가 삭제 명령을 차단했는데 정당한 작업인지 확인하고 싶을 때"
+        "use_when": "에이전트가 명령을 차단해서 이유를 알고 싶거나, 막힌 명령이 오탐인지 확인하고 규칙을 고쳐야 할 때"
       }
     },
     "kensaurus/skills:skills-cursor/statusline/SKILL.md": {
@@ -22321,7 +22351,7 @@
     "lemonface0309/charles-skills:skills/design/charles-create-graphics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "138045272940197061d6f513121fcf99350089db",
+      "skill_md_hash": "3e040c5629402fb8bc26ee9ea98f949d2937a9fc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -22331,7 +22361,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "포스터나 우표 한 장을 botanical, space age, 일본 스위스 양식 등 정해진 룩 중 하나로 만들어 줍니다. 원하는 룩이 없으면 주제에 맞는 룩을 골라 판형과 글자, 사진 처리를 순서대로 정하고, 마지막에 결과물을 점검합니다. 로고나 단일 아이디어 브랜드 포스터는 만들지 않으며, 그런 요청에는 그렇다고 한 줄로 답합니다.",
+        "summary_ko": "포스터나 우표 한 장을 정해진 하나의 룩(식물화, 우주 사진, 일본 스위스 양식, 스포츠 포스터, 엑스레이 포스터, 잡지 표지 등)으로 만들어 줍니다. 요청한 크기와 형식을 먼저 정하고, 그 룩에 맞는 그림과 색, 글자 배치를 참고 문서에 따라 차례로 구성합니다. 요청하면 포일 같은 마감 효과를 더할 수 있습니다. 로고, 화면 디자인, 단일 아이디어의 브랜드 포스터에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22339,12 +22369,12 @@
             "marketer"
           ],
           "use_cases": [
-            "포스터 디자인",
+            "포스터 제작",
             "우표 디자인",
-            "그래픽 시안"
+            "시각 디자인 룩 적용"
           ]
         },
-        "use_when": "여러 스타일 중 하나로 포스터나 우표 디자인을 만들어야 할 때"
+        "use_when": "특정 디자인 룩으로 행사 포스터나 우표 한 장을 만들어야 할 때"
       }
     },
     "lennonpetrick/android-engineering-skills:android-architecture/SKILL.md": {
@@ -25852,34 +25882,6 @@
           ]
         },
         "use_when": "논문, 기사, 대화 내용을 흩어지지 않게 한곳에 쌓아 두고 나중에 다시 찾아보고 싶을 때"
-      }
-    },
-    "midasmatterhorn/artcraft-skills:artcraft/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "476bbb2942f85f0a0d6debe4231981dcc884c0f4",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "npx skills add midasmatterhorn/artcraft-skills              # all 21 skills",
-        "network_evidence": "npx skills add midasmatterhorn/artcraft-skills              # all 21 skills",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "ArtCraft 앱 스킬 모음의 라우터로, 하고 싶은 작업을 설명하면 사진 편집, 문서, 슬라이드, 영상, 3D CAD, 메일 등 20개 앱 중 알맞은 스킬을 골라 불러오도록 안내합니다. 파일 확장자나 작업 설명을 보고 후보를 좁히며, 여러 앱이 필요한 작업이면 각 앱 스킬을 따로 불러 파일을 주고받는 순서를 정합니다. 실제 명령과 검증 절차는 선택된 앱의 SKILL.md에서 확인합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "ArtCraft 스킬 선택",
-            "앱 스킬 라우팅",
-            "스킬 설치"
-          ]
-        },
-        "use_when": "사진 편집, 영상 편집, 문서 작성 등 여러 앱 중 어떤 ArtCraft 스킬을 써야 할지 모를 때"
       }
     },
     "midea-ai/sema-code-core:webui/resources/skills/deep-research/SKILL.md": {

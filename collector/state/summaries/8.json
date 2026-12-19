@@ -12853,17 +12853,17 @@
     "fcakyon/labrat:plugin/skills/paper-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3f15883547846a4b091ab40d432bd4408f3dc9cd",
+      "skill_md_hash": "9ccfbef680d8882f4d7cc5eae086e3a3006663b2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Check every entry and every citing sentence, not just that the cited paper exists.",
-        "network_evidence": "Search DBLP for the paper title via web search (query: `site:dblp.org \"paper title\"`) and check:",
+        "code_evidence": "Run the evaluation if possible and compare its output to the paper's values.",
+        "network_evidence": "Use `paper-search tool get_crossref_paper_by_doi <doi>` to retrieve the cited record.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "논문 원고의 수치, 용어, 코드와 수식의 일치 여부, 인용 문헌의 서지 정보와 주장을 자료와 대조해 제출 전에 불일치를 찾아냅니다. 우선순위별 문제 목록과 수정 문장을 함께 받고, 리뷰어 체크리스트와 익명성 점검 결과도 확인할 수 있습니다. 연구 저장소를 공개용으로 정리하는 절차도 포함합니다.",
+        "summary_ko": "논문의 수치, 용어, 방법 설명, 수식이 코드와 결과 파일에 맞는지 대조하고, BibTeX와 인용 문장을 DBLP·Crossref로 확인해 제출 전 수정할 목록을 우선순위와 함께 만들어 줍니다. 평가 스크립트의 데이터 누수나 지표 계산 문제, 리뷰어 체크리스트와 익명성 누출도 점검합니다. 코드 공개 요청이면 별도 참고 문서에 따라 연구 저장소를 공개용으로 정리하는 절차를 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12874,11 +12874,11 @@
             "논문 수치 검증",
             "인용 문헌 확인",
             "BibTeX 점검",
-            "리뷰어 체크리스트",
+            "제출 전 리뷰어 체크리스트",
             "연구 코드 공개 준비"
           ]
         },
-        "use_when": "논문 제출 전에 표의 수치와 코드 결과가 맞는지, 인용 문헌이 주장을 뒷받침하는지 확인해야 할 때"
+        "use_when": "논문 제출 전에 표의 수치와 코드 출력이 맞는지, 인용 문헌의 서지 정보가 맞는지 확인해야 할 때"
       }
     },
     "feiskyer/codex-settings:skills/youtube-transcribe-skill/SKILL.md": {
@@ -14604,6 +14604,66 @@
           ]
         },
         "use_when": "GoFrame v2로 만든 Go 백엔드에 API나 DB 조회·저장 기능을 추가하거나 고칠 때"
+      }
+    },
+    "gokalpgecekusu/artcraft-skills:cadcraft/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "73fbc2ef3cb67ac8d9d5b5a84f411e38a94054fd",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "cadcraft-cli convert plan.pdf plan.dxf",
+        "network_evidence": "3. **Install from the release** — only when the app is missing: download the zip and `SHA256SUMS.txt`,",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "diagram",
+        "summary_ko": "CADCraft는 AutoCAD와 비슷한 조작감의 오픈소스 2D 도면 작성 앱입니다. DXF와 DWG 도면을 열어 선, 치수, 해치, 블록, 외부 참조를 편집하고, 도면을 PDF나 PNG로 출력할 수 있습니다. 자주 쓰는 명령은 단축키와 명령줄로 입력합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "2D 도면 작성",
+            "DXF·DWG 편집",
+            "PDF 도면 가져오기",
+            "도면 변환과 출력"
+          ]
+        },
+        "use_when": "기존 DXF 도면을 고치거나 PDF 도면의 선을 가져와 편집 가능한 새 도면을 그려야 할 때"
+      }
+    },
+    "gokalpgecekusu/artcraft-skills:deckcraft/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3c6a3c3077ccd29031dce3e001144aebbd6b9a7b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "`deckcraft-cli run --cmd 'file.new={}' --cmd 'slide.new={\"title\":\"Probe\"}' --save probe.deckcraft`",
+        "network_evidence": "curl -fLO \"$REL/$ASSET\" && curl -fLO \"$REL/SHA256SUMS.txt\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "DeckCraft는 PowerPoint와 호환되는 발표 자료를 만드는 오픈소스 앱으로, 슬라이드와 표, 차트, SmartArt, 애니메이션을 편집하고 PPTX와 .deckcraft 형식으로 저장합니다. 완성한 자료는 PDF, PNG, JPEG, GIF로 내보낼 수 있고, 97–2003 형식의 PPT 파일은 열어서 PPTX로 바꿀 수 있습니다. 슬라이드를 하나씩 추가하고 결과를 이미지나 파일로 확인하며 자료를 다듬는 흐름으로 작업합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "product",
+            "marketer"
+          ],
+          "use_cases": [
+            "프레젠테이션 제작",
+            "슬라이드 편집",
+            "PDF 내보내기",
+            "PPTX 변환"
+          ]
+        },
+        "use_when": "엑셀로 받은 월별 매출을 차트가 들어간 발표 자료로 만들어 PDF로 내보내야 할 때"
       }
     },
     "gokapso/agent-skills:skills/observe-whatsapp/SKILL.md": {
@@ -27230,30 +27290,29 @@
     "nyldn/claude-octopus:codex-skills/flow-develop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "993430d0710c43502f8ae0b15bd68bbb72cc4fa1",
+      "skill_md_hash": "23049a012bb1aea99cf64ea49044838a926c09f8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Codex CLI uses your OPENAI_API_KEY (costs apply)",
+        "account_evidence": null,
         "category": "development",
-        "code_evidence": "\"$OCTO_ROOT/scripts/orchestrate.sh\" develop \"<user's implementation request>\" || RUN_STATUS=$?",
-        "network_evidence": "Codex CLI uses your OPENAI_API_KEY (costs apply)",
-        "requires_external_account": true,
+        "code_evidence": "bash \"$OCTO_ROOT/scripts/helpers/ensure-plugin-root.sh\" || exit 1",
+        "network_evidence": "**Phase 1 - External Provider Execution (Parallel):**",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "여러 외부 AI 제공자가 같은 구현 과제를 나눠 맡아 접근 방식을 비교하고, 그 결과를 하나의 구현 계획으로 정리해 보여 줍니다. 계획을 확인한 뒤 실제 코드를 작성하고, 작성 후 코드 리뷰와 테스트 실행으로 회귀를 점검합니다. 단순한 한두 줄 수정이나 코드 읽기에는 맞지 않습니다.",
+        "summary_ko": "Claude Octopus 워크플로의 개발(Develop) 단계 스킬입니다. 앞선 정의 단계에서 합의된 계획을 바탕으로 여러 AI의 구현 관점을 모아 방향을 제안하고, 사용자가 확정한 뒤 코드 작성을 돕습니다. 구현이 끝나면 코드 리뷰와 테스트 점검 결과를 함께 보여 주어 변경 사항을 검토할 수 있게 합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "기능 구현",
-            "구현 계획 수립",
-            "코드 리뷰",
-            "회귀 테스트"
+            "구현 계획 실행",
+            "변경 사항 검증"
           ]
         },
-        "use_when": "여러 파일에 걸친 기능을 새로 만들거나 큰 모듈을 구현하기 전에 여러 접근 방식을 비교하고 싶을 때"
+        "use_when": "이미 합의한 구현 계획을 코드로 옮기고 변경 사항을 검증해야 할 때"
       }
     },
     "nyldn/claude-octopus:skills/flow-define/SKILL.md": {
@@ -34371,17 +34430,17 @@
     "skillland-io/skills:skills/skillland-build/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b6a193a5d4aeece18811c3d97881c59a680e6885",
+      "skill_md_hash": "38cfce399204c6f7d8949862c04dc9007c82394c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "npx -y -p @skillland/validator@0.11.2 skillland check <folder> --json",
-        "network_evidence": "npx -y -p @skillland/validator@0.11.2 skillland check <folder> --json",
+        "code_evidence": "npx -y -p @skillland/validator@0.12.0 skillland check <folder> --json",
+        "network_evidence": "npx -y -p @skillland/validator@0.12.0 skillland check <folder> --json",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "Skillland 빌더의 질문에 답하면 Claude Code, Codex, Cursor가 읽는 SKILL.md 스킬 폴더를 만들어 줍니다. 이름, 역할, 사용 시점, 진행 단계를 정리해 에이전트가 찾는 위치에 저장하고, 검증 결과가 A등급이 되도록 고쳐 줍니다. 완성 후에는 폴더 경로, 점수, 호출 방법을 알려 줍니다.",
+        "summary_ko": "Claude Code, Codex, Grok Build용 새 에이전트 스킬을 질문 응답을 바탕으로 만들어 줍니다. 필요한 질문을 한 번에 묻고, 에이전트가 읽는 폴더에 SKILL.md 구조로 저장한 뒤 검증기로 점검해 등급을 확인합니다. 검증에서 나온 지적은 수정 방법에 따라 고치고, 사용자가 주지 않은 정보는 임의로 채우지 않고 다시 묻습니다. 마지막으로 폴더 경로와 점수, 호출 방법을 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34393,35 +34452,35 @@
             "스킬 검증"
           ]
         },
-        "use_when": "Skillland로 새 에이전트 스킬을 만들어 Claude Code나 Codex, Cursor에서 쓰고 싶을 때"
+        "use_when": "Skillland 형식으로 새 스킬을 만들어 Claude Code나 Codex에서 바로 불러 쓰고 싶을 때"
       }
     },
     "skillland-io/skills:skills/skillland-validate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7809610066c2e4cd2871ab29478b556880ddf582",
+      "skill_md_hash": "c9ac559fca5af75cf93756ac886c2e8acd0dcfd1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "npx -y -p @skillland/validator@0.11.2 skillland check <path> --json",
-        "network_evidence": "npx -y -p @skillland/validator@0.11.2 skillland check <path> --json",
+        "category": "development",
+        "code_evidence": "npx -y -p @skillland/validator@0.12.0 skillland check <path> --json",
+        "network_evidence": "npx -y -p @skillland/validator@0.12.0 skillland check <path> --json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "에이전트 스킬 폴더의 SKILL.md를 Skillland 검사기 규칙으로 점검해 점수와 등급, 항목별 발견 사항과 각 규칙 설명 링크를 정리해 줍니다. 파일을 수정하지는 않으며, 고치려면 skillland-fix를 따로 실행합니다. 검사 결과는 구조 기준이라 스킬이 실제로 얼마나 잘 작동하는지는 알려 주지 않습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Skillland 검증기로 스킬 폴더의 SKILL.md를 점검해 점수, 등급, 영역별 등급과 규칙 링크가 달린 문제 목록을 알려 줍니다. 스킬 파일을 읽기만 하고 직접 고치지는 않으며, 고치려면 skillland-fix를 쓰도록 안내합니다. 여러 스킬이나 설치된 전체 스킬을 한 번에 점검할 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스킬 검사",
+            "스킬 검증",
             "SKILL.md 점검",
             "스킬 점수 확인"
           ]
         },
-        "use_when": "직접 만든 스킬의 SKILL.md를 고친 뒤 구조와 설명에 문제가 없는지 점수로 확인하고 싶을 때"
+        "use_when": "직접 쓴 SKILL.md의 구조와 설명이 기준에 맞는지 점수로 확인하고 싶을 때"
       }
     },
     "skydoves/compose-performance-skills:build/configuring-r8-for-compose/SKILL.md": {
@@ -41249,17 +41308,17 @@
     "yrui-cmd/cell:skills/cell_su7/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c17a6cb2cb3424366acae4b68ea4cb5d7cb86edf",
+      "skill_md_hash": "b7ccc509a9378be4372cbca7b982ab9dae7fb7f2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Before uploading, determine the expected cost. When it exceeds 1 credit, ask `본장 이미지 ...` once",
-        "category": "design",
-        "code_evidence": "Run `scripts/run_ppt_path_playback.ps1 -InputPptx <prepared.pptx> -OutputPptx <new-playback.pptx>` to create a unique preview copy.",
-        "network_evidence": "Before each new cell_su7 task, automatically run `python scripts/sync_cell_no_ai.py` using the configured runtime",
+        "account_evidence": "Before uploading, determine the expected cost. When it exceeds 1 credit, ask `본장 이미지...`",
+        "category": "documents",
+        "code_evidence": "python scripts/run_cell_su7.py --input-image <cleaned-image> --text-manifest <text.json> --output-root <directory> --application ppt|ai --background --thread-id <original-thread-id> --authorize-wake",
+        "network_evidence": "Preserve the original image, validate true vector output; 小描 remote recognition — 'Before submitting the verified cleaned image' with 'submit that returned image directly for path recognition'",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "이미지를 편집 가능한 PowerPoint나 Illustrator 작업물로 재구성하고, 텍스트는 수정 가능한 글자로 복원합니다. 먼저 소개 이미지의 글자를 분리해 기록한 뒤 식별된 벡터 결과로 그림을 옮기고, 선택한 방식에 따라 빠른 드래그 재생, 세부 윤곽 재생, 또는 동영상(MP4) 재생으로 작업 과정을 보여줍니다. 소개 이미지는 원본을 보존한 채 결과물을 따로 생성합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "cell_su7은 이미지를 편집 가능한 PowerPoint나 Illustrator 작업물로 재구성하는 스킬입니다. 원본 이미지의 글자를 기록해 두고 글자를 지운 뒤 벡터로 식별하며, 식별이 끝나면 텍스트를 다시 살아 있는 문자로 복원합니다. 선택한 방식에 따라 빠른 드래그 방식이나 세부 따라 그리기 방식으로 그리는 과정을 보여 주고, 동작을 담은 MP4 동영상도 만들 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -41267,13 +41326,13 @@
             "general"
           ],
           "use_cases": [
-            "이미지 벡터화",
-            "PPT 편집 자료 제작",
-            "Illustrator 작업물 변환",
+            "이미지 벡터 변환",
+            "PPT 편집 자료 만들기",
+            "Illustrator 벡터 작업",
             "텍스트 복원"
           ]
         },
-        "use_when": "사진이나 그림을 PPT나 Illustrator에서 수정 가능한 벡터 작업물로 바꾸고 글자는 편집 가능하게 남겨야 할 때"
+        "use_when": "이미지를 PPT나 Illustrator에서 수정 가능한 벡터 도형과 글자로 바꿔야 할 때"
       }
     },
     "ysskrishna/ai-agent-skills:skills/creative-thinking/SKILL.md": {
@@ -42571,7 +42630,7 @@
     "brake71/1c-ssl-skills:skills/bsp/SKILL.md": {
       "prompt_version": "v6",
       "reason": "stray letters",
-      "skill_md_hash": "3e8c1ecc0bc8c25b372068f3aaf27809910f8f02"
+      "skill_md_hash": "57586194eb419354218c7efdd82de45e35d88c0e"
     },
     "commandcodeai/agent-skills:skills/aws-serverless-eda/SKILL.md": {
       "prompt_version": "v6",
@@ -42647,6 +42706,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "d5ebf9152cf2c10d2169587b7a950bfb18ff1716"
+    },
+    "kenryu42/cc-safety-net:.agents/skills/verify-project-tighten-only/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "c53f87b3361604de54b2461dad64ec481f90d4bd"
     },
     "lambdatest/agent-skills:cicd-pipeline-skill/SKILL.md": {
       "prompt_version": "v6",
