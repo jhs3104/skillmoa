@@ -2498,17 +2498,17 @@
     "alphagbm/skills:skills/alphagbm-data-ashare-filings/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cb7e2cf93830f248b2ffc6d04b4adb5eff459122",
+      "skill_md_hash": "8a2be8e75f320f5effed1dccef552924069fe9f8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "finance",
-        "code_evidence": "python3 \"<skill-dir>/scripts/run.py\" run alphagbm-data-ashare-filings --lang en",
-        "network_evidence": "python3 \"<skill-dir>/scripts/run.py\" run alphagbm-data-ashare-filings --lang en",
+        "code_evidence": "python3 \"<skill-dir>/scripts/run.py\" run alphagbm-data-ashare-filings --ticker 600519 --category reports --lang en",
+        "network_evidence": "python3 \"<skill-dir>/scripts/run.py\" run alphagbm-data-ashare-filings --ticker 600519 --category reports --lang en",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "finance",
-        "summary_ko": "A주 상장사의 공시와 재무보고서 참고 자료를 조회하는 AlphaGBM 기능을 안내하는 스킬입니다. 다만 외부 데이터 API와 계정 연동이 아직 공개되지 않아 지금은 실제 자료를 받을 수 없고, 공식 홈페이지 안내를 제공합니다. 허용된 범위 안에서 자료를 확인하는 절차를 담고 있습니다.",
+        "summary_ko": "AlphaGBM의 A주 공시 데이터에서 6자리 종목 코드로 기업의 공시 기본 정보와 원본 문서 링크를 찾아줍니다. 전체, 보고서, 가이던스 중 분류를 고르고 페이지를 넘기며 최근 364일 안의 목록을 한 번에 최대 12건씩 확인할 수 있습니다. 재무제표 내용을 추출해 주는 기능은 없으며, 필요한 문서를 직접 열어 보도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2517,10 +2517,11 @@
           ],
           "use_cases": [
             "상장사 공시 조회",
-            "재무보고서 확인"
+            "재무 보고서 링크 찾기",
+            "기업 공시 목록 확인"
           ]
         },
-        "use_when": "상장사의 최신 공시나 재무보고서 내용을 확인해야 하는데 AlphaGBM 자료 접근 가능 여부를 먼저 알고 싶을 때"
+        "use_when": "특정 상장사의 최근 1년 공시 목록과 보고서 링크를 모아 확인해야 할 때"
       }
     },
     "alterlab-ieu/alterlab_gameforge:skills/agents/game-art-director/SKILL.md": {
@@ -3483,36 +3484,6 @@
           ]
         },
         "use_when": "짧게 적은 '대시보드 추가' 같은 기능 요청을 코드 작성 전에 범위와 설계를 정리해야 할 때"
-      }
-    },
-    "arcadeai-labs/smithery-cli:skills/smithery-ai-cli/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "93c191a8adce65f5eb8e44f5e5c32ea07ee03af5",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "smithery auth login",
-        "category": "ai-agents",
-        "code_evidence": "npm install -g @smithery/cli",
-        "network_evidence": "smithery mcp add \"https://github.run.tools\" --id github",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "mcp",
-        "summary_ko": "Smithery CLI로 MCP 서버와 스킬을 검색하고 연결해, 이메일, Slack, GitHub, Jira, Notion 같은 외부 서비스의 도구를 에이전트에서 호출하도록 돕는 가이드입니다. 네임스페이스를 나누어 관리하고, 연결 상태를 확인하며, 제한된 토큰 정책으로 특정 도구만 허용하는 흐름을 함께 다룹니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "MCP 서버 연결",
-            "외부 도구 검색",
-            "서비스 연동 관리",
-            "토큰 권한 제한"
-          ]
-        },
-        "use_when": "여러 외부 서비스의 도구를 에이전트에 연결해 GitHub 이슈를 만들거나 Slack 메시지를 보내야 할 때"
       }
     },
     "arcadia-1/analog-agents:skills/analog-audit/SKILL.md": {
@@ -28209,6 +28180,35 @@
           ]
         },
         "use_when": "GeoNeMo CLI나 Python 클라이언트에서 인증이 실패해 로그인 상태를 다시 설정하고 검증해야 할 때"
+      }
+    },
+    "nvidia/skills:skills/ai4m-ar-sdk-setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f8a3fdb888d51dd913e5ab92fe9e5750d9f8cd9c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Confirm the user's NGC key is set, then download SDK Core from NGC as the documentation describes and",
+        "category": "development",
+        "code_evidence": "Run it with the features folder as the current folder (from Git Bash, write its path with forward",
+        "network_evidence": "Clone with the HTTPS URL (the README's SSH URL needs a GitHub SSH key), at the planned release.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "NVIDIA AR SDK를 처음부터 설치하거나 부분 설치된 환경을 완성하는 과정을 안내합니다. GPU와 드라이버를 확인하고, 사용자가 승인한 계획에 따라 SDK 코어, 필요한 기능과 모델, 샘플 앱을 설치·빌드한 뒤 샘플 미디어로 실행해 동작을 확인하고 결과를 보고합니다. 실행, 코드 작성, 오류 진단은 다른 스킬로 넘깁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "AR SDK 설치",
+            "AR SDK 기능 설치",
+            "샘플 앱 빌드",
+            "설치 검증"
+          ]
+        },
+        "use_when": "NVIDIA AR SDK를 새로 설치하거나 기존 설치에 빠진 기능과 샘플을 채워 넣어야 할 때"
       }
     },
     "nvidia/tilegym:skills/tilegym-cutile-python/SKILL.md": {

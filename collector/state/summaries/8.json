@@ -2392,17 +2392,17 @@
     "alphagbm/skills:skills/alphagbm-data-news/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c0230a71edd4b6dc7317d18ed4f2ac07ffbc6866",
+      "skill_md_hash": "371ee9bfc17babf0d25cafa0d4153d02401022a4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "finance",
         "code_evidence": "python3 \"<skill-dir>/scripts/run.py\" run alphagbm-data-news --lang en",
-        "network_evidence": "Published editorial news only, not the entire upstream news feed or licensed full-text archive.",
+        "network_evidence": "Pagination and opening an article are explicit follow-up tasks; never assume news proves a price move.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "finance",
-        "summary_ko": "AlphaGBM의 금융 뉴스 데이터를 주제나 기업별로 검색해, 공개된 편집 뉴스의 핵심 내용과 보도 날짜, 확인할 수 있는 한계를 정리해 줍니다. 전체 뉴스 피드나 리서치 보고서는 포함되지 않습니다.",
+        "summary_ko": "AlphaGBM 뉴스 데이터로 주제나 기업 이름에 맞는 금융 뉴스를 찾아 제목, 발행일, 요약, 출처를 정리해 줍니다. 리서치 보고서가 아니라 AlphaGBM에 게시된 편집 뉴스를 대상으로 하며, 확인된 사실과 해석을 구분해 보여 줍니다. 필요하면 날짜와 한계를 담은 간결한 HTML 자료로도 정리할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2410,12 +2410,12 @@
             "data"
           ],
           "use_cases": [
-            "금융 뉴스 검색",
-            "기업별 뉴스 모니터링",
-            "시장 이슈 파악"
+            "기업 뉴스 검색",
+            "금융 뉴스 조회",
+            "투자 자료 정리"
           ]
         },
-        "use_when": "특정 기업이나 산업 주제에 대한 최근 금융 기사를 모아 보고 싶을 때"
+        "use_when": "특정 기업이나 금융 주제의 최근 게시 뉴스를 찾아 발행일과 출처를 함께 정리해야 할 때"
       }
     },
     "alucard0x1/pulupulu-motion:SKILL.md": {
@@ -9395,17 +9395,17 @@
     "danepps/legal-research-skills:codex/build-zotero-library/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c239cc0333d5134745a01885fe18fdd8ba99488c",
+      "skill_md_hash": "dc9e4f6a5fc3f91afdadb0985259b2b98a63a700",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "ZOTERO_API_KEY, ZOTERO_LIBRARY_ID, and ZOTERO_LIBRARY_TYPE configured securely in the host environment.",
+        "account_evidence": "Use the connected Zotero MCP tools for semantic library search, metadata reads, and full text when available.",
         "category": "research",
-        "code_evidence": "python3 <skill-dir>/scripts/init_run.py \\",
-        "network_evidence": "Use the connected Zotero MCP tools for semantic library search, metadata reads, and full text when available.",
+        "code_evidence": "python3 \"<skill-dir>/scripts/init_run.py\" --project-dir \"<project-dir>\" --request-file \"REQUEST.txt\" --library \"user:<id>\" --collection-name-file \"COLLECTION-NAME.txt\"",
+        "network_evidence": "python3 \"<skill-dir>/scripts/zotero_api.py\" inventory --library \"user:<id>\" --output \"<run-dir>/library-inventory.json\"",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "Zotero 라이브러리에 연구 자료를 찾아 정리하고, 중복을 확인한 뒤 출처가 검증된 항목만 컬렉션에 추가합니다. 요청하면 전문 PDF도 첨부하며, 추가 후 저장된 내용을 다시 읽어 확인한 결과를 보고합니다.",
+        "summary_ko": "Zotero 라이브러리에 연구 자료를 추가하고 정리하는 스킬입니다. 후보 문헌을 찾아 중복 여부를 확인하고, 서지 정보의 출처를 기록한 뒤 Zotero에 쓰고 저장 결과를 다시 조회해 검증합니다. 요청하면 PDF 전문도 첨부하며, 검증이 통과해야 완료로 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9416,10 +9416,10 @@
             "Zotero 컬렉션 구축",
             "학술 자료 수집",
             "PDF 첨부",
-            "문헌 목록 검증"
+            "문헌 중복 확인"
           ]
         },
-        "use_when": "법률 연구 주제의 판례, 논문, 보고서를 Zotero 컬렉션에 모으고 PDF까지 첨부해야 할 때"
+        "use_when": "법률 연구 주제의 판례, 논문, 보고서를 Zotero 컬렉션에 정리하고 PDF까지 붙여야 할 때"
       }
     },
     "daniellockyer/dstack:skills/ooda-loop/SKILL.md": {
@@ -9593,6 +9593,35 @@
           ]
         },
         "use_when": "보고서나 분석 요청을 요약본이 아니라 원자료와 검증까지 포함한 수준으로 높이고 싶을 때"
+      }
+    },
+    "danteboiz420/immersive-section-skill:skills/immersive-section/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "40deeed495b2d5f8c433046d1886f6d1d8b1297a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "If you prefer to develop with Vite, inline the final build into one file.",
+        "network_evidence": "This file loads three.js and any web fonts from the internet, so tell them it needs a connection.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "레퍼런스 이미지와 막연한 아이디어만으로 스크롤에 따라 장면이 바뀌는 3D 웹 섹션 하나를 만듭니다. 먼저 화면의 핵심 연출을 정하고, 카메라 이동과 빛, 재질을 차례로 다듬습니다. 완성 후에는 여러 스크롤 지점과 기기 크기에서 화면을 확인해 어색한 부분을 고쳐 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "3D 랜딩 섹션",
+            "스크롤 연출 웹",
+            "제품 소개 페이지"
+          ]
+        },
+        "use_when": "레퍼런스 이미지 한 장으로 스크롤에 따라 움직이는 3D 히어로나 제품 소개 화면을 만들고 싶을 때"
       }
     },
     "darkmentorllc/bt-re-mad-skillz:ChatGPTCodex/bt-re-controller-merge-ghidra-files/SKILL.md": {
@@ -13939,30 +13968,30 @@
     "genkovich/sdd:skills/config/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "04e8b5e983e20977519643603f253d8410bc2cc3",
+      "skill_md_hash": "1bc85881bc9ad92eb99e85629c2923db99e9e7e7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "test -f",
+        "category": "development",
+        "code_evidence": "outside `.claude/sdd.local.md` + `.gitignore` was modified (`git status --short`). Fix + re-check",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "프로젝트별 설정 파일 .claude/sdd.local.md를 만들고, 질문에 답하면 인터뷰 깊이, 판단 에이전트의 모델 등급, TDD 게이트 강도, 작업 실행과 커밋 방식, 문서 및 대화 언어를 골라 설정합니다. 파일이 없으면 문서화된 기본값으로 먼저 만들고, 기본값과 다른 항목만 확인해 바뀐 값만 수정합니다. 주석과 알 수 없는 키는 그대로 보존합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "프로젝트의 .claude/sdd.local.md 설정 파일을 만들고, 기본값과 다른 항목을 보여 준 뒤 인터뷰 깊이, 판단 모델 등급, TDD 게이트 엄격도, 문서와 대화 언어를 질문으로 조정합니다. 확인한 값만 고치고 주석과 기존 키는 그대로 보존합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "프로젝트 설정 관리",
+            "프로젝트 설정 파일 관리",
             "파이프라인 설정 조정",
-            "TDD 게이트 설정"
+            "문서 언어 설정"
           ]
         },
-        "use_when": "파이프라인의 인터뷰 깊이나 TDD 게이트 강도를 프로젝트에 맞게 바꾸고 싶을 때"
+        "use_when": "파이프라인의 인터뷰 깊이나 판단 모델을 바꾸거나 문서 언어를 한국어로 맞추고 싶을 때"
       }
     },
     "gensecaihq/wazuh-autopilot:backend/app/skills/action-verification/SKILL.md": {
@@ -14715,6 +14744,36 @@
           ]
         },
         "use_when": "push나 PR 전에 GitHub Actions CI가 로컬에서 통과하는지 미리 확인하고 싶을 때"
+      }
+    },
+    "google/skills:skills/ads/google-ads-ios-app-promotion-developer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1af8df94a7e2b097180bf9f6dcc8a2c07c700128",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run the helper script before deciding: scripts/discover_and_validate.sh",
+        "network_evidence": "Local AASA fetcher",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "mobile",
+        "summary_ko": "Swift와 Objective-C로 된 네이티브 iOS 앱에 유니버설 링크와 커스텀 URL 스킴을 연결하고, AASA 파일 검증과 Simulator 검증까지 진행합니다. 또한 Firebase Analytics SDK 설정, 업데이트, 화면 보기와 구매·전자상거래 전환 이벤트 계측을 함께 다룹니다. 작업 결과는 검증 보고서와 요약으로 정리됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "iOS 딥링크",
+            "유니버설 링크",
+            "AASA 검증",
+            "Firebase 전환 추적",
+            "GA4 이벤트 계측"
+          ]
+        },
+        "use_when": "iOS 앱에서 유니버설 링크가 열리지 않아 AASA 파일과 라우팅을 점검하거나 Firebase 전환 이벤트를 추가해야 할 때"
       }
     },
     "googlecloudplatform/bigquery-data-analytics-plugin:skills/bigquery-analytic-hints/SKILL.md": {
@@ -15747,6 +15806,36 @@
           ]
         },
         "use_when": "웹훅이나 메시지 큐로 보낸 알림이 늦거나 두 번 도착할 수 있어 재시도와 중복 방지를 설계해야 할 때"
+      }
+    },
+    "hminhphi/kicad-pcb-workflow:skills/pcb-current-check/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d81b0488336962349e611b5e893ba886c4812676",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "<kicad python> <skill>/scripts/current_check.py BOARD.kicad_pcb CASES.json [--oz 2] [--json out.json] [name ...]",
+        "network_evidence": "description: Checks whether the power copper of a KiCad board carries its current - DC current flow per net from the .kicad_pcb (zones, tracks, pads, vias on F.Cu/B.Cu), voltage drop, copper loss, cur",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "KiCad 보드에서 전원 구리 패턴이 요구 전류를 감당하는지 계산합니다. 네트별 직류 흐름, 전압 강하, 구리 손실, 폭당 전류 밀도와 과열 지점을 표로 보여 주고, 네트마다 그림으로 위치를 표시합니다. 시나리오 파일로 여러 케이스를 실행하며 두 배치를 비교할 수 있습니다. 결과는 측정이 아니라 계산값입니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "PCB 전류 용량 검사",
+            "전압 강하 계산",
+            "구리 과열 지점 확인",
+            "레이아웃 비교"
+          ]
+        },
+        "use_when": "KiCad 보드의 트레이스나 구리 면이 특정 전류를 견디는지 확인해야 할 때"
       }
     },
     "honeydew-ai/honeydew-ai-coding-agents-plugins:skills/query-debugging/SKILL.md": {
@@ -23510,29 +23599,30 @@
     "metalbear-co/mirrord:skills/skills/mirrord-prev-env/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "86f6cda63be45bb9dcea0cf1b5b4dbb08f4b1732",
+      "skill_md_hash": "62cc9eae569d88ac49e0e420bb9ae613fc2e0998",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Preview environments require the **Enterprise** plan.",
+        "account_evidence": "Preview environments require the mirrord Enterprise plan and an operator installed in the cluster, which the user must have in place.",
         "category": "devops",
         "code_evidence": "mirrord preview start -f mirrord.json -i myrepo/myapp:my-tag -k alice-checkout-fix",
-        "network_evidence": "- uses: metalbear-co/mirrord-preview@main",
+        "network_evidence": "Requires cluster access to a shared Kubernetes cluster and pulls the preview image from a registry; the skill also describes fetching URLs and CLI verification.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "mirrord 프리뷰 환경을 만들고 관리하는 방법을 안내합니다. 수정한 서비스만 공유 클러스터에 격리된 파드로 띄우고, 환경 키가 붙은 HTTP나 큐 요청만 보내 실제 트래픽으로 변경 사항을 확인할 수 있습니다. 개발자는 CLI로 직접 실행하고, PR마다 GitHub Action으로 시작과 종료를 자동화할 수 있습니다.",
+        "summary_ko": "Kubernetes 공유 클러스터에서 수정한 서비스만 격리된 파드로 띄워, 실제 트래픽으로 변경 사항을 운영 서비스에 영향 없이 검증하고 리뷰할 수 있게 해 줍니다. 환경 키와 HTTP 또는 큐 트래픽 필터로 프리뷰 범위를 나누며, CLI로 직접 시작하거나 GitHub Action으로 PR마다 프리뷰를 만들고 닫을 때 정리하는 방식을 설명합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR별 프리뷰 환경",
-            "스테이징 트래픽 검증",
-            "변경 사항 리뷰"
+            "프리뷰 환경 생성",
+            "PR별 배포 검증",
+            "CI 프리뷰 자동화",
+            "트래픽 필터링"
           ]
         },
-        "use_when": "수정한 서비스를 실제 트래픽으로 검증하도록 PR마다 공유 스테이징 클러스터에 임시 환경을 띄워야 할 때"
+        "use_when": "PR마다 실제 트래픽으로 변경 사항을 검증하고 싶은데 스테이징 클러스터에 프리뷰 환경을 만들어야 할 때"
       }
     },
     "mgratzer/forge:skills/forge-create-issue/SKILL.md": {
@@ -27020,6 +27110,36 @@
         "use_when": "기존 NetworkX나 CPU 기반 PageRank 계산이 대용량 그래프에서 느려져 GPU로 옮겨야 할 때"
       }
     },
+    "nvidia/skills:skills/ai4m-afx-sdk-run/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e9c62ed5e67dec72f22b0f37167a21783b0553ae",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "audio",
+        "code_evidence": "Run `build/effects_demo -c \"<absolute-config-path>\"` after the package's build/runtime setup.",
+        "network_evidence": "Linux `-p` accepts names such as `warm`. Check the native sample parser; Broadcast MCP is not used.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "audio",
+        "summary_ko": "NVIDIA Audio Effects(AFX) 샘플 앱으로 WAV 음성 파일의 배경 소음, 방 울림, 화자 분리, 음성 품질, 샘플링 레이트를 개선하는 방법을 안내합니다. 원하는 효과에 맞는 모델과 설정을 고르고, Windows 또는 Linux용 설정 파일을 만들어 처리한 뒤 출력 파일의 형식과 길이를 확인합니다. 원본 녹음은 그대로 두고 새 경로에 결과를 저장하며, 실행 기록도 함께 남깁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "WAV 음성 잡음 제거",
+            "방 울림 제거",
+            "음성 품질 향상",
+            "AFX 샘플 실행 설정"
+          ]
+        },
+        "use_when": "현장에서 녹음한 48kHz WAV 파일의 배경 소음을 줄이고 결과 파일의 형식을 확인해야 할 때"
+      }
+    },
     "nwave-ai/nwave:nWave/skills/nw-ab-merge-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27835,29 +27955,31 @@
     "openartifactsai/open-artifacts:artifact-types/page/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4aed625dade0576950a0b0ed06ac7471cb200b28",
+      "skill_md_hash": "23f42cb9a2de5d9196c9c21748bbc0a09d1ec786",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "Artifact {\"action\": \"call\", \"url\": \"<url>\", \"name\": \"snapshot\", \"args\": {\"width\": 400, \"height\": 900, \"scheme\": \"dark\"}}",
-        "network_evidence": "- **`mcp`** calls tools of the person's connectors, declared tool by tool:",
+        "code_evidence": "Artifact {\"action\": \"publish\", \"type_url\": \"open-artifacts://type/page\", \"title\": \"Team lunch poll\",",
+        "network_evidence": "Artifact {\"action\": \"call\", \"url\": \"<url>\", \"name\": \"capture\", \"args\": {\"source\": \"https://…\"}}",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "misc",
-        "summary_ko": "HTML 문서 하나와 필요한 파일로 구성된 작은 인터랙티브 페이지를 만들어 줍니다. 투표, 체크리스트, 계산기, 미니 게임처럼 사람이 직접 조작하고 의견을 남기는 도구를 만들 때 쓰며, 필요한 기능은 선언해 두고 페이지에서 가져다 씁니다. 완성되면 열린 화면에서 바로 쓸 수 있고 댓글도 달 수 있습니다.",
+        "summary_ko": "HTML 문서 하나와 함께 쓰는 파일로 만든 작은 인터랙티브 페이지를 이 컴퓨터에서 실시간으로 열어 줍니다. 투표, 체크리스트, 계산기, 간단한 게임, 설명 페이지처럼 상태를 기억하는 도구를 만들 수 있고, 필요하면 공유 데이터베이스와 파일 저장 기능을 선언해 쓸 수 있습니다. 기존 웹 페이지의 주소를 주면 그 구조와 자원을 그대로 옮겨 번역하거나 복사본을 만드는 데도 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
             "인터랙티브 페이지 제작",
-            "투표와 체크리스트",
-            "간단한 도구 만들기"
+            "간단한 도구 만들기",
+            "웹 페이지 복사와 번역",
+            "투표와 체크리스트"
           ]
         },
-        "use_when": "팀 점심 메뉴 투표나 신청 명단처럼 사람들이 누르고 입력한 내용을 기억해야 하는 작은 페이지가 필요할 때"
+        "use_when": "팀 점심 메뉴를 투표하거나 참석 여부를 체크하는 간단한 페이지를 만들어 사람들이 직접 쓰게 하고 싶을 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/apollo-outreach/SKILL.md": {
@@ -38260,6 +38382,35 @@
         "use_when": "운영 서버에 배포하기 직전에 빌드, 환경 설정, 의존성 상태를 한 번에 확인해야 할 때"
       }
     },
+    "undertone0809/rudder:.agents/skills/maintainer/agent-work-reviewer-maintainer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8f3551f1dfadaf4ae13ea8fa4c2520b23e845a5c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Judge whether the work solved the right problem, produced a coherent Rudder",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "code-quality",
+        "summary_ko": "Rudder 저장소의 변경안이나 제안서를 의도, 정확성, 제품 품질, 근거 측면에서 독립적으로 검토해 수락, 근거 보완 필요, 거절 중 하나로 판정합니다. 판정과 함께 근거와 영향을 밝힌 실행 가능한 지적 사항과 수렴 방향을 제시하며, 수정 작업이나 최종 블랙박스 검증은 맡지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "코드 리뷰",
+            "변경안 검토",
+            "제품 품질 점검"
+          ]
+        },
+        "use_when": "Rudder에 올라온 변경안이나 구현 조각이 요청 의도에 맞는지 머지 전에 독립적으로 검토해야 할 때"
+      }
+    },
     "unitoneai/securityskills:roles/soc-analyst/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39491,30 +39642,29 @@
     "w8123/enterpriseagentframework:reachai-control-service/src/main/resources/ai-assist/skills/workflow-ai-coding/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "397fe9fc47af9250b2fe3d67435fdde5d97305c8",
+      "skill_md_hash": "b32df1ea03196bb7207c9fcd0109eaf173b86d2b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Obtain the project-level key from ReachAI **项目详情 → AI Coding 接入秘钥**.",
+        "account_evidence": "Obtain the project-level key from ReachAI **项目详情 → AI Coding 接入秘钥**. Send it on every request as header `X-ReachAI-AiCoding-Key`",
         "category": "ai-agents",
-        "code_evidence": "4. Use `curl.exe`, not the PowerShell `curl` alias:",
-        "network_evidence": "curl.exe -X POST $url -H \"X-ReachAI-AiCoding-Key: $AI_CODING_KEY\" -H \"Content-Type: application/json; charset=utf-8\" --data-binary \"@request.json\"",
+        "code_evidence": "curl.exe -X POST $url -H \"X-ReachAI-AiCoding-Key: $AI_CODING_KEY\" -H \"Content-Type: application/json; charset=utf-8\" --data-binary \"@request.json\"",
+        "network_evidence": "Workflow AI Coding endpoints use **aiCodingKey only** (no platform Bearer).",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "ReachAI 워크플로의 초안을 REST API로 읽고 수정하는 스킬입니다. 노드와 간선을 추가하거나 바꾸고, 그래프 정의를 검증한 뒤 테스트 실행과 실행 기록 확인을 거쳐 검증이 통과하면 버전으로 발행하는 과정을 안내합니다. 실제 저장과 발행 전에는 항상 미리보기로 변경 내용을 확인하도록 되어 있습니다.",
+        "summary_ko": "ReachAI 워크플로 초안의 노드와 연결을 REST API로 수정하고 검증, 디버그 실행, 실행 로그 확인, 배포까지 이어서 진행하도록 돕는 스킬입니다. 변경은 작업 사본에 먼저 반영되며, 저장 전 미리보기와 버전 충돌 확인을 거쳐 게시합니다. ReachAI 프로젝트의 AI 코딩 연동 키가 필요한 환경에서 쓰는 내부 워크플로 편집용입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "워크플로 그래프 편집",
-            "워크플로 검증과 발행",
-            "워크플로 실행 기록 점검"
+            "워크플로 검증과 배포",
+            "실행 로그 디버깅"
           ]
         },
-        "use_when": "ReachAI 워크플로 그래프를 에이전트로 고치고 검증한 뒤 배포 버전으로 발행해야 할 때"
+        "use_when": "ReachAI 워크플로의 노드나 연결을 바꾸고 검증한 뒤 새 버전으로 배포해야 할 때"
       }
     },
     "wandb/skills:skills/wandb-eval-tables/SKILL.md": {
@@ -41865,7 +42015,7 @@
     "zhayujie/cowagent:skills/knowledge-wiki/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9fdf5f5b2495e1970f1771b88c93714400e9a649",
+      "skill_md_hash": "8c170c9aaf8cbbd749d4234178bb76115320cd9d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -41875,19 +42025,19 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "notes-calendar",
-        "summary_ko": "사용자가 공유한 글이나 문서를 읽고 핵심 내용을 구조화된 지식 페이지로 정리해, 주제별 색인과 관련 페이지 간 링크로 누적 관리해 줍니다. 대화 중 나온 유용한 통찰도 같은 방식으로 페이지에 남기며, 쌓인 지식을 질문하면 해당 페이지를 찾아 출처 링크와 함께 답합니다.",
+        "summary_ko": "CowAgent의 개인 지식 베이스에 대화나 공유받은 글, 문서의 핵심 내용을 주제별 페이지로 정리해 저장합니다. 기존 페이지와 서로 연결하고 목차와 변경 기록을 함께 갱신해서, 쌓인 지식을 나중에 질문으로 찾아볼 수 있게 합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "지식 위키 정리",
-            "문서 요약 저장",
-            "개인 지식 관리"
+            "개인 지식 관리",
+            "문서 정리",
+            "지식 베이스 구축"
           ]
         },
-        "use_when": "읽은 글과 문서의 핵심을 나중에 다시 찾을 수 있도록 개인 지식 위키로 정리하고 싶을 때"
+        "use_when": "읽은 글이나 문서를 나중에도 찾을 수 있도록 주제별 지식 페이지로 정리하고 싶을 때"
       }
     },
     "zhu1090093659/deepseek-pp:core/skill/spec-driven-develop-official/spec-driven-develop/SKILL.md": {
