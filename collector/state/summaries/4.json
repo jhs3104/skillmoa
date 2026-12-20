@@ -5627,17 +5627,17 @@
     "blotato/contentskills:skills/make-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3cfd8d7d664ddccceafc46d61cd6b876ce35d54e",
+      "skill_md_hash": "51f5d9c41dbf35b8635ca3d4a86c1fb33173b586",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Nothing runs on the user's machine. You call tools on the service; the user reviews and approves in the web app; workers render.",
+        "account_evidence": null,
         "category": "design",
         "code_evidence": "`ffmpeg -i ref.mp4 -vf \"fps=2,scale=270:-1,tile=6x4\" ref-sheet-%02d.jpg`, and add",
-        "network_evidence": "The skill `reference` is the reference (every storyboard field): `contentskills_get_skill` `{\"id\": \"reference\"}`. The",
-        "requires_external_account": true,
+        "network_evidence": "`\"reel\"`: the service downloads it, without any login): it writes `style-reference/` in the project with a contact",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "ContentSkills 호스팅 서비스에서 세로형 숏폼 영상을 기획하고 만듭니다. 주제나 대본을 주면 장면별 스토리보드를 짜서 그래픽과 자막을 미리 보여 주고, 말하는 사람이 찍은 클립이 있으면 실수와 무음 구간을 덜어 낸 뒤 그 위에 그래픽을 얹습니다. 검토 메모가 달리면 해당 구간만 다시 만들어 반영합니다.",
+        "summary_ko": "ContentSkills 서비스에서 세로형 짧은 영상을 기획하고 만드는 스킬입니다. 말하는 사람의 녹화본이 있으면 실수와 긴 침묵을 줄인 편집본을 먼저 보여 주고, 그 위에 자막, 그래픽, 효과를 얹습니다. 주제나 대본만 있으면 장면별 화면과 내레이션을 구성합니다. 스토리보드를 확인해 승인한 뒤 영상을 완성하고, 검토 메모가 달리면 해당 장면만 고쳐 다시 만듭니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -5646,12 +5646,12 @@
           ],
           "use_cases": [
             "숏폼 영상 제작",
-            "토킹헤드 편집",
-            "영상 자막과 그래픽",
-            "영상 검토 반영"
+            "토킹헤드 영상 편집",
+            "자막과 그래픽 추가",
+            "영상 장면 재작업"
           ]
         },
-        "use_when": "세로형 숏폼 영상의 스토리보드를 짜거나, 말하는 사람의 녹화 클립에 자막과 그래픽을 넣어 편집해야 할 때"
+        "use_when": "대본이나 녹화 영상으로 세로형 숏폼을 만들고, 검토 메모에 따라 특정 장면만 고쳐야 할 때"
       }
     },
     "bluebagai/skills:skills/algorithmic-art/SKILL.md": {
@@ -25268,6 +25268,35 @@
         "use_when": "설문이나 행정 자료를 여러 개 합치고 결측과 중복을 정리해 회귀분석용 데이터로 만들어야 할 때"
       }
     },
+    "melih-unsal/nightskill:outputs/abiword/skills/abiword-toggle-italic/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2f177aee80c07dbc3c47b2fec7e1cba749cfd294",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": null,
+        "network_evidence": "Call `abiword_toggle_italic` on the `nightskill-abiword` MCP server",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "office",
+        "summary_ko": "AbiWord 프로그램에서 기울임꼴 서식 버튼을 한 번 눌러 전환하고, 문서가 수정되었음을 나타내는 표시가 붙은 창 제목을 돌려줍니다. 서식을 바꾼 뒤 문서 상태를 빠르게 확인할 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "writer",
+            "general"
+          ],
+          "use_cases": [
+            "문서 서식 편집",
+            "기울임꼴 적용",
+            "문서 수정 상태 확인"
+          ]
+        },
+        "use_when": "AbiWord 문서의 글자에 기울임꼴을 적용하거나 해제한 뒤 수정 상태를 바로 확인해야 할 때"
+      }
+    },
     "melonjs/melonjs:packages/melonjs/skills/melonjs-deployment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30594,17 +30623,17 @@
     "orchestratorinc/agent-orchestrator:.agents/skills/bug-triage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c3ba9774d560c3310cd40e31ef1769d92dd7d6ad",
+      "skill_md_hash": "4211c1dd7890a7b8471a45b51e619449891f6528",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": "gh issue list --repo \"$ao_triage_repo\" --state all --search '<symptom or error>' --limit 100",
-        "network_evidence": "curl -fsS \"$api/readiness\" | jq --arg h \"$h\" '.agents[] | select(.id == $h)'",
+        "network_evidence": "gh issue list --repo \"$ao_triage_repo\" --state all --search '<symptom or error>' --limit 100",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "AO 프로젝트의 버그 신고를 정리하는 스킬입니다. 사용자가 관찰한 내용을 증상 중심 제목과 짧은 본문으로 다듬고, 같은 증상의 기존 이슈와 PR이 있는지 찾아봅니다. 하네스 설치, 로그인, 모델 문제처럼 필요한 진단 정보는 사람이 쓴 신고와 구분해 별도 증거로 정리합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "사람이 보고한 버그 내용을 정리해 제목과 짧은 본문이 담긴 이슈 초안을 만듭니다. 같은 증상의 기존 이슈나 PR이 있는지 찾고, 설치·로그인·모델 문제라면 하네스 진단 정보를 읽어 별도의 증거 항목으로 정리합니다. 보고자의 말과 에이전트가 수집한 근거를 나눠 보여 주며, 이슈 등록이나 수정 작업은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30614,11 +30643,10 @@
           "use_cases": [
             "버그 리포트 정리",
             "중복 이슈 검색",
-            "진단 증거 정리",
-            "하네스 설치·인증 점검"
+            "하네스 설치·인증 진단"
           ]
         },
-        "use_when": "AO에서 생긴 문제를 신고하려는데 재현 방법이 불확실하고, 이미 올라온 이슈가 있는지 확인하고 싶을 때"
+        "use_when": "AO에서 에이전트 로그인이 실패하거나 모델 목록이 사라져 버그 보고를 정리하고 중복 여부를 확인해야 할 때"
       }
     },
     "oribarilan/97:skills/before-you-refactor/SKILL.md": {
@@ -32632,17 +32660,17 @@
     "qybaihe/bla:.agents/skills/blind-llm-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2b44f9a383a9c2984a290db16920d75aaacc88fe",
+      "skill_md_hash": "1f084dac34f5dc62e74f2fd09091bbdff236c50d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Run the project's tests / a smoke run against the promoted build.",
-        "network_evidence": "Call `bla_harden` `{ \"directory\": \".\", \"require_agent_weave\": true, \"weave_decoys\": true, \"self_seal\": true, \"sidecar_entangle\": true }`",
+        "code_evidence": "npx bla-agents@latest harden . --apply",
+        "network_evidence": "npx -y bla-agents@latest setup",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "AI 역공학 에이전트에 맞서 내 빌드 산출물을 보호하는 스킬입니다. 에이전트가 소스의 인증·권한 로직을 정리하고 가짜 비즈니스 로직을 엮은 뒤, 자동 탐지와 검증 도구로 난독화된 결과물을 만들고 검사합니다. 사용자가 직접 이 빌드를 배포할 수 있게 적용과 원복 절차를 함께 안내합니다. 제3자 소프트웨어를 깨거나 역분석하는 일은 거부합니다.",
+        "summary_ko": "AI 역공학 에이전트가 빌드 결과물과 소스 로직을 분석하지 못하도록 보호하는 작업 절차입니다. 소스에서 인증·라이선스 게이트를 점검해 고치고, 보호 코드를 섞은 뒤 빌드 산출물에 방어 장치를 적용하고, 테스트로 동작이 그대로인지 확인하는 순서로 진행합니다. 직접 만든 소프트웨어를 보호하는 용도이며, 타사 소프트웨어의 크랙이나 역공학은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -32650,12 +32678,12 @@
           ],
           "use_cases": [
             "소프트웨어 난독화",
-            "빌드 산출물 보호",
-            "보안 점검",
-            "인증 로직 강화"
+            "라이선스 로직 보호",
+            "AI 역공학 방어",
+            "빌드 산출물 보호"
           ]
         },
-        "use_when": "내가 만든 앱 빌드가 AI 역공학 도구에 쉽게 읽히지 않도록 배포 전에 보호해야 할 때"
+        "use_when": "AI 에이전트가 내 빌드 결과물의 라이선스·인증 로직을 역분석하지 못하도록 프로젝트를 한 번에 보호해야 할 때"
       }
     },
     "qybaihe/codex-ppt:SKILL.md": {
@@ -33188,6 +33216,35 @@
           ]
         },
         "use_when": "긴 강의 영상에서 쇼츠로 쓸 구간을 잘라 제목과 구독 문구를 붙여야 할 때"
+      }
+    },
+    "reply-team/jason-ai:skills/business/linkedin-guardrails/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e01b0d2ec38bdfbf7848e3f80d9f56aeb2703c1a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "sender.health, social_invitation.send 등 LinkedIn 계정을 연결해 조회하고 발송하는 작업이 있으므로 연결된 계정이 필요합니다.",
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "sender.health로 계정 상태를 조회하고 channel.describe로 채널 규칙을 확인하라는 지시가 있습니다.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "LinkedIn 같은 소셜 계정을 자동화로 운영할 때 계정 제한을 피하도록 초대 속도, 메시지 가능 기간, 크레딧과 일일 한도를 점검하고 경고가 뜨면 계정을 먼저 멈추는 절차를 안내합니다. 계정 상태와 채널 규칙을 확인한 뒤 한도를 보수적으로 설정하고, 초대 수락 추이를 살피는 순서로 진행합니다. 구체적인 한도 숫자와 제한 후 복구 절차는 전문가 검증 전이라 비어 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "product"
+          ],
+          "use_cases": [
+            "LinkedIn 아웃리치 관리",
+            "계정 제한 예방",
+            "초대 발송 속도 조절"
+          ]
+        },
+        "use_when": "LinkedIn으로 영업 메시지나 연결 요청을 대량으로 보내기 전, 또는 계정에 경고가 떴을 때"
       }
     },
     "repowise-dev/repowise:plugins/claude-code/skills/settings/SKILL.md": {
@@ -35713,17 +35770,17 @@
     "seo-skills/seo-audit-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1bd9476587c533cd724779a0ed77c35c11bf2798",
+      "skill_md_hash": "5aafb44ff7eade462fadffb4f59a709aaf66c55c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "seomator audit https://example.com --format llm",
-        "network_evidence": "1. **Fetch**: Downloads the page HTML and measures response time",
+        "code_evidence": "Bash(seomator:*)",
+        "network_evidence": "seomator audit https://example.com --format llm",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "seo",
-        "summary_ko": "사이트 주소를 넣으면 검색 노출, 기술 SEO, 콘텐츠, 보안, 접근성 등 20개 분야의 398개 규칙으로 점검해 문제마다 심각도, 영향받는 URL, 수정 방법을 정리합니다. 점수와 등급으로 사이트 전체 상태를 보여 주며, 두 번의 점검 결과를 비교해 배포 전후에 어떤 규칙의 상태가 달라졌는지 확인할 수 있습니다.",
+        "summary_ko": "웹사이트 주소를 넣으면 한 페이지 또는 여러 페이지를 점검해 검색 노출, 기술 SEO, 보안, 접근성, 구조화 데이터 등 여러 분야의 문제를 찾아 줍니다. 결과는 점수와 등급, 영향을 받는 URL, 항목별 수정 방법으로 정리되어 나오며, 배포 전후의 두 점검 결과를 비교해 무엇이 바뀌었는지도 보여 줍니다. 점검 도구는 사용자가 직접 설치해 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35732,11 +35789,12 @@
           ],
           "use_cases": [
             "SEO 점검",
-            "사이트 상태 진단",
-            "배포 전후 비교"
+            "기술 SEO 진단",
+            "배포 전후 비교",
+            "깨진 링크 확인"
           ]
         },
-        "use_when": "배포 전후로 사이트의 검색 노출 문제를 점검하고 무엇이 달라졌는지 확인해야 할 때"
+        "use_when": "검색 유입이 떨어진 사이트의 원인을 찾거나 배포 전후로 사이트 상태가 나빠졌는지 확인해야 할 때"
       }
     },
     "sepehr071/iran-mcp:plugins/amar/skills/amar/SKILL.md": {
@@ -42627,6 +42685,35 @@
           ]
         },
         "use_when": "로그인 후 목록 페이지에서 같은 이름의 레코드 생성이 거부되는지 반복 검증해야 할 때"
+      }
+    },
+    "xvirobotics/metabot:src/skills/metaskill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "465f19b9ff6e4624f7bf94eb2f46473f23496095",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Examples: \"a deploy skill\", \"slash command to run tests\", \"create a skill for linting\"",
+        "network_evidence": "allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch, AskUserQuestion",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "MetaBot의 metaskill은 프로젝트에 맞는 에이전트 팀, 단일 에이전트, 또는 커스텀 스킬을 하나의 명령으로 만들어 줍니다. 요청을 팀·에이전트·스킬 중 하나로 판단한 뒤, 그에 맞는 흐름 문서를 읽고 그 절차대로 구성 파일을 생성합니다. Codex나 Kimi Code에서 쓸 스킬을 만들 때 적합합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "에이전트 팀 구성",
+            "커스텀 스킬 생성",
+            "에이전트 생성"
+          ]
+        },
+        "use_when": "새 프로젝트에 맞는 에이전트 팀이나 Codex용 커스텀 스킬을 한 번에 만들어야 할 때"
       }
     },
     "xwtro0tk1t-cloud/harness:bundled-skills/harness-audit/SKILL.md": {

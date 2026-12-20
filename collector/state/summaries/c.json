@@ -181,17 +181,17 @@
     "441777523/gemini-local-master-hub:skills/setup-gemini-hub/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "736ef283c1f982e8e1bf9b56423ca7d11db95e7f",
+      "skill_md_hash": "11eef96eda1d2c86244c4067331b1effd4923cd6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Tunnel (pick one for remote HTTP MCP): [Tailscale](https://tailscale.com/) (`--tailscale` for free permanent `*.ts.net` HTTPS, zero domain required)",
         "category": "ai-agents",
         "code_evidence": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\setup.ps1 -AllowedRoots @(\"D:\\projects\")",
-        "network_evidence": "node .\\scripts\\verify.mjs",
-        "requires_external_account": false,
+        "network_evidence": "Tailscale Funnel / Cloudflare Tunnel / ngrok for remote HTTP MCP",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Gemini 웹·데스크톱에서 로컬 PC를 제어하도록 Gemini Local Master Hub를 설치하고 설정하는 절차를 안내합니다. 터널과 인증 방식을 고르고, 사용할 로컬 AI 에이전트를 사용자가 직접 선택하게 한 뒤, 헬스 체크와 도구 목록 확인으로 연결을 검증합니다. 마지막으로 Gemini에 커스텀 앱을 등록하고 도구 권한을 항상 허용으로 설정하는 방법을 알려 줍니다.",
+        "subcategory": "mcp",
+        "summary_ko": "Gemini Local Master Hub를 설치하고 설정해, Gemini 웹·데스크톱에서 내 PC의 파일, 터미널, 데스크톱 창을 조작하고 로컬 AI CLI 에이전트에 작업을 맡길 수 있게 합니다. 실행할 로컬 에이전트를 사용자가 직접 고르고, 원격 접속 방식과 인증 모드를 정한 뒤 도구 목록과 창 탐지, 에이전트 목록을 확인하며 끝까지 검증합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -199,13 +199,13 @@
             "general"
           ],
           "use_cases": [
-            "로컬 허브 설치",
-            "Gemini 커스텀 앱 연결",
-            "로컬 AI 에이전트 설정",
-            "터널과 인증 구성"
+            "MCP 허브 설치",
+            "Gemini 원격 PC 제어",
+            "로컬 에이전트 연동",
+            "원격 접속 설정"
           ]
         },
-        "use_when": "Gemini에서 내 PC의 파일과 프로그램을 제어할 수 있도록 로컬 허브를 처음 설치하거나 업데이트 후 연결을 다시 확인해야 할 때"
+        "use_when": "Gemini에서 내 PC를 원격으로 조작하도록 로컬 허브를 처음 설치하거나 설정을 바꾸고 싶을 때"
       }
     },
     "54yyyu/zotero-mcp:src/zotero_mcp/skills/zotero-cli/SKILL.md": {
@@ -14712,31 +14712,29 @@
     "gal-a/qikly:.claude/skills/qikly/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "32b261ddaece4b88903669d226c2369fecdf7fed",
+      "skill_md_hash": "df950bf99bd2cfd5b72c4b133ccb3c77ea3d86c9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A run needs one provider key, `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`.",
+        "account_evidence": null,
         "category": "testing",
-        "code_evidence": "qikly --score PATH --with-tests PATH",
-        "network_evidence": "Install: pip install qikly",
-        "requires_external_account": true,
+        "code_evidence": "Set `QIKLY_NO_DRAFT=1` when scaffolding unless the user authorizes model",
+        "network_evidence": "drafting. For separate provider calls, confirm authorization for the provider,",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "qikly는 구현 코드를 쓰는 에이전트에게 수용 기준을 숨긴 채 명세로부터 Python 모듈의 pytest 테스트를 만들도록 돕습니다. 이미 있는 테스트 모음이 실제 결함을 놓치는지 코드에 결함을 심어 점검하고, 명세에서 판단이 필요한 부분을 사용자에게 질문하는 순서로 진행합니다. 명세 없이 코드만 있으면 코드를 실행해 값을 얻는 대신 먼저 명세를 정하도록 안내합니다.",
+        "summary_ko": "qikly는 명세에서 인수 기준을 떼어 낸 상태로 코드를 작성하는 에이전트에게 넘기고, 명세 전체를 바탕으로 파이썬 모듈용 pytest 테스트를 작성합니다. 코드가 명세와 어긋나면 실패하는 테스트가 나오는지 확인할 수 있습니다. 이미 통과하는 기존 테스트 스위트는 코드에 결함을 심어 얼마나 잡아내는지 점수로 평가할 수 있고, 명세가 테스트 가능한지 점검하는 데도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
-            "테스트 작성",
-            "테스트 품질 점검",
-            "명세 기반 테스트",
-            "변이 테스트"
+            "스펙 기반 테스트 작성",
+            "기존 테스트 스위트 채점",
+            "명세 테스트 가능성 점검"
           ]
         },
-        "use_when": "이미 있는 Python 테스트 모음이 실제로 결함을 잡는지 확인하거나 명세에서 테스트를 새로 만들어야 할 때"
+        "use_when": "통과하는 테스트 스위트가 실제로 결함을 잡는지 의심스러워 명세 기반으로 다시 검증하고 싶을 때"
       }
     },
     "galleonlabs/hypergrok-trading-desk:skills/desk-operating-model/SKILL.md": {
@@ -23581,17 +23579,17 @@
     "marker-inc-korea/autorag:skills/autorag-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7326a6c62d025303091720a8e463648a64e5da03",
+      "skill_md_hash": "0e793911b60ca1a7136449ae654137f36cd6664e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Jev is required: AutoRAG cannot answer without it.",
+        "account_evidence": "Both need a credential for the chosen backend: a Dazzi Models `/login` (check with",
         "category": "ai-agents",
         "code_evidence": "command -v autorag >/dev/null || bun install -g @autorag/librarian",
         "network_evidence": "command -v autorag >/dev/null || bun install -g @autorag/librarian",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AutoRAG 문서 검색기를 설치하고 검색할 폴더, 모델, 데이터소스를 설정해 로컬 문서를 질의응답 가능한 색인으로 만드는 과정을 안내합니다. 설정 후 상태 점검, 색인 갱신, 테스트 검색까지 확인하며, 사용자가 승인한 폴더만 색인하고 자격 증명 값은 저장하거나 출력하지 않습니다. 외부 에이전트에 MCP 서버를 연결하는 방법도 함께 다룹니다.",
+        "summary_ko": "AutoRAG 한 가지 검색 모델을 설정해 내 문서 폴더를 색인하고, 질문에 근거 자료를 찾아 답변하도록 준비합니다. 설정 파일 작성, 검색 폴더 승인, 색인 빌드, 상태와 연결 점검까지 단계별로 진행하며 자격 증명 값은 출력하지 않고 환경 변수 이름만 저장합니다. 외부 에이전트가 MCP로 AutoRAG를 쓰도록 등록하는 작업도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23599,13 +23597,13 @@
             "general"
           ],
           "use_cases": [
-            "AutoRAG 설치",
-            "문서 검색 색인 구성",
-            "MCP 서버 연결",
-            "데이터소스 추가"
+            "AutoRAG 설정",
+            "문서 색인 구축",
+            "MCP 서버 등록",
+            "검색 상태 점검"
           ]
         },
-        "use_when": "로컬 문서와 메모를 검색 가능한 색인으로 만들고 싶은데 AutoRAG 설치, 모델 설정, 폴더 추가가 필요할 때"
+        "use_when": "AutoRAG 설치 후 문서 폴더를 처음 색인하거나, 색인이 오래되었거나 health 점검이 실패해 설정을 고쳐야 할 때"
       }
     },
     "mart337i/odoo-skills:skills/grill-with-docs/SKILL.md": {
@@ -31593,17 +31591,17 @@
     "qwenlm/qwen-code:.qwen/skills/docs-audit-and-refresh/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "83718ac66d8149667e578bd1b509f2156b5fcc80",
+      "skill_md_hash": "0f878d06ed915640c2cb169f6faf8fc32cb0ca96",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "Before finishing:",
+        "category": "development",
+        "code_evidence": "Validate the refresh",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "misc",
-        "summary_ko": "Qwen Code 저장소의 docs 폴더를 현재 코드와 설정, 테스트에 맞춰 점검합니다. 빠진 문서, 실제와 어긋난 설명, 오래된 이름이나 기본값을 찾아 우선순위대로 해당 페이지를 고쳐 줍니다. 수정 범위는 docs 안으로 제한되며, 결과로 어떤 영역을 점검했고 어떤 페이지를 바꿨는지 요약해 줍니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Qwen Code 저장소의 실제 코드, 테스트, 설정을 기준으로 docs 폴더의 문서를 점검합니다. 빠진 설명, 현재 구현과 어긋난 내용, 옛 이름이나 기본값이 남은 페이지를 찾아 영향이 큰 순서로 고치고, 필요한 경우 새 페이지와 목차 파일도 함께 맞춥니다. 작업 결과로 점검한 범위와 수정한 페이지 목록을 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31612,11 +31610,10 @@
           "use_cases": [
             "문서 점검",
             "문서 갱신",
-            "설정 문서 동기화",
-            "문서 누락 찾기"
+            "설정 문서 정합성 확인"
           ]
         },
-        "use_when": "Qwen Code 문서가 최신 기능이나 설정과 맞지 않는 것 같아 docs 전체를 점검하고 고쳐야 할 때"
+        "use_when": "Qwen Code 문서가 코드와 달라져 설치나 설정 안내가 틀렸을 때 문서 전체를 점검하고 고쳐야 할 때"
       }
     },
     "qzhang2111/research-pilot:skills/project-understanding-update/SKILL.md": {
@@ -37856,17 +37853,17 @@
     "tradermonty/claude-trading-skills:skills/canslim-screener/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "caf19bca08949274a4c7d1c91bfc9d86ea0f794d",
+      "skill_md_hash": "61b15f3200482317485a55739a5fa41d390da756",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Set via environment variable: `export FMP_API_KEY=your_key_here`",
         "category": "research",
         "code_evidence": "python3 skills/canslim-screener/scripts/screen_canslim.py",
-        "network_evidence": "python3 skills/canslim-screener/scripts/screen_canslim.py --api-key $FMP_API_KEY",
+        "network_evidence": "python3 skills/canslim-screener/scripts/screen_canslim.py",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "market-research",
-        "summary_ko": "윌리엄 오닐의 CANSLIM 성장주 방법론에 따라 미국 주식을 걸러 냅니다. 실적 성장, 신고가 근접, 수급, 상대강도, 기관 보유, 시장 방향의 일곱 요소를 점수화해 종합 점수 순으로 정렬한 Markdown과 JSON 보고서를 만들며, 상위 종목마다 요소별 점수와 시장 약세 경고를 함께 보여 줍니다.",
+        "summary_ko": "윌리엄 오닐의 CANSLIM 방법론으로 미국 주식을 걸러 냅니다. 분기 실적과 연간 성장, 신고가 근접, 거래량 흐름, 상대강도, 기관 보유, 시장 방향을 점수화해 종합 점수순으로 정렬한 Markdown과 JSON 보고서를 만듭니다. 시장이 약세로 판정되면 M 점수로 경고합니다. 평가가 빠진 항목은 보고서에 따로 표시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37876,11 +37873,10 @@
           "use_cases": [
             "성장주 스크리닝",
             "CANSLIM 분석",
-            "상대강도 평가",
-            "미국 주식 후보 선별"
+            "상대강도 평가"
           ]
         },
-        "use_when": "미국 성장주 중에서 실적과 주가 상승세가 함께 강한 후보를 체계적으로 골라야 할 때"
+        "use_when": "성장주 후보를 실적과 주가 모멘텀 기준으로 순위를 매겨 보고 싶을 때"
       }
     },
     "trailofbits/skills-curated:plugins/ffuf-web-fuzzing/skills/ffuf-web-fuzzing/SKILL.md": {
@@ -40792,6 +40788,65 @@
           ]
         },
         "use_when": "AstrBot 플러그인에 새 이벤트 핸들러나 에이전트 도구를 구현하거나 메시지 라우팅 오류를 고쳐야 할 때"
+      }
+    },
+    "xvirobotics/metabot:packages/skills/metabot/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b5178eb6d5d8cf8f77ff12af7a4ca8081ee91f72",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "metabot memory search \"query\"",
+        "network_evidence": "Personal Core defaults to `http://127.0.0.1:9200`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "MetaBot의 통합 CLI인 metabot으로 개인 메모리 검색과 편집, 스킬 찾기와 설치, 에이전트 조회와 메시지 전달, T5T 상태 기록, 일정 예약 같은 작업을 한 명령 체계에서 처리하도록 안내합니다. 명령별 자세한 사용법은 주제별 참고 문서로 나뉘어 있어, 필요한 영역의 문서를 골라 따라가면 됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "에이전트 메시지 전달",
+            "메모리 검색",
+            "스킬 관리",
+            "T5T 상태 기록"
+          ]
+        },
+        "use_when": "여러 에이전트에 걸친 메모리 검색, 메시지 전달, 스킬 설치를 MetaBot CLI 하나로 처리해야 할 때"
+      }
+    },
+    "xvirobotics/metabot:src/skills/metaschedule/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7e873f28c99ac4c394684b777a393ffdec23102d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "metabot schedule add <bot> <chatId> <delaySec> <prompt>     # Schedule a one-time future task",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "automation",
+        "summary_ko": "MetaBot 서버에서 돌아가는 예약 작업 기능으로, 정해진 시각이나 일정 간격마다 봇에게 지정한 작업을 자동으로 실행하게 합니다. 에이전트 세션이 끝나도 예약이 유지되며, 예약 목록을 보고 내용이나 시간을 바꾸거나 일시 중지, 재개, 취소할 수 있습니다. 한 번만 실행하는 지연 작업과 cron 식으로 반복하는 작업을 모두 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "예약 작업",
+            "반복 작업 자동화",
+            "정기 보고",
+            "리마인더"
+          ]
+        },
+        "use_when": "세션이 끝나도 유지되어야 하는 정기 보고나 리마인더를 봇에게 예약해야 할 때"
       }
     },
     "xvirobotics/metaskill:skill/SKILL.md": {
