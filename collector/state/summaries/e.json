@@ -5650,17 +5650,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8a256343df85145d52068faeb7a36d0713d8edf2",
+      "skill_md_hash": "ec50a41ca3445b1bfb4a32d4541e27a3faa4d289",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "uv tool install --upgrade openbrowser-ai",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
+        "code_evidence": "python3 - <<'PY'",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저, MCP 서버 설정을 처음부터 갖추고 실제 브라우저가 페이지를 여는지 확인하는 절차를 안내합니다. 기존 설치 상태를 점검해 설정 파일을 고치고, 플러그인 스킬을 설치한 뒤 프로필 위치와 검증 결과를 정리해 보고합니다. 검증은 임시 프로필로 진행해 사용자가 쓰는 데몬이나 프로필에는 영향을 주지 않습니다.",
+        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저를 설치하거나 복구하고, MCP 서버와 브라우저 프로필을 설정한 뒤 실제 브라우저 세션이 동작하는지 확인하는 초기 설정 절차를 안내합니다. 설정 상태를 점검하고 설치 결과를 요약 보고서로 정리해 줍니다. 제공자 API 키는 선택 사항인 에이전트 실행에만 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5668,12 +5668,13 @@
             "general"
           ],
           "use_cases": [
-            "브라우저 자동화 설치",
+            "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 동작 검증"
+            "브라우저 동작 확인",
+            "설치 복구"
           ]
         },
-        "use_when": "OpenBrowser를 새 컴퓨터에 처음 설치하고 MCP 서버와 브라우저가 제대로 동작하는지 확인해야 할 때"
+        "use_when": "OpenBrowser를 처음 설치하거나 MCP 서버 설정이 깨져서 브라우저가 동작하지 않을 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -6554,30 +6555,30 @@
     "btspoony/mstar-harness:skills/drt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6a587b2965a27b57d2d899c742f286af9afe37a1",
+      "skill_md_hash": "ada268f9d78eaea2e1816b9b6acba96e15020dfd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Mode: `direct · read-only` | `direct · writable` | `direct · verification`",
+        "category": "ai-agents",
+        "code_evidence": "Run `mstar roles direct --assignment <file>|--role <id>|--request-kind <kind>` to resolve the role and print loaded entries before acting.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "하나의 역할로 범위가 정해진 작업 한 단위를 직접 수행하고 결과를 보고하는 스킬입니다. 읽기 전용 검토 보고, 승인된 범위 안의 파일 수정, 허가된 환경 점검, 목표 검증 중 요청에 맞는 방식을 골라 진행합니다. 계획 상태나 배포 단계는 건드리지 않고 결과물만 남깁니다.",
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "하나의 역할로 범위가 정해진 작업 한 단위만 직접 수행하고 결과 보고서를 남기는 스킬입니다. 읽기 전용 검토, 승인된 범위 안의 파일 수정, 검증 증거 작성 중 하나로 동작하며, 계획이나 배포 판단은 하지 않고 상위 계획 쪽으로 넘깁니다. 역할과 허용 범위는 요청 형태나 배정 파일에 따라 정해집니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
-            "코드 리뷰",
             "단일 작업 실행",
-            "목표 검증"
+            "코드 검토 보고",
+            "검증 증거 작성"
           ]
         },
-        "use_when": "계획이나 배포 흐름 없이 특정 파일 하나의 코드 리뷰나 검증만 바로 받고 싶을 때"
+        "use_when": "계획 없이 특정 파일 하나를 검토하거나 정해진 범위만 고치고 그 결과를 증거와 함께 받고 싶을 때"
       }
     },
     "builderio/skills:skills/apply-mod/SKILL.md": {
@@ -24754,35 +24755,6 @@
         "use_when": "프로젝트 폴더에서 특정 설정 파일이나 확장자별 파일을 빨리 찾아야 할 때"
       }
     },
-    "mcncarl/yichen-skills:yichen-codex-chatgpt/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d8ab568576f5f313d3d7cac9971fa1f656957990",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Use the signed-in ChatGPT website in Chat UI Pro mode",
-        "category": "ai-agents",
-        "code_evidence": "Codex edits and tests locally",
-        "network_evidence": "ChatGPT reads through `remote-review`; Codex remains read-only",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "ChatGPT 웹의 Pro 모드를 설계자와 검토자로 쓰고, 로컬 코드 편집과 테스트는 Codex가 맡아 한 프로젝트를 함께 다루는 협업 절차입니다. 조사만 필요하면 ChatGPT에서 공개 웹 자료를 찾아 정리하고, 코드 작업이면 ChatGPT가 계획을 세우고 Codex가 수정과 테스트를 한 뒤 ChatGPT가 실제 변경 내용을 검토해 결과를 돌려줍니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드 설계 검토",
-            "Codex 협업",
-            "프로젝트 리팩터링",
-            "공개 웹 자료 조사"
-          ]
-        },
-        "use_when": "로컬 프로젝트의 기능 구현이나 리팩터링을 ChatGPT 설계와 독립 검토를 거쳐 진행하고 싶을 때"
-      }
-    },
     "mcollina/skills:skills/init/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33644,6 +33616,37 @@
         "use_when": "DaisyWriter의 여러 글쓰기 스킬 중 어떤 것이 필요한지 찾고 싶을 때"
       }
     },
+    "rimagination/easyslides:skills/easyslides-distill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "143e7fa0e074067538bf33b1aaa23d7645e96a64",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "python scripts/easyslides.py distill \"path\\to\\source.pptx\" --template-id my_template",
+        "network_evidence": "components and `symbol_asset_manifest.json` for repeated shapes, connectors,",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "PowerPoint 원본 파일을 분석해 제목, 본문, 이미지 같은 교체 가능한 자리와 고정 디자인 요소를 나누고, 내용을 비운 재사용 가능한 EasySlides 템플릿을 만듭니다. 원본 페이지는 근거 자료로 남기고, 반복되는 시각 요소는 컴포넌트와 심볼 자산으로 분리합니다. 최종 승격 전에는 PPTX 검사와 시각 검증을 통과해야 합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "product",
+            "general"
+          ],
+          "use_cases": [
+            "PPTX 템플릿 만들기",
+            "슬라이드 디자인 분석",
+            "재사용 템플릿 생성",
+            "컴포넌트 자산 추출"
+          ]
+        },
+        "use_when": "기존 PPT의 디자인 틀을 유지한 채 다른 내용으로 반복 사용할 템플릿을 만들어야 할 때"
+      }
+    },
     "rindig/icm-architect:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39421,7 +39424,7 @@
     "tobihagemann/turbo:claude/skills/assess-technical-debt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a9861533e343901de6bb031ba5ef351780e92971",
+      "skill_md_hash": "70190a0cc91c744508ca0abe3015cac9a05f10e4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -39430,21 +39433,21 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "프로젝트 전체를 훑어 복잡도가 몰린 곳, 낡은 API 사용, 중복 코드, 얽힌 구조, 가치가 낮은 테스트를 찾아 영향도와 수정 비용 순으로 정리한 리팩터링 보고서를 만듭니다. 결과는 마크다운과 HTML 두 형식으로 저장되며, 코드는 수정하지 않고 분석만 합니다. 지금 손볼 항목과 나중으로 미룰 항목을 구분해 볼 수 있고, 원하면 확정된 항목을 백로그에 옮길 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "프로젝트 전체를 훑어 복잡도가 몰린 곳, 낡은 API 사용, 중복 코드, 얽힌 구조, 가치가 낮은 테스트를 찾아 영향도와 작업량 기준으로 순위를 매긴 리팩터링 보고서를 만듭니다. 결과는 마크다운 보고서와 HTML 페이지로 저장되며, 코드는 수정하지 않고 분석만 합니다. 분석이 끝나면 찾은 항목을 백로그에 옮길지 물어봅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "기술 부채 평가",
+            "기술 부채 점검",
             "리팩터링 우선순위",
-            "중복 코드 점검",
-            "레거시 API 점검"
+            "코드 중복 분석",
+            "낡은 API 점검"
           ]
         },
-        "use_when": "오래 쌓인 코드의 구조적 부채를 한눈에 보고 어떤 부분부터 리팩터링할지 우선순위를 정해야 할 때"
+        "use_when": "프로젝트 전반의 기술 부채를 점검하고 어디부터 리팩터링할지 우선순위를 정해야 할 때"
       }
     },
     "tomatoparkdao/omniailab-ai-director:references/promo/ui-motion/SKILL.md": {
@@ -41318,6 +41321,35 @@
         "use_when": "네이티브 macOS 앱 화면을 바꾼 뒤 기준 이미지와 달라진 부분을 캡처 증거와 함께 확인해야 할 때"
       }
     },
+    "w8123/enterpriseagentframework:services/reachai-control-service/src/main/resources/ai-assist/skills/reachai-onboarding/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f37ba255968184a1b82e2574aa3189fc9805f40b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Requires `REACHAI_REGISTRY_APP_SECRET` for the registry app secret, which must be provisioned outside the repository.",
+        "category": "ai-agents",
+        "code_evidence": "powershell -File scripts/reachai-page-actions.ps1 -Mode scaffold-angular -FrontendRoot <frontend> -PageKey <pageKey>",
+        "network_evidence": "Call `reachai_project_onboarding_start` for an authorized registered project, then `reachai_ai_coding_task_context` for the returned task.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "ReachAI 플랫폼에 업무 시스템을 연결하는 절차를 안내합니다. Java, C#, Python, Node.js, Go, PHP 중 프로젝트 언어에 맞는 SDK를 설치하고 등록과 하트비트, 게이트웨이 경로, 임베드 토큰 발급, 프런트엔드 채팅 연동을 단계별로 구성합니다. 마지막으로 SDK 상태 점검과 빌드 검증 결과를 정리해 보고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "ReachAI SDK 연동",
+            "업무 시스템 기능 등록",
+            "게이트웨이 설정",
+            "임베드 채팅 연동"
+          ]
+        },
+        "use_when": "업무 시스템 저장소를 ReachAI에 연결하고 기능을 등록하며 SDK 연동이 실제로 동작하는지 확인해야 할 때"
+      }
+    },
     "w95/awesome-claude-corporate-skills:01-executive-leadership/ma-due-diligence/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42315,17 +42347,17 @@
     "xberg-io/xberg:skills/xberg-extracting-keywords/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d34307a273428f28967663da192226d74e94ccf2",
+      "skill_md_hash": "a98919f9f18ae4b35ea7f68b5f74a8c5f780a58b",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "other",
+        "accesses_network": true,
+        "account_evidence": "xberg embed --text \"query text\" --provider llm --model openai/text-embedding-3-small --api-key \"$OPENAI_API_KEY\"",
+        "category": "research",
         "code_evidence": "xberg extract paper.pdf --format json",
-        "network_evidence": null,
+        "network_evidence": "xberg cache warm --all-embeddings",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "문서에서 핵심 키워드를 통계 기반(YAKE)이나 구문 기반(RAKE) 방식으로 뽑아 추출 결과에 담아 줍니다. 언어 감지 결과를 함께 얻을 수 있고, 텍스트를 벡터 임베딩으로 바꾸는 embed 명령으로 검색이나 RAG에 쓸 벡터도 만들 수 있습니다. 키워드는 설정 파일이나 JSON 설정으로 지정하며 빌드에 따라 기능이 빠질 수 있습니다.",
+        "subcategory": "web-research",
+        "summary_ko": "문서에서 핵심 키워드를 통계 기반(YAKE)이나 구문 기반(RAKE) 알고리즘으로 뽑아 추출 결과에 담아 줍니다. 문서의 언어를 감지하고, 텍스트를 벡터 임베딩으로 바꿔 검색이나 RAG에 쓸 수 있게 하는 방법도 함께 안내합니다. 키워드 추출은 명령줄 플래그가 아니라 설정 블록으로 켜며, 설정 파일이나 인라인 JSON으로 지정합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42335,16 +42367,17 @@
           "use_cases": [
             "키워드 추출",
             "언어 감지",
-            "문서 임베딩"
+            "임베딩 생성",
+            "문서 색인"
           ]
         },
-        "use_when": "논문이나 보고서에서 주요 키워드를 자동으로 뽑아 색인이나 태깅에 써야 할 때"
+        "use_when": "PDF나 보고서에서 핵심 키워드를 뽑아 색인이나 태그를 만들어야 할 때"
       }
     },
     "xberg-io/xberg:skills/xberg-extracting-tables/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0b02f1419d7abbf387d8e75216cc8d4d1c2f8de9",
+      "skill_md_hash": "3dbc35bf47dda5d625457694dedfeecca3873d81",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -42354,21 +42387,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "PDF, 스프레드시트, 이미지에 담긴 표를 찾아 셀 구조를 복원하고, 마크다운 표나 셀 단위 JSON으로 꺼내 줍니다. 레이아웃 인식을 켠 상태에서 표 모델을 고르거나 신뢰도 기준을 조정해 추출 결과를 맞출 수 있습니다. 엑셀, CSV, TSV 파일은 별도 레이아웃 모델 없이 시트별로 표를 만듭니다.",
+        "summary_ko": "PDF, 스프레드시트, 이미지에 들어 있는 표를 찾아 셀 구조를 복원하고, 마크다운 표나 셀 단위로 접근 가능한 구조화된 표 데이터로 꺼내 줍니다. 표 모델을 골라 복잡한 표나 테두리 없는 표를 처리하는 방법과 한계, 자주 생기는 실패 원인도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
-            "PDF 표 추출",
-            "스프레드시트 변환",
-            "재무 문서 분석",
-            "마크다운 표 변환"
+            "표 추출",
+            "PDF 표 변환",
+            "재무제표 데이터 정리",
+            "스프레드시트 파싱"
           ]
         },
-        "use_when": "재무제표나 청구서 PDF에서 표 데이터를 셀 단위로 가져와 분석 파일로 옮겨야 할 때"
+        "use_when": "재무제표나 청구서 PDF에서 표 데이터를 셀 단위로 뽑아 엑셀이나 분석 코드에 넘겨야 할 때"
       }
     },
     "xiangruiai/xiangruiai-toolkit:skills/知识管理/knowledge-system-maintainer/SKILL.md": {
@@ -42433,61 +42466,60 @@
     "xiaoguai23/cad-operations-skill:companion-skills/cad-2d-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "48268801ba6fc8b252c3aae3b8ec6dc5ee845ab3",
+      "skill_md_hash": "6cef90e70f315b3ef39ff2bef17636585409dee0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "productivity",
         "code_evidence": "cad-skill validate-spec path/to/drawing-spec.json",
-        "network_evidence": "- Resolve fit callouts such as `Ø40 H7/g6` via `cad-skill tolerance-dfm --mode iso-fit --callout \"Ø40 H7/g6\"` (or MCP `cad_tolerance_and_dfm(mode=\"iso_fit\")`) to lock synchronized assembly + hole + sh",
+        "network_evidence": "7. **Limits & Fits (`GB/T 1800` / `ISO 286`), 1D Tolerance Stack-Up & DFM Preflight (`cad_tolerance_and_dfm`)**:",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "기계 2D 도면을 그리기 전에 프로젝트 문서와 요청에서 치수, 재료, 뷰 구성을 정리해 출처가 추적되는 도면 사양서를 만듭니다. 맞물리는 치수나 재질처럼 핵심 값이 빠졌거나 서로 충돌하면 도면을 만들지 않고 누락 목록을 한 번에 질문합니다. 끼워맞춤 공차 조회, 치수 사슬 검토, 가공성 점검도 함께 해 도면 전 단계의 값을 검증합니다.",
+        "subcategory": "project-management",
+        "summary_ko": "도면 작업 전에 프로젝트 개요서, 사양서(DOC, DOCX, PDF), 표, 샘플 도면에서 치수와 조건을 뽑아 출처가 남는 도면 사양서 파일로 정리합니다. 빠진 결합 치수는 한 번에 질문하고, 구멍·축 끼움 공차 조회, 치수 사슬 점검, 가공 가능성 검토를 거쳐 2D 기계 도면 작업으로 넘길 수 있게 합니다. 3D 모델링과 DXF 직접 편집은 다루지 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
-            "developer"
+            "product"
           ],
           "use_cases": [
-            "도면 사양서 작성",
-            "공차 끼워맞춤 조회",
-            "치수 사슬 검토",
-            "가공성 점검"
+            "2D 기계 도면 계획",
+            "끼움 공차 계산",
+            "DFM 점검",
+            "도면 사양서 작성"
           ]
         },
-        "use_when": "기존 프로젝트 문서의 치수와 공차를 정리해 기계 도면을 그리기 전에 검토해야 할 때"
+        "use_when": "기계 부품 도면을 그리기 전에 치수와 공차 조건을 정리한 계획이 필요할 때"
       }
     },
     "xiaoguai23/cad-operations-skill:companion-skills/cad-civil-bridge-road/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4115642a59dac76d0cdc2899682411d401022498",
+      "skill_md_hash": "ea5c3fb9a2ec17c204b54b7a950bef2fc1c496b0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "`cad-skill bridge-suite --out output/bridge_album --with-thesis`",
+        "code_evidence": "cad-skill bridge-suite --out output/bridge_album --with-thesis",
         "network_evidence": "## Workflows (CWD-Independent Global CLI & MCP)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "중국 JTG 설계 기준에 따라 고속도로 T형 거더와 소형 박스 거더 교량의 강도·사용성 검토, 평면 곡선·사교 교량의 좌표 산출, 내진 연성 검토, 강선 간섭 점검을 수행합니다. 결과는 A3 시공도면 묶음과 Word 계산서로 정리되며, Dr.Bridge나 Midas 해석 결과와 값을 대조할 수도 있습니다. 아스팔트 포장의 층별 단면도도 함께 만듭니다.",
+        "summary_ko": "고속도로 T형 거더와 소형 박스 거더 교량의 한계상태 하중 조합 검토, 곡선·사교 교량 좌표 계산, 내진 연성 검토, 프리스트레스 강선 간섭 검사를 수행하고, 다중 시트 A3 교량 도면과 계산서, 포장 단면도를 만드는 도구입니다. 결과는 예비 설계와 검토용이며 실제 시공 도면으로는 쓸 수 없습니다. 외부 FEM 결과와의 대조 기능도 함께 제공합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "researcher"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "고속도로 교량 구조 검토",
-            "교량 A3 시공도면 작성",
-            "교량 계산서 작성",
-            "도로 포장 단면도 작성"
+            "교량 구조 검토",
+            "교량 도면 작성",
+            "도로 포장 단면도"
           ]
         },
-        "use_when": "교량 상부 구조의 검토 결과를 시공도면 묶음과 계산서로 정리해야 할 때"
+        "use_when": "고속도로 교량의 거더 단면과 계산서를 정리하고 포장 단면도를 함께 작성해야 할 때"
       }
     },
     "xiaotn/zelda-style-image-prompt:SKILL.md": {
@@ -44610,11 +44642,6 @@
       "reason": "copied from source",
       "skill_md_hash": "1eca37b37e7da8d8659bc7b99fd47c543db9955f"
     },
-    "tobihagemann/turbo:claude/skills/assess-technical-debt/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "e2cb158fa53bc5ad1973fe236316041d503447e1"
-    },
     "tronghieu/agent-skills:skills/critical-thinking/SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
@@ -44644,11 +44671,6 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "c328964f0b8588431352701d9638e1c007823360"
-    },
-    "xiaoguai23/cad-operations-skill:companion-skills/cad-2d-planner/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "7184c02ea2e07d1891411fef194f54795957ff80"
     },
     "xquik-dev/x-twitter-scraper:skills/xquik-mcp/SKILL.md": {
       "prompt_version": "v6",

@@ -1138,17 +1138,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ddd7f11ea3a0f458ba8927beac2f5dda11000905",
+      "skill_md_hash": "e5e18597450cdcbb12e11aa46fee2d0f5ca680b3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "ANTHROPIC_AUTH_TOKEN\": \"YOUR_API_KEY\"",
+        "account_evidence": "If using a third-party API, verify the model responds correctly.",
         "category": "development",
         "code_evidence": "bash scripts/install-claude-code.sh",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Alinux 같은 RPM 기반 리눅스에 Claude Code CLI를 설치하고 실행 준비까지 안내합니다. 네이티브 설치, npm, nvm과 npm 순서로 설치를 시도하고, DashScope(Qwen) 같은 제3자 API 주소와 모델을 설정하는 방법과 자주 생기는 설치 오류의 해결법을 함께 제공합니다.",
+        "summary_ko": "RPM 계열 리눅스(Alibaba Cloud Linux 4 등)에 Claude Code CLI를 설치하고 설정하는 절차를 안내합니다. 공식 설치 스크립트, npm, nvm과 npm 순서로 설치를 시도하고, 설치 후 버전과 진단을 확인합니다. DashScope(Qwen) 같은 제3자 API 주소와 키, 모델 설정을 settings.json이나 셸 환경 변수로 적용하는 방법도 담겨 있습니다. 설치 중 문제가 생기면 PATH, npm 권한, GLIBC 오류 등을 해결하는 방법을 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1157,10 +1157,11 @@
           "use_cases": [
             "Claude Code 설치",
             "CLI 환경 설정",
-            "API 엔드포인트 설정"
+            "API 엔드포인트 설정",
+            "리눅스 개발 환경 구성"
           ]
         },
-        "use_when": "RPM 기반 리눅스 서버에 Claude Code를 설치하고 Qwen 같은 사용자 지정 API로 연결해야 할 때"
+        "use_when": "리눅스 서버에 Claude Code를 처음 설치하고 Qwen 같은 제3자 API로 연결해야 할 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -4034,30 +4035,30 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c66d4aec5ece70caca32c9c8b836497bdea86a94",
+      "skill_md_hash": "5680be81c8ed1e00c8ec1ca4adc6692c776e6568",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "ai-agents",
         "code_evidence": "loki start --detach \"<task>\"          # or an issue ref or PRD path",
         "network_evidence": "loki start --detach owner/repo#123` or the issue URL (`https://github.com/o/r/issues/42`)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Loki Mode 엔진에 작업을 넘기면 요구 사항에서 검증 기준을 먼저 만들고 코드를 구현한 뒤 검증해 서명된 영수증을 남깁니다. 실행이 끝나면 결과, 생성된 PR 링크, 영수증 검증 결과를 정리해 알려 줍니다. 작업이 막히면 엔진이 던진 질문을 사용자에게 전달해 답을 받아 진행할 수 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "자율 소프트웨어 공장 엔진 Loki 10에 작업을 넘기고, 실행이 끝날 때까지 진행 상황을 따라가 결과와 풀 리퀘스트, 서명된 영수증을 알려 줍니다. 작업 텍스트, GitHub 이슈, Jira 이슈, PRD 파일 중 하나를 입력으로 받으며, 엔진이 작업 내용에서 검증 기준을 먼저 세운 뒤 구현과 검증을 거칩니다. 실행이 막히면 엔진이 던진 질문을 사용자에게 전달하고 답변을 받아 이어서 진행합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 소프트웨어 개발",
-            "기능 구현과 검증",
-            "PR 생성",
-            "실행 영수증 검증"
+            "자율 코드 구현",
+            "이슈 기반 개발",
+            "결과 검증",
+            "PR 생성"
           ]
         },
-        "use_when": "요구 사항을 자율 실행으로 구현하고 결과를 검증 가능한 영수증으로 남겨야 할 때"
+        "use_when": "GitHub 이슈나 PRD 명세를 주고 검증 가능한 결과와 서명된 영수증까지 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -5052,6 +5053,36 @@
           ]
         },
         "use_when": "처음 쓰는 저장소에 Claude Code 개발 규칙과 테스트 기준 문서를 한 번에 갖추고 싶을 때"
+      }
+    },
+    "batuhankarasakal/skills:skills/canvas-navigation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cadc761ad7fb4593c4884bae3e0824172fe73fc5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node <this-skill>/scripts/check-canvas-navigation.mjs src",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "무한 캔버스에서 트랙패드 두 손가락 스크롤은 패닝, 핀치는 커서 아래 지점을 기준으로 한 줌으로 동작하도록 만드는 방법을 안내합니다. 줌 한계와 고무줄 효과, 키보드 단계 줌, 전체 맞춤과 선택 영역 맞춤, 애니메이션 이동, 미니맵, 확대 단계별 세부 표시, 선명한 텍스트 처리를 다룹니다. 외부 의존성 없는 카메라 계산 코드와 CSS, 문제 점검 스크립트를 함께 제공합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "무한 캔버스 줌",
+            "트랙패드 제스처",
+            "미니맵 구현",
+            "캔버스 카메라 제어"
+          ]
+        },
+        "use_when": "웹 화면에서 무한 캔버스의 줌이 커서에서 벗어나거나 페이지 전체가 확대될 때 고치고 싶을 때"
       }
     },
     "be-realdeveloper/saju:.claude/skills/saju/SKILL.md": {
@@ -6994,17 +7025,17 @@
     "career-ops-hq/career-ops:.agents/skills/career-ops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e9b45dec83b43528458ae4cd6bb3d0e9c17e98f1",
+      "skill_md_hash": "54a05df9fee4a8c8a38271a96a0f19503a0ad616",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Run every script from PROJECT_ROOT. Resolve User Layer paths against DATA_ROOT and every other path against PROJECT_ROOT.",
-        "network_evidence": "Scan portals and discover new offers",
+        "category": "other",
+        "code_evidence": "Run every script from `PROJECT_ROOT`.",
+        "network_evidence": "/career-ops scan      → Scan portals and discover new offers",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "career-ops는 채용 공고 URL이나 JD 본문을 넣으면 적합도를 평가하고, 맞춤형 이력서와 지원서 초안을 만들며, 채용 포털을 스캔하고 지원 현황을 추적하도록 돕는 구직 도우미입니다. 평가 결과는 보고서로 정리되고, 지원 여부는 사용자가 직접 결정합니다. 명령 메뉴에서 평가, 스캔, 파이프라인, 면접 준비 등 원하는 작업을 고를 수 있습니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "career-ops는 채용 공고 URL이나 JD 본문을 넣으면 적합도를 평가하고, 맞춤 이력서와 PDF 초안을 만들고, 지원 현황을 트래커에 정리하도록 돕는 구직 도구입니다. 면접 준비, 지원 메일과 제안서 초안, 포털 공고 탐색처럼 목적별 모드가 나뉘어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7012,12 +7043,12 @@
           ],
           "use_cases": [
             "채용 공고 평가",
-            "맞춤 이력서 작성",
+            "이력서 생성",
             "지원 현황 추적",
             "면접 준비"
           ]
         },
-        "use_when": "여러 채용 공고를 비교해 지원할 곳을 정하고 이력서와 지원 메일을 함께 준비해야 할 때"
+        "use_when": "여러 채용 공고를 비교해 지원할 곳을 고르고 맞춤 이력서를 준비해야 할 때"
       }
     },
     "carolinaaafy/travel-memory-card-duo:SKILL.md": {
@@ -10676,31 +10707,31 @@
     "doorlessai/stickman-video-director:skills/directing-stickman-videos/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5fc316aea72e864b263df1fbe9a6658b99c0ef80",
+      "skill_md_hash": "48180ccd1f979ec7fcd2e6b33d44c87492330617",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node scripts/autopilot.mjs style-check --style B2 --ratio 16:9",
-        "network_evidence": "Use native named TTS without style descriptions",
+        "category": "other",
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "network_evidence": "Use `delivery.captions` on the actual encode",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "주제, 메모, 기사, 대본을 바탕으로 화이트보드와 막대 인간 스타일의 애니메이션 MP4 영상을 만들어 줍니다. 여러 스타일 중에서 고를 수 있고, 음성과 자막, 효과음을 넣은 완성 영상을 로컬 FFmpeg로 렌더링하는 방식과 장면 콘티와 영상 모델용 프롬프트를 제공하는 방식을 함께 지원합니다.",
+        "subcategory": "misc",
+        "summary_ko": "주제, 메모, 기사, 대본을 받아 스틱맨과 화이트보드 스타일의 2D 애니메이션 MP4 영상으로 만들어 줍니다. 모델 엔진은 스토리보드와 영상 모델용 프롬프트와 클립을 만들고, 코드 엔진은 음성, 자막, 효과음을 넣은 영상을 로컬 FFmpeg로 렌더링합니다. 여러 화풍 중에서 고를 수 있고 16:9와 9:16 비율을 모두 지원합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "general",
-            "writer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
-            "화이트보드 애니메이션",
-            "막대 인간 영상",
-            "설명형 영상 제작",
-            "숏폼 영상 제작"
+            "스틱맨 애니메이션 제작",
+            "화이트보드 영상 제작",
+            "쇼츠 영상 제작",
+            "설명형 영상 제작"
           ]
         },
-        "use_when": "기사나 대본을 설명형 화이트보드 애니메이션 영상으로 바꿔 유튜브 쇼츠나 틱톡에 올리려 할 때"
+        "use_when": "기사나 메모를 설명형 쇼츠, 틱톡, 유튜브용 스틱맨 영상으로 바꾸고 싶을 때"
       }
     },
     "dotnet/skills:.agents/skills/improve-skill-quality/SKILL.md": {
@@ -19472,6 +19503,65 @@
           ]
         },
         "use_when": "챗봇이나 RAG 기능이 있는 서비스에 프롬프트 인젝션과 도구 호출 악용 여부를 점검해야 할 때"
+      }
+    },
+    "jlsteenwyk/iris:skills/ask-viz/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9e15298ea07f42338bfb8069855ca9bd36994d3a",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "diagram",
+        "summary_ko": "연구 그림이나 시각적 설명을 만들거나 고쳐야 할 때, 지금 가진 그림과 독자, 다음 결정을 기준으로 가장 먼저 쓸 시각화 스킬 하나를 골라 줍니다. 필요하면 짧은 순서를 함께 제시하고, 사용자 입력을 반영한 바로 쓸 수 있는 요청문을 만들어 줍니다. 직접 그림을 만들거나 고쳐 달라는 요청이면 해당 스킬로 바로 작업합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "researcher",
+            "designer"
+          ],
+          "use_cases": [
+            "과학 그림 설계",
+            "시각화 스킬 선택",
+            "그림 점검 순서 정하기"
+          ]
+        },
+        "use_when": "논문 그림을 어떤 스킬로 다듬을지 몰라 순서를 정해야 할 때"
+      }
+    },
+    "jlsteenwyk/iris:skills/colorblind-friendly/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a99410418771010e3ba0447151b1b12db4d985d6",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python scripts/figure_proof.py original.pdf --after revised.pdf --width-mm 89 --out review",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "accessibility",
+        "summary_ko": "과학 그림, 일러스트, 지도, 인포그래픽에서 색만으로 구분되는 부분을 찾아 색맹 사용자도 읽을 수 있도록 고칩니다. 원본 데이터와 기존 색을 유지한 채 선 모양, 표식, 직접 라벨 같은 보조 단서를 더하고, 원본과 수정본을 회색조와 색각 이상 시뮬레이션으로 나란히 비교해 검증합니다. 사용자는 수정된 편집 가능한 원본과 비교 이미지, 남은 문제 목록을 받습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "researcher"
+          ],
+          "use_cases": [
+            "색맹 접근성 개선",
+            "과학 그림 검토",
+            "색 구분 문제 수정",
+            "회색조 및 색각 시뮬레이션 비교"
+          ]
+        },
+        "use_when": "논문 그림의 두 계열 선이 교차하는 지점에서 색만으로 구분이 안 될 때 접근성을 검토하며 고쳐야 할 때"
       }
     },
     "jmerta/codex-skills:commit-work/SKILL.md": {
@@ -41444,17 +41534,17 @@
     "xberg-io/xberg:skills/xberg-chunking/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6c524bc09bbd075e0aa2b29522df92d0666650fe",
+      "skill_md_hash": "133d68c62f16deeb7c681cb2ce2d24e997800b19",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "data",
+        "category": "development",
         "code_evidence": "xberg extract report.pdf --chunk --format json | jq '.result.chunks | length'",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "문서 텍스트를 LLM 컨텍스트 창이나 벡터 저장소에 넣기 좋은 조각으로 나눕니다. 추출 과정에서 바로 청크를 만들거나, 이미 가진 텍스트를 따로 나눌 수 있습니다. 글자 수 기준이 기본이고, 토크나이저 모델을 지정하면 토큰 수 기준으로 조각 크기를 맞춥니다. 마크다운, YAML, 주제 경계 기준 분할 중에서 고를 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "문서에서 추출한 텍스트를 LLM 컨텍스트 창이나 벡터 저장소에 넣기 좋은 조각으로 나눠 줍니다. 추출 과정에서 바로 나누거나, 이미 가진 텍스트를 따로 나눌 수 있습니다. 글자 수 기준이 기본이며, 토크나이저 모델을 지정하면 토큰 기준으로 크기를 맞춥니다. 마크다운, YAML, 주제 경계 기준 나누기 중에서 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41462,12 +41552,12 @@
             "data"
           ],
           "use_cases": [
-            "문서 청킹",
-            "RAG 입력 준비",
-            "텍스트 분할"
+            "텍스트 청킹",
+            "RAG 데이터 준비",
+            "문서 분할"
           ]
         },
-        "use_when": "PDF나 보고서에서 뽑은 긴 글을 RAG 검색이나 LLM 입력에 맞게 여러 조각으로 나눠야 할 때"
+        "use_when": "PDF나 문서에서 뽑은 긴 글을 RAG용 벡터 저장소에 넣기 위해 일정 크기의 조각으로 나눠야 할 때"
       }
     },
     "xcl2005/academic-paper-writing-skill:SKILL.md": {

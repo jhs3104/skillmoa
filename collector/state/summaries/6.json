@@ -8118,17 +8118,17 @@
     "code-yeongyu/oh-my-openagent:.agents/skills/security-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5a61c6e4eed3a78508dfe8b9d9f2dc7292ce0839",
+      "skill_md_hash": "6c4e73f284bff84266eb731885b7a93b7ca19d9e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Call `team_create` with an inline spec:",
-        "network_evidence": "- CWE for root-cause weakness classification: https://cwe.mitre.org/",
+        "code_evidence": "Use `rg`, `git diff`, `git log`, LSP, and existing tests before assigning work.",
+        "network_evidence": "Use these references as the scoring frame:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "이 스킬은 코드베이스나 변경 범위를 다섯 명의 팀 에이전트가 나눠 맡아 보안 취약점 후보를 찾고, 최소 재현 코드로 실제 악용 가능성을 검증해 심각도를 정하는 감사 절차를 진행합니다. 결과는 판정, 발견 항목, 근거와 공격 경로, 수정 방향, 제외된 후보와 남은 위험을 담은 보고서로 정리됩니다. 이 스킬은 oh-my-openagent의 팀 모드 설정이 있어야 실행됩니다.",
+        "summary_ko": "여러 점검 역할이 병렬로 코드베이스를 살펴 보안 취약점 후보를 찾고, 각 후보를 최소 PoC로 실제 악용 가능한지 검증한 뒤 판정과 근거를 담은 보고서를 만드는 스킬입니다. 공격 경로가 확인된 항목만 심각도를 매기고, 재현되지 않은 후보는 낮추거나 제외하며 수정안과 회귀 테스트 방향을 함께 제시합니다. 팀 모드 설정이 필요하며, 전체 저장소, 변경 범위, PR 중 대상을 정해 감사할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -8137,11 +8137,11 @@
           "use_cases": [
             "보안 리뷰",
             "취약점 감사",
-            "배포 전 보안 점검",
+            "릴리스 전 보안 점검",
             "PoC 검증"
           ]
         },
-        "use_when": "배포 전에 변경 사항의 인증·권한·외부 입력 처리에서 실제로 악용될 수 있는 취약점이 있는지 확인해야 할 때"
+        "use_when": "릴리스 전에 변경된 코드의 인증, 권한, 명령 실행 경로를 실제 악용 가능성 기준으로 점검해야 할 때"
       }
     },
     "codealive-ai/pragmatic-orchestration:skills/architecture-consilium/SKILL.md": {
@@ -22857,31 +22857,30 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "47e3b137f9608812fac6baa00a5f0413e8e1f51c",
+      "skill_md_hash": "509802d6977818a83cd5c0b3c21a89c3bedaa01d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
+        "code_evidence": "./scripts/pr-merge.sh [-R owner/repo] [PR] [--dry-run|--self-reviewed|--retarget-stacked|--accept-step-failures] [--wait [--interval SEC] [--max-wait SEC] [--request-coderabbit]]",
         "network_evidence": "./scripts/pr-status.sh [-R owner/repo | -R host/group/project] [PR] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "GitHub 저장소에서 브랜치 전략, Conventional Commits 작성, PR 생성과 리뷰, 리뷰 스레드 정리, 서명된 커밋 병합, 충돌 해결을 단계별로 안내합니다. PR 병합 전 게이트 상태를 확인하고, 병합 후 변경이 누락되지 않았는지 검증하는 절차도 포함합니다. GitLab MR 상태 조회와 Forgejo/Gitea 병합도 일부 지원합니다.",
+        "summary_ko": "Git 브랜치 전략, Conventional Commits 작성, PR 생성과 리뷰, PR 머지 게이트 확인, 머지 충돌 해결을 한 흐름으로 도와줍니다. 푸시 전 서명과 DCO 서명 오프 확인, 리뷰 스레드 해결 여부 점검, 머지 전 CI와 리뷰 상태 확인을 거쳐 PR을 머지합니다. GitHub가 기본이며 GitLab MR 상태 조회도 일부 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 병합",
-            "Conventional Commits",
-            "브랜치 관리",
-            "충돌 해결",
-            "커밋 서명"
+            "PR 머지",
+            "Git 워크플로",
+            "커밋 규칙",
+            "머지 충돌 해결"
           ]
         },
-        "use_when": "여러 PR을 리뷰 스레드와 CI 상태를 확인한 뒤 서명을 유지한 채 순서대로 병합해야 할 때"
+        "use_when": "여러 커밋과 PR이 얽힌 브랜치를 서명된 상태로 정리해 안전하게 머지해야 할 때"
       }
     },
     "lum1104/video-to-skill:SKILL.md": {
@@ -27331,32 +27330,30 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-deployment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "90a25346b0bc307e68ac8a3a2fd54af836402e81",
+      "skill_md_hash": "3523a4296d290490b341263034af9fd435aa9acf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "devops",
         "code_evidence": "pnpm build --target linux-x64 --node-version 24 --tar",
-        "network_evidence": "npx --registry=https://registry.npmjs.org @nocobase/app-installer@beta install /srv/nocobase/crm --archive /tmp/crm.tar.gz --origin https://apps.example.com",
+        "network_evidence": "pnpm install --frozen-lockfile",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "NocoBase 3 애플리케이션을 기존 Studio나 독립 Node.js·Docker 서버에 배포하는 전체 절차를 안내합니다. 소스 점검과 빌드 아티팩트 준비, 운영 설정 검토, 데이터베이스 마이그레이션과 백업, 배포 후 상태와 업무 기능 검증, 업데이트와 롤백 판단까지 단계별로 정리하며, 각 단계의 근거를 남기도록 요구합니다.",
+        "summary_ko": "NocoBase 3 애플리케이션을 기존 Studio나 독립 Node.js·Docker 서버에 배포하는 전 과정을 안내합니다. 소스 점검과 빌드 아티팩트 생성, 데이터베이스와 설정 검토, 서비스 기동 후 로그인·데이터 읽기쓰기·재시작 후 유지 여부까지 확인한 뒤 배포 보고서를 정리합니다. 실제 기동 여부가 아니라 각 확인 항목의 증거를 기준으로 완료를 판단하도록 구성되어 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "NocoBase 배포",
-            "운영 서버 설정",
-            "DB 마이그레이션 확인",
-            "배포 후 검증",
-            "업데이트와 롤백"
+            "운영 서버 업데이트",
+            "배포 검증",
+            "배포 장애 진단"
           ]
         },
-        "use_when": "NocoBase 앱을 운영 서버나 Studio에 올려야 하는데 DB 마이그레이션, 설정, 배포 후 검증 순서를 빠짐없이 정리해야 할 때"
+        "use_when": "NocoBase 앱을 운영 서버에 처음 올리거나 업데이트하는데 배포 절차와 검증 항목을 빠짐없이 확인해야 할 때"
       }
     },
     "noi1r/powerpoint-skill:powerpoint-slides/SKILL.md": {
@@ -34461,33 +34458,33 @@
     "shihaanhussain/odysseus:plugin/skills/odysseus/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "146c1a7bea7a282f30c31bd819d93ddb681c90be",
+      "skill_md_hash": "2988ec825c940729b1c9ee9f858fd45f01eab28e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run the scripts from this skill's folder (the one with this file; when the shell starts elsewhere, give node the script's full path instead of cd)",
+        "code_evidence": "node scripts/wake.mjs <the maker's working folder>",
         "network_evidence": "Search, prompts and plans need Node 18 or newer and work offline; only update checks, trend scouting and new-tool searches use the internet.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "사용자가 말한 주제와 분위기에 맞는 애니메이션, 모션, 이미지 스타일을 골라 그림, 썸네일, 광고, 영상 제작까지 아이디어에서 게시와 성과 확인 단계까지 안내하는 스킬입니다. 각 스타일마다 이미지 프롬프트, 네거티브 프롬프트, 영상 계획을 만들어 주며, 이전 결과를 기억해 다음 작업에 반영합니다. 외부 도구와 명령 실행이 필요하고 영상 제작에는 ffmpeg와 브라우저가 필요합니다.",
+        "summary_ko": "사용자가 떠올린 주제를 5,000개가 넘는 애니메이션, 모션, 이미지 스타일 가운데 맞는 스타일로 옮겨 그림, 썸네일, 광고, 영상을 만들도록 돕습니다. 아이디어 정리부터 대본, 장면 계획, 제작, 게시 후 성과 확인까지 한 흐름으로 이어 가며, 각 스타일마다 이미지 프롬프트와 영상 계획을 함께 제시합니다. 작업 폴더와 기록을 남겨 다음 작업에 참고합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "designer",
             "marketer",
+            "designer",
             "general"
           ],
           "use_cases": [
             "영상 제작",
-            "썸네일 제작",
-            "광고 제작",
             "이미지 프롬프트 작성",
+            "썸네일 제작",
+            "광고 영상 제작",
             "스타일 선택"
           ]
         },
-        "use_when": "유튜브 쇼츠용 영상이나 광고 썸네일을 특정 아트 스타일로 만들고 싶은데 어떤 스타일이 어울릴지 모를 때"
+        "use_when": "유튜브 쇼츠용 짧은 설명 영상을 특정 화풍으로 만들고 싶은데 어떤 스타일이 어울릴지 모를 때"
       }
     },
     "shihaanhussain/odysseus:plugin/skills/odysseus/vendor/papercraft/SKILL.md": {
@@ -40575,17 +40572,17 @@
     "wenyuchiou/awesome-agentic-ai-zh:examples/stage-5/tool-calling-tutor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "158079008bcf3e9e3337a26de08a4b54592406bf",
+      "skill_md_hash": "4ae565781b1edae1ea16d0073df23d6c4ad5b6e6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Fork template: directly copy single-turn starter.py or multi-turn starter.py 的 TOOLS_SPEC + TOOL_IMPL 結構",
+        "category": "ai-agents",
+        "code_evidence": null,
         "network_evidence": "MCP-server, or production-observability questions.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "도구를 호출하지 않거나 인자가 잘못 전달되거나 루프가 멈추지 않는 에이전트의 원인을 네 가지 증상으로 나누어 진단하고, 도구 설명과 파라미터 스키마를 고치는 방향을 안내합니다. 새 도구를 설계할 때는 정의, 설명, 타입, 제약, 오류 처리의 다섯 단계를 따라 스키마를 잡도록 돕습니다. 코드를 대신 써 주지 않고 사용자가 직접 수정하도록 이끌며, 실제 API 호출 전에 모의 테스트를 먼저 세우도록 권합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "도구를 호출하지 않거나 잘못된 인자를 넘기거나 반복을 멈추지 않는 에이전트의 증상을 나눠 진단하고, 함수 스키마를 단계적으로 고치는 방법을 안내합니다. 직접 코드를 써 주지 않고 원인을 짚은 뒤 고칠 부분을 알려 주며, 실제 실행 전에 모의 테스트로 확인하는 순서를 권합니다. 프레임워크, MCP 서버, 운영 모니터링 문제는 다루지 않고 해당 단계로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40595,10 +40592,10 @@
             "도구 호출 디버깅",
             "함수 스키마 설계",
             "ReAct 루프 점검",
-            "모의 테스트 작성"
+            "인자 오류 수정"
           ]
         },
-        "use_when": "에이전트가 도구를 부르지 않거나 인자가 틀리거나 반복 루프에서 멈추지 않아 함수 스키마를 고쳐야 할 때"
+        "use_when": "에이전트가 도구를 전혀 호출하지 않거나 인자 타입이 맞지 않아 함수 호출이 실패할 때"
       }
     },
     "whawkinsiv/solo-founder-skills:skills/build/SKILL.md": {
@@ -41853,17 +41850,17 @@
     "yonatangross/orchestkit:src/skills/brainstorm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c74efa62c1c9e13f205eb11425c3c5fd626fcc5e",
+      "skill_md_hash": "c17225e6fcea5168e1be4d59d45596a8ada896c6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "ai-agents",
         "code_evidence": "Grep(pattern=\"take-home|assignment|interview|hackathon\", glob=\"README*\", output_mode=\"content\")",
         "network_evidence": "## STEP -1: MCP Probe + Resume Check",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "여러 관점의 에이전트가 하나의 설계 주제에 대해 10개 이상의 아이디어를 병렬로 떠올리고, 실현 가능성으로 거른 뒤 7개 기준으로 점수를 매깁니다. 최종적으로 2~3개 접근법을 장단점 표와 테스트 전략과 함께 비교해 보여 주어 사용자가 선택할 수 있게 합니다. 코드를 직접 구현하거나 기존 설계를 평가하지는 않습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "하나의 아이디어를 여러 방향으로 넓혀 10개 이상의 설계 후보를 만들고, 실현 가능성으로 걸러낸 뒤 각 안을 7개 기준으로 점수화합니다. 최종적으로 트레이드오프를 정리한 2~3개 접근안을 테스트 전략과 함께 제시해 선택할 수 있게 돕습니다. 진행 중에는 에이전트를 여러 명 띄워 병렬로 검토하고, 이른 결과부터 차례로 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41871,12 +41868,12 @@
             "product"
           ],
           "use_cases": [
-            "설계 아이디어 발굴",
-            "설계 대안 비교",
-            "아키텍처 검토"
+            "설계 아이디어 발산",
+            "대안 비교",
+            "트레이드오프 정리"
           ]
         },
-        "use_when": "실시간 알림이나 결제 모듈처럼 구현 방식을 정하기 어려워 여러 설계 대안을 비교해야 할 때"
+        "use_when": "알림 시스템이나 결제 모듈처럼 구현 방식을 정하지 못해 여러 설계 대안을 비교해야 할 때"
       }
     },
     "ysskrishna/ai-agent-skills:skills/ethical-thinking/SKILL.md": {
