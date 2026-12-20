@@ -9820,17 +9820,17 @@
     "data-goblin/power-bi-agentic-development:plugins/fabric-admin/skills/audit-tenant-settings/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "19b71c56c02da728652b915dcc6c07bfd2e4fbba",
+      "skill_md_hash": "5dc9a855885f096992f91e4fb8451b927663dc39",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "fab CLI (ms-fabric-cli) authenticated with a Fabric / Power BI admin account.",
+        "account_evidence": "Needs `az login` with Graph read scopes; ask the user to log in",
         "category": "ai-agents",
-        "code_evidence": "uv run ${CLAUDE_PLUGIN_ROOT}/skills/audit-tenant-settings/scripts/audit-tenant-settings.py -o /tmp/tenant-audit.md",
-        "network_evidence": "Run the audit script",
+        "code_evidence": "uv run ${CLAUDE_SKILL_DIR}/scripts/audit-tenant-settings.py -o /tmp/tenant-audit.md",
+        "network_evidence": "fab api admin/tenantsettings -q status_code",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Fabric과 Power BI 테넌트 설정을 큐레이션된 기준선과 비교해 어긋난 항목을 찾아줍니다. 용량, 도메인, 워크스페이스 단위의 위임 재정의와 설정에 연결된 Entra 보안 그룹까지 함께 살펴보고, 발견 사항을 바탕으로 다음 조치를 사용자와 함께 논의하도록 돕습니다. 감사 결과는 마크다운 보고서와 이해관계자용 PDF 요약으로 만들 수 있습니다.",
+        "summary_ko": "Power BI 테넌트 설정을 읽기 전용으로 점검해 현재 상태와 기준선, 또는 이전 스냅샷과의 차이를 보고합니다. 위임된 오버라이드가 있는 설정은 용량, 도메인, 워크스페이스 단위까지 확인하고, 보안 그룹에 범위가 지정된 설정은 그룹 구성원과 관리자 역할을 살펴봅니다. 설정은 바꾸지 않고 변경 명령만 출력하며, 필요하면 이해관계자용 PDF 보고서도 만듭니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9838,13 +9838,13 @@
             "developer"
           ],
           "use_cases": [
-            "테넌트 설정 감사",
-            "위임 재정의 점검",
-            "보안 그룹 점검",
-            "Fabric 거버넌스"
+            "Power BI 테넌트 설정 점검",
+            "테넌트 설정 변경 감사",
+            "보안 그룹 범위 확인",
+            "이해관계자 감사 보고서"
           ]
         },
-        "use_when": "Fabric 테넌트 설정이 권장 기준과 다른지 점검하고, 보안 그룹과 위임 재정의까지 정리해야 할 때"
+        "use_when": "Power BI 테넌트 설정이 기준선이나 지난 스냅샷과 어떻게 달라졌는지 관리자가 점검해야 할 때"
       }
     },
     "datadrivenconstruction/ddc_skills_for_ai_agents_in_construction:5_DDC_Innovative/contractor-matching-ai/SKILL.md": {
@@ -10725,32 +10725,30 @@
     "digitalsamba/agent-video-toolkit:skills/video-toolkit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6166f1d326169f6b97c7efbfb61abca65e1441bb",
+      "skill_md_hash": "a790a6f5a3551a2d0c9fadc2765188e712ab7498",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires ElevenLabs or 60db key, or Modal/RunPod access, plus an Ideogram key for ideogram cards; Modal endpoints need MODAL_PROXY_TOKEN_ID and MODAL_PROXY_TOKEN_SECRET.",
-        "category": "documents",
-        "code_evidence": "uv run tools/video_job.py estimate --spec spec.json --json",
-        "network_evidence": "Modal endpoints and provider APIs are called for voice, visuals and music generation, e.g. `ltx2.py` and `voiceover.py --provider qwen3 --cloud modal`.",
+        "account_evidence": "LTX 클립 생성에는 Modal 계정과 프록시 토큰이 필요하고 음성에는 ElevenLabs 또는 60db 키가 필요합니다.",
+        "category": "ai-agents",
+        "code_evidence": "uv run tools/video_job.py submit --spec spec.json --max-usd 1.00 --json",
+        "network_evidence": "Modal 엔드포인트와 ElevenLabs 같은 외부 제공자를 호출해 음성, 이미지, 영상 클립을 생성합니다.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "짧은 설명 영상을 만들 때 쓰는 도구 모음입니다. 주제와 장면 구성을 담은 명세를 넣으면 나레이션, 이미지, 자막, 배경음악을 붙여 MP4를 만들고, 품질 점검까지 마친 결과물을 받습니다. 작업은 백그라운드에서 돌아가므로 진행 상태를 조회하며 완성본을 기다리면 됩니다. 개별 도구로 AI 음성, 이미지, 클립, 음악, 발표자 영상만 따로 만들 수도 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "짧은 설명 영상을 만들 때 쓰는 agent-video-toolkit 스킬입니다. 주제와 장면 구성을 담은 스펙을 제출하면 음성 해설, 이미지, 자막, 음악을 자동으로 만들어 조립하고 품질 검사를 거친 MP4를 받을 수 있습니다. 작업은 백그라운드에서 진행되므로 상태를 조회하며 결과를 기다리는 방식입니다. 개별 도구로 음성, 이미지, 클립, 음악, 말하는 인물 영상을 따로 만드는 용도로도 쓸 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "writer",
             "general"
           ],
           "use_cases": [
-            "설명 영상 제작",
-            "쇼츠 영상 만들기",
-            "AI 나레이션",
-            "영상 자막 생성"
+            "짧은 설명 영상 제작",
+            "AI 음성 해설",
+            "영상 품질 검사"
           ]
         },
-        "use_when": "주제 한 장을 받아 세 장면 안팎의 쇼츠나 릴스용 설명 영상을 MP4로 만들어야 할 때"
+        "use_when": "주제 한 줄로 유튜브 쇼츠나 릴스용 짧은 설명 영상을 만들어야 할 때"
       }
     },
     "dimon94/skills:skills/create-verification-skill/SKILL.md": {
@@ -11810,17 +11808,17 @@
     "el4cteo/roblox-skills:skills/roblox-characters-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bcf596d266d1e434dbd54989017fb90a148d89e0",
+      "skill_md_hash": "b8e86872548fbb52c45789bf5cb69d54d249578a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "```luau",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "Roblox 캐릭터의 이동, 체력과 피해, 외형 적용, 애니메이션 재생, 트윈, 도구를 다루는 방법을 정리한 스킬입니다. 캐릭터 생성과 리스폰 처리, 서버에서 피해를 적용하는 코드, 공격 애니메이션 재생과 마커 이벤트 처리 예시를 제공합니다. Roblox 게임에서 캐릭터 동작과 전투 연출을 구현할 때 참고할 수 있습니다.",
+        "summary_ko": "Roblox 경험에서 캐릭터의 이동, 체력과 피해, 리스폰, 아바타 외형, 애니메이션 재생, 트윈, 도구(무기) 구현을 다루는 방법을 정리합니다. 서버에서 피해를 처리하는 예제와 애니메이션 마커, 우선순위를 쓰는 예제가 함께 들어 있어 캐릭터 관련 기능을 만들거나 고칠 때 참고할 수 있습니다. 캐릭터 컨트롤러 라이브러리(베타)의 개념도 짧게 소개합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11828,12 +11826,12 @@
           ],
           "use_cases": [
             "Roblox 캐릭터 구현",
-            "피해와 체력 처리",
+            "체력과 피해 처리",
             "애니메이션 재생",
-            "무기 도구 구현"
+            "무기 도구 제작"
           ]
         },
-        "use_when": "Roblox 게임에서 캐릭터 리스폰, 피해 처리, 공격 애니메이션, 무기 도구를 구현하거나 고쳐야 할 때"
+        "use_when": "Roblox 게임에서 캐릭터 체력이나 리스폰, 공격 애니메이션, 무기 도구를 새로 만들거나 고쳐야 할 때"
       }
     },
     "eldermoraes/quarkus-agentic-scaffolding:skills/audit-project/SKILL.md": {
@@ -13825,31 +13823,30 @@
     "galleonlabs/hypergrok-trading-desk:skills/desk-strategy-lab/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f248ff149a4db3a4e993997aa4727fcf03f1d110",
+      "skill_md_hash": "e576923cf23c77ce56344b18f041c16e2c37a958",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "finance",
-        "code_evidence": "python3 scripts/research_dataset.py --verify <bundle> --json",
+        "code_evidence": "Before analysis, run `python3 scripts/research_dataset.py --verify <bundle> --json` offline.",
         "network_evidence": "Use `scripts/research_dataset.py` from the pinned checkout, following `hyperliquid-market-data`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "investing",
-        "summary_ko": "사용자가 직접 가져온 트레이딩 아이디어를 명확한 규칙으로 정리하고, 하이퍼리퀴드의 캔들과 펀딩 이력으로 백테스트해 결과를 검토하도록 돕는 스킬입니다. 결과에는 거래 수, 드로우다운, 비용, 표본 외 구간, 시도한 전략 수가 함께 기록되며, 근거가 부족하면 검증되지 않은 상태로 남깁니다. 테스트넷 모의 거래는 승인 절차를 거쳐 진행됩니다.",
+        "summary_ko": "사용자가 가진 매매 아이디어를 먼저 명확한 규칙으로 정리하고, Hyperliquid의 캔들과 펀딩 이력으로 백테스트해 결과를 점검하는 과정을 안내합니다. 이후 테스트넷에서 모의 거래로 신호가 실제 흐름에서 어떻게 나오는지 확인하는 단계까지 이어집니다. 전략을 제시하거나 수익을 보장하지 않으며, 결과는 표본 내외 구간, 거래 수, 비용, 시도 횟수와 함께 기록됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "data"
           ],
           "use_cases": [
             "트레이딩 전략 백테스트",
-            "펀딩 비율 분석",
-            "모의 거래 검증",
-            "하이퍼리퀴드 데이터 수집"
+            "매매 규칙 정리",
+            "테스트넷 모의 거래"
           ]
         },
-        "use_when": "직접 만든 매매 아이디어가 실제 이력에서 통하는지 돈을 걸기 전에 확인하고 싶을 때"
+        "use_when": "직접 세운 매매 아이디어를 규칙으로 옮기고 과거 데이터로 검증해 보고 싶을 때"
       }
     },
     "ganyuanran/aegis:skills/anti-entropy-governance/SKILL.md": {
@@ -19774,7 +19771,7 @@
     "kinprove/genealogy-research-recipes:skills/genealogy-research-recipes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b0c8689ee718ad9def88fa2b6d8d488b7b2bffbc",
+      "skill_md_hash": "2921ab788826f228758d24ddd626a1f0880fb4f4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -19784,7 +19781,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "DNA 일치 결과와 역사 기록을 함께 놓고 조상의 신원, 부모 관계, 출신지를 추적하는 방법을 안내합니다. 상충하는 기록이나 DNA 결과를 대조하고, 문서 검색 순서와 조사 로그, 다음 할 일 목록을 정리하도록 돕습니다. 살아 있는 사람의 개인정보와 데이터 이전에 관한 확인 절차도 함께 다룹니다.",
+        "summary_ko": "DNA 일치 결과와 기록 자료를 바탕으로 조상의 신원, 부모, 출신지를 찾는 과정을 돕는 스킬입니다. 상충하는 기록이나 DNA 결과를 대조하고, 아카이브와 기록 사이트를 검색하며, 출처 인용과 연구 로그를 정리하는 순서로 진행합니다. 플랫폼별 작업 절차와 살아 있는 사람의 자료를 다룰 때의 경계도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19792,13 +19789,13 @@
             "general"
           ],
           "use_cases": [
-            "가계 조사",
+            "족보 연구",
             "DNA 일치 분석",
-            "역사 기록 검색",
-            "족보 증명 작성"
+            "기록 검색",
+            "출처 인용"
           ]
         },
-        "use_when": "친척과의 DNA 일치 결과가 나왔는데 조상의 부모나 출신 마을을 기록으로 확인해야 할 때"
+        "use_when": "조상의 부모나 출신 마을이 기록마다 달라 어느 쪽이 맞는지 가려야 할 때"
       }
     },
     "kishormorol/cli-faq-shortcuts:SKILL.md": {
@@ -24418,31 +24415,29 @@
     "minchenlee/c9watch:skills/c9watch-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9825c55a0b468e64a6f312da1a4457bf94d96799",
+      "skill_md_hash": "433f33cff51fa68d8336152b2eb9593474997d56",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "c9watch list --compact                                    # all sessions",
+        "code_evidence": "which c9watch && c9watch --version",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/minchenlee/c9watch/main/install-cli.sh | bash",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "c9watch CLI로 이 컴퓨터에서 돌아가는 Claude Code, Codex 등 여러 코딩 에이전트 세션의 상태를 JSON으로 확인합니다. 진행 중인 세션이 입력을 기다리는지 찾고, 과거 작업 대화를 검색하며, 세션별 비용과 변경 내역을 조회할 수 있습니다. 다른 세션을 멈추거나 이름을 바꾸는 명령도 있으며, 실행 전에 사용자에게 확인을 받도록 안내합니다.",
+        "summary_ko": "c9watch 도구로 이 컴퓨터에서 실행 중인 Claude Code, Codex 등 코딩 에이전트 세션의 상태를 확인합니다. 세션이 입력을 기다리는지 멈췄는지 파악하고, 과거 작업 내역을 검색하거나 세션별 API 환산 비용과 변경 파일을 정리해 볼 수 있습니다. 필요하면 다른 세션을 중지하거나 이름을 바꿀 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "에이전트 세션 모니터링",
+            "코딩 에이전트 세션 모니터링",
             "과거 세션 검색",
-            "에이전트 비용 확인",
-            "세션 간 작업 조율"
+            "에이전트 비용 확인"
           ]
         },
-        "use_when": "다른 터미널에서 돌리던 에이전트 세션이 멈췄는지 확인하고 싶거나 어제 했던 작업 대화를 찾아야 할 때"
+        "use_when": "다른 터미널에서 돌리던 에이전트 세션이 멈췄는지, 어디까지 진행됐는지 확인해야 할 때"
       }
     },
     "mindrally/skills:alpine-js/SKILL.md": {
@@ -25285,35 +25280,6 @@
           ]
         },
         "use_when": "강의 전임직이나 박사후 연구원에 지원하면서 학술 CV의 섹션 순서와 출판 목록 형식을 정리해야 할 때"
-      }
-    },
-    "moizibnyousaf/marketing-cli:skills/axi/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5c8a4588b63d6a16d2dc3a2ed67764800520f934",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "- `which gh-axi chrome-devtools-axi 2>/dev/null; npx -y gh-axi --version 2>/dev/null | head -1`",
-        "network_evidence": "- **Zero-install first:** `npx -y <axi> …` before asking the user to `npm i -g`.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "mcp",
-        "summary_ko": "외부 도구를 에이전트가 쓸 때 어떤 AXI 인터페이스를 고를지 정해 주는 라우터입니다. GitHub, 브라우저, 데이터베이스, 클라우드처럼 작업 영역을 파악해 맞는 AXI를 고르고 그 이유를 함께 알려 줍니다. 에이전트 친화적인 CLI를 설계하거나 점검할 때는 원칙과 빌드 기준을 안내하며, MCP나 원시 CLI와 비교해 어떤 방식이 맞는지 판단하는 데도 쓸 수 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "외부 도구 선택",
-            "에이전트용 CLI 설계",
-            "GitHub 작업 라우팅",
-            "AXI와 MCP 비교"
-          ]
-        },
-        "use_when": "GitHub, 브라우저, Slack 등 외부 도구를 에이전트가 써야 하는데 어떤 인터페이스를 고를지 모를 때"
       }
     },
     "molly554/replycueai_public:skills/comment-threat-scanner/SKILL.md": {
@@ -28258,31 +28224,33 @@
     "openartifactsai/open-artifacts:skills/open-artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8990b0a943e0521d7ffcb1b18759bd9bd325fad0",
+      "skill_md_hash": "e8a92b6dcde0065a9de8c5964118e4f1d509976e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "productivity",
         "code_evidence": "node <skill>/scripts/open-artifacts.mjs artifact '{\"action\":\"list\",\"scope\":\"types\"}'",
-        "network_evidence": "`Artifact {action: \"import\", source: \"<the link>\"}` (or `open-artifacts import <the link>`) makes a local copy",
+        "network_evidence": "Artifact {action: \"publish\", type_url: \"open-artifacts://type/<type id>\", title: \"<a short title>\", open: \"after_first_write\"}",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "슬라이드, 디자인 시안, 화이트보드, 데이터 대시보드, 문서, 짧은 영상 등 원하는 유형을 골라 페이지 형태의 결과물을 만듭니다. 사용자는 페이지에서 직접 수정하고 내보내며, 댓글을 남기면 그 내용이 에이전트에게 전달되어 반영됩니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Open Artifacts 로컬 데몬을 통해 슬라이드, 디자인, 화이트보드, 대시보드, 문서, 모션 영상 같은 결과물을 폴더로 만들고, 브라우저 페이지에서 보고 편집하고 댓글을 달 수 있게 합니다. 페이지에 남긴 댓글은 에이전트에게 전달되어 수정에 반영되며, 결과물은 페이지에서 내보낼 수 있습니다. 결과물 유형은 사용자가 입력한 타입 이름이나 요청 내용에 맞춰 고릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "designer",
+            "product"
           ],
           "use_cases": [
             "슬라이드 제작",
-            "디자인 시안",
-            "대시보드 작성",
-            "문서 작성",
-            "댓글 기반 수정"
+            "디자인 시안 제작",
+            "대시보드 제작",
+            "문서 작성 및 댓글 검토",
+            "모션 영상 제작"
           ]
         },
-        "use_when": "발표 자료나 디자인 시안을 열어 보고 직접 고치거나 댓글로 수정 요청을 주고받아야 할 때"
+        "use_when": "발표 슬라이드나 랜딩 페이지처럼 여러 번 검토하고 고쳐 가며 공유할 결과물을 만들어야 할 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/affiliate-marketing/SKILL.md": {
@@ -31689,17 +31657,17 @@
     "rlaope/oh-my-hermes:agent-skills/omh-app-debugging/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "acc391cc753c2d9c8b34129945fde921a25285d9",
+      "skill_md_hash": "175ce059022912cbbe6d7fc0c9c737143842b0f9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Ask for, or plan, the one command that shows the wrong behaviour, and record its observed output before naming a cause.",
+        "code_evidence": "Do not execute tests, debuggers, or commands from OMH core; the executor runs them and the record takes only what it observed.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "debugging",
-        "summary_ko": "oh-my-hermes의 app-debugging 스킬은 애플리케이션 코드가 잘못 동작할 때 먼저 같은 실패를 재현하고 그 빈도를 측정하게 합니다. 이후 서로 다른 축의 가설 세 개 이상을 세우고, 가장 싸게 가설을 가르는 관찰을 골라 원인을 좁힙니다. 원인이 관찰로 확인된 뒤에만 수정안과 회귀 테스트를 넘기며, 증상이 사라졌다는 이유만으로 원인을 확정하지 않습니다.",
+        "summary_ko": "애플리케이션 코드가 잘못된 값을 내거나 간헐적으로 실패할 때 원인을 찾는 절차를 안내합니다. 먼저 실패를 측정 가능한 재현으로 확인하고, 경쟁 가설을 여러 축에서 세운 뒤 가장 싼 관찰로 원인을 좁힙니다. 원인이 확인되면 재현 테스트를 포함한 수정 근거를 정리하며, 재현되지 않은 상태에서는 수정안을 만들지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31707,11 +31675,12 @@
           ],
           "use_cases": [
             "버그 원인 분석",
-            "간헐적 테스트 실패 재현",
-            "회귀 테스트 작성"
+            "플레이키 테스트 디버깅",
+            "경쟁 상태 찾기",
+            "재현 절차 만들기"
           ]
         },
-        "use_when": "간헐적으로 실패하는 테스트나 값이 잘못 나오는 버그의 원인을 찾아야 할 때"
+        "use_when": "테스트가 가끔만 실패하거나 CI에서만 깨져서 실패 빈도를 측정하고 원인을 찾아야 할 때"
       }
     },
     "rmyndharis/antigravity-skills:skills/api-design-principles/SKILL.md": {

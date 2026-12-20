@@ -9837,47 +9837,17 @@
     "data-goblin/power-bi-agentic-development:plugins/custom-visuals/skills/deneb-visuals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "92af2f58c1f15998c31d3c25a494182f7adeb9f7",
+      "skill_md_hash": "1679d41dfb7af08f902a2db916d90b6d1fdf7edd",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "pbir visuals deneb \"Report.Report/Page.Page/RevenueByCategoryDeneb.Visual\" \\",
-        "network_evidence": "To retrieve current Power BI custom visual docs, search https://learn.microsoft.com and fetch the relevant pages.",
+        "code_evidence": "pbir visuals bind \"R.Report/P.Page/Rev.Visual\" --add \"dataset:Product.Category\" --type Column",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visualization",
-        "summary_ko": "Power BI 보고서 안에 Vega와 Vega-Lite 명세로 맞춤 차트를 만들고 다듬는 방법을 안내합니다. 불릿 차트나 KPI 카드처럼 기본 차트에 없는 시각화를 만들 때, 테마 색상과 교차 필터링을 적용하는 순서를 따라갈 수 있습니다. 스킬을 쓰는 에이전트가 명세 작성, 시각 요소 추가, 검증 명령을 실행하며 보고서 구조를 바꿉니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "data",
-            "designer"
-          ],
-          "use_cases": [
-            "Power BI 맞춤 차트",
-            "Vega-Lite 명세 작성",
-            "KPI 카드 제작",
-            "교차 필터링 설정"
-          ]
-        },
-        "use_when": "Power BI 보고서에 기본 차트로 표현할 수 없는 불릿 차트나 KPI 카드를 Vega-Lite 명세로 넣어야 할 때"
-      }
-    },
-    "data-goblin/power-bi-agentic-development:plugins/custom-visuals/skills/r-visuals/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "6cf196d294e6f12e310b18e00967c520b537fe66",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "pbir visuals r \"Report.Report/Page.Page/RevenueByDateR.Visual\" --script-file chart.r",
-        "network_evidence": "To retrieve current R visual / package support docs, search https://learn.microsoft.com and fetch the relevant pages.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Power BI 보고서 캔버스에 ggplot2 기반 R 시각화를 만들고 스크립트를 넣는 방법을 안내합니다. 비주얼을 추가한 뒤 데이터 열을 연결하고, 빈 데이터 처리와 print(p) 호출을 포함한 R 코드를 작성해 주입하며, 바인딩과 검증까지 진행합니다. 정적 PNG로 그려지는 결과는 상호작용이 없어 통계 계산이 렌더링 시점에 필요한 차트에 맞습니다.",
+        "summary_ko": "Power BI 보고서에 들어가는 Deneb 시각화의 Vega-Lite 또는 Vega 스펙을 PBIR 형식에 맞춰 작성하고 고치는 스킬입니다. 데이터셋 필드 바인딩, 테마 색상, 교차 필터링 설정 같은 Deneb 2.0 규칙을 지키도록 스펙을 다듬고, pbir CLI로 바인딩과 검증까지 진행합니다. 커뮤니티 템플릿을 2.0 형식으로 옮기는 절차도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9885,13 +9855,12 @@
             "developer"
           ],
           "use_cases": [
-            "Power BI R 비주얼",
-            "ggplot2 차트",
-            "통계 시각화",
-            "PBIR 스크립트 주입"
+            "Power BI 시각화",
+            "Vega-Lite 스펙 편집",
+            "커뮤니티 템플릿 이전"
           ]
         },
-        "use_when": "Power BI 보고서에 신뢰구간이나 예측 밴드처럼 렌더링 때 계산해야 하는 통계 차트를 ggplot2로 넣어야 할 때"
+        "use_when": "Power BI 보고서의 Deneb 차트 스펙을 바꾸거나 커뮤니티 템플릿을 2.0 형식으로 옮겨야 할 때"
       }
     },
     "databricks/databricks-agent-skills:skills/databricks-aibi-dashboards/SKILL.md": {
@@ -12181,17 +12150,17 @@
     "el4cteo/roblox-skills:skills/roblox-analytics-liveops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bd9f8d6d2c4172d91c9ead4b93ce699df7b497b8",
+      "skill_md_hash": "b5f9698c61d6242b9cdf8116ad7ae947f46ef027",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "data",
-        "code_evidence": null,
-        "network_evidence": "`POST /cloud/v2/users/{userId}/notifications` (e.g. \"your crops are ready\", \"event starts now\").",
-        "requires_external_account": false,
+        "account_evidence": "Creator Hub or the Open Cloud experimentation API (`roblox-open-cloud`).",
+        "category": "development",
+        "code_evidence": "local AnalyticsService = game:GetService(\"AnalyticsService\")",
+        "network_evidence": "Open Cloud `POST /cloud/v2/users/{userId}/notifications` (e.g. \"your crops are ready\", \"event starts now\").",
+        "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "data-analysis",
-        "summary_ko": "로블록스 게임의 경제, 온보딩, 레벨 진행 흐름을 분석 이벤트로 기록해 Creator Hub 대시보드에서 확인하는 방법을 정리합니다. 재배포 없이 밸런스 값과 기능 플래그를 바꾸고, A/B 실험과 출석 보상, 시즌 패스, 기간 한정 이벤트를 운영하는 흐름도 다룹니다. 배지와 재참여 알림을 함께 설계할 때도 참고할 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Roblox 게임에서 재화 흐름, 튜토리얼 단계, 레벨 진행, 사용자 정의 이벤트를 서버에서 기록해 Creator Hub 대시보드로 보게 해 줍니다. 게임 안에서 밸런스 값을 바꾸거나 A/B 실험을 돌리고, 배지와 알림으로 재방문을 유도하는 방법도 정리합니다. 이벤트 기간, 일일 보상, 시즌 패스 같은 라이브 운영 패턴도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12199,13 +12168,13 @@
             "product"
           ],
           "use_cases": [
-            "게임 분석 이벤트",
+            "게임 데이터 분석",
             "A/B 테스트",
             "라이브 이벤트 운영",
-            "원격 설정 관리"
+            "배지와 알림 관리"
           ]
         },
-        "use_when": "로블록스 게임의 경제 밸런스나 온보딩을 손보고, A/B 테스트나 기간 한정 이벤트를 계획해야 할 때"
+        "use_when": "Roblox 게임의 재화 밸런스나 튜토리얼 이탈 지점을 데이터로 확인하고 싶을 때"
       }
     },
     "el4cteo/roblox-skills:skills/roblox-data-stores/SKILL.md": {
@@ -14744,59 +14713,61 @@
     "galleonlabs/hypergrok-trading-desk:skills/desk-operating-model/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fd449de1529594fb2eb805e613f330a656eeb3ba",
+      "skill_md_hash": "122de2b04d5fd84bc0d3de925ea84f43d9039dc5",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "While `scripts/standing_mandate.py` reports it valid, an order inside it needs no approval by id.",
-        "network_evidence": "Market Analyst | Live Hyperliquid market data and briefs | Trading Floor | no",
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Grok Bot 워크스페이스에서 HyperGrok 트레이딩 데스크를 꾸릴 때, 봇 여섯 개의 역할과 자리, 공유 작업 폴더의 구조를 정리해 줍니다. 숫자마다 출처와 시각을 붙이고 확인하지 못한 자료는 '확인 불가'로 따로 표시하는 근거 기준과, 봇끼리 주고받는 인계 양식으로 누가 무엇을 맡는지 분명히 합니다.",
+        "runs_external_code": false,
+        "subcategory": "business-ops",
+        "summary_ko": "HyperGrok 트레이딩 데스크를 여러 Grok Bot이 팀으로 움직이는 방식을 정리한 운영 원칙입니다. 봇별 역할과 좌석, 공유 작업 폴더 구조, 근거 기록 기준, 사용자 승인 절차, 봇 간 인계 양식을 정해 두어 데스크 설정이나 업무 담당이 헷갈릴 때 기준으로 삼을 수 있습니다. 거래 한 건의 진행 절차는 다른 스킬에서 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general"
+            "general",
+            "product"
           ],
           "use_cases": [
-            "트레이딩 데스크 구성",
+            "트레이딩 데스크 운영",
             "봇 역할 분담",
-            "거래 요청 분류",
-            "인계 양식 작성"
+            "거래 승인 절차",
+            "봇 간 인계"
           ]
         },
-        "use_when": "여러 봇이 함께 움직이는 트레이딩 데스크를 처음 설정하거나, 어느 봇이 맡을지 헷갈리는 요청이나 정해진 거래 흐름에 맞지 않는 요청을 받았을 때"
+        "use_when": "트레이딩 데스크를 처음 설정하면서 어떤 봇이 어떤 일을 맡을지 정해야 할 때"
       }
     },
     "galleonlabs/hypergrok-trading-desk:skills/desk-post-trade-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7432314593fa8f7f704cde7433ab5d4a2ba70462",
+      "skill_md_hash": "5b24167ff6a352b99a9f921f81909bb7260e9ff7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- `userFunding` for the holding window",
+        "account_evidence": "- `userFills` / `userFillsByTime` for the window: price, size, fee, side, `crossed`",
         "category": "finance",
         "code_evidence": null,
         "network_evidence": "- `userFills` / `userFillsByTime` for the window: price, size, fee, side, `crossed`",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "finance",
-        "summary_ko": "hypergrok 트레이딩 데스크의 거래를 거래소 체결 기록으로 복기해, 과정 준수와 손익을 따로 평가하는 절차입니다. 진입과 청산 슬리피지, 수수료, 펀딩, 손절 보호 공백을 계산하고 반복 가능한 발견 하나를 남기며, 주간 데스크 리뷰와 사고 리뷰도 함께 정리합니다. 데스크 시스템 안에서 주문 전송 후나 거래 종료 시 호출되는 구성 요소입니다.",
+        "summary_ko": "매매 후 거래소 체결 기록을 바탕으로 데스크 일지를 남기고 거래를 복기하는 절차입니다. 진행 과정의 준수 여부와 결과를 따로 평가하며, 체결 슬리피지, 수수료, 펀딩 비용을 측정합니다. 거래마다 반복 가능한 발견 하나를 정리하고, 주간 데스크 리뷰와 인시던트 기록도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "data"
+            "data",
+            "researcher"
           ],
           "use_cases": [
             "거래 복기",
-            "주간 데스크 리뷰",
-            "체결 기록 분석",
-            "사고 리뷰"
+            "체결 비용 분석",
+            "주간 트레이딩 리뷰",
+            "인시던트 기록"
           ]
         },
-        "use_when": "거래 주문을 보낸 뒤 체결과 손절 보호 과정을 점검하고, 주간 손익과 비용을 정리해야 할 때"
+        "use_when": "거래가 청산되었거나 주문을 보낸 뒤 체결 결과를 돌아보고 싶을 때"
       }
     },
     "galleonlabs/hypergrok-trading-desk:skills/hyperliquid-account/SKILL.md": {
@@ -24156,34 +24127,6 @@
           ]
         },
         "use_when": "랜딩 페이지 히어로 문구나 광고 카피를 여러 버전으로 뽑아 어떤 것을 쓸지 비교해야 할 때"
-      }
-    },
-    "melodic-software/claude-code-plugins:.claude/skills/control-claude-code-plugins/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e89fe7f54b213f6a033b2ae196da3ea6397a4775",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "The run uses the account Claude Code is already signed in with and never signs in or out.",
-        "category": "ai-agents",
-        "code_evidence": "Each section below hands off to the driving tool's section of the same name",
-        "network_evidence": "The run uses the account Claude Code is already signed in with and never signs in",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "claude-code-plugins 저장소의 플러그인 스킬을 Claude Code 세션에서 한 플러그인씩 실행하고 결과를 확인하도록 돕는 제어 스킬입니다. 기능별 진입점을 순서대로 열어 보고, 단계별 실행 결과와 화면 캡처를 기록합니다. 저장소 플러그인 동작을 점검하려는 개발자에게 맞습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "플러그인 스킬 점검",
-            "Claude Code 세션 제어",
-            "스킬 동작 기록"
-          ]
-        },
-        "use_when": "플러그인 저장소의 스킬이 실제 Claude Code 세션에서 제대로 동작하는지 한 플러그인씩 확인해야 할 때"
       }
     },
     "melonjs/melonjs:packages/melonjs/skills/melonjs-effects-and-shaders/SKILL.md": {
@@ -38200,6 +38143,36 @@
           ]
         },
         "use_when": "Atlas Agent에서 특정 작업을 맡길 새 스킬을 만들거나 기존 스킬의 지시문과 보조 파일을 고쳐야 할 때"
+      }
+    },
+    "trycarlos/carlos:.claude/skills/software-blueprint/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "041d63133a08d2f2408d0397ea291c0e7a95e168",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "light blueprint:check\": fix every error; fix warnings unless one is deliberate.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "blueprints 폴더 아래의 프로젝트 아키텍처 모델을 수정하고 검증하는 작업을 돕습니다. 노드, 연결, 흐름, 의사결정, 로드맵을 고친 뒤 검사와 빌드를 거쳐 그림을 렌더링하고 README 그림을 갱신합니다. 결과로 어떤 요소가 바뀌었는지와 검사 결과를 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "아키텍처 모델 수정",
+            "다이어그램 렌더링",
+            "README 그림 갱신",
+            "모델 검사"
+          ]
+        },
+        "use_when": "프로젝트의 아키텍처 다이어그램과 모델 파일을 고치고 검사한 뒤 README 그림까지 갱신해야 할 때"
       }
     },
     "tryproduck/produck-skills:skills/taste/SKILL.md": {

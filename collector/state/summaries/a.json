@@ -937,17 +937,17 @@
     "agent-of-empires/agent-of-empires:.claude/skills/record-pr-demo/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a960dd718313e3f10f4798ca0de1cc01193b4ef0",
+      "skill_md_hash": "5386767f85526d5d24c2f9f8496a59b1eb93f662",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": "cargo build --features web",
-        "network_evidence": "gh pr edit <N> --body-file <out-dir>/body.md --attach <out-dir>/<clip>.mp4",
+        "network_evidence": "description: Record a demo video of a PR's change by driving real Chromium against a real `aoe serve` with real tmux sessions, then attach the MP4 to the PR description, where it plays inline. Use whe",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "agent-of-empires 저장소의 PR 변경을 격리된 aoe 서버와 실제 tmux 세션에서 실제 Chromium으로 조작해 녹화합니다. 장면마다 캡션을 달고 프레임 확인용 이미지를 만든 뒤, 리뷰어가 PR 설명에서 바로 재생할 수 있는 MP4로 정리해 첨부하는 과정을 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "실제 Chromium으로 로컬에서 띄운 aoe 서버와 tmux 세션을 조작해 PR의 변경 동작을 짧은 MP4 영상으로 녹화하고, 그 영상을 PR 설명에 첨부하도록 안내합니다. 녹화 장면 구성, 화면 캡션, 프레임 시트 확인 절차를 포함하며, 게시 전에는 사용자 확인을 받도록 되어 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -955,11 +955,11 @@
           ],
           "use_cases": [
             "PR 데모 영상",
-            "대시보드 화면 녹화",
+            "화면 녹화",
             "PR 설명 첨부"
           ]
         },
-        "use_when": "리뷰어에게 PR의 대시보드 변경이 실제로 동작하는 모습을 영상으로 보여 줘야 할 때"
+        "use_when": "코드 리뷰어에게 PR의 대시보드 변경이 실제로 동작하는 모습을 영상으로 보여줘야 할 때"
       }
     },
     "agentera/agently-skills:skills/agently-agentic-design/SKILL.md": {
@@ -20271,6 +20271,36 @@
         "use_when": "여러 모델의 답변 중 어느 쪽이 나은지 자동으로 가려야 하는데 판정이 순서에 따라 바뀔 때"
       }
     },
+    "kylonai/self-driving-seo:skills/seo-template-source/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2604ca835e96c77a35068e20f4e1d31fe654b119",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Create a custom App named \"Self-driving SEO\" in the current Room with its first draft.",
+        "category": "development",
+        "code_evidence": "pnpm install --frozen-lockfile, then `validate:push` with this App's id and URL",
+        "network_evidence": "Commit, push, wait for the preview.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Kylon 데이터 앱 템플릿으로 만든 셀프 드라이빙 SEO 앱의 소스를 받아, 현재 룸에 빈 데이터베이스를 가진 새 앱으로 직접 빌드하는 절차를 안내합니다. 앱은 첫 화면, 개선 실행 목록, AI 답변 확인, 학습된 규칙을 보는 전략 화면, 주간 보고서를 제공하며 무료 kylon.io 감사 결과를 가져올 수 있습니다. 샘플 사이트나 답변은 넣지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "marketer"
+          ],
+          "use_cases": [
+            "앱 빌드",
+            "SEO 앱 포크",
+            "템플릿 설치",
+            "SEO 감사 가져오기"
+          ]
+        },
+        "use_when": "셀프 드라이빙 SEO 앱을 직접 빌드하거나 이 소스를 포크해 새 앱을 만들어야 할 때"
+      }
+    },
     "lafalin/application-essay-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24062,36 +24092,6 @@
           ]
         },
         "use_when": "프로젝트 README를 새로 쓰거나 API 함수에 문서 주석을 달아야 할 때"
-      }
-    },
-    "moizibnyousaf/marketing-cli:skills/app-store-screenshots/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "abaacfa0d8e276d568818a749b5100b7b8a5fc31",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "bunx create-next-app@latest . --typescript --tailwind --app --src-dir --no-eslint --import-alias \"@/*\"",
-        "network_evidence": "bunx create-next-app@latest . --typescript --tailwind --app --src-dir --no-eslint --import-alias \"@/*\"",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "앱 스토어에 올릴 아이폰·아이패드 스크린샷을 광고 문구와 함께 만드는 Next.js 페이지를 구성합니다. 실제 앱 캡처 이미지를 기기 틀에 넣고 슬라이드마다 아이디어 하나를 담은 헤드라인을 얹은 뒤, 애플이 요구하는 해상도의 PNG로 내보낼 수 있습니다. 브랜드 색과 폰트, 기능 목록을 물어본 다음 문구 초안을 먼저 확인하고 레이아웃을 만듭니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "developer",
-            "marketer"
-          ],
-          "use_cases": [
-            "앱 스토어 스크린샷",
-            "마케팅 이미지 제작",
-            "기기 목업 배치"
-          ]
-        },
-        "use_when": "앱 출시를 앞두고 App Store Connect에 올릴 여러 해상도의 스크린샷이 필요할 때"
       }
     },
     "moksa1123/taiwan-ecommerce-toolkit:logistics-cli/assets/taiwan-logistics/SKILL.md": {
@@ -30380,31 +30380,32 @@
     "rlaope/oh-my-hermes:agent-skills/omh-accessibility-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "60952729507084e080544ceead46870894ec1a84",
+      "skill_md_hash": "e09360f6180c02f2bcb59cc0f884c56f80b61ffc",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Run the same lanes sequentially or name the unavailable capability.",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "accessibility",
-        "summary_ko": "웹 페이지나 컴포넌트의 접근성을 WCAG 2.2 AA 기준으로 점검하는 절차를 안내합니다. 의미 구조, 키보드 포커스, 스크린리더 안내, 터치 타깃, 명도 대비, 확대 시 레이아웃을 각각 나누어 확인하고, 발견 사항을 규칙 ID와 심각도, 자동 수정 가능 여부와 함께 정리합니다. 실제 관찰 증거가 없으면 통과 판정을 내리지 않고 보류나 차단으로 표시합니다.",
+        "summary_ko": "웹 화면이나 컴포넌트가 WCAG 2.2 AA 기준을 충족하는지 점검할 계획을 세웁니다. 의미 구조, 키보드 포커스, 스크린리더 안내, 터치 타깃, 색 대비, 확대 시 재배치를 각각 나눠 확인하고, 규칙 ID와 기준 번호, 심각도, 수정 방식을 붙인 항목 목록을 만듭니다. 수정은 구조만으로 정해지는 것과 내용 판단이 필요한 것으로 나뉘며, 실제로 확인된 증거가 없으면 통과 대신 보류나 차단으로 판정합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "접근성 감사",
-            "WCAG 점검",
-            "키보드 탐색 점검",
-            "스크린리더 점검"
+            "WCAG 2.2 AA 점검",
+            "키보드 포커스 확인",
+            "스크린리더 검토",
+            "색 대비 점검"
           ]
         },
-        "use_when": "웹 화면이 WCAG 2.2 AA를 만족하는지 키보드와 스크린리더 기준으로 점검하고 수정 목록을 만들어야 할 때"
+        "use_when": "웹 결제 화면이 키보드만으로 끝까지 진행되고 스크린리더가 오류 메시지를 읽어 주는지 확인해야 할 때"
       }
     },
     "rmyndharis/antigravity-skills:skills/airflow-dag-patterns/SKILL.md": {

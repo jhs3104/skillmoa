@@ -8891,6 +8891,34 @@
         "use_when": "영업 리스트에 보낼 B2B 콜드 이메일과 후속 메일 시퀀스를 세그먼트별로 새로 짜야 할 때"
       }
     },
+    "coros-hq/shadcn-table-library:.agents/skills/storybook-setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8f23aa963b890edf1d4da6d7a687bd8628a20f5f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run `npx storybook skills setup` from the project root (or the Storybook package in a monorepo).",
+        "network_evidence": "Run `npx storybook skills setup` from the project root (or the Storybook package in a monorepo).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "이미 설치된 Storybook을 프로젝트에 맞게 설정하고, 실제 컴포넌트를 보여 줄 stories와 preview 파일을 갖추도록 돕습니다. Storybook이 없거나 버전이 낮으면 설치나 업그레이드 스킬로 넘기고, 설정 명령의 출력 단계를 빠짐없이 따라 진행합니다. 특정 컴포넌트의 stories를 새로 쓰거나 고치는 작업은 별도의 스킬을 씁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Storybook 설정",
+            "preview 파일 구성",
+            "컴포넌트 stories 준비"
+          ]
+        },
+        "use_when": "프로젝트에 Storybook이 이미 설치되어 있는데 preview 파일과 실제 컴포넌트용 stories를 설정해야 할 때"
+      }
+    },
     "correr-zhou/code2image-master:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9775,30 +9803,31 @@
     "data-goblin/power-bi-agentic-development:plugins/etl/skills/executing-spark/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4206a930b0c5aaab76a1a5751ecae0da05ba74ad",
+      "skill_md_hash": "1223e27c8f4cd54b3e743a3601ff54367745dc7e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- Azure CLI authenticated (`az login`)",
+        "account_evidence": "Auth: an Entra token with the four scopes in [livy-api.md](../../wiki/livy-api.md); never print or log it. A `fab` token fails on OneLake reads",
         "category": "data",
-        "code_evidence": "WS_ID=$(fab get \"Workspace.Workspace\" -q \"id\" | tr -d '\"')",
-        "network_evidence": "Base URL: `https://api.fabric.microsoft.com/v1/workspaces/{wsId}/lakehouses/{lhId}/livyapi/versions/2023-12-01`",
+        "code_evidence": "Run ephemeral Fabric Spark jobs through the lakehouse Livy API.",
+        "network_evidence": "Base URL `https://api.fabric.microsoft.com/v1/workspaces/{wsId}/lakehouses/{lhId}/livyapi/versions/2023-12-01`; ids from `fab get ... -q id`",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "Fabric 레이크하우스의 Delta 테이블을 Spark SQL로 조회하고 변환한 결과를 다시 테이블로 저장할 수 있습니다. 노트북 파일을 만들지 않고 PySpark 코드를 순서대로 보내 결과를 받으며, 작업이 끝나면 임시 세션을 정리하는 절차를 따릅니다. 여러 단계를 대화형으로 확인하며 ETL을 진행할 때 맞는 방식입니다.",
+        "subcategory": "database",
+        "summary_ko": "Fabric 레이크하우스의 Livy API로 노트북 항목 없이 Spark 작업을 실행합니다. 대화형 세션으로 여러 문장을 차례로 실행하거나, 파일을 올려 사람 개입 없이 배치 작업을 돌리는 방식을 안내합니다. 작업이 끝나면 세션을 정리하도록 되어 있고, 문장 결과와 노트북 실행 결과를 구분해 확인하는 방법도 담겨 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "data"
+            "data",
+            "developer"
           ],
           "use_cases": [
-            "Fabric Spark 작업",
-            "Delta 테이블 ETL",
-            "노트북 없이 PySpark 실행"
+            "Spark 작업 실행",
+            "Fabric 레이크하우스 데이터 처리",
+            "Livy 배치 작업",
+            "ETL 변환"
           ]
         },
-        "use_when": "노트북을 만들지 않고 Fabric Spark에서 PySpark 코드로 레이크하우스 Delta 테이블을 읽고 바꿔야 할 때"
+        "use_when": "노트북을 따로 만들지 않고 Fabric 레이크하우스 데이터를 일회성 Spark 변환으로 처리해야 할 때"
       }
     },
     "datadrivenconstruction/ddc_skills_for_ai_agents_in_construction:5_DDC_Innovative/digital-twin-sync/SKILL.md": {
@@ -23433,19 +23462,19 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-3d-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e657c0d7353f8b53fee3615a0d5d0dbe8ea26b1d",
+      "skill_md_hash": "9b26c1d9afca635f9266db3b5cde3f269524fd5d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "await loader.preload([{ name: \"fox\", type: \"glb\", src: \"models/fox.glb\" }]);",
-        "network_evidence": "await loader.preload([{ name: \"fox\", type: \"glb\", src: \"models/fox.glb\" }]);",
+        "code_evidence": "npx gltfpack -i rock.glb -o rock-small.glb -kn",
+        "network_evidence": "npx gltfpack -i rock.glb -o rock-small.glb -kn",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "glTF/GLB 3D 씬과 OBJ/MTL 모델을 melonJS 게임에 불러오는 방법을 다룹니다. 씬의 크기와 좌표계, 조명, 그림자 설정을 맞추고, 애니메이션 클립과 스킨된 캐릭터를 재생하며, 무기 같은 물체를 뼈대 노드에 붙여 따라 움직이게 하는 절차를 안내합니다. 자주 생기는 색과 방향 문제의 원인도 함께 정리되어 있습니다.",
+        "subcategory": "frontend",
+        "summary_ko": "melonJS에서 glTF/GLB 씬, OBJ/MTL 모델을 불러와 게임 세계에 배치하는 방법을 정리합니다. 씬 로드 옵션과 좌표계 변환, 재질 지원 범위, 조명과 그림자, 뼈대 캐릭터의 애니메이션과 크로스페이드, 노드에 물건 붙이기, 파일 경량화까지 다룹니다. 로더가 읽는 항목과 읽지 못하는 항목을 구분해 알려줍니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
@@ -23453,10 +23482,10 @@
             "3D 모델 로딩",
             "glTF 씬 배치",
             "캐릭터 애니메이션",
-            "그림자 설정"
+            "melonJS 3D 렌더링"
           ]
         },
-        "use_when": "Blender에서 내보낸 glTF 씬이나 리깅된 캐릭터를 melonJS 게임에 넣고 걷기와 달리기 애니메이션을 전환해야 할 때"
+        "use_when": "Blender에서 내보낸 glTF나 GLB 모델을 melonJS 게임 씬에 넣고 애니메이션과 그림자까지 맞춰야 할 때"
       }
     },
     "melvynx/video-agent-skills:skills/insta-audit/SKILL.md": {
@@ -24916,35 +24945,6 @@
           ]
         },
         "use_when": "블로그 글이나 뉴스레터를 쓰면서 자료 조사, 인용 정리, 섹션별 피드백을 받고 싶을 때"
-      }
-    },
-    "moizibnyousaf/marketing-cli:skills/agent-email-inbox/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "73e6dd1e47a86c25288c21ed4c2f4338c87714bc",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Resend API 키와 웹훅 시크릿이 필요합니다.",
-        "category": "ai-agents",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
-        "network_evidence": "ngrok http --domain=myagent.ngrok.io 3000",
-        "requires_external_account": true,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "Resend로 AI 에이전트가 받을 전용 이메일 수신함을 구성하고, 웹훅 서명 검증과 보안 단계를 적용해 이메일 속 악성 지시(프롬프트 인젝션)를 걸러 내도록 도와줍니다. 도메인 설정, 로컬 개발용 터널링, 허용 목록과 내용 필터 같은 5단계 보안 중 적합한 수준을 고르고, 검증을 통과한 메일만 에이전트에 전달하는 웹훅 핸들러를 만드는 순서로 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "에이전트 이메일 수신",
-            "웹훅 설정",
-            "프롬프트 인젝션 방어",
-            "이메일 보안 설정"
-          ]
-        },
-        "use_when": "AI 에이전트가 이메일을 받고 답장하게 만들어야 하는데 외부 발신자의 악성 지시가 걱정될 때"
       }
     },
     "moizibnyousaf/marketing-cli:skills/audience-research/SKILL.md": {
@@ -26708,32 +26708,30 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-development/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2f0c1825c676c2f716775eb3e4f65a2a55828467",
+      "skill_md_hash": "ec9457c8bd7a86ea16a1243c2255b4b44a659559",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "pnpm nocobase skills sync",
-        "network_evidence": "Current application templates run `pnpm nocobase skills sync` automatically through `postinstall`",
+        "network_evidence": "curl -H \"x-api-key: <key>\" http://127.0.0.1:13000/main/api/swagger",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "NocoBase 3 애플리케이션 안에서 업무 페이지, 관리 화면, 권한, API 엔드포인트, 데이터 모델, 테스트까지 기능을 한 번에 구현하도록 안내합니다. 기능 계획을 먼저 세운 뒤 프론트엔드와 백엔드를 함께 만들고, 목록·상세·폼의 로딩과 실패 상태를 처리합니다. 필요한 플러그인이 이미 있으면 재사용하고, 시스템 설정의 사용자와 권한 관리 같은 관리 화면도 기본으로 포함합니다.",
+        "summary_ko": "NocoBase 3 애플리케이션 안에서 업무 화면, 관리 메뉴, API, 데이터 모델, 권한, 테스트까지 한 기능을 끝까지 구현하는 절차를 안내합니다. 요구사항을 정리한 뒤 프론트엔드와 백엔드를 함께 맞추고, 페이지가 실제 엔드포인트를 호출해 저장과 갱신이 동작하는지 확인합니다. 플러그인 전용 작업이나 템플릿 업그레이드는 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "NocoBase 앱 기능 개발",
-            "업무 페이지 구현",
-            "권한 설정",
+            "NocoBase 앱 개발",
+            "업무 화면 구현",
             "API 엔드포인트 작성",
-            "관리자 설정 화면 구성"
+            "권한 설정"
           ]
         },
-        "use_when": "NocoBase 3 앱에 판매 관리나 승인 업무 같은 새 업무 화면과 데이터 흐름을 실제 동작하는 기능으로 추가해야 할 때"
+        "use_when": "NocoBase 3 앱에 주문이나 승인 같은 업무 화면과 API를 추가하고 권한과 시스템 설정 메뉴까지 갖춰야 할 때"
       }
     },
     "nocodehack/make-short:SKILL.md": {
@@ -42817,11 +42815,6 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "bde1a8d11c70bf4549bb44c1f550bbb28bb320d1"
-    },
-    "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-development/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "ff45ab6c67267025dd7db343da00c77328116ecb"
     },
     "noique/cross-border-ecommerce-skills:outbound-prospecting/linkedin-prospecting/SKILL.md": {
       "prompt_version": "v6",
