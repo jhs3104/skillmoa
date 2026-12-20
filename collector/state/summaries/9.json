@@ -6005,6 +6005,35 @@
         "use_when": "제품 공개 영상을 3D 렌더 느낌으로 만들려고 Seedance 2.0에 넣을 프롬프트가 필요할 때"
       }
     },
+    "bharinosha/stock-research:skills/core/alphagbm-report-breakdown/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d09efbfdbf95ffc08a4dfdda7c67d55607e72f76",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "python3 \"<skill-dir>/scripts/run.py\" report --slug <published-report-slug> --revision <published-revision> --lang en",
+        "network_evidence": "python3 \"<skill-dir>/scripts/run.py\" report --slug <published-report-slug> --revision <published-revision> --lang en",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "investing",
+        "summary_ko": "stock-research의 AlphaGBM 연구 데이터에서 공개된 기관 리서치 보고서를 골라, 기관의 투자 의견과 원래 평가, 핵심 가정, 위험 요인을 출처와 발행일과 함께 정리해 줍니다. 기관 의견과 해석을 구분해 보여 주고, 이후 확인할 검증 시점도 함께 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "기관 리서치 요약",
+            "투자 의견 비교",
+            "투자 가정과 위험 점검"
+          ]
+        },
+        "use_when": "공개된 기관 리서치 보고서의 투자 의견과 가정, 위험을 출처 날짜별로 따져 봐야 할 때"
+      }
+    },
     "billy-enrizky/openbrowser-ai:plugin/skills/file-download/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8696,17 +8725,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "16512533d746ddd79baf993e836e85964590bae2",
+      "skill_md_hash": "faec5406f263bc55fb14313a0378a68c3b8f6fec",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "Use `run_command` only after verifying the source and obtaining permission.",
-        "network_evidence": "Prefer Coddy's installer for remote sources: it writes the operator's marketplaces.json for you.",
+        "network_evidence": "For third-party MCP servers, use `websearch` and `webfetch` to verify the official repository or registry entry",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자신의 설정을 대화로 바꿔 줍니다. 모델, 제공자, 로그, 권한 같은 값을 확인하고 바꿀 내용을 먼저 정리해 보여 준 뒤, 사용자가 저장에 동의해야 설정 파일에 반영합니다. MCP 서버와 스킬을 찾아 추가, 갱신, 제거하는 일도 함께 돕습니다.",
+        "summary_ko": "Coddy 자체의 설정을 대화로 바꿀 수 있게 돕는 스킬입니다. 모델, 공급자, 로그, 권한 같은 config.yaml 항목을 먼저 임시로 준비해 보여 주고, 사용자가 저장에 동의해야 실제 설정 파일에 반영합니다. 잘못된 변경은 이전 설정으로 되돌릴 수 있고, MCP 서버와 스킬은 찾아서 추가, 수정, 제거하는 절차를 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8714,12 +8743,13 @@
             "general"
           ],
           "use_cases": [
-            "Coddy 설정 변경",
-            "MCP 서버 관리",
-            "스킬 설치"
+            "에이전트 설정 변경",
+            "MCP 서버 설치",
+            "스킬 설치",
+            "설정 롤백"
           ]
         },
-        "use_when": "모델을 바꾸거나 MCP 서버, 스킬을 추가·제거하고 싶은데 설정 파일을 직접 고치기 번거로울 때"
+        "use_when": "Coddy의 모델이나 권한 같은 설정을 바꾸거나 MCP 서버, 스킬을 새로 설치하고 싶을 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -18846,31 +18876,31 @@
     "isitcredible/research_skills:audit-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b6cb2bf7cee73d6095e654e704670230dadb8e15",
+      "skill_md_hash": "d2785d5f7618f895218d03e780004c6e923caecd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Re-run scripts load-bearing findings rest on; widen on any discrepancy.",
+        "code_evidence": "a. **Re-run** scripts load-bearing findings rest on; widen on any discrepancy.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "완료된 review 실행 결과를 점검해 빠진 단계와 산출물을 채우고, 논문의 수식·표·그림·주장이 빠짐없이 다뤄졌는지 확인합니다. 수치는 스크립트를 다시 실행해 인쇄본과 로그에 맞는지 대조하고, 틀린 부분은 리뷰 파일에서 고칩니다. 주장을 바꾸는 수정은 판정 단계로 돌려보내며, 모든 수정 내역은 CHANGELOG.md에 기록합니다.",
+        "summary_ko": "완료된 review 실행 결과에서 단계별 산출물과 인쇄된 수식, 표, 그림, 주장이 빠짐없이 다뤄졌는지 확인합니다. 수치는 스크립트를 다시 돌려 인쇄본과 로그에 맞는지 대조하고, 발견된 오류는 해당 파일에서 고쳐 변경 기록을 남깁니다. 결론을 바꾸는 수정은 판정 단계로 되돌려 다시 판단하게 하며, 이 스킬이 주장의 진위를 직접 매기지는 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "researcher",
-            "writer"
+            "data"
           ],
           "use_cases": [
-            "논문 검토 점검",
-            "재현성 확인",
-            "수치 대조",
-            "리뷰 수정 기록"
+            "논문 재현 검증",
+            "수치 재계산",
+            "연구 검토 감사",
+            "인용 대조"
           ]
         },
-        "use_when": "검토 작업을 마친 뒤 누락된 항목과 수치 오류가 없는지 점검하고, 완료된 리뷰에 새 실험 결과를 추가해야 할 때"
+        "use_when": "review 스킬로 끝낸 논문 검토 결과에서 빠진 항목이 있는지 확인하고 인쇄된 수치와 인용을 대조해야 할 때"
       }
     },
     "ismail9k/skills:skills/answer-pr-reviews/SKILL.md": {
@@ -42482,32 +42512,32 @@
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/implement-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9cb2e62b9b1bcca0003b1565eecb0a9544bd9c77",
+      "skill_md_hash": "d2fd1160312b5ee3496ce0fa7d23963e44405f4d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Dispatch requires an external reviewer backend such as Codex, Claude, Antigravity, or Grok, which the user must have set up with its own account or key",
         "category": "ai-agents",
-        "code_evidence": "Run `<diff command chosen in Phase 1b>` to see the diff.",
-        "network_evidence": "Dispatch uses `<python> dispatch-grok.py` and expects `Review-Grok.md`.",
-        "requires_external_account": false,
+        "code_evidence": "Dispatch the reviewer with `<python> <scripts-dir>/await-review.py`",
+        "network_evidence": "Dispatch uses dispatch-codex, dispatch-claude, dispatch-gemini.py, or dispatch-grok.py to send the prompt to external reviewer backends",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "스테이징된 변경이나 실행 계획을 Codex, Agy, Claude, Grok 중 하나 이상의 리뷰어에게 보내고, 받은 피드백을 Will fix·Decline 등으로 분류해 수정하는 과정을 반복합니다. 코드, 논문, 제안서, 일반 글 등 내용 유형에 맞는 검토 기준을 골라 요청을 만들고, 리뷰 결과를 라운드별로 정리해 마무리 요약을 제시합니다. 리뷰어를 직접 복사해 붙여 넣는 방식과 자동 실행 방식을 모두 지원합니다.",
+        "summary_ko": "스테이징된 변경이나 계획 문서를 다른 AI 리뷰어(Codex, Agy, Claude, Grok)에게 보내 검토받고, 받은 피드백을 Will fix, Decline, Needs discussion 등으로 분류해 수정하는 과정을 반복합니다. 코드, 논문, 제안서, 일반 텍스트 모두 대상으로 삼을 수 있으며, 라운드마다 남은 지적 사항을 정리해 루프를 언제 끝낼지 판단하게 돕습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
-            "writer",
-            "researcher"
+            "researcher",
+            "writer"
           ],
           "use_cases": [
             "코드 리뷰",
-            "문서 검토 반복",
-            "계획 검토",
-            "피드백 분류와 수정"
+            "논문 검토",
+            "제안서 검토",
+            "리뷰 루프 운영"
           ]
         },
-        "use_when": "스테이징한 코드나 문서 변경을 다른 AI 리뷰어에게 여러 차례 검토받으며 고쳐야 할 때"
+        "use_when": "스테이징한 코드나 문서 변경을 다른 AI 리뷰어에게 검토받고 지적 사항을 반영하며 여러 라운드 수정해야 할 때"
       }
     },
     "yzmw123/dify-workflow-dsl-skill:SKILL.md": {

@@ -3693,29 +3693,30 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "635efb1c3a05bf19f118852b938fdec273d4f45a",
+      "skill_md_hash": "63ff74c83cf27eb3ca02f81b3154cc0618039a97",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "It notarizes the app and the DMG with the `ardia` notarytool profile (an App Store Connect API key in the login keychain, set up 2026-09-26) and",
-        "category": "ai-agents",
+        "account_evidence": "RELEASE_PROVISIONING_PROFILE=<Developer ID profile> scripts/release.sh <version>",
+        "category": "devops",
         "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
-        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
+        "network_evidence": "gh release view v<version> -R ardia-browser/ardia --json body -q .body > /tmp/body.md",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Ardia 브라우저의 새 버전을 만들어 배포까지 한 번에 진행합니다. git 로그로 릴리스 노트를 쓰고, 버전과 빌드 번호를 올린 뒤 서명된 앱을 만들어 숨김 인스턴스에서 스모크 테스트합니다. 이어서 GitHub 릴리스와 Sparkle 업데이트 피드를 게시하고, 공개 사이트에 노트와 다운로드 링크를 반영합니다. 정식 버전과 나이틀리 버전을 나눠 처리합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "Ardia 브라우저의 릴리스를 처음부터 끝까지 진행하는 스킬입니다. git 로그로 릴리스 노트를 쓰고 버전을 올린 뒤 빌드, 서명, 패키징을 거쳐 스모크 테스트를 하고, GitHub 릴리스와 Sparkle 업데이트 피드를 올립니다. 마지막으로 ardia.dev의 릴리스 노트, 다운로드 링크, 랜딩 페이지 문구와 스크린샷을 새 버전에 맞게 고칩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "앱 릴리스 배포",
+            "릴리스 배포",
             "릴리스 노트 작성",
-            "업데이트 피드 게시"
+            "Sparkle 업데이트 배포",
+            "사이트 갱신"
           ]
         },
-        "use_when": "Ardia 수정 사항이 쌓여 새 정식 버전이나 나이틀리 빌드를 사용자에게 배포해야 할 때"
+        "use_when": "고친 내용을 모아 Ardia 새 버전을 안정판이나 나이틀리로 배포하고 사이트 릴리스 노트를 갱신해야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -7082,6 +7083,38 @@
           ]
         },
         "use_when": "Lean 4 프로젝트의 정리가 끝나 mathlib에 PR로 올리기 전, 스타일과 이름 규칙을 맞춰야 할 때"
+      }
+    },
+    "cbrock84/headcount:claude-directory/headcount/skills/ai-ml-governance/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "18c50ab47f3b25c8fe8579fb10a8dcbc0b919de3",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": "`references/sources.md` in this skill lists the outside authorities that settle the questions",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "business-ops",
+        "summary_ko": "AI 모델이나 AI 기능을 운영에 올리기 전에 사용 목적과 적용 범위를 정리하고, 평가 기준과 모니터링, 사람의 검토 절차, 문서화, 중단과 대체 경로까지 점검하는 거버넌스 절차를 안내합니다. 결과에 따라 사람이 얼마나 개입해야 하는지 영향 수준을 나눠 판단하도록 돕습니다. 신용, 고용, 의료 등 개인에게 중요한 결정에 쓰는 경우에는 법무 검토가 필요하다는 점도 함께 짚습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "product",
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "AI 모델 거버넌스",
+            "배포 전 점검",
+            "모델 평가 기준 설계",
+            "AI 위험 평가",
+            "모니터링 계획 수립"
+          ]
+        },
+        "use_when": "사내 AI 기능을 실제 고객에게 배포하기 전에 평가 기준과 모니터링 계획을 정해야 할 때"
       }
     },
     "cbrock84/headcount:plugins/corporate-strategy/skills/mergers-and-acquisitions/SKILL.md": {
@@ -15953,7 +15986,7 @@
     "homeassistant-ai/skills:.claude/skills/my-pr-checker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a73247aa41a0e2db6d0341a2a211bc5c30630cf4",
+      "skill_md_hash": "75637e65d8f57a95669ef4b1674c862ad06edeff",
       "summary": {
         "accesses_network": true,
         "account_evidence": "gh pr view \"$ARGUMENTS\" --repo homeassistant-ai/skills \\",
@@ -15963,19 +15996,19 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "homeassistant-ai/skills 저장소에 직접 올린 PR에 달린 리뷰 코멘트를 처리합니다. 미해결 리뷰 스레드와 새 코멘트를 분류해 코드를 고치고, 커밋과 푸시 후 각 스레드에 답글을 달고 해결합니다. 봇과 메인테이너의 지적은 근거를 확인한 뒤 반영하거나 이유를 밝히고 보류합니다. 여러 차례 리뷰를 거치며 체크 상태를 확인하고, 마지막에 결과를 채팅으로 보고합니다.",
+        "summary_ko": "homeassistant-ai/skills 저장소에 올린 내 PR에 달린 미해결 리뷰 코멘트를 정리하는 스킬입니다. 코멘트를 검토해 타당한 지적은 코드를 고쳐 커밋하고 푸시하며, 반대하는 지적에는 근거와 함께 답글을 달고 스레드를 해결합니다. 이후 새 리뷰와 필수 체크를 기다리며 같은 과정을 반복하고, 마지막에 진행 결과를 채팅으로 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 리뷰 코멘트 반영",
-            "리뷰 스레드 정리",
-            "PR 체크 확인"
+            "PR 리뷰 코멘트 대응",
+            "리뷰 스레드 해결",
+            "필수 체크 확인"
           ]
         },
-        "use_when": "내가 연 PR에 Codex나 CodeRabbit, 메인테이너의 리뷰 코멘트가 남아 있어 반영하고 스레드를 정리해야 할 때"
+        "use_when": "내가 연 PR에 Codex나 CodeRabbit, 메인테이너의 리뷰 코멘트가 남아 있어 수정과 답글을 한꺼번에 처리해야 할 때"
       }
     },
     "horace-maxwell/horosa-skill:skills/horosa-agent/SKILL.md": {
