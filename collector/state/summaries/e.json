@@ -5708,17 +5708,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6dfff1d0fd74320a744b250bb63def8a128daeb8",
+      "skill_md_hash": "9c2d94b59aa9d288fd46cbb75a4ffdd26b24eb8f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "openbrowser-ai install",
+        "code_evidence": "openbrowser-ai scrape https://example.com --engine http --format text",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저를 설치하거나 복구하고, 로컬 MCP 서버와 브라우저 프로필을 설정합니다. 설치 후 HTTP 경로와 실제 브라우저 세션을 임시 프로필로 확인해 결과를 보고합니다. 처음 설치하는 사용자나 설치가 깨진 환경을 되살리려는 사용자에게 맞습니다.",
+        "subcategory": "mcp",
+        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저를 설치하거나 복구하고, MCP 서버와 브라우저 프로필을 설정합니다. 설치 후에는 임시 프로필로 실제 브라우저 세션을 열어 동작을 확인하고, 설정 상태와 경로를 정리한 보고서를 제공합니다. 설치 방법은 uv, pipx, pip 순으로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5728,10 +5728,11 @@
           "use_cases": [
             "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 동작 확인"
+            "브라우저 동작 확인",
+            "설치 복구"
           ]
         },
-        "use_when": "처음 OpenBrowser를 설치하고 MCP 서버와 브라우저 프로필을 연결해야 할 때"
+        "use_when": "처음 컴퓨터에 OpenBrowser를 설치하고 MCP 서버와 브라우저 연결이 제대로 되는지 확인해야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -6320,6 +6321,35 @@
         "use_when": "새 제안, 가격, 랜딩 페이지나 이메일을 공개하기 전에 실제 고객들이 어떻게 반응할지 미리 보고 싶을 때"
       }
     },
+    "braviaprime/braviaprime.com:.agents/skills/tanstack-form/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "65fd55e2542858da789cc322cc9b203a05fef5bf",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "npx",
+        "network_evidence": "Follow the [shadcn TanStack Form guide](https://ui.shadcn.com/docs/forms/tanstack-form), with the additional",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "React 폼을 TanStack Form과 shadcn/ui로 작성, 리팩터링, 검토할 때 쓰는 스킬입니다. 입력 필드의 값 연결, 검증 타이밍, 제출과 초기화 흐름을 정리하고, 각 필드의 오류 메시지를 errorId와 aria-describedby로 연결해 접근성을 맞춥니다. 제출 실패는 토스트로 알리고 입력값을 유지하도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "React 폼 작성",
+            "폼 검증 구현",
+            "폼 접근성 점검",
+            "폼 리팩터링"
+          ]
+        },
+        "use_when": "React 프로젝트에서 TanStack Form으로 만든 폼의 오류 연결이나 제출 흐름을 고치거나 검토해야 할 때"
+      }
+    },
     "breaking-brake/cc-wf-studio:.claude/skills/pr-to-main-cleanup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -6467,35 +6497,6 @@
         "use_when": "여러 출처의 정보를 비교 검증해 출처가 붙은 조사 보고서가 필요할 때"
       }
     },
-    "brobbins485/domain-driven-architecture-kit:skills/opencode-streaming/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d1ffd2ca5d227c78d3e84a9dc2639b5970bdb2ad",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/opencode-streaming/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "TypeScript 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일러 옵션이 빠진 부분을 점검하고, 스트리밍 처리에서 타입 경계, 취소, 타임아웃, 리소스 해제 규칙을 적용하도록 안내합니다. 점검 결과는 JSON으로 확인할 수 있고, 변경 후에는 검증 체크리스트에 따라 다시 점검합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "스트리밍 취소 처리",
-            "타임아웃 설정",
-            "리소스 해제"
-          ]
-        },
-        "use_when": "실시간 스트리밍 코드의 타입 설정이 느슨해 보이거나 요청 취소와 타임아웃 처리를 정리해야 할 때"
-      }
-    },
     "brownfinesecurity/iothackbot:skills/logicmso/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -6641,17 +6642,17 @@
     "btspoony/mstar-harness:skills/drt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "77bb267c9debfd73c4efb903994efc8f6466b659",
+      "skill_md_hash": "f41bac6d3cef9a6cdcc2d79bd4ae34fe200b58f3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Mode: `direct · read-only` | `direct · writable` | `direct · verification`",
+        "code_evidence": "Run `mstar roles direct --assignment <file>` to resolve the role and loaded entries before executing the unit.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "하나의 역할로 범위가 정해진 작업 한 단위만 직접 수행하고 결과를 보고한 뒤 멈추는 스킬입니다. 읽기 전용 검토, 허용된 범위 안의 파일 수정, 검증 증거 정리 중 하나를 맡고, 계획 행이나 완료 처리, 배포는 다루지 않습니다. 작업 결과는 AC별 증거 표나 검증 보고서로 남깁니다.",
+        "summary_ko": "하나의 역할로 범위가 정해진 작업 한 단위만 직접 실행하거나 검증하고, 읽기 전용 보고서나 AC별 증거표, 검증 근거 보고서로 결과를 남깁니다. 계획 관리나 완료 처리, 여러 에이전트 조율은 하지 않고 상위 흐름으로 넘깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -6659,12 +6660,12 @@
             "general"
           ],
           "use_cases": [
-            "단일 작업 실행",
-            "코드 검토",
-            "검증 증거 정리"
+            "단일 작업 직접 실행",
+            "코드 검증 보고",
+            "AC별 증거 점검"
           ]
         },
-        "use_when": "계획 전체를 조율하지 않고 특정 파일이나 기능 하나의 검토나 수정만 빠르게 끝내야 할 때"
+        "use_when": "계획이나 오케스트레이션 없이 특정 파일이나 기능 하나의 수정, 검토, 검증만 바로 맡기고 싶을 때"
       }
     },
     "builderio/skills:skills/apply-mod/SKILL.md": {
@@ -7076,34 +7077,6 @@
         "use_when": "Canva로 만든 포스터나 소개서를 영어 등 다른 언어 버전으로 복사본을 만들어야 할 때"
       }
     },
-    "canyon82/gsap-framer-motion-kit:skills/codex-deployment/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "fa884002e3107b9caa86d9fc14bfadb698c0e518",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "node .agents/skills/codex-deployment/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "Codex 에이전트로 만든 앱을 배포할 때 필요한 점검 절차를 안내합니다. 번들된 설정 점검 스크립트로 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 현재 상태를 확인하고, 엄격한 타입과 경계 검증, 오류 처리 원칙을 적용하도록 도와줍니다. 변경 후에는 검증 체크리스트로 마무리를 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "배포 전 점검",
-            "TypeScript 설정 검사",
-            "컴파일러 엄격 모드 적용"
-          ]
-        },
-        "use_when": "Codex 기반 앱의 TypeScript 컴파일러 설정을 엄격 모드에 맞춰 배포 전에 점검하고 고쳐야 할 때"
-      }
-    },
     "capwitf/my-mathmodeling-skills:math-latex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -7253,36 +7226,6 @@
         "use_when": "행동주의 투자자가 공개 서한이나 13D를 제출해 캠페인 주장이 실현될 가능성을 따져봐야 할 때"
       }
     },
-    "cbrock84/headcount:claude-directory/headcount/skills/activation/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e8515282413c4e70016dc77a8545b4a98522eab4",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": null,
-        "network_evidence": "`references/sources.md` in this skill lists the outside authorities that settle the questions",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "automation",
-        "summary_ko": "회원가입부터 사용자가 실제 가치를 처음 경험하기까지의 흐름을 점검하고 개선합니다. 사용자가 계속 쓰게 만드는 활성화 시점을 데이터로 정의하고, 가입 양식과 온보딩 단계, 빈 화면을 그 시점까지 더 빨리 도달하도록 설계하거나 고칩니다. 가입은 늘었는데 실제 사용으로 이어지지 않는 이유를 단계별 이탈 지점으로 찾는 방법도 다룹니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "product",
-            "marketer"
-          ],
-          "use_cases": [
-            "회원가입 흐름 개선",
-            "온보딩 설계",
-            "활성화 지표 분석",
-            "이탈 지점 진단"
-          ]
-        },
-        "use_when": "가입자는 많은데 실제로 쓰는 사용자가 적어서 회원가입과 온보딩 흐름을 고쳐야 할 때"
-      }
-    },
     "ccch1mneyyy/dsh-tui:.agents/skills/practice/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -7337,34 +7280,6 @@
           ]
         },
         "use_when": "PR의 CI 검사가 실패해 로그를 확인하고 최소 범위로 고쳐 다시 통과시켜야 할 때"
-      }
-    },
-    "cedar4520/sentry-error-monitoring-kit:skills/rag-chunking-strategies/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "a5945ff168c74e751e3eb0a0beba002f2748e39d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/rag-chunking-strategies/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "LangChain이나 LangGraph로 만든 RAG 시스템에서 문서를 청크로 나누는 방식을 점검하고 개선하는 데 쓰는 가이드입니다. 타입 설정과 경계 입력 검증, 시간 제한, 오류 전파 같은 운영 수준의 구현 원칙을 안내하고, tsconfig 설정을 기준 설정과 비교하는 검사 스크립트를 실행해 현재 상태를 확인한 뒤 변경을 진행하도록 단계별로 알려 줍니다. 청크 분할 전략 자체에 대한 구체적인 방법은 본문에 자세히 드러나지 않습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "RAG 청크 분할 개선",
-            "LangChain 파이프라인 점검",
-            "tsconfig 설정 검사"
-          ]
-        },
-        "use_when": "LangChain 기반 RAG 파이프라인의 청크 분할이 검색 품질을 떨어뜨려 구현을 손봐야 할 때"
       }
     },
     "cesaroeduardo/antiwebslop:skills/antiwebslop/SKILL.md": {
@@ -7902,17 +7817,17 @@
     "claesbackman/ai-research-feedback:Skills/explorable-deck/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fd5669bafc5182c3d6ae7afb81a7cf701720cdf6",
+      "skill_md_hash": "51fa94a9ee8d144c8eb43cba1a3680488e20a367",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "`scripts/new_deck.sh <path>` copies the template in `assets/template/` and the scripts into place.",
+        "code_evidence": "One folder per deck, rendered with `quarto render index.qmd`:",
         "network_evidence": "theme/fonts.html     the three web fonts (system fallbacks in the theme)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "Quarto reveal.js로 발표 슬라이드를 만들어 주는 스킬입니다. 한 슬라이드에 한 가지 생각만 담고, 제목은 주장 문장으로 쓰며, 논문의 그림을 발표용 색으로 다시 칠합니다. 발표자가 말하면서 직접 조작하는 실시간 도식과 질문에 대비한 부록 슬라이드도 함께 구성합니다.",
+        "summary_ko": "논문 내용을 한 번에 한 가지 아이디어씩 나누어 발표용 슬라이드로 만들어 줍니다. 각 장면에는 발표자가 단계별로 넘기며 보여 줄 수 있는 차트가 들어가고, 발표 흐름을 적은 대본과 질문에 대비한 부록 슬라이드도 함께 만들어집니다. 인쇄한 PDF만 보아도 논지가 전달되도록 구성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7920,12 +7835,13 @@
             "writer"
           ],
           "use_cases": [
+            "학회 발표 자료",
             "논문 발표 슬라이드",
-            "Quarto 슬라이드 제작",
-            "인터랙티브 발표 자료"
+            "세미나 자료",
+            "인쇄용 PDF"
           ]
         },
-        "use_when": "학회나 세미나에서 논문 내용을 발표 자료로 옮기면서 청중이 한 번에 따라오도록 만들고 싶을 때"
+        "use_when": "학회 발표나 세미나에서 논문 내용을 시간에 맞춰 단계별로 설명하는 슬라이드가 필요할 때"
       }
     },
     "claude-office-skills/skills:academic-search/SKILL.md": {
@@ -8216,34 +8132,6 @@
         "use_when": "내 PR에 리뷰어나 봇이 남긴 코멘트를 반영하고 스레드마다 답글을 달아야 할 때"
       }
     },
-    "clickhouse981/shadcn-radix-kit:skills/lip-sync-wav2lip/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "11713fc7b20fe7ec0822464bb2bd279528423412",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/lip-sync-wav2lip/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "TypeScript 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일러 옵션이 빠진 곳을 찾아 줍니다. 이어서 경계 입력 검증, 오류 전파, AbortSignal과 타임아웃 적용 등 구현 규칙에 맞춰 변경하고 테스트와 검증 체크리스트까지 확인하도록 안내합니다. 립싱크 기능 자체를 만드는 도구는 아니고, Wav2Lip 관련 코드를 다룰 때 따를 개발 기준을 제공합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 엄격 설정 점검",
-            "TypeScript 경계 검증",
-            "립싱크 코드 리팩터링"
-          ]
-        },
-        "use_when": "Wav2Lip 기반 립싱크 기능을 넣은 TypeScript 프로젝트에서 컴파일러 설정을 엄격하게 바꾸거나 관련 모듈을 수정할 때"
-      }
-    },
     "clidey/deptrust:.agents/skills/deptrust-package-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8359,35 +8247,6 @@
           ]
         },
         "use_when": "IEEE 논문 PDF를 받아 구현이나 재현에 필요한 방법과 실험 조건을 정리해야 할 때"
-      }
-    },
-    "cobaltendpoint/codex-openai-agents-kit:skills/cloudflare-geo-routing/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9264da0d9d5d34c35ce37048539827945bca3d9d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-geo-routing/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Cloudflare Workers, D1, R2 환경에서 지역 기반 라우팅을 설계하고 구현할 때 참고하는 엔지니어링 가이드입니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 strict 설정 상태를 먼저 확인하고, 타입 경계 검증, 에러 전파, 시간 제한 처리 규칙에 맞춰 변경을 진행하도록 안내합니다. 변경 후에는 검증 체크리스트를 따라 테스트를 보강하고 설정 검사를 다시 실행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare Workers 지역 라우팅",
-            "tsconfig 엄격 설정 점검",
-            "TypeScript 경계 검증",
-            "에지 서버 오류 처리"
-          ]
-        },
-        "use_when": "Cloudflare Workers에서 사용자 위치에 따라 요청을 다른 경로로 보내는 기능을 만들거나 고쳐야 할 때"
       }
     },
     "coco-research/coco:skills/arch-index/SKILL.md": {
@@ -9113,35 +8972,6 @@
           ]
         },
         "use_when": "여러 AI 코딩 도구에 같은 스킬을 설치하고 팀원과 버전을 맞춰야 할 때"
-      }
-    },
-    "container15/design-tokens-accessibility-kit:skills/crag-web-fallback/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2f16bb8bd9fec86d227bf7203ce84db091b35bd9",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/crag-web-fallback/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "LangChain·LangGraph 기반 RAG 시스템에서 검색 결과가 부족할 때 웹 검색으로 보완하는 CRAG 흐름을 설계하고 디버깅하는 방법을 정리합니다. 프로젝트의 tsconfig.json 설정을 @tsconfig/strictest 기준과 비교하는 점검 스크립트를 먼저 실행해 현재 상태를 확인한 뒤, 타입 경계와 시간 제한, 자원 정리 규칙에 맞춰 최소한의 변경을 적용하고 테스트와 검증 목록으로 마무리하는 절차를 안내합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "CRAG 웹 검색 보완",
-            "RAG 파이프라인 설계",
-            "LangGraph 워크플로 디버깅",
-            "tsconfig 엄격 설정 점검"
-          ]
-        },
-        "use_when": "RAG 파이프라인에서 검색 품질이 낮을 때 웹 검색 대체 경로를 LangGraph 노드로 추가하거나 고쳐야 할 때"
       }
     },
     "contentful/skill-kit:examples/get-to-know-you/skill/SKILL.md": {
@@ -12849,35 +12679,6 @@
         "use_when": "특정 학술지에 논문을 쓰기 시작하기 전에 단어 수와 AI 사용 고지 규정을 확인해야 할 때"
       }
     },
-    "envoy326/resend-transactional-kit:skills/graphql-performance/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "6175666704be87448b0e252796c56a674d4787ab",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/graphql-performance/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "GraphQL DataLoader 애플리케이션에서 핫패스 할당, 순차 I/O 대기, 렌더링 병목을 찾아 줄이는 방법을 안내합니다. 먼저 tsconfig.json과 모듈 설정을 @tsconfig/strictest 기준과 비교해 현재 상태를 확인한 뒤, 타입 경계와 오류 처리, 타임아웃 규칙에 맞춰 최소 단위로 수정합니다. 이후 테스트를 추가하고 검증 체크리스트로 마무리합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "GraphQL 성능 최적화",
-            "DataLoader 점검",
-            "tsconfig 설정 비교",
-            "지연 시간 개선"
-          ]
-        },
-        "use_when": "GraphQL 응답이 느려 DataLoader 호출이 순차로 몰리는 원인을 찾고 수정해야 할 때"
-      }
-    },
     "enzed/r3f-skills:skills/r3f-geometry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14108,34 +13909,6 @@
           ]
         },
         "use_when": "저장소의 README나 가이드 문서에 깨진 링크가 있는지 확인하고, 최근 코드 변경에 맞춰 문서도 고쳐야 할 때"
-      }
-    },
-    "flagstone87/cursor-rules-workflows-kit:skills/cloudflare-pages-nextjs/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2ab393952529ad0aed16d4c3018eb4427e85fff6",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-pages-nextjs/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Cloudflare Pages에 Next.js 앱을 올릴 때 맞춰야 할 타입 설정과 구조 규칙을 정리한 가이드입니다. 스킬을 실행하면 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교하는 점검 스크립트가 돌아가고, 그 결과를 바탕으로 엄격한 타입과 경계 검증, 오류 처리 방식을 적용하도록 안내합니다. 변경 후에는 검증 체크리스트를 따라 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare Pages 설정",
-            "tsconfig 점검",
-            "Next.js 타입 엄격화"
-          ]
-        },
-        "use_when": "Next.js 프로젝트를 Cloudflare Pages에 배포하기 전에 tsconfig 설정과 코드 구조를 엄격하게 맞춰야 할 때"
       }
     },
     "flaqai/awesome_seo_writing_skill:writer/medium-writer/SKILL.md": {
@@ -17092,34 +16865,6 @@
         "use_when": "기존 Jetpack Compose 프로젝트의 화면 코드를 리뷰하거나 새 컴포저블을 작성할 때 상태 수집과 애니메이션 방식을 점검해야 할 때"
       }
     },
-    "hamza3437/remotion-programmatic-video-kit:skills/fastapi-grpc-integration/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "4dfff5c7047145e571711f020454421bf0d0e9db",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/fastapi-grpc-integration/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "FastAPI에 gRPC 연동을 붙이는 작업을 엄격한 타입 경계와 시간 제한 처리로 진행하도록 안내하는 스킬입니다. 입력 스키마 검증, 오류 전파, 자원 해제 순서 같은 원칙과 비동기 파이프라인 예시 코드를 제공합니다. 구현 전후에는 tsconfig 설정 점검 스크립트를 실행해 컴파일러 설정 기준선을 확인하고, 참조 문서의 체크리스트로 결과를 검증합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "FastAPI gRPC 연동",
-            "백엔드 경계 검증",
-            "비동기 타임아웃 처리"
-          ]
-        },
-        "use_when": "FastAPI 백엔드에 gRPC 서비스를 연결하면서 입력 검증과 타임아웃 처리를 함께 정리해야 할 때"
-      }
-    },
     "hanhuark/mechanical-engineering-research-skill:skills/research-data-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17243,7 +16988,7 @@
     "haowjy/creative-writing-skills:skills/creative-writing-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3420866c28a354004553d863a3332ef77163de1e",
+      "skill_md_hash": "ffb85f1b9ee192b8a5cdca7e368e7c886b571f74",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17253,7 +16998,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "소설 문장을 실제 지면에 옮기는 기법을 정리한 참고 스킬입니다. 새 초안 쓰기, 고쳐 쓰기, 장면 구성, 문체 분석, 장르별 표현 방식을 작업 단계에 맞춰 필요한 자료만 열어 보며 진행합니다. 독자가 문장을 어떻게 읽는지에 따라 거리감, 리듬, 시점, 대화 처리를 점검하는 데 도움을 줍니다.",
+        "summary_ko": "소설 원고를 쓰거나 고칠 때 참고하는 창작 기법 모음입니다. 새 초안 작성, 수정, 이어쓰기, 다른 버전 쓰기, 문장 다듬기 같은 작업 단계에 맞춰 문장 기법, 장면 구성, 문체 분석, 장르별 요령을 골라 볼 수 있습니다. 샘플 글에서 문체 기준표를 만들 때도 쓰입니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -17261,14 +17006,13 @@
             "general"
           ],
           "use_cases": [
-            "소설 초안 쓰기",
-            "원고 고쳐 쓰기",
-            "장면 구성",
+            "소설 집필",
+            "원고 수정",
             "문체 분석",
-            "장르별 글쓰기"
+            "장르 글쓰기"
           ]
         },
-        "use_when": "소설 초안을 새로 쓰거나 기존 원고를 고치면서 장면과 문장의 완성도를 점검해야 할 때"
+        "use_when": "소설 초안을 새로 쓰거나 기존 원고를 장르 특성에 맞게 고쳐야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/360-panorama-viewer/SKILL.md": {
@@ -17676,34 +17420,6 @@
           ]
         },
         "use_when": "논문 하나가 어떤 데이터셋과 지표로 평가했는지 확인하거나, 새 연구의 성능 평가에 쓸 벤치마크를 찾아야 할 때"
-      }
-    },
-    "henryk149/langchain-ai-sdk-kit:skills/gemini/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "339233508c776b59e126223cfe6c3456c678bac5",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/gemini/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Gemini를 사용하는 TypeScript 프로젝트의 타입 설정과 모듈 경계 설계를 점검하고 맞추는 데 도움을 줍니다. 먼저 tsconfig.json을 @tsconfig/strictest 기준과 비교해 현재 상태를 확인한 뒤, 엄격한 타입 검사와 명시적 입력 검증, 타임아웃과 취소 신호가 적용된 오류 처리 방식을 권장합니다. 변경 후에는 체크리스트에 따라 테스트를 추가하고 설정 점검을 다시 실행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "TypeScript 설정 점검",
-            "타입 안전성 강화",
-            "Gemini 연동 코드 구조 정리"
-          ]
-        },
-        "use_when": "Gemini 연동 TypeScript 서버 코드의 컴파일러 설정과 타입 안전성을 엄격하게 맞춰야 할 때"
       }
     },
     "hermes-brasil/hermes-brasil:skills/orquestracao-kanban-humano-agente/SKILL.md": {
@@ -18200,35 +17916,6 @@
         "use_when": "매도할 주택의 적정 호가를 정해야 하는데 비교 매물과 시장 자료를 근거로 설명하고 싶을 때"
       }
     },
-    "hotfixgrafana55/tailwind-v4-tokens-kit:skills/batch-video-rendering/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "062514f6097adda042925c0fecb8377ab342bbe4",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/batch-video-rendering/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "AI로 영상을 여러 개 한꺼번에 렌더링하는 워크플로를 설계하고 점검하는 데 쓰는 가이드입니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교하는 검사 스크립트를 실행해 현재 컴파일러 설정을 확인한 뒤, 타입 경계, 시간 제한과 취소 처리, 자원 해제 순서를 지키며 변경을 진행하도록 안내합니다. 마지막으로 검증 체크리스트에 따라 설정 검사를 다시 실행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "영상 일괄 렌더링",
-            "tsconfig 설정 점검",
-            "TypeScript 엄격 모드",
-            "비동기 오류 처리"
-          ]
-        },
-        "use_when": "여러 영상 렌더링 작업을 일괄 처리하는 코드를 고치거나 만들면서 TypeScript 엄격 설정과 오류 처리를 함께 맞춰야 할 때"
-      }
-    },
     "hsliuustc0106/vllm-omni-skills:skills/vllm-omni-add-diffusion-model/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18548,29 +18235,29 @@
     "hyhmrright/brooks-lint:skills/brooks-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "055b9719043eb4b5988f0be42126450e88f48471",
+      "skill_md_hash": "ed2d7c8d7edb45bbdf9ed188614afdee9b11e9bf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Read in order:",
+        "code_evidence": "Auto Scope Detection (`../_shared/common.md`) first.",
         "network_evidence": "PR code review that surfaces decay risks, design smells, and maintainability",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "code-quality",
-        "summary_ko": "PR이나 코드 변경을 보고 유지보수를 해칠 수 있는 설계 문제와 변경 위험을 찾아 줍니다. 각 지적은 증상, 원인, 결과, 해결책 순서로 정리되어 어디를 왜 고쳐야 하는지 파악할 수 있습니다. 심각도는 확인된 영향에 맞춰 나누고, 리뷰 결과는 정해진 보고서 형식으로 제공됩니다.",
+        "summary_ko": "PR이나 코드 변경분을 받아 유지보수 위험, 설계 악취, 복잡도 증가를 찾아내고, 각 지적마다 증상, 원인, 결과, 개선안을 붙여 정리해 줍니다. 리뷰 전에 변경 범위를 먼저 파악하고, 발견 사항의 심각도를 나눠 보고서 형태로 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 코드 리뷰",
-            "설계 문제 점검",
-            "리팩터링 우선순위"
+            "코드 리뷰",
+            "PR 점검",
+            "리팩터링 포인트 찾기"
           ]
         },
-        "use_when": "팀원이 올린 PR을 머지하기 전에 유지보수 위험이 있는지 점검해야 할 때"
+        "use_when": "팀원이 올린 PR을 머지하기 전에 유지보수에 문제가 될 부분이 있는지 점검해야 할 때"
       }
     },
     "hylarucoder/hai-stack:skills/code-review-and-quality/SKILL.md": {
@@ -21464,35 +21151,6 @@
         "use_when": "브라질 마켓플레이스에서 어떤 카테고리에 들어갈지 정하기 전에 그 카테고리의 규모와 경쟁 강도를 빠르게 확인해야 할 때"
       }
     },
-    "jordan4391/supabase-edge-kit:skills/ai-video-performance/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "69f12fef02e752c2b06ab1bd8e27768b70e0d1a2",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/ai-video-performance/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "AI 영상과 모션 앱의 성능 문제를 점검하고 고치는 스킬입니다. 핫패스의 불필요한 할당, 순차 I/O 대기, 렌더링 병목을 찾아 줄이는 방향으로 코드를 바꿉니다. 작업 전에 tsconfig.json을 @tsconfig/strictest 기준과 비교해 컴파일러 설정의 현재 상태를 확인하고, 엄격한 타입 경계와 타임아웃 처리를 적용합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "성능 최적화",
-            "지연 시간 개선",
-            "tsconfig 점검",
-            "AI 영상 앱 개발"
-          ]
-        },
-        "use_when": "AI 영상 생성 앱의 응답이 느리거나 렌더링이 끊길 때 병목 구간을 찾아 고쳐야 할 때"
-      }
-    },
     "josssphzhou/openzine:plugins/openzine/skills/openzine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21957,6 +21615,36 @@
           ]
         },
         "use_when": "논문 초록과 키워드로 어울리는 SCI 학술지 후보를 찾고 투고 전 요구사항까지 확인해야 할 때"
+      }
+    },
+    "kerpopule/hermes-jev-skills:skills/decision-portfolio-optimization/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5e676a60245cd50c94540fd86abc88a9d73eed87",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Enumerate the exact authorized project root once, nonrecursively. Persist sorted rows in a private CSV/JSON; count, deduplicate and aggregate programmatically.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 프로젝트에 걸쳐 의사결정 모델을 어디에 적용하면 비용과 지연을 줄일 수 있는지 정리하는 절차입니다. 허가된 프로젝트 목록을 만들고 중복 후보를 묶은 뒤, 규칙 기반 처리를 먼저 두고 꼭 필요한 곳에만 모델을 호출하는 방안을 단계별로 설계합니다. 결과로는 가족별 적용 근거, 테스트 항목, 단계적 도입 계획이 나옵니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "의사결정 모델 적용 계획",
+            "프로젝트 인벤토리 정리",
+            "모델 호출 비용 최적화",
+            "단계적 도입 검증"
+          ]
+        },
+        "use_when": "여러 프로젝트에 흩어진 판단 로직에 모델을 도입할 곳을 찾고 비용과 지연을 비교해야 할 때"
       }
     },
     "kfchou/wiki-skills:skills/wiki-query/SKILL.md": {
@@ -22451,35 +22139,6 @@
           ]
         },
         "use_when": "신제품 랜딩 페이지 히어로 문구와 광고 문안을 여러 버전으로 짧게 뽑아 A/B 테스트할 준비를 해야 할 때"
-      }
-    },
-    "kubernetes75/windsurf-cascade-kit:skills/cloudflare-drizzle-d1/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7c3365e737dc653d15676b43821c8125d87cb4d4",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-drizzle-d1/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Cloudflare Workers와 D1 환경에서 Drizzle ORM으로 데이터베이스 코드를 작성할 때 참고하는 엔지니어링 가이드입니다. 타입 계약, 오류 처리, 리소스 정리 원칙과 마이그레이션 인덱스 예시를 제공하며, 작업 전에 번들된 스크립트로 tsconfig의 strict 설정을 점검하도록 안내합니다. 점검 결과를 바탕으로 설정을 맞추고 구현, 테스트, 검증 체크리스트 순서로 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare D1 개발",
-            "Drizzle ORM 설정",
-            "tsconfig 엄격 모드 점검",
-            "마이그레이션 작성"
-          ]
-        },
-        "use_when": "Cloudflare Workers의 D1 데이터베이스에 Drizzle 스키마와 쿼리를 추가하면서 타입 설정과 마이그레이션을 맞춰야 할 때"
       }
     },
     "kubesphere/kubesphere:skills/kubesphere-cluster-management/SKILL.md": {
@@ -23938,62 +23597,6 @@
           ]
         },
         "use_when": "기준이 되는 논문과 코드를 읽고 새 아이디어를 검증할 실험 계획을 세워야 할 때"
-      }
-    },
-    "lock2049/nextjs-app-router-kit:skills/ai-avatar-video/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "a9a106ab9dfd8076dd43aefb42903912631cdce8",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/ai-avatar-video/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "이 스킬은 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 컴파일러 기준선을 먼저 확인하도록 안내합니다. 이후 영향 범위를 파악하고, 타입 경계 검증과 오류 처리 규칙을 적용한 최소 변경을 단계별로 진행합니다. 마지막으로 테스트 추가와 검증 목록 점검, 설정 재확인까지 마치도록 돕습니다. 아바타 영상 자체를 만드는 기능은 포함하지 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "strict 설정 강화",
-            "타입 경계 검증"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 strict 컴파일러 설정을 강화하면서 모듈 경계의 타입 안전성을 점검해야 할 때"
-      }
-    },
-    "lockfileverdigris15783/electron-windows-kit:skills/cmake/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e28bd4f54b4570213772876b4a31804e4aaf7b03",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cmake/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Cmake 프로젝트의 TypeScript 컴파일러 설정(tsconfig.json)을 @tsconfig/strictest 기준과 비교해 엄격 모드 적용 현황을 진단하고, strict와 noUncheckedIndexedAccess 같은 설정을 맞추도록 안내합니다. 모듈 경계의 입력 검증, 오류 처리, 시간 제한 같은 구현 규칙을 따라 변경을 작게 나누고, 테스트와 검증 목록으로 마무리하는 작업 순서를 제공합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript 타입 안전성",
-            "컴파일러 설정 검증"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 tsconfig 엄격 설정을 점검하고 타입 안전성을 높여야 할 때"
       }
     },
     "lool-ventures/founder-skills:founder-skills/skills/market-sizing/SKILL.md": {
@@ -27253,34 +26856,6 @@
         "use_when": "새 서비스의 REST API 엔드포인트와 데이터베이스 스키마를 처음 설계해야 할 때"
       }
     },
-    "monorepo5595/expo-mobile-kit:skills/android/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "fc99d8d5c69afba076db37fb6bdfcfa1ff3142e5",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/android/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Android라는 이름과 달리 실제로는 TypeScript 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일 설정을 점검하도록 돕는 스킬입니다. 설정 차이를 JSON 형태의 진단 결과로 받아 strict 옵션과 모듈 해석 설정을 확인하고, 경계 입력 검증과 타임아웃 처리 같은 구현 원칙을 따라 변경을 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript 엄격 모드 설정",
-            "컴파일러 설정 진단"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 tsconfig.json을 strict 설정으로 강화하기 전에 현재 컴파일러 설정의 차이를 확인해야 할 때"
-      }
-    },
     "monte-carlo-data/mc-agent-toolkit:skills/context-detection/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27950,17 +27525,17 @@
     "mvanhorn/last30days-skill:skills/last30days/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e48ad9aa840f67888ce2a7523ef4bb15d3365fee",
+      "skill_md_hash": "d76fc309e5a21b2589f1286b2d8fbea7c6b2010a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
         "code_evidence": "Run the installed Python engine for research; WebSearch supplements do not replace it.",
-        "network_evidence": "Sends the topic text to Wikidata (`www.wikidata.org`, no key) when it looks like a company or person's name",
+        "network_evidence": "- Legacy Reddit fallback: OpenAI Responses API (`api.openai.com`) if no `SCRAPECREATORS_API_KEY`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "최근 30일 동안 여러 커뮤니티와 소셜 플랫폼에서 나온 반응을 모아, 주제별로 무엇이 논의되고 있는지 정리해 줍니다. 결과에는 실제 글과 댓글 인용과 출처 링크가 함께 들어가며, 응답하지 않은 소스가 있으면 그 사실도 함께 알려 줍니다. 특정 사람을 조사할 때는 그 사람의 최근 게시물을 우선 반영합니다.",
+        "summary_ko": "최근 30일 동안 Reddit, X, YouTube, Hacker News 등 여러 출처에서 주제에 대한 사람들의 반응을 모아 근거 링크가 붙은 요약 보고서를 만듭니다. 엔진이 검색 계획을 세우고 자료를 수집한 뒤, 핵심 패턴과 대표 의견을 정리하고 출처별로 충분히 확인되지 않은 부분은 따로 밝힙니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27968,12 +27543,12 @@
             "product"
           ],
           "use_cases": [
-            "커뮤니티 반응 조사",
-            "최근 이슈 파악",
-            "제품 여론 분석"
+            "최신 동향 조사",
+            "커뮤니티 반응 분석",
+            "출처 기반 요약"
           ]
         },
-        "use_when": "특정 제품이나 주제에 대한 최근 한 달간의 커뮤니티 반응을 근거와 함께 파악해야 할 때"
+        "use_when": "신제품이나 이슈에 대해 지난 한 달 동안 사람들이 실제로 무엇을 말했는지 근거 링크와 함께 정리해야 할 때"
       }
     },
     "mxyhi/ok-skills:reverse-engineer-anything/SKILL.md": {
@@ -30564,30 +30139,31 @@
     "openclips/skills:plugins/openclips/skills/openclips-verdict/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "13d7f3b993d0b947675fd032e182c70df2e2a3d2",
+      "skill_md_hash": "648546f4c81dc34b8b686610e1e9a69f2224152c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "With neither, ask the person to add the hosted OAuth connector at `https://mcp.openclips.ai`.",
         "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": "- **Upstream Style Pack sync (`style` `action: upstream`):** After plugin updates, review upstream Style Pack diffs",
-        "requires_external_account": false,
-        "runs_external_code": false,
+        "code_evidence": "in a shell, run `openclips <tool> --json '{...}'`: the same argument object in, the same six-key answer out.",
+        "network_evidence": "With neither, ask the person to add the hosted OAuth connector at `https://mcp.openclips.ai`.",
+        "requires_external_account": true,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenClips 플러그인에서 만든 클립과 렌더링 결과물에 대한 승인, 거절, 비평, 게시 성과를 기록합니다. 기록한 판단은 사용자 메모리(USER.md, ACCOUNT.md)와 스타일 보드 규칙에 반영되어 같은 실수가 반복되지 않도록 정리됩니다. 게시 후 지표를 가져와 반복되는 성과와 이탈 원인도 함께 정리합니다.",
+        "summary_ko": "사용자가 생성된 클립, 이미지, 렌더 초안, 외부에서 마무리한 영상에 내린 승인, 거절, 평가와 게시 후 성과 수치를 기록합니다. 거절 이유는 이번 장면만 고칠 일회성 수정과 앞으로 계속 지킬 창작 규칙으로 나누어 사용자 메모리와 스타일 보드에 반영하므로 같은 실수가 반복되지 않도록 돕습니다. 기록된 메모리는 정해진 분량 안에서 정리되고, 여러 번 검증된 커스텀 스타일은 재사용할 수 있는 스타일 팩으로 올릴지 제안합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "designer"
+            "general",
+            "marketer"
           ],
           "use_cases": [
-            "영상 피드백 기록",
-            "AI 영상 재생성",
-            "게시 성과 분석"
+            "영상 클립 피드백 기록",
+            "제작 규칙 관리",
+            "게시 성과 반영",
+            "스타일 보드 개선"
           ]
         },
-        "use_when": "생성된 클립을 거절하고 다시 만들기 전이나 공개한 영상의 조회수와 시청 지속률을 공유할 때"
+        "use_when": "생성된 영상 클립을 거절하고 다시 만들기 전에 이유를 남기거나, 게시한 영상의 조회수와 시청 지속률을 다음 제작에 반영하고 싶을 때"
       }
     },
     "opendatahub-io/ai-helpers:plugins/odh-code-quality/skills/coderabbit-review/SKILL.md": {
@@ -30737,31 +30313,31 @@
     "openosint/openosint:skills/exposure/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f7a8a02941994fa49cce08be2fb0af3bb34a0395",
+      "skill_md_hash": "4721c67660c43b713a857572943eadd2f1277e47",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "uvx --from openosint==2.42.0 openosint --json exposure DOMAIN --checks email,registration",
-        "network_evidence": "uvx --from openosint==2.42.0 openosint --json exposure DOMAIN --checks email,registration",
+        "code_evidence": "uvx --from openosint==2.43.0 openosint --json exposure DOMAIN --checks email,registration",
+        "network_evidence": "uvx --from openosint==2.43.0 openosint --json exposure DOMAIN --checks email,registration",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "security-review",
-        "summary_ko": "도메인의 이메일 인증(SPF, DKIM, DMARC), 도메인 등록 정보, TLS, 보안 헤더를 점검해 A부터 F까지 등급을 매기고 항목별 발견 사항을 정리해 줍니다. 등급과 발견 사항은 확인이 필요한 단서로 제시되며, 점검하지 못한 항목은 문제없음이 아니라 미확인으로 표시됩니다.",
+        "subcategory": "vulnerability",
+        "summary_ko": "도메인의 외부 노출 상태를 A부터 F까지 등급으로 정리해 줍니다. 이메일 인증(SPF, DKIM, DMARC), 도메인 등록 정보, TLS, 보안 헤더를 점검하며, 이메일과 등록 정보는 먼저 확인하고 웹 서버 접속이 필요한 항목은 사용자 동의 후에만 진행합니다. 각 점검 결과는 근거와 함께 정리되며, 점검하지 못한 항목은 '확인 안 됨'으로 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
             "도메인 보안 점검",
             "이메일 인증 확인",
             "DMARC SPF 점검",
-            "TLS 보안 헤더 점검"
+            "TLS 및 보안 헤더 점검"
           ]
         },
-        "use_when": "내 회사 도메인이 이메일 스푸핑에 노출되어 있는지 DMARC와 SPF 설정을 확인해야 할 때"
+        "use_when": "우리 회사 도메인의 이메일 스푸핑 위험이나 DMARC, SPF 설정을 점검해야 할 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-planning/SKILL.md": {
@@ -31167,63 +30743,6 @@
           ]
         },
         "use_when": "GRACE 방식으로 관리하는 프로젝트에서 구현 담당과 검토 담당 서브에이전트를 역할별로 나누어 설정해야 할 때"
-      }
-    },
-    "osprey-valley/typescript-nodejs-kit:skills/graphql/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "875ee3e1dc65ee66d151341bc01788c330382e5e",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/graphql/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "TypeScript 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 엄격 모드 설정 상태를 점검하고, 엄격한 타입 경계와 시간 제한이 있는 비동기 처리 패턴을 적용하도록 안내합니다. 변경 전후에 설정 점검을 다시 돌려 기준 충족 여부를 확인하는 순서를 따릅니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 엄격 설정 점검",
-            "TypeScript 타입 경계 설계",
-            "비동기 시간 제한 처리"
-          ]
-        },
-        "use_when": "기존 TypeScript 백엔드 프로젝트의 컴파일러 엄격 설정을 점검하고 타입 안정성을 높여야 할 때"
-      }
-    },
-    "osprey-valley/typescript-nodejs-kit:skills/hono/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5c981ae6d1abc63b2862408d1170fd06e6742134",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/hono/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Hono 기반 TypeScript 프로젝트에서 tsconfig.json의 strict 설정과 모듈 해석 옵션을 @tsconfig/strictest 기준과 비교해 진단 결과를 받습니다. 이어서 타입 경계 검증, 타임아웃과 AbortSignal 처리, 오류 전파 같은 구현 규칙에 맞춰 변경하고, 검증 체크리스트로 마무리하도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Hono 서버 개발",
-            "tsconfig 엄격 설정 점검",
-            "타입 안전성 개선",
-            "타임아웃 처리 구현"
-          ]
-        },
-        "use_when": "Hono 서버 코드를 고치면서 컴파일러 설정이 엄격 모드 기준에 맞는지 확인하고 싶을 때"
       }
     },
     "osteoporosis/luna-chat-coder:.agents/skills/luna-chat-coder/SKILL.md": {
@@ -34216,17 +33735,17 @@
     "revylai/revyl-cli:skills/revyl-artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7ab9ff79b65e90320461760e4c5dfa84ec193b40",
+      "skill_md_hash": "383884265593c3bf5edec6bbaecc7c9679009916",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Use the existing Revyl CLI sign-in and agent identity.",
         "category": "documents",
-        "code_evidence": "Check, kit preview and push can send content to Revyl.",
-        "network_evidence": "push can send content to Revyl",
+        "code_evidence": "Check the crop syntax",
+        "network_evidence": "To inspect layout, `revyl artifact preview <dir>` renders the kit with placeholders",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "앱 화면 캡처와 실제 조회 결과를 묶어 공유 가능한 HTML 보고서나 보드를 만드는 스킬입니다. 숫자는 선언된 쿼리에서 가져와 페이지에 고정하고, 필요한 경우 비교, 흐름, 이슈 표로 구성합니다. 작성 후 검사와 미리보기를 거쳐 Revyl CLI로 게시하며, 게시 여부는 사용자가 판단합니다.",
+        "summary_ko": "앱이나 제품의 실제 화면과 실제 수치를 모아 한 장짜리 페이지나 여러 화면의 보드로 정리합니다. 결론을 먼저 보여 주고, 필요한 근거 화면과 표, 차트를 배치합니다. 수치는 조회한 값에서만 가져오며, 화면을 비교하거나 개선안을 나란히 보여 줄 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34234,13 +33753,13 @@
             "product"
           ],
           "use_cases": [
-            "앱 화면 보고서",
-            "버그 재현 정리",
+            "PR 설명 페이지",
             "화면 비교",
-            "Revyl 페이지 게시"
+            "버그 재현 정리",
+            "공유용 보고서"
           ]
         },
-        "use_when": "앱 버그 재현 과정을 실제 화면 캡처와 함께 팀이 볼 수 있는 페이지로 정리해야 할 때"
+        "use_when": "PR이나 버그 수정 결과를 실제 화면 캡처와 수치가 담긴 공유용 페이지로 정리해야 할 때"
       }
     },
     "revylai/revyl-cli:skills/revyl-cli-auth-bypass/SKILL.md": {
@@ -35523,34 +35042,6 @@
         "use_when": "완성된 컨조인트 실험 논문이나 분석이 추론을 뒷받침하는지 점검해야 하거나 심사자 의견에 답해야 할 때"
       }
     },
-    "scheduler410/react-nextjs-kit:skills/javascript/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "eb874fb874a622dfaf1d38dfe95453043ef18efb",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/javascript/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "자바스크립트 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일 설정이 빠진 부분을 찾아 줍니다. 그다음 경계에서의 타입 검증, 오류 전파, 시간 제한 처리 같은 구현 규칙에 맞춰 변경을 하고, 테스트와 체크리스트로 결과를 확인하는 순서로 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "타입 안전성 강화",
-            "자바스크립트 설정 검증"
-          ]
-        },
-        "use_when": "기존 TypeScript 프로젝트의 컴파일 설정을 엄격하게 바꾸고 싶은데 어떤 옵션이 빠졌는지 확인해야 할 때"
-      }
-    },
     "scholay-academic/skills:legacy/evidence-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35578,63 +35069,6 @@
           ]
         },
         "use_when": "기계 번역으로 만든 자료를 논문에 직접 인용해도 되는지 판단해야 할 때"
-      }
-    },
-    "schultz24/react-compiler-kit:skills/comfyui-video-workflow/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "00ae17bf3240921f0183aace0a51df1e8bc27ce0",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/comfyui-video-workflow/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "ComfyUI로 AI 영상 워크플로를 설계하고 구현할 때 참고하는 엔지니어링 가이드입니다. 작업 전에 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 현재 상태를 확인하고, 모듈 경계의 타입과 입력 검증, 시간 제한과 중단 신호를 포함한 오류 처리 방식을 정리합니다. 변경 후에는 검증 체크리스트에 따라 설정을 다시 점검하도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "ComfyUI 워크플로 구현",
-            "tsconfig 엄격 설정 점검",
-            "TypeScript 경계 검증"
-          ]
-        },
-        "use_when": "ComfyUI 영상 워크플로 코드를 고치거나 새로 만들면서 TypeScript 설정과 오류 처리 기준을 맞춰야 할 때"
-      }
-    },
-    "schultz24/react-compiler-kit:skills/ffmpeg-audio-muxing/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "750912d73714e798be20f0a0883d16b1e27ce888",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/ffmpeg-audio-muxing/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "ffmpeg로 AI가 만든 영상이나 음성에 오디오 트랙을 합치는 작업을 점검하고 개선하도록 돕는 가이드입니다. 설계, 구현, 디버깅 단계마다 엄격한 타입 경계와 오류 처리 원칙을 적용하고, 작업 전후에 tsconfig 설정 점검 스크립트를 실행해 컴파일러 기준선을 확인합니다. 변경 후에는 검증 체크리스트에 따라 테스트를 추가하고 설정을 다시 확인하도록 안내합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "ffmpeg 오디오 먹싱",
-            "tsconfig 설정 점검",
-            "타입 경계 설계",
-            "오류 처리 점검"
-          ]
-        },
-        "use_when": "AI로 만든 영상에 음성 트랙을 합치는 ffmpeg 파이프라인을 설계하거나 고쳐야 할 때"
       }
     },
     "scottstts/threejs-awesome-graphics-agent-skills:skills/threejs-procedural-fields/SKILL.md": {
@@ -38153,17 +37587,17 @@
     "spritecook/skills:skills/spritecook-animate-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ffdb3591923e22fb8d47d457b79d747bdc784fdd",
+      "skill_md_hash": "9d7b0a15b687db8a3b3796f4926e2e8ba6578473",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "**Requires:** A connected SpriteCook MCP server.",
-        "category": "development",
-        "code_evidence": "2. Cut X out locally as the difference between the original and the plate, upload it, and animate that asset alone.",
-        "network_evidence": "Use MCP asset upload tools when they are available.",
+        "account_evidence": "**Requires:** A connected SpriteCook MCP server. If disconnected, explain that connection is needed and use the host's native connection flow when authorized.",
+        "category": "design",
+        "code_evidence": "Use `spritecook-polish-sprites` to recover edge pixels from a preserved alpha source when useful",
+        "network_evidence": "**Requires:** A connected SpriteCook MCP server. If disconnected, explain that connection is needed and use the host's native connection flow when authorized.",
         "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "SpriteCook 캐릭터 이미지를 짧게 반복되는 픽셀 아트나 세밀한 애니메이션으로 만드는 방법을 안내합니다. 자세가 맞는 시작 프레임을 먼저 준비하고, 움직임을 시간 순서대로 묘사한 프롬프트를 써서 걷기나 대기 같은 동작을 만듭니다. 완성된 프레임에서 가장자리 깜빡임과 루프 이음새를 점검해 게임에 쓸 수 있는 결과를 얻습니다.",
+        "runs_external_code": false,
+        "subcategory": "image",
+        "summary_ko": "게임 캐릭터나 소품의 기존 SpriteCook 에셋을 짧은 픽셀 아트나 세밀한 애니메이션으로 만드는 방법을 안내합니다. 시작 프레임이 맞는지 확인하고, 움직임을 구체적으로 묘사하는 프롬프트를 쓰며, 루프가 자연스럽게 이어지도록 소스 크기와 엔진을 고르는 기준을 제공합니다. 장면의 일부만 움직이게 하거나 기존 애니메이션의 색과 재질만 바꾸는 방법도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38171,41 +37605,43 @@
             "developer"
           ],
           "use_cases": [
-            "스프라이트 애니메이션",
-            "픽셀 아트 루프",
-            "게임 캐릭터 모션"
+            "픽셀 아트 애니메이션",
+            "게임 스프라이트 움직임",
+            "걷기 루프 만들기",
+            "애니메이션 프롬프트 작성"
           ]
         },
-        "use_when": "기존 캐릭터 그림을 걷기나 대기 같은 루프 애니메이션 스프라이트로 만들어야 할 때"
+        "use_when": "게임용 캐릭터 이미지를 걷기나 대기 루프 애니메이션으로 만들어야 할 때"
       }
     },
     "spritecook/skills:skills/spritecook-build-ui-kits/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "12b3fceb6e74ecbce742e63d9266a02633dfc158",
+      "skill_md_hash": "6da63e525fa84ae11b6f353e8f05660ba2d5bcc0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires a connected SpriteCook MCP server; credits are checked with get_credit_balance before generation.",
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": "Requires a connected SpriteCook MCP server; the skill calls create_ui_kit and generate_ui_kit_concepts to generate art.",
+        "account_evidence": "Requires: A connected SpriteCook MCP server.",
+        "category": "design",
+        "code_evidence": "Call `extract_ui_kit_components` without `sheet_asset_ids` to process every sheet from the selected or latest successful attempt.",
+        "network_evidence": "Requires: A connected SpriteCook MCP server.",
         "requires_external_account": true,
-        "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "SpriteCook의 UI 키트 도구로 게임 화면이나 재사용 가능한 컨트롤 세트를 만듭니다. 컨셉 이미지를 정하고, 구성 요소 시트를 만든 뒤 버튼, 패널, 아이콘 등을 개별 에셋으로 추출해 최종 목록으로 정리합니다. 이미 있는 SpriteCook 컨셉을 이어서 작업할 수도 있고, 컨셉만 받고 멈출 수도 있습니다.",
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "게임 화면이나 메뉴, HUD, 인벤토리처럼 여러 요소가 같은 시각 언어를 공유해야 하는 UI 세트를 만들거나 다듬는 스킬입니다. 먼저 하나의 화면 컨셉을 정한 뒤 그 컨셉에서 버튼, 패널, 아이콘 같은 재사용 가능한 부품을 추출하고 상태별 변형과 확대 가능 여부, 9-slice 경계를 점검해 최종 목록으로 정리합니다. 결과는 프로젝트의 에셋 매니페스트에 병합할 수 있는 형태로 돌아옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "게임 UI 키트 제작",
-            "UI 컴포넌트 추출",
-            "게임 화면 디자인"
+            "게임 UI 키트",
+            "버튼과 패널 제작",
+            "HUD 디자인",
+            "상태별 UI 변형"
           ]
         },
-        "use_when": "메뉴, HUD, 인벤토리처럼 부품들이 같은 시각 언어를 공유해야 하는 게임 화면의 UI 세트를 만들어야 할 때"
+        "use_when": "게임 메뉴와 HUD 여러 개를 같은 스타일로 맞춰 재사용 가능한 버튼과 패널 세트가 필요할 때"
       }
     },
     "squirrelscan/skills:skills/audit-website/SKILL.md": {
@@ -40219,35 +39655,6 @@
         "use_when": "기존 TLA+ 명세에 로그용이나 카운터용 변수를 새로 넣으면서 모든 UNCHANGED 구문을 맞춰야 할 때"
       }
     },
-    "tmux833/stripe-webhooks-kit:skills/email/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "1693aa5e87a655a8ccb42805e3b3b9390b4452eb",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/email/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "이메일 기능을 만들 때 지켜야 할 아키텍처 규칙과 타입 안전성, 오류 처리 기준을 정리해 주는 스킬입니다. 프로젝트의 tsconfig.json이 엄격한 컴파일러 설정을 따르는지 먼저 점검하고, 경계 입력 검증과 시간 제한이 있는 비동기 호출 패턴을 적용하도록 안내합니다. 변경 후에는 검증 체크리스트에 따라 테스트를 추가하고 설정 점검을 다시 실행하도록 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "이메일 발송 구현",
-            "tsconfig 엄격 설정 점검",
-            "비동기 호출 타임아웃 처리",
-            "코드 변경 후 검증"
-          ]
-        },
-        "use_when": "이메일 발송 코드를 추가하거나 고칠 때 타입 설정과 오류 처리 기준을 맞춰야 할 때"
-      }
-    },
     "tobihagemann/turbo:claude/skills/assess-technical-debt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40422,34 +39829,6 @@
           ]
         },
         "use_when": "앱인토스 미니앱을 검수에 넣기 전 출시 가능 여부를 점검하거나 검수에서 받은 반려 사유를 해결해야 할 때"
-      }
-    },
-    "trailansible/rust-golang-kit:skills/axum/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "cb1889322be953056015c0f0ce5b6a6899c81264",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/axum/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Rust 기반 Axum 백엔드 서버를 만들거나 고칠 때 참고할 엔진니어링 지침입니다. 타입 경계 검증, 타임아웃과 AbortSignal을 활용한 오류 처리, 리소스 정리 순서를 다루며, 프로젝트 컴파일러 설정이 기준을 충족하는지 점검하는 절차를 함께 안내합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Axum 서버 개발",
-            "백엔드 API 설계",
-            "오류 처리 점검"
-          ]
-        },
-        "use_when": "Rust로 Axum 기반 API 서버를 설계하거나 기존 핸들러의 오류 처리와 타임아웃을 점검해야 할 때"
       }
     },
     "tranz007/ux-skills:skills/accessibility/SKILL.md": {
@@ -41861,34 +41240,6 @@
         "use_when": "AI 관련 RSS나 GitHub 저장소, X 계정 글을 정기적으로 모아 원본 자료로 쌓아야 할 때"
       }
     },
-    "violet-plug/clickhouse-analytics-kit:skills/llamaindex/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "fd0892cbdb71344edc1c894c02355a0003236aab",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/llamaindex/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "LlamaIndex 프로젝트의 아키텍처 규칙과 타입 안전성 기준을 따르도록 도와줍니다. 작업 전에 tsconfig.json이 엄격 모드 기준을 충족하는지 점검 스크립트로 확인하고, 경계 입력 검증과 타임아웃, 자원 해제 규칙을 적용해 변경을 진행합니다. 마지막에는 검증 체크리스트로 결과를 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "LlamaIndex 코드 수정",
-            "tsconfig 엄격 모드 점검",
-            "타입 경계 설계"
-          ]
-        },
-        "use_when": "LlamaIndex 기반 TypeScript 코드를 수정하면서 컴파일러 설정과 타입 경계를 엄격하게 맞춰야 할 때"
-      }
-    },
     "vishalsachdev/canvas-mcp:skills/canvas-morning-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42260,34 +41611,6 @@
           ]
         },
         "use_when": "인수 후보 기업을 검토하고 실사 범위와 통합 계획을 정해야 할 때"
-      }
-    },
-    "wagonerhawk/docker-multistage-kit:skills/claude-extended-thinking/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d39b446ba8eb24a8e51f875c630e8639bb28f3d8",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/claude-extended-thinking/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Claude 확장 사고(extended thinking)를 활용하는 프로젝트에서 타입 설정과 구현 규칙을 점검하고 맞추는 데 도움을 줍니다. 번들된 검사 스크립트로 tsconfig.json의 strict 옵션과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 현재 상태를 확인한 뒤, 경계 검증, 오류 처리, 리소스 정리 규칙에 맞춰 변경을 진행하도록 안내합니다. 마지막에는 검증 체크리스트로 결과를 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript 엄격 모드 설정",
-            "Claude API 연동 코드 정리"
-          ]
-        },
-        "use_when": "Claude API 기반 TypeScript 프로젝트의 컴파일러 설정을 엄격한 기준에 맞춰 정리하고 싶을 때"
       }
     },
     "wandb/skills:skills/agentlens-tracing-instrument/SKILL.md": {
@@ -42723,34 +42046,6 @@
           ]
         },
         "use_when": "30초 광고나 제품 소개 영상을 촬영하기 전에 샷별 구성과 타이밍을 정리해야 할 때"
-      }
-    },
-    "wilbert390/astro-content-layer-kit:skills/to-questionnaire/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ae71de425302a6647cf5a60f9400f9f6d32b1666",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/to-questionnaire/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격 컴파일 옵션이 얼마나 갖춰졌는지 진단합니다. 이어서 경계 입력 검증, 오류 전파, 타임아웃과 취소 신호 처리 같은 구현 규칙에 맞춰 변경을 나누어 적용하고, 테스트와 검증 체크리스트로 마무리하는 절차를 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 엄격 설정 점검",
-            "TypeScript 타입 안전성 개선",
-            "컴파일러 설정 검증"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 컴파일러 설정을 엄격 기준에 맞추고 그 변경을 안전하게 적용해야 할 때"
       }
     },
     "will-ness-ai/skills:skills/development-workflow/SKILL.md": {
@@ -43286,17 +42581,17 @@
     "xberg-io/xberg:skills/xberg-extracting-keywords/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a98919f9f18ae4b35ea7f68b5f74a8c5f780a58b",
+      "skill_md_hash": "c70b9d59cc1ed2a2006f7bb0546fa66c2ff01d9f",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "xberg embed --text \"query text\" --provider llm --model openai/text-embedding-3-small --api-key \"$OPENAI_API_KEY\"",
+        "accesses_network": false,
+        "account_evidence": null,
         "category": "research",
         "code_evidence": "xberg extract paper.pdf --format json",
-        "network_evidence": "xberg cache warm --all-embeddings",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "문서에서 핵심 키워드를 통계 기반(YAKE)이나 구문 기반(RAKE) 알고리즘으로 뽑아 추출 결과에 담아 줍니다. 문서의 언어를 감지하고, 텍스트를 벡터 임베딩으로 바꿔 검색이나 RAG에 쓸 수 있게 하는 방법도 함께 안내합니다. 키워드 추출은 명령줄 플래그가 아니라 설정 블록으로 켜며, 설정 파일이나 인라인 JSON으로 지정합니다.",
+        "subcategory": "academic",
+        "summary_ko": "PDF나 문서에서 YAKE 또는 RAKE 방식으로 핵심 키워드를 뽑아 추출 결과에 담아 줍니다. 키워드 개수와 최소 점수, 불용어 언어를 설정으로 조정할 수 있으며, 문서 언어를 감지하고 텍스트를 벡터 임베딩으로 바꾸는 기능도 함께 다룹니다. 키워드 추출은 빌드 기능에 따라 동작이 달라집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43305,18 +42600,18 @@
           ],
           "use_cases": [
             "키워드 추출",
-            "언어 감지",
+            "문서 언어 감지",
             "임베딩 생성",
-            "문서 색인"
+            "RAG 검색 준비"
           ]
         },
-        "use_when": "PDF나 보고서에서 핵심 키워드를 뽑아 색인이나 태그를 만들어야 할 때"
+        "use_when": "논문이나 보고서에서 주요 키워드와 핵심 구절을 자동으로 뽑아 검색이나 색인에 활용해야 할 때"
       }
     },
     "xberg-io/xberg:skills/xberg-extracting-tables/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3dbc35bf47dda5d625457694dedfeecca3873d81",
+      "skill_md_hash": "01ce3f8cef6dd34cf9b9e1584f0551f63ebd3f7c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -43326,21 +42621,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "PDF, 스프레드시트, 이미지에 들어 있는 표를 찾아 셀 구조를 복원하고, 마크다운 표나 셀 단위로 접근 가능한 구조화된 표 데이터로 꺼내 줍니다. 표 모델을 골라 복잡한 표나 테두리 없는 표를 처리하는 방법과 한계, 자주 생기는 실패 원인도 안내합니다.",
+        "summary_ko": "PDF, 스프레드시트, 이미지에 담긴 표를 찾아 셀 구조를 복원하고, 마크다운 표나 셀 단위 JSON으로 꺼내 줍니다. 레이아웃 인식을 켜면 표 경계가 살아 있고, 표 모델을 상황에 맞게 고를 수 있습니다. 엑셀과 CSV 같은 표 파일은 별도 레이아웃 모델 없이 시트마다 표로 변환합니다. 병합 셀, 회전된 표, 중첩 표 등 알려진 한계와 실패 시 조정 방법도 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "developer"
+            "general"
           ],
           "use_cases": [
-            "표 추출",
-            "PDF 표 변환",
-            "재무제표 데이터 정리",
-            "스프레드시트 파싱"
+            "PDF 표 추출",
+            "스프레드시트 변환",
+            "재무제표 데이터화",
+            "마크다운 표 생성"
           ]
         },
-        "use_when": "재무제표나 청구서 PDF에서 표 데이터를 셀 단위로 뽑아 엑셀이나 분석 코드에 넘겨야 할 때"
+        "use_when": "재무제표나 청구서처럼 PDF에 있는 표를 셀 단위 데이터로 꺼내 분석하거나 엑셀 파일로 옮겨야 할 때"
       }
     },
     "xiangruiai/xiangruiai-toolkit:skills/知识管理/knowledge-system-maintainer/SKILL.md": {
@@ -45455,16 +44750,6 @@
       "reason": "copied from source",
       "skill_md_hash": "215b50c57a313425302059fa8e8873cb2b7c425c"
     },
-    "henryk149/langchain-ai-sdk-kit:skills/ai-sdk/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "4b8e2fc890ba02ce87d9f20ac38aa6277b6a5574"
-    },
-    "hotfixgrafana55/tailwind-v4-tokens-kit:skills/ai-music-suno-prompts/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "44fc225225db0bec11238657fb6872ed07797b13"
-    },
     "ilyautov/small-business-ru:small-business-ru/skills/counterparty-guard/SKILL.md": {
       "prompt_version": "v6",
       "reason": "stray letters",
@@ -45589,6 +44874,11 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "c328964f0b8588431352701d9638e1c007823360"
+    },
+    "xquik-dev/x-twitter-scraper:skills/xquik-mcp/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "98343864303c22d5cb09f775cf95ec7c52d5a11e"
     },
     "yandex/kit-skills:skills/kit-custom-sections/SKILL.md": {
       "prompt_version": "v6",

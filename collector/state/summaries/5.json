@@ -2607,7 +2607,7 @@
     "alpacalabsllc/skills-for-architects:skills/drawing-quantity-extract/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "037e2ecaf1afee9eb9f0f9f3654cc6cf2f943561",
+      "skill_md_hash": "b940af46782973edfd0554921172dd83a23acc2e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -2616,20 +2616,21 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "도면 파일에서 텍스트와 위치 정보를 읽어 가구나 조명 같은 셀 수 있는 기호를 하나씩 찾아 표로 정리합니다. 각 항목이 도면의 어느 페이지와 어느 위치에 있는지 근거를 남기고, 범범위별 태그 수량과 제외된 항목, 검토하지 못한 페이지를 함께 보고합니다. 면적 산출이나 제품 사양 정리가 아니라 도면 기호 개수 확인에 맞춰져 있습니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "도면에서 FF&E 가구와 조명 기구가 표시된 위치를 찾아 태그별 개수를 세어 줍니다. 각 항목의 도면 쪽수와 위치를 함께 기록하고, 판단이 애매하거나 제외한 항목은 이유와 함께 따로 보여 줍니다. 면적 산출, 일람표 대조, 기록 갱신은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
-            "도면 수량 산출",
-            "조명 기호 개수 세기",
-            "가구 기호 집계"
+            "도면 수량 집계",
+            "FF&E 수량 산출",
+            "조명 기구 수량 확인"
           ]
         },
-        "use_when": "평면도에 표시된 조명이나 가구 기호를 층과 태그별로 개수 세어 수량 근거를 남겨야 할 때"
+        "use_when": "도면에 표시된 가구나 조명 기구를 태그별로 세고 근거 위치를 남겨야 할 때"
       }
     },
     "alpacalabsllc/skills-for-architects:skills/epd-compare/SKILL.md": {
@@ -2866,17 +2867,17 @@
     "amelnagdy/review-skills:skills/babysit-pr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "26d68b6461615c47bb2b5edaa69ebf9167f46265",
+      "skill_md_hash": "5e74b15b4edcb6d80df343ce40b93c8db4e06985",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Requires `gh` (GitHub) or `glab` (GitLab) authenticated, plus `jq` and bash for the thread harvester.",
         "category": "development",
         "code_evidence": "\"<skill-dir>/scripts/threads.sh\" <N> > /tmp/pr-<N>-round-<k>.json",
         "network_evidence": "gh api --method POST \"repos/<owner>/<repo>/pulls/<N>/comments/<reply_to>/replies\" \\",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "PR이 봇 리뷰를 여러 차례 거치는 동안 지적 사항을 실제 코드와 대조해 검증하고, 막히는 결함만 골라 고친 뒤 스레드마다 근거를 담아 답하고 닫는 일을 진행합니다. 리뷰가 달릴 때까지 기다리며 사람이 직접 페이지를 새로고침하지 않아도 되도록 하고, 머지 전 최종 리뷰 상태와 남은 항목을 정리해 보고합니다. 머지 결정은 사용자에게 남겨 둡니다.",
+        "summary_ko": "PR 리뷰 봇이 여러 차례 남기는 지적을 모아 하나씩 실제 코드에 대조하고, 진짜 문제는 고쳐 푸시한 뒤 각 스레드에 답글을 달고 닫아 줍니다. 해결하지 않고 거절하거나 미루는 항목도 근거와 이슈 링크를 남기도록 정리합니다. 마지막에는 남은 항목과 리뷰 상태를 보고하고, 병합 여부는 사용자가 결정하도록 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2884,11 +2885,12 @@
           ],
           "use_cases": [
             "PR 리뷰 대응",
-            "봇 리뷰 정리",
-            "리뷰 스레드 해결"
+            "봇 리뷰 지적 처리",
+            "리뷰 스레드 정리",
+            "병합 전 점검"
           ]
         },
-        "use_when": "봇 리뷰가 여러 라운드 이어지는 PR을 머지 전까지 지켜보며 미답변 스레드를 정리해야 할 때"
+        "use_when": "봇 리뷰가 여러 라운드 달린 PR을 병합 전까지 미해결 스레드 없이 마무리해야 할 때"
       }
     },
     "ameyalambat/swiftui-skills:skills/swiftui-skills/SKILL.md": {
@@ -3415,30 +3417,31 @@
     "anilcancakir/wind_kit:skills/wind-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d89b6a0ad84a11b8f0f5f6702cfedd47e9dc8da4",
+      "skill_md_hash": "db5af1e038cc1f8a48d5bdf9198bbe5f40bacc75",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run `dart analyze` on the touched files and visually verify the change in light and dark mode (toggle via",
+        "code_evidence": "flutter pub add wind_kit material_ui",
         "network_evidence": "flutter pub add wind_kit material_ui",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mobile",
-        "summary_ko": "Flutter 앱의 화면을 wind_kit으로 꾸밀 때, className 한 줄에 Tailwind 문법으로 색, 간격, 레이아웃을 적고 W 계열 위젯으로 조립하도록 돕습니다. 색상 토큰마다 다크 모드 짝이 빠지지 않았는지 점검하고, 상태별 스타일은 states와 접두사로 나누어 씁니다. 프로젝트의 테마 설정과 className 관례를 먼저 확인한 뒤 작업하며, 폼 검증과 레이아웃 오버플로 문제도 다룹니다.",
+        "summary_ko": "wind_kit을 쓰는 Flutter 앱에서 Tailwind 문법의 className으로 화면 스타일을 작성하고 고치고 점검하도록 돕습니다. 배경색, 여백, 다크 모드용 짝 색상, 화면 크기별 분기를 className 한 곳에 모으고, W 계열 위젯으로 레이아웃을 구성하는 방법을 안내합니다. Tailwind와 다르게 동작하는 부분과 Flutter의 레이아웃 제약도 함께 짚어 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "Flutter UI 스타일링",
-            "className 기반 화면 작성",
-            "다크 모드 색상 점검",
-            "Flutter 폼 검증 UI"
+            "다크 모드 대응",
+            "반응형 레이아웃",
+            "폼 화면 구성"
           ]
         },
-        "use_when": "Flutter 앱에서 wind_kit 위젯으로 새 화면을 만들거나 기존 UI의 className과 다크 모드 색상을 고쳐야 할 때"
+        "use_when": "wind_kit 기반 Flutter 화면에 className 스타일을 추가하거나 다크 모드 색상 누락을 점검해야 할 때"
       }
     },
     "animaresearch/skills:04-skill-sanitizer/SKILL.md": {
@@ -10071,7 +10074,7 @@
     "devexpress/agent-skills:plugins/dx-blazor/skills/devexpress-blazor-ai-chat/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0dbbc80b17159f67372f1c37c01be72a3078c4f0",
+      "skill_md_hash": "5083e109d6368ced473621cf09789e48acaab8b1",
       "summary": {
         "accesses_network": true,
         "account_evidence": "An AI provider (OpenAI, Azure OpenAI, Ollama, or custom) must be configured separately — BYOK model.",
@@ -10081,19 +10084,19 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "DevExpress Blazor의 DxAIChat 컴포넌트로 Blazor 앱에 AI 대화 화면을 만드는 방법을 안내합니다. OpenAI, Azure OpenAI, Ollama 같은 제공자 연결, 시스템 프롬프트와 추천 질문 설정, 응답 스트리밍, 파일 첨부, Markdown 표시, 도구 호출 구성과 대화 기록 저장을 다룹니다. 제공자 키는 사용자가 직접 준비해야 합니다.",
+        "summary_ko": "DevExpress Blazor의 DxAIChat 컴포넌트를 사용해 OpenAI, Azure OpenAI, Ollama 등 AI 제공자와 연결된 대화형 채팅 화면을 만드는 방법을 안내합니다. 프롬프트 제안, 시스템 프롬프트, 파일 첨부, Markdown 표시, 도구 호출, 대화 기록 저장과 복원 설정을 다룹니다. 제공자 자격 증명은 사용자가 직접 준비해야 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Blazor AI 채팅 UI",
-            "LLM 챗봇 연결",
-            "도구 호출 구성"
+            "AI 채팅 UI 구현",
+            "Blazor 챗봇 연동",
+            "LLM 제공자 설정"
           ]
         },
-        "use_when": "Blazor 웹 앱에 사내 문서를 묻는 AI 챗봇 화면을 넣어야 할 때"
+        "use_when": "Blazor 앱에 AI 질문 답변 채팅 화면을 넣고 Azure OpenAI나 Ollama 같은 모델과 연결해야 할 때"
       }
     },
     "devin-axis/ipollowork:plugins/figma/business/skills/figma-create-new-file/SKILL.md": {
@@ -11700,35 +11703,6 @@
         "use_when": "병합 전에 브랜치의 최근 변경을 의도와 대조해 점검하고 싶을 때"
       }
     },
-    "envoy326/resend-transactional-kit:skills/nodejs-automation/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9c5907cab46ce460696b365177792e1dc4412e8f",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/nodejs-automation/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Node.js 22와 Hono 백엔드 프로젝트에서 반복 작업, 백그라운드 큐, 재시도 흐름을 설계하고 고치는 데 쓰는 스킬입니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 strict 설정 누락을 찾고, 경계 입력 검증과 AbortSignal·타임아웃 적용, 자원 해제 순서를 지키도록 코드를 수정하도록 안내합니다. 변경 후에는 테스트를 추가하고 검증 체크리스트를 따라 설정 검사를 다시 실행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "백엔드 자동화",
-            "백그라운드 큐 구현",
-            "재시도 로직 설계",
-            "tsconfig 엄격 설정 점검"
-          ]
-        },
-        "use_when": "Hono 백엔드에서 재시도와 백그라운드 큐가 섞인 작업 흐름을 안정적으로 바꿔야 할 때"
-      }
-    },
     "enzed/r3f-skills:skills/r3f-fundamentals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -12394,6 +12368,36 @@
           ]
         },
         "use_when": "지역과 사용량을 정해 프록시 트래픽 패키지를 주문하거나 주문 상태와 접속 정보 수령 여부를 확인해야 할 때"
+      }
+    },
+    "everyinfra/everyinfra-agent-plugins:plugins/everyinfra/skills/open-skill-hermes-migration/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e44cfb421cb1e3fd58135ac8ca3e52ba6e4c7498",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Use a single EveryInfra Bearer API key against `https://api.everyinfra.com`",
+        "category": "development",
+        "code_evidence": "{\"platform\": \"twitter\", \"action\": \"search\", \"params\": {\"keyword\": \"your query\"}}",
+        "network_evidence": "Always query `GET https://api.everyinfra.com/api/v1/social/catalog` (no auth required) before guessing an action ID or parameter name across the 138 platforms (1,142 endpoints).",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "EveryInfra의 단일 API 키로 138개 공개 데이터 플랫폼과 웹 검색, 영상 자막 엔드포인트를 호출하는 방법을 정리했습니다. 종료된 TwitterAPI.io, Google Custom Search, Firecrawl v1 호출을 같은 요청 형식의 대체 엔드포인트로 옮기는 표를 제공합니다. 플랫폼 목록은 카탈로그 조회로 확인하고, POST 호출에는 멱등성 키와 재시도 간격을 두도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "API 마이그레이션",
+            "소셜 데이터 수집",
+            "웹 검색 연동",
+            "영상 자막 추출"
+          ]
+        },
+        "use_when": "종료된 TwitterAPI.io나 Google Custom Search API를 쓰던 스크립트를 운영 중단 없이 옮겨야 할 때"
       }
     },
     "evilmartians/agent-skills:skills/secure-npm-package/SKILL.md": {
@@ -13126,35 +13130,6 @@
         "use_when": "아직 명확하지 않은 기능 아이디어를 구현 계획 전에 여러 방향으로 비교하고 싶을 때"
       }
     },
-    "flagstone87/cursor-rules-workflows-kit:skills/cloudflare-hyperdrive-pg/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d9014e424f12ab9c71f92c7083a55d6d2aa3aa03",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-hyperdrive-pg/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Cloudflare Workers에서 Hyperdrive로 PostgreSQL에 연결하는 코드를 작성하거나 고칠 때 참고할 구조와 규칙을 제공합니다. 프로젝트의 tsconfig.json이 strict 설정을 충족하는지 점검 스크립트로 확인한 뒤, 타입 경계와 오류 처리, 시간 제한 패턴을 적용하는 순서로 변경을 진행합니다. 변경 후에는 검증 체크리스트에 따라 테스트를 추가하고 설정을 다시 확인하도록 안내합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare Workers 백엔드",
-            "PostgreSQL 연결",
-            "tsconfig 설정 점검",
-            "타입 안전성 개선"
-          ]
-        },
-        "use_when": "Cloudflare Workers에서 PostgreSQL 연결 코드를 새로 만들거나 기존 DB 접근 코드의 타입과 오류 처리를 정리해야 할 때"
-      }
-    },
     "flam-ing/korean-business-pg-skills:korean-business-registration-hometax/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -13270,35 +13245,6 @@
           ]
         },
         "use_when": "차트 라이브러리 기본 디자인이 어색하거나 좁은 모바일 화면에서 축 라벨이 겹칠 때, 접근성을 갖춘 맞춤형 차트나 대시보드를 만들어야 할 때"
-      }
-    },
-    "fluentbitswagger724/python-fastapi-kit:skills/celery/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "97a164969fc6b9ae933170c8c7c7f9398bf276e4",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/celery/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Celery 기반 Python 백엔드 작업에서 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest와 비교해 엄격 모드 준수 여부를 확인하도록 안내합니다. 경계 입력 검증, 오류 전파, 타임아웃과 AbortSignal 처리, 자원 정리 같은 구현 규칙을 따르도록 돕고, 변경 후 검증 체크리스트를 거치는 절차를 제공합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Celery 설정 점검",
-            "타입 안전성 확인",
-            "tsconfig 엄격 모드 점검",
-            "백엔드 오류 처리"
-          ]
-        },
-        "use_when": "Celery 작업의 설정과 타입 안전성을 점검하고 프로덕션 수준의 구현 규칙에 맞춰 변경해야 할 때"
       }
     },
     "fluxcd/agent-skills:internal/skills/commit-assisted-by/SKILL.md": {
@@ -16012,64 +15958,6 @@
           ]
         },
         "use_when": "새 프로젝트의 첫 기능을 만들기 전에 배포와 운영에 필요한 기본 골격이 빠져 있는지 확인해야 할 때"
-      }
-    },
-    "hammerfen/supabase-postgres-kit:skills/clickhouse/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "58dca6a9e89ac13aa1650c9fc0667e2bdfa04332",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/clickhouse/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "ClickHouse 프로젝트의 아키텍처 규칙, 설정 기준, 타입 안전성 점검을 정리해 주는 스킬입니다. 작업 전에 tsconfig.json을 strictest 기준과 비교해 현재 상태를 확인하고, 모듈 경계의 입력 검증과 오류 처리, 테스트 추가, 최종 검증 절차를 순서대로 안내합니다. 설정 점검은 번들된 스크립트를 실행하는 방식으로 진행됩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "ClickHouse 작업",
-            "TypeScript 설정 점검",
-            "타입 안전성 개선",
-            "코드 검증"
-          ]
-        },
-        "use_when": "ClickHouse 관련 코드를 수정하기 전에 TypeScript 설정과 타입 경계를 점검하고 싶을 때"
-      }
-    },
-    "hamza3437/remotion-programmatic-video-kit:skills/fastapi-graphql-strawberry/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "59b23216e5d9c2cef52897057c07c24e2a1c0bad",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/fastapi-graphql-strawberry/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "FastAPI와 GraphQL(Strawberry)로 백엔드를 만들 때 지켜야 할 설계 규칙과 패턴을 안내합니다. 입력 검증 계약, 시간 제한이 있는 비동기 처리, 오류 전파와 자원 해제 순서를 점검하며 변경을 진행하도록 돕습니다. 작업 전후에 프로젝트의 tsconfig 설정이 엄격 모드 기준에 맞는지 검사 스크립트로 확인하는 단계가 포함되어 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "FastAPI 백엔드 개발",
-            "GraphQL API 구현",
-            "Pydantic 입력 검증",
-            "백엔드 코드 리뷰"
-          ]
-        },
-        "use_when": "FastAPI 기반 GraphQL API에 기능을 추가하거나 버그를 고치면서 타입과 오류 처리 기준을 맞춰야 할 때"
       }
     },
     "hangyu8123/abuse-your-agent:plugins/abuse-your-agent/skills/abuse-your-agent/SKILL.md": {
@@ -20228,29 +20116,60 @@
     "kerpopule/hermes-jev-skills:skills/jev-computer-use/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cb81ae819a5153994025106c10a0f8936aa503b4",
+      "skill_md_hash": "9805c72e8770e081fad6a5fc80351c1c2b831c25",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "The runner uses `jevkit`'s provider selection and credential lookup (TypeSafe, then OpenRouter, then Venice);",
-        "category": "productivity",
-        "code_evidence": "python3 <this skill>/scripts/coagent_cu.py status",
-        "network_evidence": "The command, the front app's name and the names of running apps go to the text model endpoint.",
+        "account_evidence": "jev choose < request.json          # Hermes: the jev_choose_action tool, argument `request`",
+        "category": "ai-agents",
+        "code_evidence": "python3 <this skill>/scripts/coagent_cu.py setup --name \"Hermes\"",
+        "network_evidence": "Co-Agent sends Jev element ids, roles and short labels, never screenshots, field values or secure fields.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "데스크톱 앱과 macOS 시스템 설정, 운영체제 대화상자를 단계별로 조작해 원하는 화면까지 이동시키는 스킬입니다. 에이전트가 안전하다고 판단한 동작 목록을 만들면 Jev가 그중 다음 동작 하나를 고르고, 실행 뒤에는 화면 상태를 다시 읽어 목표가 실제로 이루어졌는지 확인합니다. 웹 페이지는 대상이 아니며, 결제나 삭제처럼 승인이 필요한 동작은 사용자에게 먼저 확인을 요청합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "데스크톱 앱과 운영체제 창, 메뉴, 대화상자를 화면 요소 목록 기반으로 조작할 때 쓰는 스킬입니다. 에이전트가 안전한 동작의 후보 표를 만들면 Jev가 그중 다음에 할 동작 하나를 고르고, 실행 뒤에는 화면 상태를 다시 읽어 목표 결과가 실제로 나왔는지 확인합니다. Mac에서는 Co-Agent가 설치되어 있으면 그쪽에 루프를 맡기는 방식도 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "데스크톱 GUI 자동화",
+            "시스템 설정 조작",
+            "네이티브 앱 조작",
+            "화면 요소 기반 동작 선택"
+          ]
+        },
+        "use_when": "네이티브 앱이나 시스템 설정 창에서 여러 단계의 클릭과 입력을 안전하게 처리해야 할 때"
+      }
+    },
+    "kerpopule/hermes-jev-skills:skills/jev-pomerado/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7906a0190f20af7d0d44a2f16dc59ebaf083a724",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Never auto-install Pomerado, enable this companion, mint an integration, attach an existing browser, share credentials or spend on models because this skill loaded.",
+        "category": "ai-agents",
+        "code_evidence": "Use the checkout's `companions/pomerado.mjs` to inspect a user-selected saved integration, review every source file and show the warning.",
+        "network_evidence": "Use existing get_job/cancel_job to observe/cancel an upstream job; do not call the business tool again to poll.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "Pomerado 저장 연동을 사용자가 직접 골라 검토한 뒤에만 연결해 주는 선택형 보조 도구입니다. 연동 소스 파일을 확인하고 경고를 보여 준 다음, 승인된 항목 하나만 지정한 프로필 설정에 추가합니다. 로그인이 필요 없는 읽기 작업만 대상으로 하며, 작업이 오래 걸리면 기존 작업 상태를 조회하거나 취소할 수 있습니다. 연결에 실패하거나 사용할 수 없으면 이유를 설명하고 기존 브라우저 방식을 제안합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
             "general"
           ],
           "use_cases": [
-            "데스크톱 앱 조작",
-            "시스템 설정 변경",
-            "GUI 자동화"
+            "Pomerado 연동 설정",
+            "연동 소스 검토",
+            "MCP 서버 구성"
           ]
         },
-        "use_when": "맥의 시스템 설정이나 네이티브 앱에서 여러 단계의 클릭과 입력을 대신 수행하고 결과 화면까지 확인해야 할 때"
+        "use_when": "저장해 둔 Pomerado 연동으로 특정 읽기 작업을 실행하기 전에 소스를 검토하고 안전하게 설정해야 할 때"
       }
     },
     "kharmanskyi/open-steps:skills/os-whats-next/SKILL.md": {
@@ -20598,34 +20517,6 @@
           ]
         },
         "use_when": "Apple Watch 수치와 혈액검사 결과를 함께 보고 오늘 운동 강도를 정해야 할 때"
-      }
-    },
-    "kubernetes75/windsurf-cascade-kit:skills/cloudflare-ab-testing-edge/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "402316d2ed49f2e477b975c8c6e5f96ca1218c91",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-ab-testing-edge/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Cloudflare Workers, D1, R2 기반 엣지 프로젝트에서 A/B 테스트 구현을 다루는 스킬입니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 현재 상태를 점검하고, 경계 입력 검증과 오류 처리 규칙에 맞춰 변경을 진행합니다. 작업 뒤에는 테스트 작성과 검증 체크리스트 확인을 거치도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare Workers 개발",
-            "A/B 테스트 구현",
-            "tsconfig 점검"
-          ]
-        },
-        "use_when": "Cloudflare Workers에서 A/B 테스트 기능을 설계하거나 고쳐야 하고 타입 설정과 테스트까지 점검하고 싶을 때"
       }
     },
     "kunitoki/sonic-skills:skills/audio-numerics-review/SKILL.md": {
@@ -21011,30 +20902,30 @@
     "latent-spaces/brag:skills/brag-slim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "024d29c8a953dc67f4cb88ce7c814f4ed51eb1a1",
+      "skill_md_hash": "0fee3d544378332b5e3ca001dfd01910a1a93387",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Then render `brag.mp4` and check the file, not just the frames",
-        "network_evidence": "- **Screenshots:** capture the page at the video's aspect ratio to understand the layout.",
+        "code_evidence": "Build it with tools already on the machine.",
+        "network_evidence": "- **Visuals:** the logo, product screenshots, hero images, demo videos. Download the ones you'll use into `work/`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "프로젝트 폴더나 웹사이트 주소를 주면 실제 화면, 문구, 색과 글꼴을 활용해 20초 안팎의 런칭 영상을 만듭니다. 이야기 구성과 장면 계획, 배경 음악과 효과음까지 함께 맞추고, 완성된 영상과 함께 공유용 짧은 문구를 정리해 줍니다. 결과물은 brag-output 폴더에 저장됩니다.",
+        "summary_ko": "프로젝트 폴더나 웹사이트 주소를 넣으면 실제 화면과 문구를 살려 15~25초 분량의 런칭 영상을 만듭니다. 장면 구성, 배경 음악과 효과음, 화면 움직임을 정한 뒤 가로, 세로, 정사각 중 원하는 비율로 렌더링하고, 영상과 대표 이미지, 공유용 문구를 함께 남깁니다. 톤은 차분한 소개부터 과장된 예고편 느낌까지 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "developer"
+            "developer",
+            "marketer"
           ],
           "use_cases": [
-            "런칭 영상 제작",
-            "제품 소개 영상",
-            "공유용 문구 작성"
+            "제품 런칭 영상",
+            "프로젝트 소개 영상",
+            "SNS 공유 영상"
           ]
         },
-        "use_when": "직접 만든 프로젝트나 웹사이트를 짧은 공유용 런칭 영상으로 만들어 널리 알리고 싶을 때"
+        "use_when": "방금 만든 프로젝트나 웹사이트를 짧은 런칭 영상으로 소개해 SNS에 공유하려 할 때"
       }
     },
     "latentwill/ideonomy-skill:ideonomy-plain/SKILL.md": {
@@ -22214,35 +22105,6 @@
         "use_when": "에이전트가 진행 전에 사용자의 결정이나 업무 맥락이 필요해서 확인 질문을 해야 할 때"
       }
     },
-    "loafmint/prisma-drizzle-kit:skills/codex-performance/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e28eca4af1404d6c3e235ba3b35e64916fb3d130",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/codex-performance/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Codex 에이전트 애플리케이션에서 핫 패스의 불필요한 메모리 할당, 순차적 I/O 대기, 렌더링 병목을 찾아 줄이는 작업을 돕습니다. 먼저 tsconfig.json을 @tsconfig/strictest 기준과 비교해 현재 상태를 확인한 뒤, 최소 단위로 변경하고 테스트와 검증 체크리스트로 마무리합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "성능 최적화",
-            "지연 시간 개선",
-            "tsconfig 점검",
-            "Codex 에이전트 개발"
-          ]
-        },
-        "use_when": "Codex 에이전트 앱의 응답이 느리거나 반복 호출 구간에서 지연이 쌓여 원인을 줄이고 싶을 때"
-      }
-    },
     "lobzyjay/motion-design-with-claude-and-codex:skills/aftereffects-motion/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -22361,35 +22223,6 @@
           ]
         },
         "use_when": "여러 대의 서버에 올라간 Loom 모델을 브라우저 화면에서 채팅, 음성, 이미지 기능으로 시연해야 할 때"
-      }
-    },
-    "loon5979/cli-developer-tools-kit:skills/codex-streaming/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ed226c774aed1708bacc5accef951510c3e77e43",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/codex-streaming/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Codex 에이전트 앱에서 응답을 낮은 지연으로 조금씩 보여 주는 스트리밍 구현을 돕습니다. 취소 처리와 버퍼 누적 방지, SSE 파이프라인 구성 작업을 다루며, 작업 전후에 tsconfig 설정이 strict 기준을 충족하는지 점검하는 절차를 함께 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "실시간 스트리밍 구현",
-            "SSE 파이프라인",
-            "백프레셔 처리",
-            "tsconfig 점검"
-          ]
-        },
-        "use_when": "Codex 기반 앱에서 실시간 스트리밍 응답이 늦거나 취소가 제대로 안 될 때"
       }
     },
     "lsj4232/kr_patent_skill:docx-to-hlz/SKILL.md": {
@@ -24356,30 +24189,31 @@
     "metalbear-co/mirrord:skills/skills/mirrord-kafka/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2eeb4ef20ee4cbba9ce0e0494e1443c13b667879",
+      "skill_md_hash": "ef506f1d89d560096993e8184d86dd996858767f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "This is a Team/Enterprise feature of mirrord.",
+        "account_evidence": null,
         "category": "devops",
         "code_evidence": "kubectl get ns mirrord --no-headers 2>/dev/null",
         "network_evidence": "kubectl cluster-info 2>/dev/null | head -5",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "mirrord 오퍼레이터에서 Kafka 큐 분할 기능을 클러스터에 설정하도록 도와줍니다. 분할할 큐를 워크로드와 연결하는 MirrordSplitConfig와 Kafka 연결 정보를 담는 MirrordPropertyList의 YAML을 만들고, 개발자가 로컬 앱에서 쓸 mirrord.json의 split_queues 예시와 Helm 값 안내를 함께 제공합니다. 생성한 설정은 필수 항목과 리소스 간 참조를 점검하고, 알려진 문제와 해결 방법도 정리해 줍니다.",
+        "subcategory": "deployment",
+        "summary_ko": "mirrord 오퍼레이터에서 Kafka 토픽 분할 세션을 설정하도록 돕습니다. 분할할 큐와 앱이 토픽·컨슈머 그룹 이름을 찾는 환경 변수를 연결하는 MirrordSplitConfig와 Kafka 연결 정보를 담은 MirrordPropertyList 리소스 YAML을 만들고, 개발자가 쓸 mirrord.json의 split_queues 설정도 함께 제시합니다. 헤더, jq 표현식, protobuf 페이로드 기준으로 메시지를 걸러 받는 방법도 안내하며, 설정 검증과 자주 생기는 문제 해결까지 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
-            "Kafka 큐 분할",
-            "mirrord 설정",
-            "Kubernetes CRD 작성",
-            "Helm 값 설정"
+            "Kafka 토픽 분할",
+            "mirrord 오퍼레이터 설정",
+            "메시지 필터링",
+            "Kafka 연결 구성"
           ]
         },
-        "use_when": "운영 중인 Kafka 토픽을 읽는 워크로드에서 개발자가 로컬 앱으로 특정 메시지만 받아 테스트해야 할 때"
+        "use_when": "Kafka 토픽의 메시지를 특정 헤더나 페이로드 값으로 걸러서 로컬 앱으로 받아 개발 중인 워크로드와 함께 테스트해야 할 때"
       }
     },
     "metalnib/dotnet-episteme-skills:skills/dotnet-techne-code-review/SKILL.md": {
@@ -25057,7 +24891,7 @@
     "mikaozhao-dot/hardfence:skills/atomic-edit-guard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f209d6070dbd9ce2c3d73f541077b4fe6bea00c",
+      "skill_md_hash": "65b74a8b557beda762861ef8ce80667845579690",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -25067,7 +24901,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 코딩 에이전트가 같은 파일을 동시에 고칠 때 한쪽의 수정이 조용히 덮어써지는 일을 막아 줍니다. 충돌이 나면 차이를 보여 주고 양쪽 수정을 합칠 수 있게 하며, 설정 템플릿이 실수로 잘려 나가는 것도 막습니다. 쓰기마다 스냅샷을 남겨 Git 없이도 최근 변경을 되돌릴 수 있습니다.",
+        "summary_ko": "여러 AI 코딩 에이전트가 같은 파일을 동시에 고칠 때 한쪽 수정이 조용히 덮어써지는 것을 막아 줍니다. 충돌이 나면 차이를 보여 주고 두 수정을 합친 뒤 다시 제출하도록 안내하며, 설정 템플릿은 이스케이프를 지키고 대량 축소 덮어쓰기를 차단합니다. 변경 전 상태를 Git 없이 짧은 시간 안에 되돌릴 수 있는 기록도 남깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25079,7 +24913,7 @@
             "변경 되돌리기"
           ]
         },
-        "use_when": "여러 에이전트가 같은 저장소에서 동시에 작업해 수정이 서로 덮어써질 때"
+        "use_when": "여러 에이전트나 세션이 같은 저장소를 동시에 수정해 덮어쓰기 충돌이 걱정될 때"
       }
     },
     "mikeyobrien/ralph-orchestrator:.claude/skills/code-assist/SKILL.md": {
@@ -25989,35 +25823,6 @@
           ]
         },
         "use_when": "신기술 기업의 주가가 높게 평가되어 있는데 수년 뒤 성장 가능성이 실제로 있는지 판단해야 할 때"
-      }
-    },
-    "monorepo5595/expo-mobile-kit:skills/expo/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "93d478ab3a6646cfb8fb313a64b3659a908ae236",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/expo/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "mobile",
-        "summary_ko": "Expo 기반 모바일 앱의 타입 안전성, 경계 계약, 오류 처리 기준에 맞춰 코드를 수정하도록 안내합니다. 작업 전에 tsconfig 설정을 strictest 기준과 비교해 현재 상태를 확인하고, 변경 후 검증 체크리스트로 점검합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Expo 앱 개발",
-            "tsconfig 점검",
-            "타입 안전성 강화",
-            "코드 리팩터링"
-          ]
-        },
-        "use_when": "Expo 프로젝트에서 타입 설정이나 모듈 경계를 정리하고 검증까지 마쳐야 할 때"
       }
     },
     "motherduckdb/agent-skills:skills/motherduck-cli/SKILL.md": {
@@ -27966,17 +27771,17 @@
     "nyldn/claude-octopus:codex-skills/flow-discover/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "545770eeb64cab03056413d3c78134837ccfb3d2",
+      "skill_md_hash": "1788534d019d83de11b2cd836551902551f7bc5b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Dispatch through background host agents calling `scripts/orchestrate.sh probe-single`.",
+        "account_evidence": "Direct single-model research cannot substitute. Wait for all dispatched agents and collect outputs.",
         "category": "research",
-        "code_evidence": "Dispatch through background host agents calling `scripts/orchestrate.sh probe-single`.",
+        "code_evidence": "scripts/orchestrate.sh probe-single",
         "network_evidence": "Dispatch through background host agents calling `scripts/orchestrate.sh probe-single`.",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "여러 외부 AI 제공자에게 같은 주제를 나눠 조사시키고, 그 결과를 하나의 리서치 보고서로 합쳐 주는 스킬입니다. 실행 가능한 제공자를 점검해 조사 인력을 구성하고, 결과마다 출처를 붙여 근거를 확인할 수 있게 정리합니다. 이 스킬은 명시적으로 호출했을 때만 조사를 시작하며, 조사 결과가 전달된 뒤 필요한 경우에만 다음 단계로 넘어갑니다.",
+        "summary_ko": "Claude Octopus의 Discover 단계로, 사용 가능한 외부 AI 제공자들에게 같은 주제를 나누어 조사시킨 뒤 결과를 하나로 종합해 출처와 함께 조사 보고서를 만듭니다. 제공자별 응답의 실패나 누락은 빠진 부분으로 표시하고, 조사 결과는 사용자에게 전달된 뒤 필요할 때 프로젝트 상태에 저장됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27984,12 +27789,12 @@
             "general"
           ],
           "use_cases": [
-            "다중 AI 리서치",
+            "다중 AI 자료 조사",
             "출처 기반 조사 보고서",
-            "제공자별 결과 비교"
+            "여러 제공자 비교 검토"
           ]
         },
-        "use_when": "여러 AI의 관점을 비교해 한 주제를 출처와 함께 조사 보고서로 정리해야 할 때"
+        "use_when": "한 AI 모델의 답만으로는 부족해서 여러 모델의 관점을 모아 출처가 달린 조사 보고서가 필요할 때"
       }
     },
     "nyldn/claude-octopus:skills/octopus-quick/SKILL.md": {
@@ -29450,7 +29255,7 @@
     "othmanadi/planning-with-files:skills/i18n/planning-with-files-ar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "26d997cc1b4877b9e9ac5bfbbba5684b33ec2fa4",
+      "skill_md_hash": "e0c97bfa770ab5f138d5459bdf112cb3af352932",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -29460,20 +29265,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "아랍어 사용자를 위한 planning-with-files 버전으로, 여러 단계로 이어지는 작업을 파일로 나눠 관리하게 합니다. 작업마다 task_plan.md, findings.md, progress.md를 만들어 단계 상태, 발견한 내용, 진행 기록을 남기고, 작업을 다시 시작할 때 이 파일을 읽어 현재 위치를 파악합니다. 단계 구조가 올바른지 검사하는 기능도 함께 제공합니다.",
+        "summary_ko": "작업 중 계획, 발견 사항, 진행 기록을 프로젝트 폴더의 task_plan.md, findings.md, progress.md 파일에 남겨 긴 작업을 여러 단계로 나눠 이어갈 수 있게 해 줍니다. 세션 시작 시 해당 프로젝트의 계획 파일을 다시 읽어 상태를 복원하며, 단계별 완료 여부를 구조 검사로 확인합니다. 여러 작업을 분리해 관리하는 데 쓰는 계획 목록과 보관 기능도 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher"
+            "product"
           ],
           "use_cases": [
-            "다단계 작업 계획",
-            "작업 진행 기록",
-            "리서치 정리"
+            "작업 계획 관리",
+            "진행 상황 기록",
+            "긴 작업 이어하기",
+            "단계별 체크"
           ]
         },
-        "use_when": "여러 번의 도구 호출이 필요한 조사나 구현 작업을 단계별로 나눠 중간에 끊기지 않고 끝까지 진행해야 할 때"
+        "use_when": "여러 단계로 된 리서치나 구현 작업을 세션이 끊겨도 이어서 진행해야 할 때"
       }
     },
     "othmane-khadri/gtm-engineer-playbook:.claude/skills/gtm-playbook/icp-architect/SKILL.md": {
@@ -33071,35 +32877,6 @@
         "use_when": "여러 컴포넌트가 얽힌 기능을 개발하기 전에 설계 문서로 방향을 먼저 정해야 할 때"
       }
     },
-    "rolandglass79/threejs-shaders-kit:skills/cloudflare-monorepo-wrangler/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "535c4d383d2f588d4cd574f329f108b97f7fc34e",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-monorepo-wrangler/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Cloudflare Workers, D1, R2 기반 모노레포 프로젝트의 tsconfig.json과 모듈 설정을 @tsconfig/strictest 기준과 비교해 진단합니다. 엄격한 타입 설정 점검, 경계 입력 검증, 비동기 작업의 타임아웃과 취소 처리 같은 구현 규칙을 안내하고, 변경 전후 설정 확인 절차를 제시합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript 엄격 모드 설정",
-            "Cloudflare Workers 모노레포",
-            "타임아웃 처리"
-          ]
-        },
-        "use_when": "Cloudflare Workers 모노레포에서 타입 엄격도 설정을 점검하고 변경 전후를 검증해야 할 때"
-      }
-    },
     "roman-rr/trading-skills:trading-signals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34203,35 +33980,6 @@
           ]
         },
         "use_when": "Academy에서 특정 상품의 색상별 가격과 한 매장의 픽업 재고를 함께 확인해야 할 때"
-      }
-    },
-    "scheduler410/react-nextjs-kit:skills/frontend-design/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "f539a6341558abf7b4c3d2a69061cd00bcdf185b",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/frontend-design/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "React와 Next.js 프론트엔드 프로젝트에서 tsconfig.json 설정을 @tsconfig/strictest 기준과 비교해 엄격한 타입 설정이 빠진 부분을 점검하고, 그 결과를 바탕으로 화면 구현과 테스트 작성, 검증 체크리스트 확인까지 순서대로 진행하도록 안내합니다. 경계 입력의 스키마 검증과 오류 전파, 리소스 정리 같은 구현 원칙도 함께 따릅니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "designer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "프론트엔드 화면 구현",
-            "타입 설정 강화"
-          ]
-        },
-        "use_when": "React나 Next.js 프로젝트의 tsconfig 엄격 설정을 점검하고 화면 컴포넌트를 수정해야 할 때"
       }
     },
     "scoobynko/claude-code-design-skills:figma-to-code/SKILL.md": {
@@ -36106,34 +35854,6 @@
           ]
         },
         "use_when": "팀이 늘 해 오던 방식이 왜 그런지 설명할 수 없는데 큰 비용이 드는 구조를 바꿔야 할 때"
-      }
-    },
-    "sotamullins7189/github-turborepo-kit:skills/commit/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "4d8c45e2d97dc744babe329c6dbda1fc0b8545a2",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/commit/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "TypeScript 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일러 옵션이 얼마나 갖춰졌는지 진단합니다. 진단 결과를 바탕으로 타입 경계 검증, 오류 처리, 비동기 취소와 타임아웃 같은 구현 규칙을 적용하고, 변경 뒤 테스트와 검증 체크리스트를 거치도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "타입 안정성 강화",
-            "모노레포 설정 검증"
-          ]
-        },
-        "use_when": "TypeScript 모노레포의 tsconfig 설정을 엄격 모드로 맞추고 타입 안정성을 점검해야 할 때"
       }
     },
     "sou350121/vla-expert-skill:skill/SKILL.md": {
@@ -39455,35 +39175,6 @@
         "use_when": "평균 회귀 전략의 보유 기간이나 손절 시간 제한을 정하려고 섹터별 조정 기간의 과거 분포를 확인해야 할 때"
       }
     },
-    "trailansible/rust-golang-kit:skills/golang/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "736c32896ea3484fa6667190390282a917e35443",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/golang/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Go 서비스의 동시성 제한, 컨텍스트 기반 시간 제한, 구조화된 slog 로깅을 갖춘 서비스 구조를 설계하고 구현하도록 돕습니다. 작업 전에 tsconfig.json 설정을 점검하는 스크립트를 실행해 기준선을 잡고, 모듈 경계와 에러 처리 규칙에 맞춰 최소 단위로 변경합니다. 이후 테스트 추가와 검증 체크리스트 확인까지 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Go 동시성 제한",
-            "서비스 구조 설계",
-            "컨텍스트 타임아웃",
-            "구조화 로깅"
-          ]
-        },
-        "use_when": "Go 백엔드 서비스에서 고루틴 동시 실행 수를 제한하고 작업 타임아웃을 설정해야 할 때"
-      }
-    },
     "transcendr/slopware-skills:plugins/msl/skills/msl/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40198,30 +39889,32 @@
     "udecode/ustack:skills/clip/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a5239aca8262a13c109ad4dcdf522c9890bab5dd",
+      "skill_md_hash": "c85c5ae88efe6942491b4c7ccd5b3da485945fdc",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "2. Run `bun <scene>.ts <take dir>` (writes `clip.webm`, `trail.json`, `take.json`).",
-        "network_evidence": "Requires Bun and ffmpeg. If `<skill dir>/scripts/node_modules` is missing, run `bun install --cwd <skill dir>/scripts`",
+        "code_evidence": "scripts/clip.ts records 60 fps demos with a 60 Hz drawn cursor and checks takes before render. Needs Bun + ffmpeg; if `scripts/node_modules` is missing run `bun install --cwd <skill dir>/scripts`",
+        "network_evidence": "Record ... `openClip('http://localhost:3000/editor')`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "앱 화면 조작을 60fps로 녹화해 채팅이나 팀 게시물에 올릴 짧은 데모 영상을 만듭니다. 녹화한 영상을 점검한 뒤 제목과 캡션을 넣은 MP4로 렌더링하고, 수정 전후 화면을 나란히 보여 주는 영상이나 이미지도 만듭니다. 버그 재현 영상은 실제 흐름의 시간을 그대로 남기는 방식으로 만듭니다.",
+        "summary_ko": "Chromium 기반 앱 화면을 60fps로 녹화하고 자막과 커서를 입혀 채팅이나 SNS에 올릴 데모 클립을 만듭니다. 녹화 후 검수 단계를 거쳐 MP4로 렌더링하며, 전후 비교 클립과 두 장의 정지 이미지를 나란히 붙인 비교 이미지도 만들 수 있습니다. 버그 재현 영상도 같은 방식으로 만듭니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
+            "designer",
             "product"
           ],
           "use_cases": [
             "데모 영상 제작",
-            "수정 전후 비교",
-            "버그 재현 영상"
+            "전후 비교 클립",
+            "버그 재현 영상",
+            "SNS 게시용 클립"
           ]
         },
-        "use_when": "앱 기능 변경 전후를 나란히 보여 주는 영상이나 버그 재현 영상을 팀 채팅에 올려야 할 때"
+        "use_when": "앱 기능 시연 영상이나 수정 전후 비교 화면을 팀 게시글이나 버그 보고용으로 공유해야 할 때"
       }
     },
     "ultimatile/arxiv-skills:skills/arxiv-doc-builder/SKILL.md": {
@@ -42383,17 +42076,17 @@
     "xberg-io/xberg:skills/xberg-picking-a-format/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7e6f5a102669d5a7823067fe22e1849857483d81",
+      "skill_md_hash": "561ab791455a081332773b8cc2e581c8e1c5f305",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "documents",
+        "category": "other",
         "code_evidence": "xberg extract paper.pdf --content-format markdown",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "pdf",
-        "summary_ko": "문서에서 뽑은 내용을 LLM 프롬프트, 검색 인덱스, 사람이 읽는 보관본 등 용도에 맞는 형식으로 내보낼 때 어떤 출력 형식과 본문 형식을 고를지 정리해 줍니다. 소비자가 누구인지 기준으로 판단표를 제공하고, 기본값으로 마크다운을 권장하며, 토큰을 줄이는 옵션을 함께 고르는 법도 설명합니다.",
+        "subcategory": "misc",
+        "summary_ko": "문서에서 추출한 내용을 LLM 입력, 검색 색인, 사람이 읽는 보관본 등 용도에 맞는 출력 형식으로 고르는 방법을 안내합니다. 소비자에 따라 CLI 출력 형식과 본문 렌더링 형식을 짝지어 쓰는 기준을 제시하며, 토큰을 줄이는 옵션도 함께 다룹니다. 예시 명령으로 바로 따라 해 볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42403,10 +42096,10 @@
           "use_cases": [
             "문서 추출 형식 선택",
             "RAG 색인 준비",
-            "LLM 입력 정리"
+            "LLM 입력용 텍스트 변환"
           ]
         },
-        "use_when": "PDF나 문서에서 추출한 결과를 LLM 입력이나 RAG 색인용으로 어떤 형식으로 뽑을지 정해야 할 때"
+        "use_when": "PDF에서 뽑은 내용을 RAG 색인이나 LLM 프롬프트에 넣기 위해 출력 형식을 정해야 할 때"
       }
     },
     "xbtlin/ai-berkshire:codex-skills/deep-company-series/SKILL.md": {
@@ -42997,17 +42690,17 @@
     "yonatangross/orchestkit:src/skills/browser-tools/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3348224b6700a7fe663a28421d2f1b31f9dd50bb",
+      "skill_md_hash": "49f88bf2f08ae0aa08547bc9d0fc23901bed70dc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "research",
         "code_evidence": "agent-browser open \"https://myapp.localhost\"",
         "network_evidence": "agent-browser open \"https://myapp.localhost\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "agent-browser 명령으로 웹 페이지를 자동 조작하고 자료를 가져올 때 지켜야 할 안전 규칙을 정리합니다. 스크래핑 윤리, 로그인 정보와 인증 상태 관리, 요청 간격 조절, 로컬 개발 주소 사용 원칙을 함께 다룹니다. 명령 사용법은 상위 agent-browser 스킬을 참조하도록 안내합니다.",
+        "subcategory": "web-research",
+        "summary_ko": "Vercel Labs의 agent-browser를 쓸 때 지켜야 할 안전 규칙을 정리한 래퍼 스킬입니다. 스크래핑 윤리, 로그인 정보 취급, 요청 간격 조절, 로컬 개발 URL 사용 방식을 다루며, 명령어 사용법은 원본 agent-browser 스킬을 따르도록 안내합니다. 브라우저 자동화를 시작하기 전에 이 규칙을 함께 참고하면 됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43016,12 +42709,12 @@
           ],
           "use_cases": [
             "브라우저 자동화",
-            "웹 스크래핑 안전 점검",
-            "인증 상태 관리",
-            "로컬 개발 URL 접속"
+            "웹 스크래핑 안전 수칙",
+            "로그인 상태 관리",
+            "로컬 개발 URL 접근"
           ]
         },
-        "use_when": "웹 페이지에서 로그인 후 데이터를 수집하거나 자동화 작업을 할 때 안전 기준을 확인해야 할 때"
+        "use_when": "웹사이트에서 자료를 자동으로 수집하거나 로그인이 필요한 페이지를 브라우저로 조작해야 할 때"
       }
     },
     "youmind-openlab/skills:skills/youmind-blog-cover/SKILL.md": {

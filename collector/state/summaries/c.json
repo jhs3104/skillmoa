@@ -6666,35 +6666,6 @@
         "use_when": "구글 태스크에 있는 할 일 목록을 확인하거나 새 작업을 추가하고 완료 표시를 해야 할 때"
       }
     },
-    "brobbins485/domain-driven-architecture-kit:skills/nextjs-streaming/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "a69805d3981858ce7b89b1a3ca73507839a89b70",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/nextjs-streaming/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "Next.js 15 App Router 프로젝트에서 실시간 스트리밍 화면과 SSE 파이프라인을 만들거나 고칠 때 참고하는 지침입니다. 타입과 경계 계약, 취소와 타임아웃 처리, 리소스 정리 순서를 기준으로 변경 범위를 좁히고, 테스트와 검증 절차를 함께 진행하도록 안내합니다. 실행 전에 tsconfig 설정을 기준값과 비교하는 점검 스크립트를 먼저 돌리는 흐름을 포함합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Next.js 스트리밍",
-            "SSE 파이프라인",
-            "실시간 화면 갱신",
-            "tsconfig 점검"
-          ]
-        },
-        "use_when": "Next.js 15 App Router에서 SSE나 스트리밍 응답이 끊기거나 버퍼가 쌓여 화면 갱신이 늦어질 때"
-      }
-    },
     "brownfinesecurity/iothackbot:skills/apktool/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -7203,88 +7174,30 @@
     "caido/skills:skills/caido-mode/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f510891a0c18954806c9a611874271b11ad38400",
+      "skill_md_hash": "fb13cc36014088a39116c127e9360e251b73c501",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "setup <your-pat>",
+        "account_evidence": "# One-time: create a PAT in Caido (Dashboard → Developer → Personal Access Tokens), then:",
         "category": "security",
-        "code_evidence": "npx tsx caido-client.ts search 'req.host.cont:\"target.com\" AND req.path.cont:\"/api/user\"' --compact",
+        "code_evidence": "npx tsx caido-client.ts export-curl 8431 --config",
         "network_evidence": "curl -K /tmp/caido/target.com/auth.cfg \"$BASE/api/user/999\"                 # IDOR",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "Caido 프록시를 거쳐 HTTP 기록을 검색하고, 기록의 인증 정보를 재사용 가능한 curl 설정 파일로 저장해 API 엔드포인트를 테스트할 수 있게 해 줍니다. 조사 결과를 이름이 붙은 리플레이 세션과 컬렉션으로 정리해 팀원에게 넘기는 작업도 지원합니다. Caido 실행 중에 PAT로 인증해 사용하는 방식입니다.",
+        "summary_ko": "Caido 프록시의 HTTP 기록을 검색하고, 기록에서 가져온 인증 정보로 웹 API를 테스트하는 절차를 안내합니다. 테스트 중 찾은 요청은 이름 붙은 Replay 세션과 컬렉션으로 정리해 다른 사람에게 전달할 수 있고, 발견한 내용은 Findings에 기록합니다. 프록시를 지나는 요청과 응답을 자동으로 바꾸는 Match & Replace 규칙도 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
+            "웹 취약점 테스트",
             "HTTP 기록 검색",
-            "API 취약점 테스트",
-            "Caido 리플레이 세션 관리",
-            "매치 앤 리플레이 규칙 설정"
+            "재현 세션 정리",
+            "Match & Replace 규칙"
           ]
         },
-        "use_when": "웹 API의 IDOR나 권한 우회를 Caido 기록을 바탕으로 확인하고 결과를 리플레이 세션으로 정리해야 할 때"
-      }
-    },
-    "callback22/solana-anchor-rust-kit:skills/prisma-postgres-setup/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "736ebd6d32b815f33ef77406dc880c6f2d92c87d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/prisma-postgres-setup/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Prisma와 PostgreSQL 프로젝트를 구성할 때 따를 타입 안전성, 경계 검증, 오류 처리 기준을 정리해 주고, 현재 tsconfig.json이 strict 설정을 충족하는지 확인하는 점검 스크립트를 실행해 기준선을 잡아 줍니다. 변경 후에는 검증 체크리스트에 따라 설정 점검을 다시 실행하도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Prisma 설정",
-            "PostgreSQL 연동",
-            "tsconfig 점검",
-            "타입 안전성 점검"
-          ]
-        },
-        "use_when": "Prisma와 PostgreSQL을 새로 붙이거나 기존 프로젝트의 타입 설정과 데이터베이스 접근 구조를 점검해야 할 때"
-      }
-    },
-    "callback22/solana-anchor-rust-kit:skills/prisma-upgrade-v7/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "27642fb878ad4f4bf5f788d6277420a9db4b59a1",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/prisma-upgrade-v7/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Prisma 7 업그레이드 작업을 할 때 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 현재 상태를 진단합니다. 엄격한 타입 검사와 모듈 경계의 입력 검증, 오류 전파, 리소스 해제 규칙을 적용해 변경을 나누어 진행하고, 체크리스트로 마무리 점검을 돕습니다. 번들된 점검 스크립트를 실행하므로 Node.js 환경이 필요합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Prisma 업그레이드",
-            "tsconfig 점검",
-            "타입 안전성 강화"
-          ]
-        },
-        "use_when": "Prisma 7 버전으로 올리기 전에 tsconfig 엄격 옵션 상태를 확인하고 타입 오류를 줄이고 싶을 때"
+        "use_when": "Caido로 수집한 인증된 요청을 바탕으로 IDOR 같은 웹 취약점을 재현하고, 결과를 팀원에게 넘길 세션으로 정리해야 할 때"
       }
     },
     "callstackincubator/agent-skills:skills/assess-react-native-migration/SKILL.md": {
@@ -7575,35 +7488,6 @@
           ]
         },
         "use_when": "보안 가이드라인에 맞춰 개발 중인 웹 서비스나 AI 기능의 코드를 점검하거나 작성해야 할 때"
-      }
-    },
-    "cedar4520/sentry-error-monitoring-kit:skills/langgraph-subgraph-patterns/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "43cf0e0271c26a26a917cfeed893dd776a621066",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/langgraph-subgraph-patterns/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "LangGraph 서브그래프를 설계하고 구현하고 디버깅할 때 쓰는 개발 지침입니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교하는 점검 스크립트를 먼저 실행해 컴파일러 설정의 현재 상태를 확인하고, 경계 타입과 시간 제한, 오류 전파 규칙에 맞춰 최소 변경을 적용하도록 안내합니다. 변경 뒤에는 테스트 작성과 검증 체크리스트 점검까지 순서대로 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "LangGraph 서브그래프 설계",
-            "tsconfig 엄격 설정 점검",
-            "타입 경계 정리",
-            "에이전트 워크플로 디버깅"
-          ]
-        },
-        "use_when": "LangGraph 서브그래프 구조를 바꾸거나 타입 설정을 엄격하게 맞추면서 노드 간 경계를 정리해야 할 때"
       }
     },
     "cesiumgs/cesiumjs-skills:skills/cesiumjs-3d-tiles/SKILL.md": {
@@ -9047,35 +8931,6 @@
         "use_when": "AI가 쓴 티가 나는 초안을 내 말투는 유지한 채 자연스럽게 다듬어야 할 때"
       }
     },
-    "container15/design-tokens-accessibility-kit:skills/cloudflare-optimization/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "06eb0dceacb1f7188043b80b66c8bd3ee00e6c56",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-optimization/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Cloudflare Workers와 D1로 만든 애플리케이션에서 피크 부하 때 페이로드 크기, 데이터베이스 왕복 횟수, 연산 부담을 줄이는 방향으로 코드를 고치도록 안내합니다. 작업 전에 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 현재 컴파일러 설정을 점검하고, 엄격한 타입과 경계 검증, 시간 제한과 중단 신호 처리 같은 구현 규칙을 적용합니다. 변경 후에는 검증 체크리스트를 따라 테스트와 설정 점검을 다시 확인합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare Workers 최적화",
-            "D1 쿼리 최적화",
-            "번들 크기 축소",
-            "tsconfig 점검"
-          ]
-        },
-        "use_when": "Cloudflare Workers와 D1 앱의 번들 크기나 쿼리 비용이 트래픽 증가 때 문제가 되어 최적화해야 할 때"
-      }
-    },
     "continuum-ai-corp/orcareplay:skills/orca-replay/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9601,35 +9456,6 @@
           ]
         },
         "use_when": "경쟁사 광고 영상의 구성을 파악해 우리 제품 광고를 같은 스타일로 기획해야 할 때"
-      }
-    },
-    "crustorbit4893/windows-powershell-dotnet-kit:skills/fastapi-celery-background/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5580ec7788cd812155f46c4f4b75eb7181e0299e",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/fastapi-celery-background/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "FastAPI 백그라운드 작업을 Celery로 넘길 때 타입 경계와 오류 처리, 타임아웃을 어떻게 잡을지 정리한 개발 가이드입니다. 작업 전에 tsconfig 설정을 점검하는 절차와, 모듈 경계에서 입력을 검증하는 패턴 예시를 함께 제공합니다. 점검 스크립트를 실행해 현재 설정을 확인한 뒤 변경 범위를 정하고, 테스트와 검증 목록으로 마무리하는 흐름입니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "FastAPI 백그라운드 작업",
-            "Celery 작업 큐",
-            "Pydantic 입력 검증",
-            "비동기 타임아웃 처리"
-          ]
-        },
-        "use_when": "FastAPI 서비스에서 오래 걸리는 작업을 Celery 백그라운드로 분리하려고 설계하거나 구현할 때"
       }
     },
     "crystian/skill-map:.claude/skills/foblex-flow/SKILL.md": {
@@ -10678,17 +10504,17 @@
     "deusyu/translate-book:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "42b6d07ac9dd1f4cb6477c2bc17066363f72c45a",
+      "skill_md_hash": "d98d22b4be076677a590ccc035bd7b86f34d4638",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": "python3 \"{baseDir}/scripts/convert.py\" --request translate-book-request.json",
-        "network_evidence": "Installed Calibre (`ebook-convert`) and the `pandoc` binary are required, and the skill may install missing tools with user consent.",
+        "network_evidence": "pandoc, ebook-convert 같은 도구 설치가 필요하고, 번역은 하위 에이전트를 통해 진행됩니다.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "translation",
-        "summary_ko": "PDF, DOCX, EPUB 형식의 책을 여러 조각으로 나눠 각 조각을 독립된 하위 에이전트가 병렬로 번역한 뒤, 용어를 일관되게 맞추고 HTML, DOCX, EPUB, PDF로 다시 묶어 줍니다. 번역 후 특정 대목만 골라 고치거나 다시 번역할 수 있고, 번역서 제목과 표지도 지정할 수 있습니다.",
+        "subcategory": "drafting",
+        "summary_ko": "PDF, DOCX, EPUB, Markdown 형식의 책을 여러 조각으로 나눈 뒤 조각마다 별도의 하위 에이전트가 번역하고, 인물명과 용어를 용어집으로 맞춘 다음 HTML, DOCX, EPUB, PDF 파일로 묶어 줍니다. 사용자는 번역할 언어와 제외할 장을 정할 수 있고, 번역이 잘못된 조각만 골라 다시 번역할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -10697,12 +10523,12 @@
           ],
           "use_cases": [
             "책 번역",
+            "전자책 변환",
             "PDF 번역",
-            "EPUB 변환",
-            "다국어 출판"
+            "용어 통일"
           ]
         },
-        "use_when": "영문 등 외국어로 된 전자책이나 PDF를 목표 언어 전체 번역본으로 만들어야 할 때"
+        "use_when": "영어로 된 전자책이나 PDF 원서를 한국어 등 다른 언어 판으로 받아 읽고 싶을 때"
       }
     },
     "dev-toolings/superpowers-symfony:content/skills/api-platform-resources/SKILL.md": {
@@ -14162,35 +13988,6 @@
         "use_when": "Godot 4에서 작성한 C# 노드 스크립트에 시그널 연결이나 메모리 누수 같은 문제가 있는지 확인하고 고쳐야 할 때"
       }
     },
-    "fhudson68/astro-svelte-kit:skills/htmx/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7f0ad18b91c4bd9e4b723d0a3dab1484ddf83a6c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/htmx/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Htmx 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 strict 설정 준수 상태를 진단합니다. 진단 결과를 바탕으로 경계 입력 검증, 오류 전파, 시간 제한 처리 같은 구현 원칙을 적용하는 절차를 안내합니다. 변경 전후에 설정을 다시 점검하고 검증 체크리스트를 따르도록 돕습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript strict 설정",
-            "타입 안전성 개선",
-            "경계 입력 검증"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 컴파일러 strict 설정을 점검하고 Htmx 관련 코드를 엄격한 타입 기준으로 고쳐야 할 때"
-      }
-    },
     "finom/vovk:skills/authorization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -15175,34 +14972,6 @@
           ]
         },
         "use_when": "하이퍼리퀴드 포지션의 증거금과 청산가를 확인하고 다음 주문 크기를 정해야 할 때"
-      }
-    },
-    "gasket4305/remotion-media-kit:skills/audio/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "0e479eb72c9eece7c2683152884e969b8046d0e8",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/audio/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "TypeScript 프로젝트의 tsconfig.json 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일러 옵션이 빠졌는지 점검하고, 경계 입력 검증, 오류 처리, 시간 제한 같은 구현 규칙을 따르도록 돕습니다. 수정 전 현재 설정을 기준선으로 기록하고, 변경 후 검증 체크리스트에 따라 테스트를 추가하는 순서로 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript 엄격 설정",
-            "코드 품질 개선"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 컴파일러 엄격 설정을 점검하고 타입 안정성을 높여야 할 때"
       }
     },
     "gazmagik/iso-24495:codex-skills/iso-24495-style/SKILL.md": {
@@ -16671,36 +16440,6 @@
         "use_when": "블로그 글을 이력서 사이트의 포스트 목록에 영어와 포르투갈어 카드로 올리고 싶을 때"
       }
     },
-    "guillermo21215/playwright-e2e-kit:skills/browser-agent-security-audit/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "0663fa4e7c2d00bde1bd0a2fe0ff836dee6d8f2f",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "security",
-        "code_evidence": "node .agents/skills/browser-agent-security-audit/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "vulnerability",
-        "summary_ko": "Stealth Browser Automation 앱의 인증 흐름, 입력 값 검증, 권한 경계, 비밀값 관리를 점검하고 발견된 취약점을 고치는 절차를 안내합니다. 먼저 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 컴파일러 설정의 현재 상태를 파악하고, 영향을 받는 모듈과 호출 지점을 확인한 뒤 최소 범위로 수정합니다. 이후 단위·통합 테스트와 검증 체크리스트로 결과를 확인합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "인증 흐름 점검",
-            "입력 값 검증",
-            "권한 경계 점검",
-            "비밀값 관리 점검",
-            "tsconfig 엄격 설정 비교"
-          ]
-        },
-        "use_when": "Stealth Browser Automation 앱의 로그인 흐름이나 입력 처리에 보안 취약점이 의심되어 점검과 수정이 필요할 때"
-      }
-    },
     "gustavo-henriq/nano-banana-pro-skill:skills/nano-banana-pro/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17198,34 +16937,6 @@
           ]
         },
         "use_when": "클라우드 인프라의 배포 파이프라인이나 컨테이너 설정을 점검하고 개선해야 할 때"
-      }
-    },
-    "henryk149/langchain-ai-sdk-kit:skills/huggingface/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "69708cec306ff7667bd984636cdedc1a8139c2db",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/huggingface/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Huggingface 관련 작업을 할 때 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격한 타입 설정을 점검합니다. 경계에서 입력값을 스키마로 검증하고, 비동기 작업에 시간 제한과 취소 신호를 붙이며, 오류를 구조화해 전달하는 방식으로 코드를 고치도록 안내합니다. 변경 전후에 설정 점검을 다시 실행해 결과를 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "타입 안전성 강화",
-            "비동기 오류 처리"
-          ]
-        },
-        "use_when": "Huggingface를 쓰는 TypeScript 프로젝트에서 타입 설정을 엄격하게 바꾸거나 모듈 경계의 타입 안전성을 높여야 할 때"
       }
     },
     "heptameta/heptabase-cli-skills:.claude/skills/release/SKILL.md": {
@@ -17751,35 +17462,6 @@
         "use_when": "파이썬으로 도구를 호출하는 에이전트나 여러 에이전트가 역할을 나눠 일하는 구조를 직접 만들어야 할 때"
       }
     },
-    "hotfixgrafana55/tailwind-v4-tokens-kit:skills/cinematic-camera-prompts/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e8b747719873d51bc1726d03b71141f449f1877c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cinematic-camera-prompts/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "AI 영상, 이미지, 오디오 생성에 쓸 카메라 워크를 담은 프롬프트를 설계하고 다듬는 방법을 안내합니다. 프로젝트의 tsconfig.json 설정을 점검 스크립트로 먼저 확인한 뒤, 경계 타입 검증과 오류 처리 원칙에 맞춰 변경을 적용하고 검증 체크리스트로 마무리합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "AI 영상 프롬프트",
-            "카메라 워크 설계",
-            "tsconfig 점검"
-          ]
-        },
-        "use_when": "AI 영상 생성용 카메라 프롬프트를 만들거나 고쳐야 하고, 프로젝트 컴파일러 설정까지 함께 점검해야 할 때"
-      }
-    },
     "houseofmvps/ultraship:skills/a11y/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18105,17 +17787,17 @@
     "hyhmrright/brooks-lint:.agents/skills/brooks-harness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "11770cffbf315c92d9b17f5e42421b6eb0f42f4c",
+      "skill_md_hash": "ce26c8fa0086e3175f24c4640ce9e4e30b973c69",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "Run npm run check on the final tree.",
-        "network_evidence": null,
+        "network_evidence": "For PRs fetch origin, inspect open PRs and worktrees and start each independent",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "brooks-lint 저장소 자체를 유지보수할 때 따라야 할 절차를 안내합니다. 스킬, 공유 프레임워크, 평가, 개발 도구, 릴리스 설정을 고치기 전에 원인과 기대 동작을 확인하고, 변경 후 설명이 잘못 호출되지 않는지 점검합니다. 마지막으로 전체 검사를 돌리고 커밋과 릴리스 절차까지 정리해 보고합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "brooks-lint 저장소를 직접 관리하는 작업을 돕습니다. 스킬, 공통 프레임워크, 평가 체계, 개발 도구, 릴리스 설정을 수정할 때 원인과 기대 동작을 먼저 확인하고, 회귀 테스트와 점검 명령을 거쳐 변경을 정리합니다. 릴리스 준비나 PR 병합 시에도 확인 절차와 정리 기준을 따릅니다. 이 스킬은 brooks-lint 스킬을 코드에 실행하는 용도가 아니라 저장소 자체를 유지보수하는 용도입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -18124,11 +17806,11 @@
           "use_cases": [
             "스킬 유지보수",
             "릴리스 준비",
-            "평가 점검",
-            "개발 도구 수정"
+            "저장소 관리",
+            "회귀 테스트"
           ]
         },
-        "use_when": "brooks-lint 저장소의 스킬이나 평가를 수정하거나 새 릴리스를 준비해야 할 때"
+        "use_when": "brooks-lint의 스킬이나 평가 설정을 고치고 릴리스를 준비해야 할 때"
       }
     },
     "hyper-elements/hyper-elements:skills/hyper-elements/SKILL.md": {
@@ -21566,35 +21248,6 @@
         "use_when": "Gradle 없이 YAML로 Kotlin 또는 Java 프로젝트를 새로 만들고 빌드와 테스트를 돌리고 싶을 때"
       }
     },
-    "kotlin57/kubernetes-helm-kit:skills/claude-batch-api/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "1a2a62287ef37ee1b4e3f5b3707c90d1b735d029",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/claude-batch-api/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "Claude 배치 API를 사용하는 코드를 설계하고 구현하며 디버깅할 때 따를 아키텍처 규칙과 점검 절차를 제공합니다. 작업 전에 tsconfig 설정을 기준선과 비교해 엄격한 타입 설정을 확인하고, 모듈 경계의 입력 검증과 타임아웃 처리, 오류 전파 방식을 정리합니다. 변경 후에는 검증 체크리스트를 따라 테스트를 추가하고 설정 점검을 다시 실행하도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Claude 배치 API 연동",
-            "tsconfig 설정 점검",
-            "타입 경계 검증",
-            "오류 처리 점검"
-          ]
-        },
-        "use_when": "Claude 배치 API 연동 코드를 새로 만들거나 고쳐서 타입 설정과 오류 처리 기준을 맞춰야 할 때"
-      }
-    },
     "krishnakanthb13/antigravity_global_skills:create_launcher/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21679,62 +21332,6 @@
           ]
         },
         "use_when": "같은 종류의 오류를 반복해서 고치거나 프로젝트 관례를 세션마다 다시 설명하는 일이 잦아 그 해결법을 다음 작업에 이어 쓰고 싶을 때"
-      }
-    },
-    "kubernetes75/windsurf-cascade-kit:skills/cloudflare-ci-cd-github/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "00b969e6d5b63a4bab77baefb353e43a313805cd",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "node .agents/skills/cloudflare-ci-cd-github/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "Cloudflare Workers, D1, R2 기반 프로젝트에서 GitHub 기반 CI/CD 구성을 다룰 때 참고하는 엔지니어링 가이드입니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교하는 점검 스크립트를 먼저 실행해 현재 상태를 확인하고, 엄격한 타입 경계와 시간 제한이 있는 비동기 처리 등 구현 규칙에 맞춰 변경을 진행하도록 안내합니다. 변경 후에는 검증 체크리스트를 따라 설정 점검을 다시 실행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Cloudflare Workers 배포",
-            "GitHub Actions CI/CD",
-            "tsconfig 엄격 설정 점검"
-          ]
-        },
-        "use_when": "Cloudflare Workers 프로젝트에 GitHub Actions 배포 파이프라인을 새로 만들거나 고쳐야 할 때"
-      }
-    },
-    "kubernetes75/windsurf-cascade-kit:skills/cloudflare-cors-proxy/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2811e6aeda8c8f700584a70ce9f3910eb02252a0",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/cloudflare-cors-proxy/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Cloudflare Workers에서 CORS 프록시를 만들 때 따를 구현 원칙과 절차를 안내합니다. 타입 경계 검증, 오류 전파, 타임아웃과 중단 신호 처리 규칙을 정리하고, 번들된 점검 스크립트로 tsconfig 설정을 @tsconfig/strictest와 비교하도록 안내합니다. 점검 결과를 바탕으로 변경을 작게 나누어 적용하고, 테스트와 검증 체크리스트를 거쳐 마무리하도록 돕습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "CORS 프록시 구현",
-            "Cloudflare Workers 개발",
-            "tsconfig 엄격 설정 점검"
-          ]
-        },
-        "use_when": "Cloudflare Workers에서 다른 도메인 API를 브라우저에서 호출하도록 CORS 프록시를 새로 만들거나 고쳐야 할 때"
       }
     },
     "kubesphere/kubesphere:skills/kubesphere-core/SKILL.md": {
@@ -23432,17 +23029,17 @@
     "luongnv89/asm:skills/skill-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9aff96c42c11be7c59f2736323aa551fb9ba93ee",
+      "skill_md_hash": "3bf802f2f1f416f247119d5cdf4787b37da8e030",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python scripts/quick_validate.py <skill-path>",
-        "network_evidence": null,
+        "network_evidence": "Gate 2 score check",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "새 스킬을 처음부터 만들거나 기존 스킬을 표준 수준으로 끌어올리는 과정을 안내합니다. 의도 확인, SKILL.md 작성, 설명문 트리거 점검, 평가 실행과 수정 반복을 거쳐 품질 기준을 맞추도록 돕습니다. 기존 스킬을 고칠 때는 검증 스크립트와 asm 점수 확인을 함께 돌려 부족한 부분을 찾습니다.",
+        "summary_ko": "새 스킬을 처음부터 만들거나 기존 스킬을 표준 수준으로 끌어올리는 작업을 돕습니다. 스킬의 목적과 트리거를 정리해 SKILL.md 초안을 쓰고, asm 평가로 점수를 측정해 기준에 맞을 때까지 수정하며, 평가 결과를 바탕으로 트리거 설명을 다듬습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23450,13 +23047,12 @@
             "general"
           ],
           "use_cases": [
-            "스킬 만들기",
-            "스킬 개선",
-            "스킬 평가",
-            "설명문 최적화"
+            "스킬 작성",
+            "스킬 검증과 평가",
+            "스킬 설명 최적화"
           ]
         },
-        "use_when": "직접 만든 스킬의 트리거가 잘 안 걸리거나 품질 점검이 필요한데 어디부터 고칠지 모를 때"
+        "use_when": "직접 만든 워크플로를 재사용 가능한 스킬로 정리하거나, 기존 스킬의 검증과 평가 점수를 올려야 할 때"
       }
     },
     "luongnv89/asm:skills/skill-index-updater/SKILL.md": {
@@ -26473,34 +26069,6 @@
         "use_when": "투자 대상 기업의 주가가 내재가치에 비해 비싼지 싼지 근거 있게 판단해야 할 때"
       }
     },
-    "monorepo5595/expo-mobile-kit:skills/flutter/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "759c1c66beb8205993e42f64285431615b121e79",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/flutter/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Flutter 프로젝트의 아키텍처 규칙과 타입 안전성, 오류 처리 방식을 점검하고 정리하는 스킬입니다. 실행 전에 tsconfig.json 설정을 strictest 기준과 비교하는 검사 스크립트를 돌려 현재 상태를 확인한 뒤, 모듈 경계와 영향 범위를 살펴보며 변경을 최소한으로 나눠 적용합니다. 마지막으로 검증 체크리스트에 따라 테스트와 설정 검사를 다시 수행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Flutter 아키텍처 점검",
-            "타입 설정 검사",
-            "오류 처리 개선"
-          ]
-        },
-        "use_when": "Flutter 프로젝트의 타입 설정과 모듈 경계를 점검하고 아키텍처 규칙에 맞춰 코드를 고쳐야 할 때"
-      }
-    },
     "moonlight-lupin/agent-skills:agent-ops/input-token-overheads/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26794,34 +26362,6 @@
         "use_when": "우리 서비스에 나이 제한을 넣어야 하는데 어떤 방식으로 막고 어떤 기능을 줄일지 정해야 할 때"
       }
     },
-    "mullen48/bun-hono-kit:skills/flux-2-klein/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "6ead1ff8cb69997599efba0dfb2d05f793d8be69",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/flux-2-klein/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Flux 2 Klein 프로젝트의 TypeScript 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일러 옵션이 빠진 곳을 진단하고, 타입 경계와 오류 처리 규칙에 맞춰 코드를 고치는 절차를 안내합니다. 변경 전후에 설정 검사를 다시 돌려 결과를 확인하도록 이끕니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "TypeScript 설정 점검",
-            "컴파일러 옵션 강화",
-            "타입 안전성 개선"
-          ]
-        },
-        "use_when": "Flux 2 Klein 관련 코드를 고치기 전에 tsconfig의 strict 옵션과 모듈 해석 설정이 기준에 맞는지 확인해야 할 때"
-      }
-    },
     "murphytrueman/design-system-ops:skills/ai-component-description/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26880,34 +26420,6 @@
           ]
         },
         "use_when": "디자인 시스템의 컴포넌트 API가 깨지는 방식으로 바뀌어 여러 팀에 마이그레이션 안내를 보내야 할 때"
-      }
-    },
-    "mutex391/terraform-aws-kit:skills/claude-context-compaction/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "fca140a1fa2054ae78f3b46d0ddff54e554646df",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/claude-context-compaction/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude Code와 Anthropic SDK 기반 AI 에이전트에서 컨텍스트 압축 작업을 설계하고 구현할 때 참고하는 엔지니어링 지침입니다. 작업 전에 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 현재 컴파일러 설정을 확인하고, 타입 경계, 오류 처리, 자원 해제 원칙에 맞춰 최소 단위로 수정하도록 안내합니다. 수정 후에는 검증 체크리스트를 따라 점검합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "컨텍스트 압축",
-            "tsconfig 설정 점검",
-            "에이전트 구현 지침"
-          ]
-        },
-        "use_when": "Claude Code 에이전트의 컨텍스트 압축 로직을 바꾸거나 디버깅하면서 TypeScript 엄격 설정까지 함께 맞춰야 할 때"
       }
     },
     "mvanhorn/cli-printing-press:skills/printing-press-reprint/SKILL.md": {
@@ -29428,32 +28940,30 @@
     "omkarcloud/amazon-scraper:claude-plugin/skills/amazon-product-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c09a0cc212ee7e188fc8a9830206c0c77e573a89",
+      "skill_md_hash": "fe36eff5c1427e466889315e95089eb59284494b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Runs on the Omkar Cloud connector: when its tools are not in the chat, load this skill anyway and give its steps to connect",
-        "category": "marketing",
-        "code_evidence": "\"api\": \"amazon-scraper\",",
+        "account_evidence": "sign in with their Omkar Cloud account (new users can sign up there).",
+        "category": "research",
+        "code_evidence": "Make the one that fixes these, and say so in your first photo and title.",
         "network_evidence": "Live data comes from the Omkar Cloud Amazon Scraper, through the `call_api` tool of the Omkar Cloud MCP server.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ecommerce",
-        "summary_ko": "Amazon의 신상품과 베스트셀러 목록에서 아이디어 10개를 고른 뒤, 상위 10개 상품의 월 구매량, 가격, 리뷰 수를 기준으로 판매 가치를 🟢·🟡·🔴로 판정합니다. 상위 3개 후보는 두 번째 검색과 2페이지, 판매자와 브랜드, 구매자 불만 사항까지 확인해 최종 추천과 차선책을 보고서로 정리합니다. 카테고리나 직접 생각한 상품 아이디어 모두 입력할 수 있으며, 판정 기준 숫자는 실행 전에 사용자가 고를 수 있습니다. Omkar Cloud 커넥터 연결이 필요합니다.",
+        "subcategory": "market-research",
+        "summary_ko": "아마존에서 팔 만한 상품 아이디어를 찾아 주는 스킬입니다. 카테고리를 고르면 신상품과 베스트셀러 목록에서 아이디어 열 개를 뽑고, 아마존 검색 결과 첫 페이지의 가격, 리뷰, 월간 구매 수로 각 아이디어를 판정합니다. 상위 세 개는 두 번째 검색, 판매자와 브랜드, 구매자 불만까지 확인해 최종 추천과 대안을 정리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "marketer",
             "product",
-            "general"
+            "marketer"
           ],
           "use_cases": [
             "아마존 상품 조사",
-            "판매 아이디어 검증",
-            "경쟁 상품 분석",
-            "프라이빗 라벨 탐색"
+            "프라이빗 라벨 아이디어 검증",
+            "판매 상품 선정"
           ]
         },
-        "use_when": "아마존에서 팔 만한 상품을 찾거나 내가 생각한 상품 아이디어가 판매할 만한지 수치로 확인하고 싶을 때"
+        "use_when": "아마존에 팔 상품을 고르거나 특정 상품 아이디어가 팔릴 만한지 검증해야 할 때"
       }
     },
     "onebrain-ai/onebrain:.claude/plugins/onebrain/skills/bookmark/SKILL.md": {
@@ -32166,34 +31676,6 @@
         "use_when": "Overleaf 논문 원고의 특정 문장이나 섹션을 충돌 없이 원격에서 바로 고쳐야 할 때"
       }
     },
-    "quail8286/postgres-rls-kit:skills/docker-architecture/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7d95dbfd364038cb4346cb475cbae81b4f47841a",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/docker-architecture/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "Docker와 컨테이너 기반 애플리케이션의 모듈 의존성을 순환 없이 정리하고, 도메인 경계와 테스트하기 쉬운 서비스 계층을 나누는 방법을 안내합니다. 프로젝트의 tsconfig.json을 엄격한 컴파일러 기준과 비교하는 점검을 먼저 실행해 현재 상태를 확인한 뒤, 영향 범위를 파악하고 최소한의 변경을 적용하도록 돕습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "모듈 경계 설계",
-            "순환 의존성 정리",
-            "tsconfig 엄격 설정 점검"
-          ]
-        },
-        "use_when": "Docker 애플리케이션의 모듈 간 순환 의존성을 풀고 서비스 계층 경계를 다시 나눠야 할 때"
-      }
-    },
     "qualixar/skillfortify:benchmarks/skills/claude/benign/claude_ben_cat1_001/.claude/skills/yaml-merger/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32984,7 +32466,7 @@
     "remotion-dev/skills:skills/remotion-best-practices/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a2cc76c821effcb1e2d92e595eb6ded191502b27",
+      "skill_md_hash": "b25178cd42d83443721c247c84376b79014bbcd9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -32994,7 +32476,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Remotion으로 영상을 만들 때 어떤 세부 스킬을 불러야 하는지 안내하는 라우터입니다. 새 영상 생성, 프로젝트 설정, 자막, 지도, 인터랙션, 라이선스 등 상황별로 알맞은 참고 문서를 연결해 주고, 스튜디오 미리보기를 열거나 정적 사이트로 배포하는 절차도 함께 알려 줍니다. 사용자가 원하는 작업을 Remotion 관련 문서에 맞춰 이어 가도록 돕습니다.",
+        "summary_ko": "Remotion으로 영상을 만들 때 참고할 라우터 스킬입니다. 영상 생성, 프로젝트 설정, 요소 설치, 지도, 캡션, 렌더링, 라이선스 등 작업 종류에 맞는 하위 스킬 문서를 찾아 연결합니다. 사용자 파일을 함부로 덮어쓰지 않도록 변경 전 확인하는 원칙도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33002,12 +32484,14 @@
             "designer"
           ],
           "use_cases": [
-            "Remotion 영상 제작",
-            "스튜디오 미리보기",
-            "정적 사이트 배포"
+            "영상 제작",
+            "Remotion 프로젝트 설정",
+            "자막 작업",
+            "지도 애니메이션",
+            "Remotion 문서 찾기"
           ]
         },
-        "use_when": "Remotion으로 영상을 만들거나 고치면서 어떤 Remotion 참고 문서를 불러야 할지 모를 때"
+        "use_when": "Remotion으로 만든 영상 프로젝트에서 자막, 지도, 미리보기, 렌더링 등 세부 작업을 어떤 문서로 처리할지 정해야 할 때"
       }
     },
     "resciencelab/opc-skills:skills/logo-creator/SKILL.md": {
@@ -35205,34 +34689,6 @@
           ]
         },
         "use_when": "물리 현상의 변화를 보여 주는 60초 내외 세로 과학 쇼츠를 영어 나레이션과 함께 만들어야 할 때"
-      }
-    },
-    "sidecarthrift9294/flutter-riverpod-kit:skills/cursor-drizzle-rules/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5be4a6c8b66304ba65cd84712538e923ca714b70",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node .agents/skills/cursor-drizzle-rules/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Cursor IDE에서 Drizzle 관련 작업을 할 때 지켜야 할 아키텍처 규칙과 구현 순서를 안내합니다. 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교하는 점검 스크립트를 실행해 현재 컴파일러 설정을 확인하고, 경계 입력 검증, 오류 전파, 리소스 해제 원칙에 맞춰 변경을 진행하도록 돕습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 엄격 설정 점검",
-            "Drizzle 데이터베이스 변경",
-            "코드 구조 규칙 적용"
-          ]
-        },
-        "use_when": "Drizzle 기반 프로젝트에서 타입 설정을 엄격하게 맞추고 데이터베이스 관련 변경을 안전하게 적용해야 할 때"
       }
     },
     "simulink/skills:simulink-debug-commandline/SKILL.md": {
@@ -38130,34 +37586,6 @@
         "use_when": "여러 에이전트를 함께 돌리면서 이상 징후를 감지하고 일부 작업을 멈췄다가 우선순위대로 다시 시작해야 할 때"
       }
     },
-    "timeseriesreplica880/golang-concurrency-kit:skills/caveman-commit/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "68adb0f37b55a5462be51c50547c1a85d4f1948c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/caveman-commit/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "작업 전에 프로젝트의 tsconfig.json을 @tsconfig/strictest 기준과 비교해 컴파일러 설정 현황을 보여 주고, 타입 안전성과 경계 검증, 오류 처리 규칙에 맞춰 변경을 진행하도록 안내합니다. 변경 후에는 검증 체크리스트를 따라 설정 점검을 다시 실행하도록 정리되어 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "타입 안전성 개선",
-            "TypeScript 설정 검증"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트에서 strict 설정이 빠져 있는지 확인하고 타입 관련 변경을 진행해야 할 때"
-      }
-    },
     "timpara/opencode-academic-research:skills/academic-paper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39861,65 +39289,6 @@
           ]
         },
         "use_when": "AI가 설명한 날짜나 수치, 논문 내용, API 동작이 맞는지 확인한 뒤에 학습 자료에 넣어야 할 때"
-      }
-    },
-    "vendored883/unity-csharp-kit:skills/mcp-deployment/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "872d86eff905641c7a5eb4f3a23cc169d88d74f2",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "node .agents/skills/mcp-deployment/scripts/check-tsconfig.mjs --json",
-        "network_evidence": "description: \"Ship production releases safely with automated health checks, smoke gates, and instant rollback for Model Context Protocol (MCP) applications.\"",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "MCP 애플리케이션을 배포할 때 헬스 체크와 스모크 게이트를 거쳐 릴리스를 진행하고 문제가 생기면 이전 버전으로 되돌리는 절차를 안내합니다. 먼저 프로젝트 tsconfig.json이 엄격한 컴파일러 설정을 따르는지 점검하고, 그 결과를 바탕으로 타입 경계와 오류 처리 규칙을 적용하도록 돕습니다. 변경 후에는 검증 체크리스트로 마무리를 확인합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "MCP 배포",
-            "카나리 배포",
-            "자동 롤백",
-            "헬스 체크",
-            "tsconfig 점검"
-          ]
-        },
-        "use_when": "MCP 서버를 운영 환경에 배포하면서 카나리 배포와 자동 롤백 파이프라인을 구성해야 할 때"
-      }
-    },
-    "vendoredverdigris/solidity-foundry-kit:skills/defi/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "61f72ab5fdc5eb21d83d6d832721336c3693f809",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "node .agents/skills/defi/scripts/check-tsconfig.mjs --json",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "TypeScript 프로젝트의 tsconfig.json과 모듈 해석 설정을 @tsconfig/strictest 기준과 비교해 엄격한 컴파일러 설정이 얼마나 갖춰졌는지 진단합니다. 이후 경계에서의 타입 검증, 에러 전파, 시간 제한과 취소 처리 같은 구현 규칙에 맞춰 변경을 적용하고 테스트와 검증 체크리스트로 마무리하는 절차를 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "tsconfig 점검",
-            "TypeScript 타입 안전성",
-            "컴파일러 설정 강화",
-            "경계 검증 구현"
-          ]
-        },
-        "use_when": "TypeScript 프로젝트의 strict 컴파일러 설정을 점검하고 타입 안전성을 높이는 변경을 해야 할 때"
       }
     },
     "vercel-labs/agent-skills:skills/react-native-skills/SKILL.md": {
