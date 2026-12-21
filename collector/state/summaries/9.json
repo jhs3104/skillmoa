@@ -1339,36 +1339,6 @@
         "use_when": "웹이나 앱의 전환 효과, 팝오버, 토스트 애니메이션 코드를 배포 전에 점검해 어색하게 느껴지는 부분을 찾아야 할 때"
       }
     },
-    "agile-v/agile_v_skills:agile-v-aibom/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2a4530ba94d895d1063ca944b79c9330188764eb",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "Agile-V 작업에서 AI가 관여한 모델, 런타임, 도구, 스킬 정보를 기록해 AI 실행 매니페스트와 증거 조각을 만듭니다. 에이전트가 선언한 설정과 실제 실행 기록을 따로 보관하고, 각 항목에 신뢰도를 표시합니다. 이전 기록과 비교해 달라진 점을 찾고, 릴리스 증거로 쓸 AI 영향 요약을 작성합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "AI 실행 기록",
-            "AI BOM 작성",
-            "릴리스 증거 정리",
-            "AI 변경 비교"
-          ]
-        },
-        "use_when": "AI가 만든 코드나 문서를 감사나 릴리스에 제출하면서 어떤 모델과 도구가 관여했는지 증명해야 할 때"
-      }
-    },
     "agiprolabs/claude-trading-skills:skills/custom-indicators/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4004,6 +3974,36 @@
           ]
         },
         "use_when": "회로 시뮬레이션에서 특정 공정 노드의 트랜지스터 모델을 ngspice에 연결해야 할 때"
+      }
+    },
+    "arcadia-1/virtuoso-bridge-lite:skills/spectre/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "886e2b3b392825bffb2775c8d7f324cc33154789",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "sim = SpectreSimulator.from_env(",
+        "network_evidence": "Run Cadence Spectre simulations remotely via virtuoso-bridge: upload netlists, execute, parse PSF results.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "test-writing",
+        "summary_ko": "Cadence Spectre 회로 시뮬레이션을 Virtuoso GUI 없이 넷리스트 파일로 실행하고, 결과 PSF 파형을 Python 객체로 읽어 줍니다. 로컬이나 SSH로 연결된 원격 머신에서 실행할 수 있고, 여러 시뮬레이션을 병렬로 돌리는 방법과 저장 신호 줄이기, 노이즈 설정 같은 출력 크기 조절 방법도 안내합니다. 실행 전 virtuoso-bridge 설치와 Spectre 경로 확인이 필요합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "회로 시뮬레이션",
+            "Spectre 넷리스트 실행",
+            "PSF 결과 파싱",
+            "병렬 시뮬레이션"
+          ]
+        },
+        "use_when": "GUI 없이 .scs 넷리스트의 트랜지언트나 AC 시뮬레이션을 돌리고 파형 결과를 Python으로 분석해야 할 때"
       }
     },
     "archcore-ai/archcore:plugins/archcore/skills/review/SKILL.md": {
@@ -8725,17 +8725,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f3be18157ff611a9b6492dc7ecf90006ca1f1a74",
+      "skill_md_hash": "90047e1a8ec4ee6c0816f4fd1de8d49770763999",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's `uci` CLI",
-        "network_evidence": "Remote marketplaces are not in config.yaml: they are declared in `${CODDY_HOME}/marketplaces.json`",
+        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's uci CLI",
+        "network_evidence": "For third-party MCP servers, use `websearch` and `webfetch` to verify the official repository or registry entry",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 주는 스킬입니다. 모델, 제공자, 로깅, 권한 같은 config.yaml 항목을 점검하고 변경 명령을 먼저 대기열에 올린 뒤, 사용자가 저장에 동의하면 한 번에 반영합니다. MCP 서버와 스킬을 찾거나 설치, 갱신, 제거하는 일도 함께 맡습니다. 잘못된 설정은 저장 전에 거부되고, 이전 설정으로 되돌리는 기능도 있습니다.",
+        "summary_ko": "Coddy 자체의 설정을 대신 바꿔 주는 스킬입니다. 모델, 제공자, 권한, 로그 수준 같은 config.yaml 항목을 확인하고 변경 명령을 먼저 준비한 뒤, 사용자가 저장에 동의하면 적용합니다. MCP 서버와 스킬을 찾아 설치, 갱신, 삭제하는 절차도 함께 안내합니다. 설정을 되돌리는 롤백도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8744,12 +8744,12 @@
           ],
           "use_cases": [
             "Coddy 설정 변경",
-            "MCP 서버 관리",
-            "스킬 설치와 제거",
+            "MCP 서버 설치",
+            "스킬 관리",
             "설정 롤백"
           ]
         },
-        "use_when": "Coddy의 모델을 바꾸거나 MCP 서버, 스킬을 추가하고 싶은데 설정 파일을 직접 고치기 번거로울 때"
+        "use_when": "Coddy의 모델을 바꾸거나 MCP 서버를 추가하거나 설정을 이전 상태로 되돌려야 할 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -39542,7 +39542,7 @@
     "udecode/ustack:skills/bill-guard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "44ad9125072279cd490329e6ed51ebf860ca5efa",
+      "skill_md_hash": "1cd4e8df85b9fa93395db4aaa60c92568002d23a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -39552,20 +39552,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "코드베이스에서 과금 폭주를 막는 장치가 빠졌는지 찾아 고쳐 주는 보안 점검 스킬입니다. 먼저 정적 검사로 요청 크기 제한, 인증, 남용 방지 누락을 찾고, 이후 여러 모델이 교차 검토해 Stripe 웹훅과 할당량 경쟁 조건 같은 숨은 결함을 반복해서 잡아냅니다. 발견한 항목은 규칙과 테스트로 고정되며, Vercel·Cloudflare·Upstash 등의 사용량 상한 설정도 점검 목록으로 함께 안내합니다.",
+        "summary_ko": "배포 중인 프로젝트에서 요금 폭주, 요청 제한, 인증, 남용 방지 설정의 빈틈을 찾아 줍니다. 먼저 정적 스캔으로 규칙 위반을 찾아 고치고, 예외는 만료일이 있는 설정 파일에 등록하도록 안내합니다. 이후 여러 모델의 검토를 최대 3라운드 돌려 스캔이 놓친 본문 크기 제한, 할당량 경쟁, 결제 웹훅 계산 같은 결함을 찾고, 호스팅과 API 대시보드에서 사용 한도를 걸어야 할 항목 목록도 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "과금 보안 점검",
-            "요청 한도 검토",
-            "API 남용 방어",
-            "결제 웹훅 검증"
+            "요금 폭주 방지 점검",
+            "API 남용 방지",
+            "결제 웹훅 검토",
+            "배포 전 보안 점검"
           ]
         },
-        "use_when": "배포 전에 과금 폭주나 API 남용을 막는 장치가 코드에 빠졌는지 확인해야 할 때"
+        "use_when": "클라우드와 AI API를 쓰는 프로젝트를 배포하기 전에 요금 폭주와 악용을 막는 설정이 빠지지 않았는지 점검해야 할 때"
       }
     },
     "udecode/ustack:skills/sync-pstack/SKILL.md": {

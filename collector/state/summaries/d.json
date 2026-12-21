@@ -616,6 +616,35 @@
         "use_when": "같은 액터 코드를 테스트에서는 로컬로, 운영에서는 클러스터 샤딩으로 돌리도록 Akka.NET 설정을 나눠야 할 때"
       }
     },
+    "aartiq/servicenow-mcp:skills/servicenow-what-runs-when/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "063da325a4b7f88acc8530f3ff6555c73bb16bd9",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Needs the NowAIKit MCP server (nowaikit 5.0 or later)",
+        "category": "development",
+        "code_evidence": "Read-only. Tracing does not change any record.",
+        "network_evidence": "Needs the NowAIKit MCP server (nowaikit 5.0 or later)",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "ServiceNow 테이블에서 레코드를 생성, 수정, 삭제, 조회할 때 실행되는 비즈니스 룰, 플로우, ACL, 비동기 작업을 실행 순서대로 정리해 줍니다. 결과로 Mermaid 다이어그램과 단계별 설명을 받고, 같은 순서 값 충돌이나 저장 후에 뒤늦게 일어나는 작업 같은 문제도 짚어 줍니다. 조회만 하며 레코드를 바꾸지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "ServiceNow 실행 순서 추적",
+            "비즈니스 룰 디버깅",
+            "부작용 점검"
+          ]
+        },
+        "use_when": "저장한 레코드의 필드 값이 이유 없이 바뀌어 원인을 찾아야 할 때"
+      }
+    },
     "abdullahhameedkhan/karpathy-ponytail-skills:skills/karpathy-ponytail/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4382,28 +4411,27 @@
     "ayangabryl/asciify-engine:skills/asciify-engine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "974cff85adcdc8a0c37786d6fcaeada7bac5c72c",
+      "skill_md_hash": "d8d59bf903ee87e464a9ebeb3295ecf39c2778bc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "npx -y asciify-engine@latest photo.jpg -o photo.svg --background '#000000'",
-        "network_evidence": "Pass image, GIF and model URLs straight in; download a video first.",
+        "code_evidence": "npm install asciify-engine@latest",
+        "network_evidence": "npx skills add ayangabryl/asciify-engine --skill asciify-engine",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "asciify-engine으로 사진, GIF, 영상, 3D 모델을 아스키 아트로 바꿔 답변용 텍스트나 SVG 파일로 받을 수 있습니다. 웹사이트에 들어갈 로딩 표시, 탭, 차트 같은 문자 기반 UI와 배경도 만들 수 있으며, 변환 결과와 고른 설정을 짧게 정리해 줍니다.",
+        "summary_ko": "asciify-engine으로 사진, GIF, 영상, 3D 모델을 아스키 아트로 바꿔 답변용 텍스트, 터미널용 ANSI, README용 SVG 파일로 만들어 줍니다. 웹 사이트에는 로딩 표시, 상태 알림, 탭 같은 문자 기반 UI 부품과 테마 색을 따르는 애니메이션 배경을 붙이는 방법을 안내합니다. 필요한 기능에 맞춰 명령어 옵션이나 컴포넌트를 골라 적용하는 방식입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "이미지 아스키 변환",
-            "웹 배경 디자인",
-            "UI 컴포넌트",
-            "README 아트"
+            "아스키 아트 변환",
+            "웹 UI 배경",
+            "README 이미지"
           ]
         },
         "use_when": "사진이나 로고를 아스키 아트로 바꿔 답변이나 README에 넣어야 할 때"
@@ -14357,6 +14385,36 @@
         "use_when": "팀에서 정한 스킬 컬렉션을 여러 개 한 번에 설치하거나, 로컬에서 고친 스킬을 QA와 운영 서버에 나누어 게시해야 할 때"
       }
     },
+    "github/awesome-copilot:skills/3d-printing/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7963f430cb3660018ea0b54bef77d08b8ac76c21",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python scripts/check-gcode.py plate.gcode --bed 220x220 --max-z 250 --nozzle 190-220 --bed-temp 50-70 --parts 2 --firmware marlin",
+        "network_evidence": "Upload with the host's HTTP API through an SSH tunnel or over HTTPS that checks the host's certificate",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "3D 프린팅용 부품과 조립품을 설계하고 사용하는 CAD 프로그램에서 모델링하는 방법을 안내합니다. 끼움 틈새, 나사 구멍, 열 삽입 인서트, 너트 포켓, 스냅핏 같은 치수를 정하고, STL로 내보낸 뒤 메시를 검사합니다. 지정한 프린터의 슬라이서 프로파일로 G-code를 만들고 체크 스크립트로 확인합니다. 사출 성형, 금속, 세라믹 생산으로 넘어갈 때의 기준도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "3D 프린팅 부품 설계",
+            "나사 구멍 치수 계산",
+            "STL 메시 검사",
+            "G-code 생성과 확인"
+          ]
+        },
+        "use_when": "집에서 쓸 나사 결합 부품을 3D 프린터로 출력하기 전에 틈새와 나사 구멍 크기를 정해야 할 때"
+      }
+    },
     "github/awesome-copilot:skills/ad-campaign-analyzer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18727,31 +18785,30 @@
     "jlsteenwyk/iris:skills/compose-figure/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "467545c14dbb1bd99b22474639ecdde8f3c6ce5d",
+      "skill_md_hash": "d855b4521713f526faf3b31f7f18142eb189d916",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "[Worked example · Can you still see the missing visit at 89 mm?](https://jlsteenwyk.com/iris/compose-figure.html#example)",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "presentation",
-        "summary_ko": "연구용 다중 패널 그림의 패널 순서, 주석 위치, 축 정렬, 페이지 안 공간 배분을 실제 인쇄 또는 화면 크기에 맞춰 조정하는 방법을 안내합니다. 비교 결과를 먼저 보이도록 읽는 순서를 정하고, 여백에 놓인 분포 축이 본 그림의 데이터 영역과 정확히 맞도록 배치합니다. 좁은 지면에서는 그림 단위를 쌓아 재배치하고, 최종 PDF를 컬러와 흑백으로 점검하도록 돕습니다.",
+        "summary_ko": "연구 논문의 다중 패널 그림을 실제 인쇄 또는 화면 크기에 맞춰 배치하고 다시 짜는 방법을 안내합니다. 패널 읽는 순서, 주석 위치, 축 정렬, 페이지 안의 공간 배분을 정리하고, 여백 막대의 축과 데이터 사각형을 맞춘 뒤 내보낸 파일에서 정렬을 확인하도록 돕습니다. 좁은 지면에서는 패널 단위를 쌓고, 글자 크기를 줄이기 전에 그림을 나누는 방향을 제시합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "researcher",
             "designer"
           ],
           "use_cases": [
             "과학 그림 구성",
-            "다중 패널 배치",
-            "축 정렬",
-            "인쇄 크기 맞추기"
+            "다중 패널 그림 배치",
+            "논문 그림 정렬"
           ]
         },
-        "use_when": "논문 그림에 패널이 여러 개 있고 인쇄 폭에 맞춰 배치와 축 정렬을 다시 잡아야 할 때"
+        "use_when": "학술 논문의 여러 패널 그림을 학회 지면 폭에 맞게 줄이거나 재배치해야 할 때"
       }
     },
     "jnmetacode/superpowers-zh:skills/chinese-commit-conventions/SKILL.md": {

@@ -3777,6 +3777,64 @@
         "use_when": "여러 파일이나 모듈을 독립적으로 수정하거나 검토해야 해서 에이전트 여러 개를 병렬로 돌리고 결과를 한데 모아야 할 때"
       }
     },
+    "arcadia-1/virtuoso-bridge-lite:skills/netlist/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8c4634e14e47bf647e807aa2b3f52f33669dfbd9",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python skills/netlist/scripts/check_spectre_netlist.py netlist/dut/block.scs --mode dut",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "ADE나 PEX로 생성된 Spectre/SPICE 트랜지스터 넷리스트를 사람이 읽고 검토할 수 있도록 정리합니다. 회로의 의미를 파악해 DUT, 테스트벤치, 실행 덱으로 나누고, 임의로 붙은 노드와 인스턴스 이름을 의미 있는 이름으로 바꾸는 계획을 세웁니다. 원본은 그대로 두고 정리본을 따로 만들며, 검사 스크립트는 남은 도구 흔적과 DUT·테스트벤치 혼재만 보고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "넷리스트 정리",
+            "Spectre 회로 검토",
+            "PEX 결과 정리",
+            "참조 회로 작성"
+          ]
+        },
+        "use_when": "ADE나 PEX가 만든 넷리스트를 비교기나 연산증폭기 참조 회로로 다시 쓰기 전에 노드 이름과 블록 경계를 정리해야 할 때"
+      }
+    },
+    "arcadia-1/virtuoso-bridge-lite:skills/optimizer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "796873c6a7fd6f6e36c2fc8df8b019bdf58d69e1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "from turbo import Turbo1",
+        "network_evidence": "pip install torch gpytorch",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "회로 설계 변수나 임의의 블랙박스 함수의 파라미터 값을 자동으로 탐색해 목표 사양에 맞는 최적값을 찾아 줍니다. 파라미터 범위와 평가 함수, 최소화할 목적 함수를 정하면 TuRBO나 scipy로 반복 탐색하고, 실패한 평가는 페널티 값으로 처리합니다. Spectre 템플릿이나 Maestro 테스트 등 평가 방식을 바꿔 끼울 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "회로 사이징",
+            "파라미터 최적화",
+            "설계 공간 탐색"
+          ]
+        },
+        "use_when": "회로의 W/L이나 바이어스 전류 등 여러 파라미터를 동시에 조정해 이득이나 전력 사양을 맞춰야 할 때"
+      }
+    },
     "archive228/loopkit:skills/adversarial-verify/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32596,29 +32654,29 @@
     "qbeka/jev-job-search:.claude/skills/accounts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "782812db40cf6589f0e98cffbcb8f628fd492d87",
+      "skill_md_hash": "04051964e9164c8bb23f8da1e50f7212a9f16638",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Each is a real account at that employer, in your name.",
         "category": "productivity",
         "code_evidence": "Run `npx jev accounts`. If nothing is set up, this is the guided setup:",
-        "network_evidence": "4. After it works, run `npx jev discover` and say how many jobs at that employer are now in the queue. Offer `/apply`.",
-        "requires_external_account": false,
+        "network_evidence": "Never start anything that signs in or signs up at an employer.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "jev 도구로 Workday를 쓰는 채용 공고에 지원할 때 막힌 부분을 이어 가도록 돕습니다. 회사별로 처음 한 번 사용자가 직접 설정해 두면, 이후 건너뛰어졌던 공고를 다시 진행할 수 있습니다. 확인 절차가 필요해 멈추면 이유를 알려 주고, 사용자가 처리한 뒤 이어서 진행하도록 안내합니다.",
+        "summary_ko": "Workday처럼 계정을 요구하는 채용 사이트에서 사용자가 한 번 로그인해 두면, 도구가 그 세션을 유지하고 건너뛴 지원 건을 다시 진행할 수 있도록 계정 설정을 단계별로 안내합니다. 비밀번호는 사용자가 직접 입력하고 도구는 보지 않으며, 계정 생성이나 인증 메일 처리는 사용자가 따로 허용한 범위에서만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "구직 지원 자동화",
-            "Workday 채용 지원",
-            "지원 진행 상태 관리"
+            "채용 지원 자동화",
+            "계정 로그인 설정",
+            "Workday 지원"
           ]
         },
-        "use_when": "Workday 채용 공고가 건너뛰어져 지원이 밀렸을 때 그 회사 설정을 한 번 해 두고 싶을 때"
+        "use_when": "Workday 채용 공고가 계정이 없어서 건너뛰어졌을 때 회사별로 로그인 설정을 하고 싶을 때"
       }
     },
     "qedgen/solana-skills:skills/qedgen-auditor/SKILL.md": {
@@ -42700,6 +42758,34 @@
         "use_when": "샤오훙수와 더우인에서 특정 키워드의 반응 좋은 게시물을 주기적으로 모아 내용 선택 자료로 쓰고 싶을 때"
       }
     },
+    "xquik-dev/x-twitter-scraper:skills/xquik-mcp/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "52f918597e729349ca8b3b9429b90cec654a2e1e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "| Auth | OAuth 2.1 with S256 PKCE & the `mcp:tools` scope. The client runs it |",
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "| Endpoint | `https://xquik.com/mcp` for Code Mode. `https://xquik.com/mcp?codemode=false` for 1 tool per operation |",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "mcp",
+        "summary_ko": "Xquik 원격 MCP 서버를 Claude, Cursor, VS Code 같은 클라이언트에 연결하고 제대로 동작하는지 확인하도록 돕습니다. 연결이 실패하면 인증 복구와 오류 원인을 짚어 주고, 문서 검색과 엔드포인트 탐색으로 필요한 API 경로를 찾아 호출하는 방법을 안내합니다. 문제가 해결되지 않으면 지원 티켓에 담을 내용을 정리해 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "MCP 서버 연결",
+            "연결 문제 해결",
+            "API 엔드포인트 탐색"
+          ]
+        },
+        "use_when": "Xquik MCP를 Cursor나 Claude에 처음 연결했는데 도구 목록이 보이지 않거나 인증이 실패할 때"
+      }
+    },
     "xy121718/baoyu-skills:skills/baoyu-image-gen/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -44730,11 +44816,6 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "c328964f0b8588431352701d9638e1c007823360"
-    },
-    "xquik-dev/x-twitter-scraper:skills/xquik-mcp/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "copied from source",
-      "skill_md_hash": "52c4f18e2f0cfdda7e32c44a44e7cbf6008bd067"
     },
     "yandex/kit-skills:skills/kit-custom-sections/SKILL.md": {
       "prompt_version": "v6",
