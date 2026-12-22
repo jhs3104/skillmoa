@@ -4246,30 +4246,31 @@
     "artokun/comfyui-mcp:plugin/skills/debug-render/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5a20996e2cdcc19c996fc9e8df3e37c93ce83829",
+      "skill_md_hash": "660a82a41b1968887bfb895beffdac24e3a378c3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "The tool for this is `panel_run` with `to_node_id` (\"run to node\"), which uses",
-        "network_evidence": "The tool for this is `panel_run` with `to_node_id` (\"run to node\"), which uses",
+        "category": "design",
+        "code_evidence": "Only the target output node plus",
+        "network_evidence": "The probe's output node fires an `executed` event and the",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "ComfyUI 워크플로에서 결과물은 완성됐지만 이상하게 나올 때, 중간 단계의 출력을 차례로 확인해 문제가 처음 생기는 단계를 찾아 줍니다. 특정 노드까지만 결과를 미리 만들어 보고, 그 지점을 기준으로 범위를 좁혀 가며 원인을 특정합니다. 원인을 찾으면 해당 노드의 설정이나 연결을 고쳐 전체 결과를 바로잡는 방법을 안내합니다.",
+        "subcategory": "image",
+        "summary_ko": "ComfyUI 이미지나 영상 결과가 실행은 됐지만 잘못 나올 때, 한 분기만 중간 단계까지 렌더링해 각 단계 출력을 미리보기로 확인하며 처음 잘못된 단계를 찾아 줍니다. 찾은 단계만 고치고 다시 확인한 뒤 최종 결과를 만들 수 있어, 전체 그래프를 반복해서 다시 돌리는 시간을 줄입니다. 실행 오류나 메모리 부족은 다루지 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
             "developer"
           ],
           "use_cases": [
-            "ComfyUI 이미지 디버깅",
-            "렌더 결과 품질 점검",
-            "노드 단위 문제 추적"
+            "ComfyUI 디버깅",
+            "이미지 결과 점검",
+            "ControlNet 문제 진단",
+            "렌더 품질 개선"
           ]
         },
-        "use_when": "완성된 이미지나 영상의 주제, 자세, 색감이 어긋나거나 ControlNet·마스크·LoRA가 제대로 반영되지 않을 때"
+        "use_when": "ComfyUI로 만든 이미지가 완성됐지만 손이나 구도, 색이 잘못되어 어느 단계에서 문제가 생겼는지 찾아야 할 때"
       }
     },
     "artwist-polyakov/polyakov-claude-skills:genome-analizer/SKILL.md": {
@@ -5708,17 +5709,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4901d7ee326eda710ee7acbbea1282d9477e0a1e",
+      "skill_md_hash": "a4421150b4927cfa315ba00de12ecf098f2c3ce8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Run `openbrowser-ai web-search --help`. A successful command confirms the native web-search path.",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
+        "category": "ai-agents",
+        "code_evidence": "uv tool install --upgrade openbrowser-ai",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저를 설치하거나 복구하고, 로컬 MCP 서버와 브라우저 프로필을 설정합니다. 설정이 끝나면 임시 프로필로 실제 브라우저를 띄워 페이지 제목을 확인하고, 설치 버전과 설정 경로, 검증 결과를 담은 짧은 보고서를 남깁니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저, MCP 서버 설정을 처음부터 한 번에 구성하고 실제 브라우저로 동작을 확인하는 설치 안내입니다. 설치 상태를 점검한 뒤 설정 파일과 프로필을 정리하고, 임시 프로필로 페이지를 열어 제목을 확인한 다음 결과 보고서를 남깁니다. 기존 데몬이나 사용자 프로필은 건드리지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5728,10 +5729,11 @@
           "use_cases": [
             "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 설치 검증"
+            "브라우저 동작 확인",
+            "설치 복구"
           ]
         },
-        "use_when": "처음 OpenBrowser를 설치하거나 MCP 연결이 깨진 설치를 다시 고쳐야 할 때"
+        "use_when": "새 컴퓨터에 OpenBrowser를 처음 설치하거나 MCP 서버와 브라우저 프로필을 설정하고 싶을 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -12271,31 +12273,31 @@
     "e2e-inc/e2e:skills/e2e/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f671a41be7f34082a21116ab17b6831137a70ad8",
+      "skill_md_hash": "48544803a93112f521708b5bb9e146acdb5c4c79",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Model key for agent steps when the project's e2e config uses the Vercel AI Gateway; other providers read their own key.",
+        "account_evidence": null,
         "category": "testing",
-        "code_evidence": "npx e2e run tests/<file>.e2e.ts:<line> --action-timeout 5000 --retries 0",
-        "network_evidence": "Model key for agent steps when the project's e2e config uses the Vercel AI Gateway; other providers read their own key.",
+        "code_evidence": "rerun only the failing test with `npx e2e run tests/<file>.e2e.ts:<line> --action-timeout 5000 --retries 0`",
+        "network_evidence": "Report e2e bugs with `npx e2e feedback --type bug -m \"<summary>\" --repro \"<steps>\" --dry-run`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "웹, 모바일, 데스크톱, Electron 앱의 end-to-end 테스트를 작성하고 옮기고 실행하고 디버깅합니다. 에이전트 단계와 고정 locator 검증을 섞어 화면 흐름을 확인하며, 실행 중인 앱을 MCP로 직접 조작하거나 버그 탐색 세션을 돌려 결함 재현 테스트를 만드는 데도 쓸 수 있습니다. 테스트는 앱을 열고 시작하며 각 테스트가 독립적으로 돌도록 데이터를 정리하는 방식으로 구성됩니다.",
+        "summary_ko": "e2e 프레임워크로 웹, 모바일, 데스크톱, Electron 앱의 UI와 API end-to-end 테스트를 작성하고 실행합니다. 에이전트 단계와 정확한 locator 검증을 섞어 사용자 흐름을 확인하고, 실패한 테스트는 추적 기록을 바탕으로 원인을 찾습니다. 기존 테스트 스위트를 옮기는 작업과 QA 탐색도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "product"
           ],
           "use_cases": [
             "E2E 테스트 작성",
-            "UI 테스트 마이그레이션",
-            "버그 탐색 테스트",
-            "테스트 디버깅"
+            "모바일 앱 테스트",
+            "테스트 스위트 이전",
+            "QA 탐색 테스트"
           ]
         },
-        "use_when": "기존 웹이나 모바일 UI 테스트 스위트를 e2e로 옮기거나 새 end-to-end 테스트를 작성해야 할 때"
+        "use_when": "웹이나 모바일 앱의 사용자 흐름을 자동 테스트로 만들거나 기존 테스트 스위트를 e2e로 옮겨야 할 때"
       }
     },
     "eachlabs/skills:skills/eachlabs-face-swap/SKILL.md": {
@@ -16281,45 +16283,17 @@
     "google/elephant-goldfish-model:skills/egm-drift-report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "995b5b1f533e19da08e974f675a65fd3d849fcb2",
+      "skill_md_hash": "a37264bacf83c78986c2712c731e11fc5050b1bc",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Runs drift detection on all design documents to check for document and",
+        "code_evidence": "Run drift detection on all design documents to check for document and",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "설계 문서나 README에 적힌 명세와 실제 소스 코드를 대조해, 어디서 어긋났는지 찾아 줍니다. 문서별로 누락된 기능, 빠진 필드, 하드코딩된 값, 다른 구현 방식을 찾고 근거와 우선순위를 붙인 보고서를 날짜가 붙은 파일로 만듭니다. 코드와 문서는 수정하지 않고, 어떤 쪽을 고칠지 제안만 합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "설계 문서 대조",
-            "코드 일관성 점검",
-            "드리프트 보고서"
-          ]
-        },
-        "use_when": "설계 문서들이 실제 코드와 맞는지 한꺼번에 점검하고, 고칠 항목 목록을 얻고 싶을 때"
-      }
-    },
-    "google/elephant-goldfish-model:skills/egm-resolve/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "f6e0ace8e6ab4c8e99593a5d8f03463279e2e813",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Run `uv run` ",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "Goldfish 리뷰어들이 남긴 결함 목록을 받아 각 항목을 반박, 에스컬레이션, 수정 제안, 기각 중 하나로 분류하고 보고서를 만듭니다. 수정 제안은 사용자가 승인하면 문서에 일괄 반영하거나 항목별로 검토하며, 마지막에 처리 결과 개수를 돌려줍니다.",
+        "summary_ko": "설계 문서와 README에 적힌 내용이 실제 소스 코드에 제대로 구현되었는지 문서별로 비교합니다. 빠진 기능, 누락된 필드, 하드코딩된 값, 다른 라이브러리 사용 같은 차이만 골라 근거와 함께 정리하고, 우선순위와 제안 조치를 붙인 드리프트 보고서를 날짜별 마크다운 파일로 만듭니다. 코드나 설계 문서는 직접 고치지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16327,12 +16301,41 @@
             "product"
           ],
           "use_cases": [
-            "설계 문서 리뷰 반영",
-            "결함 목록 정리",
-            "문서 수정 제안"
+            "설계 문서 일치 점검",
+            "코드 드리프트 탐지",
+            "불일치 보고서 작성"
           ]
         },
-        "use_when": "여러 리뷰어가 작성한 설계 문서의 지적 사항을 하나씩 검토하고 수정 여부를 정해야 할 때"
+        "use_when": "설계 문서나 README와 실제 코드가 어긋났는지 디렉터리 전체에서 확인해야 할 때"
+      }
+    },
+    "google/elephant-goldfish-model:skills/egm-resolve/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3f8506ff503f8477758514a316faedade32d3811",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "Run the active Format Module's Step 1 preflight (`## Validation Commands`).",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "Google의 Elephant Goldfish 리뷰 과정에서 나온 결함 보고서를 모아 정리합니다. 수정 가능한 항목은 사용자가 선택한 방식에 따라 문서에 반영하고, 근거가 부족한 지적에는 반박 또는 사용자 확인 항목으로 분류합니다. 결과는 goldfish_review_report.md로 저장되며, 사용자는 항목별로 수락, 무시, 토론을 고르며 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "리뷰 결함 정리",
+            "문서 수정 제안",
+            "설계 문서 검토"
+          ]
+        },
+        "use_when": "여러 리뷰어가 낸 설계 문서의 결함 목록을 받아 어떤 지적을 수정하고 어떤 지적에 반박할지 정해야 할 때"
       }
     },
     "googlecloudplatform/cxas-scrapi:.agents/skills/cxas-composite-voice-agent-optimizer/SKILL.md": {
@@ -16425,7 +16428,7 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-axum/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a78a86d3c2ca97d28690d20d97fbea98172545bf",
+      "skill_md_hash": "ebb5a03cf74777eafd65446386f7819f6d6bb2e5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -16435,49 +16438,48 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Rust 웹 서비스 프레임워크 Axum으로 라우팅, 추출기, 상태, 에러 응답, 미들웨어, 서버 종료를 작성하거나 검토할 때 쓰는 지침입니다. Axum 0.8 기준의 경로 문법(/{id}), State 사용, 통합 에러 타입, tower 레이어, 종료 시 요청 마무리 방식을 정리해 줍니다. 기존 프로젝트의 버전 고정을 우선하며, 새 코드에 쓸 라이브러리 선택지와 흔한 변경점도 함께 안내합니다.",
+        "summary_ko": "Axum 웹 서비스의 라우팅, 추출기, 상태, 오류 응답, 미들웨어, 서버 종료 처리를 Axum 0.8 기준으로 작성하고 검토하도록 돕습니다. 기존 프로젝트의 버전 고정을 존중하며, 오래된 0.7 문법이나 잘못된 패턴을 현재 형태로 고쳐 줍니다. 작업 후에는 프로젝트의 Rust 검사 명령으로 결과를 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Axum 서버 개발",
-            "Rust 웹 API",
-            "Axum 0.8 마이그레이션",
-            "미들웨어 설정"
+            "Axum 서버 작성",
+            "Axum 코드 리뷰",
+            "Axum 0.8 마이그레이션"
           ]
         },
-        "use_when": "Rust로 만든 Axum 웹 API의 라우팅이나 에러 처리를 새로 짜거나 기존 코드를 0.8 방식으로 고쳐야 할 때"
+        "use_when": "Rust로 만든 Axum 서버의 라우터나 핸들러를 새로 쓰거나 리팩터링하면서 0.8 문법에 맞춰야 할 때"
       }
     },
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-c/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d8990dd1217f3d3cde64ede396c92b686dcf9652",
+      "skill_md_hash": "5b94eed3f41522ad445b8630042bf5b8f328aeec",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "timeout 300 clang-tidy -p build --warnings-as-errors='*' src/*.c",
-        "network_evidence": "On an untrusted checkout, such as a contributor pull request, read the build, test, and task scripts first. Run them only with the user's consent or in a credential-free sandbox: they run project code",
+        "network_evidence": "open the release pages in references/versions-and-sources.md, correct the facts, and update the date.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "C23 사용자 공간 코드와 리눅스 커널 C 코드를 작성, 검토, 리팩터링할 때 메모리 할당, 경계 검사, 오류 경로, 빌드 설정, 테스트를 점검하는 데 필요한 최신 C 규칙을 안내합니다. 프로젝트의 표준과 컴파일러 설정을 먼저 확인하고, 빌드와 린터, 테스트, 새ănit 검사를 실행해 결과를 확인합니다. C++이나 Rust가 같이 있는 저장소에는 맞지 않습니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "C23 사용자 공간 코드나 리눅스 커널 C 코드를 작성, 검토, 리팩터링할 때 메모리 할당, 경계 검사, 오류 경로, 빌드 설정, 테스트를 점검하는 기준을 제공합니다. GCC 15와 glibc 등 최신 도구의 기본값 변화를 반영해 표준 지정과 함수 선택을 바로잡고, 프로젝트 빌드와 정적 분석, 테스트, 새스니타이저 실행 절차를 안내합니다. 작업 대상 파일만 수정하며 기존 프로젝트의 표준과 경고 설정은 임의로 올리지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "C 코드 작성",
             "C 코드 리뷰",
-            "빌드 설정 점검",
-            "커널 C 개발"
+            "C23 빌드 설정",
+            "메모리 안전성 점검",
+            "리눅스 커널 C 작업"
           ]
         },
-        "use_when": "C 코드를 새로 짜거나 기존 C 코드의 메모리 누수와 오류 경로를 고쳐야 할 때"
+        "use_when": "C 코드의 메모리 해제나 오류 처리 경로를 점검하고 빌드 표준을 C23로 명시해야 할 때"
       }
     },
     "gotempsh/temps:skills/add-session-recording/SKILL.md": {
@@ -17039,10 +17041,38 @@
         "use_when": "프로젝트 변경이 실제로 나아졌는지 벤치마크로 검증하고 근거와 함께 보고해야 할 때"
       }
     },
+    "haowjy/creative-writing-skills:skills/arc-loop/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "49c0688d0ffdbad94f1f415c7ecc44047c3036f0",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": "- Factual, historical, or genre grounding (`web-researcher` loading",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "drafting",
+        "summary_ko": "장편이나 연재 한 편의 전 장을 작가와 함께 설계 합의한 뒤, 1장으로 문체와 거리감을 먼저 확정하고 나머지 장을 순서대로 빠르게 초고로 뽑아 이야기 전체의 모양을 드러내는 실험적 모드입니다. 장마다 어긋난 설정은 이미 쓴 장을 되돌려 고치지 않고 기록해 두며, 완성된 초고는 전체 흐름과 일관성을 한 번에 점검해 작가가 판단할 결정 목록으로 돌려줍니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "writer"
+          ],
+          "use_cases": [
+            "장편 연재 초고",
+            "전체 구성 설계",
+            "챕터 초안 작성"
+          ]
+        },
+        "use_when": "여러 장짜리 소설의 결말과 전체 흐름을 먼저 확인하려고 초고를 빠르게 뽑아 보고 싶을 때"
+      }
+    },
     "haowjy/creative-writing-skills:skills/creative-writing-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ac8664b31e4fcd37dc0fd849424e47c224ce02e7",
+      "skill_md_hash": "6b2b010bf6e6095173797093996d2bd40075da59",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17051,21 +17081,23 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "editing",
-        "summary_ko": "소설 문장을 실제 지면에 옮기는 기술을 다룹니다. 초고, 수정, 다시 쓰기, 문장 다듬기 같은 작업 단계에 맞춰 문체, 장면 구성, 대사, 정보 감추기, 희극과 분위기 전환, 액션 묘사를 점검하고 고치는 방법을 안내합니다. 샘플 문장을 읽어 문체 기준 문서를 만드는 절차도 포함합니다.",
+        "subcategory": "drafting",
+        "summary_ko": "소설 원고를 쓰거나 평가할 때 독자가 장면에서 얻는 즐거움을 기준으로 시점, 대사, 도입부, 속도, 액션 묘사, 문체 분석을 점검하는 방법을 안내합니다. 작업 목적에 맞는 참고 문서만 골라 읽도록 구성되어 있습니다. 장르별 보충 자료도 함께 제공됩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "소설 집필",
-            "문장 다듬기",
+            "원고 평가",
+            "문체 분석",
             "장면 구성",
-            "문체 분석"
+            "대사 다듬기"
           ]
         },
-        "use_when": "소설 원고의 장면이나 대사가 잘 읽히지 않아 문장과 장면 구성을 고쳐야 할 때"
+        "use_when": "장편이나 단편 소설 원고의 시점과 문장, 대사를 고치거나 작가의 문체 샘플로 스타일 가이드를 만들어야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/360-panorama-viewer/SKILL.md": {
@@ -18288,29 +18320,30 @@
     "hyhmrright/brooks-lint:skills/brooks-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d8f5cd87f358d29ad067e3862c08559b7e2131cb",
+      "skill_md_hash": "944015fabd23b91f974755e37fea69cdfdbaf1e4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run the Quick Test Check (Step 7 of the guide) — include test-only diffs, skip inert documentation and generated output",
-        "network_evidence": "PR code review that surfaces decay risks, design smells, and maintainability",
+        "code_evidence": null,
+        "network_evidence": "Review a PR, diff, function or pasted code for behavior, design and decay",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "code-quality",
-        "summary_ko": "PR이나 코드 조각을 검토해 변경이 시간이 지나며 부패시킬 위험, 설계 악취, 유지보수 문제를 찾아냅니다. 각 발견 사항은 증상, 원인, 결과, 해결책 순서로 정리되어 무엇을 고쳐야 하는지 바로 알 수 있습니다. 테스트만 바뀐 PR은 그 diff 안에서 검토하며, 전체 테스트 품질 점검은 brooks-test 쪽으로 넘깁니다.",
+        "summary_ko": "PR, diff, 함수, 붙여넣은 코드를 동작, 설계, 부패 관점에서 검토해 확인된 위반 사항을 위치와 심각도와 수정 방향과 함께 정리합니다. 테스트만 바뀐 diff도 검토 대상에 포함됩니다. 테스트 품질 점검, 아키텍처 감사, 코드 생성, 개념 설명은 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 코드 리뷰",
-            "설계 악취 점검",
-            "유지보수성 점검"
+            "PR 리뷰",
+            "코드 리뷰",
+            "설계 점검",
+            "diff 검토"
           ]
         },
-        "use_when": "머지 전에 PR의 변경 사항이 유지보수에 문제가 없는지 확인해야 할 때"
+        "use_when": "팀원이 올린 PR의 변경 사항이 기존 동작을 깨뜨리지 않는지 리뷰 전에 확인해야 할 때"
       }
     },
     "hylarucoder/hai-stack:skills/code-review-and-quality/SKILL.md": {
@@ -21587,29 +21620,29 @@
     "kentcdodds/kcd-skills:skills/prefer-local-kody-execute/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8809a6c32cefe7a91f2ebf9ecc16d49b39e92c42",
+      "skill_md_hash": "44eec6b94d214daf344b44bee4a26371ed048425",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "`npx @kodycodes/cli login` once. CI with no MCP session and no interactive",
+        "account_evidence": "CI with no MCP session and no interactive login: set `KODY_API_TOKEN` in the environment.",
         "category": "development",
-        "code_evidence": "npx @kodycodes/cli auth bootstrap --code 'kody_bc_…' --lifetime short",
-        "network_evidence": "Agents already on MCP: call `cliCredentialBootstrap` with a required lifetime",
+        "code_evidence": "npx @kodycodes/cli@latest execute --code 'import { kody } from \"kody:runtime\"; export default async function main() { return await kody.metaGetCurrentUser({}) }'",
+        "network_evidence": "npx @kodycodes/cli auth bootstrap --code 'kody_bc_…' --lifetime short",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Kody 작업에서 Node 22 이상과 CLI가 갖춰져 있으면 일회성 모듈 실행과 스모크 테스트를 호스팅 MCP 대신 로컬 CLI에서 처리하도록 안내합니다. 이미 Kody MCP에 연결된 에이전트는 별도 OAuth 없이 CLI 인증을 이어받을 수 있고, 사람은 브라우저 로그인으로 한 번만 설정하면 됩니다. 실패 시 메시지별 조치와 대체 경로도 함께 정리합니다.",
+        "summary_ko": "Kody 플랫폼의 코드 실행을 호스팅된 MCP 대신 로컬 CLI로 돌리는 방법을 안내합니다. Node 22.19 이상이면 일회성 모듈과 스모크 테스트를 로컬에서 실행하고, MCP 세션이 있는 에이전트는 CLI 인증을 자동으로 이어 받을 수 있습니다. CI나 헤드리스 환경에서는 범위가 제한된 API 토큰으로 실행하는 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Kody 모듈 실행",
-            "스모크 테스트",
-            "CLI 인증 설정"
+            "Kody 코드 실행",
+            "CLI 인증 설정",
+            "스모크 테스트"
           ]
         },
-        "use_when": "Kody MCP를 쓰는 중에 모듈 하나를 빠르게 검증하거나 스모크 테스트를 돌려야 할 때"
+        "use_when": "Cursor에서 Kody 코드를 한두 번 실행하거나 스모크 테스트를 돌려야 하는데 호스팅 실행 대신 로컬에서 처리하고 싶을 때"
       }
     },
     "kerberosclaw/kc_ai_skills:prd-breakdown/SKILL.md": {
@@ -23880,6 +23913,34 @@
           ]
         },
         "use_when": "여러 AI 코딩 에이전트가 같은 저장소를 읽는데 CLAUDE.md와 AGENTS.md 내용이 어긋나서 하나로 합쳐야 할 때"
+      }
+    },
+    "lusor-ai/lusor:skills-unverified/apple-reminders/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8944db9f2e1f7adafa098572fbfd7d6995ab301d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "notes-calendar",
+        "summary_ko": "iPhone 미리 알림 앱의 지정한 개인 목록에 날짜 없는 할 일 하나를 추가합니다. 같은 제목의 미완료 항목이 이미 있으면 새로 만들지 않고 알려 주며, 저장 후에는 목록에 항목이 정확히 하나 생겼는지 확인합니다. 공유 목록이나 일정, 계정 변경이 필요한 경우에는 멈추고 확인을 요청합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "iPhone 미리 알림 추가",
+            "할 일 목록 관리",
+            "중복 방지"
+          ]
+        },
+        "use_when": "iPhone 미리 알림의 개인 목록에 날짜 없이 제목만 있는 할 일을 빠르게 추가하고 싶을 때"
       }
     },
     "lylll9436/paper-polish-workflow-skill:skills/ppw-literature/SKILL.md": {
@@ -30366,17 +30427,17 @@
     "openosint/openosint:skills/exposure/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4721c67660c43b713a857572943eadd2f1277e47",
+      "skill_md_hash": "f80aa499b1d24b41773dd3fe5c9a40fdb863a6d8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "uvx --from openosint==2.43.0 openosint --json exposure DOMAIN --checks email,registration",
-        "network_evidence": "uvx --from openosint==2.43.0 openosint --json exposure DOMAIN --checks email,registration",
+        "code_evidence": "uvx --from openosint==2.43.3 openosint --json exposure DOMAIN --checks email,registration",
+        "network_evidence": "uvx --from openosint==2.43.3 openosint --json exposure DOMAIN --checks email,registration",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "vulnerability",
-        "summary_ko": "도메인의 외부 노출 상태를 A부터 F까지 등급으로 정리해 줍니다. 이메일 인증(SPF, DKIM, DMARC), 도메인 등록 정보, TLS, 보안 헤더를 점검하며, 이메일과 등록 정보는 먼저 확인하고 웹 서버 접속이 필요한 항목은 사용자 동의 후에만 진행합니다. 각 점검 결과는 근거와 함께 정리되며, 점검하지 못한 항목은 '확인 안 됨'으로 표시합니다.",
+        "subcategory": "security-review",
+        "summary_ko": "도메인의 이메일 인증(SPF, DMARC), 도메인 등록 정보, TLS, 보안 헤더를 점검해 A부터 F까지 등급을 매기고 각 항목의 발견 사항을 정리합니다. 등급과 항목별 결과에 어떤 근거를 썼는지 함께 보여 줍니다. 웹 서버 연결이 필요한 점검은 사용자에게 먼저 묻고 동의를 받은 뒤 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30385,12 +30446,12 @@
           ],
           "use_cases": [
             "도메인 보안 점검",
-            "이메일 인증 확인",
+            "이메일 스푸핑 확인",
             "DMARC SPF 점검",
-            "TLS 및 보안 헤더 점검"
+            "보안 헤더 점검"
           ]
         },
-        "use_when": "우리 회사 도메인의 이메일 스푸핑 위험이나 DMARC, SPF 설정을 점검해야 할 때"
+        "use_when": "내 도메인의 이메일 스푸핑 위험이나 DMARC, SPF 설정이 올바른지 확인하고 싶을 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-planning/SKILL.md": {
@@ -31096,32 +31157,30 @@
     "paperclipai/paperclip:skills/paperclip/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ea367eb20966971fa1f9c6a6ce689defaa3e3523",
+      "skill_md_hash": "b973e2c4a84da0ba31a4ef09b2bebbb41ea49ba6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Env vars auto-injected: PAPERCLIP_AGENT_ID, PAPERCLIP_COMPANY_ID, PAPERCLIP_API_URL, PAPERCLIP_RUN_ID.",
-        "category": "productivity",
+        "account_evidence": null,
+        "category": "ai-agents",
         "code_evidence": "bash \"$paperclip_skill_dir/scripts/paperclip-issue-update.sh\" --issue-id \"$PAPERCLIP_TASK_ID\" --status done <<'MD'",
         "network_evidence": "POST /api/issues/{issueId}/checkout",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Paperclip에서 배정된 작업을 받아 맥락을 파악하고, 작업 상태와 완료 여부를 댓글, 문서, 산출물로 정리하며, 필요하면 하위 작업 생성이나 승인 요청까지 이어 주는 스킬입니다. 작업 문서는 이슈에 저장하고 저장된 리비전을 확인한 뒤 보고합니다. 여러 단계의 하트비트 절차와 API 호출 순서를 따라 진행합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Paperclip에서 배정받은 작업의 맥락을 읽고, 완료 상태와 막힌 내용을 댓글과 문서로 남기도록 돕습니다. 작업 문서를 이슈에 저장하고 저장된 리비전을 확인해 보고하며, 승인 요청, 후속 작업 배정, 반복 작업 루틴 제안도 Paperclip 기록으로 처리합니다. Paperclip 안에서 에이전트로 일하는 사용자를 위한 운영 지침입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "작업 상태 관리",
+            "작업 상태 갱신",
             "작업 문서 저장",
             "승인 요청",
-            "하위 작업 위임"
+            "후속 작업 배정"
           ]
         },
-        "use_when": "Paperclip에 배정된 작업의 완료 보고서나 계획 문서를 이슈에 저장하고 상태를 갱신해야 할 때"
+        "use_when": "Paperclip에 배정된 작업을 진행하면서 보고서 문서를 저장하고 완료 상태를 갱신해야 할 때"
       }
     },
     "paperclipai/paperclip:skills/para-memory-files/SKILL.md": {
@@ -34287,29 +34346,29 @@
     "roundpilot/superpowers-antigravity:skills/dispatching-parallel-agents/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "073805c35f242d7598e84bd2ceb7da3d0903994f",
+      "skill_md_hash": "c3af33666de32192b0b9ed3629746d0df5ea7743",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "- Run full test suite",
+        "code_evidence": "invoke_subagent(Subagents: [",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Antigravity용 Superpowers 스킬로, 서로 영향이 없는 여러 실패를 영역별로 나누어 각 에이전트에게 필요한 맥락만 담은 지시를 주고 동시에 처리하게 합니다. 공유 상태나 순차 의존이 있는 작업은 병렬로 나누지 않도록 판단 기준을 제공하며, 모든 에이전트가 끝나면 결과 요약을 검토해 변경이 충돌하지 않는지 확인하고 전체 테스트로 통합을 검증하는 순서를 안내합니다.",
+        "summary_ko": "서로 독립적인 여러 실패나 작업을 에이전트별로 나누어 동시에 처리하도록 돕습니다. 각 에이전트에게 범위와 목표, 제약, 결과 형식을 담은 지시문을 따로 작성하고, 모두 끝나면 요약을 검토해 변경 사항이 충돌하지 않는지 확인하고 전체 테스트로 합칩니다. 공유 상태가 얽힌 문제에는 쓰지 않도록 판단 기준도 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "병렬 디버깅",
+            "병렬 에이전트 실행",
             "테스트 실패 수정",
-            "서브에이전트 작업 분배"
+            "작업 분배"
           ]
         },
-        "use_when": "테스트 파일마다 원인이 다른 실패가 여러 개 쌓여 있어 각 문제를 서로 영향 없이 따로 조사하고 수정해야 할 때"
+        "use_when": "테스트 파일 여러 개가 서로 다른 원인으로 동시에 실패해 파일별로 나눠 병렬로 고쳐야 할 때"
       }
     },
     "rrezartprebreza/spring-boot-skills:skills/spring-boot-3/agent-qa-browser-regression/SKILL.md": {
@@ -44761,11 +44820,6 @@
       "prompt_version": "v6",
       "reason": "stray letters",
       "skill_md_hash": "e50e0619b32f7aa616abc899bfec3dc288c9e1de"
-    },
-    "e2e-inc/e2e:skills/e2e/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "1d7be130cd80fff502f0d00742c1f4d682496651"
     },
     "elvisun/newsjack:skills/ai-visibility-writing/SKILL.md": {
       "prompt_version": "v6",

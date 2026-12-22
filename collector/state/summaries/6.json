@@ -3342,30 +3342,31 @@
     "apcamargo/typst-skills:touying-author/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b2e9ac932ce9469b82e84dd566e4eae2c58597c7",
+      "skill_md_hash": "3c7a2b4240075558680bec2c1175d6d4709303f0",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": null,
-        "network_evidence": "#import \"@preview/touying:0.6.1\": *",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "presentation",
-        "summary_ko": "Touying 라이브러리로 Typst 발표 자료를 만들 때 쓰는 가이드입니다. 설정은 한 곳에 모으고 슬라이드 내용은 별도 파일로 나누는 구조를 제안하며, 제목으로 슬라이드를 나누고 필요할 때만 사용자 정의 레이아웃이나 단계별 애니메이션을 씁니다. 기존 덱을 정리하거나 오류를 고칠 때도 참고할 수 있습니다. 발표자 노트와 목차 슬라이드 설정 방법도 함께 다룹니다.",
+        "summary_ko": "Touying으로 Typst 슬라이드 덱을 작성, 리팩터링, 문제 해결하는 방법을 안내합니다. 설정을 한곳에 모으고 내용 파일을 분리하는 구조, 제목으로 슬라이드를 만드는 방식, 단계별 공개 애니메이션과 발표자 노트 작성 요령을 다룹니다. Touying 0.8.1과 Typst 0.15 이상을 기준으로 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
-            "Typst 발표 자료 작성",
-            "슬라이드 구조 정리",
-            "단계별 애니메이션 구성",
-            "발표자 노트 추가"
+            "슬라이드 제작",
+            "Typst 발표 자료",
+            "슬라이드 리팩터링",
+            "애니메이션 구현"
           ]
         },
-        "use_when": "Typst로 만든 발표 자료의 설정과 슬라이드 구조를 정리하거나 Touying 오류를 고쳐야 할 때"
+        "use_when": "Typst로 만든 발표 자료를 여러 파일로 나누어 정리하거나 애니메이션과 레이아웃 오류를 고쳐야 할 때"
       }
     },
     "apify/agent-skills:skills/apify-api-to-server-actor/SKILL.md": {
@@ -3665,17 +3666,17 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "40ff9979efa445a9a5afb2c139e54e12f8920f2d",
+      "skill_md_hash": "446b4980e6280de7b3b22662b7a7ba3b5547e5f1",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Only `sign-package` and `intel-sign-package` receive Developer ID and notary credentials.",
-        "category": "ai-agents",
+        "account_evidence": "It notarizes the app and the DMG with the `ardia` notarytool profile (an App Store Connect API key in the login keychain, set up 2026-09-26) and",
+        "category": "devops",
         "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
-        "network_evidence": "gh release view v<version> -R ardia-browser/ardia --json body -q .body > /tmp/body.md",
+        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Ardia 브라우저의 릴리스 전 과정을 맡아 줍니다. git 로그로 릴리스 노트를 쓰고 버전을 올린 뒤 빌드, 서명, 공증을 거쳐 설치 파일을 만듭니다. 숨김 인스턴스에서 스모크 테스트를 한 다음 GitHub 릴리스와 Sparkle 업데이트 피드를 게시하고, 사이트의 다운로드 링크와 릴리스 노트를 갱신합니다. 정식 버전과 나이틀리 빌드를 모두 다룹니다.",
+        "subcategory": "release",
+        "summary_ko": "Ardia 브라우저의 새 버전을 만들어 배포하는 전 과정을 안내합니다. git 로그로 릴리스 노트를 쓰고, 버전을 올리고, 빌드와 서명을 거쳐 설치 테스트를 한 뒤, GitHub 릴리스와 자동 업데이트 피드를 게시하고 공식 사이트를 갱신합니다. 안정판과 나이틀리 채널을 나눠 각각의 점검 순서를 따릅니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3684,11 +3685,12 @@
           "use_cases": [
             "릴리스 배포",
             "릴리스 노트 작성",
-            "업데이트 피드 게시",
-            "사이트 갱신"
+            "버전 올리기",
+            "자동 업데이트 피드 게시",
+            "사이트 배포"
           ]
         },
-        "use_when": "Ardia에 수정 사항을 모아 새 버전이나 나이틀리 빌드를 사용자에게 배포해야 할 때"
+        "use_when": "Ardia 버그 수정을 묶어 나이틀리나 안정판 새 버전을 배포하고 릴리스 노트와 사이트까지 올려야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -7120,7 +7122,7 @@
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/app-store-optimization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "590a76dc4897349448c8b0576e7d74a49ec0e637",
+      "skill_md_hash": "103da906b3b803c7a31d57898e9b665a58f901e8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -7129,8 +7131,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "seo",
-        "summary_ko": "앱스토어와 구글 플레이에서 앱 목록의 검색 노출과 설치 전환을 점검하고 개선하는 방법을 안내합니다. 제목, 키워드, 설명, 스크린샷, 아이콘, 평점 중 어느 쪽이 문제인지 먼저 진단한 뒤 한 번에 한 요소씩 바꾸도록 정리해 줍니다. 리뷰 답변과 실험 방법, 콘솔 기능 활용 순서도 함께 다룹니다.",
+        "subcategory": "ecommerce",
+        "summary_ko": "앱스토어와 구글 플레이의 앱 등록 정보를 점검하고 개선합니다. 검색에 잘 노출되도록 제목, 부제, 키워드, 카테고리를 어떻게 나눠 쓸지 정리하고, 검색 결과에서 보인 사용자가 다운로드까지 이어지도록 스크린샷, 아이콘, 평점 요청 시점을 조언합니다. 노출 문제인지 전환 문제인지 먼저 진단한 뒤 한 번에 한 요소씩 바꿔 검증하는 순서로 진행합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -7139,12 +7141,12 @@
           ],
           "use_cases": [
             "앱스토어 최적화",
-            "스토어 검색 노출 개선",
-            "스크린샷 및 아이콘 점검",
-            "앱 평점 관리"
+            "앱 검색 노출 개선",
+            "스토어 등록 정보 점검",
+            "다운로드 전환율 개선"
           ]
         },
-        "use_when": "앱 목록의 설치 전환율이 낮거나 스토어 검색에서 앱이 잘 보이지 않아 등록 정보를 점검해야 할 때"
+        "use_when": "앱 등록 정보의 노출이나 다운로드 전환이 떨어져 원인을 찾고 개선안을 세워야 할 때"
       }
     },
     "cbrock84/headcount:plugins/corporate-strategy/skills/mergers-and-acquisitions/SKILL.md": {
@@ -15866,35 +15868,6 @@
         "use_when": "특정 종목의 공매도 잔고나 대주 수수료 추이를 기관 보유 현황과 함께 확인하고 싶을 때"
       }
     },
-    "hitesit/real-scientist-skills:customized/chief-of-staff/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "cbddbffd76d9fd8e93371648bf4947d50b3c3344",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Use background agents so you can stay in active dialogue with the user.",
-        "network_evidence": "- Sources (issues, PRs, transcripts, subagent reports) are never copied in or edited. Pages cite them.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "장기 목표를 한 세션 안에서 서브에이전트에 나눠 맡기며 추진하는 스킬입니다. 전술 작업과 함께 다음 작업의 환경을 개선하는 전략 관점을 병행하고, 진행 중 얻은 지식을 위키에 남겨 세션이 길어져도 맥락이 이어지도록 돕습니다. 필요하면 반복 일정과 위키 점검 일정도 제안합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "장기 목표 추진",
-            "서브에이전트 조율",
-            "작업 위키 관리"
-          ]
-        },
-        "use_when": "여러 날에 걸친 큰 목표를 하나의 대화에서 꾸준히 이끌고 가며 작업 기록과 결정 사항을 누적해야 할 때"
-      }
-    },
     "hktitan/skills:skills/khe-brain-benji/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16131,17 +16104,17 @@
     "horace-maxwell/horosa-skill:skills/horosa-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b9bdae6dd9a18a7da56db358cccde1e98af86cdd",
+      "skill_md_hash": "32bf75f1cc6f6a37d9e0ec0c8ba563ae0c306c26",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "horosa_cn_bazi_birth {\"date\": \"1990-05-03\", \"time\": \"08:00\", \"place\": \"上海\"",
-        "network_evidence": "uvx --from \"https://github.com/Horace-Maxwell/horosa-skill/releases/download/v0.57.0/horosa_skill-0.57.0-py3-none-any.whl\" horosa-skill setup --client cursor",
+        "code_evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "network_evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "Horosa(星阙) 로컬 명리·점성 도구를 MCP나 CLI로 호출하는 방법을 안내하는 스킬입니다. 생년월일과 출생지 같은 사실을 먼저 확인한 뒤 서양 점성술, 사주, 자미두수, 육임, 기문둔갑 등 여러 기법의 결과를 받아 그 결과 텍스트를 바탕으로 풀이를 정리합니다. 계산은 직접 하지 않고 도구가 돌려준 값만 근거로 삼습니다.",
+        "summary_ko": "생년월일, 출생 시각, 출생지를 알려 주면 서양 점성술, 사주팔자, 자미두수 등 여러 명리·점성 기법으로 차트를 세우고, 결과 텍스트를 바탕으로 풀이를 정리합니다. 차트 계산은 로컬 Horosa 도구가 맡으며, 빠진 정보나 설정이 있으면 먼저 물어보고 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16149,12 +16122,12 @@
           ],
           "use_cases": [
             "사주 풀이",
-            "점성술 명반",
-            "택일 검색",
-            "명리 보고서"
+            "서양 점성술 차트",
+            "택일",
+            "운세 기록 관리"
           ]
         },
-        "use_when": "생년월일시와 출생지를 알고 사주나 서양 점성 명반을 기법별로 뽑아 해석하고 싶을 때"
+        "use_when": "생년월일과 출생 시각을 알고 사주나 서양 점성술 차트로 나의 성향과 올해 흐름을 보고 싶을 때"
       }
     },
     "houseofmvps/ultraship:skills/architecture/SKILL.md": {
@@ -16509,31 +16482,29 @@
     "hyhmrright/brooks-lint:skills/brooks-health/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a54bc24f8c86cdeaf1a57503dbd9050cd2af353c",
+      "skill_md_hash": "8aac8594bd473cbca1c9c7541548bc81b8224d2f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Step 2 bundled scoring tool: scripts/score-dashboard.mjs",
-        "network_evidence": "dimensions — PR quality, architecture, tech debt, and test quality — in a single",
+        "code_evidence": "Batch health-guide.md and score-ledger.md up to File commands.",
+        "network_evidence": "Produce an overall code quality dashboard covering PR, architecture,",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "PR 품질, 아키텍처, 기술 부채, 테스트 품질 네 가지 기준으로 코드베이스 상태를 한 번에 점검해 종합 건강 점수 대시보드를 만들어 줍니다. 전체 점검 결과가 필요하고 개별 영역만 따로 보고 싶지 않을 때 쓸 수 있으며, 점수 계산에는 함께 배포된 스크립트를 사용합니다. 프로젝트 소스를 읽어 각 항목을 판정하고 점수를 정리해 최종 보고서로 출력합니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "PR, 아키텍처, 기술 부채, 테스트 네 영역을 독립적으로 점검해 코드 품질 대시보드를 만들어 줍니다. 각 영역을 따로 평가한 뒤 점수 원장과 대조해 최종 보고서를 확정하는 순서로 진행됩니다. 여러 차원을 한눈에 비교해야 할 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "코드베이스 건강 점수",
-            "릴리스 전 품질 점검",
-            "아키텍처 점검",
-            "기술 부채 평가"
+            "코드 품질 점검",
+            "기술 부채 파악",
+            "테스트 상태 점검"
           ]
         },
-        "use_when": "릴리스 전에 프로젝트 전체의 품질 상태를 점수로 한눈에 확인해야 할 때"
+        "use_when": "PR, 구조, 부채, 테스트 상태를 한 번에 비교한 코드 품질 점수표가 필요할 때"
       }
     },
     "hylarucoder/benchmark-skill-ui-ux-pro-max:.claude/skills/ui-ux-pro-max/SKILL.md": {
@@ -17513,7 +17484,7 @@
     "itpartypattaya/hermes-dreaming:skills/dreaming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "309951d68297e505b0552177cd3db01b9fd01e83",
+      "skill_md_hash": "a7f13cc85958128abe1ffc587a323fdad9907e79",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17523,21 +17494,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Hermes 에이전트의 메모리를 매일 밤 정리하는 스킬입니다. 실제 대화에서 사람이 한 말로 후보 사실을 검증해 저장할 만한 것만 추천하고, 오래된 기억이 아직 맞는지 질문하며, 메모리 파일이 가득 차기 전에 경고합니다. 사용자가 답한 내용은 메모리와 사실 저장소에 반영되고, 잊으라고 한 사실의 사본은 정리됩니다. 스크립트는 메모리를 직접 쓰지 않으며 규칙 기반으로 동작합니다.",
+        "summary_ko": "매일 밤 에이전트의 기억을 점검해 여러 대화에서 반복 확인된 사실 중 기록할 만한 것만 골라 제안합니다. 오래된 기억이 아직 맞는지 질문하고, 사용자의 답에 따라 기억을 고치거나 제외합니다. 기록 전에 사용자에게 확인을 받으며, 사용자가 잊으라고 한 사실의 복사본은 정리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
             "에이전트 메모리 정리",
-            "사실 저장소 관리",
-            "중복 사실 병합",
-            "야간 메모리 점검"
+            "기억 검토",
+            "사실 중복 병합",
+            "오래된 기억 확인"
           ]
         },
-        "use_when": "에이전트 메모리가 쌓여 중복되거나 낡은 기억을 정리하고 싶을 때"
+        "use_when": "에이전트가 매일 밤 쌓은 기억을 정리하고 오래된 사실을 확인하고 싶을 때"
       }
     },
     "itsmostafa/aws-agent-skills:skills/ec2/SKILL.md": {
@@ -20776,6 +20747,34 @@
         "use_when": "현미경으로 얻은 다채널 TIFF 영상을 색을 입혀 겹쳐 보고 그 결과를 이미지 파일로 남겨야 할 때"
       }
     },
+    "kumarsashank/motiscope:skills/doctor/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "879070b1108ef17290146e4618af276a195c8d66",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 \"$SCRIPTS/mvsetup.py\" --json",
+        "network_evidence": "winget install Gyan.FFmpeg",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "motiscope를 처음 쓸 때 필요한 ffmpeg과 ffprobe가 설치되어 있는지 확인하고, 설치가 빠져 있으면 사용자 허락을 받은 뒤 운영체제별 설치 명령을 실행합니다. 이어서 기본 설정 파일과 선택 사항인 API 키 파일을 만들어 주고, 준비 상태를 요약해 보고합니다. 키 없이도 분석과 코드 재현은 가능하다는 점도 함께 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "의존성 점검",
+            "ffmpeg 설치",
+            "motiscope 초기 설정"
+          ]
+        },
+        "use_when": "motiscope를 처음 설치한 뒤 실행이 안 되거나 ffmpeg 관련 오류가 날 때"
+      }
+    },
     "kunchenguid/kun:skills/kun/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21673,62 +21672,6 @@
           ]
         },
         "use_when": "맥에서 소리가 너무 클 때 볼륨을 특정 퍼센트로 맞추거나 음소거해야 할 때"
-      }
-    },
-    "lemiur/game-decompilation-skill-for-claude:.claude/skills/helper-recovery/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "3af835bee7a677fcb2810193aed13f729bcd9062",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Recover the inline helpers, accessors and macros hidden inside decompiled functions.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "게임 디컴파일 코드에서 함수 안에 숨은 인라인 헬퍼, 접근자, 매크로를 찾아 원래 개발자가 쓴 형태로 복원하는 방법을 안내합니다. 함수 하나를 골라 추상화 수준이 낮아진 문장을 표시하고, 같은 패턴이 반복되는 근거를 확인한 뒤 헬퍼를 만들어 모든 해당 위치에 적용합니다. 점수가 오르지 않아도 정확도를 유지하는 헬퍼는 원본 소스 계층으로 남기고, 적용 결과와 보고 내용을 정리합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "디컴파일 코드 복원",
-            "인라인 헬퍼 복구",
-            "게임 리버스 엔지니어링"
-          ]
-        },
-        "use_when": "디컴파일된 게임 함수에서 다른 클래스의 내부 배열 접근이 섞여 있어 원래 헬퍼를 복원해야 할 때"
-      }
-    },
-    "lemiur/game-decompilation-skill-for-claude:.claude/skills/permute/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "f32a0f8016ba4778daabd7a01684dce1b501fc6c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Run bounded permutation searches on a reconstructed function that is complete but below 100%",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "디컴파일로 재구성한 함수가 원본과 100% 일치하지 않을 때, 여러 독립 시작점에서 컴파일러 상태를 탐색해 점수가 높은 서로 다른 후보를 모읍니다. 후보들의 차이를 살펴 레지스터나 명령 순서 때문에 생긴 어긋남을 찾고, 그 원인을 소스 코드 수준의 설명으로 옮겨 근거가 있는 수정만 적용하도록 돕습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "디컴파일 함수 일치율 개선",
-            "레지스터 할당 차이 분석",
-            "컴파일러 상태 탐색"
-          ]
-        },
-        "use_when": "재구성 함수가 99%에 머물러 레지스터 할당이나 명령 순서 차이를 원인별로 확인해야 할 때"
       }
     },
     "lemonface0309/charles-skills:skills/drops/charles-design-laws/SKILL.md": {
@@ -24670,30 +24613,30 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "17485271ce46f30f86f3e9c546244b8eb9869658",
+      "skill_md_hash": "bcaa7bc16b5544fd55a11d7345bd99b9a8867183",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "app.viewport.follow(player, app.viewport.AXIS.BOTH, 0.1);",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가게 하고, 화면 흔들림과 페이드, 줌과 기울임을 적용하는 방법을 정리합니다. 사용자 정의 draw() 안에서 도형, 선, 그라데이션을 직접 그리고, 월드와 화면 좌표를 서로 변환하며, 여러 카메라가 그리는 대상을 나누는 방법도 다룹니다. 자주 바뀌지 않는 그림은 CanvasRenderTarget에 한 번 구워 재사용할 수 있습니다.",
+        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가고, 화면 흔들림과 페이드, 줌, 회전, 보조 카메라를 다루는 방법을 정리한 스킬입니다. 또한 draw() 안에서 도형, 선, 그라데이션을 직접 그리고, 자주 그리는 장면을 한 번 구워 재사용하는 방법과 화면 픽셀을 읽어오는 방법도 안내합니다. 카메라별로 어떤 레이어를 그릴지 나누는 규칙도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "카메라 추적",
+            "카메라 제어",
             "게임 화면 효과",
-            "Canvas 직접 그리기",
+            "도형 직접 그리기",
             "미니맵 구현"
           ]
         },
-        "use_when": "melonJS 게임에서 플레이어를 따라가는 카메라나 미니맵을 만들거나, draw() 안에 도형과 그라데이션을 직접 그려야 할 때"
+        "use_when": "melonJS 2D 게임에서 카메라가 캐릭터를 따라가게 하거나 미니맵 같은 보조 카메라를 추가해야 할 때"
       }
     },
     "melvynx/video-agent-skills:skills/codex-images/SKILL.md": {
@@ -26687,31 +26630,31 @@
     "mxyhi/ok-skills:agent-browser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f2e2ce9eba0ffb82b201fc76689ec8740f17eba4",
+      "skill_md_hash": "510bab4e072fb7259952950e23dc39983dd7da72",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "agent-browser skills get core             # start here: the loop, waits, common tasks, troubleshooting",
+        "category": "development",
+        "code_evidence": "Install: `npm i -g agent-browser && agent-browser install`",
         "network_evidence": "Install: `npm i -g agent-browser && agent-browser install`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "웹사이트를 자동으로 조작하는 브라우저 자동화 도구입니다. 페이지 이동, 폼 입력, 버튼 클릭, 스크린샷 촬영, 페이지 데이터 추출 같은 작업을 에이전트가 대신 수행하도록 돕습니다. 본문은 핵심 사용법을 먼저 불러오고, 필요에 따라 Electron 앱, Slack, 탐색적 테스트 등 전문 스킬을 단계적으로 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "웹사이트를 자동으로 조작하는 CLI 도구입니다. 페이지 이동, 폼 입력, 버튼 클릭, 스크린샷 촬영, 페이지 데이터 추출 같은 브라우저 작업을 에이전트가 수행하도록 돕습니다. 이 스킬은 상세 사용법이 아닌 안내 문서이며, 실행 전에 설치된 CLI에서 core 가이드를 불러와 명령과 절차를 확인하도록 안내합니다. Electron 데스크톱 앱, 탐색적 QA, 클라우드 브라우저 등 특수 작업용 하위 스킬도 연결해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher"
+            "general"
           ],
           "use_cases": [
-            "브라우저 자동화",
-            "웹 데이터 추출",
-            "웹 앱 테스트",
-            "스크린샷 촬영"
+            "웹 자동화",
+            "폼 입력",
+            "스크린샷 촬영",
+            "웹 데이터 추출"
           ]
         },
-        "use_when": "웹사이트에 로그인해 폼을 채우고 결과 화면을 스크린샷으로 남겨야 할 때"
+        "use_when": "로그인이 필요한 사이트에서 폼을 채우고 결과 화면을 스크린샷으로 남겨야 할 때"
       }
     },
     "mxyhi/ok-skills:get-api-docs/SKILL.md": {
@@ -33450,6 +33393,35 @@
         "use_when": "ClawHub에서 새 에이전트 스킬을 찾아 설치하거나, 설치된 스킬들을 최신 버전으로 업데이트해야 할 때"
       }
     },
+    "sagargupta16/awesome-skills:skills/find-agent-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "178739ecc3968022d4440caa6395b6e119a93b7e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python scripts/find.py \"pdf forms\"",
+        "network_evidence": "Download `https://sagargupta.online/awesome-skills/skills.json` to a file and search it with the tools you have.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Awesome Agent Skills 목록에서 원하는 작업에 맞는 에이전트 스킬을 찾아 줍니다. 검색 결과 중 두세 개를 이름, 기능, 지원 에이전트, 별점, 최근 업데이트와 함께 보여 주고, 사용자가 고른 스킬만 설치하도록 안내합니다. 목록은 SKILL.md 존재, 오픈소스 라이선스, 최근 활동을 확인한 항목으로 구성되어 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "스킬 검색",
+            "스킬 비교",
+            "스킬 설치"
+          ]
+        },
+        "use_when": "특정 작업을 도와줄 Claude Code나 Codex용 스킬을 찾거나, 지금 쓰는 스킬의 대안을 비교하고 싶을 때"
+      }
+    },
     "saleh-alhaddad/itqan-engineering:skills/engineer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34689,33 +34661,32 @@
     "shihaanhussain/odysseus:plugin/skills/odysseus/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9b62335bbd62a55840a1e248230ce2ef274097fb",
+      "skill_md_hash": "6a55dddd841df036443d95f6da38a214011b272b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "node scripts/wake.mjs <the maker's working folder>",
-        "network_evidence": "Search, prompts and plans need Node 18 or newer and work offline; only update checks, trend scouting and new-tool searches use the internet.",
+        "category": "design",
+        "code_evidence": "- No working browser (ChatGPT, bare containers): run the command doctor gives to install `@napi-rs/canvas` from npm.",
+        "network_evidence": "- No working browser (ChatGPT, bare containers): run the command doctor gives to install `@napi-rs/canvas` from npm.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "사용자가 말한 아이디어를 5,110개 넘는 애니메이션·모션·이미지 스타일 가운데 맞는 것으로 골라 이미지, 썸네일, 영상 프롬프트를 쓰고, 영상 기획부터 제작 단계를 순서대로 이끄는 스킬입니다. 스타일마다 이미지 프롬프트, 부정 프롬프트, 영상 계획이 함께 나옵니다. 영상이 게시된 뒤의 조회 수나 클릭 수를 기록하면 다음 방향을 제안하는 흐름도 포함합니다.",
+        "subcategory": "video",
+        "summary_ko": "오디세우스는 아이디어 단계부터 게시와 성과 확인까지 영상, 광고, 썸네일, 이미지를 한 흐름으로 만들어 주는 스킬입니다. 원하는 화풍을 고르면 이미지 프롬프트, 네거티브 프롬프트, 영상 계획을 함께 만들고, 단계마다 질문과 검수를 거쳐 완성본까지 진행합니다. 게시 후 조회수나 클릭 수를 기록하면 다음 작업 방향을 제안합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
             "marketer",
-            "general"
+            "designer"
           ],
           "use_cases": [
-            "영상 제작 기획",
-            "썸네일 및 이미지 프롬프트",
-            "광고 영상 제작",
-            "스타일 선택",
-            "성과 기반 후속 기획"
+            "영상 제작",
+            "썸네일 제작",
+            "광고 영상",
+            "이미지 프롬프트",
+            "화풍 선택"
           ]
         },
-        "use_when": "유튜브 쇼츠용 영상 한 편을 여러 스타일 중 어떤 것으로 만들지 고민하면서 이미지와 영상 프롬프트를 얻고 싶을 때"
+        "use_when": "광고 영상이나 썸네일을 특정 화풍으로 만들어야 하는데 어떤 스타일이 맞을지 정하지 못했을 때"
       }
     },
     "shihaanhussain/odysseus:plugin/skills/odysseus/vendor/papercraft/SKILL.md": {
