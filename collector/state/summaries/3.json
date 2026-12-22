@@ -10308,6 +10308,36 @@
         "use_when": "프로덕션에서 쌓인 Sentry 미해결 오류를 한꺼번에 정리하고 배포까지 확인해야 할 때"
       }
     },
+    "erkamyaman/is-agent-ready:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6cd3b8a42b4d2704157c4ead0b9f6fb950906bcf",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "cargo run --locked -- audit https://example.com /pricing --seo --aeo --geo --json",
+        "network_evidence": "cargo run --locked -- audit https://example.com /pricing --seo --aeo --geo --json",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "웹사이트가 AI 에이전트에게 얼마나 잘 읽히고 찾아지는지 점검하고, 검색과 답변 노출, 상거래 탐색, 에이전트 인증 등 항목별로 빠진 부분과 잘못된 부분을 정리해 줍니다. 공개 페이지와 탐색 결과를 바탕으로 무엇을 고쳐야 하는지 보고서 형태로 알려 주며, 실제 에이전트 작업 완료 여부는 사용자가 허락한 경우에만 확인합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "marketer"
+          ],
+          "use_cases": [
+            "웹사이트 에이전트 준비도 점검",
+            "llms.txt 및 MCP 설정 검토",
+            "검색과 답변 노출 점검",
+            "에이전트 인증 설정 확인"
+          ]
+        },
+        "use_when": "공개 웹사이트가 AI 에이전트에게 잘 보이는지 점검하고 빠진 항목을 고치고 싶을 때"
+      }
+    },
     "ertugrul-dmr/clean-code-skills:skills/python/clean-general/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -13944,7 +13974,7 @@
     "heshamfs/materials-simulation-skills:skills/core-numerical/differentiation-schemes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "53fc9216b926eff76ba8dc1dbb4a4379d45b03ca",
+      "skill_md_hash": "0db9263251977cfda30fb1be7a9db8dde764162f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -13954,7 +13984,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDE와 ODE를 이산화할 때 공간 미분을 어떤 방식으로 근사할지 고르고, 원하는 정확도와 차수에 맞는 유한차분 스텐실 계수를 얻습니다. 매끄러운 장과 불연속 장에 따라 중심차분, 풍상, 컴팩트 등 방식을 비교하고, 격자 간격에 따른 절단 오차 크기도 함께 확인할 수 있습니다. 경계에 쓸 스텐실과 격자 수렴 검증 절차도 안내합니다.",
+        "summary_ko": "PDE와 ODE를 수치적으로 풀 때 공간 미분을 근사하는 방법을 정하는 스킬입니다. 원하는 미분 차수와 정확도에 맞는 유한차분 스텐실 계수를 생성하고, 문제가 매끄러운지와 경계 조건에 따라 중심 차분, 풍상, 콤팩트, 스펙트럴 방식 중 하나를 고르도록 안내합니다. 경계 근처 스텐실과 절단 오차 규모도 함께 계산할 수 있습니다. 스크립트가 계산하는 값은 정확도의 이론적 규모이므로, 격자를 바꿔 가며 실제 수렴 차수를 확인하는 과정이 별도로 필요합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -13968,37 +13998,37 @@
             "PDE 이산화"
           ]
         },
-        "use_when": "확산 방정식의 2차 미분을 4차 정확도로 이산화해야 하거나, 이류가 지배적인 문제에서 해가 지나치게 퍼질 때 적합한 차분 방식을 골라야 할 때"
+        "use_when": "PDE 이송항이나 확산항을 이산화하면서 2차 또는 4차 정확도 스텐실의 계수를 얻어야 할 때"
       }
     },
     "heshamfs/materials-simulation-skills:skills/core-numerical/linear-solvers/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c76019b869d52b502a504cb563602ea1c414194",
+      "skill_md_hash": "b3d4a455072fba4fcae72349c5d05183717e6966",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "other",
         "code_evidence": "python3 scripts/convergence_diagnostics.py --residuals 1,0.1,0.01,0.005,0.003,0.002,0.002,0.002 --json",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Ax=b 형태의 선형 시스템을 풀 때 행렬의 대칭성, 정부호성, 희소성을 바탕으로 LU·Cholesky 같은 직접법과 CG·GMRES 같은 반복법 중 무엇을 쓸지 골라 줍니다. 전처리기 선택과 행·열 스케일링 방법을 제안하고, 잔차 이력을 분석해 수렴이 멈췄는지와 그 원인을 진단합니다. FEM·FVM 시뮬레이션에서 풀이가 느리거나 정체될 때 해결 방향을 잡는 데 도움을 줍니다.",
+        "subcategory": "misc",
+        "summary_ko": "행렬 A와 우변 b로 이루어진 선형 방정식 Ax=b를 풀 때, 직접법과 반복법 중 무엇을 쓸지 고르고 적합한 전처리기와 스케일링을 제안합니다. 잔차 이력을 넣으면 수렴이 정체되는지 진단하고 조치 방향을 알려 줍니다. 수치 시뮬레이션의 유한요소·유한체적 조립 결과를 푸는 상황에 맞춰 짜여 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "researcher",
+            "developer"
           ],
           "use_cases": [
-            "선형 시스템 풀이",
-            "수렴 진단",
+            "선형 솔버 선택",
             "전처리기 선택",
+            "수렴 정체 진단",
             "행렬 스케일링"
           ]
         },
-        "use_when": "FEM·FVM 조립 후 얻은 희소 행렬의 Krylov 반복이 느리거나 GMRES 잔차가 특정 값에서 멈춰 있을 때"
+        "use_when": "FEM이나 FVM으로 조립한 대형 희소 행렬의 풀이기를 골라야 하거나 GMRES가 잔차 감소 없이 멈출 때"
       }
     },
     "heshengtao/super-agent-party:skills/officeCLI/SKILL.md": {
@@ -14442,35 +14472,6 @@
           ]
         },
         "use_when": "새 저장소에 공유 지식 문서 구조를 처음 만들거나, 중단된 SSOT 설정을 이어 가거나, 합의된 v2·v3 형식을 옮겨야 할 때"
-      }
-    },
-    "huaweicloud/huaweicloud-devkit:.codeartsdoer/skills/huawei-sandbox/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7b09bd3dbd7133a906479ed6cc69d243eb0cbc66",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Huawei Cloud sandbox requires signing the latest developer service agreement. May I sign it for you?",
-        "category": "devops",
-        "code_evidence": "devbridge delete-all 2>/dev/null || true",
-        "network_evidence": "curl -fsSL https://mirrors.huaweicloud.com/nodejs/v24.19.0/node-v24.19.0-linux-x64.tar.gz -o node.tar.gz",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "화웨이 클라우드 샌드박스(DevStation)에 임시 실행 환경을 준비해 웹 애플리케이션을 빌드하고 실행합니다. 프로젝트 코드를 샌드박스 작업 공간으로 옮기고 필요한 도구와 웹 서버 설정을 맞춘 뒤, 외부에서 열어 볼 수 있는 접속 주소를 결과로 돌려줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "웹 앱 배포",
-            "미리보기 링크 생성",
-            "임시 실행 환경",
-            "정적 사이트 호스팅"
-          ]
-        },
-        "use_when": "웹 앱을 임시 환경에 배포해 미리보기 링크를 받아야 할 때"
       }
     },
     "huggingface/s2-cli:SKILL.md": {
@@ -17636,6 +17637,35 @@
         "use_when": "MAMA OS를 처음 설치하고 봇이 첫 메시지에 응답하는 상태까지 설정해야 할 때"
       }
     },
+    "junhan2/oh-my-fable:skills/fable-moonshot/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "28fd8757feab5006d52256d68aaa53ee3c1561a1",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "`on`: run `bash \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\" --moonshot on`. It writes one key to the plugin's global",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "기존 답을 모두 버리고 전제부터 뒤집어, 지도 바깥에서 출발하는 방향을 골라 끝까지 파고드는 모드입니다. 결과물을 처음부터 끝까지 사용자 입장에서 직접 따라 해 보며 틀리거나 막히는 곳을 고쳐 완성도를 높이고, 마무리할 때는 측정한 수치와 사용자가 확인할 일을 한 화면으로 정리해 보고합니다. 세션 전체에 적용하도록 켜고 끌 수도 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "제품 개선 방향 설정",
+            "기획 아이디어 발굴",
+            "세션 모드 전환"
+          ]
+        },
+        "use_when": "기존 방식을 뒤집는 큰 도약이 필요한 제품 기획이나 성능 개선을 맡길 때"
+      }
+    },
     "jup-ag/agent-skills:.plugins/integrate-jupiter/claude/skills/jupiter-swap-migration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18893,30 +18923,32 @@
     "kochetkov-ma/claude-brewcode:openclaw/brewpage-publish/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c74788fed173b4fee8ccf0a39a1b6dbff4df5d99",
+      "skill_md_hash": "e022b20f34bcb32606b30d5cc3ad176ea4a29b8d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "{baseDir}/scripts/brewpage-run.sh",
-        "network_evidence": "It sends HTTPS requests only to `https://brewpage.app/api/`, keeps working copies in a private `$TMPDIR/brewpage.*` run directory",
+        "code_evidence": "bash {baseDir}/scripts/brewpage-run.sh",
+        "network_evidence": "The runner uses `OpenClaw/1.1.5 (+https://brewpage.app)` for direct REST requests.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "BrewPage에 HTML, 마크다운, JSON, 파일, 빌드된 사이트를 올려 공유 링크를 만들고, 이미 올린 페이지의 내용이나 제목을 고쳐 줍니다. 초안만 필요하면 로컬 파일로 준비하고 게시하지 않습니다. 익명으로 만든 게시물은 소유자 관리 키를 보관해 나중에 수정이나 삭제를 할 수 있게 하며, 중단된 게시는 기록과 대조해 확인합니다. 참석 여부 응답이나 설문처럼 방문자 답변을 저장하는 양식도 만들 수 있습니다.",
+        "subcategory": "pdf",
+        "summary_ko": "BrewPage에 HTML, 마크다운, JSON, 파일, 빌드된 사이트, 설문 양식을 새 페이지로 올리거나 이미 올린 페이지의 제목·내용을 바꿉니다. 익명으로 만든 페이지는 소유자 키를 작업 폴더의 brewpage-history.md에 보관해 나중에 수정하거나 삭제할 수 있게 하고, 중단된 생성도 복구합니다. 초안만 필요하면 로컬 파일만 만들고 끝납니다. 발행 전에 소유자 키를 어디에 저장할지 먼저 묻습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
-            "웹 페이지 공유",
+            "웹 페이지 발행",
+            "링크 공유",
             "사이트 배포",
-            "설문 및 응답 수집",
-            "게시물 수정"
+            "설문 양식 공개",
+            "발행 페이지 수정"
           ]
         },
-        "use_when": "만든 HTML이나 보고서를 링크 하나로 팀에 공유하고, 나중에 같은 주소에서 내용을 고쳐야 할 때"
+        "use_when": "만든 보고서나 사이트를 BrewPage 링크로 공유하고, 나중에 같은 페이지를 수정하거나 지울 수 있도록 관리 키를 보관해야 할 때"
       }
     },
     "komunite/tezgah:skills/saas-analytics/SKILL.md": {
@@ -21734,7 +21766,7 @@
     "markdown-viewer/skills:documd-visuals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "89bb470abc259df7f57750564402c5fb415cd9a6",
+      "skill_md_hash": "4e08fbc65d755806c08727cb6426fc069e1438a0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -21744,22 +21776,22 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "문서 안에 바로 그려 넣는 차트, 다이어그램, 카드, 페이지 레이아웃을 목적별로 골라 만들어 줍니다. 지표 추이, 장애와 운영 현황, 프로세스 흐름, 시스템 구성도 같은 상황에 맞는 시각 자료를 제시하고, 그림은 Markdown 블록으로 작성해 뷰어에서 바로 보이도록 합니다. 색상은 하나의 테마에서 골라 쓰도록 안내합니다.",
+        "summary_ko": "Markdown 안에 차트, 다이어그램, 카드, 화면 데모를 텍스트로 적으면 뷰어에서 바로 그려지는 도식 작성 가이드입니다. 목표별로 어떤 표현 방식이 맞는지 안내하고, 엔진 선택과 예시 파일 위치를 알려 줍니다. 별도 설치나 사전 렌더링 없이 문서 안에서 그림을 만들고 고칠 수 있습니다. 다른 형식으로 내보내는 과정은 선택 사항으로 설명되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
             "designer",
-            "product"
+            "writer"
           ],
           "use_cases": [
-            "Markdown 다이어그램",
+            "다이어그램 작성",
             "차트 작성",
-            "문서 시각화",
+            "화면 데모 제작",
             "시스템 구성도"
           ]
         },
-        "use_when": "분기 지표를 차트로 보여 주는 보고서나 시스템 구성도가 필요한 문서를 Markdown으로 쓸 때"
+        "use_when": "보고서나 기술 문서에 지연 시간 차트, 시스템 구성도, 화면 와이어프레임 같은 그림을 넣어야 할 때"
       }
     },
     "marketcalls/vectorbt-backtesting-skills:.claude/skills/optimize/SKILL.md": {
@@ -23481,32 +23513,32 @@
     "misakago/langcore-live2d-studio:.agents/skills/nb3-live2d-studio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6e6a56f2f167d847b48aed921e9a88f1f1086338",
+      "skill_md_hash": "cb19248b8c770cfcb99286e544e081b05817d362",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Deploy with Cloudflare Workers Static Assets: configure `config/wrangler.jsonc` and run `pnpm run deploy`.",
-        "category": "development",
+        "account_evidence": "Deploy with `pnpm run deploy` to Cloudflare Workers Static Assets, configured in `config/wrangler.jsonc`.",
+        "category": "design",
         "code_evidence": "Run `uv run scripts/nb3-batch-split/check_rear_hair.py BACK.png FACE.png QA_DIR` on aligned full-canvas layers.",
         "network_evidence": "Bundle MediaPipe Vision WASM + `face_landmarker.task` locally under `public/mediapipe/` (zero runtime CDN dependencies).",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "정면 캐릭터 시트 한 장으로 Live2D 스타일 웹 캐릭터와 데스크톱·모바일용 인터랙티브 스튜디오를 만드는 단계별 작업 흐름을 안내합니다. 파츠 분해, 리깅과 물리 설정, 로컬 얼굴 추적, 시각 QA, 정적 배포까지 여섯 단계로 진행합니다. 이미 완성된 캐릭터를 스튜디오 저장소에 추가하는 경우에는 분해와 QA 중심으로 따라갈 수 있습니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "캐릭터 설정화 한 장으로 웹에서 움직이는 Live2D 캐릭터와 데스크톱·모바일용 스튜디오 화면을 만드는 단계별 작업 흐름입니다. 파츠 분해, 리깅과 물리 설정, 얼굴 추적, 시각 점검, 패키징과 배포까지 안내합니다. 이미 만든 캐릭터를 이 스튜디오 저장소에 추가하는 경우에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
             "Live2D 캐릭터 제작",
-            "웹 아바타 스튜디오",
-            "얼굴 추적 연동",
-            "캐릭터 파츠 분해",
-            "정적 사이트 배포"
+            "웹 아바타 스튜디오 구축",
+            "캐릭터 리깅과 물리 설정",
+            "얼굴 추적 아바타",
+            "Cloudflare 배포"
           ]
         },
-        "use_when": "정면 캐릭터 시트로 웹에서 움직이는 Live2D 아바타를 처음부터 만들거나 기존 캐릭터를 웹 스튜디오에 올려야 할 때"
+        "use_when": "캐릭터 설정화를 웹에서 움직이는 Live2D 아바타로 만들고 배포해야 할 때"
       }
     },
     "misterbrookt/zeroplot:skills/zeroplot/SKILL.md": {
@@ -25825,36 +25857,6 @@
         "use_when": "외국어 영상을 내 언어로 듣고 싶은데 원본 음성 대신 더빙 음성으로 바꿔야 할 때"
       }
     },
-    "norman-bury/research-writing-skill:skills/evidence-driven-writing/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "209c2e0a2fcbe96212ade1ee1eb6f4907878d384",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "연구 논문의 서론이나 관련 연구를 쓸 때, 참고문헌을 근거로 주장을 세우도록 돕는 스킬입니다. 문헌 목록을 근거 지도와 문단 설계표로 정리한 뒤에야 본문 작성에 들어가도록 순서를 잡아 주며, 서론은 문제의 중요성, 기존 기술 흐름, 남은 한계, 연구 공백, 기여 순으로 논증이 이어지게 구성합니다. 관련 연구는 시간순 나열 대신 주제별로 묶고, 각 문단이 단순한 출처 요약에 그치지 않도록 점검합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "researcher",
-            "writer"
-          ],
-          "use_cases": [
-            "논문 서론 작성",
-            "관련 연구 정리",
-            "문헌 근거 지도 작성",
-            "학술 논문 논증 구성"
-          ]
-        },
-        "use_when": "여러 논문을 모아 연구 논문의 서론이나 관련 연구 절을 근거 기반 논증으로 써야 할 때"
-      }
-    },
     "northflank/skills:skills/northflank/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25918,7 +25920,7 @@
     "notque/vexjoy-agent:skills/analysis/data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b74991df5e9e0e18a5f08ef29f6a6396c126a315",
+      "skill_md_hash": "abb7524c6d85b8d1586104edcfa4e4e2258ce496",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -25927,23 +25929,22 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "machine-learning",
-        "summary_ko": "과거 경기나 대결 결과로 팀과 선수의 레이팅을 시간 순서대로 계산하고, 승부 확률을 예측한 뒤 실제 결과와 비교해 예측이 기준선보다 나은지 점검하도록 도와줍니다. 레이팅 시스템 선택, 파워 랭킹, 우승 확률 같은 결과를 얻을 수 있으며, 예측 점수와 보정 구간, 시뮬레이션 결과를 함께 보고합니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "데이터셋을 읽고 먼저 결정할 질문과 측정 지표 정의를 세운 뒤, 단계별 파일로 정리해 신뢰구간과 함께 결론을 내려 주는 데이터 분석 스킬입니다. 레이팅이나 승률 예측을 다룰 때는 과거 데이터로 검증하는 백테스트와 예측 점수 계산을 돕고, 기준선 모델과 비교한 결과를 보고합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "data",
-            "researcher"
+            "product"
           ],
           "use_cases": [
-            "레이팅 계산",
-            "승부 확률 예측",
-            "백테스트",
-            "확률 보정 점검",
-            "시즌 시뮬레이션"
+            "데이터 분석",
+            "A/B 테스트 결과 해석",
+            "승률 예측 검증",
+            "예측 점수 계산"
           ]
         },
-        "use_when": "지난 시즌 경기 결과로 팀 파워 랭킹과 다음 경기 승률을 만들고 실제로 맞았는지 검증해야 할 때"
+        "use_when": "CSV로 받은 월별 매출 데이터를 보고 가격 변경 여부를 판단해야 할 때"
       }
     },
     "novoads/agent-skills:skills/chatgpt-image-ad/SKILL.md": {
@@ -26943,32 +26944,32 @@
     "openartifactsai/open-artifacts:artifact-types/docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d926e54e18ea88ddae3ff3394ea40d96bb3149f1",
+      "skill_md_hash": "935c1ffa16a7f794c4a202ef26b51469cfad6cb8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "writing",
         "code_evidence": "open-artifacts create <root> <birth>",
-        "network_evidence": "open-artifacts upload <root> <file>…",
+        "network_evidence": "open-artifacts open <root> --type docs --json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "office",
-        "summary_ko": "문서의 제목, 탭, 드롭다운 목록을 로컬 폴더에 만들고 고쳐 줍니다. 제목, 표, 목록, 차트, 다이어그램으로 된 문서를 블록 단위로 편집하고, 제안 형태로 바꾸거나 Markdown, Word, PDF, HTML로 내보낼 수 있습니다. 로컬 페이지에서 여러 사람이 함께 입력하고 댓글을 달며 탭별 버전을 되돌아볼 수 있습니다. 기존 Word나 PDF 파일은 문서로 가져올 수 있습니다.",
+        "subcategory": "drafting",
+        "summary_ko": "문서 제목, 탭, 드롭다운 목록을 담은 공유 문서를 로컬 폴더에 만들고 고칩니다. 제목·표·차트·다이어그램을 블록 단위로 편집하고, 수정안을 제안으로 올려 받아들이거나 거절하게 할 수 있습니다. 완성된 문서는 Markdown, 텍스트, Word, PDF, HTML로 내보내며, 기존 Word나 PDF 파일을 문서로 가져올 수 있습니다. 같은 문서를 여러 사람이 로컬 네트워크에서 함께 보고 댓글을 달 수 있습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "general",
-            "writer"
+            "writer",
+            "product",
+            "general"
           ],
           "use_cases": [
             "문서 작성",
-            "협업 편집",
-            "문서 내보내기",
-            "Word 파일 가져오기",
-            "버전 관리"
+            "보고서 공동 편집",
+            "기획서 검토",
+            "Word·PDF 가져오기와 내보내기"
           ]
         },
-        "use_when": "보고서, 기획안, 회의록처럼 여럿이 함께 보고 댓글을 달며 계속 고쳐 나갈 문서가 필요할 때"
+        "use_when": "팀과 함께 보고 댓글을 받으며 고쳐 갈 기획서, 보고서, 회의록을 만들어야 할 때"
       }
     },
     "openbotx/openbotx:openbotx/skills/http-client/SKILL.md": {
@@ -27093,17 +27094,17 @@
     "openclaw/agent-skills:skills/autoreview/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5a22795468eba42ebd002443bf30d176fd206e35",
+      "skill_md_hash": "a365c7c85d21fef3e1b47014a34c92bf32eac12e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "\"$AUTOREVIEW\" --mode local",
-        "network_evidence": "Request `@clawsweeper review` only when the maintainer asks for it or the owning workflow",
+        "network_evidence": "Install from the canonical checkout: `node scripts/install-skills.cjs autoreview`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "로컬 변경, 커밋된 브랜치, 단일 커밋을 대상으로 독립적인 코드 리뷰를 실행하고, 리뷰어가 낸 지적 사항을 코드와 작업 요구에 맞춰 검증하도록 돕습니다. 기본적으로 P0 수준의 운영·안전 차단 문제만 보고하며, 더 넓은 우선순위 범위도 지정할 수 있습니다. 리뷰는 Codex CLI를 우선 사용하고, 사용할 수 없으면 Copilot 하위 에이전트 리뷰 경로를 쓸 수 있습니다.",
+        "summary_ko": "로컬 변경, 특정 브랜치, 단일 커밋을 대상으로 독립적인 코드 리뷰를 실행하고 결과 상태와 지적 사항을 정리합니다. 리뷰어는 Codex CLI를 우선 쓰며, 기본적으로 P0 수준의 운영·안전 문제만 보고합니다. 지적 사항은 코드와 작업 요구에 맞춰 검증한 뒤 수정하거나 근거를 붙여 보류합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27111,12 +27112,11 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "변경 검증",
-            "로컬 변경 점검",
-            "PR 사전 검토"
+            "PR 검토",
+            "로컬 변경 점검"
           ]
         },
-        "use_when": "AI 에이전트가 작성한 변경을 머지 전에 사용자가 명시적으로 독립 코드 리뷰를 요청할 때"
+        "use_when": "배포 전에 로컬 변경이나 PR 브랜치에 대해 요청된 독립 코드 리뷰를 돌리고 결과를 확인해야 할 때"
       }
     },
     "openclaw/clawhub:.agents/skills/clawhub-ban-appeals/SKILL.md": {
@@ -28139,6 +28139,35 @@
           ]
         },
         "use_when": "운영 DB에서 테이블을 삭제하거나 대량 DELETE를 실행하기 전에 안전 절차를 따라야 할 때"
+      }
+    },
+    "pedrambuilds/linkedin-agent-skill:skills/li-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9d2c9289a63d778a7bae6928fcfc75b2bf21a4ca",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "사용자가 올린 링크드인 게시물의 반응 수와 노출 수를 바탕으로 어떤 글이 실제로 잘 됐는지, 어떤 글이 묻혔는지 분석합니다. 참여율과 댓글 비율을 계산해 상위와 하위 게시물을 나란히 비교하고, 훅 유형, 형식, 길이, 주제 같은 요소에서 나타나는 패턴을 근거와 확신도와 함께 정리합니다. 결과로 늘릴 것과 줄일 것을 알려 주며, 그 내용을 다음 주 게시물 계획에 이어 쓸 수 있게 합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "링크드인 게시물 분석",
+            "SNS 성과 점검",
+            "콘텐츠 전략 수립"
+          ]
+        },
+        "use_when": "지난 링크드인 게시물의 성과 수치를 가지고 어떤 글을 더 쓰고 어떤 글을 그만 써야 할지 정해야 할 때"
       }
     },
     "pedrojaques99/visant-skills-public:visant-copy/SKILL.md": {
@@ -38487,31 +38516,31 @@
     "voyager-so/vork:skills/vork/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2f6ff03d7daea1f6e29f6c9a0b97b4bf29e93582",
+      "skill_md_hash": "1fc9d87661494ec054ddc83a789f7d75f13b5272",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "If `vork` is not installed, install it first: `curl -fsSL https://vork.world/install | sh`",
+        "code_evidence": "Start with `vork help`; use `vork init` for a new scene. Look up commands,",
         "network_evidence": "If `vork` is not installed, install it first: `curl -fsSL https://vork.world/install | sh`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "vork 도구로 2D 모션 그래픽, 3D 정지 이미지, 애니메이션과 영상을 만드는 과정을 안내합니다. 장면 파일을 작성해 카메라, 조명, 재질을 설정하고, 샷을 하나씩 확인한 뒤 전체 결과물을 렌더링하도록 도웁니다. 자막 타이밍, 사운드 추가, 유리·안개·발광 같은 빛과 재질 효과, 충돌체·연기·지형 시뮬레이션도 필요한 참고 문서를 찾아 적용하는 방법을 다룹니다.",
+        "summary_ko": "vork 도구로 2D 모션그래픽, 3D 정지 이미지, 애니메이션, 영상을 만드는 스킬입니다. 장면을 설계하고 조명과 재질, 움직임을 프레임 단위로 확인한 뒤 전체 영상을 렌더링하는 순서를 안내합니다. 자막, 사운드, 물리 시뮬레이션, 지형 같은 세부 기능은 필요할 때 해당 도움말을 찾아 적용합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
             "developer"
           ],
           "use_cases": [
-            "모션 그래픽 제작",
-            "3D 정지 이미지 렌더링",
-            "제품 촬영 연출",
-            "애니메이션 영상 제작"
+            "3D 렌더링",
+            "모션그래픽",
+            "애니메이션 영상",
+            "제품 사진"
           ]
         },
-        "use_when": "제품 사진이나 모션 그래픽 영상을 장면 파일로 설계해 렌더링해야 할 때"
+        "use_when": "3D 제품 사진이나 애니메이션 장면을 렌더링하고 조명과 움직임을 검수해 영상으로 내보내야 할 때"
       }
     },
     "vstorm-co/agenticos:.claude/skills/agent-spec/SKILL.md": {

@@ -8784,17 +8784,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0894dc08b7af85e69cdae4ab553060b5b79f3072",
+      "skill_md_hash": "1a1b63c834be02317169370c4348cabfb973c84e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's `uci` CLI:",
-        "network_evidence": "For third-party MCP servers, use `websearch` and `webfetch` to verify the official repository or registry entry",
+        "code_evidence": "Use `run_command` only after verifying the source and obtaining permission. The `npx skills find` and `npx skills add <owner/repo@skill>` workflow is also supported for skills.sh packages installed in",
+        "network_evidence": "Remote marketplaces are not in config.yaml: they are declared in `${CODDY_HOME}/marketplaces.json` (the operator's) and the project's `.coddy/marketplaces.json`, both",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 주는 스킬입니다. 모델, 제공자, 로깅, 권한 같은 config.yaml 항목을 점검하고 변경안을 먼저 쌓아 보여 준 뒤, 사용자가 저장에 동의하면 그때 반영합니다. MCP 서버와 스킬을 찾아 추가하거나 갱신, 제거하는 안내도 함께 합니다. 잘못 바꾼 설정은 이전 버전으로 되돌릴 수 있습니다.",
+        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 줍니다. 모델, 제공자, 권한, 로그 수준 같은 config.yaml 항목을 조회하고 변경안을 먼저 쌓아 보여 준 뒤, 사용자가 저장에 동의하면 한 번에 반영합니다. MCP 서버와 스킬의 추가, 수정, 제거도 같은 흐름으로 안내하며, 잘못된 설정은 저장 전에 거절됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8803,12 +8803,12 @@
           ],
           "use_cases": [
             "Coddy 설정 변경",
-            "MCP 서버 설치",
-            "스킬 추가",
-            "설정 되돌리기"
+            "MCP 서버 관리",
+            "스킬 설치",
+            "설정 롤백"
           ]
         },
-        "use_when": "Coddy의 모델을 바꾸거나 MCP 서버, 스킬을 추가하고 싶은데 설정 파일을 직접 고치기 어려울 때"
+        "use_when": "Coddy의 모델이나 제공자를 바꾸거나 MCP 서버, 스킬을 새로 설치하고 싶을 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -17897,6 +17897,34 @@
           ]
         },
         "use_when": "시장 변화나 경쟁 구도를 근거와 함께 분석해 제품이나 사업 방향을 결정해야 할 때"
+      }
+    },
+    "hxdflying/evopaw:evopaw/skills/daily-summary/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "912b0bd82300a8b9906d73b52253914263cb766c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "notes-calendar",
+        "summary_ko": "하루 작업을 마무리할 때 사용자가 말해 준 오늘 완료한 주요 업무 3가지, 내일 우선 처리할 계획 3가지, 진행을 막는 문제(Blocker) 유무를 모아 일반 텍스트 형식의 간단한 일일 요약 보고서를 만들어 줍니다. 빠진 항목은 사용자에게 물어본 뒤 정리합니다. 표 없이 번호 목록으로 출력됩니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "일일 보고",
+            "업무 정리",
+            "업무 계획"
+          ]
+        },
+        "use_when": "오늘 한 일과 내일 계획을 상사나 팀에 짧게 공유하려고 퇴근 전에 일일 보고를 정리해야 할 때"
       }
     },
     "hylarucoder/hai-stack:skills/entity-model-auditor/SKILL.md": {
@@ -31241,7 +31269,7 @@
     "pqthangv/autointernshipclaude:internship-application/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7eafbf1ec7bb9f6d35c54b895fe5997078d4afe0",
+      "skill_md_hash": "05e47dcb269ec64b79be41ac33d666bb9a98de86",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -31251,20 +31279,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "SimplifyJobs, speedyapply, vanshb03 목록에서 인턴십 공고를 찾아 대기열에 쌓고, 공고마다 한 페이지짜리 맞춤 이력서를 만들어 지원서 양식을 채워 줍니다. 입력한 내용은 기록으로 남기고 지원 현황을 트래커에 정리합니다. 사용자가 제출을 요청하지 않으면 최종 제출 전에 멈춥니다.",
+        "summary_ko": "SimplifyJobs, speedyapply, vanshb03 목록에서 인턴 공고를 찾아 대기열에 담고, 공고마다 한 페이지짜리 맞춤 이력서와 지원서 초안, 입력 기록, 추적표 행을 만들어 줍니다. 기본값은 양식을 채운 뒤 제출 직전에 멈추는 방식이며, 사용자가 제출을 요청할 때만 제출합니다. 링크드인은 다루지 않고 같은 직무를 회사 채용 사이트에서 찾아 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
-            "인턴십 지원",
+            "인턴 공고 검색",
             "이력서 맞춤화",
-            "지원서 작성",
-            "지원 현황 관리"
+            "지원서 양식 작성",
+            "지원 현황 추적"
           ]
         },
-        "use_when": "여러 인턴십 공고에 맞춰 이력서를 고치고 지원서를 준비해야 할 때"
+        "use_when": "여러 회사의 여름 인턴 공고를 한꺼번에 찾아 이력서를 맞추고 지원서를 준비해야 할 때"
       }
     },
     "prassanna-ravishankar/repowire:relay-native/src/mcp/skills/talk-to-agents/SKILL.md": {
@@ -43249,17 +43278,17 @@
     "zhoy0409-debug/polish-sci-figures:adapters/portable-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2dd2578b755b5c66f16a9845a91f5b9eaf08baa2",
+      "skill_md_hash": "e7347587e1848da05b1cc714325312923f070b26",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
+        "category": "data",
         "code_evidence": "python suite/sci_figures.py doctor --font \"DejaVu Sans\" --json",
-        "network_evidence": "python -m pip install -r suite/requirements.txt",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "데이터 표나 보정된 이미지, 편집 가능한 SVG를 받아 과학 그림을 만들고 다듬고 여러 패널로 조합해 출판용 결과물을 얻도록 돕습니다. 표 데이터로 후보 그래프를 미리 보고 고른 뒤 SVG, PNG, PDF와 편집용 HTML을 만들며, 이미지 중복 점검 기능도 포함합니다. 실행에는 Python 환경과 파일 접근 권한이 필요합니다.",
+        "subcategory": "visualization",
+        "summary_ko": "표 형태의 실험 데이터를 넣으면 적합한 그래프 후보 2~3개를 실제 데이터 미리보기와 함께 제안하고, 선택한 그림을 논문용 SVG·PDF·PNG로 정리합니다. 현미경이나 웨스턴 블롯 이미지 보정, 여러 패널 조합, 그림 편집 페이지 생성도 지원하며, 이미지 재사용 여부를 점검하는 기능도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43267,13 +43296,13 @@
             "data"
           ],
           "use_cases": [
-            "과학 그래프 작성",
-            "논문 그림 편집",
-            "이미지 중복 점검",
-            "다중 패널 구성"
+            "과학 그래프 제작",
+            "논문 그림 작성",
+            "현미경 이미지 보정",
+            "이미지 중복 점검"
           ]
         },
-        "use_when": "실험 데이터 표를 논문용 그래프와 여러 패널 그림으로 바꾸고 싶을 때"
+        "use_when": "실험 데이터 표를 논문에 실을 수 있는 그래프와 여러 패널 그림으로 바꿔야 할 때"
       }
     },
     "zhtyyx/codex-seo:skills/seo-cluster/SKILL.md": {

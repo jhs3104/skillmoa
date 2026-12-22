@@ -1167,17 +1167,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9166957d045b8b164d6d5866957ef53a66dbd1e9",
+      "skill_md_hash": "392e8d85ab40894834b3f6ba7de3d8ed6d944c79",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Method A: Native Installer (Recommended)",
-        "category": "ai-agents",
+        "account_evidence": "Configure `~/.claude/settings.json` with their API provider:",
+        "category": "development",
         "code_evidence": "bash scripts/install-claude-code.sh",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 설정하는 절차를 안내합니다. 네이티브 설치기를 먼저 시도하고 실패하면 npm, nvm 순으로 대체 방법을 따라가며, 필요한 시스템 패키지도 함께 확인합니다. 설치 후에는 DashScope(Qwen) 같은 서드파티 API 엔드포인트를 설정 파일이나 환경 변수로 지정하는 방법을 제공하고, 테스트 실행과 문제 해결 표, 제거 방법까지 정리되어 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 설정하는 절차를 안내합니다. 네이티브 설치를 먼저 시도하고 실패하면 npm, nvm 순으로 대체 방법을 제시합니다. 설치 후 DashScope(Qwen) 같은 제3자 API 제공자를 settings.json이나 셸 환경 변수로 지정하는 방법과 자주 생기는 설치 오류의 해결책도 정리되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1185,11 +1185,11 @@
           ],
           "use_cases": [
             "Claude Code 설치",
-            "리눅스 환경 설정",
-            "서드파티 API 연결"
+            "리눅스 개발 환경 설정",
+            "API 제공자 연동"
           ]
         },
-        "use_when": "리눅스 서버에서 Claude Code를 처음 설치하고 Qwen 같은 다른 모델 API로 연결해야 할 때"
+        "use_when": "리눅스 서버나 개발 PC에 Claude Code를 설치하고 Qwen 같은 외부 API로 연결해야 할 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -4091,29 +4091,30 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "142ea6bb0b09ebb6cf4b6d6a7ae9b442825acf31",
+      "skill_md_hash": "c5a0f288081776cc37b5f8f9c7bc935f3cb0185d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Claude Code (the `claude` CLI) is the default. With only `ANTHROPIC_API_KEY` set and no CLI login, the same `--provider claude` runs on the bundled Anthropic Agent SDK.",
+        "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "loki start --detach \"<task>\"          # or an issue ref or PRD path",
-        "network_evidence": "When the loki-mode MCP server is connected, `loki_v10_run(ref, repo_path)` starts the same engine in the background",
-        "requires_external_account": true,
+        "network_evidence": "loki start --detach owner/repo#123` or the issue URL (`https://github.com/o/r/issues/42`)",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Loki Mode 엔진에 작업을 넘겨 자율적으로 소프트웨어를 만들거나 고치고 검증하게 합니다. 실행이 끝나면 결과, 생성된 풀 리퀘스트 링크, 서명된 영수증 경로와 비용을 평이한 말로 정리해 알려 줍니다. 작업 중 엔진이 질문을 하면 그 질문을 보여 주고 답을 전달하는 방식으로 진행합니다.",
+        "summary_ko": "Loki Mode 엔진에 작업을 넘기면 요구사항에서 검증 조건을 먼저 만들고, 구현과 검증을 거쳐 서명된 영수증을 남기는 자율 개발 실행을 진행합니다. 실행 결과, 생성된 PR 링크, 영수증 검증 결과를 평이한 문장으로 정리해 알려 줍니다. 엔진이 막히면 확인 질문을 보여 주고 답변을 받아 같은 실행을 이어 갑니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 코딩",
-            "소프트웨어 검증",
-            "풀 리퀘스트 생성"
+            "자율 소프트웨어 개발",
+            "이슈 기반 코드 수정",
+            "실행 결과 검증",
+            "PR 생성"
           ]
         },
-        "use_when": "요청한 기능이나 수정을 사람이 지켜보지 않아도 끝까지 진행하고 검증 기록까지 받고 싶을 때"
+        "use_when": "작업 설명이나 GitHub 이슈를 주고 소프트웨어 수정이나 구현을 자율로 맡기고, 결과를 검증된 증거와 함께 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -8922,31 +8923,31 @@
     "colingpt9/clips-studio:skills/clips-kitty/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "65628c23f12a133d128416590813a1b7daef60fb",
+      "skill_md_hash": "04c1aafd322caf9970dc436c64baac4070949813",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Posting goes through accounts the user connects themselves in Settings: WoopSocial for",
-        "category": "documents",
+        "category": "productivity",
         "code_evidence": "claude mcp add clips-kitty -- python main.py mcp     # from a source checkout",
         "network_evidence": "The tools come from Clips Kitty's MCP server, which talks to the engine on",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "긴 영상이나 스트림에서 올릴 만한 구간을 골라 세로 9:16 숏폼 클립으로 잘라 줍니다. 화자가 화면에 남도록 자르고 자막을 입히며 제목도 씁니다. 유튜브, 트위치, 킥 링크나 로컬 영상 파일을 대상으로 하며, 만들어 둔 클립을 조회하거나 지정한 폴더로 내보낼 수도 있습니다.",
+        "subcategory": "automation",
+        "summary_ko": "Clips Kitty라는 도구로 긴 영상이나 스트림에서 올릴 만한 순간을 골라 9:16 세로 클립으로 잘라 줍니다. 화면에서 말하는 사람이 계속 보이도록 자르고, 자막을 입히고, 제목을 붙이는 과정을 거칩니다. 클립마다 점수가 매겨지며, 사용자가 원하는 폴더로 내보낼 수 있습니다. 게시는 사용자가 직접 연결한 계정으로 하며, 계획을 먼저 보여 준 뒤 승인을 받아 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "writer"
+            "general"
           ],
           "use_cases": [
             "숏폼 클립 제작",
-            "영상 자르기",
+            "세로 영상 편집",
             "자막 입히기",
-            "쇼츠 제목 작성"
+            "SNS 예약 게시"
           ]
         },
-        "use_when": "두 시간짜리 방송이나 긴 영상에서 쇼츠, 릴스, 틱톡에 올릴 짧은 클립을 뽑아야 할 때"
+        "use_when": "유튜브나 트위치 영상 링크를 쇼츠, 릴스, 틱톡용 세로 클립으로 만들어야 할 때"
       }
     },
     "comfy-org/comfy-skills:claude-code-sdk/skills/comfy-sdk/SKILL.md": {
@@ -11993,7 +11994,7 @@
     "emotixco/claude-skills-founder:plugin/skills/metrics-dashboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0fc1014afc063b2f5267e81dc269b6ff287e2a2f",
+      "skill_md_hash": "6a17c457f7b0037d7a10747f3914cf373023f5af",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -12003,19 +12004,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "project-management",
-        "summary_ko": "스타트업의 현재 단계에 맞는 핵심 지표 5개를 골라 정의, 30·60·90일 목표, 목표에 못 미칠 때 취할 행동을 정리해 줍니다. 헛보기 좋은 지표 몇 가지를 피하라는 안내와 최소한의 무료에 가까운 추적 도구 설정, 매주 월요일에 쓸 검토 양식도 함께 만듭니다. 투자자가 물을 지표와 그 준비 방법까지 다뤄, 무엇을 측정하고 어떻게 보고할지 정하는 데 도움이 됩니다.",
+        "summary_ko": "스타트업의 현재 단계에 맞춰 매주 봐야 할 핵심 지표 5개를 정의, 30·60·90일 목표, 목표에 못 미칠 때 취할 행동과 함께 정리해 줍니다. 또 최소한의 추적 설정, 헛된 지표 목록, 매주 월요일에 쓰는 점검 양식을 제공하고, 투자 유치를 계획하면 투자자가 묻는 지표와 솔직하게 보고하는 방법도 안내합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
+            "product",
             "general"
           ],
           "use_cases": [
             "핵심 지표 설정",
-            "주간 지표 검토",
-            "투자자 보고 준비"
+            "주간 지표 점검",
+            "투자자 보고",
+            "이벤트 추적 설계"
           ]
         },
-        "use_when": "창업 단계에서 무엇을 측정할지 정하거나 투자자에게 지표를 보고해야 할 때"
+        "use_when": "창업자가 무엇을 측정해야 할지 정하거나 투자자에게 지표를 보고해야 할 때"
       }
     },
     "emptykid/photoshop-llm-skill:SKILL.md": {
@@ -12575,30 +12578,29 @@
     "exa-labs/agent-skills:skills/build-with-exa/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9a217ae05af2998cf92065976f686fd982c52ecd",
+      "skill_md_hash": "52842c51f140e714e93a6dac3945395312237e48",
       "summary": {
         "accesses_network": true,
         "account_evidence": "export EXA_API_KEY=\"your_api_key_here\"",
         "category": "development",
-        "code_evidence": "pip install exa-py",
-        "network_evidence": "npm install exa-js",
+        "code_evidence": "npm install exa-js",
+        "network_evidence": "https://api.exa.ai/search",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Exa API로 웹 검색, 페이지 본문 추출, 근거 있는 답변, 에이전트 리서치, 정기 모니터링을 제품에 넣을 때 어떤 엔드포인트를 쓸지 고르고 요청을 올바른 형태로 작성하도록 돕습니다. 파이썬과 타입스크립트 SDK, 직접 HTTP 호출 예시를 함께 다루며, 검색 요청은 필요한 옵션만 담도록 정리해 줍니다.",
+        "subcategory": "backend",
+        "summary_ko": "Exa API로 웹 검색, 페이지 본문 추출, 근거 기반 답변, 에이전트 리서치, 정기 모니터링 기능을 애플리케이션이나 에이전트에 붙이는 방법을 안내합니다. 어떤 엔드포인트를 골라야 하는지 판단하고, Python과 TypeScript SDK 또는 원시 HTTP 요청 예시를 제공합니다. 검색을 LLM 도구로 연결하는 방법과 불필요한 옵션을 피하는 요청 형태도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "검색 API 연동",
-            "LLM 에이전트 웹 검색 도구",
-            "웹 페이지 본문 추출",
-            "리서치 에이전트 구축"
+            "Exa API 연동",
+            "웹 검색 기능 구현",
+            "LLM 검색 도구 연결"
           ]
         },
-        "use_when": "웹 검색 결과를 LLM 에이전트나 제품 기능에 붙이려는데 Exa API의 어떤 엔드포인트와 요청 형식을 써야 할지 정해야 할 때"
+        "use_when": "웹 검색 결과를 LLM 앱에 넣으려고 Exa 엔드포인트를 고르고 요청 형식을 맞춰야 할 때"
       }
     },
     "exboys/skilllite:.skills/agent-browser/SKILL.md": {
@@ -12753,17 +12755,17 @@
     "fallow-rs/fallow-skills:fallow/skills/fallow-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5300428098165a1a42bffa9ef62342049f38343f",
+      "skill_md_hash": "a25f68cf0a07ee95f50500f0ec709bd9021a3276",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npx fallow@3.59.1 recommend",
-        "network_evidence": "npx fallow@3.59.1 recommend",
+        "code_evidence": "npx fallow@3.59.1 setup recommend",
+        "network_evidence": "npx fallow@3.59.1 setup recommend",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "JavaScript와 TypeScript 저장소에 코드 품질 도구를 설정하거나 최신화합니다. 기존에 쓰는 포매터, 린터, 분석 도구를 확인한 뒤 Fallow를 개발 의존성으로 설치하고, 에이전트 연동과 커밋·푸시 전 검사, CI 게이트를 구성합니다. 기존 도구는 동등성 점검 후에만 제거합니다.",
+        "summary_ko": "JavaScript와 TypeScript 저장소에 코드 품질 도구를 새로 설정하거나 현대화합니다. 기존 포매터와 린터는 유지하고, 미사용 코드, 중복, 아키텍처 경계, 의존성, 변경 코드 분석을 Fallow로 모읍니다. 추천 설정을 먼저 확인한 뒤 적용하고, 에이전트 연동과 CI 품질 게이트까지 차례로 구성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12773,10 +12775,10 @@
             "코드 품질 도구 설정",
             "CI 품질 게이트 구성",
             "미사용 코드 점검",
-            "에이전트 연동"
+            "중복 코드 분석"
           ]
         },
-        "use_when": "새 JavaScript나 TypeScript 프로젝트를 시작하면서 미사용 코드, 중복, 의존성 점검을 처음부터 넣어야 할 때"
+        "use_when": "기존 JavaScript 프로젝트에 미사용 코드 검사와 CI 품질 게이트를 함께 붙여야 할 때"
       }
     },
     "fangyuanopus/literature-report-ppt-builder:academic-slide-minimalist/SKILL.md": {
@@ -13721,7 +13723,7 @@
     "funboy322/avoid-ai-design:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "728d3d0a9ef8fe8f7a4a95c932900544136912e6",
+      "skill_md_hash": "fc1fdaa65d5151f41bd05face2cdddd16579ac7e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -13731,20 +13733,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "AI가 만든 듯한 획일적인 프론트엔드 UI 패턴을 찾아내고, 주제에 맞는 디자인 방향을 정해 화면을 고쳐 줍니다. 코드에서 확인되는 흔적은 스캐너로 찾고, 여러 페이지가 있으면 DESIGN.md로 디자인 기준을 하나로 맞춥니다. 검사만 하고 코드는 건드리지 않는 모드도 있습니다.",
+        "summary_ko": "프론트엔드 UI 코드를 점검해 AI가 만든 듯한 일반적인 디자인 패턴을 찾아내고, 주제에 맞는 하나의 디자인 방향으로 다시 짜 줍니다. 코드로 확인되는 문제는 스캐너가 먼저 찾고, 화면으로 판단할 부분은 렌더링 결과를 보고 구분해 표시합니다. 여러 페이지라면 DESIGN.md에 공통 디자인 기준을 정리해 페이지 전체가 같은 제품처럼 보이도록 맞춥니다. 탐지만 하는 모드도 있어 코드를 바꾸지 않고 문제 목록과 등급만 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "UI 디자인 점검",
-            "프론트엔드 리디자인",
-            "디자인 시스템 통일"
+            "AI 생성 화면 개선",
+            "디자인 시스템 통일",
+            "프론트엔드 리팩터링"
           ]
         },
-        "use_when": "AI가 만든 웹 화면이 어디서 본 듯 밋밋해서 여러 페이지를 하나의 디자인 체계로 정리해야 할 때"
+        "use_when": "AI로 만든 React나 HTML 화면이 밋밋하고 어디서나 본 듯해서 페이지 전체를 손봐야 할 때"
       }
     },
     "fuy25/analyzing-business-strategy-skill:SKILL.md": {
@@ -20118,6 +20121,36 @@
         "use_when": "새 기능을 구현한 뒤 다음 작업으로 넘어가기 전에 계획 대비 누락과 구조 위반이 없는지 확인해야 할 때"
       }
     },
+    "jsonbored/awesome-claude:content/skills/ai-agent-observability-incident-response/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "315596064d0beaf18bc307fa0b3dcca01594e1c6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "Retrieval Sources\n- https://opentelemetry.io/docs/",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트 시스템에 어떤 로그와 지표를 남길지, 어떤 상황에서 알림을 보낼지 정리해 주는 스킬입니다. 프롬프트와 도구 실행 기록, 지연 시간 분위와 오류 유형, 안전 관련 이벤트를 점검 항목으로 나누고, 원인 파악이 빠르도록 요청 ID와 워크플로 ID를 포함한 공통 이벤트 형식을 제안합니다. 결과로는 텔레메트리 계약, SLO 정의, 알림 라우팅 표, 초기 분류 절차를 담은 장애 대응 문서가 나옵니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "에이전트 모니터링",
+            "장애 대응 절차",
+            "알림 기준 설계",
+            "로그 설계"
+          ]
+        },
+        "use_when": "에이전트 서비스를 운영 환경에 올리기 전에 장애 감지 기준과 대응 절차를 세워야 할 때"
+      }
+    },
     "jtydhr88/comfyui-custom-node-skills:plugins/comfyui-custom-nodes/skills/comfyui-node-inputs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -22477,6 +22510,35 @@
         "use_when": "AI가 작성한 보고서나 분석을 고객이나 상사에게 보내기 전에 숫자와 출처를 점검해야 할 때"
       }
     },
+    "lemonface0309/charles-skills:skills/design/charles-find-references/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "45fb5b210449102f3c5f939d268145d5745f5169",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Best with a browser signed in to Cosmos: Aside's command line (aside), or any browser tool that can run a script in a page.",
+        "category": "design",
+        "code_evidence": "`R go --run DIR \"cosmos:...\" \"cosmos:...\" \"cosmos:...\" \"cosmos:...\" \"cosmos:...\"`",
+        "network_evidence": "`R go --run DIR \"cosmos:...\" \"cosmos:...\" \"cosmos:...\" \"cosmos:...\" \"cosmos:...\"`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "사진이나 글로 설명한 분위기에 맞는 실제 사람의 작품을 찾아 12~16점짜리 무드보드로 엮어 줍니다. 분위기의 특징과 이름을 먼저 정리한 뒤 여러 자료를 검색하고, AI로 만든 이미지와 목업을 걸러내며, 각 작품의 출처와 제작자를 함께 표시합니다. 마지막으로 공통 요소와 다음에 찾아볼 검색어를 정리한 문서를 만들어 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "레퍼런스 수집",
+            "무드보드 제작",
+            "디자인 영감 찾기"
+          ]
+        },
+        "use_when": "특정 디자인 분위기의 레퍼런스나 무드보드가 필요하고, '이런 느낌으로 더 찾아줘'라고 요청할 때"
+      }
+    },
     "leonxlnx/cinetic:skills/cinetic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23220,17 +23282,17 @@
     "liyupi/vibefather:skills/vibefather/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ac00722eae5189b25b3fcf4fb0574fdca3d6905d",
+      "skill_md_hash": "efe13a7083209856ca890156687b8a78d1516f4b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "2. `npx vibefather add <slug>` — writes `vibefather/<slug>/prompt.md` and `DESIGN.md`.",
-        "network_evidence": "2. `curl -s \"https://vibefather.ai/api/v1/templates?q=<words>&limit=8\"` (JSON).",
+        "code_evidence": "npx vibefather add <slug>",
+        "network_evidence": "Fetch `https://vibefather.ai/templates/<slug>.md` (or `https://vibefather.ai/zh/templates/<slug>.md` for Simplified Chinese).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "VibeFather 템플릿 중에서 고른 스타일을 따라 랜딩 페이지, 포트폴리오, 쇼핑몰, 문서 사이트 같은 웹사이트를 새로 만들어 줍니다. 템플릿의 색상, 글꼴, 간격, 섹션 구성을 그대로 살리고, 바꿀 값만 한 번에 물어본 뒤 빌드 결과물을 완성합니다. 이미 있는 프로젝트에는 디자인 규칙만 적용할 수도 있습니다.",
+        "summary_ko": "VibeFather 템플릿 목록에서 원하는 스타일의 웹사이트 레시피를 골라, 변수 값만 받아 랜딩 페이지, 포트폴리오, 쇼핑몰 같은 완성된 사이트를 만들어 줍니다. 디자인 시스템만 떼어 기존 프로젝트의 색상, 글꼴, 간격에 적용하는 방법도 있습니다. 템플릿마다 라이브 데모가 있어 완성 모습을 미리 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23238,12 +23300,12 @@
             "designer"
           ],
           "use_cases": [
+            "웹사이트 제작",
             "랜딩 페이지 제작",
-            "포트폴리오 사이트 제작",
-            "기존 사이트 디자인 적용"
+            "디자인 시스템 적용"
           ]
         },
-        "use_when": "특정 스타일의 랜딩 페이지나 포트폴리오를 템플릿 디자인 그대로 새로 만들어야 할 때"
+        "use_when": "랜딩 페이지나 포트폴리오를 특정 스타일로 빠르게 만들어야 할 때"
       }
     },
     "ljagiello/ctf-skills:ctf-osint/SKILL.md": {
@@ -24657,31 +24719,31 @@
     "maptiler/maptiler-skills:skills/maptiler/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "982fd1f97893b27f2aaab8da1d5360f63ae9acd3",
+      "skill_md_hash": "f509a266daefca253b0cb39ab95dea00d2f8f4cc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY';",
+        "account_evidence": "maptilersdk.config.apiKey = 'YOUR_MAPTILER_API_KEY'; // Vite: import.meta.env.VITE_MAPTILER_API_KEY",
         "category": "development",
-        "code_evidence": "import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';",
+        "code_evidence": null,
         "network_evidence": "import * as maptilersdk from 'https://cdn.maptiler.com/maptiler-sdk-js/v5.0.0/maptiler-sdk.min.mjs';",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "MapTiler 지도 서비스를 웹과 모바일 앱에 붙이는 일을 도와주는 스킬입니다. 지도 표시, 마커와 팝업, 경로 안내, 주소 검색, 고도와 날씨 데이터, 좌표 변환을 다루는 코드를 MapTiler SDK 최신 버전 기준으로 작성해 줍니다. 잘못된 API 사용이나 구버전 스타일은 피하도록 안내합니다.",
+        "summary_ko": "MapTiler 플랫폼의 SDK와 API로 웹과 모바일 지도를 만들 때 필요한 구현 방법을 정리해 줍니다. 지도 표시와 스타일 전환, 마커와 팝업, 클러스터링과 히트맵, 경로 안내, 주소 검색, 고도와 날씨 조회, 3D 지형과 건물 표현을 코드 예제와 함께 안내합니다. SDK v5 기준으로 이전 버전의 잘못된 코드를 바로잡아 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "지도 구현",
-            "마커와 팝업",
+            "지도 앱 개발",
+            "마커와 클러스터링",
             "경로 안내",
             "주소 검색",
-            "좌표 변환"
+            "3D 지형 표시"
           ]
         },
-        "use_when": "웹 페이지에 MapTiler 지도를 넣고 마커와 경로 기능을 추가해야 할 때"
+        "use_when": "웹이나 모바일 앱에 MapTiler 지도를 넣고 마커, 경로 안내, 주소 검색을 구현해야 할 때"
       }
     },
     "mar-antaya/my-claude-skills:dependency-auditor/SKILL.md": {
@@ -26559,31 +26621,30 @@
     "minih3/video-skills:skills/estimate-h3-cost/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "63793083ae1496ecd5b8c481448541e23f82e57b",
+      "skill_md_hash": "46951cb222cb5fa002caf73a2b59417420132fbd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "finance",
+        "category": "other",
         "code_evidence": "python3 -ISB scripts/h3_cost.py photo --budget-usd 1 --json",
         "network_evidence": "Read public rates without an account or paid submission.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "finance",
-        "summary_ko": "MiniH3 영상 생성의 공개 요금표를 바탕으로 한 번의 영상 요청, 여러 번 시도할 때의 예산, 원본 분량에 따른 샷 분해, 스토리 각색, 구간별 재작업, 편집과 품질 검사, 보관 비용을 미리 계산합니다. 계산은 읽기 전용이며 계정 생성이나 결제, 파일 업로드 없이 진행됩니다. 결과는 USD 추정액과 계산에 쓴 요금 기준, 포함되지 않은 항목을 함께 정리해 줍니다.",
+        "subcategory": "misc",
+        "summary_ko": "MiniH3 영상 생성 한 번의 요청, 여러 번 시도할 때의 예산, 샷 분해, 각색, 구간 재작업, 편집과 검사, 저장 비용을 공개 요금표 기준으로 추정해 줍니다. 계정이나 결제 없이 계산 결과를 받고, 확정 금액과 제외 항목을 함께 정리합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "product"
+            "general"
           ],
           "use_cases": [
             "영상 생성 비용 추정",
             "예산 계산",
-            "구간별 재작업 비용",
-            "편집 비용 추정"
+            "구간 재작업 비용",
+            "편집 비용 계산"
           ]
         },
-        "use_when": "영상 생성 전에 몇 번 시도할 수 있는지 예산을 나눠 보거나 구간별 재작업 비용을 알고 싶을 때"
+        "use_when": "영상 생성을 시작하기 전에 예산 안에서 몇 번 시도할 수 있는지 알고 싶을 때"
       }
     },
     "minimax-ai/mcode-stack:stacks/ronny/skills/engineering-small-prs/SKILL.md": {
@@ -33823,17 +33884,17 @@
     "rrrrrredy/research-toolkit:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a7319d421105c6d0f16b37095434d234b26db36f",
+      "skill_md_hash": "e1d07711f1096df3aa7391cf5fd4a2f1e0cc1bc7",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "research",
         "code_evidence": "python3 scripts/research_workflow.py start --workspace ../research-work --request -",
-        "network_evidence": "Use for research from a topic, writing or revising from fixed materials, or independent manuscript review in English or Chinese.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "주제에 대한 조사, 확정된 자료를 바탕으로 한 글쓰기와 수정, 독립적인 원고 검토를 영어나 중국어 문서로 진행합니다. 조사 경로를 고르면 근거를 확인하고 초안을 쓴 뒤 비작성자가 검토하며, 검토 결과와 한계를 함께 정리한 보고서를 만듭니다. 제공된 원고에 대해 독립적인 의견만 받고 싶을 때도 원고를 수정하지 않고 의견을 그대로 전달하도록 할 수 있습니다.",
+        "subcategory": "web-research",
+        "summary_ko": "주제를 조사해 근거를 모으거나, 제공된 자료만으로 글을 쓰고 고치거나, 완성된 원고를 독립적으로 검토하는 작업 흐름을 안내합니다. 근거의 출처와 한계를 구분해 기록하고, 결론마다 출처와 반증 가능성을 붙인 보고서를 만듭니다. 중간 진행 상황은 저장되며, 미완성 작업은 누락 사항과 함께 보고됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -33841,13 +33902,13 @@
             "writer"
           ],
           "use_cases": [
-            "자료 조사",
-            "보고서 작성",
-            "원고 검토",
-            "근거 검증"
+            "자료 조사 보고서",
+            "원고 작성과 검토",
+            "출처 검증",
+            "근거 기반 글쓰기"
           ]
         },
-        "use_when": "주제에 대한 자료 조사를 근거와 함께 보고서로 정리해야 할 때"
+        "use_when": "여러 출처를 비교해 특정 주제의 조사 보고서가 필요하거나, 주어진 자료로 원고를 쓰고 검토받아야 할 때"
       }
     },
     "rshankras/claude-code-apple-skills:skills/apple-intelligence/SKILL.md": {
@@ -35309,17 +35370,17 @@
     "shibing624/agentica:agentica/skills/bundled/agentica/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "08b9a54fba9e87b58815c8e58537852daa7b9359",
+      "skill_md_hash": "c3e8e3b70bf6815b86cad9e1da3007ccbd558879",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "agentica --help",
-        "network_evidence": "| `mcp.json` | MCP server definitions auto-loaded on agent construction (supports `defer_schema: true`) |",
+        "network_evidence": "| `mcp.json` | MCP server definitions auto-loaded on agent construction (supports `defer_loading: true`) |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "agentica 제품의 설정, CLI 옵션, 설정 프로필, API 키와 모델, 세션과 재개, 작업 공간, 공통 지침 파일(AGENTS.md), 스킬, 로그, 업그레이드를 어디서 확인하고 바꾸는지 안내합니다. 답변 전에 설치된 버전의 도움말과 설정 파일을 직접 읽어 확인하는 방식으로 진행하며, 사용자가 말한 장기 규칙은 해당 범위의 AGENTS.md에 추가합니다.",
+        "summary_ko": "agentica 자체의 설정과 사용법을 확인하고 바꾸는 방법을 안내하는 스킬입니다. 명령 옵션은 agentica --help로 확인하고, config.yaml 프로필, API 키, 모델, MCP 설정, 세션, 작업 공간 위치를 찾아 줍니다. 「항상 X 해 줘」 같은 고정 규칙은 AGENTS.md에 기록하는 방법도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35327,13 +35388,13 @@
             "general"
           ],
           "use_cases": [
-            "에이전트 설정 관리",
-            "CLI 옵션 확인",
-            "공통 지침 파일 작성",
-            "업그레이드 관리"
+            "agentica 설정 관리",
+            "모델 및 프로필 전환",
+            "AGENTS.md 고정 규칙 작성",
+            "세션 및 로그 확인"
           ]
         },
-        "use_when": "agentica의 명령 옵션이나 설정 위치를 묻거나, '앞으로 항상 X 해줘' 같은 규칙을 저장하거나, 설정과 모델을 바꿀 때"
+        "use_when": "agentica의 모델이나 프로필을 바꾸거나 세션과 설정 파일이 어디 있는지 알고 싶을 때"
       }
     },
     "shibing624/agentica:agentica/skills/bundled/long-running-jobs/SKILL.md": {
@@ -35657,17 +35718,17 @@
     "silverstein/minutes:.opencode/skills/minutes-lint/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "78996dab98bfc4b3cfc86862fe79b0d96f6c5e4f",
+      "skill_md_hash": "29454c65a2eac3b99b686748b256f0ef2925bdd4",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
         "code_evidence": "minutes consistency --stale-after-days 14",
-        "network_evidence": null,
+        "network_evidence": "- `--wiki <path>` — read-only deterministic provenance lint of a Markdown wiki directory against authorized meetings (checks `missing_source`, `ambiguous_source`, `revision_drifted`, `timestamp_out_of",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "회의록에서 결정 사항끼리 서로 충돌하는지, 기한이 지난 할 일이 남아 있는지 한 번에 점검해 보여 줍니다. 충돌하는 결정은 주제별로 최신 결정과 이전 결정을 나란히 보여 주고, 기한 초과 항목은 담당자와 지연 일수를 함께 정리합니다. 확인 결과는 마크다운 보고서로 바뀌며, 기한 기준일이나 담당자별 필터를 지정할 수 있습니다.",
+        "summary_ko": "Minutes 회의록에서 결정 사항끼리 충돌하는 부분과 기한이 지난 할 일을 찾아 정리해 줍니다. 충돌은 주제별로 묶어 최신 결정과 이전 결정을 나란히 보여 주고, 기한 지난 항목은 담당자와 마감일, 마지막 논의 회의를 함께 보여 줍니다. Markdown 위키를 지정하면 회의록 출처 인용의 어긋남도 점검합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35675,12 +35736,12 @@
             "general"
           ],
           "use_cases": [
-            "회의록 점검",
-            "결정 충돌 확인",
-            "기한 초과 액션 아이템 찾기"
+            "회의 결정 충돌 점검",
+            "기한 지난 액션 아이템 확인",
+            "위키 출처 인용 점검"
           ]
         },
-        "use_when": "여러 회의에서 정한 가격이나 일정 결정이 서로 어긋나는지 확인하고, 방치된 액션 아이템을 찾아야 할 때"
+        "use_when": "회의록 전체에서 서로 모순되는 결정이 있는지 확인하고 싶을 때"
       }
     },
     "simbajigege/book2skills:skills/compact-memory-implementation/SKILL.md": {
@@ -39137,7 +39198,7 @@
     "tobihagemann/turbo:claude/skills/backlog/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1f321ba7ced4cb644c792503e5e4f4cbf5259873",
+      "skill_md_hash": "634b3860b1f084861b0421999ca322f489d0eabf",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -39147,19 +39208,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "작업 중 범위 밖에서 발견한 개선점이나 의도적으로 택한 단순한 구현 방식을 해당 저장소의 .turbo/backlog.md에 항목으로 기록합니다. 개선 유형(바로 적용, 원인 조사, 계획 필요)과 분류, 위치, 이유를 함께 남겨 나중에 놓치지 않고 검토할 수 있게 합니다. 여러 저장소에 걸친 항목은 저장소별로 나누어 각각 기록하고 서로 연결합니다.",
+        "summary_ko": "작업 중 범위 밖에서 발견한 개선점이나 의도적으로 단순화한 접근을 해당 저장소의 .turbo/backlog.md에 항목으로 기록합니다. 각 항목에는 유형, 분류, 위치, 이유가 남고, 단순화한 경우에는 허용한 한계와 나중에 더 완전한 버전을 만들 조건도 함께 적힙니다. 기존 항목과 중복되면 새로 쌓지 않고 갱신하며, 여러 저장소에 걸친 개선점은 저장소별로 나누어 각각에 기록합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "개선 사항 기록",
-            "백로그 관리",
-            "작업 메모"
+            "백로그 기록",
+            "개선점 추적",
+            "기술 부채 관리"
           ]
         },
-        "use_when": "작업 중 당장 처리하지 않을 개선 아이디어가 떠올라 나중에 다시 볼 수 있도록 남겨 두고 싶을 때"
+        "use_when": "작업 도중 당장 다루지 않을 개선점을 발견해 나중을 위해 백로그에 남겨야 할 때"
       }
     },
     "togethercomputer/skills:skills/together-ai/SKILL.md": {
@@ -40940,7 +41002,7 @@
     "vshulcz/deja-vu:skills/deja-search/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "110ff4c7f1735f44d1c76ae77a8d9fc969b071f8",
+      "skill_md_hash": "d1ced964951fa40997f8d00697015dae85b777b0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -40950,7 +41012,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "이 기기에서 여러 AI 코딩 도구로 나눴던 과거 세션을 검색해, 이미 정한 명명 규칙, 금지되었거나 시도했던 도구, 병합 전 필수 점검 같은 내용을 찾아 줍니다. 결과는 참고 자료로 보여 주며, 사용자 프로젝트에서 나온 규칙은 확인을 거쳐 적용합니다. deja CLI가 설치되어 있어야 합니다.",
+        "summary_ko": "이 머신에서 쓴 여러 AI 코딩 도구의 과거 세션을 검색해, 이미 정해 둔 명명 규칙, 금지되었거나 이미 시도한 도구, 병합 전 필수 점검 같은 기록을 찾아 줍니다. 파일, 오류 문구, 플래그 같은 정확한 용어로 검색하고, 찾은 내용은 세션 식별자와 함께 보여 줍니다. 검색 결과 중 사용자가 직접 준 지시만 확인 후 반영하며, 나머지는 현재 코드로 검증한 뒤에 씁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40958,11 +41020,12 @@
           ],
           "use_cases": [
             "과거 세션 검색",
-            "오류 재발 확인",
-            "프로젝트 결정 기록 조회"
+            "의사결정 기록 확인",
+            "반복 오류 재사용",
+            "코드 변경 전 이력 점검"
           ]
         },
-        "use_when": "이전 세션에서 이미 고친 오류가 다시 나와 같은 디버깅을 반복하기 전에 과거 해결 기록을 찾아야 할 때"
+        "use_when": "이전에 고친 오류가 다시 나타나 과거 해결 과정을 찾아야 할 때"
       }
     },
     "vstorm-co/agenticos:.claude/skills/backend-tests/SKILL.md": {
@@ -44025,7 +44088,7 @@
     "mvanhorn/panda-panda-panda:skills/panda-panda-panda/SKILL.md": {
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "be9cb61210a4ce641fb731173808daa0369c3e09"
+      "skill_md_hash": "7c0dffb74e751c70da0253af65d2183565be1dbb"
     },
     "nexu-io/opentv:skills/music-mv-beat-storyboard/SKILL.md": {
       "prompt_version": "v6",
@@ -44045,7 +44108,7 @@
     "paulrberg/agent-skills:skills/agents-brain/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "1e6eddbc9b5bd439d308dfad03dffcbbe75ad6df"
+      "skill_md_hash": "2b964ae87bcd2d628301ab4da06ab39ab88a46e3"
     },
     "sarveshtalele/claude-architect-exam-guide:foundations/ccar-f-examprep-coach/SKILL.md": {
       "prompt_version": "v6",
