@@ -4226,36 +4226,6 @@
         "use_when": "Sky130A 공정에서 MOS나 OTA 회로의 PVT 코너별 특성을 ngspice로 확인해야 할 때"
       }
     },
-    "arcadia-1/veriloga-skills:evas-sim/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "edcd20f1f98255f81bedefca379aa26b254f887e",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "evas simulate path/to/tb.scs -o output/mydesign",
-        "network_evidence": "uv tool install evas-sim  # preferred CLI install",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Verilog-A(.va) 행동 모델과 Spectre(.scs) 넷리스트를 파이썬 기반 EVAS 시뮬레이터로 돌려 시간 영역 파형을 얻는 방법을 안내합니다. 시뮬레이션 전에 모델이 EVAS에서 지원되는 패턴인지 확인하고, 결과 tran.csv를 그래프로 그리는 절차까지 다룹니다. 테스트벤치 작성 순서와 예제 라이브러리 활용법도 함께 제공합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "data"
-          ],
-          "use_cases": [
-            "Verilog-A 시뮬레이션",
-            "Spectre 넷리스트 실행",
-            "아날로그 회로 파형 분석",
-            "테스트벤치 작성"
-          ]
-        },
-        "use_when": "Verilog-A 모델의 동작을 파이썬 환경에서 빠르게 파형으로 확인하고 싶을 때"
-      }
-    },
     "arcadia-1/virtuoso-bridge-lite:skills/virtuoso/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8274,17 +8244,17 @@
     "cloudai-x/threejs-skills:skills/threejs-geometry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7c1f17b11aa345f94face1ec7033c45b560dc8b2",
+      "skill_md_hash": "fadd9498649d34e896746f4e42437425ba160e1b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "const geometry = new THREE.BufferGeometry().setFromPoints(linePoints);",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "three.js에서 상자, 구, 원통 같은 기본 도형부터 3D 글자, 사용자 정의 정점 데이터, 점 구름과 선까지 3D 형상을 만드는 방법을 정리한 스킬입니다. 같은 모양을 여러 번 그리거나 여러 형상을 한 번에 합치는 방법도 함께 다룹니다. WebGL 예제를 기준으로 하고 WebGPU와 TSL 사용법도 설명합니다.",
+        "summary_ko": "three.js에서 기본 도형, 3D 텍스트, 직접 정의한 정점 데이터, 점 구름과 선을 만드는 방법을 정리한 스킬입니다. 같은 모양을 여러 개 그릴 때 인스턴싱과 배칭으로 묶는 방법, 지오메트리를 합치거나 회전·축소하는 방법, 메모리를 해제하는 방법도 다룹니다. WebGL 예제를 기준으로 하고 WebGPU와 TSL 사용법도 함께 설명합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8292,14 +8262,14 @@
             "designer"
           ],
           "use_cases": [
-            "three.js 3D 형상",
+            "3D 도형 생성",
             "3D 텍스트",
-            "인스턴스 메시",
-            "점 구름",
-            "사용자 정의 정점 데이터"
+            "인스턴싱",
+            "점 구름 렌더링",
+            "커스텀 메시"
           ]
         },
-        "use_when": "three.js 화면에 3D 도형이나 글자를 배치하거나, 직접 정점 데이터로 메시를 만들거나, 많은 객체를 인스턴싱하거나 점 구름을 그려야 할 때"
+        "use_when": "three.js 화면에 3D 도형이나 텍스트를 만들고, 수많은 객체를 효율적으로 그리거나 직접 정점 데이터를 다뤄야 할 때"
       }
     },
     "cloudflare/skills:skills/durable-objects/SKILL.md": {
@@ -15435,31 +15405,30 @@
     "haabe/mycelium:plugins/mycelium/skills/adopt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "616065013656380b887db7c48105ac054340abd3",
+      "skill_md_hash": "3513aef90aa5222d7884b25a8aba2bbd75f61f68",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run `find .claude/state/hooks-alive \"${TMPDIR:-/tmp}/mycelium-hooks-alive-$(id -u)\" -mmin -60 2>/dev/null`.",
-        "network_evidence": null,
+        "category": "productivity",
+        "code_evidence": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/scale_locks.py\" --project-dir . --deploy-sign",
+        "network_evidence": "Issue tracker: if the host is reachable and the user consents, open issues",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "이미 코드가 있는 프로젝트에 Mycelium 탐색 흐름을 붙이는 스킬입니다. 저장소의 README, 변경 기록, 매니페스트, 소스 구조를 읽어 배포 방식과 제품 구성처럼 코드로 확인되는 부분을 초안으로 정리합니다. 그다음 목적, 대상 사용자, 실제 수요 근거처럼 코드만으로는 알 수 없는 빈칸을 짚고, 사용자와 대화하며 그 빈칸을 채워 갑니다. 초안은 코드에서 추론한 내용임을 표시하며, 사용자가 확인하기 전에는 캔버스에 쓰지 않습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "이미 코드가 있는 프로젝트에 Mycelium 탐색 과정을 붙여, 저장소를 읽어 전달 방식과 기능 구성을 먼저 초안으로 정리합니다. 이어서 코드만으로는 알 수 없는 목적, 전략, 실제 사용자 근거의 빈칸을 사용자와 함께 질문하며 채웁니다. 코드에서 추정한 내용은 사용자의 확인 전까지 근거가 약한 항목으로 표시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "product",
+            "developer"
           ],
           "use_cases": [
             "기존 프로젝트 탐색",
-            "제품 현황 정리",
-            "가정 검증 계획",
+            "제품 기획 정리",
             "Mycelium 도입"
           ]
         },
-        "use_when": "이미 배포 중인 기존 프로젝트에 처음 Mycelium을 도입해서 코드 기준 현황과 아직 검증되지 않은 가정을 구분해야 할 때"
+        "use_when": "이미 배포 중인 제품 저장소에서 왜 만들었고 누구에게 필요한지 정리해야 할 때"
       }
     },
     "haabe/mycelium:plugins/mycelium/skills/corrections-audit/SKILL.md": {
@@ -19888,7 +19857,7 @@
     "kinprove/genealogy-research-recipes:skills/genealogy-research-recipes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "19fd90b487380aa8d2cf465722e0c3344386796d",
+      "skill_md_hash": "4548547c427c78e4233d3e363c034a48f0fc24f6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -19897,8 +19866,8 @@
         "network_evidence": "authorship does not require a Kinprove account, connector or scoring engine.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "DNA 일치 정보와 역사 기록을 함께 써서 조상의 신원, 부모, 출신지를 찾고 상충하는 기록이나 DNA 결과를 정리하는 방법을 안내합니다. 기록 검색 순서, 증거 판단 기준, 인용과 조사 일지 작성까지 단계별로 돕습니다. 살아 있는 사람의 정보와 데이터 이동에 대한 경계도 함께 다룹니다.",
+        "subcategory": "web-research",
+        "summary_ko": "DNA 일치 결과와 역사 기록을 함께 활용해 조상의 신원, 부모 관계, 출신지를 추적하는 방법을 안내합니다. 기록이 서로 충돌할 때 무엇이 확인되고 무엇이 아직 추정인지 나누어 정리하고, 기록 보관소나 검색 사이트에서 빠진 자료를 찾는 순서를 제시합니다. 검색 결과와 조사 로그도 함께 남겨 조사를 이어갈 수 있게 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19907,12 +19876,12 @@
           ],
           "use_cases": [
             "족보 조사",
-            "DNA 일치 분석",
-            "조상 신원 확인",
-            "기록 상충 정리"
+            "DNA 일치 해석",
+            "기록 보관소 검색",
+            "조사 로그 작성"
           ]
         },
-        "use_when": "조상의 부모나 출신지가 기록마다 달라 어느 쪽이 맞는지 DNA 일치와 문서를 맞춰 확인해야 할 때"
+        "use_when": "조상의 부모나 출신지가 기록마다 다르게 나와 DNA 결과와 문서를 맞춰 봐야 할 때"
       }
     },
     "kishormorol/cli-faq-shortcuts:SKILL.md": {
@@ -29831,30 +29800,30 @@
     "pierridotite/mobile-agent-testers:skills/mobile-agent-testers/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be81ac2dc8dca73eb2004ad1c2e2417f90faf9f3",
+      "skill_md_hash": "3ad54bc5066a4f39a4a2a00249fa69970807538f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "key and asks them directly, in that terminal, for the Claude sign-in it needs. Then work in their clone of the testers repo.",
+        "account_evidence": "Claude Pro/Max subscription can be used up quickly: 20 agents at",
         "category": "testing",
         "code_evidence": "gh workflow run agent-testers.yml -f android_personas=a,b -f ios_personas=c,d -f app_id=com.example.app",
-        "network_evidence": "bash scripts/collect.sh <run id>      # downloads + decrypts into runs/<id>/",
+        "network_evidence": "This plugin does not download or run the template's code.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "iOS와 Android 앱을 페르소나별로 나눠 실행하는 AI 테스터 저장소를 만들어 줍니다. 각 테스터는 서로 다른 기기, 언어, 글자 크기 조건에서 신규 사용자처럼 앱을 써 보고, 화면 캡처와 함께 문제를 기록합니다. 결과는 하나의 요약 문서로 모이므로 가장 중요한 문제부터 확인할 수 있습니다. 먼저 데모 앱으로 흐름을 확인한 뒤 자신의 앱에 맞게 입력값과 안내 문서를 조정할 수 있습니다.",
+        "subcategory": "browser-testing",
+        "summary_ko": "iOS와 Android 앱을 여러 가상 기기와 페르소나로 동시에 테스트하는 저장소를 설정해 줍니다. 각 기기마다 Claude Code 에이전트가 신규 사용자처럼 앱을 써 보고, 스크린샷이 포함된 결과를 하나의 요약 문서로 모아 줍니다. 데모 앱으로 먼저 결과를 확인한 뒤 자신의 앱에 맞춰 실행할 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
             "모바일 앱 테스트",
-            "AI 에이전트 사용성 테스트",
-            "버그 리포트 정리"
+            "에이전트 기반 QA",
+            "스크린샷 기반 버그 점검"
           ]
         },
-        "use_when": "여러 기기와 언어 조건에서 앱을 신규 사용자처럼 테스트하고 발견된 버그를 한곳에 모아야 할 때"
+        "use_when": "출시 전 iOS·Android 앱을 작은 화면, 다른 언어, 권한 거부 같은 여러 사용자 상황에서 자동으로 점검하고 싶을 때"
       }
     },
     "pillar-labs/sail-skill:sail/skills/sail/SKILL.md": {
@@ -32850,30 +32819,31 @@
     "samsantosb/ship-it:skills/groundwork/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b8f446f5ba7132d4517826c564f1adb5551af409",
+      "skill_md_hash": "2b38e1c337c8f289300be26eb4c7e9fc64c2405f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "Run the capability detection from `${CLAUDE_PLUGIN_ROOT}/shared/workflow-context.md` for all four roles plus validation:",
-        "network_evidence": "- **Tracker**: tracker MCPs by capability signature (never by server prefix); `git remote -v`; `gh auth status` / `glab auth status`; existing `tasks/` directory.",
+        "network_evidence": "- **Reviewer**: `.coderabbit.yaml` present, or `gh pr list --search \"reviewed-by:coderabbitai\" --state all --limit 5` returning results (swap the login to probe other known bots).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "프로젝트마다 한 번 실행하면 이슈 트래커, 저장소 기본 브랜치, 리뷰어, 알림 채널, 검증 명령, PR 크기 기준을 자동으로 감지하고 부족한 항목만 물어본 뒤 docs/agents/ 설정 파일로 정리합니다. 이후 다른 스킬은 같은 내용을 다시 묻지 않고 이 설정을 읽어 진행합니다. 다시 실행하면 기존 설정을 검토해 바뀐 부분만 갱신하고, 사용자가 고친 값은 확인 없이 지우지 않습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "프로젝트마다 한 번 실행해 이슈 트래커, 저장소 기본 브랜치, 리뷰어, 알림 채널, 검증 명령을 감지하고 부족한 답만 물어본 뒤 docs/agents/ 설정 파일을 만듭니다. 이후 다른 스킬은 같은 내용을 다시 묻지 않고 이 설정을 읽어 진행하며, 다시 실행하면 기존 설정을 검토해 갱신합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "프로젝트 초기 설정",
-            "파이프라인 설정 관리",
             "이슈 트래커 연동",
-            "PR 리뷰 설정"
+            "리뷰어 설정",
+            "검증 명령 등록"
           ]
         },
-        "use_when": "새 프로젝트에 ship-it 파이프라인을 처음 연결하거나, 트래커나 리뷰어 설정이 바뀌어 기존 설정을 갱신해야 할 때"
+        "use_when": "새 저장소에 ship-it 파이프라인을 처음 적용하거나 트래커와 리뷰어 설정이 바뀌어 프로젝트 설정을 갱신해야 할 때"
       }
     },
     "samuraigpt/generative-media-skills:.opencode/skills/muapi-cinema-director/SKILL.md": {
@@ -40817,17 +40787,17 @@
     "xquik-dev/x-twitter-scraper:skills/xquik-social-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05496a95db67f41c6d792f6584390ba87eea7365",
+      "skill_md_hash": "b7a7eb3a1229a3520188d7c3400536e791d4fb0c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Xquik API 키(x-api-key: $XQUIK_API_KEY)가 반드시 필요합니다",
+        "account_evidence": "Public reads run on Xquik's own infrastructure with an Xquik API key and no X",
         "category": "research",
-        "code_evidence": "curl 또는 API 호출을 통해 X 데이터를 조회하도록 되어 있습니다",
-        "network_evidence": "GET https://xquik.com/api/v1/x/tweets/search",
+        "code_evidence": "Send `POST /api/v1/support/tickets` with JSON fields `subject` & `body`.",
+        "network_evidence": "Base URL | `https://xquik.com/api/v1` |",
         "requires_external_account": true,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "market-research",
-        "summary_ko": "Xquik 서비스로 X(트위터) 게시글 검색, 특정 글과 스레드 조회, 사용자 찾기, 프로필 타임라인, 팔로워, 트렌드를 가져와 정리합니다. 읽기 범위와 결과 수를 먼저 정하고, 대량 작업이나 저장은 확인을 거쳐 진행합니다. 결과는 요청한 레코드와 다음 커서, 적용된 제한과 함께 돌려줍니다.",
+        "summary_ko": "Xquik API로 X(트위터) 게시물 검색, 특정 게시물과 스레드 조회, 사용자 검색, 프로필 타임라인, 팔로워 목록, 트렌드를 가져오는 스킬입니다. 조회 범위와 결과 수를 제한해 실행하며, 쓰기나 모니터링, 대량 작업은 사용자 확인을 받은 뒤에만 진행합니다. 결과는 요청한 항목과 다음 커서, 적용된 제한을 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40835,13 +40805,13 @@
             "marketer"
           ],
           "use_cases": [
-            "X 게시글 검색",
-            "트위터 사용자 조사",
-            "팔로워 목록 수집",
-            "트렌드 확인"
+            "X 게시물 검색",
+            "사용자 여론 조사",
+            "트렌드 확인",
+            "팔로워 목록 수집"
           ]
         },
-        "use_when": "특정 키워드나 계정의 X 게시글을 기간과 개수를 정해 모아 분석 자료로 만들어야 할 때"
+        "use_when": "특정 키워드나 계정의 X 게시물을 기간과 개수를 정해 모아 분석 자료로 만들어야 할 때"
       }
     },
     "xuanranl/loamwright-seo-skill:skills/phase-monitor/SKILL.md": {
@@ -41288,7 +41258,7 @@
     "yonatangross/orchestkit:src/skills/api-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8fd64bbd0c322721e5de8ffe76df17fba917c533",
+      "skill_md_hash": "d91b1665ee0cfb986764a35b7993aee7e4526440",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -41298,7 +41268,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "REST와 GraphQL API의 리소스 구조, 버전 관리와 지원 종료 정책, RFC 9457 기반 오류 응답, OpenAPI 명세 작성 방법을 정리해 엔드포인트 계약을 설계하도록 돕습니다. 실제 서버 구현 코드는 다루지 않으며, 구현은 별도의 백엔드 스킬에서 이어서 합니다. 설계 판단이 필요한 질문에 대해 관련 규칙 파일을 골라 참고하는 방식으로 진행합니다.",
+        "summary_ko": "REST와 GraphQL API의 엔드포인트, 리소스 구조, 버전 관리 방식을 설계할 때 참고할 수 있는 규칙 모음입니다. 페이지네이션, 오류 응답 형식(RFC 9457), OpenAPI 명세 작성, 스트리밍과 메시징 연동 패턴까지 주제별 가이드로 나뉘어 있어 필요한 부분만 골라 볼 수 있습니다. 실제 서버 구현 코드는 다루지 않고 계약 설계에 집중합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41306,29 +41276,29 @@
           ],
           "use_cases": [
             "API 설계",
-            "REST 엔드포인트 계약",
-            "오류 응답 표준화",
+            "REST 엔드포인트 설계",
+            "오류 응답 규격",
             "API 버전 관리",
             "OpenAPI 명세 작성"
           ]
         },
-        "use_when": "새 엔드포인트의 요청과 응답 형태, 오류 형식, 버전 전환 방식을 정해야 할 때"
+        "use_when": "새 API의 URL 구조와 응답 형식을 정해야 하는데 버전 관리와 오류 규격을 어떻게 잡을지 막막할 때"
       }
     },
     "yonatangross/orchestkit:src/skills/assess/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1589b7c80dc9e472381970cd40aeeab8f1f337f2",
+      "skill_md_hash": "1c6fa8deeb1436a8b29dcab381a23eed4e7a3d0f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
         "code_evidence": "Workflow(",
-        "network_evidence": "description: \"Rates code, designs or approaches 0-10 across quality dimensions with pros, cons and fixes. Use when evaluating or comparing options. Not for fixing or building (use implement or fix-iss",
+        "network_evidence": "description: \"Rates code quality, designs or approaches 0-10 with pros, cons and fixes. Use to evaluate or compare. Not for fixing or building (use implement), PR review (use review-pr) or tests (use ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "코드, 설계, 접근 방식을 품질 기준 일곱 가지로 0~10점 평가하고, 장점과 단점, 개선 방향을 정리해 줍니다. 여러 선택지를 나란히 비교할 때도 쓸 수 있으며, 점수 근거는 파일 위치와 함께 제시됩니다. 평가 결과는 종합 점수와 등급, 통과 여부로 요약되어 다음 작업의 기준으로 쓸 수 있습니다. 수정이나 구현, PR 리뷰, 테스트 실행은 맡지 않습니다.",
+        "summary_ko": "코드, 설계, 접근 방식을 7개 차원(정확성, 유지보수성, 성능, 보안, 확장성, 테스트 용이성, 규정 준수)으로 0~10점 채점하고, 강점과 약점, 개선안을 정리해 줍니다. 여러 대안을 나란히 비교하는 결정 모드도 제공합니다. 점수 근거는 파일과 줄 번호로 제시되며, 4점 미만 항목은 우선 확인 사항으로 표시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41338,10 +41308,11 @@
           "use_cases": [
             "코드 품질 평가",
             "설계 비교",
-            "기술 선택 검토"
+            "기술 선택 검토",
+            "개선 우선순위 정하기"
           ]
         },
-        "use_when": "기존 인증 코드나 캐싱 전략이 운영에 충분한지 점수와 근거로 판단하고 싶을 때"
+        "use_when": "기존 인증 코드가 운영 배포에 충분한지 점수와 근거를 받아 판단해야 할 때"
       }
     },
     "youmind-openlab/nano-banana-pro-prompts-recommend-skill:SKILL.md": {

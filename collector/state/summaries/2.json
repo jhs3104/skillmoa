@@ -4188,17 +4188,17 @@
     "antiburn/antiburn:apps/cli/skills/antiburn/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "02c9cd1ae83ee245d41a202e8da6e64f93d9ea17",
+      "skill_md_hash": "fb22bf4f17c09d9f85282eda63e547f97b429738",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The CLI needs Antiburn Desktop running and signed in for workspace reads.",
         "category": "ai-agents",
         "code_evidence": "antiburn search 'invoice retry' --source local --json",
-        "network_evidence": "antiburn search 'chart labels' --source cloud --workspace '<workspace_id>' --pr 'harbor/maps#71' --json",
+        "network_evidence": "antiburn workspaces --json",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Antiburn 세션 기록에서 이전 작업 내용, 결정이 바뀐 이유, 배포된 변경 사항을 찾아 답합니다. 로컬 세션과 팀 워크스페이스를 검색하고, 답변마다 기록된 메시지와 도구 결과를 근거로 제시합니다. 세션 수, 작성자별 활동, API 환산 비용도 집계해 보여 줍니다.",
+        "summary_ko": "Antiburn에 기록된 로컬 및 팀 세션을 검색해 예전 작업 내용, 결정이 바뀐 이유, 배포된 결과를 찾아 줍니다. 세션의 메시지와 도구 실행 결과를 근거로 답을 확인하며, 반복되는 실패나 API 비용 추정에도 쓸 수 있습니다. 워크스페이스와 작성자, 기간 조건을 맞춰 검색하고, 결과가 일부만 보이면 그 사실을 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4209,10 +4209,10 @@
             "세션 기록 검색",
             "작업 이력 확인",
             "API 비용 추정",
-            "팀 활동 집계"
+            "반복 실패 분석"
           ]
         },
-        "use_when": "지난달 결제 실패 오류를 어떻게 고쳤는지 팀원의 세션 기록에서 근거와 함께 확인해야 할 때"
+        "use_when": "지난 세션에서 어떤 시도를 했고 왜 방향을 바꿨는지 팀 기록에서 확인해야 할 때"
       }
     },
     "antithesishq/antithesis-skills:antithesis-research/SKILL.md": {
@@ -11215,6 +11215,36 @@
         "use_when": "내 MCP 서버에 포함된 스킬을 Claude Code 사용자에게 제공하고 싶을 때"
       }
     },
+    "daydayup-xq/cns-skills:skills/cns-research-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5e7baa680b5603e0810b8e1c5400e0ac60d18df2",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run `python3 <skill_dir>/scripts/cns_lab.py <command>` from the project root.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI/ML 연구 프로젝트에서 가설과 실험 기록을 한곳에 정리하고, 방향을 바꾸기 전에 전제와 중복 연구를 점검하도록 도와줍니다. 여러 실험을 트랙별로 나눠 추적하고, 후보 아이디어를 비교해 우선순위를 정한 뒤 결과 검증과 짧은 인수인계 메모까지 남깁니다. 이전 실패와 실험 근거를 되짚어 연구 흐름이 같은 자리에서 맴돌지 않게 합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "AI 연구 실험 추적",
+            "가설 설계와 비교",
+            "실험 결과 검증",
+            "연구 인수인계 기록"
+          ]
+        },
+        "use_when": "여러 실험이 쌓여 손실 개선이 정체되었거나 연구 방향을 바꿔야 할 때"
+      }
+    },
     "daymade/claude-code-skills:cli-demo-generator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14171,30 +14201,30 @@
     "erkamyaman/rust-anything:directory/skills/rust-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "63eca4caf2975a55355550d7b00fb539bbd8ddf5",
+      "skill_md_hash": "cb58bdf07a5dd359ad58bc19335582185b0c86ff",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "rust-anything build <crate>",
-        "network_evidence": "cargo install rust-anything",
+        "code_evidence": "rust-anything brief <crate>",
+        "network_evidence": "installed, ask the user to install it (`cargo install rust-anything`). When a step fails because a",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "TypeScript, Python, Go, Ruby, Java 등 여러 언어로 된 기존 코드를 Rust로 옮기는 과정을 안내합니다. 가장 느린 함수 하나부터 앱 전체까지 단위별로 원본 동작을 기록하고 Rust 포팅을 비교하며, 모든 검사를 통과한 뒤에만 완료로 판정합니다. 새 명령줄 도구를 Rust로 만들 때는 사용자가 승인한 사례를 기준으로 명세를 먼저 작성합니다.",
+        "summary_ko": "TypeScript, Python, C, Go 등 여러 언어로 된 코드를 Rust로 옮기는 단계를 안내합니다. 핫스팟 함수 하나를 빠르게 만들거나 앱 전체를 Rust로 다시 쓸 때 쓰며, 원래 동작을 기록해 두고 한 단위씩 옮긴 뒤 같은 결과가 나오는지 비교해 통과를 확인합니다. 새 명령줄 도구를 Rust로 만들 때도 사용자가 승인한 사례를 기준으로 명세부터 작성합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 마이그레이션",
-            "Rust 포팅",
-            "성능 최적화",
-            "명령줄 도구 작성"
+            "언어 간 코드 이식",
+            "Rust 마이그레이션",
+            "성능 개선",
+            "명령줄 도구 제작"
           ]
         },
-        "use_when": "기존 Python이나 TypeScript 프로그램의 느린 함수를 Rust로 바꿔 속도를 높이고 싶을 때"
+        "use_when": "느린 Python 함수를 Rust로 바꿔 속도를 높이거나, 기존 앱을 Rust로 옮기려 할 때"
       }
     },
     "erp-mafia/accounted-skills:.claude/skills/swedish-daily-bookkeeping/SKILL.md": {
@@ -14545,6 +14575,35 @@
           ]
         },
         "use_when": "여러 단계의 주문 처리 흐름을 팀에 설명하려고 Excalidraw에서 직접 편집할 수 있는 다이어그램이 필요할 때"
+      }
+    },
+    "fahniazz/shorts-studio-skills:skills/captions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "360c819c778566c798c1a4b4faf4f43efe4d103c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python scripts/captions.py stories/<slug>/voice/words.json out/<slug>/captions --start 0 --dur 10 \\",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "짧은 영상의 나레이션 음성에 맞춰 단어 단위로 끊어진 자막을 본편과 분리된 초록 배경 클립으로 만들어 줍니다. 흰색 대문자와 검은 외곽선, 진한 그림자로 화면 하단 중앙에 2~3단어씩 표시되며, 유튜브 쇼츠의 버튼과 제목 영역을 피하도록 배치됩니다. 애프터 이펙트에서 키 처리해 얹거나 알파 채널 영상을 바로 올릴 수 있고, 자막 문구와 시작·끝 시간을 담은 목록도 함께 나옵니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "쇼츠 자막",
+            "그린스크린 자막",
+            "음성 동기 자막"
+          ]
+        },
+        "use_when": "쇼츠 영상의 나레이션에 맞춘 자막을 본편과 분리된 그린스크린 클립으로 받아 애프터 이펙트에서 따로 편집해야 할 때"
       }
     },
     "fal-ai-community/skills:skills/fal-audio-generation/SKILL.md": {
@@ -17548,7 +17607,7 @@
     "haowjy/creative-writing-skills:skills/character-sim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b5eea58ce1dc5359962586641ca99ffa58657b0d",
+      "skill_md_hash": "9f274491efb3bb8a530a63a6debd8551f4f28fcb",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17558,47 +17617,50 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "지정한 등장인물의 말투, 지식, 현재 감정 상태를 바탕으로 그 인물의 1인칭 대화를 이어갑니다. 인물이 모르는 내용은 모른 채로 반응하고, 압박을 받으면 회피하거나 말을 돌리는 식으로 실제 사람처럼 답합니다. 인물 설정이 부족하면 가정을 먼저 밝히고 진행합니다.",
+        "summary_ko": "지정한 등장인물의 말투, 알고 있는 것, 지금의 감정 상태를 바탕으로 그 인물의 1인칭 대화를 이어 갑니다. 인물이 모르는 이야기는 모르는 대로, 불편한 주제는 회피하거나 되묻는 방식으로 반응해 캐릭터 목소리를 찾거나 관계의 압박을 점검할 수 있습니다. 설정 자료가 부족하면 가정을 먼저 밝힌 뒤 인물에 들어갑니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "캐릭터 대화 연습",
+            "캐릭터 대화 연기",
             "인물 목소리 찾기",
-            "관계 긴장 장면 시험"
+            "관계 압박 점검"
           ]
         },
-        "use_when": "소설 속 인물의 목소리를 찾거나 관계 긴장 장면을 미리 시험해 보고 싶을 때"
+        "use_when": "소설 속 인물의 말투와 반응을 미리 확인하고 싶은데 대화 상대로 직접 그 인물을 연기해 보게 할 때"
       }
     },
     "haowjy/creative-writing-skills:skills/project-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "450f7925ecc7fcbceaf296c8227010e386d9d47c",
+      "skill_md_hash": "4ca3d1e533c932da921790c83291a40e379986a1",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "- `resources/meridian-cli.md` — meridian-cli, with the package installed by `mars add`.",
-        "network_evidence": "- `resources/meridian-cli.md` — meridian-cli, with the package installed by `mars add`.",
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "작가와 인터뷰하며 장르, 집필 단계, 시점, 문체 목표를 정리한 뒤, 에이전트가 세션마다 읽을 프로젝트 지침 파일과 KB 폴더 구조를 만듭니다. 기존 샘플 원고가 있으면 보관하고 문체 분석을 거쳐 스타일 파일 초안까지 작성합니다. 작가가 초안을 검토하며 고칠 때까지 맞춘 뒤에 파일을 만들며, 이미 운영 중인 프로젝트라면 기존 구성을 유지한 채 갱신안을 제안합니다.",
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "빈 작업 공간이나 이미 만들어 둔 프로젝트를 살펴보고, 작품 종류와 목표, 글 샘플을 대화로 확인합니다. 스포일러를 피하는 프로젝트 규칙, 설정 문서, 설정 자료 폴더 구조, 초기 문체 파일을 정리한 뒤 첫 집필 단계로 이어 줍니다. 장편과 연재, 논픽션, 세계관, 대본에 따라 폴더 배치가 달라지며, 기존 폴더가 있으면 그대로 활용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "창작 프로젝트 설정",
-            "문체 가이드 작성",
-            "KB 구조 설계"
+            "집필 프로젝트 설정",
+            "작품 설정 문서 작성",
+            "문체 파일 정리",
+            "스포일러 관리 규칙"
           ]
         },
-        "use_when": "여러 세션에 걸쳐 쓸 소설이나 연재를 시작하면서 AI 에이전트가 프로젝트 규칙과 문체를 매번 알고 있게 하고 싶을 때"
+        "use_when": "새 집필 프로젝트를 시작하면서 작품 설정 문서와 폴더 구조를 처음 잡아야 할 때"
       }
     },
     "hardikpandya/stop-slop:SKILL.md": {
@@ -19829,17 +19891,17 @@
     "jaakla/openmapstack-skills:skills/geospatial-data-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d55050243263d0dfde93035f49fc7e0b82099e19",
+      "skill_md_hash": "ff38e4a132df2854e0b445e7c2bf71be79d83f53",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": null,
+        "category": "data",
+        "code_evidence": "Find and assess authoritative geospatial datasets or catalogs against known requirements",
         "network_evidence": "Before presenting current availability, coverage or licensing as verified, open the provider's actual metadata/download/license",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "market-research",
-        "summary_ko": "지리공간 데이터셋이나 카탈로그를 사용자의 요구 조건(범위, 객체 의미, 속성, 완전성, 용도)에 맞춰 찾고 적합성을 평가합니다. 권위 있는 제공처의 현재 메타데이터를 확인해 출처, 커버리지, 확인된 필드와 조건, 완전성 근거, 재현 가능한 고정 버전과 라이선스 정보를 정리합니다. 전체 분석 프로젝트가 아니라 제한된 범위의 출처 평가 답변을 만듭니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "요청한 지역과 시점, 속성 의미에 맞는 공공 또는 사용자 보유 지리공간 데이터 출처를 찾아 적합성을 평가합니다. 권위 있는 제공자 링크, 공간 범위와 기준 시점, 확인 가능한 필드와 완전성 근거, 재현 가능한 고정 버전과 라이선스 조건을 정리해 줍니다. 여러 단계의 분석 프로젝트가 아니라 출처 평가 답변에 머뭅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19847,13 +19909,13 @@
             "researcher"
           ],
           "use_cases": [
-            "지리공간 데이터 탐색",
-            "데이터 출처 평가",
-            "라이선스 확인",
-            "데이터 버전 고정"
+            "지리공간 데이터 출처 탐색",
+            "데이터 적합성 평가",
+            "데이터 버전 고정",
+            "라이선스 확인"
           ]
         },
-        "use_when": "공공 GIS 데이터가 우리 분석 질문에 맞는 의미와 범위를 갖는지 확인하고 출처와 라이선스를 정리해야 할 때"
+        "use_when": "여러 지자체 공개 데이터 중 행정구역 경계에 맞는 원천을 골라 재현 가능하게 고정해야 할 때"
       }
     },
     "jabrena/plinth:skills/022-root-cause-analysis/SKILL.md": {
@@ -27892,7 +27954,7 @@
     "moizibnyousaf/ai-agent-skills:skills/curate-a-team-library/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3317ea0f1cce46474eeb6382a0049350245ba738",
+      "skill_md_hash": "41d75506aecfc79b372735fe19bbbe6366566a52",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27902,7 +27964,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "React Native, Node 같은 실제 기술 스택에 맞춰 팀용 스킬 라이브러리를 구성하도록 돕습니다. 작업 영역별 선반을 나누고, 후보를 먼저 살펴본 뒤 3~8개 정도를 골라 각 항목에 선정 이유를 붙이고, 처음 시작하는 팀원을 위한 starter-pack 모음까지 만듭니다. 마지막에는 선반 구성이 실제 스택과 맞는지 점검하고 결과를 정리해 줍니다.",
+        "summary_ko": "React Native나 Node 같은 실제 기술 스택에 맞춰 팀용 스킬 라이브러리를 구성하는 절차를 안내합니다. 작업 영역별 선반을 나누고, 기존 스킬을 먼저 살펴본 뒤 선별해 각 스킬에 왜 여기 있는지 설명하는 메모를 남기도록 돕습니다. 마지막에는 신규 팀원이 먼저 설치할 수 있는 시작 묶음 컬렉션을 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27912,10 +27974,10 @@
           "use_cases": [
             "팀 스킬 라이브러리 구성",
             "스킬 큐레이션",
-            "온보딩용 스타터 팩 만들기"
+            "시작 묶음 컬렉션 만들기"
           ]
         },
-        "use_when": "우리 팀 기술 스택에 맞는 공용 AI 에이전트 스킬 목록을 처음으로 정리해야 할 때"
+        "use_when": "팀이 쓸 스킬 라이브러리를 실제 기술 스택에 맞춰 큐레이션해야 할 때"
       }
     },
     "moksa1123/taiwan-ecommerce-toolkit:directory-plugin/skills/taiwan-logistics/SKILL.md": {
@@ -35367,30 +35429,31 @@
     "samsantosb/ship-it:skills/create-tasks/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "13af455445d1db75c5dbc68d17f48519ad01d8c4",
+      "skill_md_hash": "90b810c749f27dd0dec78383fb7526bdd050decf",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Mode A uses a tracker MCP and Mode B uses `gh` against GitHub Issues, so a tracker account or service connection is needed for those modes.",
         "category": "productivity",
-        "code_evidence": "Turns product scope into technical cards. Works against any tracker mode (`${CLAUDE_PLUGIN_ROOT}/shared/card-format.md`): tracker MCP, GitHub Issues via `gh`, or local Markdown. Respond in the convers",
-        "network_evidence": "Mode B (GitHub Issues): `gh issue create` per card-format Mode B",
-        "requires_external_account": false,
+        "code_evidence": "Redundancy scan: grep-style literal search across the codebase for up to 5 keywords per parent",
+        "network_evidence": "Mode B: `gh issue create` per card-format Mode B — `ready-for-agent` + category label at creation, parent link, `Blocked by:` line.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "제품 문서나 트래커의 기능 범위를 AI가 실행할 수 있는 기술 카드로 나눠 줍니다. 나누기 전에 기존 구현과 중복되는지 확인하고, 카드 목록과 분할 근거를 미리 보여 준 뒤 승인받은 경우에만 카드를 만듭니다. 각 카드에는 해결할 문제, 테스트 기준, 구현 계획, 주의점이 담깁니다.",
+        "summary_ko": "제품 문서나 트래커의 상위 항목을 읽어 AI가 실행할 수 있는 기술 카드로 나눠 줍니다. 나누기 전에 기존 구현과 중복되는지 코드베이스에서 확인하고, 카드마다 테스트 기준과 구현 계획을 채웁니다. 생성 전에 전체 미리보기를 보여 주고 승인을 받은 뒤 순서대로 카드를 만듭니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "product",
+            "developer"
           ],
           "use_cases": [
-            "작업 카드 분할",
-            "기술 태스크 생성",
-            "제품 범위 분해"
+            "작업 쪼개기",
+            "기술 카드 생성",
+            "제품 기획 분해",
+            "이슈 등록"
           ]
         },
-        "use_when": "제품 기획 문서를 개발자가 바로 집어 들 수 있는 작업 카드 여러 개로 쪼개야 할 때"
+        "use_when": "제품 기획서를 개발 가능한 작업 단위 카드로 쪼개 트래커에 등록해야 할 때"
       }
     },
     "sandbaseai/sandbase-skills:marketing/airflow-dag-patterns/SKILL.md": {
@@ -39286,32 +39349,34 @@
         "use_when": "Codex에서 pets를 처음 설정하거나 설정 명령으로 연동을 다시 맞춰야 할 때"
       }
     },
-    "teydra/openautark:apps/desktop/resources/skills/agent-duplicate/SKILL.md": {
+    "teydra/openautark:apps/desktop/resources/skills/bookkeeping-basics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "01513e1df854f1ec5cba6cf51f8fb4552fdd9cee",
+      "skill_md_hash": "e1a0755f77d8839fd8f633c178ce0e1f94cc0a22",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "cp -r / Copy-Item",
-        "network_evidence": null,
+        "accesses_network": true,
+        "account_evidence": "I fetch receipts myself where I can: provider portals (in my browser profile),",
+        "category": "finance",
+        "code_evidence": null,
+        "network_evidence": "I fetch receipts myself where I can: provider portals (in my browser profile),",
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "OpenAutark 앱에서 기존 에이전트를 복제해 같은 역할, 근무 모드, 지침, 스킬, 모델 설정, 팀 소속을 가진 새 에이전트를 만들어 줍니다. 이름은 사용자가 준 이름을 쓰고, 원본의 메모리와 보고, 작업, 대화는 옮기지 않습니다.",
+        "runs_external_code": false,
+        "subcategory": "finance",
+        "summary_ko": "개인과 회사의 수입·지출을 하나의 장부로 정리하고, 모든 항목에 영수증을 연결해 줍니다. 은행·카드 명세서와 장부를 월별로 대조해 빠진 항목과 미수금을 찾아내고, 세무사에게 넘길 CSV 장부와 영수증 묶음, 메모 파일을 만들어 줍니다. 필수 기재 사항을 갖춘 발행 세금계산서 작성도 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "에이전트 복제",
-            "에이전트 설정 복사",
-            "팀 에이전트 추가"
+            "장부 정리",
+            "영수증 관리",
+            "세금계산서 작성",
+            "월말 결산",
+            "세무 자료 내보내기"
           ]
         },
-        "use_when": "기존 에이전트와 같은 설정으로 팀에 한 명 더 필요할 때"
+        "use_when": "매달 카드 명세서와 영수증을 모아 장부를 맞추고 세무사에게 자료를 넘겨야 할 때"
       }
     },
     "thananon/9arm-skills:skills/productivity/management-talk/SKILL.md": {
@@ -39664,17 +39729,17 @@
     "therandomsecurityguy/signet:.cursor/skills/signet-registry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "77f278059ef1d76b6cde774ab8f35e01f76080ef",
+      "skill_md_hash": "1c841e000838f011fd22edd7499a26c07dd83343",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "All reads go through the MCP gateway (`service/mcp`) at `http://localhost:3000/mcp`",
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "description: Discover, inspect, load, trust, and use skills and agents from the Signet registry via the MCP gateway. Use when you need to find a capability that already exists, load its real implement",
+        "network_evidence": "All reads go through the MCP gateway (`service/mcp`) at `http://localhost:3000/mcp`",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Signet 레지스트리에 이미 있는 스킬과 에이전트를 찾아 세부 정보를 확인하고, 실제 파일 내용을 받아 무결성과 인증 상태를 검증한 뒤 작업에 적용하도록 안내합니다. 새 스킬을 직접 쓰기 전에 중복 여부를 확인하며, 인증되지 않았거나 폐기된 버전은 사용하지 않도록 걸러 줍니다. 사용한 스킬이나 에이전트의 키와 버전을 함께 밝힙니다.",
+        "summary_ko": "Signet 레지스트리에 이미 등록된 스킬과 에이전트를 찾아 구현 내용을 확인하고, 인증과 출처를 검증한 뒤 작업에 적용하는 절차를 안내합니다. 새 스킬을 만들기 전에 기존 기능이 있는지 먼저 검색하도록 돕습니다. MCP 게이트웨이를 통한 읽기 전용 조회만 다루며, 레지스트리 상태를 바꾸는 작업은 포함하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39682,11 +39747,11 @@
           ],
           "use_cases": [
             "스킬 검색",
-            "스킬 인증 검증",
-            "에이전트 레지스트리 조회"
+            "에이전트 레지스트리 조회",
+            "스킬 인증 확인"
           ]
         },
-        "use_when": "새 기능을 직접 만들기 전에 레지스트리에 같은 스킬이 있는지 찾고 신뢰할 수 있는지 확인해야 할 때"
+        "use_when": "직접 작성하기 전에 레지스트리에 같은 기능의 스킬이 있는지 확인하고 싶을 때"
       }
     },
     "thinkflowlab/agentdescent:agentdescent/integrations/SKILL.md": {
@@ -43444,17 +43509,17 @@
     "xquik-dev/x-twitter-scraper:skills/x-twitter-scraper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "58aa563770af83bc77404bb3ad39e263f208306c",
+      "skill_md_hash": "35c7d24982c0cb7f2f807113f36bcce53f2b8fc2",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Sign up at `https://dashboard.xquik.com/en/signup`, or use",
-        "category": "research",
+        "category": "data",
         "code_evidence": "Run no shell command and install no package. The user runs code in their",
-        "network_evidence": "Use Xquik to fetch X (Twitter) data or act through a connected account.",
-        "requires_external_account": false,
+        "network_evidence": "Base URL | `https://xquik.com/api/v1`. Route tables omit `/api/v1`, and full URLs include it",
+        "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "web-research",
-        "summary_ko": "Xquik API로 X(트위터)의 검색 결과, 프로필, 팔로워, 답글, 타임라인, 트렌드를 가져오고, 게시물 감성과 브랜드 언급 같은 AI 분석까지 붙일 수 있습니다. 대량 데이터는 파일로 내보내고, 키워드나 계정을 감시해 변화를 알림으로 받을 수도 있습니다. 연결된 X 계정으로 게시, 좋아요, 팔로우 같은 쓰기 작업도 사용자 확인을 거쳐 진행합니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "Xquik API로 X(트위터)의 게시물 검색, 프로필, 팔로워, 답글, 스레드, 타임라인을 조회하고 대량 데이터를 파일로 내보낼 수 있습니다. 해시태그나 계정 모니터와 서명된 웹훅 알림도 설정할 수 있으며, 게시물에 대한 감성이나 브랜드 언급 분석도 지원합니다. 쓰기 작업은 사용자가 건별로 확인한 뒤에만 실행되며, Xquik과 무관한 독립 서비스입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43463,13 +43528,13 @@
             "data"
           ],
           "use_cases": [
-            "X 게시물 검색",
-            "계정 프로필 수집",
-            "X 데이터 내보내기",
-            "소셜 반응 분석"
+            "X 게시물 수집",
+            "해시태그 모니터링",
+            "소셜 데이터 분석",
+            "감성 분석"
           ]
         },
-        "use_when": "특정 해시태그나 계정의 X 게시물을 수집해 분석 자료나 파일로 정리해야 할 때"
+        "use_when": "특정 해시태그나 계정의 X 게시물을 기간별로 모아 분석용 파일로 내보내야 할 때"
       }
     },
     "xwtro0tk1t-cloud/harness:bundled-skills/harness-cleanup/SKILL.md": {

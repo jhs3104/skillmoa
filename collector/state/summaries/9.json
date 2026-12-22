@@ -4393,17 +4393,17 @@
     "artokun/comfyui-mcp:plugin/skills/anima-base/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e26be69e1a46142bca6a8c82729a89ff979dc858",
+      "skill_md_hash": "8b2d1fa94f4be0a56d663a73bb9d25ddb93099f0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "\"1\": { \"class_type\": \"UNETLoader\", \"inputs\": { \"unet_name\": \"anima-base-v1.0.safetensors\", \"weight_dtype\": \"default\" }},",
+        "code_evidence": "\"class_type\": \"AnimaLLLiteApply_sdscripts\"",
         "network_evidence": "git clone into `ComfyUI/custom_nodes/`",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "image",
-        "summary_ko": "애니메이션과 일러스트 스타일의 이미지를 텍스트로 생성하는 ComfyUI 워크플로 모음입니다. 모델, 텍스트 인코더, VAE를 불러오고 턴보 LoRA로 12단계 빠른 생성이나 기본 설정의 고품질 생성을 고를 수 있습니다. 이미지의 일부를 마스크로 지정해 다시 그리는 애니메이션 인페인팅과 업스케일 단계도 포함하며, 6GB 미만의 그래픽 메모리에서 동작한다고 설명합니다.",
+        "summary_ko": "ANIMA 1.0 모델로 애니메이션과 일러스트 스타일 이미지를 만드는 ComfyUI 워크플로를 설명합니다. Danbooru 태그와 자연어 문장을 함께 넣은 프롬프트로 이미지를 생성하고, 12단계 터보 LoRA 빠른 모드와 30~50단계 기본 모드를 고를 수 있습니다. 또 칠한 마스크 영역만 다시 그리는 애니메이션 인페인팅 흐름과 포즈·깊이 등 LLLite ControlNet 사용법도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4411,12 +4411,13 @@
             "general"
           ],
           "use_cases": [
-            "애니메이션 이미지 생성",
-            "일러스트 인페인팅",
-            "이미지 업스케일"
+            "애니메이션 일러스트 생성",
+            "만화풍 이미지 생성",
+            "애니메이션 인페인팅",
+            "ControlNet 포즈 제어"
           ]
         },
-        "use_when": "애니메이션 일러스트 캐릭터 이미지를 만들거나 그림 일부만 자연스럽게 고쳐야 할 때"
+        "use_when": "애니메이션이나 만화풍 캐릭터 일러스트를 ComfyUI에서 생성하거나 일부 영역만 고쳐 그려야 할 때"
       }
     },
     "artokun/comfyui-mcp:plugin/skills/color-correction/SKILL.md": {
@@ -8783,17 +8784,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a145ae2050f50a27d219d8ff6017980afade9246",
+      "skill_md_hash": "0894dc08b7af85e69cdae4ab553060b5b79f3072",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Use `run_command` only after verifying the source and obtaining permission. The `npx skills find` and `npx skills add <owner/repo@skill>` workflow is also supported for skills.sh packages installed in",
-        "network_evidence": "Find, install, update, and remove MCP servers and skills",
+        "code_evidence": "config_set takes an array of commands shaped like OpenWrt's `uci` CLI:",
+        "network_evidence": "For third-party MCP servers, use `websearch` and `webfetch` to verify the official repository or registry entry",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자체의 설정을 바꿔 주는 스킬입니다. 모델, 제공자, 로그, 권한 등 config.yaml 항목을 찾아보고 변경안을 먼저 쌓아 두었다가, 사용자가 저장에 동의하면 한꺼번에 반영합니다. 이전 설정으로 되돌리는 롤백과 MCP 서버 및 스킬의 추가, 갱신, 삭제도 같은 흐름으로 다룹니다.",
+        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 주는 스킬입니다. 모델, 제공자, 로깅, 권한 같은 config.yaml 항목을 점검하고 변경안을 먼저 쌓아 보여 준 뒤, 사용자가 저장에 동의하면 그때 반영합니다. MCP 서버와 스킬을 찾아 추가하거나 갱신, 제거하는 안내도 함께 합니다. 잘못 바꾼 설정은 이전 버전으로 되돌릴 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8802,13 +8803,12 @@
           ],
           "use_cases": [
             "Coddy 설정 변경",
-            "모델 및 제공자 전환",
-            "MCP 서버 관리",
-            "스킬 설치와 삭제",
-            "설정 롤백"
+            "MCP 서버 설치",
+            "스킬 추가",
+            "설정 되돌리기"
           ]
         },
-        "use_when": "Coddy의 모델이나 제공자를 바꾸거나 MCP 서버, 스킬을 새로 설치하고 싶을 때"
+        "use_when": "Coddy의 모델을 바꾸거나 MCP 서버, 스킬을 추가하고 싶은데 설정 파일을 직접 고치기 어려울 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -23975,17 +23975,17 @@
     "lycfyi/yskills:skills/stale-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f74a2d6683cf269a3630686754736d592f517d20",
+      "skill_md_hash": "e33a0e480f497434785f5c7f092185710f5e6db9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "bash <this-skill-dir>/scripts/stale_check.sh [repo-path] [--target <branch>] [--no-fetch] [--all-worktrees]",
-        "network_evidence": "Read-only (only `git fetch --prune`). Trigger on /stale-check",
+        "network_evidence": "- `FETCH=failed` → every remote-derived number may be old; say so.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "현재 저장소나 작업 트리가 대상 브랜치보다 얼마나 뒤처졌는지, 이미 병합됐는지, 병합 뒤에도 커밋이 남았는지, 리베이스 시 충돌 가능성이 있는지를 진단해 줍니다. 결과는 DEAD, STALE, FRESH 같은 판정과 이유, 잃을 수 있는 작업 목록, 다음 단계 제안으로 한 화면에 정리됩니다. 브랜치를 리베이스하거나 삭제하지는 않고 상태만 확인합니다.",
+        "summary_ko": "현재 저장소나 브랜치, 워크트리가 대상 브랜치보다 얼마나 뒤처졌는지, 이미 병합됐는지, 병합 후 추가 커밋이 쌓였는지, 푸시되지 않았는지, 리베이스 시 충돌할지를 진단해 줍니다. 결과로 상태 판정과 함께 어떤 작업이 남아 있고 잃을 수 있는지, 다음에 할 일을 한 화면 분량으로 정리합니다. 저장소를 변경하지 않고 원격 정보만 갱신하며, 리베이스나 삭제는 직접 하지 않고 사용자가 요청할 때 별도로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23993,12 +23993,12 @@
           ],
           "use_cases": [
             "브랜치 상태 점검",
-            "worktree 정리 판단",
-            "병합 여부 확인",
-            "리베이스 충돌 예측"
+            "워크트리 정리",
+            "리베이스 충돌 예측",
+            "병합 여부 확인"
           ]
         },
-        "use_when": "오래된 worktree를 지워도 되는지 확인하고 싶은데 아직 남은 커밋이나 변경 파일이 있는지 알고 싶을 때"
+        "use_when": "오래된 브랜치나 워크트리를 지워도 되는지 확인하고 싶을 때"
       }
     },
     "lynxshu/rpgmakerdecrypter:skills/rpgmaker-decrypter/SKILL.md": {
@@ -34186,6 +34186,34 @@
           ]
         },
         "use_when": "새 기능을 코드 작성 전에 구조와 작업 순서로 나눠 계획해야 할 때"
+      }
+    },
+    "samsantosb/ship-it:skills/make-guidelines/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "95d1eb6c72aa2ef1272c795a4892b524cd509913",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "14. **Commit / branch / PR conventions** — message style, branch naming, PR description shape. Consumed by pr-flow (otherwise inferred from `git log` every run).",
+        "network_evidence": "12. **Data & migrations** — schema-change policy: additive-first, rollback plans, whether migrations ship in their own PR. Consumed by create-tasks' split rules and every card's Attention points.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "프로젝트의 기존 코드 패턴을 먼저 살펴 현재 방식을 제안안으로 올리고, 대화로 빠진 항목을 확인해 코드 스타일, 에러 처리, 로깅, 보안 등 엔지니어링 가이드라인 파일(GUIDELINES.md)을 만들어 줍니다. 저장소 전체용과 특정 모듈용 두 가지 범위를 지원하며, 모듈 규칙은 전체 규칙과 다른 부분만 기록합니다. 기존 파일이 있으면 차이를 보여 준 뒤에만 수정합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "엔지니어링 가이드라인 작성",
+            "코딩 규칙 정리",
+            "모듈별 규칙 관리"
+          ]
+        },
+        "use_when": "팀의 코딩 규칙과 금지 사항을 문서로 정리해 이후 작업 카드와 코딩 에이전트가 같은 기준을 따르게 하고 싶을 때"
       }
     },
     "samuraigpt/generative-media-skills:.opencode/skills/muapi-ad-creative/SKILL.md": {

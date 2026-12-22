@@ -469,45 +469,17 @@
     "aartiq/servicenow-mcp:plugins/nowaikit-skills/skills/nowaikit-ai-governance-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d02b750971fe13489e83973f8b58bea943d9fefd",
+      "skill_md_hash": "cf8e477c0a4998ed0fc97825428c4c1885ee0d82",
       "summary": {
         "accesses_network": true,
         "account_evidence": "This skill needs the NowAIKit connector or the NowAIKit plugin connected to your ServiceNow instance.",
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "Uses the NowAIKit MCP server for live ServiceNow data.",
+        "network_evidence": "This skill needs the NowAIKit connector or the NowAIKit plugin connected to your ServiceNow instance.",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "ServiceNow 인스턴스의 AI 자산, 승인 요청, 에이전트 실행 권한, Guardian 가드레일, MCP 노출, 런타임 상태를 한 번에 점검해 거버넌스 현황을 영역별 점수와 함께 보고서로 정리합니다. 발견 사항마다 심각도, 권장 조치, 예상 작업량과 30·60·90일 실행 계획이 붙어 CIO나 위험 관리 담당자가 우선순위를 정하는 데 쓸 수 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "AI 거버넌스 감사",
-            "AI 에이전트 접근 권한 점검",
-            "ServiceNow AI 자산 관리"
-          ]
-        },
-        "use_when": "ServiceNow에 등록된 AI 에이전트와 AI 자산이 승인과 가드레일 기준을 갖췄는지 감사 보고서로 확인해야 할 때"
-      }
-    },
-    "aaryan1524/visualize:SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e8cef6e1649cc4e9171adc1456c7ed04d6f3f3f7",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "other",
-        "code_evidence": "node <skill>/scripts/new-studio.mjs <slug> --topic \"<user prompt>\" [--dir <folder>] [--engine A|C] [--mode auto|interactive|studio]",
-        "network_evidence": "node <skill>/scripts/evidence-sources.mjs dist/<slug>.html --sources <folder>/.sources",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "원리나 과정을 눈으로 따라갈 수 있도록 오프라인에서 열리는 인터랙티브 3D 모델이나 단계별 시각 강의를 만들어 줍니다. 입력값을 바꾸면 모델과 결과가 함께 바뀌고, 여러 단계를 차례로 보며 인과 흐름을 이해할 수 있습니다. 설명에 근거가 되는 출처 목록과 검수 상태도 함께 제공합니다.",
+        "summary_ko": "ServiceNow 인스턴스의 AI 자산을 한눈에 점검해, 각 자산이 목록에 등록되고 승인되고 가드레일이 걸리고 접근이 통제되고 관찰되는지 확인할 수 있게 합니다. AI 에이전트별 실행 권한, 스킬이 쓰는 LLM 제공자, MCP와 A2A 노출, 런타임 상태를 묶어 점수와 함께 우선순위 있는 위험 목록을 보고서로 정리합니다. 경영진과 위험 관리 담당자가 읽을 수 있는 형식입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -515,12 +487,43 @@
             "developer"
           ],
           "use_cases": [
-            "원리 시각화",
-            "인터랙티브 시뮬레이션",
-            "단계별 시각 강의"
+            "AI 거버넌스 점검",
+            "AI 에이전트 접근 통제",
+            "MCP 노출 점검",
+            "가드레일 점검"
           ]
         },
-        "use_when": "기계나 알고리즘의 작동 원리를 조작하면서 결과 변화를 눈으로 확인하고 싶을 때"
+        "use_when": "ServiceNow의 AI 에이전트와 스킬이 승인과 통제를 제대로 거쳤는지 경영진에게 보고해야 할 때"
+      }
+    },
+    "aaryan1524/visualize:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1e5214df34066a53d3b1802265529aa674b3b233",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "Run the trusted skill’s `scripts/codebase.mjs` outside the target",
+        "network_evidence": "Use Node.js 24+ and Chrome or Chromium. Install dependencies once with `pnpm install` or `npm install`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "작동 원리나 변수에 따른 결과 변화를 눈으로 확인할 수 있는 오프라인 HTML 시각 자료를 만듭니다. 슬라이더와 조작으로 모델이 바뀌는 과정을 보는 탐색형과, 단계별 설명을 따라가는 학습형 중 상황에 맞는 형태를 고릅니다. 자료에는 근거 패널이 함께 들어가며, 요청하면 JavaScript나 TypeScript 코드 변경을 시각적으로 정리한 보고서도 만듭니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "작동 원리 시각화",
+            "인터랙티브 모델",
+            "단계별 시각 학습",
+            "JS/TS 코드 변경 리뷰"
+          ]
+        },
+        "use_when": "기계나 알고리즘이 움직이는 원리를 조작하며 이해하고 싶거나, 입력값을 바꿔 결과가 어떻게 달라지는지 시각적으로 보여 줘야 할 때"
       }
     },
     "abolfazlshahi/claude-capability-bridge-skill:SKILL.md": {
@@ -12672,34 +12675,63 @@
         "use_when": "여러 경쟁사의 블로그, 뉴스, 인물 변화를 정기적으로 확인해 마케팅이나 제품 전략에 반영해야 할 때"
       }
     },
-    "fahniazz/claude-shorts-skills:skills/minecraft-shorts/SKILL.md": {
+    "fahniazz/shorts-studio-skills:skills/minecraft-shorts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b73dd8dbd431db7343b23a9d9c351c8ab29e4b20",
+      "skill_md_hash": "a59601506bc516225863881bd98380a32f1614a2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "every game claim ([T] lines, rung rules, numbers) is asked to Google Gemini (gemini.google.com in",
-        "category": "writing",
+        "account_evidence": null,
+        "category": "other",
         "code_evidence": "python ~/.claude/skills/minecraft-shorts/scripts/gold_check.py due",
-        "network_evidence": "Claude delivers ONE `SCRIPT.md` per short",
+        "network_evidence": "Fact check: every game claim ([T] lines, rung rules, numbers) is asked to Google Gemini (gemini.google.com in",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "마인크래프트에서 직접 테스트할 수 있는 게임 규칙 충돌, 단계별 건물 성장, 공격에 대한 방어 연쇄 세 가지 공식 중 하나로 30~60초 숏츠 대본을 만듭니다. 영어와 인도네시아어 내레이션, 사실 확인 목록, 인게임 테스트 표, 촬영 준비 항목이 담긴 SCRIPT.md를 한 편씩 정리하며, 기본은 대본만 제공하고 녹화와 목소리는 사용자가 맡습니다.",
+        "subcategory": "misc",
+        "summary_ko": "마인크래프트 숏츠 대본을 영어와 인도네시아어로 함께 써 주는 스킬입니다. 게임 속 규칙을 시험하는 What-if, 건물이 단계별로 자라는 Ladder, 위협을 막는 과정이 연쇄로 이어지는 Stop-X 중에서 주제에 맞는 형식을 고르고, 나레이션과 테스트 목록, 촬영 준비표가 담긴 SCRIPT.md를 만듭니다. 대본은 사용자가 직접 녹화하고 더빙하는 것을 기본으로 합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "writer",
             "general"
           ],
           "use_cases": [
-            "마인크래프트 숏츠 대본",
-            "영어·인도네시아어 내레이션",
-            "인게임 테스트 목록",
-            "촬영 준비"
+            "마인크래프트 쇼츠 대본",
+            "영어 인도네시아어 나레이션",
+            "게임 규칙 테스트 기획"
           ]
         },
-        "use_when": "마인크래프트 숏츠 아이디어를 영상 대본으로 바로 옮기고, 영어와 인도네시아어 내레이션과 촬영 준비표까지 한 번에 받고 싶을 때"
+        "use_when": "마인크래프트 쇼츠 대본을 영어와 인도네시아어로 동시에 준비하고 싶을 때"
+      }
+    },
+    "fahniazz/shorts-studio-skills:skills/minecraft-story/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dc5607ecef01140df8e3957aba7c417b5c9faf06",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "1. Generate VO dari SCRIPT.md (minta OK user sebelum memakai kredit).",
+        "category": "design",
+        "code_evidence": "Cek pipeline tanpa server: `node SKILL/tests/run_tests.mjs` → harus \"0 gagal\".",
+        "network_evidence": "1. Generate VO dari SCRIPT.md (minta OK user sebelum memakai kredit).",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "마인크래프트 'In This World / In This Town' 형식의 2분 15초 스토리 영상을 만듭니다. 레퍼런스 대본의 전개 방식을 분석해 새 대본과 캐릭터를 정하고, 장면별 구도와 세트를 짠 뒤 게임 안에서 촬영해 세로형 영상으로 완성합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "writer",
+            "designer"
+          ],
+          "use_cases": [
+            "마인크래프트 스토리 영상",
+            "숏폼 영상 제작",
+            "카메라 연출",
+            "영상 대본 작성"
+          ]
+        },
+        "use_when": "레퍼런스 쇼츠를 참고해 마인크래프트 스토리 영상을 2분 15초 분량으로 만들고 싶을 때"
       }
     },
     "fal-ai-community/skills:skills/character-design/SKILL.md": {
@@ -15306,17 +15338,17 @@
     "griddynamics/rosetta:.claude/skills/sync-web-site/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "662bbc37611722dc51c19f27990389a2ff56ae30",
+      "skill_md_hash": "be017345c46db6847837c958fc6728bf889a9e5d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "Verify each by running Jekyll and checker scripts: `scripts/verify/ac_links.sh` and `ac_counts.py` catch dead links and stale counts.",
+        "code_evidence": "Use git to query last 5 days of commits with changes in target files",
         "network_evidence": "- **r3 is the shipped model; r2 is KTLO.** Plugins under `plugins/rosetta-<ide>[-light]` (one `core` folder; the five-set split is dormant) ship r3 (`bootstrap-alwayson.md` + one mode file, typed load",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "Rosetta 프로젝트의 로컬 *.md 변경을 웹 사이트 문서에 맞춰 옮기는 작업을 돕는 스킬입니다. 최근 커밋에서 바뀐 루트 문서와 웹 문서를 찾아 짝을 맞추고, 적용 전에 변경 계획을 먼저 보여 줍니다. 승인을 받은 뒤에만 웹 문서를 고칩니다.",
+        "summary_ko": "Rosetta 저장소의 로컬 *.md 변경을 웹 사이트 문서에 반영하는 작업 절차입니다. 최근 커밋을 보고 웹 페이지마다 바뀐 내용을 어떻게 넣을지 계획을 세운 뒤, 승인을 받으면 문서를 고치고 검증합니다. 대상 문서 짝의 제목과 본문 차이를 확인하고, 링크와 앵커가 깨지지 않았는지 점검합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15325,11 +15357,11 @@
           ],
           "use_cases": [
             "문서 동기화",
-            "웹 문서 갱신",
-            "문서 구조 점검"
+            "웹 문서 점검",
+            "링크 검증"
           ]
         },
-        "use_when": "Rosetta 저장소의 README나 docs 문서를 고친 뒤 웹 사이트 문서도 같은 내용으로 맞춰야 할 때"
+        "use_when": "저장소 문서를 고친 뒤 공개 웹 문서가 뒤처졌는지 확인하고 맞춰야 할 때"
       }
     },
     "growthack88/growth-marketing-os:skills/benchmark-analyst/SKILL.md": {
@@ -16873,7 +16905,7 @@
     "hyhmrright/brooks-lint:skills/brooks-debt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "95ba073bdf9ed869c785280a71bd66c138983685",
+      "skill_md_hash": "e3bb0ae1890f99846cc89f49d93df33ab3d3e4c3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -16883,7 +16915,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "코드베이스에서 변경을 어렵게 만드는 유지보수 문제를 찾아 여섯 가지 부채 위험으로 분류합니다. 변경 부담과 중복 원인을 묶은 뒤 고통과 확산 범위를 기준으로 우선순위를 매기고, 선행 조건에 맞춘 리팩터링 로드맵을 보고서로 제공합니다. 고전 공학서 14권의 관점을 기준으로 삼습니다.",
+        "summary_ko": "기존 코드베이스에서 변경을 어렵게 만드는 유지보수 문제를 찾아 종류별로 나누고, 고통의 크기와 영향 범위를 기준으로 우선순위를 매겨 줍니다. 위험 유형별로 묶은 뒤 선행 조건과 근거를 따라 상환 순서를 정하므로, 팀이 리팩터링 로드맵을 세우고 경영진에게 작업의 필요성을 설명하는 자료로 쓸 수 있습니다. 결과는 부채 요약 표가 포함된 보고서 형태로 나옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16893,11 +16925,10 @@
           "use_cases": [
             "기술 부채 평가",
             "리팩터링 우선순위",
-            "리팩터링 로드맵",
-            "유지보수성 점검"
+            "리팩터링 로드맵"
           ]
         },
-        "use_when": "레거시 코드 수정이 갈수록 느려져서 어디부터 정리할지 정하고, 리팩터링 계획의 필요성을 경영진에게 설명해야 할 때"
+        "use_when": "코드 변경이 자주 막히는데 팀이 어떤 기술 부채부터 갚아야 할지 정해야 할 때"
       }
     },
     "hyperb1iss/unifly:skills/unifly/SKILL.md": {

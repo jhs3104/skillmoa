@@ -4091,30 +4091,29 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5680be81c8ed1e00c8ec1ca4adc6692c776e6568",
+      "skill_md_hash": "142ea6bb0b09ebb6cf4b6d6a7ae9b442825acf31",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Claude Code (the `claude` CLI) is the default. With only `ANTHROPIC_API_KEY` set and no CLI login, the same `--provider claude` runs on the bundled Anthropic Agent SDK.",
         "category": "ai-agents",
         "code_evidence": "loki start --detach \"<task>\"          # or an issue ref or PRD path",
-        "network_evidence": "loki start --detach owner/repo#123` or the issue URL (`https://github.com/o/r/issues/42`)",
-        "requires_external_account": false,
+        "network_evidence": "When the loki-mode MCP server is connected, `loki_v10_run(ref, repo_path)` starts the same engine in the background",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "자율 소프트웨어 공장 엔진 Loki 10에 작업을 넘기고, 실행이 끝날 때까지 진행 상황을 따라가 결과와 풀 리퀘스트, 서명된 영수증을 알려 줍니다. 작업 텍스트, GitHub 이슈, Jira 이슈, PRD 파일 중 하나를 입력으로 받으며, 엔진이 작업 내용에서 검증 기준을 먼저 세운 뒤 구현과 검증을 거칩니다. 실행이 막히면 엔진이 던진 질문을 사용자에게 전달하고 답변을 받아 이어서 진행합니다.",
+        "summary_ko": "Loki Mode 엔진에 작업을 넘겨 자율적으로 소프트웨어를 만들거나 고치고 검증하게 합니다. 실행이 끝나면 결과, 생성된 풀 리퀘스트 링크, 서명된 영수증 경로와 비용을 평이한 말로 정리해 알려 줍니다. 작업 중 엔진이 질문을 하면 그 질문을 보여 주고 답을 전달하는 방식으로 진행합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 코드 구현",
-            "이슈 기반 개발",
-            "결과 검증",
-            "PR 생성"
+            "자율 코딩",
+            "소프트웨어 검증",
+            "풀 리퀘스트 생성"
           ]
         },
-        "use_when": "GitHub 이슈나 PRD 명세를 주고 검증 가능한 결과와 서명된 영수증까지 받고 싶을 때"
+        "use_when": "요청한 기능이나 수정을 사람이 지켜보지 않아도 끝까지 진행하고 검증 기록까지 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -8483,7 +8482,7 @@
     "cloudai-x/threejs-skills:skills/threejs-fundamentals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "85c223750c222dc91edd2c08383a6b3f7e7b85fe",
+      "skill_md_hash": "9551307adf37f9dabb0c267a22350ccbfc5ead89",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -8493,20 +8492,51 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "Three.js로 3D 장면을 처음부터 구성할 때 필요한 기본 설정을 정리한 스킬입니다. 장면과 안개, 카메라, 렌더러와 톤 매핑, 애니메이션 루프, 객체 계층과 변환, 기본 수학 유틸리티, 자원 정리 방법을 다루며 WebGLRenderer 예제와 WebGPURenderer·TSL 사용법을 함께 안내합니다. 화면 크기 변경 처리와 import map 설정 예시도 포함되어 있습니다.",
+        "summary_ko": "Three.js로 3D 장면을 처음부터 구성하는 방법을 정리한 스킬입니다. 씬과 안개, 카메라, 렌더러와 톤 매핑, 애니메이션 루프, 객체 계층과 변환, 수학 유틸리티, 리소스 정리를 다루며 WebGLRenderer를 기본으로 하고 WebGPURenderer와 TSL 사용법도 포함합니다. 리사이즈 처리와 자주 하는 실수의 수정 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "Three.js 장면 구성",
             "3D 카메라 설정",
-            "렌더러 설정",
-            "객체 배치와 변환"
+            "WebGL 렌더러 설정",
+            "3D 객체 배치"
           ]
         },
-        "use_when": "Three.js로 새 3D 장면을 만들면서 카메라, 렌더러, 창 크기 변경 처리를 설정해야 할 때"
+        "use_when": "Three.js로 3D 장면을 새로 만들고 카메라, 렌더러, 리사이즈 처리를 설정해야 할 때"
+      }
+    },
+    "cloudai-x/threejs-skills:skills/threejs-labels/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "44abc2448990ae1eb6353dab91ad74ec20d67d79",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "import { CSS2DRenderer, CSS2DObject } from \"three/addons/renderers/CSS2DRenderer.js\";",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "three.js 3D 장면에 이름표, 툴팁, 버튼, 웹페이지 같은 HTML 요소를 띄우는 방법을 안내합니다. 화면 위에 고정되는 CSS2D 라벨, 장면 표면에 기울어져 놓이는 CSS3D 패널, 캔버스 글자를 쓴 스프라이트 라벨을 상황에 맞춰 고를 수 있고, 가려진 라벨을 흐리게 처리하거나 라벨을 함께 지우는 코드 예제도 제공합니다. WebGPU와 TSL 환경에서 쓰는 방법도 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "3D 장면 라벨",
+            "툴팁 구현",
+            "HTML 오버레이",
+            "three.js 스프라이트 텍스트"
+          ]
+        },
+        "use_when": "three.js 장면 객체에 이름표나 설명 툴팁을 달거나 웹페이지와 iframe을 3D 화면에 넣어야 할 때"
       }
     },
     "cloudishai/skills:skills/cloudish/SKILL.md": {
@@ -15886,7 +15916,7 @@
     "haowjy/creative-writing-skills:skills/nonfiction-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0c60c2a955441b12741f7f360b45461fecba26bc",
+      "skill_md_hash": "7b069566b0ed00b1048dfc0a2d57c6d2e7c1899d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -15896,7 +15926,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "논문이나 기사, 칼럼의 주장을 먼저 정리하고, 출처 메모를 초안과 분리해 저장한 뒤 근거가 확실한 주장만 남기도록 글을 설계하고 고쳐 줍니다. 초안을 다듬기 전에 논리 순서와 근거의 빈틈을 점검하는 방식으로 진행하며, 확인되지 않은 수치나 오래된 정보는 숨기지 않고 표시합니다.",
+        "summary_ko": "기사, 에세이, 포스트, 리서치 글을 쓸 때 주장을 먼저 정리하고 출처 메모를 따로 모아 근거를 확인하도록 돕습니다. 구조와 논증을 먼저 점검한 뒤 문장을 다듬고, 낯선 독자가 따라갈 수 있는지도 살펴봅니다. 작성자의 기존 글 톤을 유지하는 방향으로 진행됩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -15905,12 +15935,12 @@
           ],
           "use_cases": [
             "기사 초안 작성",
-            "리서치 글 구성",
-            "출처 메모 관리",
-            "글 구조 점검"
+            "에세이 구성",
+            "출처 정리",
+            "글 퇴고"
           ]
         },
-        "use_when": "조사한 자료를 바탕으로 기사나 리서치 글의 주장과 구성을 잡고 초안을 고쳐야 할 때"
+        "use_when": "리서치한 자료를 바탕으로 기사나 에세이 초안을 써야 하는데 논지와 출처 정리가 흐트러져 있을 때"
       }
     },
     "harperreed/dotfiles:.claude/skills-archive/fleet-manager/SKILL.md": {
@@ -26526,6 +26556,36 @@
         "use_when": "안드로이드 폰에 광고나 번들 앱이 많아 느려졌고, 되돌릴 수 있는 방식으로 안전하게 정리하고 싶을 때"
       }
     },
+    "minih3/video-skills:skills/estimate-h3-cost/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "63793083ae1496ecd5b8c481448541e23f82e57b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "python3 -ISB scripts/h3_cost.py photo --budget-usd 1 --json",
+        "network_evidence": "Read public rates without an account or paid submission.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "finance",
+        "summary_ko": "MiniH3 영상 생성의 공개 요금표를 바탕으로 한 번의 영상 요청, 여러 번 시도할 때의 예산, 원본 분량에 따른 샷 분해, 스토리 각색, 구간별 재작업, 편집과 품질 검사, 보관 비용을 미리 계산합니다. 계산은 읽기 전용이며 계정 생성이나 결제, 파일 업로드 없이 진행됩니다. 결과는 USD 추정액과 계산에 쓴 요금 기준, 포함되지 않은 항목을 함께 정리해 줍니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "product"
+          ],
+          "use_cases": [
+            "영상 생성 비용 추정",
+            "예산 계산",
+            "구간별 재작업 비용",
+            "편집 비용 추정"
+          ]
+        },
+        "use_when": "영상 생성 전에 몇 번 시도할 수 있는지 예산을 나눠 보거나 구간별 재작업 비용을 알고 싶을 때"
+      }
+    },
     "minimax-ai/mcode-stack:stacks/ronny/skills/engineering-small-prs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -29335,7 +29395,7 @@
     "oaustegard/claude-skills:agent-routing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f963c76c2ea60bccc2fed776eb5369b802f7f223",
+      "skill_md_hash": "9ea207d11836c47ba253605c19b7bb6ded33ace5",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -29345,21 +29405,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "작업 종류와 검증 방법에 따라 서브에이전트에 Haiku, Sonnet, Opus 중 어느 모델과 어느 추론 강도를 줄지 정하는 기준을 제공합니다. 시도가 실패했을 때 같은 모델로 재시도할지 상위 모델로 올릴지도 함께 판단하도록 돕습니다. 판단 기준은 가격표가 아니라 작업 하나를 끝내는 데 드는 실제 비용입니다. 서브에이전트를 띄우기 전에 어떤 조합이 맞는지 점검하는 용도로 쓸 수 있습니다.",
+        "summary_ko": "Claude Code에서 하위 에이전트를 띄울 때 어떤 모델과 effort 수준을 줄지, 실패 시 재시도할지 상위 모델로 올릴지를 정하는 기준을 제공합니다. 작업의 출력 길이와 기계적 검증 가능 여부에 따라 경로를 고르고, 토큰 단가보다 완료 작업당 실제 비용을 기준으로 비교하도록 안내합니다. 실패한 시도를 재시도할 때 이전 diff와 실패 테스트 출력을 넘기는 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "서브에이전트 모델 선택",
-            "추론 강도 설정",
-            "실패 시 재시도 전략",
-            "에이전트 비용 점검"
+            "effort 수준 설정",
+            "실패 시 재시도와 에스컬레이션",
+            "에이전트 비용 비교"
           ]
         },
-        "use_when": "서브에이전트에 어떤 모델과 추론 강도를 줄지, 재시도할지 상위 모델로 올릴지 정해야 할 때"
+        "use_when": "하위 에이전트에 어떤 모델과 effort를 배정할지, 재시도할지 상위 모델로 올릴지 고민될 때"
       }
     },
     "obra/superpowers-skills:skills/collaboration/remembering-conversations/SKILL.md": {
@@ -31720,6 +31779,35 @@
           ]
         },
         "use_when": "착수 전에 팀이 읽고 검토할 수 있도록 코드 변경 계획을 근거가 붙은 설명 페이지로 정리해야 할 때"
+      }
+    },
+    "playlikemen/roblox-reels-skill:skills/captions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c4254b7a92bbbe28704b21b6ad8c5b135bf58b97",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "python scripts/captions.py stories/<slug>/voice/words.json out/<slug>/captions --start 0 --dur 10 \\",
+        "network_evidence": "python scripts/words_from_voice.py <voice.wav> <SCRIPT.md> <words.json> [en|id]",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "숏츠 영상의 음성에 맞춰 단어 단위로 자막을 만들어, 영상과 분리된 그린스크린 클립과 선택 시 알파 채널 ProRes 4444 파일로 내보냅니다. 흰색 대문자에 검은 외곽선과 그림자를 적용하고, 유튜브 숏츠의 버튼과 제목 영역을 피해 배치합니다. 애프터이펙트에서 키잉해 자막을 따로 편집할 수 있도록 자막 목록도 함께 제공합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "숏츠 자막 제작",
+            "그린스크린 자막 클립",
+            "음성 동기화 자막"
+          ]
+        },
+        "use_when": "숏츠 영상의 자막을 애프터이펙트에서 따로 편집할 수 있도록 그린스크린 클립으로 받아야 할 때"
       }
     },
     "pnp/sharepoint-skills:Skills/accessible-svg-icons/accessible-svg-icons/SKILL.md": {
@@ -34286,30 +34374,30 @@
     "sagargupta16/claude-cost-optimizer:plugins/cost-mode/skills/cost-mode/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "30ee82957fa1ac133d6f2e7b891701ffabc86a51",
+      "skill_md_hash": "f25e336506df8149e3ece6decc9249c6810e00e2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "- Verbose test/build output: suggest a PreToolUse hook that filters it to failures (Anthropic's costs page: tens of thousands of tokens down to hundreds). rtk (rtk-ai/rtk) proxies common dev commands;",
-        "network_evidence": "- Native caps already bound output: Bash about 30,000 characters inline (10,000 when it fails), MCP output and one Read 25,000 tokens; `/autocompact` moves auto-compaction from about 967K. No publishe",
+        "network_evidence": "- Native caps already bound output: Bash about 30,000 characters inline (10,000 when it fails), MCP output and one Read 25,000 tokens; `/autocompact` moves auto-compaction from about 400K. No publishe",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude Code 세션에서 응답을 짧게 줄이고, 단순 작업은 더 저렴한 모델로 넘기도록 제안하는 비용 절약 모드입니다. 불필요한 인사와 반복 요약을 빼고 기술적 내용과 경고는 그대로 유지합니다. 세션 중 캐시를 지키는 방법, 긴 출력을 줄이는 방법, 코드 읽기 순서도 함께 안내합니다.",
+        "summary_ko": "Claude Code에서 응답을 짧게 줄이고, 단순한 작업은 더 저렴한 모델로 넘기도록 안내하는 비용 절감 모드입니다. 기술적 내용과 코드 블록, 오류 메시지, 파괴적 작업 경고는 그대로 유지합니다. 모델 선택과 작업 방식, 세션 캐시 관리 방법도 함께 제시합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "토큰 비용 절감",
             "모델 선택",
-            "세션 캐시 관리",
+            "세션 관리",
             "응답 간결화"
           ]
         },
-        "use_when": "Claude Code 사용 비용이 빠르게 늘어 응답 길이와 모델 선택을 줄이고 싶을 때"
+        "use_when": "Claude Code 사용 요금이 부담되어 응답 길이와 모델 선택을 줄이고 싶을 때"
       }
     },
     "sakuradairong/omp-config:skills/astrbot-plugin-development/SKILL.md": {
@@ -42025,31 +42113,31 @@
     "xquik-dev/tweetclaw:skills/tweetclaw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9048ddb776aa28798edb1725a1b7a5c557d1f86c",
+      "skill_md_hash": "f47e2a2f5220b6539ea78494cb7660da0be5b0e1",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Create the key at [dashboard.xquik.com](https://dashboard.xquik.com/en/api-keys).",
-        "category": "other",
+        "account_evidence": "API key mode supports account-backed workflows and prepaid public reads.",
+        "category": "ai-agents",
         "code_evidence": "openclaw plugins install clawhub:@xquik/tweetclaw",
-        "network_evidence": "capabilities: {\"tools\":[\"explore\",\"tweetclaw\"],\"network\":[\"https://xquik.com/api/v1 through the plugin runtime\"",
+        "network_evidence": "The runtime injects credentials without exposing them to the agent.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "business-ops",
-        "summary_ko": "OpenClaw에서 X(트위터) 계정을 다루는 플러그인입니다. 글 게시와 답글, 트윗 검색, 팔로워 내보내기, 계정 모니터링을 Xquik 서비스를 통해 할 수 있습니다. 공개 변경이나 유료 호출 전에는 대상, 내용, 비용을 보여 주고 승인을 받은 뒤 진행합니다. Xquik은 X Corp와 제휴되지 않은 독립 서비스입니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "OpenClaw에서 X(트위터) 계정을 다루는 플러그인 가이드입니다. 글 게시와 답글, 트윗 검색, 팔로워 내보내기, 계정 모니터링을 Xquik 서비스를 통해 진행할 수 있게 돕습니다. 공개 글이나 비용이 드는 작업 전에는 대상과 내용, 비용을 보여 주고 명시적 승인을 받는 절차를 따릅니다. Xquik은 X Corp와 무관한 독립 서비스입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "X 트윗 검색",
+            "X 게시와 답글",
+            "트윗 검색",
             "팔로워 내보내기",
-            "계정 모니터링",
-            "게시물 작성"
+            "계정 모니터링"
           ]
         },
-        "use_when": "승인된 X 계정으로 트윗 검색이나 팔로워 내보내기를 하거나, 예약 없이 답글과 게시물을 올려야 할 때"
+        "use_when": "여러 X(트위터) 계정의 게시물 예약 없이 즉시 게시나 답글을 올리거나 팔로워 목록을 내보내야 할 때"
       }
     },
     "xr843/master-skill:capabilities/buddhist-citation/SKILL.md": {
