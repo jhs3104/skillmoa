@@ -3825,30 +3825,30 @@
     "ardia-browser/ardia:.agents/skills/optimize-ci/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c08a2f575b8d07fe9af6f8a29e796cf59fba5b02",
+      "skill_md_hash": "b1b5d4d6a7d29e173e327f01713366afbc5bd9cd",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Measure live usage, cost, and bottlenecks",
+        "account_evidence": "Run the audit script before reading or editing workflows:",
         "category": "devops",
         "code_evidence": "python3 .agents/skills/optimize-ci/scripts/audit.py",
-        "network_evidence": "Run the audit script before reading or editing workflows:",
+        "network_evidence": "Measure Ardia's GitHub Actions latency, cache health, and Blacksmith spend from live run data",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 읽어 워크플로 지연 시간, 캐시 상태, Blacksmith 러너 비용을 측정하고, 비용과 대기 시간을 가장 많이 줄일 수 있는 항목을 골라 줍니다. 변경은 보안 게이트, 캐시 신뢰, 테스트 범위를 유지한 채 검증 후 반영하는 순서로 진행됩니다.",
+        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 분석해 워크플로 지연 시간, 캐시 상태, Blacksmith 러너 비용을 측정하고, 효과가 큰 속도·비용 개선 항목을 찾아 줍니다. 제안한 변경은 로컬 검증과 PR 실행 측정으로 확인한 뒤 반영하는 절차를 따릅니다. 보안 검사, 취약점 관문, 캐시 신뢰 규칙, 테스트 범위는 유지하는 전제로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 속도 개선",
-            "Blacksmith 비용 절감",
-            "GitHub Actions 캐시 점검",
+            "CI 최적화",
+            "GitHub Actions 비용 절감",
+            "캐시 정리",
             "러너 크기 조정"
           ]
         },
-        "use_when": "CI 실행이 느려졌거나 Blacksmith 청구 비용을 줄이고 싶은데 어느 워크플로부터 손봐야 할지 모를 때"
+        "use_when": "CI 실행이 느려졌거나 Blacksmith 러너 비용이 늘어 워크플로를 줄여야 할 때"
       }
     },
     "ardia-browser/ardia:.agents/skills/stats/SKILL.md": {
@@ -5192,7 +5192,7 @@
     "berabuddies/semia:packages/semia-plugins/claude-code/skills/semia/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "923b54729a1308d162ceec152a74ed8f27fb6540",
+      "skill_md_hash": "09279f3eb19d87d0638879c06a19cab381db79af",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -5202,19 +5202,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "Semia는 Claude Code 세션 안에서 에이전트 스킬을 점검해, 스킬이 보이는 동작상 위험을 근거 문장과 함께 정리하는 감사 도구입니다. 점검 결과는 심각도별 건수와 주요 발견 항목으로 요약되고, 마크다운 보고서와 GitHub 체크용 SARIF 파일로 저장됩니다. 대상 스킬 본문의 인용 근거가 실제 텍스트에 있는지도 검증합니다.",
+        "summary_ko": "Claude Code 안에서 대상 스킬의 동작 위험을 점검하는 감사 도구입니다. 스킬의 기능을 구조화해 정리하고, 보안 규칙으로 탐지한 결과를 요약 보고서로 받아볼 수 있습니다. 대상 스킬의 텍스트는 신뢰하지 않는 입력으로 다루며, 결과는 근거 인용과 함께 제시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 스킬 보안 점검",
-            "스킬·플러그인 행동 위험 감사",
+            "스킬 보안 점검",
+            "동작 위험 감사",
             "SARIF 보고서 생성"
           ]
         },
-        "use_when": "외부에서 받은 스킬이나 플러그인이 과도한 동작을 하는지 설치 전에 확인해야 할 때"
+        "use_when": "설치하려는 서드파티 에이전트 스킬이 어떤 명령이나 외부 접속을 하는지 확인하고 싶을 때"
       }
     },
     "bergside/awesome-design-skills:skills/basic/SKILL.md": {
@@ -32635,29 +32635,30 @@
     "qbeka/jev-job-search:.claude/skills/add-source/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c4a12ed4d6bc096d67efaf44ebd283dc1ae8c16f",
+      "skill_md_hash": "dbe9b24f5df2c52288faa211cb7af2db695dcf16",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Write the source in `src/sources/<name>.ts`, in the shape of the closest shipped one",
-        "network_evidence": "Use WebFetch on the link.",
+        "code_evidence": "Run `npx tsc --noEmit && npx vitest run`. Then query the new source",
+        "network_evidence": "Inspect it.** Use WebFetch on the link.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "채용 공고가 올라오는 사이트나 공개 목록을 이 도구가 읽는 새 출처로 등록하도록 도와줍니다. 링크를 확인해 공고 데이터가 어떤 형태로 제공되는지 살피고, 기존 출처와 같은 방식으로 읽는 코드를 작성합니다. 저장한 샘플로 오프라인 테스트를 통과한 뒤 새 출처 하나만으로 실제 조회해 결과 수와 첫 공고들을 보여 주고, 사용자가 확인한 뒤에야 등록합니다. 로그인이 필요하거나 자동 읽기를 막는 사이트는 이유와 함께 거절합니다.",
+        "summary_ko": "채용 공고가 올라오는 사이트나 공개 목록을 도구가 읽는 소스로 추가해 주는 스킬입니다. 사이트에서 공고가 제공되는 방식을 살펴본 뒤 기존 소스와 같은 형태의 코드와 테스트를 작성합니다. 새 소스만 골라 실제 조회 결과를 확인하고, 사용자가 괜찮다고 하면 수집 목록에 등록합니다. 기업 채용 페이지가 Greenhouse, Lever, Ashby인 경우에는 새 소스 대신 기업 목록에 추가하는 방식으로 처리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
+            "developer",
             "general"
           ],
           "use_cases": [
             "채용 공고 수집",
-            "새 채용 출처 추가",
-            "채용 게시판 연동"
+            "채용 소스 추가",
+            "공고 목록 연동"
           ]
         },
-        "use_when": "/discover가 다루지 않는 회사 채용 게시판이나 공개 채용 목록을 검색 대상에 추가하고 싶을 때"
+        "use_when": "직접 찾은 채용 게시판이나 공개 공고 목록을 기존 검색 대상에 넣고 싶을 때"
       }
     },
     "qdrant/skills:skills/qdrant-clients-sdk/SKILL.md": {
@@ -39628,35 +39629,6 @@
         "use_when": "유튜브나 틱톡 광고, 홍보 영상 링크를 받아 누가 무엇을 파는지 빠르게 파악해야 할 때"
       }
     },
-    "tonydzi/second-brain-starter-kit:skills/ask-any/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "568e39f17fc7e4f5661a2b6624d532cf904a3ace",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Codex, Grok, Gemini, Claude CLI 등 여러 벤더의 로그인 세션 또는 구독이 필요합니다.",
-        "category": "ai-agents",
-        "code_evidence": "python ~/.claude/scripts/llm_ask.py --prompt \"задание\"",
-        "network_evidence": "Codex, Grok, Gemini 등 외부 LLM 벤더에 프롬프트를 보내 응답을 받습니다.",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude 구독 한도가 떨어지거나 특정 벤더가 응답하지 않을 때, 같은 작업을 Codex, Grok, Gemini, Claude CLI에 동시에 보내 먼저 나온 유효한 답을 받는 스킬입니다. 빠른 답을 원하면 경주 방식, 순서대로 시도하면 순차 방식, 여러 의견을 비교하려면 전체 수집 방식을 고를 수 있습니다. 에이전트에게 파일 작업을 맡기는 경로도 함께 제공합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "다중 모델 질의",
-            "Claude 한도 대체",
-            "모델 답변 비교"
-          ]
-        },
-        "use_when": "Claude 사용 한도가 소진되어 루틴이 멈췄는데 다른 모델로 같은 작업을 이어가야 할 때"
-      }
-    },
     "toolboxmd/karpathy-wiki:skills/karpathy-wiki-capture/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -41992,17 +41964,17 @@
     "winklore/ricksclips-style-shorts:plugins/ricksclips-style-shorts/skills/ricksclips-style-shorts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dc5453c292a4fba72c137b7ffdc4ab88c1dc3288",
+      "skill_md_hash": "96011401a9aab2af6f4bfe58dd13ccecf82af116",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Run `python checks/still_frame.py ref <folder>` once to get the motion thresholds from their hooks.",
-        "network_evidence": "Setup: Node 18+, `cd starter && npm install`, preview with `npx remotion studio`, render with",
+        "category": "other",
+        "code_evidence": "npx remotion render Hook out/hook.mp4",
+        "network_evidence": "npm ci",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Ricks Clips 스타일의 세로형 애니메이션 이야기 쇼츠를 만듭니다. 납작한 2D 카드 캐릭터가 조명과 그림자가 살아 있는 3D 배경 안에서 연기하며, 장면의 모든 프레임을 코드로 구성합니다. 제작은 8단계로 진행되고, 정해진 프롬프트와 수치를 따르며, 기준 영상과 움직임과 카메라를 비교하는 점검을 통과한 장면만 확인하도록 안내합니다.",
+        "subcategory": "misc",
+        "summary_ko": "세로형 1080x1920, 30fps 약 60초 분량의 애니메이션 이야기 숏츠를 만드는 절차를 다룹니다. 납작한 2D 카드 캐릭터를 3D 조명 세트에 배치하고, 단계별 작업 순서와 정해진 프롬프트, 정지 화면 움직임 측정, 카메라 부드러움 점검, 충돌 점검을 거쳐 완성본을 확인합니다. 참고 영상의 수치를 측정해 맞추는 방식이며, 각 단계마다 기준표에 따라 통과 여부를 판단합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -42010,13 +41982,13 @@
             "developer"
           ],
           "use_cases": [
-            "애니메이션 쇼츠 제작",
-            "역사 이야기 영상",
-            "세로형 영상 점검",
-            "카메라 연출"
+            "애니메이션 숏츠 제작",
+            "2D 캐릭터와 3D 배경 합성",
+            "영상 움직임 점검",
+            "Remotion 렌더링"
           ]
         },
-        "use_when": "역사나 이야기를 다루는 1080x1920 세로형 애니메이션 쇼츠를 Ricks Clips 스타일로 만들거나 기존 장면을 측정하고 고쳐야 할 때"
+        "use_when": "역사나 이야기를 2D 캐릭터와 3D 배경의 세로형 애니메이션 숏츠로 만들고 싶은데 화면 밝기와 움직임을 수치로 확인하고 싶을 때"
       }
     },
     "with-pebbly/aseprite-ai-artist:skills/animate/SKILL.md": {

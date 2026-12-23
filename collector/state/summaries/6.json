@@ -3666,31 +3666,30 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "446b4980e6280de7b3b22662b7a7ba3b5547e5f1",
+      "skill_md_hash": "6739c3cdfeb3b53c7d346389377b21dc1168802a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "It notarizes the app and the DMG with the `ardia` notarytool profile (an App Store Connect API key in the login keychain, set up 2026-09-26) and",
+        "account_evidence": "Only sign-package and intel-sign-package receive Developer ID and notary credentials.",
         "category": "devops",
         "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
         "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Ardia 브라우저의 새 버전을 만들어 배포하는 전 과정을 안내합니다. git 로그로 릴리스 노트를 쓰고, 버전을 올리고, 빌드와 서명을 거쳐 설치 테스트를 한 뒤, GitHub 릴리스와 자동 업데이트 피드를 게시하고 공식 사이트를 갱신합니다. 안정판과 나이틀리 채널을 나눠 각각의 점검 순서를 따릅니다.",
+        "summary_ko": "Ardia 브라우저의 새 버전을 만들어 배포까지 한 번에 진행합니다. git 로그로 릴리스 노트를 쓰고, 버전을 올리고, 빌드와 서명과 패키징을 거쳐 숨겨진 인스턴스에서 스모크 테스트를 하고, GitHub 릴리스와 Sparkle 업데이트 피드를 발행합니다. 마지막으로 ardia.dev의 릴리스 노트, 다운로드 링크, 랜딩 페이지 문구와 스크린샷을 새 버전에 맞춰 갱신합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "릴리스 배포",
+            "앱 릴리스",
             "릴리스 노트 작성",
-            "버전 올리기",
-            "자동 업데이트 피드 게시",
+            "업데이트 피드 발행",
             "사이트 배포"
           ]
         },
-        "use_when": "Ardia 버그 수정을 묶어 나이틀리나 안정판 새 버전을 배포하고 릴리스 노트와 사이트까지 올려야 할 때"
+        "use_when": "여러 수정을 묶어 Ardia의 새 야간 빌드나 정식 버전을 사용자에게 배포해야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -26919,17 +26918,17 @@
     "neondatabase/agent-skills:plugins/antigravity/skills/neon-auth/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f272649c4aeb6f14bddfd49ba97d4c1e094fa45",
+      "skill_md_hash": "300b7a73ede4f5e9334a908ea2f49e4f01891fff",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Before enabling Managed Auth, confirm the project is on AWS and does not use IP Allow or Private Networking.",
         "category": "security",
-        "code_evidence": "npx",
-        "network_evidence": "Fetch the neon skill from https://neon.com/docs/ai/skills/neon/SKILL.md",
-        "requires_external_account": false,
+        "code_evidence": "neon neon-auth status",
+        "network_evidence": "If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "auth",
-        "summary_ko": "Neon 데이터베이스 안에서 사용자와 세션을 관리하는 Managed Better Auth 로그인을 새 앱에 붙이는 방법을 안내합니다. 이메일·비밀번호, 소셜 로그인, 이메일 인증, 비밀번호 재설정, 조직 기능을 구성하고 가입과 로그인, 세션 유지, 보호된 화면 접근을 확인하는 순서로 진행합니다. 기존 인증 시스템이 있으면 그대로 두는 것을 기본으로 하고, Supabase Auth에서 옮기는 경우의 주의점도 함께 다룹니다.",
+        "summary_ko": "Neon의 관리형 Better Auth로 앱에 이메일·소셜 로그인, 이메일 OTP, 비밀번호 재설정 같은 인증 기능을 붙이는 방법을 안내합니다. 사용자와 세션은 Neon Postgres의 neon_auth 스키마에 저장되어 SQL로 조회할 수 있고, 기존에 쓰던 인증 서버가 있으면 그대로 유지하는 것을 기본으로 판단합니다. 지원되지 않는 플러그인이 꼭 필요하면 자체 관리형 Better Auth로 옮기는 경로를 따로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26937,12 +26936,12 @@
           ],
           "use_cases": [
             "로그인 구현",
-            "Neon Auth 설정",
             "소셜 로그인 연동",
-            "Supabase Auth 이전"
+            "Supabase Auth 마이그레이션",
+            "OAuth 서버 구성"
           ]
         },
-        "use_when": "새 앱에 로그인 기능을 넣어야 하는데 기존 인증 시스템이 없어 Neon 데이터베이스와 함께 쓸 로그인을 구성해야 할 때"
+        "use_when": "새 앱에 로그인 기능을 붙이거나 Supabase Auth에서 Neon 인증으로 옮겨야 할 때"
       }
     },
     "neonglay/inventor-mcp:skills/inventor-modeling/SKILL.md": {
@@ -38657,34 +38656,6 @@
           ]
         },
         "use_when": "자체 호스트에 Buzz 릴레이를 올렸는데 에이전트가 채널을 찾지 못하거나 응답하지 않을 때"
-      }
-    },
-    "tonydzi/second-brain-starter-kit:skills/arch/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "76aa8e9a9fe11969788a647716ceb51dd1888214",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "python \"$IMPORTS_ROOT/arch/arch_status.py\"",
-        "network_evidence": "(vault, import scripts, scheduled tasks, MCP servers, SQLite databases, hooks, skills,",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "second-brain-starter-kit의 /arch는 볼트, 예약 작업, MCP 서버, SQLite 데이터베이스, 훅, 스킬, 대시보드로 이루어진 시스템 구성을 한 장의 지도로 보여 줍니다. 어떤 구성 요소가 정상이고 어떤 것이 멈췄는지 알려 주어, 공용 인프라를 바꾸기 전에 영향받을 부분을 미리 확인할 수 있습니다. 변경한 뒤에는 다시 스캔해 지도가 실제 상태와 어긋나지 않도록 맞춥니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "시스템 상태 점검",
-            "인프라 변경 영향 확인",
-            "장애 원인 찾기"
-          ]
-        },
-        "use_when": "공용 예약 작업, 스크립트, MCP, 데이터베이스를 바꾸기 전후에 어느 부분이 영향을 받는지 확인해야 할 때"
       }
     },
     "topoteretes/cognee:.agents/skills/cognee-docker/SKILL.md": {

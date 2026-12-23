@@ -828,7 +828,7 @@
     "addyosmani/agent-skills:skills/api-and-interface-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ce58d72ed0ee6568400f36564c94becfaeede717",
+      "skill_md_hash": "570ab9b81946b77ec6946d0793cf79174a93fd1f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -838,7 +838,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "REST API, GraphQL 스키마, 모듈 경계, 컴포넌트 props처럼 코드끼리 주고받는 인터페이스를 먼저 계약으로 정의하고 설계하도록 돕습니다. 에러 응답 형식을 하나로 통일하고, 입력 검증을 시스템 경계에서만 하며, 필드는 추가 방식으로 확장해 기존 사용자가 깨지지 않게 하는 기준을 다룹니다. 결제처럼 재시도가 중복 실행으로 이어질 수 있는 요청에는 멱등성 키를 발급 기준부터 저장, 충돌 처리, 보존 기간까지 점검하는 방법을 제시합니다.",
+        "summary_ko": "REST API, GraphQL 스키마, 모듈 경계, 컴포넌트 props처럼 코드끼리 주고받는 공개 인터페이스를 먼저 계약으로 정의하고, 오류 응답 형식과 페이지네이션, 필드 추가 방식을 일관되게 잡도록 안내합니다. 결제처럼 재시도가 위험한 요청에는 멱등성 키를 어떻게 만들고 중복 요청을 어떻게 처리할지도 단계별로 설명합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -846,12 +846,12 @@
           ],
           "use_cases": [
             "API 설계",
-            "REST 엔드포인트 설계",
             "인터페이스 계약 정의",
-            "멱등성 키 설계"
+            "오류 응답 형식 통일",
+            "멱등성 키 처리"
           ]
         },
-        "use_when": "새 API 엔드포인트나 모듈 간 계약을 설계하면서 이후 변경에도 기존 소비자가 깨지지 않게 하고 싶을 때"
+        "use_when": "새 API 엔드포인트나 모듈 경계를 설계하면서 프론트엔드와 백엔드가 어떤 형식으로 데이터를 주고받을지 정해야 할 때"
       }
     },
     "adithya-s-k/manim_skill:skills/manimce-best-practices/SKILL.md": {
@@ -6380,29 +6380,30 @@
     "byrgenwerth-labs/game-decompilation-skill-for-claude:.claude/skills/matcher/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a759b3056f83e658be4c042d41ef104d590ba452",
+      "skill_md_hash": "989507c20ed36fbe5f2461059c9e3a21c1a3f831",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Compare from the first real divergence",
+        "code_evidence": "Run `rules <unit>`.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "게임 바이너리의 원본 컴파일러 출력과 바이트 단위로 일치하는 C/C++ 함수와 클래스를 재구성하도록 돕습니다. 일치 여부와 함께 소스가 원래 개발팀이 작성했을 법한 코드인지 점검하고, 막힌 함수는 원인을 분류해 다음 단계를 정리합니다. 작업 결과는 함수별 점수 변화, 규칙 상태, 구조 보정 근거, 시도한 컴파일러 옵션, 남은 과제로 보고합니다.",
+        "summary_ko": "게임 바이너리의 C/C++ 함수, 클래스, 전역 변수를 원본 컴파일러로 다시 빌드해 바이트가 정확히 일치하도록 소스를 복원합니다. 일치 여부뿐 아니라 원래 개발팀이 작성했을 법한 읽기 쉬운 코드인지도 함께 점검하며, 바이트만 맞추는 편법이 쓰인 함수는 미완료로 표시합니다. 정체된 함수는 원인을 분류한 뒤 다음 작업을 제안합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "게임 역컴파일",
-            "함수 바이트 매칭",
-            "C/C++ 소스 재구성"
+            "게임 디컴파일",
+            "함수 바이트 일치",
+            "소스 복원",
+            "클래스 구조 복원"
           ]
         },
-        "use_when": "역컴파일 중인 게임의 함수가 원본 바이너리와 일치하지 않거나, 일치 판정을 받은 함수의 소스가 규칙을 통과하는지 확인해야 할 때"
+        "use_when": "게임 바이너리와 바이트가 일치하지 않는 함수를 소스로 복원하고 일치 여부를 확인해야 할 때"
       }
     },
     "bytebase/dbhub:plugin/skills/setup/SKILL.md": {
@@ -15003,17 +15004,17 @@
     "google/elephant-goldfish-model:skills/egm-brainstorm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "181da6033fb42d5bc6421ff7160feb6055551585",
+      "skill_md_hash": "18862e461d5be44803b07c25dc5a2990d8ad3eaa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Spawn each subagent with your harness's subagent tool",
+        "code_evidence": "Execute the active Format Module's `## Stage Artifacts` (writing or keeping the artifact dictated for the selected option), `## Validation Commands`",
         "network_evidence": "Share https://egm.dev/install for supported applications and full-plugin installation (human-only link; do not fetch it).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "아직 정리되지 않은 아이디어를 질문과 검토를 거쳐 가설로 다듬는 브레인스토밍 스킬입니다. 여러 관점의 Goldfish 검토자가 같은 아이디어를 병렬로 평가하고, 그 결과를 모은 concepts_brief.md 파일을 만들어 줍니다. 사용자가 방향을 확정하면 공개용 RFC로 게시하거나 egm-draft로 정식 설계 문서를 시작할 수 있습니다. 검토자는 아이디어의 약점과 반론을 먼저 짚으며, 결과는 채팅 대신 파일로 저장됩니다.",
+        "summary_ko": "EGM 모델의 아이디어 단계에서, 막연한 기능 개념을 질문과 검토를 거쳐 검증 가능한 가설로 정리하는 대화형 브레인스토밍 도구입니다. 여러 관점의 Goldfish 검토 결과를 concepts_brief.md 작업 메모로 정리하고, 확정되면 RFC 요약을 만들거나 egm-draft로 넘길 수 있도록 준비합니다. 검토 과정에서 약점과 반론을 먼저 짚어 주며, 사용자가 방향을 정한 뒤 다음 단계를 고르게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15023,10 +15024,10 @@
           "use_cases": [
             "기능 아이디어 검토",
             "RFC 초안 작성",
-            "설계 전 브레인스토밍"
+            "설계 가설 정리"
           ]
         },
-        "use_when": "새 기능 아이디어를 팀에 공유하기 전에 문제 정의와 범위를 검토하고 싶을 때"
+        "use_when": "기능 아이디어가 아직 막연해서 문제 정의와 제약을 정리한 뒤 팀 검토용 RFC로 만들고 싶을 때"
       }
     },
     "google/rust-skills:unsafe_rust_review_experimental/evals/unsafe-rust/frozen-packages/072a5c9d1b0000d04986f92a62ecc0ee2c7ff60c931c3fcd500128739c06c106/SKILL.md": {
@@ -41356,30 +41357,31 @@
     "wiltodelta/remove-ai-watermarks:skills/remove-ai-watermarks/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e736e8f14e93dfeea87b305f7488cefd25e76848",
+      "skill_md_hash": "311c8301a6bf3d7861a2bdfc16d2c0a030e0263e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": "python3 <skill-root>/scripts/probe.py",
         "network_evidence": "Installer may be uv, pipx, pip, or Homebrew.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "remove-ai-watermarks CLI로 이미지, 영상, 오디오, 텍스트에 남은 AI 생성 표시를 점검하고 제거합니다. 먼저 생성 출처와 메타데이터를 확인해 어떤 표시가 있는지 알려 주고, 사용자가 만든 파일의 복사본에 제거를 적용한 뒤 제거 전후 보고서를 비교해 보여 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "이미지, 영상, 음성, 텍스트에 붙은 AI 생성 표시와 메타데이터를 확인하고, 원본은 그대로 둔 채 별도 사본에서 워터마크를 제거하는 CLI를 에이전트가 안전하게 다루도록 안내합니다. 실행 전 로컬 환경을 점검하고, 먼저 식별한 뒤 필요한 명령만 실행해 제거 전후 보고서를 비교합니다. 제3자 유료 자산의 워터마크는 다루지 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "designer",
-            "writer"
+            "general",
+            "developer"
           ],
           "use_cases": [
             "AI 워터마크 제거",
             "AI 생성 여부 확인",
-            "메타데이터 정리"
+            "메타데이터 정리",
+            "보고서 비교"
           ]
         },
-        "use_when": "직접 만들었거나 편집한 이미지나 영상에 붙은 AI 생성 표시를 확인하고 지워야 할 때"
+        "use_when": "내가 만든 AI 이미지에서 Gemini 표시나 메타데이터를 지우고 원본과 결과를 비교해야 할 때"
       }
     },
     "win4r/museai-skills:opt/hatch/skills/booking/SKILL.md": {
@@ -42967,30 +42969,30 @@
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/agent-models/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6f3eafdf29c611ed0bc0fd26ea412185e583db8d",
+      "skill_md_hash": "44e33e6e72faca5cade9d1bcd7eef4837ee925fb",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "verify launches each CLI and spends one short request per family, so the CLIs' accounts are needed.",
+        "accesses_network": false,
+        "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "agent_models.py show                      # every family and role, resolved",
-        "network_evidence": "agent_models.py verify                    # launch each CLI once and read back what it ran on",
-        "requires_external_account": true,
+        "network_evidence": null,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude, Codex, Agy 등 여러 AI 에이전트 역할이 어떤 모델과 추론 강도로 실행되는지 한 레지스트리 파일에서 확인하고 바꾸는 방법을 안내합니다. 설정이 실제로 적용됐는지 점검하는 절차와 새 실행 스크립트가 모델 값을 하드코딩하지 않도록 맞추는 방법도 함께 다룹니다.",
+        "summary_ko": "Claude, Codex, Agy, Grok 등 여러 에이전트 역할이 어떤 모델과 추론 강도로 돌아가는지 한 레지스트리 파일에서 확인하고 바꾸는 방법을 안내합니다. 설정이 실제로 적용됐는지 점검하는 명령과, 새 스크립트가 모델을 실행할 때 레지스트리 값을 읽도록 맞추는 절차도 다룹니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 모델 설정 확인",
-            "모델과 추론 강도 변경",
-            "설정 반영 점검",
-            "실행 스크립트 모델 설정"
+            "모델 설정 관리",
+            "에이전트 모델 점검",
+            "추론 강도 변경",
+            "설정 드리프트 확인"
           ]
         },
-        "use_when": "에이전트가 어떤 모델로 도는지 확인하거나 모델과 추론 강도를 바꾸려는데 설정이 반영되지 않는 것 같을 때"
+        "use_when": "에이전트가 어떤 모델로 실행되는지 확인하거나 모델과 추론 강도를 바꾸려는데 설정이 반영되지 않을 때"
       }
     },
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/ci-mockup-figure/SKILL.md": {

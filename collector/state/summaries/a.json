@@ -7608,17 +7608,17 @@
     "cherryhq/cherry-studio:.agents/skills/gh-create-pr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "121b56ed03f2f0274d5c442b2a1f4533a787490a",
+      "skill_md_hash": "437840a955cc769e480d974263cd24695a7c044f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "gh auth status",
-        "category": "development",
+        "category": "devops",
         "code_evidence": "command -v gh >/dev/null 2>&1 || {",
         "network_evidence": "gh extension install github/gh-stack",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "CherryHQ 저장소의 PR 템플릿을 읽고 모든 섹션을 빠짐없이 채운 GitHub PR을 만들거나 갱신합니다. 브랜치 기준과 변경 범위를 확인하고, 검증 증거를 모아 PR 본문에 정리하며, 해당 없는 항목은 이유와 함께 N/A나 None으로 표시합니다. 릴리스 핫픽스와 스택 PR의 규칙도 함께 따릅니다.",
+        "subcategory": "release",
+        "summary_ko": "Cherry Studio 저장소에서 PR 템플릿의 모든 섹션을 채운 GitHub 풀 리퀘스트를 만들거나 갱신하는 절차를 안내합니다. 현재 브랜치의 변경 범위와 검증 결과를 바탕으로 PR 본문을 작성하고, 해당 없는 항목은 N/A나 None으로 표시해 누락 없이 제출하도록 돕습니다. 베이스 브랜치 판단, 초안 생성 후 준비 완료 전환, 검증 보고서 연결까지 순서대로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7627,11 +7627,11 @@
           "use_cases": [
             "PR 생성",
             "PR 본문 작성",
-            "PR 템플릿 준수",
-            "릴리스 핫픽스 PR"
+            "PR 갱신",
+            "베이스 브랜치 선택"
           ]
         },
-        "use_when": "저장소 템플릿에 맞춰 PR 본문과 검증 결과를 갖춘 pull request를 열거나 수정해야 할 때"
+        "use_when": "Cherry Studio 저장소에서 작업한 브랜치를 템플릿 규칙에 맞는 PR로 올리거나 기존 PR 본문을 고쳐야 할 때"
       }
     },
     "chiruu12/oss-skills:skills/oss-explore-repo/SKILL.md": {
@@ -19693,17 +19693,17 @@
     "kalarislabs/research-agent-skills:skills/academic-plotting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "418107a395fcef0f8f69f0700bd95b7b67b2d134",
+      "skill_md_hash": "3fc77cfb38718488da0a66f1103fe965524d5ef7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- [ ] Obtain Gemini API key (`GEMINI_API_KEY` env var)",
-        "category": "data",
-        "code_evidence": "- [ ] Generate script at `figures/gen_fig_<name>.py`, run for 3 attempts",
-        "network_evidence": "response = client.models.generate_content(",
+        "account_evidence": "Obtain Gemini API key (`GEMINI_API_KEY` env var)",
+        "category": "documents",
+        "code_evidence": "python figures/gen_fig_<name>.py",
+        "network_evidence": "client = genai.Client(api_key=API_KEY)",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "visualization",
-        "summary_ko": "학회 논문의 방법 설명이나 실험 결과를 바탕으로 그림을 만들어 줍니다. 구성 요소와 데이터 흐름이 드러나는 아키텍처 다이어그램은 네 가지 시각 스타일 중 하나를 골라 AI 이미지 생성으로 그리고, 수치 데이터는 비교 구조에 맞는 차트 종류를 골라 matplotlib과 seaborn으로 PDF와 PNG 파일로 저장합니다. 논문 전체의 색상과 표기를 일관되게 맞추도록 안내합니다.",
+        "subcategory": "diagram",
+        "summary_ko": "논문 본문이나 실험 결과를 넣으면 ML 학회 논문에 쓸 그림을 만들어 줍니다. 구조나 흐름을 설명하는 내용은 Gemini로 다이어그램을 그리고, 수치 데이터는 matplotlib과 seaborn으로 차트를 그립니다. 데이터의 형태를 보고 선 그래프, 막대 그래프, 히트맵 등 차트 종류를 골라 줍니다. 그림마다 생성 스크립트와 PDF, PNG 파일을 함께 저장합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19713,10 +19713,11 @@
           "use_cases": [
             "논문 그림 제작",
             "아키텍처 다이어그램",
-            "실험 결과 차트"
+            "실험 결과 차트",
+            "학회 논문 시각화"
           ]
         },
-        "use_when": "학회 논문에 넣을 아키텍처 그림이나 실험 결과 차트를 한 번에 맞춰 만들어야 할 때"
+        "use_when": "ML 학회 논문에 넣을 아키텍처 다이어그램이나 실험 결과 차트를 만들어야 할 때"
       }
     },
     "kangarooking/kangarooking-skills:harness-engineering/SKILL.md": {
@@ -24807,6 +24808,34 @@
           ]
         },
         "use_when": "앱 출시 영상이나 기능 소개 티저를 실제 화면의 시네마틱 장면으로 만들어야 할 때"
+      }
+    },
+    "mrbusysky/ecu:skills/add-asset-type/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9f3ca708cf9cbc69155bb33c217795ac4dfb86d6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run `node \"${ECU_ROOT}/scripts/module-graph.mjs\" --path \"<pluginDir>\"`; the Runtime module must not depend on the Editor module.",
+        "network_evidence": "8. Check through the Unreal MCP (`${ECU_ROOT}/skills/unreal-mcp/SKILL.md`):",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "언리얼 플러그인에 새 에셋 타입을 추가하는 절차를 안내합니다. 에셋 클래스, 콘텐츠 브라우저의 추가 메뉴에 뜨는 팩토리, 에셋 정의와 이름 접두사를 어느 모듈에 둘지 정하고, 테스트를 먼저 작성한 뒤 코드를 만들고 빌드와 에디터 확인까지 진행합니다. 한번 쓰인 데이터 속성의 이름을 바꾸거나 지우면 저장된 데이터를 잃는다는 점도 알려 줍니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "언리얼 에셋 타입 추가",
+            "콘텐츠 브라우저 팩토리",
+            "에디터 확장 개발"
+          ]
+        },
+        "use_when": "언리얼 플러그인에 나만의 에셋 종류를 만들어 콘텐츠 브라우저 추가 메뉴에서 바로 생성하고 싶을 때"
       }
     },
     "mrpaidsocial/mrpaidsocial-video-editor-agent:.claude/skills/arcads-video-edit/SKILL.md": {
@@ -42378,7 +42407,7 @@
     "el4cteo/blender-skills:skills/blender-environment-kits/SKILL.md": {
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
-      "skill_md_hash": "6c8c664036306d68b76a6d32cc265e034ef8f3cc"
+      "skill_md_hash": "39e08d96e35120d923b4415476f296c23d77832d"
     },
     "htdt/godogen:skills/engine-guide/SKILL.md": {
       "prompt_version": "v6",
@@ -42389,6 +42418,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "e287b86fc1ae374820c3ddf35e6fd4c3a62768d3"
+    },
+    "j3lte/dutch-data:skills/bekendmakingen/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "c303f84d3419a7e90b3da48b3d8c8ef107123673"
     },
     "kevin-730325/opus5.5-promo-skill:SKILL.md": {
       "prompt_version": "v6",

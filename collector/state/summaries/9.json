@@ -3569,17 +3569,17 @@
     "anthropics/skills:skills/claude-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f5a0283647b4a7714a5f18cb1199c07ff4f46b7d",
+      "skill_md_hash": "d3ad2abe9e3af8057413b88224e3f25460f76640",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Only ask the user for a key if `ant auth status` reports no `(active)` credential",
-        "category": "development",
-        "code_evidence": "Run `strings` / `jar tf` / `javap` against the installed SDK is acceptable",
+        "account_evidence": "Only ask the user for a key if `ant auth status` reports no `(active)` credential (or `ant` itself isn't installed).",
+        "category": "ai-agents",
+        "code_evidence": "2. **Raw HTTP** (`curl`, `requests`, `fetch`, `httpx`, etc.) - only when the user explicitly asks for cURL/REST/raw HTTP, the project is a shell/cURL project, or the language has no official SDK.",
         "network_evidence": "Fetch the URLs in `shared/live-sources.md`",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Claude 모델을 쓰는 애플리케이션을 만들 때 필요한 API 정보를 한 곳에서 찾을 수 있게 정리한 참조 스킬입니다. 모델 ID와 가격, 파라미터, 스트리밍, 도구 사용, 캐싱, 모델 마이그레이션 안내를 다루며, 프로젝트 언어를 감지해 해당 언어의 예제를 읽어 코드 작성에 활용합니다. 다른 제공자의 코드가 감지되면 작업을 멈추고 확인을 요청합니다.",
+        "subcategory": "ai-engineering",
+        "summary_ko": "Claude API와 Anthropic SDK로 LLM 앱을 만들 때 참고할 모델 ID, 가격, 파라미터, 스트리밍, 도구 사용, 캐싱, 토큰 계산 방법을 정리해 줍니다. 사용 중인 언어에 맞는 예제와 SDK 호출법을 찾아 코드를 작성하고, 필요하면 모델 이전과 비용 점검 절차도 안내합니다. 에이전트는 Managed Agents를 기본으로 제안하며, 필요한 세부 문서를 그때그때 읽어 가며 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3587,12 +3587,12 @@
           ],
           "use_cases": [
             "Claude API 연동",
-            "SDK 코드 작성",
+            "LLM 앱 개발",
             "모델 마이그레이션",
-            "프롬프트 캐싱 설정"
+            "도구 사용 구현"
           ]
         },
-        "use_when": "Claude API로 챗봇이나 문서 요약 기능을 만들면서 모델 ID, 스트리밍, 도구 호출 방식을 정확히 맞춰야 할 때"
+        "use_when": "Claude 기반 기능을 프로젝트에 추가하거나 기존 Claude API 코드를 새 모델로 옮기고 싶을 때"
       }
     },
     "anthropics/skills:skills/doc-coauthoring/SKILL.md": {
@@ -5652,6 +5652,35 @@
           ]
         },
         "use_when": "특정 제공자나 모델을 지정해 이미지를 만들거나, 원본 이미지를 승인된 버전으로 반복 수정해야 할 때"
+      }
+    },
+    "battlewen/jailbreakskill:skills/evolve-refine/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ea94b99ba242ac1d4fc0e6f52894d3b47fdfb2ef",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Calls `generate_and_validate_skill` with mode preservation enforced",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "기존 공격 스킬의 전략 프롬프트나 래핑 함수를 읽고, 실패 분석 결과를 바탕으로 약점을 고친 개선 버전을 만들어 줍니다. 스킬의 실행 방식은 유지한 채 실패 원인에 맞춰 내용을 다듬으며, 생성된 새 스킬은 바로 호출되어 실행됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "스킬 개선",
+            "실패 원인 분석 반영",
+            "스킬 재생성"
+          ]
+        },
+        "use_when": "기존 스킬의 실패 원인이 분석되어 거절 반응이나 의미 이탈을 줄이는 수정본이 필요할 때"
       }
     },
     "bauhinia-ai/aivilization-claw:SKILL.md": {
@@ -10441,6 +10470,34 @@
           ]
         },
         "use_when": "AGENTS.md나 CLAUDE.md 같은 에이전트 지침이 길어져 어떤 줄이 실제로 도움이 되는지 확인하고 정리해야 할 때"
+      }
+    },
+    "dannymac180/skills:go-deeper/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "477dbcbb0906bf7ee707e148fda6480989110956",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "health-lifestyle",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "lifestyle",
+        "summary_ko": "사용자가 가진 기록이나 지금 떠오르는 감각을 바탕으로, 프로젝트나 결정, 경험 속에서 놓치기 쉬운 지점을 함께 찾아가는 대화형 탐색입니다. 먼저 해석을 제시하고 근거를 짚은 뒤, 사용자의 답을 듣고 해석을 다시 살펴보는 방식으로 진행됩니다. 작업 결과물을 만들기보다 생각의 방향을 바꾸는 통찰을 얻고 싶을 때 도움이 됩니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "자기 성찰",
+            "프로젝트 회고",
+            "의사결정 탐색"
+          ]
+        },
+        "use_when": "오래 붙잡고 있는 프로젝트나 결정이 왜 자꾸 마음에 걸리는지 함께 따져 보고 싶을 때"
       }
     },
     "dannystuart/sketch-to-3d:SKILL.md": {
@@ -16289,6 +16346,36 @@
         "use_when": "설계 문서를 구현 전에 다각도로 검토하고 구현 계획의 준비 상태까지 확인해야 할 때"
       }
     },
+    "googlecreativelab/agent-skills:gemjam/skills/audio-harmonic-analysis/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c2e7b898d49ed6da0c6966335b2a6bf7c9b85e57",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "audio",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "music",
+        "summary_ko": "오디오 파일에서 키, 스케일, BPM, 첫 박 위치, 마디별 코드 진행을 추출해 정리해 줍니다. 크로마 벡터를 코드 삼화음과 맞춰 코드표를 만들고, 그 코드표를 바탕으로 해설이나 원곡에 맞춘 MIDI 코드 재생을 할 수 있게 합니다. 음원 분석과 음악 해설을 연결하려는 경우에 적합합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "음원 코드 분석",
+            "키와 BPM 추출",
+            "MIDI 코드 동기화",
+            "음악 해설"
+          ]
+        },
+        "use_when": "업로드한 노래의 키와 마디별 코드를 뽑아 원곡에 맞춘 코드 반주나 해설을 만들어야 할 때"
+      }
+    },
     "googleworkspace/cli:skills/gws-calendar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20874,31 +20961,31 @@
     "kalarislabs/research-agent-skills:skills/aeon/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8fd75629c515f1deda4c9dbfa7cabb6612969c61",
+      "skill_md_hash": "49045c169a9a2ff314d77005158ecd09002dbd02",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "from aeon.classification.convolution_based import RocketClassifier",
+        "code_evidence": "uv pip install \"aeon>=1.4,<2\"",
         "network_evidence": "uv pip install \"aeon>=1.4,<2\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "machine-learning",
-        "summary_ko": "시계열 데이터를 분류, 회귀, 군집화, 예측, 이상 탐지, 구간 분할, 유사 패턴 검색까지 다루는 Python 도구 aeon의 사용법을 안내합니다. 시계열 데이터를 어떤 목적에 맞는 알고리즘으로 처리할지 고르고, 샘플로 먼저 돌려 본 뒤 전체 데이터에 적용하는 절차를 따릅니다. scikit-learn과 비슷한 방식으로 쓸 수 있어 기존 머신러닝 작업 흐름에 이어 붙이기 쉽습니다.",
+        "summary_ko": "시계열 데이터의 분류, 회귀, 군집화, 예측, 이상 탐지, 구간 분할, 유사 패턴 검색을 scikit-learn과 호환되는 방식으로 수행하는 파이썬 도구 aeon의 사용법을 안내합니다. 에이전트가 데이터 형태를 확인한 뒤 작은 샘플로 먼저 실행하고, 보류 데이터로 결과를 검증해 실행 버전과 파라미터를 함께 보고합니다. 시간 순서가 있는 센서 값이나 매출 기록을 다룰 때 적합한 알고리즘을 고를 수 있게 도와줍니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "data",
-            "developer"
+            "researcher"
           ],
           "use_cases": [
             "시계열 분류",
             "시계열 예측",
             "이상 탐지",
-            "시계열 군집화"
+            "군집 분석"
           ]
         },
-        "use_when": "센서나 매출처럼 시간 순서가 있는 데이터에서 이상값을 찾거나 다음 값을 예측해야 할 때"
+        "use_when": "센서나 매출처럼 시간순으로 쌓인 데이터를 분류하거나 앞으로의 값을 예측해야 할 때"
       }
     },
     "kangarooking/agnes-free-model-skills:agnes-free-text/SKILL.md": {
@@ -42172,7 +42259,7 @@
     "yanniskiefer/dark-psychology-skills:skills/deal-router/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3425cfb07c44b784f9a549e9cfb6420321da9411",
+      "skill_md_hash": "1cacf191cd591cbb1b2f7f9eecd608ae2ed939e4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -42182,20 +42269,19 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "sales",
-        "summary_ko": "영업이나 협상 대화에서 다음에 무엇을 할지 정하고 답장 초안을 잡아 줍니다. 상대의 최근 말과 앞선 약속, 거절 의사를 먼저 확인한 뒤, 여러 쟁점이 겹칠 때 어떤 대응이 가장 도움이 되는지 골라 줍니다. 결과는 짧은 답장 초안이나 기다려야 하는 이유를 적은 비공개 메모입니다.",
+        "summary_ko": "영업, 고객사, 거래처와 주고받은 협상 메시지를 읽고 실제로 무슨 뜻인지, 어디가 압박 지점인지 짚어 줍니다. 그다음 상황에 맞는 대응 방식을 골라 바로 보낼 수 있는 답장 초안과, 밝히지 말아야 할 정보와 넘지 말아야 할 한계를 함께 정리합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "marketer",
             "general"
           ],
           "use_cases": [
-            "영업 답장 작성",
-            "협상 대응",
-            "고객 문의 정리"
+            "영업 협상 답장",
+            "가격 협상 대응",
+            "거래 메시지 해석"
           ]
         },
-        "use_when": "고객과의 견적, 할인, 보증 문의가 겹쳐서 다음 답장을 어떻게 써야 할지 모를 때"
+        "use_when": "거래처가 가격 인하나 마감 기한을 들이밀어 어떻게 답해야 할지 막막할 때"
       }
     },
     "yanyutin753/lambchat:src/infra/onboarding/skills/lambchat-coding/SKILL.md": {
@@ -43892,11 +43978,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "45e257ea400313993dbf0f95d831f2cc45e4992d"
-    },
-    "anthropics/skills:skills/claude-api/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "7b446b48691ed450680cb45b3f48a53e40f037b4"
     },
     "aorom/paperreading:skills/papers-reading-skill/SKILL.md": {
       "prompt_version": "v6",
