@@ -326,17 +326,17 @@
     "7df-lab/devo:crates/skills/assets/bundled/edit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9d578633acccd064241359a3de32523aeaaef912",
+      "skill_md_hash": "96ca723a4102afbf4d9d6ea3ca57dc2cfd8a506c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "await edit.run(path=\"pkg/file.py\", old_str=old, new_str=new)",
+        "code_evidence": "    block = edit.select_lines(\"pkg/file.py\", 8, 10)",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "기존 파일에서 정확히 한 번만 나오는 문자열을 찾아 새 내용으로 바꿔 줍니다. 파일 전체를 다시 쓰지 않고 필요한 부분만 고칠 때 쓸 수 있으며, 같은 문자열이 여러 번 나오면 중복 여부를 알려 주고 더 긴 구간을 지정하도록 안내합니다.",
+        "summary_ko": "기존 파일에서 줄 범위를 먼저 확인한 뒤 선택한 줄을 새 내용으로 바꾸거나, 파일 안에서 정확히 한 번만 나오는 문자열을 찾아 교체합니다. 줄 바꿈과 마지막 줄 개행 여부는 그대로 유지되며, 파일이 그사이 바뀌었다면 최신 내용을 다시 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -344,11 +344,11 @@
           ],
           "use_cases": [
             "파일 부분 수정",
-            "코드 편집",
-            "문자열 치환"
+            "문자열 치환",
+            "코드 편집"
           ]
         },
-        "use_when": "긴 파이썬 파일에서 함수 하나의 특정 줄만 고쳐야 할 때"
+        "use_when": "기존 코드 파일에서 같은 문구가 여러 곳에 있어 특정 줄 범위나 정확히 한 곳만 고쳐야 할 때"
       }
     },
     "aaron-he-zhu/aaron-marketing-skills:protocol/channel-registry/SKILL.md": {
@@ -4093,30 +4093,30 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "188632405172ba7c86ae41ba730050f66cd32b14",
+      "skill_md_hash": "5084db651c017a4e60e5349d2ca7f979b6895ff6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Jira issue | `loki start --detach jira:PROJ-456` or the Jira `/browse/` URL",
-        "category": "ai-agents",
+        "account_evidence": "Claude Code (the `claude` CLI) is the default. With only `ANTHROPIC_API_KEY` set and no CLI login, the same `--provider claude` runs on the bundled Anthropic Agent SDK.",
+        "category": "development",
         "code_evidence": "loki start --detach \"<task>\"          # or an issue ref or PRD path",
         "network_evidence": "loki start --detach owner/repo#123` or the issue URL (`https://github.com/o/r/issues/42`)",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Loki Mode 엔진에 작업을 넘기면 목표를 정리하고 검증 기준을 먼저 세운 뒤 구현과 검증을 거쳐 서명된 영수증을 남기는 자율 소프트웨어 작업을 진행합니다. 실행이 끝나면 결과, 풀 리퀘스트 링크, 영수증 경로와 비용을 알려주고, 검증 명령으로 영수증을 다시 확인합니다. 작업 입력은 자연어 설명, GitHub 이슈, Jira 이슈, PRD 파일 중 하나를 받습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Loki Mode 엔진에 작업을 넘기면 목표를 정의하고 코드 변경 전에 검사를 만든 뒤 구현과 검증을 거쳐 서명된 영수증을 남깁니다. 작업 텍스트, GitHub 이슈, Jira 이슈, PRD 파일 중 하나를 입력으로 받아 백그라운드에서 실행하고, 결과와 풀 리퀘스트 링크, 비용, 검증 결과를 정리해 알려 줍니다. 실행 중 막히면 질문을 전달하고 답을 받아 이어갑니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 소프트웨어 개발",
-            "이슈 기반 구현",
+            "자율 코딩",
+            "이슈 구현",
             "코드 검증",
             "풀 리퀘스트 생성"
           ]
         },
-        "use_when": "여러 파일에 걸친 기능 구현이나 버그 수정을 자율 실행에 맡기고 결과를 검증 가능한 기록으로 받아야 할 때"
+        "use_when": "사용자가 요구사항을 적은 작업이나 이슈를 자율적으로 구현하고 검증 결과까지 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -8482,17 +8482,17 @@
     "cloudai-x/threejs-skills:skills/threejs-fundamentals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9551307adf37f9dabb0c267a22350ccbfc5ead89",
+      "skill_md_hash": "d4f881395dbd8d340cb58160ba65cb76c1f23408",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "const renderer = new THREE.WebGLRenderer({ antialias: true });",
-        "network_evidence": "<script type=\"importmap\">",
+        "code_evidence": null,
+        "network_evidence": "Without a bundler, the browser loads three.js as ES modules through an import map; this is the map for the WebGLRenderer examples above:",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "Three.js로 3D 장면을 처음부터 구성하는 방법을 정리한 스킬입니다. 씬과 안개, 카메라, 렌더러와 톤 매핑, 애니메이션 루프, 객체 계층과 변환, 수학 유틸리티, 리소스 정리를 다루며 WebGLRenderer를 기본으로 하고 WebGPURenderer와 TSL 사용법도 포함합니다. 리사이즈 처리와 자주 하는 실수의 수정 방법도 함께 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "브라우저에서 three.js로 3D 장면을 처음 세울 때 필요한 기본 구성을 한 번에 잡아 줍니다. 렌더러, 장면, 카메라, 조명, 애니메이션 루프, 크기 조절 처리까지 동작하는 코드와 import map 설정을 제공하고, WebGL과 WebGPU·TSL 두 경로를 모두 다룹니다. 흔히 틀리는 API 사용법과 메모리 정리 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8500,13 +8500,12 @@
             "designer"
           ],
           "use_cases": [
-            "Three.js 장면 구성",
-            "3D 카메라 설정",
-            "WebGL 렌더러 설정",
-            "3D 객체 배치"
+            "3D 장면 설정",
+            "three.js 초기 구성",
+            "웹 3D 데모 제작"
           ]
         },
-        "use_when": "Three.js로 3D 장면을 새로 만들고 카메라, 렌더러, 리사이즈 처리를 설정해야 할 때"
+        "use_when": "브라우저에서 three.js로 3D 화면이나 데모를 처음 만들거나 기존 3D 장면의 초기 설정을 다시 잡아야 할 때"
       }
     },
     "cloudai-x/threejs-skills:skills/threejs-labels/SKILL.md": {
@@ -9477,17 +9476,17 @@
     "danielvm-git/bigpowers:skills/build-epic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e86ea2e640fbcfa656793f78783e9017468115ac",
+      "skill_md_hash": "017d1c0aaec2355c7c864e63dbae8289bc461785",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "bash scripts/sync-status-from-epics.sh",
+        "category": "ai-agents",
+        "code_evidence": "Run `security-review` against the epic's scope",
         "network_evidence": "| 8 | `release-branch` — PR or solo land (supports `--squash-state`) | |",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "에픽 하나를 설계부터 릴리스까지 여덟 단계로 나눠 진행하도록 안내합니다. 상태 파일을 읽어 현재 단계부터 이어 가며, 각 단계를 마칠 때마다 진행 상황을 기록합니다. 마지막 단계 전에는 감사를 거쳐 통과한 변경만 커밋과 릴리스로 넘어가고, 실패하면 구현 단계로 되돌아갑니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "하나의 에포크(epic) 스토리를 위협 모델링, 작업 계획, 브랜치 준비, TDD 구현, 검증, 코드 감사, 커밋 메시지, 릴리스까지 단계별로 진행하도록 안내합니다. 상태 파일을 읽고 현재 단계만 실행하며, 단계가 끝날 때마다 진행 상태를 기록해 중간에 멈춰도 이어서 할 수 있습니다. 감사에서 실패하면 구현 단계로 되돌아가 수정하게 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9495,12 +9494,13 @@
             "product"
           ],
           "use_cases": [
-            "에픽 단위 개발 진행",
-            "단계별 릴리스 관리",
-            "작업 상태 추적"
+            "에포크 단위 구현",
+            "TDD 개발 절차",
+            "코드 감사",
+            "릴리스 준비"
           ]
         },
-        "use_when": "여러 작업으로 나뉜 에픽 하나를 릴리스까지 단계별로 빠짐없이 진행하고 중간에 멈춰도 이어서 작업해야 할 때"
+        "use_when": "여러 스토리로 나뉜 릴리스 작업 중 한 에포크를 체계적으로 구현하고 출시까지 끝내야 할 때"
       }
     },
     "danium/practicaltypography:skills/typography/SKILL.md": {
@@ -12431,17 +12431,17 @@
     "everyinfra/everyinfra-agent-plugins:plugins/everyinfra/skills/everysearch/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b710afce164de0c9f5b7c1fe6c95341f12c2c5a8",
+      "skill_md_hash": "daf82a7e1e36b43b009150fd7711ce4ca6700b53",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "if an API key is missing, see `https://everyinfra.com/auth.md`). Its live input schema is the source of truth for available",
         "category": "research",
-        "code_evidence": null,
-        "network_evidence": "- Use page-reading or crawl tools for known URLs instead of searching for the same page again.",
-        "requires_external_account": false,
+        "code_evidence": "Use the MCP tool `everyinfra_search` (or direct REST `POST https://api.everyinfra.com/api/v1/search` covering 17 web/semantic/academic/forum/read/map/crawl tools;",
+        "network_evidence": "Use the MCP tool `everyinfra_search` (or direct REST `POST https://api.everyinfra.com/api/v1/search` covering 17 web/semantic/academic/forum/read/map/crawl tools;",
+        "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "web-research",
-        "summary_ko": "EverySearch는 최신 웹 검색, 의미 기반 검색, 학술 검색, 포럼 검색, 페이지 읽기, 크롤링 중 질문에 맞는 방식을 골라 자료를 찾아 줍니다. 구체적인 사실 주장은 서로 다른 경로의 검색 결과를 비교해 확인하고, 결론에는 원래 출처를 인용합니다. 검색 결과가 비어 있어도 해당 내용이 없다는 뜻으로 보지 않습니다.",
+        "summary_ko": "EverySearch 서비스를 통해 최신 웹 검색, 의미 기반 검색, 학술 자료, 포럼 글, 특정 URL 페이지 읽기와 크롤링을 수행하고, 여러 검색 경로로 사실 주장을 교차 확인해 출처를 인용한 결론을 얻을 수 있습니다. 검색 결과가 비어 있어도 해당 내용이 없다는 증거로 보지 않도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12450,11 +12450,12 @@
           ],
           "use_cases": [
             "최신 정보 검색",
-            "사실 교차 검증",
-            "웹 페이지 내용 읽기"
+            "사실 교차 확인",
+            "웹 페이지 읽기",
+            "학술·포럼 자료 조사"
           ]
         },
-        "use_when": "최신 버전이나 가격처럼 변동하는 사실을 출처와 함께 확인해야 할 때"
+        "use_when": "현재 가격이나 API 동작처럼 최신 사실을 여러 출처로 확인하고 출처를 달아 정리해야 할 때"
       }
     },
     "evo-hq/evo:plugins/evo/npm/skills/infra-setup/SKILL.md": {
@@ -21232,6 +21233,36 @@
         "use_when": "버그 수정이나 함수 추가처럼 범위가 명확한 구현 작업을 메인 대화 맥락을 어지럽히지 않고 따로 맡기고 싶을 때"
       }
     },
+    "khiqwq/clawd-400:skills/clawd-pixel/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f41bf5cd8e62cd2e32fe2ff04b9f4a870e92e02f",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "`python <skill>/scripts/render.py clawd_scenes.py --out out --sheet`",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "image",
+        "summary_ko": "Claude Code의 마스코트 Clawd가 몸을 돌리고, 손과 다리를 움직이고, 감정 효과와 함께 등장하는 픽셀 아트 GIF와 스프라이트 애니메이션을 만들어 줍니다. 눈은 검은 점 두 개로 고정되고 몸 색은 주황색을 유지해서, 기존 Clawd 애니메이션과 같은 스타일로 장면을 이어 만들 수 있습니다. 여러 장면을 한꺼번에 제작하는 데도 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "픽셀 아트 GIF",
+            "Clawd 애니메이션",
+            "스티커 제작",
+            "스프라이트 시트"
+          ]
+        },
+        "use_when": "Claude Code 마스코트 Clawd가 나오는 짧은 픽셀 아트 GIF나 표정 스티커를 여러 개 만들어야 할 때"
+      }
+    },
     "kigner/multimodal-wiki:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21526,7 +21557,7 @@
     "koreal6803/finlab-ai:skills/finlab/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "15d202039c53546c7c096d2a54ce03eb772a0805",
+      "skill_md_hash": "716ade8ec4318ac3494b4424cdce1338fca7e695",
       "summary": {
         "accesses_network": true,
         "account_evidence": "3. **Logged in to FinLab** (finlab >= 2.0; no legacy API token required):",
@@ -21536,20 +21567,21 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "finance",
-        "summary_ko": "FinLab 파이썬 패키지로 대만 주식(台股)을 중심으로 투자 전략을 백테스트하고 종목을 선별하는 스킬입니다. 수정주가, 월매출, 재무제표, 기관투자자 순매수 데이터를 불러와 조건식을 조합하고, 수익률과 낙폭 같은 지표를 계산합니다. 결과는 FinLab이 생성하는 HTML 보고서로 정리하며, 미국, 한국, 일본, 홍콩 시장과 ETF 데이터도 다룰 수 있습니다.",
+        "summary_ko": "FinLab 파이썬 패키지로 대만 주식의 조정 주가, 월별 매출, 재무제표, 기관 매매 데이터를 불러와 선택 전략을 만들고 백테스트합니다. 조건을 조합해 보유 종목을 정하고, 수수료와 손절 같은 설정을 넣어 수익률, 샤프 지수, 최대 낙폭을 확인합니다. 미국 주식과 ETF도 다루며, 결과는 FinLab HTML 리포트로 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "developer"
+            "researcher"
           ],
           "use_cases": [
-            "주식 백테스트",
-            "종목 선별",
-            "대만 주식 데이터 조회"
+            "주식 전략 백테스트",
+            "대만 주식 선택",
+            "팩터 분석",
+            "재무 데이터 조회"
           ]
         },
-        "use_when": "대만 주식의 수정주가와 월매출, 재무제표 데이터로 선정 조건을 세우고 백테스트 결과를 보고서로 정리해야 할 때"
+        "use_when": "대만 주식의 월별 매출과 재무 지표로 종목을 고르고 매달 리밸런싱하는 전략을 과거 데이터로 검증해야 할 때"
       }
     },
     "kortix-ai/companyos:.agents/skills/compliance/SKILL.md": {
@@ -21958,30 +21990,30 @@
     "kyungseo/skillstead:skills/github-release-guide/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "21b028ceac2cd9fde60016f506e6b118a39c10ba",
+      "skill_md_hash": "e0942f8d62f9b1159e24c4e3dac97947f8c2fffc",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "devops",
+        "accesses_network": true,
+        "account_evidence": "Never request, print, copy, or store full secret, credential, token, or PII values.",
+        "category": "development",
         "code_evidence": "Assess and guide safer github.com repository releases.",
-        "network_evidence": "Use when an existing private GitHub repository becomes public for the first time, or whenever an already-public GitHub repository publishes a new version",
+        "network_evidence": "Perform available read-only checks for the user, distinguish confirmed facts from",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "release",
-        "summary_ko": "기존 GitHub 저장소를 처음 공개하거나 이미 공개된 저장소에 새 버전을 낼 때, 공개 전 준비 상태를 읽기 전용으로 점검하고 릴리스 문서와 설정을 단계별 승인 아래에서 안내합니다. 각 변경은 미리보기와 확인을 거치며, 공개 후에는 결과가 실제로 반영됐는지 확인하는 절차를 따릅니다.",
+        "subcategory": "git",
+        "summary_ko": "기존 비공개 GitHub 저장소를 처음 공개하거나 이미 공개된 저장소에 새 버전을 낼 때, 공개 준비 상태를 읽기 전용으로 점검하고 결과를 준비됨, 주의 필요, 차단됨 중 하나로 정리합니다. 변경이 필요한 단계는 각 작업마다 미리보기와 명시적 승인을 거쳐 진행하며, 공개 후 결과도 직접 확인합니다. 릴리스 노트와 저장소 설정 점검도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "저장소 공개 준비",
-            "GitHub 릴리스 배포",
+            "저장소 공개",
+            "GitHub 릴리스",
             "릴리스 노트 작성",
-            "배포 후 검증"
+            "공개 전 점검"
           ]
         },
-        "use_when": "기존 비공개 GitHub 저장소를 처음 공개하기 전에 준비 상태와 릴리스 문서를 점검해야 할 때"
+        "use_when": "기존 비공개 저장소를 처음 공개하기 전에 준비 상태와 공개 범위를 점검해야 할 때"
       }
     },
     "kyy-logs/code-review-gate-skill:skills/code-review-gate/SKILL.md": {
@@ -24808,30 +24840,29 @@
     "marcosmodly/marketing-skill:skills/ad-copy-generator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b7b92f295968c30e3782743c32a86db1778ad5f9",
+      "skill_md_hash": "d8aa4d3cad0dd9a9306bd72a40aeb1b59a97db4e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "output of `printenv CLAUDE_PLUGIN_ROOT` if it prints a path, otherwise",
+        "code_evidence": "   ${CLAUDE_PLUGIN_ROOT}/scripts/video/slop.js --text <file>`, and",
         "network_evidence": "- The offer/product/source content (paste, file, URL, or \"our",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "advertising",
-        "summary_ko": "marketing-skill 플러그인의 이 스킬은 하나의 상품이나 제안을 바탕으로 Meta, Google 검색, LinkedIn 광고 문구를 플랫폼별로 여러 개 만들어 줍니다. 각 변형은 고통, 혜택, 사회적 증거, 긴박감처럼 서로 다른 후킹 방식을 쓰고, 플랫폼 글자 수 제한에 맞춘 헤드라인과 본문을 글자 수와 함께 표로 보여 줍니다. 금지어와 CTA 일관성도 점검합니다.",
+        "summary_ko": "하나의 제품이나 혜택을 Meta(페이스북·인스타그램), 구글 검색, 링크드인 광고 문구로 바꿔 줍니다. 통증 포인트, 구체적 이점, 사회적 증거, 긴급성처럼 서로 다른 훅 각도로 버전을 나누고, 플랫폼별 글자 수 제한에 맞춘 뒤 각 항목의 글자 수를 표로 보여 줍니다. 금지어와 AI 티가 나는 표현도 점검해 고쳐 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "marketer"
           ],
           "use_cases": [
-            "광고 카피 작성",
+            "광고 문구 작성",
             "A/B 테스트 문구",
-            "Meta 광고 문구",
-            "Google 검색 광고 헤드라인"
+            "검색 광고 제목"
           ]
         },
-        "use_when": "한 상품의 여러 광고 문구를 A/B 테스트용으로 플랫폼 글자 수에 맞게 준비해야 할 때"
+        "use_when": "제품 하나를 두고 A/B 테스트할 Meta, 구글 검색, 링크드인 광고 문구 여러 버전이 필요할 때"
       }
     },
     "marcosmodly/marketing-skill:skills/community-post-generator/SKILL.md": {
@@ -26446,31 +26477,30 @@
     "mikutyan4/p-accept:.agents/skills/p-accept/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6bdd4f8878207316eeb18b5caa91387a84981cad",
+      "skill_md_hash": "df9eadd8b0ce6db734345a7527219fd3ddbb3cd6",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "scripts/run_p_accept.sh",
-        "network_evidence": "Strict Offline Isolation & Content-Hashed Cache: Zero tools, web search disabled, `:online` rejected",
+        "code_evidence": "Run the end-to-end P-Accept pipeline (this automatically generates the Markdown report, JSON payload, and **Dashboard PDF Review Report**):",
+        "network_evidence": "Launch the local loopback workbench in one non-blocking shell call (auto-binds a free loopback port, zero extra LLM tokens, zero external dependencies)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "논문 원고를 같은 분야의 전년도 채택 논문 여러 편과 비교해, 목표 학회에서 채택될 가능성을 보정된 확률로 추정하고 그 근거를 보고서로 정리합니다. 평가는 원고 저자 정보를 가린 상태에서 진행되며, 차원별 순위와 맞대결 결과를 바탕으로 강점과 보완할 부분을 함께 짚어 줍니다. 결과는 PDF, Markdown, JSON 보고서로 받을 수 있습니다.",
+        "summary_ko": "논문 초안을 학회 최근 연도 채택 논문 10편과 같은 분야에서 비교해 채택 가능성을 추정합니다. 초안과 참고 논문을 익명화해 순위를 매기고, 각 항목의 상대 위치와 주요 약점, 우선 수정 사항을 정리한 PDF, Markdown, JSON 보고서를 만듭니다. 결과에는 확률과 90% 신뢰구간이 함께 나옵니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "writer"
           ],
           "use_cases": [
-            "논문 채택 가능성 예측",
-            "학회 투고 전 점검",
-            "채택 논문과의 비교 평가",
-            "수정 우선순위 도출"
+            "논문 채택 확률 추정",
+            "투고 전 논문 점검",
+            "동료 비교 리뷰"
           ]
         },
-        "use_when": "학회 투고 전에 초고가 목표 학회의 채택 수준에 비해 어디쯤 위치하는지 확인하고 싶을 때"
+        "use_when": "학회 투고 전 초안이 목표 학회의 채택 기준선에 어느 정도 가까운지 확인하고 우선 수정할 부분을 찾아야 할 때"
       }
     },
     "milind-soni/openmausbot-teams:teams/competitor-watch/skills/change-detection/SKILL.md": {
@@ -26652,30 +26682,30 @@
     "minih3/video-skills:skills/estimate-h3-cost/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "46951cb222cb5fa002caf73a2b59417420132fbd",
+      "skill_md_hash": "3e9462d9134248102bc2fa81f3ee35fe7c0c6fd4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": "python3 -ISB scripts/h3_cost.py photo --budget-usd 1 --json",
         "network_evidence": "Read public rates without an account or paid submission.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "MiniH3 영상 생성 한 번의 요청, 여러 번 시도할 때의 예산, 샷 분해, 각색, 구간 재작업, 편집과 검사, 저장 비용을 공개 요금표 기준으로 추정해 줍니다. 계정이나 결제 없이 계산 결과를 받고, 확정 금액과 제외 항목을 함께 정리합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "MiniH3 영상 생성에 드는 비용을 공개 요금표 기준으로 미리 계산해 줍니다. 영상 한 편의 길이와 모델, 해상도를 정하면 시도 횟수별 금액을 보여 주고, 분할 재작업이나 편집, 저장 비용까지 단계별로 나누어 합계를 냅니다. 계정이나 키 없이 읽기 전용으로 진행하며, 결과에는 사용한 요금 기준과 제외되는 항목을 함께 적어 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "marketer",
+            "product"
           ],
           "use_cases": [
-            "영상 생성 비용 추정",
-            "예산 계산",
-            "구간 재작업 비용",
-            "편집 비용 계산"
+            "영상 생성 비용 계산",
+            "재시도 횟수 예산 산정",
+            "분할 재작업 비용 추정"
           ]
         },
-        "use_when": "영상 생성을 시작하기 전에 예산 안에서 몇 번 시도할 수 있는지 알고 싶을 때"
+        "use_when": "MiniH3로 영상을 만들기 전에 예산 안에서 몇 번까지 재시도할 수 있는지 계산해야 할 때"
       }
     },
     "minimax-ai/mcode-stack:stacks/ronny/skills/engineering-small-prs/SKILL.md": {
@@ -30007,7 +30037,7 @@
     "openartifactsai/open-artifacts:artifact-types/slides/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5c4b475e85e0d6cd9a3f4e2d9324fdd3b71c8d78",
+      "skill_md_hash": "67492c94cf63f10709a0fff1969bcd5a78ce9ec2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -30017,21 +30047,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "Open Artifacts의 슬라이드 타입으로, 발표 자료를 장마다 HTML 파일로 만들고 로컬 편집 화면에서 글자, 순서, 스타일을 고쳐 가며 완성합니다. 발표자 노트, 장면 전환, 전체 화면 발표를 붙일 수 있고 PDF, HTML, 파워포인트로 내보낼 수 있습니다. 디자인 시스템이 있으면 그 색과 글꼴을 가져와 적용합니다.",
+        "summary_ko": "발표 자료 한 벌을 로컬 파일로 만들고 고칠 수 있습니다. 각 슬라이드는 HTML로 저장되며, 슬라이드 목록과 개요 화면에서 순서를 확인하고 글과 스타일을 직접 바꾸거나 발표자 노트와 화면 전환을 넣을 수 있습니다. 요청이나 댓글을 에이전트에게 보내 수정을 맡기는 방식으로 진행하며, 완성한 덱은 PDF, HTML, PowerPoint로 내보낼 수 있습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "general",
-            "product"
+            "product",
+            "marketer",
+            "general"
           ],
           "use_cases": [
             "발표 자료 제작",
-            "제안서 작성",
-            "보고서 슬라이드",
-            "강의 자료"
+            "슬라이드 편집",
+            "PDF 내보내기"
           ]
         },
-        "use_when": "제안서, 보고서, 강의 자료로 쓸 슬라이드 덱을 새로 만들거나 기존 덱의 특정 장을 고쳐야 할 때"
+        "use_when": "보고, 강의, 제안 발표에 쓸 슬라이드 덱을 처음 만들거나 기존 덱의 슬라이드를 고쳐야 할 때"
       }
     },
     "openclaw/clawhub:.agents/skills/axiom-alerting/SKILL.md": {
@@ -33243,17 +33273,17 @@
     "resend/resend-skills:skills/resend/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cba64ba758cd6cd440c75fda821824c01ab79521",
+      "skill_md_hash": "e010a7c15efe30fba80edcc630cd40b8614aaaa8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Get yours at https://resend.com/api-keys",
-        "category": "devops",
-        "code_evidence": "import { Resend } from 'resend';",
+        "account_evidence": "Get your key at [resend.com/api-keys](https://resend.com/api-keys).",
+        "category": "other",
+        "code_evidence": "const { data, error } = await resend.emails.send(",
         "network_evidence": "const { data, error } = await resend.emails.send(",
         "requires_external_account": true,
-        "runs_external_code": false,
-        "subcategory": "deployment",
-        "summary_ko": "Resend 이메일 API로 거래성 이메일을 단건 또는 배치로 보내고, 인바운드 메일을 웹훅으로 받아 처리하는 방법을 안내합니다. 템플릿, 도메인, 연락처, 웹훅, API 키, 이메일 로그 관리와 SDK 설치 절차도 함께 다룹니다. 중복 발송을 막는 멱등성 키, 웹훅 서명 검증, 템플릿 변수 문법 같은 흔한 실수를 짚어 줍니다.",
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "Resend 이메일 API로 거래성 메일을 단건 또는 배치로 보내고, 수신 메일을 웹훅으로 받아 처리하는 방법을 안내합니다. 템플릿, 도메인, 연락처, 브로드캐스트, 웹훅, API 키, 인박스 등 관련 작업의 절차와 주의점도 함께 정리되어 있습니다. 멱등성 키, 웹훅 서명 검증, 템플릿 변수 문법처럼 운영 중 자주 생기는 문제를 피하는 데 도움을 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33261,12 +33291,12 @@
           ],
           "use_cases": [
             "이메일 발송",
-            "웹훅 수신",
-            "Resend 연동",
-            "거래성 메일 구현"
+            "수신 메일 웹훅 처리",
+            "Resend API 연동",
+            "이메일 템플릿 관리"
           ]
         },
-        "use_when": "Resend로 주문 확인 메일이나 알림 메일을 코드에서 안정적으로 보내야 할 때"
+        "use_when": "Resend로 영수증이나 가입 확인 메일을 보내는 코드를 작성하거나 중복 발송을 막아야 할 때"
       }
     },
     "reshefelisha/jarvis-onshape-mcp:skills/onshape/SKILL.md": {
@@ -33886,17 +33916,17 @@
     "rpraharaj/forward-deployed-engineer:fde-ai/skills/agent-action-safety/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cb08269288ca2e6d731e8b9b79b403cf89c23f2a",
+      "skill_md_hash": "7aed8d214228e502ebb496a23980c1e7ced850aa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": null,
+        "code_evidence": "python3 or sandbox executor run is implied; no explicit command found",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "AI 에이전트가 도구로 수행할 수 있는 작업의 경계를 정의하고 검증합니다. 허용 자원과 권한, 승인 규칙, 신뢰할 수 없는 콘텐츠 처리, 재시도와 실행 한도, 사람에게 넘기는 기준을 점검하고, 격리된 테스트에서 금지된 호출이 실제로 막히는지 확인해 기록을 남깁니다.",
+        "summary_ko": "에이전트가 환불, 이메일 발송, 결제처럼 외부에 영향을 주는 행동을 하기 전에 실행 단계의 권한 경계와 승인 조건을 점검합니다. 도구별 허용 범위, 지출 한도와 비상 중단 장치, 적대적 시나리오를 격리된 샌드박스에서 실행한 결과를 정리해 배포 여부를 판단할 수 있는 기록을 만듭니다. 결과는 실행 로그와 샌드박스 상태를 근거로 한 통과, 실패, 미확정 판정으로 나뉘며 미확정 항목은 출시 차단 사유로 표시됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -33904,12 +33934,12 @@
             "product"
           ],
           "use_cases": [
-            "에이전트 도구 권한 점검",
-            "승인 규칙 설계",
-            "에이전트 실행 안전성 테스트"
+            "에이전트 실행 권한 점검",
+            "승인 우회 테스트",
+            "비상 중단 설계"
           ]
         },
-        "use_when": "에이전트가 데이터를 쓰거나 메시지를 보내거나 결제를 하기 전에 도구 권한과 승인 경계를 점검해야 할 때"
+        "use_when": "고객 환불이나 메일 발송을 수행하는 에이전트를 실서비스에 올리기 전에 승인 우회와 중복 쓰기 위험을 점검해야 할 때"
       }
     },
     "rrrrrredy/research-toolkit:SKILL.md": {
@@ -34054,6 +34084,36 @@
           ]
         },
         "use_when": "여러 논문에서 근거를 모아 인용 가능한 문헌 목록과 원본 PDF를 함께 정리해야 할 때"
+      }
+    },
+    "runesleo/agent-video-kit:skills/video-explainer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "143ed9b138e0ca07df53794e1f53de6024d431bb",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node scripts/video-explainer.mjs doctor --output <output-directory>",
+        "network_evidence": "npx skills add runesleo/claude-video-kit --skill video-explainer",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "리서치 브리프, 완성된 스크립트, 또는 이미 만든 MP4를 세로형 설명 영상으로 정리해 줍니다. 제작 방식을 가장 단순한 것부터 골라 진행하고, 장면마다 전달할 정보와 움직임의 이유를 정한 뒤 최종 영상을 사실, 구성, 음향, 끝 화면 기준으로 검수합니다. 결과에는 통과 여부와 검증 기록이 남아 무엇을 고쳐야 할지 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "설명 영상 제작",
+            "세로형 영상 검수",
+            "MP4 검증",
+            "리서치 요약 영상화"
+          ]
+        },
+        "use_when": "리서치 내용을 세로형 설명 영상으로 바꾸고 완성된 MP4의 품질을 검수해야 할 때"
       }
     },
     "runkids/skillshare:.skillshare/skills/skillshare-contribution-check/SKILL.md": {
@@ -35431,7 +35491,7 @@
     "shibing624/agentica:agentica/skills/bundled/long-running-jobs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cd8ce00545c33f28c29ea714d6a591f9fb8ae575",
+      "skill_md_hash": "92b8b9e6607cf5dd3f7416fb8c09a754ae4bd97a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -35441,21 +35501,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "모델 학습, 평가, 벤치마크처럼 한 턴을 넘기는 작업을 tmux나 nohup 같은 방식으로 분리해 실행하고, agentica watch로 진행 상황과 완료 여부를 확인하게 해 줍니다. 완료, 진행 중, 연결 끊김, 정체를 종료 코드로 구분해 보고하며, 여러 작업을 묶어 supervise 작업 카드로 관리할 수 있습니다. 세션이나 게이트웨이가 재시작되어도 감시가 이어지도록 설계되어 있습니다.",
+        "summary_ko": "학습, 평가, 벤치마크, 서버, 원격 클러스터 작업처럼 한 턴을 넘어 오래 도는 작업을 분리 실행하고 상태를 추적합니다. 작업이 끝나면 결과를 보고하고, 세션이나 게이트웨이가 재시작되어도 감시가 이어지도록 상태를 남깁니다. 여러 작업을 묶어 하나의 목표로 관리하는 방법도 안내합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "data"
           ],
           "use_cases": [
             "장시간 작업 모니터링",
-            "모델 학습 추적",
-            "원격 작업 감시",
-            "백그라운드 작업 관리"
+            "원격 학습 작업 관리",
+            "백그라운드 작업 감시"
           ]
         },
-        "use_when": "몇 시간 걸리는 모델 학습을 원격 GPU 서버에 올려 두고 끝날 때까지 진행 상황을 추적해야 할 때"
+        "use_when": "몇 시간 걸리는 모델 학습이나 원격 GPU 작업을 띄워 두고 끝날 때까지 세션이 재시작되어도 상태를 추적해야 할 때"
       }
     },
     "shinpr/sub-agents-skills:plugins/runner/skills/sub-agents/SKILL.md": {
@@ -44103,6 +44162,11 @@
       "reason": "han characters outside brackets",
       "skill_md_hash": "22328b5b0b9a745e75b257fd36614e21d17db570"
     },
+    "marcosmodly/marketing-skill:skills/community-post-generator/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "86bb1d181d506fa22ab51cdebc6a1b9ec0ff6695"
+    },
     "microsoft/azure-skills:skills/azure-deploy/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
@@ -44111,7 +44175,7 @@
     "minih3/video-skills:skills/ad-hook-swap/SKILL.md": {
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
-      "skill_md_hash": "72f92f7c35e70638c599ab1f39373a825ab55c94"
+      "skill_md_hash": "77b4a5fd5e525077fb1e3ff867496792af04f554"
     },
     "motherduckdb/agent-skills:skills/motherduck-create-flight/SKILL.md": {
       "prompt_version": "v6",
@@ -44141,7 +44205,7 @@
     "paulrberg/agent-skills:skills/agents-brain/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "2b964ae87bcd2d628301ab4da06ab39ab88a46e3"
+      "skill_md_hash": "bbc47a8e9dfcba367bf914fb5aa365dffd11be39"
     },
     "sarveshtalele/claude-architect-exam-guide:foundations/ccar-f-examprep-coach/SKILL.md": {
       "prompt_version": "v6",

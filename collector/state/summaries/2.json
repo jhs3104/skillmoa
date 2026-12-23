@@ -409,6 +409,36 @@
         "use_when": "여러 에이전트가 협업하는 중에 하위 에이전트들의 진행 상황을 확인하고 싶을 때"
       }
     },
+    "7df-lab/devo:crates/skills/assets/bundled/excel/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7b9d35298d45c6aab7dbea4eab9bb1e23666d3c3",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "book = excel.create(\"costs.xlsx\", sheets={",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "office",
+        "summary_ko": "Python 커널의 excel 모듈로 .xlsx 통합 문서를 새로 만들고, 시트를 읽고, 셀 값과 수식을 수정합니다. 수식은 원본을 건드리지 않고 새 파일로 저장되며, 수정 후 변경된 셀의 값과 형식을 다시 열어 확인하는 절차를 안내합니다. 긴 시트는 미리보기 범위를 나눠 읽고, 지정한 범위의 셀 종류와 표시 형식을 점검합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "data"
+          ],
+          "use_cases": [
+            "엑셀 파일 생성",
+            "스프레드시트 수정",
+            "수식 작성",
+            "셀 값 검증"
+          ]
+        },
+        "use_when": "월별 매출이나 비용이 든 엑셀 파일에 수식과 합계를 넣고, 일부 셀을 고친 복사본을 만들어야 할 때"
+      }
+    },
     "7df-lab/devo:crates/skills/assets/bundled/goal/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4189,17 +4219,17 @@
     "antiburn/antiburn:apps/cli/skills/antiburn/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fb22bf4f17c09d9f85282eda63e547f97b429738",
+      "skill_md_hash": "66fe7aea008edf19bb9573b3885fafa16cc93e2a",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The CLI needs Antiburn Desktop running and signed in for workspace reads.",
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "antiburn search 'invoice retry' --source local --json",
-        "network_evidence": "antiburn workspaces --json",
+        "network_evidence": "antiburn search 'chart labels' --source cloud --workspace '<workspace_id>' --pr 'harbor/maps#71' --limit 100 --json",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Antiburn에 기록된 로컬 및 팀 세션을 검색해 예전 작업 내용, 결정이 바뀐 이유, 배포된 결과를 찾아 줍니다. 세션의 메시지와 도구 실행 결과를 근거로 답을 확인하며, 반복되는 실패나 API 비용 추정에도 쓸 수 있습니다. 워크스페이스와 작성자, 기간 조건을 맞춰 검색하고, 결과가 일부만 보이면 그 사실을 함께 알려 줍니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Antiburn 세션에서 이전 작업 내용, 결정이 바뀐 이유, 반복되는 실패, 배포된 결과를 찾아 확인해 주는 스킬입니다. 로컬 세션이나 팀 워크스페이스를 검색하고, 필요한 대화와 도구 결과를 열어 근거가 되는 메시지를 함께 제시합니다. 실패 횟수나 API 기준 비용 추정처럼 세션 기록을 집계해야 할 때도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4207,13 +4237,13 @@
             "product"
           ],
           "use_cases": [
-            "세션 기록 검색",
-            "작업 이력 확인",
-            "API 비용 추정",
-            "반복 실패 분석"
+            "이전 작업 세션 검색",
+            "결정 이유 확인",
+            "반복 실패 분석",
+            "API 비용 추정"
           ]
         },
-        "use_when": "지난 세션에서 어떤 시도를 했고 왜 방향을 바꿨는지 팀 기록에서 확인해야 할 때"
+        "use_when": "지난달 팀원이 시도했던 결제 재시도 방식과 그 결정이 바뀐 이유를 세션 기록에서 확인해야 할 때"
       }
     },
     "antithesishq/antithesis-skills:antithesis-research/SKILL.md": {
@@ -10722,7 +10752,7 @@
     "danielvm-git/bigpowers:skills/assess-impact/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cf45105b554a23e98c21d315c775ed6878ae2c4b",
+      "skill_md_hash": "f1c4289832ef47c28881f8f82f973854d6242ef7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -10732,7 +10762,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "코드를 고치기 전에 바꿀 대상을 쓰는 호출자, 관련 스토리, 테스트 범위를 찾아 영향 범위를 정리합니다. 결과는 위험도(낮음·중간·높음)와 권장 조치를 담은 영향 분석 문서로 남기며, 위험도가 높으면 설계 검토를 먼저 하도록 안내합니다. 빠른 모드는 호출자와 의존 관계만 짧게 확인합니다.",
+        "summary_ko": "코드를 고치기 전에 변경 대상이 어디까지 영향을 미치는지 먼저 조사합니다. 이 대상을 쓰는 호출 지점과 관련 스토리, 테스트 범위를 찾아 위험도를 Low, Medium, High 중 하나로 나누고, 권장 조치를 적은 영향 분석 문서를 만듭니다. 가벼운 모드에서는 호출 관계만 빠르게 확인해 위험 점수를 매기며, 점수가 높으면 추가 검토를 거치도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -10740,11 +10770,11 @@
           ],
           "use_cases": [
             "변경 영향 분석",
-            "의존성 확인",
-            "테스트 공백 점검"
+            "호출 관계 확인",
+            "테스트 커버리지 점검"
           ]
         },
-        "use_when": "공유 모듈이나 여러 곳에서 쓰는 함수를 바꾸기 전에 무엇이 함께 깨질지 확인해야 할 때"
+        "use_when": "공용 모듈이나 여러 곳에서 쓰는 함수를 고치기 전에 무엇이 깨질지 확인해야 할 때"
       }
     },
     "danjdewhurst/story-skills:skills/adaptation/SKILL.md": {
@@ -17636,7 +17666,7 @@
     "haowjy/creative-writing-skills:skills/character-sim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "137659d4e3ce8b94d01fa380eb07d2cfb732ca89",
+      "skill_md_hash": "c4a0bb11a6c165690ee8555222db30a382fb1918",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17646,7 +17676,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "지정한 인물의 말투, 지식, 현재 감정 상태를 바탕으로 그 인물의 1인칭 대화를 이어 갑니다. 인물의 시점에서 아는 것만 말하고, 당황하거나 회피하거나 오해하는 반응까지 그대로 재현해 대화 자체를 결과물로 만듭니다. 인물 설명을 바깥에서 요약하지 않고, 이야기 속 장면의 관계와 압박을 시험하거나 목소리를 찾을 때 씁니다.",
+        "summary_ko": "지정한 등장인물의 말투, 알고 있는 것, 지금의 감정 상태를 바탕으로 그 인물의 입장에서 대화를 이어 갑니다. 인물이 모르는 사건은 모르는 대로 반응하고, 관계가 압박받는 장면에서는 인물이 피하거나 되묻는 방식까지 살려 씁니다. 자료가 부족하면 가정을 먼저 밝히고 시작합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -17654,40 +17684,40 @@
           ],
           "use_cases": [
             "캐릭터 대화 연습",
-            "인물 목소리 찾기",
-            "관계 압박 테스트"
+            "인물 말투 찾기",
+            "관계 압박 장면 테스트"
           ]
         },
-        "use_when": "소설 속 인물의 말투와 반응을 직접 대화로 확인하며 캐릭터 목소리를 잡아야 할 때"
+        "use_when": "소설 속 인물과 직접 대화해 보며 말투와 반응을 가늠하고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/project-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6f36f94052d4fb320be20556321ea62728bd58d8",
+      "skill_md_hash": "9c1b4c528dda0956f0bdc7b7d471fe7a0a00d738",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "writing",
+        "category": "productivity",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "기존 작업 폴더를 살펴본 뒤 작품 종류, 진행 단계, 글쓰기 경험, 도움받고 싶은 부분을 짧은 대화로 확인하고, 스포일러 없이 AGENTS.md와 원고, 메모, 문체 자료의 배치를 정해 줍니다. 샘플 글이 있으면 문체를 분석하고, 없으면 초기 문장 감각을 잡는 장면을 계획합니다. 설정이 끝나면 첫 집필 단계로 이어지도록 안내합니다.",
+        "subcategory": "project-management",
+        "summary_ko": "처음 쓰는 창작 프로젝트의 초기 설정을 대화로 도와줍니다. 기존 폴더와 원고를 살펴보고 작품 종류, 독자, 집필 방식을 확인한 뒤 프로젝트 지침 파일과 설정 자료 폴더를 정리하고, 첫 글쓰기 단계로 넘어가도록 안내합니다. 스포일러가 들어가지 않도록 프로젝트 지침 파일을 구성하는 것을 중심에 둡니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "프로젝트 초기 설정",
-            "글쓰기 폴더 구성",
-            "문체 분석",
-            "AGENTS.md 작성"
+            "창작 프로젝트 지침 작성",
+            "글쓰기 시작 준비"
           ]
         },
-        "use_when": "새 집필 프로젝트를 시작하면서 폴더 구조, 문체 자료, 에이전트 지침 파일을 한 번에 갖추고 싶을 때"
+        "use_when": "새 소설이나 기사 작업을 시작하면서 원고 폴더, 설정 메모, 스타일 파일을 한 번에 갖추고 싶을 때"
       }
     },
     "hardikpandya/stop-slop:SKILL.md": {
@@ -19272,20 +19302,52 @@
         "use_when": "NMR이나 EPR 펄스 시퀀스 시뮬레이션을 MATLAB Spinach로 설정하고 결과를 검증해야 할 때"
       }
     },
-    "imbad0202/academic-research-skills:academic-paper/SKILL.md": {
+    "imagine-art/creativeworkshop-for-agents:skills/creative-workshop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5423b31b523dea84f72e4f1dabde2d8d6a48cffa",
+      "skill_md_hash": "cb8933abc83abcda6498b5b56f14ef6a61c9310b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Run the revision patch scripts via python3 scripts/run_ledger.py show --passport-path <passport>",
-        "network_evidence": "Ensure every citation is verified via DOI or WebSearch.",
+        "category": "design",
+        "code_evidence": "bin/cw run image.compress.web-budget banner.jpg --max-size-kb 150 -o banner.webp",
+        "network_evidence": "git clone --depth 1 https://github.com/imagine-art/CreativeWorkshop-for-Agents \"$HOME/.creative-workshop\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "연구 질문과 자료를 바탕으로 논문 초안을 단계별로 만들어 주는 스킬입니다. 설정 인터뷰, 문헌 탐색, 구조와 논증 설계, 본문 작성, 인용 점검, 이중 언어 초록, 모의 심사, LaTeX·DOCX·PDF 형식 변환까지 이어지며, 심사 의견 정리, 인용 점검, 초록만 쓰기 등 일부 작업만 따로 맡길 수도 있습니다.",
+        "subcategory": "image",
+        "summary_ko": "로컬에서 동작하는 creative-workshop은 사진 배경 제거, WebP 용량 줄이기, 영상의 9:16 세로 편집과 자막 입히기, 팟캐스트 음량 맞추기, PDF 문자 인식과 전자 서명 같은 작업을 에이전트가 대신 처리하게 합니다. 사용자는 작업 파일을 지정하면 되고, 필요한 도구를 찾아 실행 계획을 세운 뒤 결과 파일을 만듭니다. 3D 메시 수리, SVG 벡터 변환, WOFF2 폰트 최적화, EXIF 정보 제거도 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "배경 제거",
+            "이미지 압축",
+            "9:16 릴스 편집",
+            "자막 입히기",
+            "PDF 문자 인식"
+          ]
+        },
+        "use_when": "인물 사진의 배경을 빼고 로고용 SVG로 바꿔야 할 때"
+      }
+    },
+    "imbad0202/academic-research-skills:academic-paper/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "87ab0e2408af84af529b5ce9307814f2e78954fd",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": "Phase 7 formatting runs Pandoc and LaTeX conversions, and revision mode runs scripts/ars_apply_revision_patch.py",
+        "network_evidence": "citation verification via DOI or WebSearch is required for every citation",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "drafting",
+        "summary_ko": "연구 질문과 자료를 바탕으로 논문을 단계별로 구성해 주는 학술 논문 작성 도구입니다. 설정 인터뷰, 문헌 탐색 전략, 논문 구조와 개요, 논거 구성, 초안 작성, 인용 점검, 이중 언어 초록, 모의 동료 심사를 거쳐 LaTeX, DOCX, PDF, Markdown 형식의 결과물을 만듭니다. 기존 원고의 일부를 고치거나 심사의견을 정리하고 반론 초안을 점검하는 모드도 함께 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19294,12 +19356,13 @@
           ],
           "use_cases": [
             "논문 초안 작성",
-            "인용 형식 점검",
-            "이중 언어 초록 작성",
-            "논문 형식 변환"
+            "논문 수정",
+            "초록 작성",
+            "인용 점검",
+            "심사 의견 정리"
           ]
         },
-        "use_when": "학술지나 학회에 낼 논문 초안을 구조부터 형식 변환까지 단계별로 준비해야 할 때"
+        "use_when": "연구 결과를 학술지 투고용 논문 초안으로 정리해야 하거나, 받은 심사 의견에 맞춰 원고를 수정해야 할 때"
       }
     },
     "imbad0202/academic-research-skills:sr-screener/SKILL.md": {
@@ -27457,17 +27520,17 @@
     "minih3/video-skills:skills/product-shot/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "01c84381539abdb5504e9dd1211c1cf138620452",
+      "skill_md_hash": "66370f849b4da842d952b83288f2c35eedc5758b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "python3 -I -B scripts/run.py --review shot-v1/comparison.json --decision saved.json --out recorded",
-        "network_evidence": "For an approved paid submission to MiniH3, explain that optional labels help measure usage and charges.",
-        "requires_external_account": false,
+        "account_evidence": "Set up a limited key](https://github.com/MiniH3/video-skills/blob/main/START.md#account)",
+        "category": "other",
+        "code_evidence": "python3 -I -B scripts/run.py lamp.png --rights owned --width 540 --frames 96 --fps 24 --mark --out mark",
+        "network_evidence": "If the user asks for H3 video, use the real MiniH3 command in the linked guide with their own photo after approval.",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "MiniH3 영상 도구와 함께 쓰는 제품 촬영 스킬로, 상품 사진 한 장에서 보호할 영역을 정하고 확대를 보수적으로 주어 짧은 움직임 영상을 만듭니다. 손잡이, 라벨, 받침처럼 꼭 남아야 할 부분이 잘리지 않는지 원본과 나란히 비교하는 체크리스트와 비교 페이지를 함께 만듭니다. 이미 받은 영상의 라벨과 색도 사진과 대조해 검토할 수 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "MiniH3 영상 생성 전에 상품 사진의 보호 구역과 프레이밍을 정하고, 다운로드한 영상의 라벨과 색상을 로컬에서 점검하는 절차를 안내합니다. 로컬 이미지 이동은 생성 결과가 아니라 편집으로 표시되며, 비교 결과와 확인 목록을 정리해 줍니다. 유료 제출이나 업로드 전에는 권한과 비용 확인을 거치도록 되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27475,12 +27538,13 @@
             "designer"
           ],
           "use_cases": [
-            "상품 사진 영상화",
-            "제품 라벨 검수",
-            "영상 리뷰"
+            "상품 영상 제작",
+            "상품 라벨 점검",
+            "상품 사진 프레이밍",
+            "영상 비교 검토"
           ]
         },
-        "use_when": "상품 사진 한 장을 짧은 제품 영상으로 만들되 라벨과 손잡이가 잘리면 안 될 때"
+        "use_when": "상품 사진으로 MiniH3 상품 영상을 만들기 전에 라벨과 색상이 유지되는지 확인해야 할 때"
       }
     },
     "minihellboy/factorminer:integrations/factor-researcher/plugin/skills/factor-mining/SKILL.md": {
@@ -30006,31 +30070,31 @@
     "nyldn/claude-octopus:codex-skills/octopus-quick/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a9b84870a007058912cb34b345e9400e6b10aa79",
+      "skill_md_hash": "e6ddcf757ce247cdc229e1eb6c5ec9b48128ee77",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": "git --literal-pathspecs commit --only -m \"quick: [brief description]",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "작은 수정 작업을 설계 단계 없이 바로 처리합니다. 오타 수정, 설정값 변경, 단일 파일 리팩터링처럼 범위가 좁은 요청을 직접 고친 뒤 해당 파일만 골라 커밋하고, 변경 내용을 요약 문서로 남깁니다. 여러 파일이나 설계 결정이 필요한 작업으로 커지면 전체 워크플로로 넘기도록 안내합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "작은 수정 작업을 설계 단계 없이 바로 처리합니다. 오타, 설정값, 한두 파일의 간단한 버그처럼 해결 방법이 명확한 요청을 직접 고친 뒤, 변경 내용을 담은 커밋으로 남기고 작업 상태와 요약 문서를 함께 기록합니다. 여러 파일이 얽히거나 설계 판단이 필요해지면 더 큰 워크플로로 넘기도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "소규모 코드 수정",
-            "오타 수정",
+            "작은 코드 수정",
+            "오타 정정",
             "설정 변경",
-            "변경 기록 남기기"
+            "의존성 업데이트",
+            "작업 기록 남기기"
           ]
         },
-        "use_when": "README 오타나 설정 파일 값 하나처럼 범위가 작고 해결 방법이 정해진 수정을 빠르게 커밋하고 기록해야 할 때"
+        "use_when": "README 오타나 설정 파일 값 하나처럼 해결 방법이 뻔한 작은 수정을 빠르게 커밋으로 남기고 싶을 때"
       }
     },
     "nyldn/claude-octopus:codex-skills/octopus-research/SKILL.md": {
@@ -33812,6 +33876,35 @@
         "use_when": "자리를 비운 동안 에이전트가 주기적으로 기억을 정리하거나 프로젝트 상태를 확인해 주길 원할 때"
       }
     },
+    "reolink/reolink-cli:skills/reolink-cli/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "65bc11961c8c930874d3cb535a655eb90d1847ae",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "device add <alias> --host <ip> --user admin",
+        "category": "devops",
+        "code_evidence": "reolink-cli discover --output json",
+        "network_evidence": "reolink-cli discover --output json",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "monitoring",
+        "summary_ko": "Reolink 카메라를 CLI로 조회하고 제어합니다. 스냅샷, 실시간 미리보기, PTZ, 조명, 사람·차량 감지 설정, 녹화와 저장장치 상태, 이벤트 기록, 펌웨어 업그레이드를 다룹니다. 카메라 사진이 안 나오거나 연결이 끊기거나 오탐이 잦을 때 원인을 진단하고 설정을 조정하는 절차를 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "카메라 스냅샷 확인",
+            "Reolink 설정 제어",
+            "감지 오탐 조정",
+            "펌웨어 업그레이드"
+          ]
+        },
+        "use_when": "집 Reolink 카메라에서 움직임 오탐이 잦아 감지 민감도를 조정해야 할 때"
+      }
+    },
     "repowise-dev/repowise:plugins/claude-code/skills/dead-code-cleanup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33873,30 +33966,30 @@
     "reticlehq/reticle:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c523d393ba9e31a87954ccc4d1057d0dfda2f4ae",
+      "skill_md_hash": "d4b9d6b82b190b3f509d1157c9c2dfecb8d3e742",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "npx @reticlehq/server@latest",
-        "network_evidence": "It starts the dev server if the app does not run, opens the app in a Reticle browser and checks it",
+        "network_evidence": "npx @reticlehq/server@latest",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "웹 앱을 실제로 실행해 사용자 흐름을 따라가며 결과가 제대로 나왔는지 yes, no, unknown 중 하나로 판정해 주는 검증 도구입니다. 판정이 왜 그런지 근거와 열어 볼 파일 위치를 함께 보여 주어 어디를 고칠지 찾을 수 있습니다. 데스크톱 앱과 터미널 명령도 다룰 수 있습니다.",
+        "summary_ko": "웹 앱을 실제 브라우저에서 한 흐름씩 실행해 결과를 판정 받는 도구입니다. 페이지가 정상으로 열리는지, 콘솔 오류나 실패한 요청이 없는지 확인하고, 주문 같은 특정 동작의 결과가 맞는지 yes, no, unknown 중 하나로 알려 줍니다. 각 판정에는 근거와 열어 볼 파일 위치가 함께 나옵니다. 데스크톱 앱과 터미널 프로그램도 다룰 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer"
+            "product"
           ],
           "use_cases": [
-            "E2E 테스트",
-            "웹 앱 흐름 검증",
-            "회귀 점검"
+            "브라우저 E2E 테스트",
+            "웹 앱 동작 검증",
+            "콘솔 오류 점검"
           ]
         },
-        "use_when": "웹 앱에서 로그인이나 결제 같은 핵심 흐름이 실제로 동작하는지 기능을 고친 뒤 확인해야 할 때"
+        "use_when": "개발 중인 웹 앱에서 로그인이나 결제 같은 핵심 흐름이 실제로 동작하는지 에이전트가 확인해야 할 때"
       }
     },
     "reticlehq/reticle:skills/debug-broken-ui/SKILL.md": {
@@ -45306,6 +45399,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "3ec6f7f1faa044800cc756dba5878ea9e2dce20e"
+    },
+    "xiaoguai23/cad-operations-skill:companion-skills/cad-font-annotation/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stray letters",
+      "skill_md_hash": "fcdebd990fafe8dde0c774a87cd9fb15b862ebc5"
     },
     "yishu5/claude-skills:skills/self-improving-agent/SKILL.md": {
       "prompt_version": "v6",

@@ -10299,30 +10299,31 @@
     "danielvm-git/bigpowers:skills/align-grid/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "70e43ad4e56655f7c9926ae82c0282d5adb3de10",
+      "skill_md_hash": "5ce8616b4747a0f8370e6298d51be8dccc6acf66",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "> **HARD GATE** — Do NOT ship a grid page without running `verify_grid.js` first.",
-        "network_evidence": "1. Pick the subject; gather real photos; host them publicly.",
+        "category": "design",
+        "code_evidence": "node scripts/grid-tokens.js",
+        "network_evidence": "CHROME=… PUP=… node verify_grid.js <file-or-url> --widths=1440,1180,900",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "뮐러브로크만의 그리드 체계를 따라 잡지나 보고서 형식의 웹페이지를 만드는 스킬입니다. 열, 모듈, 8px 베이스라인 값을 CSS 변수 한 곳에서 관리하고, 그리드를 화면 위에 겹쳐 보여 주어 본문이 같은 열 선에 맞는지 확인할 수 있게 구성합니다. 제목은 글자 상자가 아니라 실제 글자 획이 열 선에 놓이도록 조정하며, 여러 화면 너비에서 정렬 오차를 측정해 통과 여부를 알려 줍니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "Müller-Brockmann식 모듈러 그리드로 잡지나 보고서 형태의 웹페이지를 만드는 방법을 안내합니다. CSS 변수 하나로 그리드 값을 관리하고, 그리드를 화면에 겹쳐 보는 토글과 큰 글자의 잉크 기준 정렬을 포함합니다. 함께 제공되는 검증 스크립트로 열 정렬이 맞는지 측정할 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "웹 페이지 레이아웃",
-            "그리드 시스템 구현",
-            "타이포그래피 정렬"
+            "그리드 레이아웃",
+            "웹 타이포그래피 정렬",
+            "에디토리얼 웹페이지",
+            "정렬 검증"
           ]
         },
-        "use_when": "여러 열과 기준선으로 맞춘 잡지풍 보고서 웹페이지를 만들고 정렬을 검증해야 할 때"
+        "use_when": "신문, 잡지, 리포트 형식의 웹페이지를 그리드에 정확히 맞춰 만들고 정렬을 수치로 확인해야 할 때"
       }
     },
     "danium/lateral-thinking:skills/inversion/SKILL.md": {
@@ -16376,6 +16377,35 @@
         "use_when": "업로드한 노래의 키와 마디별 코드를 뽑아 원곡에 맞춘 코드 반주나 해설을 만들어야 할 때"
       }
     },
+    "googlecreativelab/agent-skills:gemjam/skills/llm-symbolic-music-generation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a3be109457d3500fd12351a9a1b26f963125300a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Use a discriminated union (`clip` | `lesson` | `practice` | `text`) so one unified chat input handles all four seamlessly.",
+        "category": "ai-agents",
+        "code_evidence": "Validate every LLM-generated `revisedClip` with `validateMusicalClip(revision.revisedClip)` (or run `validate-clip.mjs` from the `symbolic-midi-and-theory` skill) before returning it to the client.",
+        "network_evidence": "Fire a fast parallel call to a lightweight model (such as `gemini-4-hydrogen`) to classify whether the turn is musical",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ai-engineering",
+        "summary_ko": "Gemini 같은 LLM으로 MIDI 형식의 음악 클립을 생성하고 변형하거나 화음을 붙이는 과정을 구성합니다. 하나의 채팅 입력에서 재생 가능한 클립, 단계별 수업, 연습 문제, 설명 글 중 알맞은 결과를 골라 돌려주는 흐름을 다룹니다. 결과 클립은 구조 검증과 조성 보정을 거친 뒤 반환됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "MIDI 클립 생성",
+            "음악 작곡 에이전트 구성",
+            "화성 편곡",
+            "음악 수업 생성"
+          ]
+        },
+        "use_when": "음악 작곡 에이전트나 MIDI 생성 API를 만들면서 생성 결과를 재생 가능한 클립과 수업 형식으로 나눠 받아야 할 때"
+      }
+    },
     "googleworkspace/cli:skills/gws-calendar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -19110,17 +19140,17 @@
     "isitcredible/research_skills:audit-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d2785d5f7618f895218d03e780004c6e923caecd",
+      "skill_md_hash": "2098b127cf0bedcdf3892a7dd74c838dc7b028af",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "a. **Re-run** scripts load-bearing findings rest on; widen on any discrepancy.",
+        "code_evidence": "Re-run scripts load-bearing findings rest on; widen on any discrepancy.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "완료된 review 실행 결과에서 단계별 산출물과 인쇄된 수식, 표, 그림, 주장이 빠짐없이 다뤄졌는지 확인합니다. 수치는 스크립트를 다시 돌려 인쇄본과 로그에 맞는지 대조하고, 발견된 오류는 해당 파일에서 고쳐 변경 기록을 남깁니다. 결론을 바꾸는 수정은 판정 단계로 되돌려 다시 판단하게 하며, 이 스킬이 주장의 진위를 직접 매기지는 않습니다.",
+        "summary_ko": "정식 review 실행이 끝난 뒤, 모든 단계와 산출물이 빠짐없이 만들어졌는지 확인하고 수식·표·그림·주장에 적힌 숫자를 다시 계산해 인쇄본과 맞춰 봅니다. 오류는 리뷰 파일에서 고치고, 결론을 바꾸는 수정은 판정 단계로 돌려보냅니다. 주장의 옳고 그름을 직접 평가하지는 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -19128,13 +19158,13 @@
             "data"
           ],
           "use_cases": [
-            "논문 재현 검증",
-            "수치 재계산",
-            "연구 검토 감사",
-            "인용 대조"
+            "논문 리뷰 감사",
+            "재현성 점검",
+            "수치 검증",
+            "누락 산출물 확인"
           ]
         },
-        "use_when": "review 스킬로 끝낸 논문 검토 결과에서 빠진 항목이 있는지 확인하고 인쇄된 수치와 인용을 대조해야 할 때"
+        "use_when": "완료된 리뷰의 누락과 계산 오류를 점검하거나, 끝난 리뷰에 새 근거를 추가해야 할 때"
       }
     },
     "ismail9k/skills:skills/answer-pr-reviews/SKILL.md": {
@@ -21079,29 +21109,30 @@
     "kar2phi/video-lens:skills/video-lens-recs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "818563755a3ee86b7416a9d9abef908010045d25",
+      "skill_md_hash": "63c2af26ad5f2878c2618c3e5fecd4613feef396",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
         "code_evidence": "python3 \"$_sd/recs.py\" recommend -- \"$USER_REQUEST\"",
-        "network_evidence": "Network: yt-dlp and RSS requests to YouTube, and the YouTube Data API when `YOUTUBE_API_KEY` is set.",
+        "network_evidence": "It asks YouTube slowly on purpose, two lookups at a time",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "learning",
-        "summary_ko": "YouTube에서 주제에 맞는 영상을 찾아 구독 채널과 그 밖의 채널에서 순위와 추천 이유를 붙여 보여 줍니다. 이미 시청하거나 video-lens로 요약한 영상은 제외하고, 고른 영상은 요약 스킬로 이어서 정리할 수 있습니다. 주제와 채널은 대화로 추가하거나 뺄 수 있습니다.",
+        "summary_ko": "구독 채널과 그 밖의 YouTube 영상 중 지정한 주제에 맞는 영상을 찾아, 이미 시청했거나 video-lens로 요약한 영상은 빼고 이유와 함께 순위를 매겨 보여 줍니다. 결과는 추천 페이지와 채팅 목록으로 받을 수 있고, 고른 영상은 이어서 요약하거나 주제와 채널 설정을 바꿀 수 있습니다. video-lens와 함께 쓸 때 가장 잘 동작합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "researcher"
           ],
           "use_cases": [
             "YouTube 영상 추천",
             "주제별 영상 탐색",
-            "구독 채널 정리"
+            "시청 기록 기반 필터링"
           ]
         },
-        "use_when": "AI나 쿠버네티스처럼 관심 주제의 이번 주 새 YouTube 영상 중 볼 만한 것을 골라야 할 때"
+        "use_when": "이번 주 새로 올라온 AI나 쿠버네티스 영상 중 볼 만한 것을 골라 보고 싶을 때"
       }
     },
     "kbrmau/linkedin-resume-optimizer:.claude/skills/linkedin-resume-optimizer/SKILL.md": {
@@ -24699,29 +24730,31 @@
     "marcosmodly/marketing-skill:skills/content-calendar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e9cc5d5244a0953afb29c8013cda67526eb61948",
+      "skill_md_hash": "9e606fa9783f3edb26bd707b658dd99ddd786ec2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "`python3 ${CLAUDE_PLUGIN_ROOT}/scripts/results.py` (it reads the logs",
-        "network_evidence": "allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, WebFetch",
+        "code_evidence": "Bash 도구가 허용되어 있고 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/results.py 실행과 node ${CLAUDE_PLUGIN_ROOT}/scripts/video/render.js --batch 실행을 지시합니다.",
+        "network_evidence": "Allowed tools include WebSearch and WebFetch, and step 4 requires live research for Reddit, Product Hunt, Hacker News and similar slots.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "social-media",
-        "summary_ko": "주간이나 월간 소셜 게시물 묶음을 날짜와 플랫폼별로 한 번에 초안 작성합니다. 저장된 콘텐츠 캘린더와 대조해 최근 주제가 반복되지 않게 하고, 결과물은 캘린더 파일과 게시물별 파일로 저장해 승인 대기 상태로 둡니다. 실제 발송은 하지 않습니다.",
+        "summary_ko": "주간이나 월간 소셜 게시물 일정을 날짜와 플랫폼별 초안으로 한 번에 작성합니다. 저장된 캘린더와 대조해 최근 주제가 반복되지 않도록 하고, 결과를 캘린더 파일에 기록해 승인 대기열에 올려 줍니다. 초안 작성과 대기열 등록까지만 하며 실제 발송은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer"
+            "marketer",
+            "writer"
           ],
           "use_cases": [
-            "콘텐츠 캘린더 작성",
-            "SNS 게시물 일괄 초안",
-            "게시 일정 관리"
+            "콘텐츠 캘린더",
+            "SNS 게시물 기획",
+            "게시물 일괄 작성",
+            "발행 일정 관리"
           ]
         },
-        "use_when": "한 주 또는 한 달치 SNS와 뉴스레터 게시 일정을 주제 중복 없이 미리 짜야 할 때"
+        "use_when": "한 주나 한 달 치 링크드인·X·뉴스레터 게시물 일정을 미리 잡아야 할 때"
       }
     },
     "marekkirejczyk/skills:skills/dont-repeat-yourself/SKILL.md": {
@@ -29691,17 +29724,17 @@
     "openfilm/openfilm:plugins/canvas/skills/canvas/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "204f4fe49cf17f822d9903ce839de357d8d4d8c6",
+      "skill_md_hash": "8f273678bd4a092522b31485920f864589d9ed3a",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "openfilm canvas apply <steps.json>",
-        "network_evidence": "`openfilm media get voice`",
+        "code_evidence": "Write the steps array to that file with your file",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "OpenFilm 편집기 옆의 캔버스 보드에서 메모, 프로젝트 파일, 그림·영상·음성 노드를 연결해 스토리보드와 컷 구성을 짜 줍니다. 인물 설정과 나레이션 노드도 배치하며, 실제 생성은 사용자가 직접 누르도록 남겨 둡니다. 노드 추가와 연결은 한 번에 적용됩니다.",
+        "summary_ko": "OpenFilm 편집 옆에 놓인 캔버스 보드에서 메모, 프로젝트 파일, 이미지·영상·음성 노드를 연결해 스토리보드와 샷 구성을 짜 줍니다. 노드는 사람이 Make를 누르기 전까지 만들어지지 않으며, 등장인물의 일관성 참고 이미지와 내레이션 노드도 배치합니다. 보드 변경은 개정 번호로 확인해 최신 상태에 맞춰 반영합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -29709,13 +29742,13 @@
             "product"
           ],
           "use_cases": [
-            "스토리보드 작성",
-            "컷 구성",
-            "인물 설정",
-            "나레이션 배치"
+            "스토리보드 구성",
+            "샷 기획",
+            "캐릭터 일관성 참고 이미지",
+            "내레이션 노드 배치"
           ]
         },
-        "use_when": "영상 구성 전에 컷별 스토리보드를 캔버스에 펼쳐 놓고 인물 설정과 나레이션까지 정리해야 할 때"
+        "use_when": "영상 편집 중 아이디어와 샷을 타임라인에 넣기 전에 캔버스에 스토리보드로 정리해야 할 때"
       }
     },
     "openmontageinc/openmontage:.agents/skills/3d-asset-generation/SKILL.md": {
@@ -31852,29 +31885,31 @@
     "pvjbuilds/delegate-router:skills/delegate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "89c8ee565f8ee0e006b9b9c58e2ec973393220e2",
+      "skill_md_hash": "49abd1fef537ff04888258fc2b78f7626b3b59e4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "**Delegate** = another model the user also pays for, reached through its own CLI. Each has its own quota.",
-        "category": "development",
-        "code_evidence": "python3 <this skill's folder>/scripts/model_watch.py status",
-        "network_evidence": "may start a detached online check, at most every 12 h):",
+        "account_evidence": "Gemini via the Antigravity `agy` CLI, or a Claude Opus subagent.",
+        "category": "productivity",
+        "code_evidence": "codex exec -m <model> -c model_reasoning_effort=<effort> \\",
+        "network_evidence": "Codex's sandbox blocks network by default.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "호스트 에이전트가 설계와 명세를 모두 정한 뒤, 그대로 옮겨 적기만 하면 되는 대량 구현 작업을 설치된 다른 유료 모델에 맡기는 스킬입니다. 보일러플레이트, 여러 파일에 걸친 반복 수정, 테스트 뼈대처럼 기계적인 작업이 대상이며, 사용자가 모델을 지정하지 않으면 라우팅 표에서 맞는 모델을 고릅니다. 돌아온 결과는 호스트가 실행과 diff 확인을 거쳐 요청한 범위 밖이 바뀌지 않았는지 검증합니다.",
+        "subcategory": "automation",
+        "summary_ko": "호스트 에이전트가 이미 설계를 끝낸 대량 구현 작업을 Codex, Gemini(agy), 또는 Opus 서브에이전트에게 넘겨 코드를 입력하게 합니다. 호스트는 명세 작성과 diff 검증을 맡고, 위임 대상이 작업을 마치면 변경 파일과 검사 결과를 받아 확인합니다. 디버깅, 설계, 보안 코드, 40줄 미만의 작업은 위임하지 않도록 판단 기준을 제공합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
+            "코드 위임",
+            "대량 구현 작업",
             "보일러플레이트 생성",
-            "여러 파일 반복 수정",
-            "테스트 뼈대 작성"
+            "테스트 스텁 작성",
+            "토큰 절약"
           ]
         },
-        "use_when": "보일러플레이트나 여러 파일의 반복 수정처럼 설계가 끝난 대량 타이핑 작업을 다른 모델에 넘기고 싶을 때"
+        "use_when": "설계가 끝난 보일러플레이트나 여러 파일에 걸친 반복 수정을 다른 모델에 맡기고 싶을 때"
       }
     },
     "pymodel/designer-skill:skills/raster-logo-svg/SKILL.md": {
@@ -33837,36 +33872,6 @@
           ]
         },
         "use_when": "RTK 필터 모듈을 새로 만들거나 기존 모듈의 구조를 고쳐야 할 때"
-      }
-    },
-    "runesleo/claude-video-kit:skills/video-explainer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "143ed9b138e0ca07df53794e1f53de6024d431bb",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "node scripts/video-explainer.mjs doctor --output <output-directory>",
-        "network_evidence": "npx skills add runesleo/claude-video-kit --skill video-explainer",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "리서치 브리프, 완성된 스크립트, 또는 이미 만든 MP4를 세로형 설명 영상으로 정리해 줍니다. 제작 방식을 가장 단순한 것부터 골라 진행하고, 장면마다 전달할 정보와 움직임의 이유를 정한 뒤 최종 영상을 사실, 구성, 음향, 끝 화면 기준으로 검수합니다. 결과에는 통과 여부와 검증 기록이 남아 무엇을 고쳐야 할지 확인할 수 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "marketer",
-            "writer"
-          ],
-          "use_cases": [
-            "설명 영상 제작",
-            "세로형 영상 검수",
-            "MP4 검증",
-            "리서치 요약 영상화"
-          ]
-        },
-        "use_when": "리서치 내용을 세로형 설명 영상으로 바꾸고 완성된 MP4의 품질을 검수해야 할 때"
       }
     },
     "runwayml/skills:skills/runway-dev-characters/SKILL.md": {
