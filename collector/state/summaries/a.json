@@ -1289,7 +1289,7 @@
     "ahmadrosid/nakama:.agents/skills/verify-bs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "302285b8f5ca67854429286b8fcd8c7add256c82",
+      "skill_md_hash": "934e4919d72cd209995369ab6e25797c0d763e65",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If it shows the sign-in page, ask the user to sign in on your BrowserOS tab (`request_human_help`, kind `login`).",
@@ -1299,7 +1299,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "사용자의 실제 앱 데이터를 복제한 격리 환경에서 현재 작업 중인 웹 UI 변경을 BrowserOS로 열어 화면별로 확인하고, 통과 여부를 번호 목록으로 보고합니다. 스냅샷 데이터를 기준으로 진행하므로 라이브 데이터는 바뀌지 않으며, 확인 후 임시 환경을 정리합니다. 확인 과정에서 외부로 나간 동작은 모두 보고 목록에 포함됩니다.",
+        "summary_ko": "로컬에서 실행 중인 웹 앱을 BrowserOS에서 열어, 현재 작업 중인 UI 변경이 실제 화면에서 제대로 동작하는지 확인하고 상태별 결과를 번호 목록으로 정리합니다. 사용자의 실제 데이터를 복사한 별도 사본으로 개발 서버를 띄우므로 원본 데이터는 바뀌지 않으며, 확인이 끝나면 서버와 사본을 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1308,11 +1308,12 @@
           ],
           "use_cases": [
             "UI 변경 검증",
-            "브라우저 화면 확인",
-            "스크린샷 기록"
+            "브라우저 기반 QA",
+            "화면 동작 확인",
+            "스크린샷 점검"
           ]
         },
-        "use_when": "개발 중인 웹 화면 변경을 실제 앱에서 여러 상태로 직접 눈으로 확인하고 싶을 때"
+        "use_when": "개발 중인 웹 화면 변경을 실제 앱 환경에서 눈으로 확인하고 싶을 때"
       }
     },
     "ahmdd4vd/motioncraft:skills/motioncraft/SKILL.md": {
@@ -2201,6 +2202,35 @@
         "use_when": "별도 API 키 없이 현재 코딩 에이전트의 구독이나 모델 설정으로 PR이나 브랜치 변경을 검토하고 싶을 때"
       }
     },
+    "alibey-10/deft:.agents/skills/convex-add/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f603071e07c33f37c64b82a86cf6754b71419cf4",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "curl/bash is blocked by sandbox, tell the user to re-run with network access or auto-approve.",
+        "network_evidence": "Fetch https://basic-anteater-667.convex.site/capabilities.json (4s timeout). Match the request against title/summary/trigger.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "backend",
+        "summary_ko": "현재 Convex 앱에 결제, 크론, 인증, 검색 같은 백엔드 기능을 추가하는 절차를 안내합니다. 서버에 공개된 기능 목록에서 맞는 항목을 찾아 최신 절차를 따르고, 없으면 호스팅 연결이나 @convex-dev 컴포넌트 검색으로 설치합니다. 마지막에 추가된 주소나 컴포넌트 이름을 알려 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Convex 기능 추가",
+            "백엔드 기능 연동",
+            "호스팅 설정",
+            "컴포넌트 설치"
+          ]
+        },
+        "use_when": "기존 Convex 앱에 결제나 인증, 크론 같은 백엔드 기능을 붙이거나 호스팅 주소를 만들어야 할 때"
+      }
+    },
     "aliceisjustplaying/claude-skill-pdf-to-markdown:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -2639,32 +2669,33 @@
     "alva-ai/skills:skills/alva/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a6b9e8da0a0bc0b7c890cbf9f7ca80f22430e276",
+      "skill_md_hash": "38e03c806a71a020a95ca3db7f33e72e745e205a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "The `alva` CLI and authentication are already configured. Do not install,",
-        "category": "finance",
+        "account_evidence": "The `alva` CLI and authentication are already configured.",
+        "category": "research",
         "code_evidence": "Run cloud JavaScript with `alva run --local-file <path>` or `--code`, following",
-        "network_evidence": "Use the tools exposed by the current runtime. In a managed Sandbox:",
+        "network_evidence": "Alva is a personal investment Agent with 250+ financial data sources,",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "investing",
-        "summary_ko": "Alva 플랫폼의 금융 데이터, 시장 분석, 투자 논제 검토를 한 흐름으로 묶어 주는 스킬입니다. 종목이나 자산에 대한 현재 사실은 데이터와 출처, 시점을 붙여 정리하고, 사용자가 세운 투자 관점은 함께 검토해 필요하면 논제로 발행하거나 추적합니다. 알림, 자동화, 백테스트, 포트폴리오 시뮬레이션이 필요한 경우에도 같은 플랫폼 안에서 진행합니다.",
+        "subcategory": "market-research",
+        "summary_ko": "Alva 플랫폼을 통해 기업과 암호화폐를 조사하고, 투자 가설(Thesis)을 정리해 근거와 함께 검토하도록 돕습니다. 재무 데이터와 시장 분석을 바탕으로 질문에 답하고, 필요하면 모니터링 알림, Playbook 대시보드, 백테스트, 포트폴리오 시뮬레이션까지 이어서 진행합니다. 답변에는 출처와 시점을 함께 표시하며, 사용자의 요청 범위 안에서 결과를 확인해 전달합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "data",
+            "product"
           ],
           "use_cases": [
             "투자 리서치",
-            "시장 분석",
-            "투자 논제 관리",
-            "백테스트",
-            "알림 설정"
+            "재무 데이터 조회",
+            "투자 가설 검토",
+            "시장 모니터링",
+            "백테스트"
           ]
         },
-        "use_when": "특정 종목의 최근 실적과 주가 움직임을 근거와 함께 확인하고, 내 투자 관점을 점검하고 싶을 때"
+        "use_when": "특정 기업의 최근 실적이 내 투자 가설을 뒷받침하는지 근거를 찾아 확인하고 싶을 때"
       }
     },
     "am-will/codex-skills:skills/gpt-5-6-prompt-builder/SKILL.md": {
@@ -3891,34 +3922,6 @@
         "use_when": "시험이나 강의 자료를 정리해 인터랙티브 학습서로 만들어 공부하고 싶을 때"
       }
     },
-    "athola/claude-night-market:.claude/skills/night-market-completion-integrity-campaign/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "1409e8855af383da5a8f314c60e753767b24ce80",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Every command\nbelow was run against the repo on 2026-07-02 (v1.9.15) unless marked",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "자율 루프에서 에이전트가 '완료'라고 선언한 신호를 에이전트가 조작할 수 없는 검증 장치에 연결하는 단계별 점검 절차입니다. 기존 게이트와 중단 판단 로직의 테스트를 재현하고, 실제 작업에서 옵션을 켜 로그를 수집한 뒤, 오중단과 오계속 비율을 측정합니다. 이후 우회 공격을 시험하고, 결과가 충족되면 기본값 전환을 변경 관리 절차로 넘깁니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "자율 루프 완료 판정",
-            "completion_integrity 검증",
-            "Stop 훅 점검"
-          ]
-        },
-        "use_when": "자율 루프가 작업이 끝나지 않았는데 멈추거나, 끝났는데 계속 도는 문제를 줄이고 completion_integrity 기본값 전환을 검토해야 할 때"
-      }
-    },
     "athola/skrills:assets/demo-skills/debug-helper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4503,17 +4506,17 @@
     "backnotprop/plannotator:apps/skills/core/plannotator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1fc8a278d6dfa3c2d679100a74c1148694ea9a85",
+      "skill_md_hash": "0d4e84749d47015cc926b8c4732fdc59597b6b16",
       "summary": {
         "accesses_network": true,
         "account_evidence": "PR review (`plannotator review https://github.com/owner/repo/pull/123`, GitLab MR, Bitbucket Cloud and Forgejo / Gitea PR URLs too) needs an authenticated `gh` or `glab` CLI;",
-        "category": "productivity",
-        "code_evidence": "plannotator review",
-        "network_evidence": "plannotator review https://github.com/owner/repo/pull/123",
+        "category": "ai-agents",
+        "code_evidence": "Every review or annotate command starts a local web server, opens the browser, and blocks until the human decides.",
+        "network_evidence": "PR review (`plannotator review https://github.com/owner/repo/pull/123`, GitLab MR, Bitbucket Cloud and Forgejo / Gitea PR URLs too) needs an authenticated `gh` or `glab` CLI;",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Plannotator 도구로 계획서, 코드 변경, 마크다운과 설정 파일, 웹 페이지, 실행 중인 로컬 앱, 직전 어시스턴트 메시지를 브라우저의 주석 화면에 띄워 사람이 표시한 피드백을 에이전트에게 돌려받는 사용법을 정리한 레퍼런스입니다. 승인 게이트, 리뷰 세션 관리, 지난 계획 기록 보기, Guided Review 내보내기와 공유, 사람이 나중에 답하는 Inbox 질문까지 명령과 옵션을 어떻게 고를지 안내합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트가 만든 계획서, 문서, 코드 변경, 웹 페이지를 브라우저의 주석 화면에 띄워 사람이 표시한 피드백을 에이전트에게 돌려주는 도구입니다. 계획 승인, 코드 리뷰, PR 리뷰, 로컬 앱 점검 등을 한 화면에서 진행할 수 있습니다. 사용법과 명령 옵션을 정리한 참조 문서입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4521,14 +4524,13 @@
             "product"
           ],
           "use_cases": [
-            "계획 검토",
-            "코드 리뷰",
-            "문서 주석",
-            "승인 게이트",
-            "Inbox 질문"
+            "계획서 검토",
+            "코드 리뷰 주석",
+            "PR 리뷰",
+            "문서 주석"
           ]
         },
-        "use_when": "계획서나 코드 변경을 브라우저에서 사람에게 검토받고 승인이나 피드백을 받아야 할 때"
+        "use_when": "에이전트가 만든 계획서나 코드 변경을 브라우저에서 검토하고 주석으로 피드백을 받아야 할 때"
       }
     },
     "bacoco/bmad-skills:.claude/skills/bmad-discovery-research/SKILL.md": {
@@ -6959,7 +6961,7 @@
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/chief-marketing-officer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3b0611c28216b78569c4bdfa21a18d2afdd70b8f",
+      "skill_md_hash": "fc824d0c3dad2a47cc94f85c65b66c7d44f297dd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -6968,23 +6970,23 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "advertising",
-        "summary_ko": "마케팅 전략을 한 명의 책임자 관점에서 정리해 줍니다. 포지셔닝과 메시지, 채널별 예산 배분, 캠페인 실행 여부, 수요가 정체된 원인, 브랜드와 단기 획득 중 우선순위를 판단하고, 멈춰야 할 마케팅 활동도 함께 정합니다. 결과는 결정과 근거, 비용, 가정, 판단이 바뀔 조건, 후속 담당자 순서로 제시됩니다.",
+        "subcategory": "social-media",
+        "summary_ko": "마케팅 전략을 세우고 채널별 예산을 배분하는 역할을 맡는 에이전트 스킬입니다. 포지셔닝과 메시지를 정하고, 캠페인을 진행할 가치가 있는지 판단하며, 수요가 멈춘 이유를 진단합니다. 브랜드 투자와 단기 획득 사이의 충돌도 정리해 하나의 결론과 근거, 비용, 전환 조건을 함께 제시합니다. 어떤 마케팅 작업을 중단할지 정할 때도 쓸 수 있습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
             "product"
           ],
           "use_cases": [
             "마케팅 전략 수립",
-            "채널 예산 배분",
-            "포지셔닝과 메시지 정하기",
-            "캠페인 실행 여부 판단",
-            "수요 정체 원인 진단"
+            "예산 배분",
+            "포지셔닝과 메시지 설계",
+            "캠페인 판단",
+            "수요 진단"
           ]
         },
-        "use_when": "브랜드 캠페인과 성과형 광고 중 어디에 예산을 더 쓸지 팀 안에서 의견이 갈릴 때"
+        "use_when": "신규 고객 유입 비용이 오르는데 원인을 모르겠고 브랜드 예산과 성과 광고 예산을 어떻게 나눌지 정해야 할 때"
       }
     },
     "ccch1mneyyy/dsh-tui:.agents/skills/pr/SKILL.md": {
@@ -7520,31 +7522,29 @@
     "chen0416ccc-cpu/codex-windows-fast-patch-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bf4d8d366ac9b53680004f94cf3c83e2048b9dfc",
+      "skill_md_hash": "971b3fc1f6b7a4717ed143cd072373aa0596a1de",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "& $win @ps51 \"$SkillRoot\\scripts\\codex-after-update.ps1\" -CheckApp -Json -Offline",
-        "network_evidence": "$update = Join-Path $SkillRoot 'scripts\\update-skill-from-github.ps1'",
+        "category": "ai-agents",
+        "code_evidence": "$check = & $update -SkillRoot $SkillRoot",
+        "network_evidence": "Before changing code, compare the update source, main and open PRs.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Windows에 설치된 Codex Desktop이 Microsoft Store 업데이트 뒤 깨진 기능을 복구하는 도구 모음입니다. 빠른 모드, 사용자 지정 모델, Chrome과 컴퓨터 제어, 플러그인, 언어 설정, 공급자 전환 등 요청한 기능별로 상태를 점검하고 필요한 부분만 고칩니다. 새 빌드에서 기존 스크립트가 맞지 않으면 설치된 파일을 보존한 채 로컬에서 맞춤 수정하고 결과를 기능별로 확인합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Windows용 Codex 데스크톱이 Microsoft Store 업데이트 뒤 잃은 Fast 모드, 사용자 지정 모델, 언어, 플러그인, 브라우저 연동 같은 기능을 되돌립니다. 설치된 빌드를 먼저 점검해 증상에 맞는 복구 절차를 고르고, 목록에 없는 새 빌드라도 그 자리에서 대응 방법을 찾아 적용합니다. 작업 결과는 기능별 확인 항목으로 보고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
             "Codex Desktop 복구",
-            "Windows 앱 패치",
-            "Store 업데이트 후 기능 복원",
-            "세션 공급자 전환"
+            "Store 업데이트 후 패치 재적용",
+            "Windows 앱 재등록"
           ]
         },
-        "use_when": "Store 업데이트 후 Codex Desktop의 빠른 모드, 모델 목록, Chrome 연동 또는 컴퓨터 제어 기능이 동작하지 않을 때"
+        "use_when": "Store 업데이트 후 Codex Desktop의 Fast 모드나 플러그인이 동작하지 않을 때"
       }
     },
     "chen3tu/interview-master-skill:SKILL.md": {
@@ -8099,30 +8099,31 @@
     "clickhouse/loom:skills/loom/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "006e1f26f786812189161c33fab4ebe401b90be2",
+      "skill_md_hash": "fc379e61578f1c6bca237fafca348399c1df8390",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "| HTTP | `POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body |",
+        "account_evidence": "`POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body",
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "| HTTP | `POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body |",
+        "network_evidence": "`POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Loom 서버에 기억을 저장하고, 세션과 에이전트를 넘어 다시 찾아 쓰는 방법을 정리한 스킬입니다. 작업을 시작할 때 필요한 맥락을 토큰 예산 안에서 불러오고, 확정된 사실은 키 단위로 저장하며, 긴 문서는 지식으로 따로 보관합니다. 각 기억의 작성자와 출처, 검증 여부를 확인하고, 관련 기억이 없으면 그렇다고 답하도록 안내합니다.",
+        "summary_ko": "Loom이라는 서버에 결정 사항, 제약, 작업 상태를 저장하고 필요할 때 다시 불러오는 방법을 알려 줍니다. 작업을 시작할 때 관련 맥락을 한 번에 불러오고, 확정된 사실은 키 단위로 저장해 다음 세션이나 다른 에이전트가 찾아 쓸 수 있게 합니다. 무엇을 어디에 저장할지, 저장 결과와 검색 응답을 어떻게 읽을지, 작업을 마칠 때 무엇을 기록할지까지 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 메모리 저장",
-            "세션 간 작업 상태 공유",
-            "긴 문서 보관",
-            "기억 검색과 출처 확인"
+            "에이전트 메모리",
+            "세션 간 작업 이어가기",
+            "작업 상태 공유",
+            "문서 저장과 검색"
           ]
         },
-        "use_when": "여러 세션과 에이전트가 이어서 써야 할 결정, 제약, 작업 상태를 서버에 저장하고 다시 불러와야 할 때"
+        "use_when": "여러 세션에 걸쳐 이어지는 작업의 결정 사항과 제약을 다음 세션이나 다른 에이전트가 찾아 쓸 수 있도록 저장해야 할 때"
       }
     },
     "cloudai-x/claude-workflow-v2:skills/designing-tests/SKILL.md": {
@@ -10251,6 +10252,34 @@
           ]
         },
         "use_when": "웹 기사나 문서 페이지를 AI에 요약시키거나 RAG 데이터로 넣으려고 마크다운으로 옮겨야 할 때"
+      }
+    },
+    "desko77/claude-code-skills-1c:skills/1c-bsl-check/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "446a929e36ff7ea9f4460a5e77632423dbaf8c48",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "pwsh -NoProfile -File ./scripts/check-bsl.ps1 -Source ./src -Output ./before.json",
+        "network_evidence": "Сначала уточни источник и границы проверки. В DSH загрузи нужные инструменты через `<сервер>__load_tools` перед первым вызовом. Не пиши свой MCP-клиент, не отправляй код и отчеты внешним сервисам.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "1C:Enterprise BSL 코드를 대상으로, 조각 코드의 문법 검사, EDT 프로젝트 진단, 또는 로컬 BSL Language Server 실행 중 하나를 원본 종류에 맞게 골라 줍니다. 수정 전후 보고서를 비교해 새로 생긴 항목, 해결된 항목, 남은 항목을 나눠 보여 줍니다. 외부 서비스에 코드를 보내지 않고, 검사하지 못한 부분은 그대로 밝힙니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "BSL 문법 검사",
+            "1C 코드 진단",
+            "수정 전후 진단 비교"
+          ]
+        },
+        "use_when": "1C 모듈을 고친 뒤 수정 전후 BSL 진단 결과를 비교해 새 오류가 생겼는지 확인해야 할 때"
       }
     },
     "devton/agentic-workflow-blueprint:workflows/brainstorming/SKILL.md": {
@@ -13449,7 +13478,7 @@
     "fournarin/claymation:skills/claymation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ddfa52455b16d0b0cad9cb8207a5edccd2967bb7",
+      "skill_md_hash": "1cc9d9b28889725e77893eb7ba7f0833877e036d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -13459,7 +13488,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "점토로 빚은 듯한 3D 장면, 반복 재생 애니메이션, 웹 페이지 히어로 섹션, 작은 게임을 스톱모션 클레이메이션 느낌으로 만들어 줍니다. 손자국과 도구 자국이 남은 점토 모델, 두 프레임씩 끊어 움직이는 동작, 얕은 접사 렌즈 느낌의 조명을 함께 적용합니다. 결과는 브라우저에서 바로 보거나 PNG, MP4, WebP, GIF 파일로 뽑아 쓸 수 있습니다.",
+        "summary_ko": "점토 질감의 3D 장면, 반복 루프, 웹 페이지 히어로 영역, 작은 게임을 만들어 줍니다. 손자국과 도구 자국이 남은 찰흙 모형, 두 프레임씩 끊어 움직이는 스톱모션 동작, 얕은 접사 렌즈로 찍은 듯한 탁상 세트를 함께 구성합니다. 결과물은 정지 이미지, MP4, WebP, GIF 파일로 뽑거나 웹 페이지에 넣을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13467,14 +13496,13 @@
             "developer"
           ],
           "use_cases": [
-            "클레이 애니메이션",
-            "3D 장면 제작",
-            "웹 히어로 섹션",
-            "스톱모션 영상",
-            "간단한 웹 게임"
+            "점토 스타일 3D 장면",
+            "스톱모션 루프 애니메이션",
+            "랜딩 페이지 히어로",
+            "작은 웹 게임"
           ]
         },
-        "use_when": "점토 질감의 캐릭터나 장면을 웹 페이지 히어로 영역이나 짧은 반복 애니메이션으로 만들어야 할 때"
+        "use_when": "점토 느낌의 3D 캐릭터나 장면을 만들어 짧은 루프 애니메이션이나 랜딩 페이지 히어로로 쓰고 싶을 때"
       }
     },
     "foyzulkarim/skills:dev-pipeline/skills/plan-architecture/SKILL.md": {
@@ -16138,31 +16166,30 @@
     "hect0x7/jmcomic-ai:src/jmcomic_ai/skills/jmcomic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca766d649ec893eb23f6e21c320b2de12139e0f7",
+      "skill_md_hash": "0ee07d16e4a3a9e82b8dd864fbb08fbcc36b2671",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires an authenticated session (`login` in the same MCP session, top-level `auth.username`/`auth.password`",
-        "category": "other",
-        "code_evidence": "python scripts/album_info.py --id ID",
-        "network_evidence": "Search by keyword/ranking/category and export to CSV or JSON (multi-page)",
-        "requires_external_account": true,
+        "account_evidence": null,
+        "category": "health-lifestyle",
+        "code_evidence": "Use `jmai download --ids 123,456 --json` for albums; add `--kind photo` for chapter IDs.",
+        "network_evidence": "- Download the latest Android APK published by `hect0x7/JMComic-APK`",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "JMComic(18comic)에서 검색, 랭킹과 주간 추천 조회, 앨범 상세와 댓글 확인을 하고, 즐겨찾기와 기록, 일일 출석을 관리합니다. 앨범과 챕터를 내려받고 ZIP, PDF, 긴 이미지로 변환하며, 다운로드 결과를 로컬 뷰어에서 읽도록 이어 줄 수 있습니다. 댓글 작성과 즐겨찾기 변경처럼 계정에 쓰는 작업도 포함합니다.",
+        "subcategory": "lifestyle",
+        "summary_ko": "JMComic(18comic) 만화 사이트에서 앨범을 키워드나 날짜, 분류로 검색하고 일간·주간·월간 순위와 주간 추천을 살펴본 뒤, 원하는 앨범이나 화를 내려받는 스킬입니다. 내려받은 이미지는 ZIP, PDF, 긴 이미지로 묶거나 메타데이터를 채울 수 있고, 앨범 댓글과 즐겨찾기도 함께 다룰 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "JMComic 검색",
-            "만화 다운로드",
+            "만화 검색",
+            "앨범 다운로드",
             "PDF 변환",
-            "즐겨찾기 관리",
-            "일일 출석"
+            "순위 조회"
           ]
         },
-        "use_when": "JMComic에서 원하는 작품을 찾아 내려받고 PDF나 ZIP으로 묶어 읽어야 할 때"
+        "use_when": "특정 만화 앨범을 찾아 PDF나 ZIP 파일로 묶어 보관하려고 할 때"
       }
     },
     "heliohq/ship:skills/design/SKILL.md": {
@@ -17457,30 +17484,29 @@
     "inference-sh/skills:sdk/javascript-sdk/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d1d8f2595956fec25898f4a5da7da38d5ffaac57",
+      "skill_md_hash": "0a445f0a5048bc3b1e221ad2b851c349c94845ef",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "const client = inference({ apiKey: 'inf_your_key' });",
+        "account_evidence": "Get your API key: Settings → API Keys → Create API Key",
         "category": "development",
         "code_evidence": "npm install @inferencesh/sdk",
-        "network_evidence": "const result = await client.run({",
+        "network_evidence": "const client = inference({ apiKey: 'inf_your_key' });",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "inference.sh 플랫폼의 AI 앱을 자바스크립트나 타입스크립트 코드에서 호출하고, 도구를 갖춘 에이전트를 만드는 방법을 정리한 SDK 가이드입니다. 앱 실행 결과를 진행 상황과 함께 스트리밍으로 받을 수 있고, 파일 업로드와 세션 유지 기능도 함께 다룹니다. React나 Next.js 같은 프론트엔드 앱에서 호출하는 구성도 알려 줍니다.",
+        "summary_ko": "inference.sh 플랫폼의 AI 앱을 JavaScript와 TypeScript 코드에서 실행하는 SDK 사용법을 정리한 스킬입니다. 앱 실행, 파일 업로드, 스트리밍 진행 상황 확인, 세션 유지를 다루고, 도구를 갖춘 에이전트를 만드는 방법과 사람 승인 단계도 설명합니다. 프론트엔드에서는 서버 프록시를 거쳐 API 키를 숨기는 구성도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "AI 앱 호출",
-            "에이전트 구현",
-            "스트리밍 응답",
-            "파일 업로드"
+            "AI 앱 호출 연동",
+            "TypeScript 에이전트 구현",
+            "프론트엔드 AI 기능 연결"
           ]
         },
-        "use_when": "자바스크립트나 타입스크립트 앱에서 AI 앱을 호출하거나 도구를 가진 에이전트를 붙여야 할 때"
+        "use_when": "웹 앱이나 Node.js 서비스에서 AI 모델 호출과 파일 처리를 코드로 연결해야 할 때"
       }
     },
     "innei/artideck:docs/ryugi/skill-evals/2026-11-13-artifacts-single-entry-full/inputs/baseline-skill/SKILL.md": {
@@ -18021,17 +18047,17 @@
     "jaccen/awesome-gaussian-skills:skills/3dgs-experiment-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cd920703f9fd4e2b2b1bff438be9d424759ff7b1",
+      "skill_md_hash": "74a31f3332954baed047b1e8bc1f8ee03991cefa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Use source-located paper records (`python scripts/paper_evidence.py lookup \"<name or arXiv ID>\"`) or extract the primary protocol before adopting a published baseline result.",
+        "category": "research",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "3DGS 연구 논문의 실험을 설계하도록 도와주는 스킬입니다. 방법의 문제와 핵심 기여를 정리한 뒤, 데이터셋, 기준 방법(베이스라인), 평가 지표, 소거 실험 행렬, 그림 계획, 효율성 분석을 묶은 실험 계획서를 만듭니다. 예상되는 심사 의견에 대한 대응 전략도 함께 정리합니다. 제시된 수치는 참조 파일에 있는 값만 쓰고, 없으면 자료 없음으로 표시하도록 되어 있습니다.",
+        "runs_external_code": false,
+        "subcategory": "academic",
+        "summary_ko": "3D Gaussian Splatting 논문의 실험 계획을 세워 주는 스킬입니다. 방법의 문제와 핵심 기여를 파악한 뒤, 데이터셋, 비교 기준이 되는 베이스라인, 평가 지표, 소거 실험 표, 그림 계획을 정리해 실험 설계안으로 제시합니다. 심사위원이 던질 만한 실험 관련 질문에 대한 대응 방향도 함께 적어 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -18039,14 +18065,13 @@
             "developer"
           ],
           "use_cases": [
-            "3DGS 실험 설계",
-            "소거 실험 계획",
-            "데이터셋 선택",
+            "3DGS 논문 실험 설계",
             "베이스라인 선정",
-            "논문 심사 대응"
+            "소거 실험 계획",
+            "평가 지표 선정"
           ]
         },
-        "use_when": "3DGS 논문에 넣을 데이터셋, 비교 대상, 소거 실험 구성을 정해야 할 때"
+        "use_when": "3DGS 논문을 투고하려고 데이터셋, 베이스라인, 소거 실험 구성을 정해야 할 때"
       }
     },
     "jakeschincariol/chatgpt-youtube-agent-skill:skills/yt-package/SKILL.md": {
@@ -19315,7 +19340,7 @@
     "jsonbored/awesome-claude:.claude/skills/contributing-to-awesome-claude/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eb0473f7f20094b4490bb08ecb96454881ada63d",
+      "skill_md_hash": "901352481b745aafd0462773713cfaaeb1e1c3f9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -19325,20 +19350,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "이 스킬은 JSONbored/awesome-claude 저장소에 기여하는 절차를 안내합니다. 커뮤니티 콘텐츠 항목 하나를 추가하는 PR이면 스키마와 예시를 확인하고 안전·개인정보 항목을 채우는 순서를, 플랫폼 코드를 바꾸는 PR이면 기존 구조를 따르고 변경 범위에 맞춰 검증하는 순서를 알려 줍니다. 자동 생성 파일을 건드리지 않는 규칙과 흔한 반려 사유도 함께 정리합니다.",
+        "summary_ko": "awesome-claude(HeyClaude) 저장소에 기여할 때 따라야 할 절차를 안내합니다. 커뮤니티 콘텐츠 항목 하나를 추가하는 PR을 준비하는 방법과, 웹사이트나 패키지 같은 플랫폼 코드를 바꾸는 PR을 준비하는 방법을 나눠서 설명합니다. 콘텐츠 PR에서는 파일 하나만 바꾸고 출처와 안전 정보를 채우는 방법을, 코드 PR에서는 기존 구현을 따르고 변경한 영역에 맞춰 검증하는 방법을 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "오픈소스 PR 작성",
-            "콘텐츠 항목 등록",
+            "오픈소스 기여",
+            "PR 작성",
+            "콘텐츠 등록",
             "저장소 기여 절차"
           ]
         },
-        "use_when": "awesome-claude 저장소에 새 콘텐츠 항목 하나를 올리거나 웹사이트·패키지 코드를 수정하는 PR을 준비할 때"
+        "use_when": "HeyClaude 저장소에 에이전트나 스킬 항목을 새로 올리거나 웹사이트 코드를 고친 PR을 준비해야 할 때"
       }
     },
     "jtydhr88/comfyui-custom-node-skills:plugins/comfyui-custom-nodes/skills/comfyui-node-basics/SKILL.md": {
@@ -22303,17 +22328,17 @@
     "machina-sports/sports-skills:skills/cbb-data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d0fe63eddcbfe381f3959a232fa48e5fc0140272",
+      "skill_md_hash": "36908221c73f9792062facb2f2cfd45eb82e7dc3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
         "code_evidence": "which sports-skills || pip install sports-skills",
-        "network_evidence": "Fetching ESPN public endpoints and NCAA endpoints for scores and standings",
+        "network_evidence": "ESPN public endpoints and the NCAA's official endpoints",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "ESPN 공개 데이터와 NCAA 공식 데이터로 대학 농구(D1 남자부)의 점수, 순위, 로스터, 일정, 선수와 팀 기록을 조회하고, D2·D3 경기와 3월 토너먼트 대진표도 확인할 수 있습니다. 질문에 맞춰 필요한 경기 정보를 골라 정리해 줍니다.",
+        "summary_ko": "ESPN 공개 데이터와 NCAA 공식 데이터를 바탕으로 대학 농구(D1 남자 농구) 점수, 순위, 로스터, 일정, 경기 기록, 선수·팀 통계, 3월 토너먼트 대진표를 조회하는 스킬입니다. 시즌 기준으로 질문한 경기나 팀의 정보를 찾아 정리해 줍니다. D2와 D3 경기 일정과 결과도 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22322,12 +22347,12 @@
           ],
           "use_cases": [
             "대학 농구 점수 조회",
-            "NCAA 토너먼트 대진표",
-            "팀 순위와 일정 확인",
-            "선수와 팀 통계 조회"
+            "3월 토너먼트 대진표",
+            "팀 로스터와 일정 확인",
+            "선수·팀 통계 분석"
           ]
         },
-        "use_when": "3월 토너먼트 대진표와 실시간 점수를 한눈에 확인하고 싶을 때"
+        "use_when": "3월 토너먼트 대진표와 실시간 점수를 확인하고 싶을 때"
       }
     },
     "machinesoul11/anti-sycophant-ai-agent-skills:skills/hobby-or-business/SKILL.md": {
@@ -26840,7 +26865,7 @@
     "nurettincoban/ai-prd-workflow:skills/document-existing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6b87bd9b53e651f713e6cf5d381884f667aa5483",
+      "skill_md_hash": "c4598594ad0aa74d5bce35585b25a883a7711eb0",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -26850,7 +26875,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "기존 코드가 실제로 하는 일을 PRD.md, FEATURES.md, RULES.md 세 문서로 정리해, 새 작업을 기억이 아닌 현재 코드 기준으로 계획할 수 있게 합니다. 제품 유형에 맞는 점검만 골라 적용하고, 코드만으로 알 수 없는 의도나 예정 작업은 질문으로 확인합니다. 같은 이름의 문서가 이미 있으면 덮어쓰기 전에 먼저 묻습니다.",
+        "summary_ko": "현재 코드가 실제로 하는 일을 읽어 PRD.md, FEATURES.md, RULES.md 세 문서로 정리합니다. 진입점, 모듈, 데이터 저장소와 빌드·테스트 결과를 바탕으로 구현된 기능과 실제로 따르는 코딩 규칙을 적고, 확인되지 않은 내용은 추정으로 표시합니다. 새 작업을 기획하기 전에 코드의 현재 상태를 기준으로 삼을 수 있게 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26863,37 +26888,36 @@
             "기능 목록 정리"
           ]
         },
-        "use_when": "이미 만들어진 코드에 새 기능을 추가하기 전에 현재 동작을 문서로 정리해야 할 때"
+        "use_when": "이미 존재하는 코드베이스에 새 기능을 계획하기 전에 현재 동작을 PRD와 기능 목록으로 먼저 정리해야 할 때"
       }
     },
     "nurettincoban/ai-prd-workflow:skills/implement-rfc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "95b1f0292a20e494a35ef0e0992ed45c55ef228c",
+      "skill_md_hash": "20b6d72402e22873aeb2fd713f7d529f1b447c5a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "VERIFICATION -- run the project's build, typecheck, and test commands and paste the actual output.",
+        "category": "ai-agents",
+        "code_evidence": "Run it with `--accept` after setting Implemented",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "하나의 RFC를 구현할 때 선행 RFC의 상태를 먼저 확인하고, 구현 계획을 승인받은 뒤 코드를 작성하며, 각 수용 기준을 실제 실행 결과로 증명하도록 진행을 안내합니다. 계획 단계에서 확인되지 않은 가정과 충돌 목록을 정리해 질문하고, 구현 중 벗어난 부분은 RFC 파일에 기록합니다. 마지막에는 빌드와 테스트 출력을 남겨 완료 여부를 판단할 수 있게 합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "하나의 RFC를 구현하는 절차를 안내합니다. 선행 RFC가 완료됐는지 확인하고, 구현 계획을 먼저 보여 승인을 받은 뒤 코드를 작성합니다. 마지막으로 모든 수용 기준을 실제 테스트 결과로 입증하고, 진행 상태와 변경 파일 목록을 RFC 문서에 기록합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "RFC 구현",
-            "구현 계획 승인",
             "수용 기준 검증",
-            "구현 기록 관리"
+            "구현 계획 승인",
+            "재작업 관리"
           ]
         },
-        "use_when": "RFC 문서 하나를 코드로 구현하면서 선행 RFC 확인, 승인된 계획, 수용 기준 검증 기록까지 남겨야 할 때"
+        "use_when": "기획 문서의 RFC 하나를 코드로 옮기면서 선행 RFC 상태, 미해결 충돌, 수용 기준 검증을 함께 관리해야 할 때"
       }
     },
     "nvidia-ai-iot/jetson-device-skills:skills/jetson-llm-serve/SKILL.md": {
@@ -28507,7 +28531,7 @@
     "orwa-mahmoud/nightshift:plugins/nightshift/skills/doctor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dda84d168e7db4d408ad7a81b6a64f794fd52d31",
+      "skill_md_hash": "e78888011a13b90f8e2d08f7d262b25562c23348",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -28517,20 +28541,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Nightshift 프로젝트의 상태를 읽기 전용으로 진단해 작업 공간, 규칙, 잠금, 감시 프로세스, 마감 시각 등을 점검하고 문제를 분류된 다음 조치로 정리해 줍니다. 진단 중에는 아무것도 고치거나 바꾸지 않으며, 수정은 사용자가 따로 요청할 때만 진행됩니다.",
+        "summary_ko": "Nightshift 프로젝트의 작업 공간, 규칙, 마커, 잠금, 감시 프로세스, 마감 시각을 읽기 전용으로 진단해 상태와 문제점을 분류해 보여 줍니다. 진단만 하며 아무것도 고치거나 바꾸지 않고, 필요한 조치는 확인 여부에 따라 나누어 제안합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "에이전트 상태 진단",
-            "야간 작업 점검",
-            "설정 규칙 확인"
+            "야간 자동 작업 점검",
+            "작업 공간 설정 확인"
           ]
         },
-        "use_when": "Nightshift 야간 작업이 멈추거나 이상할 때 무엇이 잘못됐는지 파일을 바꾸지 않고 먼저 확인하고 싶을 때"
+        "use_when": "밤샘 자동 작업이 멈추거나 이상해서 설정과 상태를 바꾸기 전에 원인부터 확인하고 싶을 때"
       }
     },
     "orwa-mahmoud/nightshift:plugins/nightshift/skills/plan/SKILL.md": {
@@ -40627,31 +40650,31 @@
     "yan-labs/yan-skills:backlink/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b7dd8c5a95e8eeb3ac56d6fe1fa51e471e53f744",
+      "skill_md_hash": "70ed6fa452a384b9871a6a1d7b133791cd5648b0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Semrush 및 Similarweb 보고서는 공유 계정의 대시보드를 통해 조회하므로 계정 준비가 필요합니다",
+        "account_evidence": "Semrush 또는 Similarweb 공유 계정 패널을 통해 데이터를 조회하므로 별도 구독 계정이 필요합니다.",
         "category": "marketing",
         "code_evidence": "node scripts/targets-select.mjs --stats",
-        "network_evidence": "node scripts/similarweb-query.mjs --domain rival.com --report performance",
+        "network_evidence": "node scripts/similarweb-suite.mjs --domains rival.com,other.com --out-dir <dir>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "seo",
-        "summary_ko": "백링크 확보의 전 과정을 한곳에서 다룹니다. 경쟁사 외링크 자료를 바탕으로 새 기회를 찾고, 디렉터리와 댓글 등 게시 가능한 자리를 골라 정리하며, 발행된 링크의 앵커와 rel을 확인해 기록합니다. Semrush와 Similarweb 보고서를 읽는 기준, 독성 링크 판단, 아웃리치 템플릿도 함께 제공합니다. 실제 제출 전에는 사람이 검토하도록 단계를 나눕니다.",
+        "summary_ko": "백링크를 찾고 검증하는 작업 전반을 맡습니다. 경쟁사 외링크 출처를 찾고, 목록에서 등록 가능한 디렉터리와 댓글 자리를 골라 제출 준비까지 진행합니다. 실제 공개 링크가 확인된 자리만 기록하도록 장부로 추적하며, Semrush·Similarweb 리포트를 읽는 기준도 정리합니다. 제출은 사용자가 최종 확인하는 흐름이며 링크 품질은 기준표로 평가합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "marketer",
-            "researcher"
+            "general"
           ],
           "use_cases": [
             "백링크 발굴",
             "디렉터리 등록",
-            "외링크 품질 점검",
+            "외링크 검증",
             "경쟁사 외링크 분석"
           ]
         },
-        "use_when": "경쟁사의 외부 링크 자료를 보고 어디에 링크를 요청하거나 등록할지 정해야 할 때"
+        "use_when": "경쟁사 외링크를 조사해 등록할 디렉터리 후보를 고르고 발행된 링크를 확인해야 할 때"
       }
     },
     "yanniskiefer/dark-psychology-skills:skills/objection-slayer/SKILL.md": {

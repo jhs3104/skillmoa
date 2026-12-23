@@ -4453,62 +4453,61 @@
         "use_when": "어제 여러 에이전트 도구로 진행한 작업을 팀 스탠드업 보고 글로 정리해야 할 때"
       }
     },
-    "athola/claude-night-market:.claude/skills/claude-code-plugin-reference/SKILL.md": {
+    "athola/night-market-flow:.claude/skills/night-market-completion-integrity-campaign/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b3f7c37304ec6cdf723714bdd91602d9330c8f2",
+      "skill_md_hash": "1409e8855af383da5a8f314c60e753767b24ce80",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "uv run python plugins/sanctum/scripts/update_versions.py 1.9.16 --dry-run",
-        "network_evidence": "- Install: `/plugin marketplace add athola/claude-night-market`",
+        "category": "ai-agents",
+        "code_evidence": "Every command\nbelow was run against the repo on 2026-07-02 (v1.9.15) unless marked",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "claude-night-market 저장소에서 Claude Code 플러그인이 동작하는 방식을 정리한 참고 문서입니다. 매니페스트, 스킬, 명령, 에이전트, 훅, 마켓플레이스 등록 방식과 이 저장소에서 지키는 규칙을 한곳에서 확인할 수 있습니다. 플러그인을 새로 만들거나 로드와 훅 동작이 어긋날 때 어느 파일을 어떻게 고쳐야 하는지 찾는 데 도움이 됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "자율 루프에서 에이전트가 '완료'라고 선언한 신호를 에이전트가 조작할 수 없는 검증 장치에 연결하는 단계별 점검 절차입니다. 기존 게이트와 중단 판단 로직의 테스트를 재현하고, 실제 작업에서 옵션을 켜 로그를 수집한 뒤, 오중단과 오계속 비율을 측정합니다. 이후 우회 공격을 시험하고, 결과가 충족되면 기본값 전환을 변경 관리 절차로 넘깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Claude Code 플러그인 개발",
-            "훅 작성과 디버깅",
-            "스킬 및 명령 작성",
+            "자율 루프 완료 판정",
+            "completion_integrity 검증",
+            "Stop 훅 점검"
+          ]
+        },
+        "use_when": "자율 루프가 작업이 끝나지 않았는데 멈추거나, 끝났는데 계속 도는 문제를 줄이고 completion_integrity 기본값 전환을 검토해야 할 때"
+      }
+    },
+    "athola/night-market-flow:.claude/skills/night-market-config-catalog/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "adb12e439d709e1b129571ccdee14f1766558087",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run it before\ntrusting a value stated here.",
+        "network_evidence": "| MCP servers | `.mcp.json` | One stdio server: `markitdown` via `uvx markitdown-mcp` | Production | Manual |",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "이 저장소의 설정 항목을 한곳에 정리한 카탈로그입니다. 각 설정의 위치, 기본값, 운영 정책인지 실험적 옵트인인지, 이를 감시하는 장치를 확인할 수 있고, 값을 믿기 전에 다시 검증하는 명령도 함께 제공합니다. 설정을 추가하거나 감사할 때 참고하는 용도입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "설정 감사",
+            "설정 카탈로그 정리",
+            "환경 변수 확인",
             "플러그인 매니페스트 점검"
           ]
         },
-        "use_when": "night-market 플러그인에 새 스킬, 명령, 에이전트, 훅을 추가하거나 플러그인이 로드되지 않는 원인을 찾아야 할 때"
-      }
-    },
-    "athola/claude-night-market:.claude/skills/night-market-architecture-contract/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "fe19b09957551af74623c26b4356d595d5e6ea02",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "ls scripts/skill_graph_baseline.json scripts/skill_exit_criteria_baseline.json",
-        "network_evidence": "(ADR-0007, Accepted). There is no `gh discussion` subcommand: all",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "claude-night-market 저장소에서 설계를 바꾸기 전에 확인해야 할 핵심 결정, 지켜야 할 불변 조건, 알려진 약점을 정리해 줍니다. 플러그인 경계를 넘거나 훅을 건드리거나 스킬을 추가하거나 버전을 올리는 변경을 제안하기 전에 어떤 원칙이 걸리는지 판단할 수 있습니다. 각 주장은 ADR, 커밋 해시, 검사 파일로 뒷받침되며 확인 명령도 함께 제시됩니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "설계 변경 검토",
-            "플러그인 구조 판단",
-            "훅 호환성 점검",
-            "버전 일관성 관리"
-          ]
-        },
-        "use_when": "플러그인 경계를 넘는 설계 변경이나 훅 수정을 제안하기 전에 영향 범위를 가늠해야 할 때"
+        "use_when": "저장소에 새 설정 값을 추가하거나 기존 설정이 맞는지 점검해야 할 때"
       }
     },
     "atlascloudai/awesome-seedance-2.5-prompts-skills:skills/seedance-2-5-skill/SKILL.md": {
@@ -7121,7 +7120,7 @@
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/app-store-optimization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "103da906b3b803c7a31d57898e9b665a58f901e8",
+      "skill_md_hash": "f289e1c172813e990faa6b4575a220c221849ca6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -7130,8 +7129,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "ecommerce",
-        "summary_ko": "앱스토어와 구글 플레이의 앱 등록 정보를 점검하고 개선합니다. 검색에 잘 노출되도록 제목, 부제, 키워드, 카테고리를 어떻게 나눠 쓸지 정리하고, 검색 결과에서 보인 사용자가 다운로드까지 이어지도록 스크린샷, 아이콘, 평점 요청 시점을 조언합니다. 노출 문제인지 전환 문제인지 먼저 진단한 뒤 한 번에 한 요소씩 바꿔 검증하는 순서로 진행합니다.",
+        "subcategory": "seo",
+        "summary_ko": "앱스토어와 구글 플레이의 앱 등록 정보를 점검하고 개선하는 방법을 안내합니다. 제목과 키워드 등 검색에 노출되는 항목과 스크린샷, 아이콘, 평점처럼 설치 결정에 영향을 주는 요소를 나누어 어디가 문제인지 먼저 진단하도록 돕습니다. 변경은 한 번에 한 요소씩 주간 주기로 테스트하고, 리뷰 답변과 리뷰 내용 분석까지 함께 다룹니다. 참고 자료 목록을 확인해 근거를 밝히며 답하는 흐름입니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -7140,12 +7139,12 @@
           ],
           "use_cases": [
             "앱스토어 최적화",
-            "앱 검색 노출 개선",
-            "스토어 등록 정보 점검",
-            "다운로드 전환율 개선"
+            "검색 키워드 점검",
+            "스크린샷 개선",
+            "앱 평점 관리"
           ]
         },
-        "use_when": "앱 등록 정보의 노출이나 다운로드 전환이 떨어져 원인을 찾고 개선안을 세워야 할 때"
+        "use_when": "앱 등록 정보의 노출이나 설치 전환율이 떨어져 메타데이터와 스크린샷을 점검해야 할 때"
       }
     },
     "cbrock84/headcount:plugins/corporate-strategy/skills/mergers-and-acquisitions/SKILL.md": {
@@ -8004,17 +8003,17 @@
     "clickhouse/loom:skills/loom-status/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca4407b3cf6168daf8d1f61751a3ecdb9ea93d65",
+      "skill_md_hash": "72a6819e627347e589ca8374dd9af7eb50434f8b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "the user gets a new one from Settings → Tokens",
+        "account_evidence": "An `unauthenticated` answer, or HTTP 401 or 403, means the server rejects the token or it expired: the user gets a new one from Settings → Tokens in the dashboard and puts it in the client's entry.",
         "category": "ai-agents",
         "code_evidence": "Where the user has the `loom` CLI, running `loom doctor --client` in the checkout says whether the client's reads",
-        "network_evidence": "Call `namespace.list_mine` (an op with no tool",
+        "network_evidence": "A network error means nothing answers at the server's URL: the user checks the URL in the client's entry.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Loom 연결이 끊긴 것처럼 보이거나 저장한 기억이 안 보일 때 원인을 한 단계씩 점검하는 진단 스킬입니다. 연결과 토큰, 권한, 서버 버전, 기억 조회, 코드 인덱스 상태 순으로 확인해 처음 실패한 단계의 원인 하나와 다음에 할 일을 알려 줍니다. 진단만 하며 Loom에 아무것도 쓰지 않고, 사용자가 동의한 수정 하나만 제안합니다.",
+        "summary_ko": "Loom이 응답하지 않거나 저장한 기억이 보이지 않을 때 원인을 순서대로 점검합니다. 연결과 토큰, 권한, 서버 버전, 기억 조회, 코드 색인 상태를 차례로 확인해 처음 실패한 단계 하나를 알려 주고, 그 단계에서 할 조치 하나를 안내합니다. 점검 중에는 Loom에 아무것도 쓰지 않고, 사용자가 동의한 수정 하나만 제안합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8022,9 +8021,10 @@
             "general"
           ],
           "use_cases": [
-            "Loom 연결 진단",
-            "토큰 권한 확인",
-            "기억 조회 문제 해결"
+            "Loom 연결 점검",
+            "토큰 인증 오류 확인",
+            "기억 검색 문제 진단",
+            "스킬 버전 확인"
           ]
         },
         "use_when": "Loom 도구가 인증 오류를 내거나 저장했다고 생각한 기억이 검색되지 않을 때"
@@ -12267,6 +12267,35 @@
         "use_when": "서비스나 API 코드가 테스트하기 어렵거나 수정할 때마다 여러 곳이 깨져서 구조를 정리해야 할 때"
       }
     },
+    "filonux/linuxmint-scripter:extra-skills/automate-workflow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b1a44cef5cdf66d42eb498287ab82e215e91a598",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "devops",
+        "code_evidence": "Show the exact command and location, then install in the narrowest scope, merging with existing config.",
+        "network_evidence": "| Commit, push, PR | git hook for speed, CI to enforce |",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "infrastructure",
+        "summary_ko": "cron, systemd 타이머, 훅, CI 같은 도구로 정해진 작업을 자동으로 실행되게 설정하고 실제 트리거로 동작을 확인합니다. 기존 자동화가 실행되지 않는 이유를 먼저 찾고, 같은 명령을 두 번 돌려도 상태가 같도록 로그와 잠금을 갖추며, 실패 시 중단하거나 알리는지도 강제로 실패시켜 검증합니다. 설치 후 목록에 나타나는지와 되돌리는 방법까지 정리해 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "cron 작업 설정",
+            "systemd 타이머",
+            "자동화 실패 점검",
+            "CI 훅 설정"
+          ]
+        },
+        "use_when": "매일 특정 시간에 백업이 돌아야 하는데 cron 작업이 실행되지 않을 때"
+      }
+    },
     "firmable/firmable-mcp-gtm-skills:plugins/firmable-account-intel/skills/account-expansion-signals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14338,6 +14367,34 @@
           ]
         },
         "use_when": "앱의 화면 전환 지점에 Google 전면 광고를 붙이려는데 Android, iOS, Unity 중 어떤 플랫폼인지 정리해야 할 때"
+      }
+    },
+    "googlecreativelab/agent-skills:gemjam/skills/piano-roll-visualization/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e5c6727127be9077e62ea1c1fd3028c46fd16bab",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "MIDI 음표 데이터를 시간(박)과 음높이를 축으로 한 2D 피아노롤 격자로 그려 줍니다. 음 범위는 노트에 맞춰 자동으로 잡히고, 마디와 박자 선이 함께 표시됩니다. 음을 클릭하면 그 음높이를 들어 볼 수 있고, 재생 위치 막대를 끌어 원하는 박으로 이동할 수 있으며, 실시간 녹음 중에는 음이 길어지는 모습을 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "피아노롤 UI",
+            "MIDI 클립 미리보기",
+            "DAW 노트 편집기"
+          ]
+        },
+        "use_when": "MIDI 클립의 음표를 화면에 시각적으로 미리 보거나 DAW처럼 편집할 피아노롤 UI를 만들어야 할 때"
       }
     },
     "gosom/google-maps-scraper:skills/google-maps-scraper/SKILL.md": {
@@ -17104,17 +17161,17 @@
     "inference-sh/skills:tools/agent-tools/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "11415ee61881d4be2d8ebcd1cdf4a4ee73af2ead",
+      "skill_md_hash": "6c9c06bf044a7fd49f2028913c437910baacdc0c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "belt login",
+        "account_evidence": "maku login",
         "category": "ai-agents",
-        "code_evidence": "belt app run falai/flux-dev-lora --input '{\"prompt\": \"a cat astronaut\"}'",
-        "network_evidence": "curl -fsSL https://cli.inference.sh | sh",
+        "code_evidence": "maku app run falai/flux-dev-lora --input '{\"prompt\": \"a cat astronaut\"}'",
+        "network_evidence": "curl -fsSL https://cli.maku.ai | sh",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "inference.sh 클라우드에서 AI 앱을 명령줄(belt CLI)로 실행해 이미지와 영상을 만들고, LLM 호출, 웹 검색, 3D 모델 생성, 트위터 게시 같은 작업을 처리하는 방법을 안내합니다. 로컬 파일 경로를 넘기면 CLI가 업로드를 대신하고, 앱 목록 조회와 샘플 입력 생성, 비동기 실행과 작업 상태 확인도 지원합니다. 사용하려면 inference.sh 계정과 API 키가 필요합니다.",
+        "summary_ko": "inference.sh CLI로 클라우드에 있는 여러 AI 앱을 실행해 이미지와 영상을 만들고, LLM을 호출하고, 웹 검색이나 트위터(X) 게시·팔로우 같은 작업을 처리하게 해 줍니다. 로컬 파일을 경로로 넘기면 CLI가 자동으로 업로드하며, 앱 목록 조회와 샘플 입력 생성, 작업 상태 확인도 명령으로 할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17123,13 +17180,13 @@
           ],
           "use_cases": [
             "AI 앱 실행",
-            "이미지 생성",
-            "영상 생성",
+            "이미지·영상 생성",
             "LLM 호출",
-            "웹 검색"
+            "웹 검색",
+            "트위터 자동화"
           ]
         },
-        "use_when": "여러 AI 모델을 GPU 없이 한 명령으로 돌려 이미지나 영상을 만들고 싶을 때"
+        "use_when": "여러 AI 모델을 따로 가입하지 않고 하나의 CLI에서 이미지·영상 생성이나 웹 검색을 실행하고 싶을 때"
       }
     },
     "infometa/workbuddyskills:skills/agent-mail/SKILL.md": {
@@ -17483,17 +17540,17 @@
     "itpartypattaya/hermes-dreaming:skills/dreaming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5cb7914ef77e7149a20e069d97fcb920d138f427",
+      "skill_md_hash": "5fb19de1d5df457607fb2e4846c01a509788f2cc",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/install.py\"",
+        "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/dream.py\" --dry-run",
         "network_evidence": "The optional cloud judge, off by default, sends fact–message pairs to a decision model",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Hermes 에이전트의 메모리를 밤마다 정리해, 사람이 실제로 한 말로 확인되는 사실만 후보로 추려 줍니다. 후보는 메모리에 한 줄씩 기록하거나 거절하며, 오래된 항목이 아직 유효한지 묻는 질문과 메모리 용량 경고도 함께 받습니다. 사용자의 답변은 메모리와 사실 저장소에 반영됩니다.",
+        "summary_ko": "매일 밤 에이전트 메모리를 정리해, 사람이 실제로 한 말과 맞는 후보 사실만 골라 메모리에 쓸지 제안합니다. 오래된 메모리가 아직 맞는지 묻고, 메모리 파일이 가득 차기 전에 경고합니다. 사람의 답변은 메모리 쓰기나 거절 기록으로 반영되며, 스크립트 자체는 메모리를 직접 쓰지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -17501,12 +17558,13 @@
             "general"
           ],
           "use_cases": [
-            "에이전트 메모리 정리",
-            "사실 기억 관리",
-            "오래된 기억 확인"
+            "메모리 정리",
+            "사실 검증",
+            "중복 병합",
+            "메모리 용량 관리"
           ]
         },
-        "use_when": "에이전트 메모리에 오래된 정보가 쌓여 매일 밤 정리와 확인 질문을 받고 싶을 때"
+        "use_when": "에이전트가 쌓은 메모리가 낡거나 중복되어 밤마다 정리 제안을 받아 보고 답하고 싶을 때"
       }
     },
     "itsmostafa/aws-agent-skills:skills/ec2/SKILL.md": {
@@ -19403,6 +19461,35 @@
         "use_when": "여러 세션에 걸쳐 만든 화면의 카드, 버튼, 뱃지 간격과 색이 서로 달라 통일이 필요할 때"
       }
     },
+    "jsonbored/awesome-claude:.claude/skills/reviewing-submissions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "70e6fb85210e3a5a24f2b21f73709345b7a81237",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "`node scripts/review-queue.mjs` gives every open pull request with its next",
+        "network_evidence": "default branch: `gh run download <run> -n evidence -n servers -D <empty folder>`. Each pull",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "awesome-claude(HeyClaude) 디렉터리에 올라온 열린 기여자 풀리퀘스트를 대상으로, 등재될 항목이 설치하는 대상의 보안, 운영자의 평판, Claude 사용자에게 주는 가치, 내용의 정확성을 차례로 점검합니다. 각 건마다 병합, 질문, 수정 요청, 반려, 보류 중 하나의 처리 제안과 기여자에게 보낼 댓글 초안을 만들어 정리합니다. 관리자가 확인하기 전에는 아무것도 게시하거나 승인하거나 병합하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "풀리퀘스트 심사",
+            "디렉터리 등재 검토",
+            "보안 점검",
+            "기여자 댓글 작성"
+          ]
+        },
+        "use_when": "기여자가 올린 디렉터리 등재 풀리퀘스트를 병합할지 심사해야 할 때"
+      }
+    },
     "juliaerror/econ-topjournal-writing-skill:skills/econ-writing-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20078,7 +20165,7 @@
     "karanb192/itr-wala:skills/itr-wala/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6edf2b3444511af906d0bf70c85fcadc320cf4f4",
+      "skill_md_hash": "c0a89b593981be15873c85413cf267d781a8404e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -20088,7 +20175,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "finance",
-        "summary_ko": "인도 소득세 신고서(ITR)를 FY 2025-26 기준으로 준비하거나 FY 2026-27 중간 선납세 예상액을 계산하도록 돕습니다. Form 16, AIS, 26AS 같은 문서의 금액을 옮겨 적고 검증한 뒤, 구제도와 신제도의 세액을 비교해 신고 자료 묶음을 만듭니다. 실제 납부, 제출, 전자검증은 사용자가 직접 해야 합니다.",
+        "summary_ko": "인도 소득세 신고서(ITR)를 FY 2025-26 기준으로 준비하거나 FY 2026-27 중간 선납세 예상액을 계산하도록 돕는 스킬입니다. 급여 명세서, AIS, 26AS 같은 문서의 숫자를 옮겨 입력 파일을 만들고, 검증을 거쳐 구세제와 신세제를 비교한 계산서와 신고 자료를 생성합니다. 신고와 납부, 전자 인증은 사용자가 직접 해야 하며, 세금 계산은 스크립트가 수행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -20096,12 +20183,12 @@
           ],
           "use_cases": [
             "인도 소득세 신고",
-            "세액 비교",
-            "선납세 계산",
-            "자본이득 신고"
+            "세금 계산",
+            "구세제와 신세제 비교",
+            "선납세 계산"
           ]
         },
-        "use_when": "인도에서 AIS와 Form 16을 받아 구제도와 신제도 중 어느 쪽이 세금이 적은지 비교하고 ITR을 준비해야 할 때"
+        "use_when": "인도 소득세 신고를 앞두고 AIS와 Form 16으로 구세제와 신세제 중 어느 쪽이 유리한지 비교해야 할 때"
       }
     },
     "kayforkind/reimagine-it:skills/reimagine-it/infographic/SKILL.md": {
@@ -20571,7 +20658,7 @@
     "kodekateam/superior-skills:skills/superior-code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b87113c53ee16e1ea70efb11b812e965a392baa9",
+      "skill_md_hash": "7834c76586cb5bb521b09e1590d0fd79dd161adf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -20581,7 +20668,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "변경된 코드, diff, 커밋, 브랜치 또는 풀 리퀘스트를 읽고 실제로 동작을 깨뜨릴 수 있는 결함, 회귀, 보안 위험, 호환성 문제, 검증 누락을 찾아 심각도 순으로 정리합니다. 근거가 확실한 소수의 지적을 우선하며, 문제가 없으면 그렇다고 알려 줍니다. 리뷰 중에는 파일을 수정하지 않고, 수정은 사용자가 요청할 때만 진행합니다.",
+        "summary_ko": "코드 변경분, 커밋, 브랜치, 풀리퀘스트를 읽고 실제로 동작을 깨뜨릴 수 있는 결함, 회귀, 보안 위험, 호환성 문제, 검증 누락을 찾아 정리합니다. 근거가 확인된 소수의 지적을 심각도 순으로 보여 주며, 문제가 없으면 그렇다고 명확히 알려 줍니다. 리뷰는 기본적으로 읽기 전용으로 진행되고 파일 수정이나 승인은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20589,12 +20676,12 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "풀 리퀘스트 검토",
+            "풀리퀘스트 검토",
             "회귀 위험 점검",
-            "호환성 확인"
+            "보안 위험 점검"
           ]
         },
-        "use_when": "팀원의 풀 리퀘스트를 병합하기 전에 놓친 회귀나 호환성 문제가 없는지 검토해야 할 때"
+        "use_when": "팀원의 풀리퀘스트를 병합하기 전에 회귀나 호환성 깨짐이 있는지 검토받고 싶을 때"
       }
     },
     "komako-workshop/stringers:skills/stringers/SKILL.md": {
@@ -24611,7 +24698,7 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bcaa7bc16b5544fd55a11d7345bd99b9a8867183",
+      "skill_md_hash": "40d9f506cdb93aa94fd511ebc6a322c433b261c0",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -24621,20 +24708,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가고, 화면 흔들림과 페이드, 줌, 회전, 보조 카메라를 다루는 방법을 정리한 스킬입니다. 또한 draw() 안에서 도형, 선, 그라데이션을 직접 그리고, 자주 그리는 장면을 한 번 구워 재사용하는 방법과 화면 픽셀을 읽어오는 방법도 안내합니다. 카메라별로 어떤 레이어를 그릴지 나누는 규칙도 함께 다룹니다.",
+        "summary_ko": "melonJS 2D 게임에서 카메라가 대상을 따라가고, 화면 흔들림과 페이드, 줌과 기울기를 조절하며, 여러 카메라가 각자 무엇을 그릴지 나누는 방법을 정리한 스킬입니다. 또한 draw() 안에서 도형, 선, 그라데이션을 직접 그리고, 자주 그리는 장면을 한 번 구워 재사용하는 방법과 픽셀을 다시 읽어오는 방법도 다룹니다. 월드 좌표와 화면 좌표를 서로 바꾸는 계산도 함께 설명합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "카메라 제어",
-            "게임 화면 효과",
-            "도형 직접 그리기",
+            "게임 카메라 제어",
+            "캔버스 도형 그리기",
+            "화면 전환 효과",
+            "좌표 변환",
             "미니맵 구현"
           ]
         },
-        "use_when": "melonJS 2D 게임에서 카메라가 캐릭터를 따라가게 하거나 미니맵 같은 보조 카메라를 추가해야 할 때"
+        "use_when": "게임 카메라가 플레이어를 따라가지 않거나 맵 경계 밖을 보여줘야 할 때, 또는 미니맵이나 분할 화면을 추가해야 할 때"
       }
     },
     "melvynx/video-agent-skills:skills/codex-images/SKILL.md": {
@@ -29307,6 +29395,64 @@
           ]
         },
         "use_when": "FLUX 이미지 생성 API를 우리 서비스에 붙이면서 폴링이나 웹훅, 오류 처리를 설계해야 할 때"
+      }
+    },
+    "openonion/connectonion:connectonion/useful_skills/cli-skill-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c31c63509ae571ced047d0ea7804ae39a9850b4b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "co audit co <group> <command>            # rules; exit 1 names each fix",
+        "network_evidence": "The `help-gate` workflow runs `--review` on the pages a PR changed and reports",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "co 명령 그룹을 설계할 때 도움말과 SKILL.md를 함께 만드는 방법을 정리한 스킬입니다. 에이전트가 추측하지 않고 명령을 고르고 실행할 수 있도록 도움말에 작업 흐름, 결과 확인, 실패 복구를 담고, 각 명령 페이지가 예시, 변경 내용, 되돌아가는 길을 보여 주는지 점검하는 기준을 제공합니다. 새 명령을 추가하거나 기존 SKILL.md를 다시 쓰거나 감사할 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CLI 도움말 설계",
+            "SKILL.md 작성",
+            "명령 도움말 감사"
+          ]
+        },
+        "use_when": "새 co 명령 그룹을 추가하면서 도움말과 SKILL.md를 함께 설계해야 할 때"
+      }
+    },
+    "openonion/connectonion:connectonion/useful_skills/co-asana/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "479fc0c5110264ca5782c3d64d5edc0528660ddc",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "they only accept Asana's API terms and press Create. It saves",
+        "category": "productivity",
+        "code_evidence": "co asana check",
+        "network_evidence": "Run `co asana check`. Without a working token it exits 1.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "Asana에서 사용자의 할 일을 사용자 계정으로 조회하고 관리하는 스킬입니다. 이번 주 마감 업무를 프로젝트별로 확인하고, 특정 업무의 댓글과 활동 기록을 읽으며, 마감일을 바꾸거나 완료 처리하고 댓글을 남길 수 있습니다. 수정이나 댓글은 미리보기를 먼저 보여 주고, 사용자가 확인한 뒤에만 Asana에 반영됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "Asana 할 일 조회",
+            "마감일 변경",
+            "태스크 완료 처리",
+            "태스크 댓글 작성"
+          ]
+        },
+        "use_when": "Asana에서 이번 주 마감인 내 업무를 정리하거나 특정 태스크의 마감일을 옮겨야 할 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-ideation/SKILL.md": {
@@ -34245,17 +34391,17 @@
     "sergebulaev/x-skills:.codex-marketplace/x-skills/skills/x-humanizer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "45fd6cf6fde201f004e1f7dd1b0afdcce278900c",
+      "skill_md_hash": "5f22728709dcee953cd7a079ec363d7195c90eab",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "`python3 \"${CLAUDE_SKILL_DIR}/../../scripts/memory.py\" where --plugin-data \"${CLAUDE_PLUGIN_DATA}\"`",
+        "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/../../scripts/memory.py\" where --plugin-data \"${CLAUDE_PLUGIN_DATA}\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "트윗이나 스레드 초안에서 독자가 AI 글이라고 알아채는 표현을 찾아 자연스럽게 고쳐 줍니다. 2026년 자주 쓰이는 어휘의 밀도, 과장된 진정성 표현, 반복되는 세 항목 나열 등을 점검하고, 고친 뒤에는 무엇을 왜 바꿨는지 차이를 보여 줍니다. 280자 초과 여부와 형식 문제도 함께 확인합니다. 처음부터 새로 쓰는 용도는 아닙니다.",
+        "summary_ko": "트윗이나 스레드 초안에서 독자가 AI 글이라고 알아채는 표현을 찾아 줄이고, 수정 내역과 글자 수, 형식 문제를 함께 보여 줍니다. 몇 번의 단계로 어휘 밀도, 문장 구조, 과장된 진정성 표현을 점검하고, 과하게 고치지 않도록 한 번 더 확인합니다. 사용자가 실제로 말하려는 주장과 의미는 그대로 두고, 사실을 새로 덧붙이지 않습니다. 쓰기 전에 음성 프로필과 규칙을 설정하는 모드도 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -34269,7 +34415,7 @@
             "게시 전 점검"
           ]
         },
-        "use_when": "AI로 초안을 쓴 트윗이나 스레드를 올리기 전에 AI 티가 나는 부분을 걸러내고 싶을 때"
+        "use_when": "AI 초안으로 만든 트윗이나 스레드가 어색하게 읽혀 게시 전에 독자가 알아챌 표현을 고쳐야 할 때"
       }
     },
     "sergebulaev/youtube-skills:.codex-marketplace/youtube-skills/skills/yt-audience-insights/SKILL.md": {
@@ -40016,32 +40162,32 @@
     "vmware-skills/vmware-aiops:skills/vmware-aiops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6aea8492db1e266bf5e44437410f250e9dfcae50",
+      "skill_md_hash": "76a1820f2df4247406a2ff6cc15942f1e7be82c6",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Each vCenter/ESXi target requires a per-target password env var in ~/.vmware-aiops/.env following the pattern VMWARE_<TARGET_NAME_UPPER>_PASSWORD.",
         "category": "devops",
-        "code_evidence": "uv tool install vmware-aiops==2.6.0",
-        "network_evidence": "Quick Install",
+        "code_evidence": "vmware-aiops vm guest-exec <name> --cmd <script-path> --args \"<args>\" --user <username>",
+        "network_evidence": "Each vCenter/ESXi target requires a per-target password env var in ~/.vmware-aiops/.env",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "vSphere 환경에서 VM의 전원 켜기·끄기, 생성, 복제, 마이그레이션, 스냅샷, OVA·템플릿 배포를 에이전트가 수행하도록 돕습니다. 게스트 OS 안에서 명령을 실행하고 파일을 주고받으며, 여러 VM을 묶어 계획을 세우고 적용하거나 되돌릴 수 있습니다. 쓰기 작업은 기본적으로 영향 범위를 미리 보여 주고, 확인을 받은 뒤에만 실행됩니다.",
+        "summary_ko": "vSphere 환경의 VM을 켜고 끄기, 복제, 스냅샷, 마이그레이션, OVA·템플릿 배포, 게스트 내부 명령 실행과 파일 전송을 한 번에 다룹니다. 다단계 계획을 세운 뒤 적용하고 실패 시 되돌릴 수 있으며, 알람 확인과 초기화, 클러스터와 VM의 읽기 전용 상태 점검도 지원합니다. 쓰기 작업은 먼저 영향 범위 미리보기를 보여 준 뒤 확인을 받는 방식으로 진행됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "general"
+            "researcher"
           ],
           "use_cases": [
             "VM 수명주기 관리",
             "OVA 배포",
             "VM 일괄 복제",
-            "알람 확인과 초기화",
-            "게스트 명령 실행"
+            "vSphere 알람 관리",
+            "클러스터 상태 점검"
           ]
         },
-        "use_when": "여러 ESXi 호스트에 있는 테스트 VM을 OVA로 일괄 배포하고 TTL을 설정해 정리해야 할 때"
+        "use_when": "VMware 환경에서 테스트용 VM을 여러 대 복제하거나 OVA로 배포하고 TTL을 설정해야 할 때"
       }
     },
     "vojtaholik/good-css:skills/good-css/SKILL.md": {
