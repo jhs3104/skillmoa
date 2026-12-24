@@ -5794,17 +5794,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a4421150b4927cfa315ba00de12ecf098f2c3ce8",
+      "skill_md_hash": "45ad9fbe97a0189db972c3b6a9ff7c2e9629890c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "uv tool install --upgrade openbrowser-ai",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
+        "code_evidence": "python3 - <<'PY'",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저, MCP 서버 설정을 처음부터 한 번에 구성하고 실제 브라우저로 동작을 확인하는 설치 안내입니다. 설치 상태를 점검한 뒤 설정 파일과 프로필을 정리하고, 임시 프로필로 페이지를 열어 제목을 확인한 다음 결과 보고서를 남깁니다. 기존 데몬이나 사용자 프로필은 건드리지 않습니다.",
+        "summary_ko": "OpenBrowser CLI와 Chromium 브라우저, 로컬 MCP 서버를 처음부터 설치하고 설정합니다. 설치 버전과 설정 파일 상태를 점검하고, 임시 프로필로 실제 브라우저가 페이지를 여는지 확인한 뒤 설치 결과를 짧은 보고서로 정리합니다. 프로필과 다운로드 경로도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5814,11 +5814,11 @@
           "use_cases": [
             "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 동작 확인",
-            "설치 복구"
+            "브라우저 설치 확인",
+            "설치 상태 복구"
           ]
         },
-        "use_when": "새 컴퓨터에 OpenBrowser를 처음 설치하거나 MCP 서버와 브라우저 프로필을 설정하고 싶을 때"
+        "use_when": "OpenBrowser를 새 컴퓨터에 처음 설치하거나 MCP 서버 연결이 깨져서 설치 상태를 복구해야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -6699,7 +6699,7 @@
     "btspoony/mstar-harness:skills/drt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "decf5daefa5842583de69b5ca450ab21e22dd9f6",
+      "skill_md_hash": "16bc6f3ce27127ed81c93783b26670111bbaf114",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -6709,19 +6709,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "mstar-harness의 직접 진입 스킬로, 에이전트 한 명이 정해진 범위의 작업 하나를 실행하거나 검증하고 읽기 전용 보고서나 AC별 근거 표를 남깁니다. 계획 조율이나 완료 처리 없이 단위 작업만 다루며, 계획 변경이나 배포처럼 범위를 넘는 일은 상위 경로로 넘기도록 안내합니다. 역할과 읽을 문서 범위는 요청 형태에 따라 정해집니다.",
+        "summary_ko": "mstar-harness의 직접 진입 스킬로, 하나의 역할이 정해진 범위의 작업 한 단위를 맡아 끝내고 결과를 남깁니다. 읽기 전용 점검, 승인된 범위의 파일 수정, 검증 실행 중 요청에 맞는 방식을 고르고, 완료 판정이나 계획 갱신 없이 AC 표나 검증 증거 보고서로 마무리합니다. 여러 작업을 조율하거나 계획을 바꿔야 하면 상위 경로로 넘기라고 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "단일 작업 직접 실행",
+            "단일 작업 실행",
             "코드 검증",
-            "검증 보고서 작성"
+            "AC 점검 보고서"
           ]
         },
-        "use_when": "전체 계획 없이 한 가지 작업의 실행이나 검증 결과만 직접 받고 싶을 때"
+        "use_when": "계획 없이 특정 파일이나 기능 하나를 검토하거나 고치고, AC별 근거를 남기고 싶을 때"
       }
     },
     "builderio/skills:skills/apply-mod/SKILL.md": {
@@ -16805,31 +16805,32 @@
     "guinacio/claude-image-gen:skills/image-generation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8145fa046284204ea54b7c326f4fa369f39d2b4f",
+      "skill_md_hash": "6f069a2f8faab3a44aecf3cfb0c554d954699e67",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "| GEMINI_API_KEY | At least one of GEMINI_API_KEY / OPENAI_API_KEY | Your Gemini API key |",
+        "account_evidence": "At least one of GEMINI_API_KEY / OPENAI_API_KEY",
         "category": "design",
         "code_evidence": "node \"${CLAUDE_PLUGIN_ROOT}/mcp-server/build/cli.bundle.js\" \\",
-        "network_evidence": "mcp__media-pipeline__create_asset",
+        "network_evidence": "Run the bundled CLI script via bash:",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "웹사이트 히어로 영역, 발표 자료 표지, 빈 화면 일러스트처럼 이미지가 필요한 자리에 맞춰 그림이나 사진풍 이미지를 새로 만들어 줍니다. 쓰임새에 맞는 가로세로 비율을 고르고, 짧은 요청을 스타일, 구도, 분위기를 담은 프롬프트로 다듬어 줍니다. 참고 이미지로 구도나 레이아웃을 맞추는 방법도 함께 안내합니다.",
+        "summary_ko": "Gemini 또는 OpenAI 이미지 모델로 웹페이지, 발표 자료, 문서에 들어갈 이미지를 만들어 주는 스킬입니다. 용도에 맞는 화면 비율과 프롬프트를 정하고, 생성된 파일을 지정한 경로에 저장합니다. 참고 이미지를 넣거나 SVG, 애니메이션 GIF 같은 형식으로도 만들 수 있으며, 반복 작업 전에는 프롬프트와 모델을 먼저 확인받습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "developer"
+            "developer",
+            "marketer"
           ],
           "use_cases": [
-            "웹사이트 히어로 이미지",
-            "발표 자료 삽화",
-            "앱 일러스트",
-            "블로그 헤더 이미지"
+            "이미지 생성",
+            "웹 페이지 시각 자료",
+            "발표 자료 이미지",
+            "SVG 생성"
           ]
         },
-        "use_when": "웹페이지나 발표 자료에 넣을 이미지가 없어 맞춤 그림이나 사진풍 이미지를 새로 만들어야 할 때"
+        "use_when": "랜딩 페이지 히어로 이미지나 발표 자료 표지에 쓸 그림이 필요한데 적당한 이미지가 없을 때"
       }
     },
     "gulajavaministudio/awesome-copilot-id:supplementary-skill/breakdown-feature-prd/SKILL.md": {
@@ -29491,6 +29492,37 @@
         "use_when": "웹사이트나 앱이 장애가 있는 사용자도 쓸 수 있는지 점검하고 개선 목록이 필요할 때"
       }
     },
+    "nvlabs/skill2env:SkillHub/skills/accessibility-test-plan/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7a33bb1e3b59bcc4b1ed3f0648e1b280e3b27315",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "qa",
+        "summary_ko": "웹이나 앱의 주요 사용자 흐름을 대상으로 접근성 테스트 계획을 세워 줍니다. 자동 검사 도구, 키보드 조작과 확대·고대비 같은 수동 점검, VoiceOver·NVDA 같은 보조 기술 테스트, 장애 사용자 참여 테스트를 단계별로 나누고, WCAG 원칙과 등급별 점검표와 이슈 보고 양식까지 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer",
+            "product"
+          ],
+          "use_cases": [
+            "접근성 테스트 계획",
+            "WCAG 점검",
+            "스크린 리더 테스트",
+            "보조 기술 점검"
+          ]
+        },
+        "use_when": "출시 전 웹사이트나 앱의 접근성 점검 범위와 순서를 정해야 할 때"
+      }
+    },
     "nwp/suno-song-creator-plugin:skills/suno-song-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32380,32 +32412,32 @@
     "popostai/popost:skills/popost/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e4930d52fd7d7d29c410853b61b4ae3027a18556",
+      "skill_md_hash": "1b14f0aa454f6d58a8cfbdcca36b86a2110821bc",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use an existing account connection or run `popost auth login --no-wait`.",
-        "category": "marketing",
-        "code_evidence": "popost video generate --models",
-        "network_evidence": "Use for video remakes, single-image posts, carousels, editable canvas/Studio projects and inspiration saving from TikTok, Instagram, X",
+        "account_evidence": "Browser authorization is the default. Use an existing account connection or run `popost auth login --no-wait`.",
+        "category": "documents",
+        "code_evidence": "npm install -g popost && popost install",
+        "network_evidence": "Use an existing account connection or run `popost auth login --no-wait`.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "social-media",
-        "summary_ko": "popost 계정으로 SNS 영상이나 이미지 게시물을 만들고 고칠 때 쓰는 스킬입니다. 참고 영상은 장면과 흐름을 분석해 새 내용으로 다시 만들고, 이미지 게시물은 편집 가능한 캔버스 프로젝트로 제작해 검수 후 전달합니다. 지원되는 소셜 링크는 영감으로 저장만 할 수도 있습니다.",
+        "subcategory": "presentation",
+        "summary_ko": "popost 계정을 연결해 릴스나 영상의 참고 자료를 분석하고, 같은 흐름과 구성을 살린 새 영상이나 이미지 게시물을 편집 가능한 캔버스·스튜디오 프로젝트로 만들어 줍니다. 생성 결과는 검토를 거쳐 MP4, PNG, 프로젝트 파일로 전달되며, 소셜 링크만 저장하는 작업도 지원합니다. 작업 전에 필요한 비용과 승인 범위를 안내하고, 계정 연결과 유료 생성은 사용자가 확인한 뒤 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
             "designer",
-            "writer"
+            "general"
           ],
           "use_cases": [
             "영상 리메이크",
-            "이미지 게시물 제작",
-            "SNS 영감 저장",
-            "카드뉴스 제작"
+            "소셜 이미지 게시물 제작",
+            "캐러셀 제작",
+            "영감 링크 저장"
           ]
         },
-        "use_when": "틱톡이나 인스타그램 참고 영상을 내 내용으로 바꿔 다시 만들어야 할 때"
+        "use_when": "틱톡이나 인스타그램 릴스를 참고해 내 제품 소개 영상을 같은 구성으로 새로 만들어야 할 때"
       }
     },
     "posteyai/skills:skills/postey-ops/SKILL.md": {
@@ -39826,34 +39858,6 @@
         "use_when": "배포된 실행 파일이나 펌웨어에서 입력 검증 결함이 있는지 확인하거나 충돌 원인을 찾아야 할 때"
       }
     },
-    "tilework-tech/nori-skillsets:.claude/skills/e2e-testing-skillsets/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "0b6b79ef5489c83c0c2b1bc99d57cc4ba7293ea8",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "source {{skills_dir}}/e2e-testing-skillsets/e2e-setup",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "nori-skillsets CLI의 대화형 서브커맨드(new, switch, init 등)를 실제 설정을 건드리지 않는 별도 환경에서 실행하고, 화면에 나온 문구와 파일 변화를 확인하며 동작을 검증하는 절차를 안내합니다. 테스트 계획을 먼저 세운 뒤 입력과 기대 결과를 순서대로 점검하는 방식으로 진행합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "CLI 대화형 명령 검증",
-            "E2E 테스트",
-            "파일 시스템 결과 확인"
-          ]
-        },
-        "use_when": "nori-skillsets 대화형 명령을 수정한 뒤 실제 설정 파일에 영향 없이 화면 흐름과 결과 파일을 확인해야 할 때"
-      }
-    },
     "timfewi/tentaflake:.agents/skills/handle-the-host/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42479,31 +42483,30 @@
     "wondelai/skills:architecture-optimization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d19b3ff3efff4c626a9a6f6665fcdf6a760847b",
+      "skill_md_hash": "a94e0b8f6daf051c9961dafffe62fbb1799511b4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npx skills add wondelai/skills/<slug> --global",
-        "network_evidence": "npx skills add wondelai/skills/<slug> --global",
+        "code_evidence": "4. **Skill invocation and fallback.** Load the phase's skill and use it: each phase's Invoke line names the skill by slug — use that skill to run the phase. If it is not available, offer: `npx skills ",
+        "network_evidence": "If it is not available, offer: `npx skills add wondelai/skills/<slug> --global`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "이미 동작하는 앱의 느린 API와 쿼리, 피크 시간대 과부하, 데이터가 늘며 생기는 응답 지연을 단계별로 줄이는 작업 절차입니다. 각 변경 전후의 성능 수치를 기록하고, 수치가 개선되지 않은 변경은 되돌립니다. 결과는 docs 폴더의 계획서와 성능 기록, 구조 문서로 남아 중간에 멈췄다가 이어서 진행할 수 있습니다.",
+        "subcategory": "backend",
+        "summary_ko": "느린 API나 쿼리를 빠르게 만들거나, 얽힌 앱 코드를 정리하거나, 부하 상황을 견디는지 검토할 때 쓰는 스킬입니다. 특정 질문 하나에는 바로 답을 주고, 전체 코드베이스를 다룰 때는 8단계 진행표를 따라 각 단계마다 결정을 확인하며 진행합니다. 진행 상황은 docs 폴더의 계획 파일에 기록되어 중간에 멈췄다가 이어서 할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "API 성능 개선",
             "쿼리 최적화",
-            "구조 정리",
-            "성능 기록 관리"
+            "레거시 코드 정리",
+            "부하 대응 검토"
           ]
         },
-        "use_when": "운영 중인 서비스의 API나 쿼리가 느려지고 트래픽이 몰리는 시간에 페이지가 멈춰 구조와 성능을 함께 손봐야 할 때"
+        "use_when": "피크 시간에 사이트가 무너지거나 데이터가 늘수록 페이지가 시간 초과로 멈춰 성능을 개선해야 할 때"
       }
     },
     "workos/skills:plugins/workos/skills/workos-widgets/SKILL.md": {
@@ -44389,17 +44392,17 @@
     "zeemaicee/project-blueprint:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "31315d0e1426e9c18ba1604a9436d81fbfc82b3f",
+      "skill_md_hash": "4edd43c1178fa47532246494ebbad92c7375af04",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": "bash \"$SKILL_DIR/scripts/scaffold.sh\" \"$PROJECT_DIR\" \"<Project Name>\" --mode \"$MODE\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "새 소프트웨어 프로젝트나 기존 저장소를 대상으로, 코드 작성 전에 요구사항, 아키텍처, 테스트, 배포, 운영 복구 문서를 단계별로 만들고 승인받도록 안내합니다. 사용자 확인을 거쳐 실행 순서가 정해진 단계별 작업 계획과 에이전트 작업 지침 세트도 함께 만들어 줍니다. 보안 게이트와 배포 전 점검 항목을 통과해야 다음 단계로 넘어가도록 구성되어 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "새 소프트웨어 프로젝트나 기존 저장소를 코드 작성 전에 문서화하는 계획 도구입니다. BRD·PRD·SRS·아키텍처·테스트·배포 문서를 4단계로 나눠 채우고, 단계마다 사용자 승인을 받은 뒤 다음 단계로 넘어갑니다. 승인된 계획을 바탕으로 단계별 실행 계획과 배포 전 보안 점검 기준도 함께 만듭니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -44407,13 +44410,13 @@
             "product"
           ],
           "use_cases": [
-            "프로젝트 기획 문서",
-            "요구사항 정리",
-            "배포 계획",
-            "단계별 개발 계획"
+            "프로젝트 문서화",
+            "아키텍처 설계",
+            "단계별 개발 계획",
+            "배포 전 점검"
           ]
         },
-        "use_when": "새 웹 서비스나 앱을 코딩 전에 기획서와 배포 계획으로 정리하거나, 기존 저장소의 문서화와 확장 계획이 필요할 때"
+        "use_when": "새 서비스를 시작하기 전에 요구사항과 설계 문서를 정리하고, 단계별로 검토받으며 개발 계획을 세워야 할 때"
       }
     },
     "zerolu/ultimate-ai-media-generator-skill:SKILL.md": {
@@ -45180,6 +45183,11 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "c328964f0b8588431352701d9638e1c007823360"
+    },
+    "xquik-dev/x-twitter-scraper:skills/xquik-mcp/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "5d8eadf9212c30b746c09955fd5d4f8fecde68c9"
     },
     "yandex/kit-skills:skills/kit-custom-sections/SKILL.md": {
       "prompt_version": "v6",

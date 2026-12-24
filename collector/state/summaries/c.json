@@ -178,36 +178,6 @@
         "use_when": "Shopify 매장의 재고, 가격, 주문을 한꺼번에 점검하거나 대량으로 수정해야 할 때"
       }
     },
-    "441777523/gemini-local-master-hub:skills/setup-gemini-hub/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "28feb42274019544835b1f7372691c7946ea7818",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "cloudflared tunnel login",
-        "category": "ai-agents",
-        "code_evidence": "node .\\scripts\\verify.mjs",
-        "network_evidence": "cloudflared tunnel route dns gemini-hub mcp.<user-domain>",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Gemini Local Master Hub를 설치하고 설정해, Gemini 웹·데스크톱 앱에서 이 PC의 파일과 프로그램을 다루고 로컬 AI 에이전트에 작업을 넘길 수 있게 만드는 안내입니다. 설치된 에이전트를 확인한 뒤 사용자가 고른 것만 연결하고, 모델 설정과 Gemini 앱 연결을 차례로 안내합니다. 마지막에는 도구 목록과 데스크톱 인식을 점검해 설정이 제대로 동작하는지 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "로컬 PC 제어 설정",
-            "로컬 AI 에이전트 연결",
-            "MCP 허브 설치",
-            "Gemini 앱 연동"
-          ]
-        },
-        "use_when": "Gemini에서 내 PC를 제어하도록 허브를 새로 설치하거나 기존 설정을 고쳐야 할 때"
-      }
-    },
     "54yyyu/zotero-mcp:src/zotero_mcp/skills/zotero-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -3400,30 +3370,31 @@
     "antongulin/opencode-skill-creator:opencode-skill-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9f468b2822b1a581bdb5e5099434c8f1d32afaf3",
+      "skill_md_hash": "440357bdb9de648ac559426bacaeec8b49bf54f0",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Call skill_aggregate_benchmark with:",
-        "network_evidence": "Call skill_optimize_loop with:",
+        "code_evidence": "python3 -m pip install -r requirements.txt",
+        "network_evidence": "Call skill_aggregate_benchmark with:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "OpenCode 에이전트용 스킬을 처음부터 만들거나 기존 스킬을 고칠 때 쓰는 메타 스킬입니다. 의도 인터뷰로 스킬의 목적과 트리거 상황을 정리한 뒤 SKILL.md 초안을 쓰고, 테스트 프롬프트로 결과를 비교하며 개선합니다. 설명문의 트리거 정확도를 최적화하는 절차와 설치 안내도 함께 다룹니다.",
+        "summary_ko": "OpenCode에서 쓸 스킬을 처음부터 만들고, 테스트 프롬프트로 실행해 결과를 비교하며 고치는 과정을 도와줍니다. 요구사항 인터뷰로 워크플로를 정리한 뒤 SKILL.md 초안을 쓰고, 스킬 사용 여부에 따른 결과를 뷰어에서 검토합니다. 트리거 설명을 다듬는 최적화와 설치 안내도 함께 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "스킬 만들기",
+            "스킬 제작",
             "SKILL.md 작성",
-            "스킬 평가와 개선",
-            "스킬 설명 최적화"
+            "스킬 평가 및 개선",
+            "트리거 설명 최적화"
           ]
         },
-        "use_when": "OpenCode에서 새 스킬을 만들거나 기존 SKILL.md를 테스트하고 개선해야 할 때"
+        "use_when": "OpenCode에서 사용할 반복 업무 스킬을 새로 만들거나 기존 SKILL.md의 품질을 테스트로 확인하고 싶을 때"
       }
     },
     "antvis/chart-visualization-skills:skills/antv-infographic/SKILL.md": {
@@ -11650,17 +11621,17 @@
     "drpwchen/lecture-to-notes:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "da1f1fbe5985715e6aa2103775ba64c66d953ae4",
+      "skill_md_hash": "daf83765b20d8ac6aed6c0a935e4cbd1cb2698e7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "`GROQ_API_KEY`",
-        "category": "productivity",
+        "account_evidence": null,
+        "category": "documents",
         "code_evidence": "python <skill-dir>/scripts/transcribe_video.py \"<media>\" \\",
-        "network_evidence": "python <skill-dir>/scripts/asr_gemini_primary.py \"<media>\" -o \"$OUT_DIR\" --lang <zh|en|bilingual> \\",
+        "network_evidence": "ollama pull minicpm-v:8b               # ~5.5 GB Q4_K_M, Stage D",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "learning",
-        "summary_ko": "강의나 컨퍼런스 녹음(영상 또는 음성)을 받아 로컬 GPU로 전사하고, 발표 슬라이드를 추출해 구조화된 노트를 만들어 줍니다. 전사와 슬라이드 처리는 로컬에서 진행되며, 마지막 정리만 Claude가 맡습니다. 여러 강의를 한꺼번에 처리하는 배치 실행도 지원합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "강연이나 학회 녹화 영상·음성을 로컬에서 받아쓰고, 슬라이드 텍스트와 화면을 맞춰 구조화된 노트로 정리해 줍니다. 여러 파일을 한꺼번에 처리할 수 있고, 최종 정리 단계에서만 Claude가 글을 씁니다. 전사에 쓰는 언어는 사용자에게 먼저 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11668,13 +11639,13 @@
             "general"
           ],
           "use_cases": [
-            "강의 녹화 노트 정리",
+            "강연 녹화 정리",
             "음성 전사",
-            "슬라이드 텍스트 추출",
-            "배치 처리"
+            "슬라이드 노트 작성",
+            "강의 노트 생성"
           ]
         },
-        "use_when": "여러 시간짜리 강의 녹화를 슬라이드가 포함된 노트로 정리해야 할 때"
+        "use_when": "학회나 강연 녹화 파일과 PDF 슬라이드를 받아 볼트에 넣을 강의 노트로 바꿔야 할 때"
       }
     },
     "dsb-117/brainblast:.claude/skills/brainblast-scout/SKILL.md": {
@@ -14800,30 +14771,30 @@
     "gal-a/qikly:.claude/skills/qikly/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "848d3acd43ea8e41ae3233e958989081d68e1b6b",
+      "skill_md_hash": "ac909ae72188fb9f169eac42768556819d4399c6",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Set `QIKLY_NO_DRAFT=1` when scaffolding unless the user authorizes model",
-        "network_evidence": null,
+        "code_evidence": "Review tests before running them.",
+        "network_evidence": "For separate provider calls, confirm authorization for the provider, inputs and cost.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "명세서에서 인수 기준을 뺀 상태로 코드를 짜는 에이전트와 분리해, 실제로 실패할 수 있는 파이썬 모듈 테스트를 만들어 줍니다. 기존 통과 테스트 스위트는 코드에 결함을 심어 실패를 잡아내는지 점수로 확인할 수 있습니다. qikly 도구를 통해 진행되며, 테스트를 실행하기 전에 검토하도록 안내합니다.",
+        "summary_ko": "qikly는 명세에서 인수 기준을 뺀 채로 코드를 쓰는 에이전트와 테스트를 쓰는 과정을 나눠, 실패할 수 있는 테스트를 만들도록 돕는 도구입니다. 파이썬 모듈을 대상으로 명세에서 테스트를 작성하고, 이미 통과하는 pytest 테스트 모음은 코드에 결함을 심어 얼마나 잡아내는지 점검합니다. 명세가 검증 가능한지 따져 보는 데에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "단위 테스트 작성",
-            "테스트 스위트 점수화",
-            "명세 기반 테스트",
-            "파이썬 모듈 검증"
+            "명세 기반 테스트 작성",
+            "기존 테스트 스위트 점검",
+            "명세 테스트 가능성 검토"
           ]
         },
-        "use_when": "기존 테스트가 통과해도 믿기 어려워 명세 기반으로 테스트를 새로 작성하거나 점수를 매기고 싶을 때"
+        "use_when": "기존 테스트가 모두 통과하는데도 믿기 어려워, 명세만 보고 실패할 수 있는 테스트를 새로 만들어야 할 때"
       }
     },
     "galleonlabs/hypergrok-trading-desk:skills/desk-operating-model/SKILL.md": {
@@ -15711,30 +15682,30 @@
     "google-gemini/demolab:skills/deep-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "840a26b78cb9c270529560fe009b686b91e48b4c",
+      "skill_md_hash": "12ceac692576880a05c5aa8204582cc05139ea2b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Spawn concurrent `research` subagents (use `browser` when a sub-question needs full-page reads of live or authenticated pages).",
-        "network_evidence": "Spawn concurrent `research` subagents (use `browser` when a sub-question needs full-page reads of live or authenticated pages).",
+        "code_evidence": "Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize information.",
+        "network_evidence": "Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize information.",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "web-research",
-        "summary_ko": "복잡한 주제를 여러 하위 질문으로 나누어 병렬로 자료를 찾고, 1차 출처로 사실을 확인한 뒤 근거가 붙은 종합 보고서를 만들어 줍니다. 여러 관점의 조사, 넓은 범위의 비교, 자료 간 충돌 정리가 필요할 때 결과를 한 문서로 받을 수 있습니다. 보고서에는 출처 링크와 상단 요약, 아직 확인되지 않은 부분이 함께 정리됩니다.",
+        "summary_ko": "복잡한 주제를 여러 하위 질문으로 나눠 병렬로 조사한 뒤, 출처를 확인한 근거를 모아 인용이 달린 보고서로 정리해 줍니다. 조사 결과가 엇갈리거나 자료가 빠진 부분은 미해결 항목으로 따로 표시합니다. 넓은 주제 조사, 여러 관점의 비교, 빠짐없는 대조가 필요할 때 쓰며, 단순 사실 확인에는 맞지 않습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "researcher",
             "general"
           ],
           "use_cases": [
             "심층 자료 조사",
-            "주제별 비교 분석",
+            "다각도 주제 분석",
             "출처 기반 보고서 작성"
           ]
         },
-        "use_when": "여러 각도에서 자료를 비교하고 출처가 붙은 조사 보고서가 필요한 복잡한 주제를 다룰 때"
+        "use_when": "여러 관점에서 조사한 근거를 출처 인용이 달린 보고서로 정리해야 할 때"
       }
     },
     "google-health-api/google-health-cli:skills/ghealth/SKILL.md": {
@@ -16154,7 +16125,7 @@
     "griddynamics/rosetta:.claude/skills/optimize-harness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ee150a105c9baaa8a8af855c3d96f77cfb4783e1",
+      "skill_md_hash": "e77caa0a199195e59b20eac29b44fb67fac39dd5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -16164,7 +16135,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Rosetta 지침(워크플로, 스킬, 부트스트랩, 에이전트)을 실제 코딩 에이전트 실행으로 측정해 비용과 소요 시간을 줄이는 방법을 정리한 스킬입니다. 변경 전에 방법과 기준을 정하고, 실행 기록으로 개선 여부를 확인한 뒤 변경 근거를 남깁니다.",
+        "summary_ko": "Rosetta 지침(워크플로, 스킬, 부트스트랩, 에이전트)을 실제 코딩 에이전트 실행으로 측정해 비용과 소요 시간을 줄이는 방법을 안내합니다. 변경 전에 측정 방법과 기준을 먼저 정하고, 실행 기록을 근거로 개선 여부를 확인하며, 지침을 고친 이유와 결과를 기록하는 과정을 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -16173,10 +16144,11 @@
           "use_cases": [
             "에이전트 지침 최적화",
             "실행 비용 측정",
-            "트랜스크립트 분석"
+            "트랜스크립트 분석",
+            "지침 변경 검증"
           ]
         },
-        "use_when": "Rosetta 지침을 고쳐 에이전트 실행 비용이나 시간을 줄이고 그 효과를 실행 기록으로 증명해야 할 때"
+        "use_when": "Rosetta 지침의 토큰 비용이나 작업 시간을 줄이고 싶고, 변경 전후를 실행 기록으로 비교해야 할 때"
       }
     },
     "groovesheet/groovesheet-plugins:skills/groovesheet-api/SKILL.md": {
@@ -24750,29 +24722,30 @@
     "michaelshimeles/rstack:greploop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "00826bfbd88746f22cbd6711ca1f44242202dde8",
+      "skill_md_hash": "f2f7e4e856069b8564ef17eed1115d3ded974c29",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Greptile must be installed.",
         "category": "development",
-        "code_evidence": "Start one review attempt using the platform reference.",
-        "network_evidence": "Start one review attempt using the platform reference.",
+        "code_evidence": "Run checks for the fixes. Commit only task files, push or re-shelve, then",
+        "network_evidence": "Start one review attempt using the platform reference. Record its trigger",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "Greptile 자동 리뷰 피드백을 받아 PR, MR, 또는 Perforce 변경 목록의 코드를 고치는 반복 루프를 돌립니다. 리뷰를 요청하고 새 점수와 미해결 지적 사항을 읽은 뒤, 타당한 문제는 수정하고 거짓 양성은 근거와 함께 기록합니다. 횟수 제한 안에서 5점 만점과 남은 지적 사항이 없는 상태를 목표로 하며, 결과에는 실행한 검사와 해결·미해결 항목을 함께 보고합니다.",
+        "summary_ko": "Greptile 자동 리뷰 점수를 목표로 PR, MR, 체인지리스트의 피드백을 반복해서 반영합니다. 리뷰를 요청하고 결과를 읽은 뒤 유효한 지적은 고치고 거짓 양성은 근거와 함께 정리하며, 정해진 횟수 안에서 최신 리비전의 5/5 점수와 미해결 지적 0건을 확인합니다. 최종적으로 리뷰 결과, 실행한 검사, 해결된 항목과 남은 항목을 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Greptile 리뷰 대응",
-            "PR 리뷰 반영",
-            "코드 리뷰 피드백 수정"
+            "코드 리뷰 대응",
+            "PR 피드백 반영",
+            "Greptile 리뷰",
+            "리뷰 자동화"
           ]
         },
-        "use_when": "Greptile이 남긴 PR 리뷰 지적을 여러 차례 수정하며 5점 리뷰까지 반복해야 할 때"
+        "use_when": "Greptile 리뷰에서 남은 지적을 정해진 횟수 안에서 고쳐 PR을 5/5 상태로 만들어야 할 때"
       }
     },
     "michtio/craftcms-claude-skills:skills/craft-cloud/SKILL.md": {
@@ -40735,7 +40708,7 @@
     "wondelai/skills:clean-architecture/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5449d8970cd575ffb190d95c4f3e54ce50c46817",
+      "skill_md_hash": "4433093070df4f1b21b0290d098a49c5f7920a31",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -40744,8 +40717,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "업무 규칙을 웹 프레임워크나 데이터베이스에서 떼어 내어 어느 계층에 로직을 둘지 정해 줍니다. 컨트롤러에 몰린 로직을 분리하고, ORM에 묶인 코드를 테스트하기 쉬운 구조로 바꾸는 방향을 제시합니다. 의존 관계가 안쪽을 향하도록 폴더 구조와 경계를 설계하는 과정을 함께 다룹니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "업무 규칙을 화면, 프레임워크, 데이터베이스에서 떼어내 독립된 함수로 정리하는 방법을 안내합니다. 기존 코드에서 규칙이 들어 있는 위치를 찾고, 여러 진입점이 같은 규칙을 공유하도록 구조를 나누는 절차를 단계별로 제시합니다. 사용자의 실제 사례를 손으로 계산해 기대 결과를 먼저 확정한 뒤 테스트와 배포 순서를 함께 설계합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -40753,12 +40726,12 @@
           ],
           "use_cases": [
             "아키텍처 설계",
-            "의존성 관리",
-            "폴더 구조 정리",
-            "테스트 가능한 코드 작성"
+            "비즈니스 로직 분리",
+            "코드 리뷰",
+            "리팩터링"
           ]
         },
-        "use_when": "컨트롤러에 비즈니스 로직이 쌓여 테스트하기 어렵고 ORM을 바꾸기 힘들 때"
+        "use_when": "컨트롤러에 쌓인 업무 로직을 화면이나 DB 코드에서 분리해 여러 진입점이 같은 규칙을 쓰게 해야 할 때"
       }
     },
     "wonderslife/pdd-skills:expert-activiti/SKILL.md": {
