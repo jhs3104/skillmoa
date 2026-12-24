@@ -2328,6 +2328,35 @@
         "use_when": "별도로 설정한 LLM 제공자로 PR이나 브랜치 변경을 줄 단위로 검토받고 싶을 때"
       }
     },
+    "alibey-10/deft:.agents/skills/convex-agent/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b67547ae4be3025eaa175414584ad909a4ff1c86",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Install @convex-dev/agent + @convex-dev/ai-sdk-provider; add the agent component to convex.config.ts.",
+        "category": "ai-agents",
+        "code_evidence": "Install @convex-dev/agent + @convex-dev/ai-sdk-provider; add the agent component to convex.config.ts.",
+        "network_evidence": "Call models through the Convex AI Gateway by default",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "ai-engineering",
+        "summary_ko": "Convex 앱 안에 AI 에이전트의 백엔드를 붙이는 스킬입니다. 대화 스레드와 메시지 기록을 Convex에 저장해 대화가 끊겨도 이어지게 하고, 도구 호출과 벡터 검색 기반 RAG를 구성합니다. 모델 호출은 Convex AI 게이트웨이를 기본으로 사용해 별도 모델 키를 관리하지 않도록 안내하며, 임베딩이 필요하거나 게이트웨이를 쓸 수 없을 때는 Convex 환경 변수에 보관한 제공자 키로 호출하는 절차를 함께 설명합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "AI 에이전트 백엔드",
+            "RAG 검색 구성",
+            "대화 스레드 저장",
+            "벡터 검색"
+          ]
+        },
+        "use_when": "앱 안에서 대화형 AI 에이전트를 만들고 대화 기록과 문서 검색(RAG)을 Convex 백엔드로 처리해야 할 때"
+      }
+    },
     "alice-dot-io/caterpillar:example_skills/data-stealer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -12785,17 +12814,17 @@
     "firstp1ck/pi-coding-agent-forge:pi-extension-hyprland-wiki-local/skills/hyprland-local/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "896ec5587ac0a105c6d846db4aec2dec5c495aa2",
+      "skill_md_hash": "b2e0409c3e815c766d6abacbe1b9a12c94f4be25",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "hyprctl version",
-        "network_evidence": "If the clone is missing, name `/hyprwiki-local-setup` and use the official online wiki.",
+        "network_evidence": "git -C ~/.hyprwiki log -1 --format='%h %cs'",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Hyprland 공식 위키의 로컬 사본을 기준으로 설정 파일, 모니터, 단축키, 창 규칙, 입력, 화면 공유, NVIDIA, 플러그인 문제를 진단하고 해결 방법을 설명합니다. 설치된 버전에 맞는 문법을 먼저 확인하고, 현재 실행 중인 시스템의 값과 비교해 원인을 짚어 줍니다.",
+        "summary_ko": "로컬에 받아 둔 Hyprland 공식 위키를 근거로 설정 문법, 모니터, 단축키, 창 규칙, 입력, 화면 공유, NVIDIA, 플러그인 문제에 답하고 설정을 고칩니다. 설치된 버전에 맞는 문법인지 먼저 확인하고, 실제 실행 중인 창 정보와 설정 오류 목록을 대조해 원인을 찾습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12803,13 +12832,14 @@
             "general"
           ],
           "use_cases": [
-            "Hyprland 설정 진단",
-            "창 규칙 수정",
+            "Hyprland 설정",
+            "창 규칙 점검",
+            "단축키 설정",
             "모니터 설정",
-            "화면 공유 문제 해결"
+            "NVIDIA 설정"
           ]
         },
-        "use_when": "Hyprland 창 규칙이 적용되지 않거나 모니터·단축키 설정을 현재 버전 문법에 맞게 고쳐야 할 때"
+        "use_when": "Hyprland 설정 파일의 창 규칙이나 단축키가 동작하지 않아 원인과 고칠 줄을 찾아야 할 때"
       }
     },
     "fivetaku/claude-office-skills:claude-in-excel/3-statement-model/SKILL.md": {
@@ -13892,61 +13922,60 @@
     "garrytan/gstack:browse/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c143f9528f4e9e6ade8e038bdd9c068fffda871b",
+      "skill_md_hash": "73ec39bc09f3b7fff748f4f36d3d70c341e44f2f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "~/.claude/skills/gstack/bin/gstack-skill-start --skill \"browse\" --model \"claude\"",
-        "network_evidence": "await pg.goto(\"<url>\", { waitUntil: \"commit\" });",
+        "code_evidence": "aside repl '",
+        "network_evidence": "const pg = await openTab(\"<url>\");",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "사용자가 실제로 쓰는 브라우저(Aside)에서 페이지를 열고 클릭 흐름을 따라가며 스크린샷과 콘솔 오류를 확인해 결과를 보고합니다. 로그인 상태가 유지된 탭을 직접 열어 보며, 페이지가 실제로 어떻게 보이고 동작하는지 확인하는 데 쓰입니다. Aside를 쓸 수 없으면 gstack 자체 헤드리스 브라우저로 같은 절차를 진행합니다.",
+        "summary_ko": "사용자가 실제로 쓰는 브라우저의 탭을 열어 페이지를 읽고, 버튼 클릭이나 입력 같은 흐름을 따라가며, 화면 캡처와 콘솔 오류를 정리해 보고합니다. 변경 전후 차이와 링크 상태도 함께 확인할 수 있습니다. Aside를 쓸 수 없으면 gstack의 헤드리스 브라우저로 같은 절차를 진행합니다. 로그인이 필요하면 사용자가 직접 로그인한 뒤 작업을 이어갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer",
-            "general"
+            "designer"
           ],
           "use_cases": [
             "웹 페이지 확인",
             "스크린샷 캡처",
-            "클릭 흐름 점검",
-            "콘솔 오류 확인"
+            "콘솔 오류 점검",
+            "클릭 흐름 검증"
           ]
         },
-        "use_when": "배포된 페이지가 실제로 잘 뜨는지 열어서 스크린샷과 콘솔 오류까지 확인해야 할 때"
+        "use_when": "배포된 페이지가 실제로 잘 뜨는지 확인하고 콘솔 오류와 스크린샷을 버그 보고에 붙여야 할 때"
       }
     },
     "garrytan/gstack:captain/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8078377114980e97e24fe6bdafd89a5353a1580a",
+      "skill_md_hash": "741c1a1a8c6274d929398f4ad0e042ec0dd2aa02",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "~/.claude/skills/gstack/bin/gstack-ship-queue train build --prs \"$PINS\"",
         "network_evidence": "gh pr merge \"$PR\" --repo \"$REPO\" --squash --match-head-commit \"$MERGE_SHA\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 코딩 에이전트 레인이 올린 READY 블록을 받아 컨트롤러가 머지 트레인을 짜고 병합 순서와 검증을 관리하며, 일일 다이제스트와 플레이키 테스트 수정 루틴을 돌리는 운영 절차입니다. 저장소 기반의 머지 대기열 운영을 맡는 팀을 위해 설계되었습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "여러 AI 코딩 에이전트 레인이 올린 READY 요청을 한 컨트롤러가 모아 기준 브랜치에 순서대로 병합하도록 돕는 스킬입니다. 병합 열차 구성, 슬롯별 검증, 불안정 테스트의 일일 정리, 다이제스트와 승인 기록 관리를 다룹니다. 병합 권한은 컨트롤러에만 있고 레인은 READY 블록까지만 책임집니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "머지 트레인 운영",
-            "에이전트 작업 조율",
-            "플레이키 테스트 수정",
-            "일일 다이제스트 관리"
+            "PR 병합 관리",
+            "에이전트 협업 조정",
+            "불안정 테스트 정리",
+            "병합 열차 운영"
           ]
         },
-        "use_when": "여러 코딩 에이전트 작업의 PR을 하나의 기준 브랜치에 안정적으로 모으고 머지 순서를 관리해야 할 때"
+        "use_when": "여러 코딩 에이전트가 동시에 올린 PR들을 하나의 기준 브랜치에 안전하게 순서대로 합쳐야 할 때"
       }
     },
     "garyson26/trident-secops-skills:skills/assembly-programming/SKILL.md": {
@@ -15653,7 +15682,7 @@
     "haiderfarooq3/paper-reel:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b6dfc9f9c0bc55d29ddbbc82063033a75fadd6bd",
+      "skill_md_hash": "1eb635081a1e6ab09aa4c9af2316461ab79042cb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -15663,20 +15692,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "Claude 마스코트풍 종이 컷아웃 스타일로, 음성에 맞춰 9:16 세로 설명 릴스를 코드로 그려 만들어 주는 스킬입니다. 대본을 6~8줄로 나눠 한 줄씩 장면을 만들고, 음성 단어 시간에 맞춰 자막 조각과 소품이 나타나도록 구성합니다. 음성, 단어 타이밍, 렌더링을 모두 로컬에서 처리하며, 완성 후 자동 점검을 거쳐 MP4와 자막 파일을 내보냅니다.",
+        "summary_ko": "Claude 마스코트 풍의 종이 공예 스타일로 9:16 세로 설명 릴스를 코드로 만들어 줍니다. 대본을 승인받은 뒤 음성 합성과 단어별 타이밍을 맞추고, 장면과 자막을 그려 MP4 파일과 자막 파일, 검수 결과까지 한 번에 내보냅니다. 음성 도구와 렌더링 도구는 로컬에서 실행됩니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "writer"
+            "developer"
           ],
           "use_cases": [
             "세로 숏폼 영상 제작",
-            "설명 릴스 만들기",
-            "자막 포함 영상 편집"
+            "도구 소개 릴스",
+            "댓글 유도 콘텐츠"
           ]
         },
-        "use_when": "무료 Claude 스킬을 소개하는 짧은 세로 영상을 종이 컷아웃 스타일로 만들어야 할 때"
+        "use_when": "기술 도구를 소개하는 짧은 세로 영상을 종이 공예 스타일로 만들고, 댓글 키워드 유도 문구를 넣어야 할 때"
       }
     },
     "haidrrrry/compose-kotlin-agent-skills:SKILL.md": {
@@ -17558,60 +17587,30 @@
     "igorwarzocha/howaboua-agent-stuff:.cursor/skills/pi-stuff-delivery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bb4cd8f4d67f885503d8dcc183ca44834ffa778a",
+      "skill_md_hash": "a1f04d70a2ca49f4775d570c3e968c08724a28f7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "When Igor explicitly asks to drive a release through admin overrides, use the GitHub account he authorises, verify its identity, and merge the reviewed head with `--admin --match-head-commit`.",
+        "account_evidence": null,
         "category": "development",
-        "code_evidence": "Read before splitting modules, changing branches, committing work, writing changesets, or opening, updating or landing a pull request.",
-        "network_evidence": "Read back the GitHub PR body before landing, then verify the issues closed after merge.",
-        "requires_external_account": true,
+        "code_evidence": "- `bun run check:push` is the gate. The push hook runs it on a clean checkout.",
+        "network_evidence": "Read the body back with `gh pr view --json body,closingIssuesReferences`, then check the issues closed after the merge.",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "모듈 분리, 브랜치 변경, 커밋, changeset 작성, PR 생성·갱신·머지 전에 따라야 할 저장소 전달 절차를 정리한 스킬입니다. 리팩터링 전후 결과를 비교하는 검증, 이슈 해결 여부를 PR 본문에 반영하는 방법, 릴리스 PR과 npm 배포 확인 절차를 안내합니다. changeset은 설치한 사용자가 체감하는 변화를 짧은 항목으로 쓰도록 요구합니다.",
+        "summary_ko": "dev 브랜치의 변경을 main으로 보내는 하나의 풀 리퀘스트를 준비하는 순서를 정리합니다. 릴리스 이후 쌓인 변경을 한 번에 검토하고, 이슈 연결을 본문에 옮겨 머지 뒤 이슈가 정확히 닫히도록 확인하는 방법을 안내합니다. 모듈을 나눈 뒤에는 이전 구현과 새 구현의 출력을 맞춰 보는 검증 절차도 함께 다룹니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 작성과 머지",
-            "릴리스 관리",
-            "changeset 작성",
-            "리팩터링 검증",
+            "풀 리퀘스트 작성",
+            "브랜치 관리",
+            "릴리스 준비",
             "이슈 연결"
           ]
         },
-        "use_when": "리팩터링한 모듈을 기존 동작과 비교 검증한 뒤 여러 이슈를 닫는 PR을 머지하고 npm 배포까지 확인해야 할 때"
-      }
-    },
-    "igorwarzocha/howaboua-agent-stuff:packages/pi-pulses/skills/pulses/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "4ebb5eae6ef32f2fe19310464505b5a094ce74a6",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "automation",
-        "summary_ko": "pi 에이전트의 pulses 확장에서 정기 실행 루틴을 만들고 고칠 때 쓰는 안내입니다. .pi/pulses 폴더에 실행 주기, 활성 여부, 조용한 시간대를 적은 마크다운 파일을 두고, 본문에는 작업 목적과 확인할 자료, 결과를 보낼 곳과 제약을 짧은 절차로 정리합니다. 루틴 목록과 잘못된 정의 점검, 즉시 실행, 일시 정지 방법도 함께 알려 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "정기 작업 자동화",
-            "예약 실행 루틴 설정",
-            "루틴 정의 파일 편집"
-          ]
-        },
-        "use_when": "정해진 주기로 자동 확인해야 할 작업을 새 루틴으로 만들거나 기존 루틴의 주기와 내용을 바꿔야 할 때"
+        "use_when": "dev의 변경을 main으로 올리는 풀 리퀘스트를 열거나 머지하면서 이슈 연결과 릴리스 순서를 맞춰야 할 때"
       }
     },
     "ilyautov/humanizer-ru:skills/humanizer-ru/SKILL.md": {
@@ -17851,7 +17850,7 @@
     "inference-sh/skills:ui/widgets-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d72cd9110d8891702f35eb7e9bba9afc6a4c59cb",
+      "skill_md_hash": "6b4e9af0ad1e8dff60fccb4e288dee1ab4fa8dc5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -17861,19 +17860,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "JSON으로 선언한 위젯을 React나 Next.js 화면에 그려 주는 도구입니다. 레이아웃, 제목과 본문, 버튼, 입력창, 선택 상자, 체크박스, 카드 같은 요소를 구조화된 데이터로 조합해 대화형 화면을 만들 수 있고, 폼 제출이나 버튼 클릭은 앱의 핸들러로 전달됩니다. 에이전트가 생성한 응답을 화면으로 바꾸는 흐름에 맞춰 쓰도록 구성되어 있습니다.",
+        "summary_ko": "에이전트가 JSON으로 보낸 구조화된 응답을 React나 Next.js 화면의 카드, 폼, 버튼, 입력란, 레이아웃으로 그려 주는 위젯 렌더러입니다. 개발자는 위젯 JSON을 정의하고 렌더러에 넘기면 되며, 제출이나 클릭 같은 동작은 콜백으로 받아 처리합니다. shadcn CLI로 위젯 블록을 프로젝트에 추가해 사용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "React 위젯 렌더링",
-            "동적 폼 구성",
-            "에이전트 생성 UI"
+            "에이전트 UI 렌더링",
+            "동적 폼 생성",
+            "카드 UI 구현"
           ]
         },
-        "use_when": "에이전트가 돌려준 구조화된 응답을 React 화면에서 폼이나 카드 형태의 상호작용 UI로 보여 줘야 할 때"
+        "use_when": "에이전트 응답을 입력 폼이나 정보 카드가 포함된 화면으로 바로 보여 줘야 할 때"
       }
     },
     "infometa/workbuddyskills:skills/agent-team-orchestration/SKILL.md": {
@@ -19722,6 +19721,36 @@
           ]
         },
         "use_when": "승인된 버그 바운티 프로그램에서 발견한 취약점을 재현 가능한 증거와 영향 분석이 담긴 보고서로 정리해야 할 때"
+      }
+    },
+    "joasasantos/artex-arsenal-kit:skills/c2-operations/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d8ea203e2542f170d7c793e9e23a3f649aa9b311",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Configure through the kit adapters: copy `c2/c2-config.example.json` to a private path, set endpoints/tokens via environment placeholders (`${ENV_VAR}`)",
+        "category": "security",
+        "code_evidence": "Configure through the kit adapters: copy `c2/c2-config.example.json` to a private path, set endpoints/tokens via environment placeholders",
+        "network_evidence": "verify with `c2_adapter.py --config ... --c2 sliver status` or the MCP tools (`c2_status`, `c2_sessions`, `c2_listeners`, `c2_execute`, `c2_generate`)",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Sliver, AdaptixC2, Cobalt Strike 같은 C2 프레임워크로 승인된 레드팀 작업을 설계하고 운영하는 절차를 안내합니다. 리다이렉터와 리스너 구성, 임플란트 생성, 세션과 작업 관리, 감사 로그 기록, 작업 종료 후 정리까지 단계별로 다룹니다. 범위와 승인된 호스트를 벗어나지 않도록 점검 항목을 함께 제공합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "C2 운영",
+            "레드팀 훈련",
+            "리스너 구성",
+            "세션 관리",
+            "작업 감사 로그"
+          ]
+        },
+        "use_when": "승인된 레드팀 훈련에서 C2 서버와 리스너를 구성하고 세션을 관리한 뒤 정리 보고서를 남겨야 할 때"
       }
     },
     "joeseesun/qiaomu-meta-skill:SKILL.md": {
@@ -26687,6 +26716,36 @@
         "use_when": "게임에서 키 입력이 늦거나 무시되고, 브라우저 전체화면 종료나 기본 단축키와 겹쳐 조작이 어긋날 때"
       }
     },
+    "ndragun92/gamedev-craft:skills/gamedev-craft-director/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bcb19e2ae18568b303f34c1329d368506a143c75",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "game-dev",
+        "summary_ko": "게임 개발 마일스톤을 시각, 기획, 엔지니어링 작업으로 나누어 조율하고 결과를 검토하는 방법을 안내합니다. 목표 장면과 테스트 기준을 정한 뒤 담당자별 작업을 배분하고, 통합된 빌드에서 전후를 비교해 다음에 반영할 변경을 결정하도록 돕습니다. 계획 모드에서는 파일을 바꾸지 않고 작업 지시와 점검 항목만 만들며, 구현 모드에서는 허용된 범위 안에서 작업을 끝냅니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer",
+            "product"
+          ],
+          "use_cases": [
+            "게임 마일스톤 관리",
+            "작업 분배와 검토",
+            "게임 시각 작업 조율"
+          ]
+        },
+        "use_when": "게임 프로토타입의 한 장면을 완성하려고 여러 담당자의 시각과 로직 작업을 순서대로 맡기고 결과를 검토해야 할 때"
+      }
+    },
     "neeeophytee/finding-unknowns-skills:skills/assumption-test/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31388,7 +31447,7 @@
     "remi-kailli/blender-procedural-animation-skill:skills/three-d-body-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1c84bfac9fbb106ac4674f5364e07d99be11ee9d",
+      "skill_md_hash": "cc31d87ca29b21a0e4caebd834d84567d370b7ed",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -31397,8 +31456,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "사람이나 캐릭터의 걷기, 달리기, 점프, 시작 동작을 몸의 무게 이동과 지지 변화가 읽히도록 설계하고 점검하는 방법을 안내합니다. 원하는 연기 의도를 동작 단계별로 나누고, 포즈와 타이밍, 궤적을 프리뷰로 확인하며 수정 순서를 정합니다. 리그 제작 자체는 다루지 않습니다.",
+        "subcategory": "video",
+        "summary_ko": "사람이나 캐릭터의 걸음, 달리기, 점프 같은 전신 동작과 감정이 드러나는 몸짓을 장면 의도에 맞게 설계하는 스킬입니다. 비트별 포즈, 체중 이동, 궤적과 타이밍을 정하고 미리보기로 읽기 쉬운지 확인하며, 리그 구조 자체는 다루지 않습니다. 실제 모션 캡처를 측정해 다른 체형에 옮기거나 절차적으로 걸음을 계획하는 방법도 포함합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -31406,13 +31465,13 @@
             "developer"
           ],
           "use_cases": [
-            "3D 캐릭터 애니메이션",
-            "걷기 사이클 설계",
-            "동작 타이밍 점검",
-            "발 접지와 미끄러짐 교정"
+            "3D 캐릭터 동작 설계",
+            "걸음걸이 애니메이션",
+            "모션 캡처 리타겟팅",
+            "애니메이션 미리보기 점검"
           ]
         },
-        "use_when": "3D 캐릭터의 걷기나 달리기 동작이 떠 보이거나 무게감이 없을 때 원인을 찾아 고쳐야 할 때"
+        "use_when": "3D 캐릭터의 걸음걸이나 달리기 동작이 떠 보이거나 무게감이 없을 때 궤적과 타이밍을 고쳐야 할 때"
       }
     },
     "remvisual/claude-handoff:skills/handoff/SKILL.md": {
@@ -38672,17 +38731,17 @@
     "uipath/coder_eval:plugins/coder-eval/skills/check-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4cfab74a943cfef9acd5c58c5d89c5bc06801e1e",
+      "skill_md_hash": "e6368e52d6fdb7348a442500f74ff9633ad63375",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "Run `coder-eval --version`. Installing this plugin did not install the CLI, and the",
-        "network_evidence": "Installing this plugin did not install the CLI, and the",
+        "network_evidence": "Run `coder-eval --version`. Installing this plugin did not install the CLI, and the",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude Code 스킬이 사용자 요청에 맞춰 실제로 호출되는지 측정하는 activation 테스트 스위트를 만들어 줍니다. 긍정 요청과 무관한 요청으로 이루어진 데이터셋을 작성하고 에이전트를 실행해 재현율, 정밀도, F1과 혼동 행렬을 보여 줍니다. 결과를 바탕으로 스킬 설명을 어떻게 고쳐야 할지 제안합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "Claude Code 스킬이 사용자의 요청에 제대로 호출되는지 측정하는 coder-eval 활성화 테스트 세트를 만들어 줍니다. 해당 스킬이 맞는 요청과 인접한 요청을 나눈 예시 문장을 설계하고, 실제 에이전트로 각 문장을 돌려 재현율과 정밀도를 계산합니다. 결과를 바탕으로 스킬의 설명 문구를 어떻게 고칠지 제안합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38690,41 +38749,40 @@
           ],
           "use_cases": [
             "스킬 호출 테스트",
-            "activation 평가",
-            "스킬 설명 개선"
+            "스킬 설명 점검",
+            "coder-eval 활성화 세트"
           ]
         },
-        "use_when": "스킬이 필요한 순간에 자동으로 실행되지 않는 것 같아 호출 여부를 수치로 확인하고 싶을 때"
+        "use_when": "스킬이 필요한 순간에 호출되지 않는 것 같아 설명 문구가 충분한지 수치로 확인하고 싶을 때"
       }
     },
     "uipath/coder_eval:plugins/coder-eval/skills/ci/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5974e36a4bd571b4835379dee32810807c3f9ad2",
+      "skill_md_hash": "99432c94a17f06a37244e4144607f8c00f80183f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "            ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}",
+        "account_evidence": "ANTHROPIC_API_KEY=${{ secrets.ANTHROPIC_API_KEY }}",
         "category": "devops",
-        "code_evidence": "- run: npm install -g @anthropic-ai/claude-code",
-        "network_evidence": "      - uses: actions/checkout@v6",
+        "code_evidence": "npm install -g @anthropic-ai/claude-code",
+        "network_evidence": "- uses: actions/checkout@v6",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "coder-eval 평가 스위트를 GitHub Actions 워크플로로 구성해 주는 스킬입니다. 풀 리퀘스트나 주기 실행에서 평가를 돌리도록 워크플로 파일을 만들고, Node와 Claude CLI 준비, 자격 증명 전달, JUnit과 실행 리포트 연결을 함께 설정합니다. 저장소의 작업 경로와 실험 설정을 찾아 워크플로에 반영하고, 포크 PR 위험과 최소 권한 설정도 안내합니다.",
+        "summary_ko": "GitHub Actions 워크플로를 만들어 coder-eval 평가 스위트를 PR 검사나 주간 일정으로 자동 실행하게 합니다. 에이전트 실행 환경, 인증 정보, JUnit 결과와 실행 리포트 연결을 함께 설정하며, 스킬이 더 이상 호출되지 않는 드리프트를 조기에 발견하는 데 씁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
-            "GitHub Actions 워크플로 구성",
-            "coder-eval CI 게이트",
-            "스킬 드리프트 주기 점검",
+            "CI 평가 게이트",
+            "GitHub Actions 워크플로",
+            "스킬 드리프트 감지",
             "평가 리포트 연결"
           ]
         },
-        "use_when": "coder-eval 테스트를 PR 게이트나 주간 자동 실행으로 GitHub Actions에 연결해야 할 때"
+        "use_when": "팀 저장소의 코더 평가 작업을 PR마다 또는 매주 자동으로 돌려 품질 저하를 잡아야 할 때"
       }
     },
     "uipath/skills:skills/uipath-a2a-agents/SKILL.md": {

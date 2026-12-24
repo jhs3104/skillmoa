@@ -11880,7 +11880,7 @@
     "garrytan/gstack:build-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9d286b85c7b8a664eeaaf8db4054f9047ff514be",
+      "skill_md_hash": "d49fa26c1f30d64f48d575d62b536abf5651e331",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -11890,19 +11890,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "gstack 저장소의 빌드·검사 스크립트를 실행해 실패한 검사와 테스트를 고치고, 전체가 통과할 때까지 반복하는 스킬입니다. 원인을 찾아 가장 작은 범위에서 수정하며, 통과 여부는 검사 결과 줄로 확인합니다. 리뷰, 버전 변경, 푸시, PR 생성은 하지 않고 /gstack-ship에 넘깁니다.",
+        "summary_ko": "gstack 저장소의 build-check 스킬입니다. 저장소에 선언된 검사와 테스트를 찾아 실행하고, 실패하면 원인을 진단해 코드를 고치는 과정을 녹색이 될 때까지 반복합니다. 끝나면 현재 상태가 배포 준비 완료인지 확인해 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "테스트 통과시키기",
-            "빌드 검사 실행",
+            "테스트 실행",
+            "빌드 검사",
+            "실패 수정",
             "배포 전 점검"
           ]
         },
-        "use_when": "코드를 고친 뒤 테스트가 깨져 있어 초록불(모두 통과)로 만든 다음 /gstack-ship에 넘겨야 할 때"
+        "use_when": "작업 중인 코드가 배포 전에 모든 검사와 테스트를 통과하는지 확인하고 실패를 고쳐야 할 때"
       }
     },
     "gauss314/skills:skills/finviz/SKILL.md": {
@@ -15231,6 +15232,35 @@
         "use_when": "AI가 내놓은 수치나 사실 주장이 맞는지 독립 출처로 확인하고 싶을 때"
       }
     },
+    "igorwarzocha/howaboua-agent-stuff:.cursor/skills/pi-stuff-changesets/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cef8cea6a5a9756626cd154ce4f87a553adf1b8a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "bun changeset -- --breaking|--feature|--fix \"...\"",
+        "network_evidence": "git diff origin/main -- <package>",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "사용자가 changeset, 변경 기록, 릴리스 노트를 쓰거나 고칠 때 따라야 할 기준을 정리한 스킬입니다. 업데이트한 사람이 무엇이 달라졌고 어떻게 대응하면 되는지 알 수 있도록 BREAKING, FEATURES, FIXES 세 가지 라벨로 항목을 나누고, 각 항목을 결과 중심의 짧은 문장으로 쓰는 방법을 안내합니다. 이전 릴리스와 비교해 기본값이나 설정이 바뀐 부분을 찾는 방법과 패키지별 파일 관리 방식도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "changeset 작성",
+            "릴리스 노트 작성",
+            "변경 기록 정리",
+            "호환성 변경 안내"
+          ]
+        },
+        "use_when": "배포할 패키지의 변경 기록을 작성하거나 기존 릴리스 노트에 항목을 추가해야 할 때"
+      }
+    },
     "ihlamury/design-skills:skills/anthropic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -15583,29 +15613,29 @@
     "inference-sh/skills:sdk/python-sdk/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9600723684cf88c065d5349186fdf869de540339",
+      "skill_md_hash": "40fe6db8bd4494666d57e2a4aa93dadd4bc31155",
       "summary": {
         "accesses_network": true,
         "account_evidence": "client = inference(api_key=\"inf_your_key\")",
         "category": "development",
-        "code_evidence": "pip install inferencesh",
-        "network_evidence": "client.run({ \"app\": \"infsh/flux-1-dev\", \"input\": {\"prompt\": \"A sunset over mountains\"} })",
+        "code_evidence": "> **Install the maku CLI skill:** `npx skills add maku-ai/skills`",
+        "network_evidence": "client = inference(api_key=\"inf_your_key\")",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "inference.sh 플랫폼의 AI 앱을 파이썬 코드에서 실행하고, 파일 업로드와 스트리밍 진행 상황 확인, 세션 유지, 도구를 갖춘 에이전트 구성까지 다룰 수 있게 해 주는 SDK 사용법입니다. 동기와 비동기 호출 예시를 따라 이미지나 영상 생성 같은 앱 결과를 받아 자신의 파이썬 프로그램에 연결할 수 있습니다.",
+        "summary_ko": "Maku 플랫폼의 AI 앱을 파이썬 코드에서 실행하고, 도구와 연결된 에이전트를 만들어 대화를 이어가는 SDK 사용법을 정리한 스킬입니다. 파일 업로드, 스트리밍 진행 상황 확인, 세션 유지, 비동기 호출을 설명하며, 도구 승인 단계를 넣는 방법도 다룹니다. 파이썬 프로그램에 AI 기능을 붙이려는 개발자가 참고할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "파이썬 AI 앱 연동",
-            "에이전트 구성",
-            "비동기 추론 호출"
+            "AI 앱 호출",
+            "에이전트 개발",
+            "파이썬 연동"
           ]
         },
-        "use_when": "파이썬 프로그램에서 AI 앱 결과를 받아 자동화 파이프라인에 넣어야 할 때"
+        "use_when": "파이썬 프로그램에서 이미지나 영상 생성 같은 AI 앱을 호출하고 결과를 코드로 받아야 할 때"
       }
     },
     "infometa/workbuddyskills:skills/agent-browser-core/SKILL.md": {
@@ -31102,6 +31132,35 @@
         "use_when": "블로그 글이나 강의 자료는 쌓여 있는데 어떤 주제로 전자책을 만들지 정하지 못했을 때"
       }
     },
+    "roedyrustam/osmium:skills/agentic-coding-workflow-expert/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1033b2a803719052da65f88953168deef3adad91",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "3. **Validation:** Run tests, enforce coverage thresholds.",
+        "network_evidence": "- `ai-code-review-autonomous` — AI-powered PR review, automated diff summarization, and interactive feedback.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "AI 에이전트가 여러 역할로 나뉘어 기능을 나눠 구현하고, 테스트와 리뷰를 거쳐 코드를 완성하도록 돕는 워크플로 가이드입니다. 기능별 작업 분배, 실패한 CI 파이프라인의 원인 분석과 수정안 제시, 코드 리뷰 자동화, 코드베이스 구조 그래프 활용 방법을 다룹니다. 수정은 별도 브랜치나 워크트리에서 진행하고, 자동 수정 재시도는 두 번으로 제한하며, 스키마 삭제나 인증 정보 변경은 사람의 확인을 받도록 규정합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "AI 코딩 워크플로 설계",
+            "멀티 에이전트 코드 작업",
+            "CI 실패 자동 복구",
+            "자동 코드 리뷰"
+          ]
+        },
+        "use_when": "여러 AI 에이전트에게 기능 구현과 테스트를 나눠 맡기고 CI 실패까지 자동으로 복구하는 개발 흐름을 설계해야 할 때"
+      }
+    },
     "rohitg00/pro-workflow:skills/batch-orchestration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34035,17 +34094,17 @@
     "sliday/genealogy-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5d8ff48cf48162d4b9266d627abaf2222253849b",
+      "skill_md_hash": "81f0182dc5921e59498e67f99ee14ecebabd2d46",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "research",
-        "code_evidence": "python3 scripts/NAME.py --help",
+        "account_evidence": "Use the [FamilySearch](references/familysearch-and-mcp.md) guide for its films and tools.",
+        "category": "other",
+        "code_evidence": "Run `python3 scripts/NAME.py --help` for options.",
         "network_evidence": "Prefer permitted [APIs and exports](references/source-access-catalog.md) or [archive viewers and IIIF](references/iiif-views.md).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "가족 계보 자료를 찾고 정리하는 스킬입니다. 손글씨 기록, 교회 장부, 호적, 인구조사, 이주 기록을 읽어 인물과 사건을 확인하고, 각 결론에 근거 등급과 출처 위치를 붙여 줍니다. 자료에서 찾은 내용과 추론을 구분하며, 여러 자료가 같은 원본에서 나온 경우는 한 번만 세어 독립 근거를 판단합니다. 필요하면 검색 결과 검증, 스캔 기록 관리, GEDCOM 수정안 작성, 가족 보고서 정리를 도와줍니다.",
+        "subcategory": "misc",
+        "summary_ko": "가족의 계보와 조상, 성씨, 친족 관계를 여러 언어와 국경을 넘어 조사하도록 돕는 스킬입니다. 필사본, 사진, 교구·민사 등록부, 인구조사, 이민 기록 등을 읽고 출처를 인용해 답을 정리하며, 증거 수준을 등급으로 구분해 제시합니다. 조사 내용은 사건표와 가족 보고서로 이어 갈 수 있고, 기록 열람 요청서 초안과 GEDCOM 수정 제안도 함께 준비합니다. 살아 있는 친척의 개인정보는 가리고 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34054,13 +34113,13 @@
           ],
           "use_cases": [
             "가계 조사",
-            "고문서 판독",
-            "족보 정리",
+            "족보 기록 판독",
+            "출처 인용",
             "GEDCOM 검증",
-            "가족 보고서 작성"
+            "기록 보관소 검색"
           ]
         },
-        "use_when": "교회 장부나 호적 스캔에서 조상의 출생·혼인 기록을 찾아 근거와 함께 정리해야 할 때"
+        "use_when": "여러 나라에 흩어진 조상의 출생·혼인 기록을 찾고 증거 등급을 붙인 가계도 보고서를 만들어야 할 때"
       }
     },
     "smartworldarafath/rea_skill:skills/awesome-hacking-resources/SKILL.md": {
@@ -34859,17 +34918,17 @@
     "stephenoffer/human-voice:skills/human-voice/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "12663b8dda9da119d94b952b6fb3583a114fad10",
+      "skill_md_hash": "270a52887c97d44689cf6af6e4368743f8ade58d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": "python3 scripts/detect_ai_prose.py --register marketing <file>",
-        "network_evidence": "reaches commit messages, PR descriptions, issue comments and the doc comments you",
+        "network_evidence": "description: Use when generating or rewriting reports, documentation, or any prose so it does not read as AI-written. Removes hedging, em-dash overuse, filler (\"delve\", \"leverage\", \"seamless\"), rule-o",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "Claude나 다른 에이전트가 쓴 보고서, 문서, 이메일, 소개 글을 AI가 쓴 티가 덜 나도록 고쳐 씁니다. 과한 강조 표시, 기계적인 목록 형식, 빈 맺음말, 아첨 표현을 걷어내고 문장 길이와 리듬을 다듬습니다. 사실, 숫자, 코드, 인용은 바꾸지 않으며 근거가 없는 내용은 채우지 않고 표시만 남깁니다. 파일 경로나 붙여넣은 글을 받아 고친 결과와 변경 내역 요약을 함께 보여 줍니다.",
+        "summary_ko": "AI가 쓴 티가 나는 보고서, 문서, 이메일, 글을 자연스러운 사람의 문장으로 고쳐 씁니다. 과한 강조 표시와 목록 구조를 걷어내고, 내용 없는 문장과 상투적 표현을 줄이며, 문장 길이와 문단 흐름을 다듬습니다. 숫자, 코드, 링크, 인용은 바꾸지 않고 장르에 맞는 어조를 유지합니다. 파일 경로나 붙여넣은 글을 받아 고친 결과와 수정 내역을 함께 보여 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -34877,13 +34936,12 @@
             "general"
           ],
           "use_cases": [
-            "문서 교정",
-            "AI 티 제거",
-            "보고서 윤문",
-            "README 다듬기"
+            "AI 문장 교정",
+            "보고서 문체 다듬기",
+            "문서 윤문"
           ]
         },
-        "use_when": "ChatGPT 티가 나는 보고서나 README를 사람이 쓴 문서처럼 다듬어야 할 때"
+        "use_when": "AI가 쓴 것처럼 읽히는 보고서나 README를 사람이 쓴 문서처럼 다듬어야 할 때"
       }
     },
     "stevenflanagan1/social-ai-team:skills/social-media-manager/SKILL.md": {
@@ -36281,6 +36339,34 @@
           ]
         },
         "use_when": "Bevy 게임에서 캐릭터의 스킬 쿨다운이나 충전 횟수를 구현해야 할 때"
+      }
+    },
+    "thedotmack/claude-mem:.claude/skills/claude-mem-core/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "568553a37266ea9de7cf778e2e8327cb8b603a8f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "npm run build        # sync manifests + build hooks + cloud work view + plugin lockfile",
+        "network_evidence": "description: How the claude-mem core works, for agents developing in this repo. Use when changing capture, the observer, storage, search, context injection, the viewer/My Work, integrations, install, ",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "claude-mem 저장소에서 작업하는 개발자 에이전트가 이 프로젝트의 핵심 구조를 파악하도록 돕는 가이드입니다. 대화 내용을 관찰해 SQLite에 저장하고 다음 세션에 요약 색인을 주입하는 흐름, 관찰자 수명주기와 상태 규칙, 디렉터리별 위치, 빌드와 테스트 명령, 연동 단계를 정리해 줍니다. 기능을 바꾸기 전 어떤 계약을 지켜야 하는지 확인할 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "메모리 시스템 개발",
+            "에이전트 세션 기록 구조 파악",
+            "저장소 기여 전 계약 확인"
+          ]
+        },
+        "use_when": "claude-mem의 캡처, 저장, 검색, 컨텍스트 주입 코드를 수정하기 전에 전체 구조를 확인해야 할 때"
       }
     },
     "thedotmack/claude-mem:claude-mem-grok-bot/skills/host-observer/SKILL.md": {
@@ -39447,7 +39533,7 @@
     "wondelai/skills:continuous-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f945139cd44b9c8e05316441c873e99118a5136a",
+      "skill_md_hash": "3cba94a1e4616aed763d13604f639d54f7277b3b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -39457,22 +39543,23 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "project-management",
-        "summary_ko": "주 단위 고객 인터뷰를 정해진 리듬으로 이어 가며, 얻은 발견을 목표 기회 트리와 가정 검증에 연결하는 방법을 안내합니다. 인터뷰는 과거 실제 경험을 묻는 방식으로 진행하고, 한 번의 대화를 한 페이지 요약으로 정리해 팀이 함께 보게 합니다. 가장 위험한 가정부터 작은 실험으로 확인한 뒤 기능 우선순위를 정하도록 돕습니다.",
+        "summary_ko": "매주 고객과 대화하는 리서치 습관을 만들어, 무엇을 만들지 결정할 때 최신 근거를 쓰도록 돕습니다. 원하는 성과에서 고객 기회와 해결책을 잇는 기회-솔루션 트리를 함께 그리고, 가장 위험한 가정을 작은 실험으로 먼저 확인하는 흐름입니다. 팀 전체가 참여해 인터뷰 요약을 쌓고, 여러 기회 중 우선순위를 정하는 방법도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "product",
             "designer",
-            "developer"
+            "researcher"
           ],
           "use_cases": [
-            "고객 인터뷰 주기 운영",
-            "기회 솔루션 트리 작성",
-            "가정 검증 실험 설계",
-            "기능 우선순위 결정"
+            "고객 리서치 습관",
+            "기회-솔루션 트리",
+            "가정 검증",
+            "우선순위 결정",
+            "인터뷰 요약"
           ]
         },
-        "use_when": "고객 의견을 정기적으로 듣지 않아 만든 기능이 쓰이지 않을 때, 로드맵을 고객 조사와 연결하고 싶을 때"
+        "use_when": "만든 기능이 잘 안 쓰여서 고객 대화를 정기적으로 시작하고 로드맵과 연결하려 할 때"
       }
     },
     "wordpress/agent-skills:skills/wp-block-development/SKILL.md": {

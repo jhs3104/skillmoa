@@ -3855,30 +3855,30 @@
     "ardia-browser/ardia:.agents/skills/optimize-ci/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b1b5d4d6a7d29e173e327f01713366afbc5bd9cd",
+      "skill_md_hash": "183d88ca92b9f24b099db60e1af3ef5631a9cabb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Run the audit script before reading or editing workflows:",
+        "account_evidence": null,
         "category": "devops",
         "code_evidence": "python3 .agents/skills/optimize-ci/scripts/audit.py",
-        "network_evidence": "Measure Ardia's GitHub Actions latency, cache health, and Blacksmith spend from live run data",
-        "requires_external_account": true,
+        "network_evidence": "Default: exact 7-day UTC run counts across all paid workflows including `engine-seed.yml` (avoids GitHub's 2,500 `total_count` cap)",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 분석해 워크플로 지연 시간, 캐시 상태, Blacksmith 러너 비용을 측정하고, 효과가 큰 속도·비용 개선 항목을 찾아 줍니다. 제안한 변경은 로컬 검증과 PR 실행 측정으로 확인한 뒤 반영하는 절차를 따릅니다. 보안 검사, 취약점 관문, 캐시 신뢰 규칙, 테스트 범위는 유지하는 전제로 진행합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 불러와 실행 시간, 캐시 적중률, Blacksmith 비용을 측정하고, 효과가 큰 속도와 비용 개선 지점을 찾아 줍니다. 제안한 CI 변경은 로컬 검증을 거친 뒤 이슈와 PR로 반영하는 절차를 안내합니다. 보안 게이트, 캐시 신뢰 규칙, 테스트 범위는 유지하는 것을 전제로 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 최적화",
-            "GitHub Actions 비용 절감",
-            "캐시 정리",
+            "CI 속도 개선",
+            "Blacksmith 비용 절감",
+            "GitHub Actions 캐시 점검",
             "러너 크기 조정"
           ]
         },
-        "use_when": "CI 실행이 느려졌거나 Blacksmith 러너 비용이 늘어 워크플로를 줄여야 할 때"
+        "use_when": "Ardia CI 실행 시간이 늘었거나 Blacksmith 비용을 줄이고 싶을 때, 또는 캐시가 자주 비워지는 문제를 점검할 때"
       }
     },
     "ardia-browser/ardia:.agents/skills/stats/SKILL.md": {
@@ -8799,7 +8799,7 @@
     "conorbronsdon/avoid-ai-writing:skills/false-positive-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d354957b6a8337d0d2dc14845a17e69f8a5f8ddd",
+      "skill_md_hash": "6662b1dade6bf7f58fbb069a33e59f14df4bfce7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -8809,7 +8809,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "AI 작문 탐지 결과를 근거로 누군가가 AI로 썼다고 단정하지 않도록, 탐지 신호가 무엇을 보여 주고 무엇을 보여 주지 못하는지 정리해 줍니다. 학술, 채용, 출판처럼 결과가 큰 판단에서 사람이 쓴 글이 이런 신호를 보일 수 있는 이유를 살피고, 장르, 외국어 작성, 편집 도구 같은 맥락을 함께 고려합니다. 확인에 더 도움이 되는 초고, 수정 기록, 직접 대화 같은 과정 증거도 제안합니다.",
+        "summary_ko": "AI 글쓰기 탐지 도구가 표시한 신호를 해석할 때 과잉 판단을 막아 주는 리뷰 스킬입니다. 탐지 결과가 실제로 무엇을 보여 주는지, 사람이 쓴 글에서도 같은 신호가 나올 수 있는 이유가 무엇인지 나누어 정리합니다. 학업, 채용, 출판 등 결과가 큰 판단에서는 점수나 패턴만으로 AI 작성 여부를 단정하지 않도록 근거의 한계와 더 확실한 보조 증거를 제시합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -8817,12 +8817,12 @@
             "researcher"
           ],
           "use_cases": [
-            "AI 작문 탐지 결과 해석",
+            "AI 탐지 결과 해석",
             "오탐 가능성 검토",
-            "과정 증거 제안"
+            "작성자 판단 근거 점검"
           ]
         },
-        "use_when": "AI 작문 탐지기가 표시한 결과를 학위 논문 심사나 채용 평가에 근거로 써도 되는지 판단해야 할 때"
+        "use_when": "AI 탐지 결과를 근거로 과제, 지원서, 원고의 작성자를 판단해야 하는데 점수만으로는 결론을 내리기 어려울 때"
       }
     },
     "cooklang/cooklang-skills:skills/recipe-import/SKILL.md": {
@@ -14541,30 +14541,29 @@
     "getstream/agents:.claude/skills/connectors/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8b978e31bf1861e989ff851553176aa6c8d178e7",
+      "skill_md_hash": "942f1a0e01e8ea94c6b4f6dea03805239ea33b0a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A `hubspot` consent needs the app's own HubSpot MCP connector, the way `slack` needs its own Slack",
+        "account_evidence": "1. **Create the Slack app** in your workspace at https://api.slack.com/apps. In **OAuth &",
         "category": "ai-agents",
-        "code_evidence": "staging E2E, 2026-10-22, session `01a16514-923c-7843-9214-40a94453f194`: `git ls-remote` of a public repo with",
-        "network_evidence": "| The catalog | `GET /v1/agents/connectors` |",
+        "code_evidence": "Check the router log first (`docker compose logs -f router` locally).",
+        "network_evidence": "In Linear, create an OAuth app at https://linear.app/settings/api/applications/new with",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "mcp",
-        "summary_ko": "에이전트가 GitHub, Linear, Slack 같은 외부 서비스의 도구를 연결된 계정으로 호출하도록 설정하는 과정을 안내합니다. 라우터에서 커넥터를 켜고 계정을 연결한 뒤, 앱 전체 계정으로 쓸지 사용자별 계정으로 쓸지 정해 에이전트에 허용할 도구를 고르는 순서를 다룹니다. Slack 봇 채널 설정과 도구가 응답하지 않을 때 확인할 항목도 함께 정리합니다.",
+        "summary_ko": "Stream Agents 라우터에서 에이전트가 GitHub, Linear, Slack 같은 외부 서비스의 도구를 쓰도록 커넥터를 설정하는 절차를 정리한 문서입니다. 라우터에서 커넥터를 켜고 연결을 만든 뒤, 에이전트 설정에서 연결 방식과 허용할 도구를 고르는 순서를 따릅니다. Slack 봇 채널 연동과 커넥터가 응답하지 않을 때 확인할 항목도 담겨 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "외부 서비스 계정 연결",
-            "에이전트 도구 연동",
-            "Slack 봇 채널 설정",
-            "연결 문제 진단"
+            "에이전트 외부 도구 연동",
+            "Slack 봇 채널 연동",
+            "커넥터 연결 문제 진단"
           ]
         },
-        "use_when": "외부 서비스 계정을 에이전트에 연결해 도구를 쓰게 하거나, 연결된 도구가 응답하지 않을 때"
+        "use_when": "에이전트에 외부 서비스 도구를 붙이려는데 사용자별 연결과 공용 연결 중 무엇을 쓸지 정해야 할 때"
       }
     },
     "ghost-in-the-droid/android-agent:skillhub/ghost/antimine/SKILL.md": {
@@ -17869,7 +17868,7 @@
     "igorwarzocha/howaboua-agent-stuff:.cursor/skills/pi-stuff-tool-error-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a150e2bbd70dcef3ca84a75dcfbdf0169d30dc95",
+      "skill_md_hash": "2b4dc2249be18138bbbac0e1490babe1a66ddb0f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17879,19 +17878,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "저장된 Pi 세션에서 도구, VM 코드, TS 노트북 실행이 실패한 기록을 한데 모아 점검합니다. 표시된 실패와 하위 프로세스의 0이 아닌 종료 코드를 구분해 보여 주고, 이후 성공 기록이 앞선 실패를 지우지 않도록 시간순으로만 정리합니다. 이전 점검 이후 새로 쌓인 실패만 대상으로 삼으며, 사용자가 지정하면 기간을 바꿔 다시 볼 수 있습니다.",
+        "summary_ko": "Pi 세션에 저장된 도구와 셀 실행 기록에서 실패를 모아 보고서로 정리합니다. 표시된 실패와 종료 코드 오류를 구분해 집계하고, 같은 원인으로 보이는 실패 묶음을 보여 줍니다. 이전 점검 이후의 실패를 기준으로 살펴볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "도구 실패 점검",
-            "세션 로그 분석",
-            "실패 패턴 확인"
+            "에이전트 도구 오류 분석",
+            "세션 로그 점검",
+            "반복 실패 원인 파악"
           ]
         },
-        "use_when": "저장된 에이전트 세션들에서 도구 실패가 반복되는지 확인하고 지난 점검 이후 복구 여부를 판단해야 할 때"
+        "use_when": "Pi 세션에서 도구 호출이나 노트북 셀이 반복해서 실패해 이전 점검 이후 원인을 확인해야 할 때"
       }
     },
     "illusionaireal/oh-my-patent:src/skills/jurisdiction/SKILL.md": {
@@ -22657,6 +22656,35 @@
           ]
         },
         "use_when": "React 또는 Next.js 컴포넌트의 Props나 API 응답 타입을 설계해야 하거나 타입 오류와 hydration 문제의 원인을 찾아야 할 때"
+      }
+    },
+    "leewayworks/guochuang-gps:skills/defense/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d0c8588f95b75b25e0c065015386cc48a0c625b1",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "misc",
+        "summary_ko": "국창(Guochuang) 대회 발표를 앞두고 심사위원이 던질 만한 질문을 수요, 방법, 측정, 경제성, 팀 기여, 위험 등 여러 면에서 뽑아 모의 답변을 연습하게 해 줍니다. 각 답변은 결론, 근거 위치, 한계, 다음 조치 순서로 정리되고, 점수와 근거 부족 여부를 확인해 보완할 항목을 알려 줍니다. 대본 리허설, 질문 중간 끼어들기, 압박 상황 연습 중에서 고를 수 있으며 결과는 설명의 이해 가능성과 검증 가능성을 보는 용도입니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "발표 모의 답변",
+            "심사 예상 질문",
+            "발표 대본 연습",
+            "답변 근거 점검"
+          ]
+        },
+        "use_when": "학교, 성·지역 또는 전국 단계 국창 심사를 앞두고 예상 질문에 대한 답변과 발표 대본을 점검해야 할 때"
       }
     },
     "leeyudok/agents-scaffold:skills/dok3-agents-mem/SKILL.md": {
@@ -34124,35 +34152,6 @@
           ]
         },
         "use_when": "유럽 특허 출원 전에 청구항이 EPC 제84조와 규칙 43을 충족하는지 점검해야 할 때"
-      }
-    },
-    "roedyrustam/vibes-plug:skills/a2a-agent-protocol-expert/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7ad9952c0b9bf9d1f999ac9b5ad04fdf1d2d6a12",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": "- Publishing or consuming `/.well-known/agent.json` Agent Cards for dynamic capability discovery.",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "다른 프레임워크나 조직의 에이전트가 서로 기능을 찾고 작업을 위임할 수 있도록 A2A 프로토콜 기반 서비스를 설계하고 구현하는 방법을 안내합니다. 에이전트 카드로 기능을 공개하고, 작업이 제출부터 완료까지 거치는 상태를 정해진 순서로 관리하며, 긴 작업은 스트리밍이나 서명된 알림으로 전달합니다. MCP 도구 호출과 에이전트 간 위임을 나누는 기준도 함께 다룹니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "에이전트 간 연동",
-            "Agent Card 작성",
-            "A2A 작업 상태 관리",
-            "MCP 연동"
-          ]
-        },
-        "use_when": "여러 회사나 프레임워크로 만든 에이전트끼리 작업을 주고받는 연동 서비스를 설계해야 할 때"
       }
     },
     "rohasnagpal/legal-ai-skills:plugins/legal-ai-skills/skills/administrative-action-challenge-analyst/SKILL.md": {

@@ -4092,30 +4092,29 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "084d87e340e646e5099b8d607835ec47d2445686",
+      "skill_md_hash": "679c65954b0052e206e29b2a5fa3640da8f01bdb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "loki start --detach \"<task>\"          # or an issue ref or PRD path",
-        "network_evidence": "loki start --detach owner/repo#123` or the issue URL (`https://github.com/o/r/issues/42`)",
+        "category": "development",
+        "code_evidence": "1. Run `loki help skill`.",
+        "network_evidence": "When the shell cannot find `loki`, tell the user that Loki is not installed, and that `npm install -g loki-mode` installs it.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Loki Mode 엔진에 개발 작업을 맡기면, 작업 내용으로부터 전달 기준을 정하고 코드를 수정한 뒤 검증 결과를 서명된 영수증으로 남겨 줍니다. 작업 텍스트, GitHub 이슈, Jira 이슈, PRD 파일 중 하나를 입력으로 받아 백그라운드에서 진행하며, 끝나면 결과와 풀 리퀘스트 링크, 영수증 검증 결과를 정리해 알려 줍니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Loki Mode는 주어진 개발 과제를 자율적으로 구현하고 점검한 뒤, 풀 리퀘스트나 로컬 브랜치와 서명된 영수증을 돌려주는 스킬입니다. 작업 절차와 결과 보고 방식은 설치된 loki 프로그램이 제공하는 안내서를 따르며, 프로그램이 완료라고 확인해 준 경우에만 작업이 끝났다고 보고합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 코드 구현",
-            "GitHub 이슈 처리",
-            "서명된 검증 영수증",
-            "PR 생성"
+            "소프트웨어 자율 구현",
+            "버그 수정",
+            "검증 결과 PR 생성"
           ]
         },
-        "use_when": "기능 추가나 버그 수정을 자율 실행으로 맡기고 결과가 실제로 검증됐는지 확인하고 싶을 때"
+        "use_when": "소프트웨어 기능을 자율적으로 만들거나 버그를 고치고, 검증된 결과를 PR이나 브랜치로 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -8452,17 +8451,17 @@
     "clickhouse/loom:skills/loom-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c09cf4a62db67c25e6f9d5ad8fd7cea85bf8293f",
+      "skill_md_hash": "b1e8e3b41b650c8c5075697ba5073977733c8402",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires a Loom server with an org token; the skill reads the token from the client, so a Loom account or token is needed.",
+        "account_evidence": "Pass `namespace` when you know the repository's code namespace",
         "category": "development",
-        "code_evidence": "Apply it by running its `patch_command`",
-        "network_evidence": "Loom code tools query the indexed repository server; the skill calls loom_code_symbol, loom_code_search and loom_op.",
+        "code_evidence": "| why this line or code exists | `code.why` through `loom_op` (`path`, `start_line`, `end_line`, `at_commit`: `git merge-base HEAD origin/HEAD`); `no_readable_run`: say no run you can read is linked, ",
+        "network_evidence": "over HTTP, `GET /v1/health`): if it is",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Loom으로 인덱싱된 저장소에서 심볼의 정의와 시그니처, 호출자, 변경 영향 범위를 찾아 줍니다. 자연어로 물은 개념도 관련 코드 위치로 연결하고, 필요하면 Mermaid 다이어그램과 PR 검토 요약까지 만듭니다. grep이나 파일 열기 전에 먼저 쓰도록 안내하는 스킬입니다.",
+        "summary_ko": "Loom으로 색인된 코드베이스에서 심볼의 정의와 시그니처, 호출자, 변경의 영향 범위를 검색 대신 바로 찾아 줍니다. 개념으로 찾는 검색, 문자열 검색, 파일 개요, 다이어그램, 모듈 문서 초안, PR 검토 요약까지 질문에 맞는 Loom 도구를 골라 씁니다. 결과에는 인덱싱된 커밋 기준 줄 번호와 근거가 함께 붙습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8472,10 +8471,10 @@
             "코드 탐색",
             "호출 관계 파악",
             "변경 영향 분석",
-            "리네임 계획"
+            "PR 검토"
           ]
         },
-        "use_when": "인덱싱된 저장소에서 함수나 클래스가 어디 정의되어 있고 누가 호출하는지 빠르게 찾아야 할 때"
+        "use_when": "Loom으로 색인된 저장소에서 함수나 심볼이 어디 정의됐는지, 누가 호출하는지, 변경이 무엇에 닿는지 알고 싶을 때"
       }
     },
     "cloudai-x/threejs-skills:skills/threejs-fundamentals/SKILL.md": {
@@ -9009,30 +9008,31 @@
     "conorbronsdon/avoid-ai-writing:skills/file-edit-in-place/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ef0a772027c4b045a056c2c11783df0bbe09570",
+      "skill_md_hash": "a0a53e649c73d7609b72fdf4a4c6bc0dbaf2783f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Edit a named file according to the original `../avoid-ai-writing/SKILL.md` edit mode and editing contract.",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "사용자가 지정한 로컬 파일을 직접 고쳐 AI 글쓰기 특유의 표현을 줄이는 스킬입니다. 문단 전체를 다시 쓰지 않고 근거가 있는 부분만 최소한으로 수정하며, 수정 후 해당 영역을 다시 읽어 확인합니다. 인물을 묘사한 이미지·영상 프롬프트가 있으면 문화, 나이, 외모 같은 설정을 유지하도록 주의합니다.",
+        "summary_ko": "지정한 로컬 파일을 직접 수정해 AI 특유의 문장 패턴을 줄이는 스킬입니다. 파일 전체를 다시 쓰지 않고 근거가 있는 부분만 최소한으로 고치며, 수정 후 해당 구간을 다시 읽어 보존해야 할 내용이 바뀌지 않았는지 확인합니다. 이미지나 영상 프롬프트처럼 사람을 묘사한 내용이 있으면 인물 관련 세부 사항을 보존합니다. 수정한 부분과 그대로 둔 부분을 함께 보고합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "writer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
-            "AI 글쓰기 표현 교정",
-            "파일 직접 윤문",
-            "문서 최소 수정"
+            "AI 문체 교정",
+            "파일 직접 수정",
+            "문장 윤문",
+            "수정 결과 검증"
           ]
         },
-        "use_when": "블로그 초안 파일에서 AI가 쓴 듯한 상투적 표현만 골라 그 파일에 직접 고쳐 저장해야 할 때"
+        "use_when": "사용자가 지정한 원고 파일에서 AI 티가 나는 문장만 직접 고쳐 저장해야 할 때"
       }
     },
     "contentful/skill-kit:examples/game-jam/skill/SKILL.md": {
@@ -14225,17 +14225,17 @@
     "georgeguimaraes/elixir-agent-tools:plugins/elixir-dev/skills/elixir/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9f5ad63a603bbed6efff588ab26849dda451e60a",
+      "skill_md_hash": "0b1b192d70eb490857865116e86cd8c497fc1a8a",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "2. Compile with `unbuffer mix compile --warnings-as-errors` to catch compilation errors and warnings.",
-        "network_evidence": "**Inside coding agents, always prefix `mix` commands with `unbuffer`** to get ANSI colors and prevent stdout block-buffering in non-TTY environments (e.g. `unbuffer mix test`). Install: `brew install ",
+        "code_evidence": "Pass the changed file paths to `mix format`.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Elixir 함수, 모듈, 데이터 구조를 관용적인 방식으로 작성하거나 리팩터링하도록 돕습니다. 패턴 매칭, 제어 흐름, 오류 처리, 프로토콜과 behaviour 선택 기준을 안내하고, GenServer 같은 프로세스가 정말 필요한지 먼저 판단하게 합니다. 변경 후에는 포맷, 컴파일, 테스트 확인 절차를 거치도록 합니다.",
+        "summary_ko": "Elixir 함수, 모듈, 데이터 구조를 관용적인 형태로 작성하거나 리팩터링할 때 쓰는 가이드입니다. 패턴 매칭, 제어 흐름, 오류 처리, 프로토콜과 비헤이비어 선택 기준을 안내하고, 프로세스가 필요한지 판단하는 방법도 다룹니다. 리팩터링 중에도 호출하는 쪽이 받던 반환값과 예외가 유지되도록 주의점을 짚어 줍니다. 작업 후에는 format, compile, 테스트, credo 순서로 점검하는 절차를 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14243,12 +14243,12 @@
           ],
           "use_cases": [
             "Elixir 코드 작성",
-            "코드 리팩터링",
-            "오류 처리 설계",
-            "프로세스 필요성 판단"
+            "Elixir 리팩터링",
+            "패턴 매칭 개선",
+            "OTP 프로세스 설계"
           ]
         },
-        "use_when": "상태 유지, 동시 실행, 장애 격리가 모두 필요 없는 Elixir 코드를 설계하거나 리팩터링할 때"
+        "use_when": "기존 Elixir 코드를 정리하면서 함수 반환값과 예외 동작을 바꾸지 않고 모듈 구조와 패턴 매칭을 다듬어야 할 때"
       }
     },
     "get-bb/bb:.bb/skills/monthly-release-email/SKILL.md": {
@@ -15920,7 +15920,7 @@
     "haowjy/creative-writing-skills:skills/nonfiction-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "42a0cf2e4962a81aca10364d5f441a22b0a58d27",
+      "skill_md_hash": "7fd8f8b966c556e589d985945f6078219bb813d9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -15930,22 +15930,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "기사, 에세이, 연설문, 튜토리얼, 리뷰 같은 논픽션 글을 기획부터 초안, 수정까지 독자가 무엇을 하러 왔는지에 맞춰 다듬도록 돕습니다. 근거 메모를 초안과 분리해 정리하고, 문장을 고치기 전에 구조와 근거가 제 역할을 하는지 먼저 살핍니다. 글쓴이의 어조와 입장을 지키면서 낯선 독자의 시선으로 다시 읽는 방법도 안내합니다.",
+        "summary_ko": "기사, 에세이, 인물 소개, 연설문, 해설, 튜토리얼, 리뷰, 연구 글을 기획하고 쓰는 과정을 돕습니다. 독자가 무엇을 하려고 글을 읽는지에 따라 요점을 앞에 둘지 뒤에 둘지, 근거를 어떻게 세울지 정하고, 출처 메모를 원고와 분리해 관리하도록 안내합니다. 초고는 문장보다 구조와 근거가 먼저 독자의 목적을 이루는지 점검한 뒤 다듬으며, 마지막에는 낯선 독자의 눈으로 읽어 보는 단계를 거칩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer",
-            "marketer"
+            "researcher"
           ],
           "use_cases": [
-            "기사 초안 작성",
-            "에세이 수정",
-            "튜토리얼 구성",
-            "연설문 작성",
-            "리뷰 글 다듬기"
+            "비문학 글쓰기",
+            "기사 초고 작성",
+            "출처 메모 관리",
+            "글 구조 점검"
           ]
         },
-        "use_when": "독자에게 설명하거나 설득할 기사, 에세이, 튜토리얼 초안을 쓰거나 고쳐야 할 때"
+        "use_when": "인터뷰와 자료를 모아 잡지에 실을 인물 기사나 해설 글의 초고를 구조부터 다시 잡아야 할 때"
       }
     },
     "harperreed/dotfiles:.claude/skills-archive/fleet-manager/SKILL.md": {
@@ -17905,29 +17904,30 @@
     "inference-sh/skills:ui/chat-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "516a1212f78174405301c352cdffd1b9fca8f0a9",
+      "skill_md_hash": "316372828e954e47a4009bfe792a9d38694dddec",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": "npx shadcn@latest add https://ui.inference.sh/r/chat.json",
         "network_evidence": "npx shadcn@latest add https://ui.inference.sh/r/chat.json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "React나 Next.js 프로젝트에 채팅 화면을 만들 때 쓸 수 있는 컴포넌트 묶음입니다. 채팅 컨테이너, 사용자·AI·시스템 메시지, 입력창, 입력 중 표시를 조합해 메시지 목록이 오가는 대화 화면을 구성하는 예시를 제공합니다. 설치 명령으로 shadcn 레지스트리에서 컴포넌트를 가져와 Tailwind 스타일로 꾸밀 수 있습니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "React나 Next.js 프로젝트에 채팅 화면을 만들 때 쓰는 컴포넌트 묶음입니다. 채팅 컨테이너, 사용자·AI·시스템 메시지, 입력창, 입력 중 표시를 조합해 대화 화면의 뼈대를 빠르게 구성할 수 있습니다. 설치 명령으로 컴포넌트를 프로젝트에 추가한 뒤, 메시지 상태와 전송 처리는 직접 연결하는 방식으로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "채팅 UI 구현",
             "메시지 목록 구성",
-            "React 컴포넌트 설치"
+            "React 채팅 컴포넌트"
           ]
         },
-        "use_when": "AI 어시스턴트나 메신저형 대화 화면을 React 프로젝트에 직접 구현해야 할 때"
+        "use_when": "React나 Next.js 앱에 AI 어시스턴트용 대화 화면을 직접 디자인해 넣어야 할 때"
       }
     },
     "innei/skill:skills/automation/react-rerender-audit/SKILL.md": {
@@ -23787,7 +23787,7 @@
     "lufox-digital/agent-rules-skill:skills/agent-rules/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b7152aeb4ab726d68fe1cd0993f1d9822fd3e374",
+      "skill_md_hash": "98e3a6ea28084644c29dbd6593e74ec914d30380",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -23797,19 +23797,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "프로젝트의 기술 스택, 빌드 명령, CI 규칙을 감지해 AI 에이전트가 읽을 AGENTS.md 파일을 만들고 갱신하는 스킬입니다. 생성한 문서가 실제 파일과 명령에 맞는지 검증하고, 변경 후 최신 상태인지 점검해 줍니다. 루트 파일은 기본 150줄 이내로 유지하며, 언어별로 나뉜 하위 범위 파일을 함께 만듭니다.",
+        "summary_ko": "프로젝트 루트와 하위 디렉터리에 AGENTS.md 파일을 만들고 갱신해 AI 에이전트가 코드베이스의 빌드 명령, 구조, 규칙을 파악하도록 돕습니다. 언어와 도구를 감지해 템플릿을 고르고, 문서화한 명령과 경로가 실제 코드와 맞는지 검증한 뒤 결과를 알려 줍니다. 기존 파일은 마커 밖의 내용을 보존하면서 갱신합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "AGENTS.md 생성",
-            "에이전트 온보딩 문서",
-            "프로젝트 문서 검증"
+            "AGENTS.md 작성",
+            "에이전트 규칙 파일 관리",
+            "프로젝트 온보딩 문서",
+            "코드베이스 문서화"
           ]
         },
-        "use_when": "새 저장소를 만들면서 AI 에이전트가 처음부터 참고할 AGENTS.md를 넣어야 할 때"
+        "use_when": "여러 저장소의 AI 에이전트 문서를 AGENTS.md 형식으로 통일하거나 새 프로젝트를 시작하면서 에이전트용 규칙 파일을 만들어야 할 때"
       }
     },
     "lufox-digital/context7-skill:skills/context7/SKILL.md": {
@@ -28232,30 +28233,30 @@
     "neuralinitiative/claude-dnd-skill:skills/dnd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be7070538bbdfc2be26245fa2fb5ee2fd64789e5",
+      "skill_md_hash": "6ec3e644db0b8191ad48d73c2050f3b8d3cd0c38",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "health-lifestyle",
-        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/xp.py award \\",
-        "network_evidence": null,
+        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/dice.py d20+5 --silent",
+        "network_evidence": "Accesses network: none found; display companion uses local SSE only",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "lifestyle",
-        "summary_ko": "D&D 5e 캠페인을 세션 사이에도 상태가 유지되도록 진행하는 던전 마스터 보조 도구입니다. 캠페인 생성과 불러오기, 캐릭터 관리, 전투 추적, NPC 생성, 주사위 굴림, 세션 기록을 맡아 이야기가 이어지게 합니다. 2014년판과 2024년판 규칙을 캠페인별로 구분해 적용하며, 주사위와 수치 계산은 스크립트가 처리합니다.",
+        "summary_ko": "D&D 5e 캠페인을 여러 세션에 걸쳐 진행하도록 돕는 던전 마스터 스킬입니다. 캠페인 생성과 불러오기, 캐릭터 관리, 전투 추적, NPC 생성, 주사위 굴림, 세션 상태 저장을 맡으며 진행 상황은 캠페인 파일에 남습니다. 규칙은 2014판과 2024판 중에서 캠페인별로 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "D&D 캠페인 진행",
+            "TRPG 진행",
+            "D&D 캠페인 관리",
             "전투 추적",
-            "NPC 생성",
-            "주사위 굴림"
+            "NPC 생성"
           ]
         },
-        "use_when": "친구들과 D&D 캠페인을 여러 세션에 걸쳐 이어서 진행하고 싶은데 진행자가 없을 때"
+        "use_when": "여러 번 이어서 하는 D&D 5e 캠페인을 AI 던전 마스터와 함께 진행하고 싶을 때"
       }
     },
     "neuron-one/godmode:skills/ai-training/ml-training/SKILL.md": {
@@ -33800,6 +33801,36 @@
         "use_when": "특허 법률 자료 인덱스를 새로 빌드하거나 개정판 PDF를 교체한 뒤 검색이 정상 작동하는지 확인해야 할 때"
       }
     },
+    "roedyrustam/osmium:skills/agent-evals-benchmark-expert/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8737b5c1d1a9ae0aaaf099584fa7413a4a316b1a",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Code Blueprint #1 (`typescript`, 23 lines): See full production template in [references/blueprints.md](references/blueprints.md#blueprint-1).",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트가 도구를 제대로 고르고 여러 단계 작업을 올바르게 수행하는지 결정적 코드 채점으로 평가하는 방법을 안내합니다. 도구 호출 정확도, 엉뚱한 상황에서 호출되는 오발동 여부, 작업 경로 검증을 측정하는 테스트 세트를 설계하고, 프롬프트나 모델 변경이 CI에서 성능을 떨어뜨리는지 막는 회귀 게이트를 구성하는 데 도움을 줍니다. 평가 기준이 필요할 때는 사람이 라벨링한 기준 데이터와 맞춰 LLM 심사 루브릭을 보정하는 절차도 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "에이전트 평가",
+            "도구 호출 정확도 측정",
+            "CI 회귀 테스트",
+            "오발동 방지 테스트"
+          ]
+        },
+        "use_when": "에이전트 프롬프트나 모델을 바꾼 뒤 도구 선택이 나빠졌는지 CI에서 자동으로 확인해야 할 때"
+      }
+    },
     "rohasnagpal/legal-ai-skills:plugins/legal-ai-skills/skills/activity-decision-logger/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -36682,29 +36713,30 @@
     "solanabr/auditor-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "565720c5bf23d0fa3d8e2a2f3eb0be09ae4813fb",
+      "skill_md_hash": "277d6319ddafe313745746219545e7021a37ff73",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
         "code_evidence": "Bash(\"${CLAUDE_SKILL_DIR}/scripts/runner/sast.sh\" *)",
-        "network_evidence": "Bash(\"${CLAUDE_SKILL_DIR}/scripts/rpc-read.sh\" *)",
+        "network_evidence": "'Bash(\"${CLAUDE_SKILL_DIR}/scripts/rpc-read.sh\" *)'",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "Solana 온체인 프로그램과 다른 언어로 된 백엔드, 프런트엔드, CI/CD 코드를 보안 관점에서 점검하는 스킬입니다. 저장소의 언어와 범위에 맞는 체크리스트를 골라, 항목마다 통과, 실패, 해당 없음 판정을 남긴 보고서를 만듭니다. 심각도는 1에서 10까지로 매기며, 배포를 막아야 할 문제와 다음 스프린트에서 고칠 문제를 구분해 보여 줍니다.",
+        "summary_ko": "Solana 온체인 프로그램과 TypeScript, Python, Go, Java 등 여러 언어의 코드를 보안 관점에서 검토합니다. 파일을 하나씩 읽고 체크리스트 항목마다 판정을 남기며, 심각도를 1~10 단계로 매긴 보고서를 만듭니다. 저장소에 맞는 체크리스트만 골라 적용합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스마트 컨트랙트 보안 점검",
-            "Solana 프로그램 감사",
-            "코드 보안 리뷰"
+            "스마트 계약 보안 점검",
+            "코드 보안 리뷰",
+            "취약점 분석",
+            "CI/CD 워크플로 점검"
           ]
         },
-        "use_when": "Anchor로 만든 Solana 프로그램을 배포하기 전에 서명자 검증이나 산술 오버플로 같은 취약점을 점검해야 할 때"
+        "use_when": "배포 전 Solana 프로그램이나 서버 코드에 보안 취약점이 있는지 항목별로 확인하고 싶을 때"
       }
     },
     "soongwan/questionable-hires:skills/landlord/SKILL.md": {
