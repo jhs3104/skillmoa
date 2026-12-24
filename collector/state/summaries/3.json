@@ -8173,17 +8173,17 @@
     "databricks/databricks-agent-skills:experimental/databricks-lakeflow-extract/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a47a8653c7a466efd411dc0900dc473f37393aeb",
+      "skill_md_hash": "bd5bbad1205b0ef78cb66e1af376920443dcd038",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Requires a current Databricks CLI plus suitable compute and access.",
-        "category": "data",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
-        "network_evidence": "Validate the bundle and deploy the authorized development target.",
+        "category": "documents",
+        "code_evidence": "Create, deploy, and update document-processing workflow folders",
+        "network_evidence": "Requires a current Databricks CLI plus suitable compute and access.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "Unity Catalog 볼륨의 문서 파일이나 Delta 테이블의 내용을 읽어 문서를 처리하는 Lakeflow Job 워크플로 폴더를 만들고 배포하도록 돕습니다. 샘플을 확인해 추출 필드와 출력 형식을 함께 설계하며, 준비된 정답 데이터로 추출 품질을 평가하는 노트북도 포함합니다. 원천 데이터 수집과 커넥터 설정은 다루지 않습니다.",
+        "subcategory": "pdf",
+        "summary_ko": "Unity Catalog 볼륨의 문서 파일이나 Delta 테이블의 내용을 읽어 문서 처리 워크플로 폴더를 만들고 Lakeflow Job으로 배포하도록 돕습니다. 기본은 네이티브 AI Function 태스크이며, 사정에 따라 노트북 태스크 방식도 고를 수 있습니다. 함께 제공되는 평가 노트북으로 사용자가 준비한 정답 데이터와 비교해 추출 품질을 측정할 수 있습니다. 데이터 수집과 커넥터 설정은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -8192,43 +8192,42 @@
           ],
           "use_cases": [
             "문서 데이터 추출",
+            "PDF 처리",
             "Lakeflow Job 배포",
-            "추출 품질 평가",
-            "Unity Catalog 볼륨 처리"
+            "추출 품질 평가"
           ]
         },
-        "use_when": "볼륨에 쌓인 PDF나 스캔 문서에서 필요한 값을 뽑아 Delta 테이블로 정리하는 배치 작업을 Databricks에 구성해야 할 때"
+        "use_when": "이미 볼륨에 쌓인 PDF나 스캔 문서에서 필요한 값을 뽑아 표 형태의 결과 테이블로 정리하고 싶을 때"
       }
     },
     "databricks/databricks-agent-skills:skills/databricks-ai-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c2e69236692b04b2e7b32131607d1eea304392e0",
+      "skill_md_hash": "534ee7e48435754e050dce9f46a3e41c0cd707e9",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "CREATE OR REFRESH STREAMING TABLE raw_parsed AS",
-        "network_evidence": "ai_parse_document(content, map('version','2.0')) AS parsed",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "data-analysis",
-        "summary_ko": "Databricks 파이프라인의 SQL이나 PySpark 안에서 텍스트 분류, 필드 추출, 요약, 번역, 감성 분석, PII 마스킹, 문서 파싱, 시계열 예측 같은 AI 작업을 엔드포인트 설정 없이 테이블 컬럼 단위로 실행하게 해 줍니다. 결과는 Delta 테이블에 한 번 저장해 두고 이후 조회에 쓰는 방식을 권장합니다. 문서를 파싱해 검색용 청크를 만들고 벡터 인덱스로 넘기는 RAG 준비 과정도 다룹니다.",
+        "summary_ko": "Databricks SQL과 PySpark에서 테이블의 텍스트 열에 ai_classify, ai_extract, ai_summarize 같은 내장 AI 함수를 적용해 분류, 필드 추출, 요약, 번역, 감성 분석을 한 번에 처리하는 방법을 안내합니다. 이메일이나 전화번호 같은 개인정보를 가리는 ai_mask, 문서를 파싱해 RAG용 청크로 나누는 파이프라인, 시계열 예측 ai_forecast도 다룹니다. 결과는 Delta 테이블에 한 번 저장해 재사용하도록 구성합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "data",
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
-            "텍스트 분류",
-            "필드 추출",
+            "텍스트 열 분류와 필드 추출",
             "PII 마스킹",
-            "문서 파싱",
-            "배치 AI 처리"
+            "문서 파싱과 RAG 청크 준비",
+            "시계열 예측"
           ]
         },
-        "use_when": "고객 문의 텍스트 수만 건을 카테고리별로 나누고 제품명과 날짜를 뽑아 Delta 테이블로 저장해야 할 때"
+        "use_when": "고객 문의 텍스트 열을 분류하고 제품명과 날짜를 뽑아 분석용 Delta 테이블로 만들어야 할 때"
       }
     },
     "datawhalechina/agent-skills-with-anthropic:6.Creating Custom Skills（自定义skills）/analyzing-time-series/SKILL.md": {
@@ -9635,7 +9634,7 @@
     "dream-num/skills:skills/build-with-univer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be6e6c90066f07724036ea7a32f417a5b6520fc9",
+      "skill_md_hash": "b4292f4ee10e4f5aa30f525f832d843e9d69eede",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -9644,21 +9643,22 @@
         "network_evidence": "Clone example repositories into a git-ignored directory inside the project (for example",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Univer Office SDK로 웹 앱에 스프레드시트·문서 편집기를 넣거나, Node.js에서 시트와 문서 데이터를 처리하는 앱을 설계하고 만드는 방법을 안내합니다. 만들려는 기능에 맞는 SDK와 패키지를 고르고, 예제 저장소의 연결 구성을 기준으로 구현하도록 돕습니다. 이름을 모르더라도 협업 편집이나 AI 오피스 기능을 말하면 어떤 SDK가 맞는지 찾아 줍니다.",
+        "subcategory": "frontend",
+        "summary_ko": "Univer Office SDK로 웹 브라우저에서 동작하는 스프레드시트, 문서, 슬라이드 편집기를 넣거나 Node.js에서 시트와 문서 데이터를 헤드리스로 다루는 앱을 설계하고 만드는 방법을 안내합니다. 어떤 SDK를 고를지 작업 목적에 따라 정하고, 공식 예제 저장소를 기준으로 연결 방식을 따라 구현하도록 돕습니다. 여러 사용자가 실시간으로 함께 편집하는 기능, 서버 측 Excel·Word·PPT·PDF 가져오기와 내보내기, 시트 데이터를 HTML 페이지에 연결하는 구성도 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Univer 앱 설계",
-            "스프레드시트 편집기 구현",
-            "실시간 협업 기능 구현",
-            "Office 파일 가져오기와 내보내기"
+            "스프레드시트 편집기 구축",
+            "문서 편집기 구축",
+            "실시간 협업 편집",
+            "Office 파일 가져오기와 내보내기",
+            "시트 데이터 HTML 연동"
           ]
         },
-        "use_when": "웹 앱에 스프레드시트나 문서 편집 기능을 넣으면서 어떤 Univer 패키지를 써야 할지 정해야 할 때"
+        "use_when": "Excel 시트나 문서를 웹 앱에 넣거나 여러 사람이 함께 편집하는 기능을 새로 설계해야 할 때"
       }
     },
     "drobins25/craft:plugins/craft/skills/approve/SKILL.md": {
@@ -13008,29 +13008,29 @@
     "gokalpgecekusu/artcraft-skills:artcraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5af26be37f402ad92ad67803f799dc3f52308740",
+      "skill_md_hash": "76d93b1cba1b6535941e3e17d401b2664de9b25a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "other",
         "code_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 21 skills",
         "network_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 21 skills",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "ArtCraft 스킬 모음에서 작업 내용에 맞는 앱 스킬을 골라 불러오는 라우터입니다. 사진 편집, 문서, 표, 슬라이드, 영상, 3D CAD 등 원하는 작업을 말하거나 파일 형식을 알려 주면 해당 앱 스킬을 찾아 연결합니다. 여러 앱이 겹치는 작업은 구분 기준을 보여 주고, 후보가 애매하면 짧은 질문으로 확인합니다. 라우터 자체가 작업을 수행하지는 않습니다.",
+        "subcategory": "misc",
+        "summary_ko": "ArtCraft 앱 스킬 모음에서 작업에 맞는 앱 스킬을 골라 불러오는 라우터입니다. 사진, 문서, 슬라이드, 시트, PDF, 영상, 음향, CAD, 3D, 노트, 메일 등 원하는 작업을 말하거나 파일 형식을 알려 주면 해당 앱의 스킬을 찾아 연결해 줍니다. 여러 앱이 걸린 작업은 앱별로 나눠 파일을 주고받는 흐름을 안내합니다. 실제 명령과 절차는 선택된 앱 스킬에서 확인하도록 합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "스킬 라우팅",
             "ArtCraft 앱 선택",
-            "스킬 설치 안내"
+            "스킬 라우팅",
+            "크리에이티브 작업 분류"
           ]
         },
-        "use_when": "포토샵 파일 편집이나 영상 편집처럼 어떤 ArtCraft 앱이 맞는지 모를 때"
+        "use_when": "사진, PDF, 슬라이드 등 어떤 ArtCraft 앱이 필요한지 모를 때 작업에 맞는 스킬을 찾고 싶을 때"
       }
     },
     "gokapso/agent-skills:skills/integrate-whatsapp-calling/SKILL.md": {
@@ -17812,17 +17812,17 @@
     "jup-ag/agent-skills:.plugins/integrate-jupiter/claude/skills/jupiter-swap-migration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eeb6e93b70c854450be0358d8b0f6799701a48ef",
+      "skill_md_hash": "42ef35ba89f086c9a10c6f42120d428585d2e1ce",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "**Auth**: `x-api-key` from [developers.jup.ag](https://developers.jup.ag/) (unchanged)",
+        "accesses_network": false,
+        "account_evidence": null,
         "category": "development",
         "code_evidence": "Migrating code that calls `api.jup.ag/swap/v1/quote`, `api.jup.ag/swap/v1/swap-instructions`, or `ultra-api.jup.ag`.",
-        "network_evidence": "Target Base URL**: `https://api.jup.ag/swap/v2`",
-        "requires_external_account": true,
+        "network_evidence": "Migrating code that calls `api.jup.ag/swap/v1/quote`, `api.jup.ag/swap/v1/swap-instructions`, or `ultra-api.jup.ag`.",
+        "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "Jupiter의 Metis(v1)나 Ultra 기반 스왑 연동을 Swap API v2로 옮길 때 따라야 할 절차를 안내합니다. 기존 방식에 따라 Ultra는 /order 주소 변경, Metis는 /build 또는 /order 중 하나로 전환하는 경로를 고르고, 파라미터 이름, 응답 필드, 주소 조회 테이블 처리 등 바뀐 부분을 체크리스트로 확인할 수 있습니다.",
+        "summary_ko": "Jupiter의 Metis(v1)나 Ultra로 만든 스왑 연동을 통합 Swap API v2로 옮기는 과정을 안내합니다. 기존 호출 경로를 찾아 주소와 파라미터를 바꾸는 체크리스트와 경로별 예시를 제공하며, 이 스킬로 새 연동을 처음부터 만들지는 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17830,11 +17830,11 @@
           ],
           "use_cases": [
             "Jupiter 스왑 마이그레이션",
-            "API 엔드포인트 변경",
-            "스왑 연동 업그레이드"
+            "API 버전 업그레이드",
+            "Swap API v2 전환"
           ]
         },
-        "use_when": "기존 Jupiter 스왑 코드가 swap/v1이나 ultra-api.jup.ag를 호출하고 있어 v2 엔드포인트로 옮겨야 할 때"
+        "use_when": "기존 Jupiter 스왑 코드가 v1 엔드포인트나 Ultra 도메인을 호출하고 있어 v2로 옮겨야 할 때"
       }
     },
     "justxor/claude-code-pro-course:starter-kit/.claude/skills/pr-description/SKILL.md": {
@@ -20618,6 +20618,35 @@
         "use_when": "우리 사이트에서 검색 유입을 가장 많이 만드는 페이지가 어디인지 확인하고, 소수 페이지에 트래픽이 몰려 있는지 점검해야 할 때"
       }
     },
+    "lisresearchgroup/math-rsi:base/skills/citation-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "42249565aa30df1a5decf1b91a0a8f321b8f5fe5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "- `CITATION_AUDIT.md` gains a `## Uncited Entries (opt-in)` section listing the keys with a one-line suggestion each: `prune` (entry is dead weight; recommend deleting) or `check` (entry might be inte",
+        "network_evidence": "**WEB_SEARCH = required** — The reviewer must perform real web/DBLP/arXiv lookups, not pattern-match from memory.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "논문에 인용된 모든 참고문헌이 실제로 존재하는지, 저자·연도·학회 정보가 맞는지, 그리고 인용된 문장의 주장을 그 논문이 실제로 뒷받침하는지를 새 검토자가 웹과 DBLP, arXiv 기준으로 하나씩 확인합니다. 항목마다 유지, 수정, 교체, 삭제 중 하나의 판정을 내리고, 사람이 읽을 보고서와 기계가 읽을 JSON 기록을 함께 만듭니다. 제출 전 참고문헌 무결성을 점검할 때 쓰입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "writer"
+          ],
+          "use_cases": [
+            "인용 검증",
+            "참고문헌 점검",
+            "논문 제출 전 점검"
+          ]
+        },
+        "use_when": "제출 전에 논문 참고문헌의 가짜 인용, 잘못된 연도, 엉뚱한 맥락의 인용을 확인해야 할 때"
+      }
+    },
     "livsy90/ios-performance-agent-skills:ios-perceived-performance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21125,31 +21154,31 @@
     "lufox-digital/jira-skill:skills/jira-syntax/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5421c560dc1e0121313f1b43deead2f7c8bdc6ff",
+      "skill_md_hash": "74678aff021623e20c8a92bb80a1a69a1b0814d1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "development",
         "code_evidence": "${CLAUDE_SKILL_DIR}/scripts/validate-jira-syntax.sh path/to/content.txt",
-        "network_evidence": "`POST /rest/api/1.0/render` returns the HTML Jira will produce for any markup, before anything is posted.",
+        "network_evidence": "POST /rest/api/1.0/render returns the HTML Jira will produce for any markup, before anything is posted.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Jira 설명과 댓글을 작성할 때 쓰는 위키 마크업 문법을 정리합니다. 마크다운으로 쓴 내용을 Jira 형식으로 바꾸는 방법과 자주 하는 실수를 알려 주고, 버그 리포트와 기능 요청 템플릿을 제공합니다. 게시 전에 문법 점검 절차를 거쳐 렌더링 오류를 줄일 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Jira 설명과 댓글을 쓸 때 Markdown을 Jira 위키 마크업으로 바꿔 주는 문법 안내 스킬입니다. 버그 리포트와 기능 요청 템플릿을 제공하고, 제출 전에 스크립트로 문법을 검사하는 단계를 포함합니다. 흔한 실수와 올바른 표기도 함께 정리되어 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
-            "Jira 이슈 작성",
-            "위키 마크업 변환",
+            "Jira 위키 마크업 변환",
             "버그 리포트 작성",
-            "기능 요청 작성"
+            "기능 요청 작성",
+            "문법 검사"
           ]
         },
-        "use_when": "Jira 이슈 설명이나 댓글을 마크다운에서 Jira 형식으로 옮겨 써야 할 때"
+        "use_when": "Markdown으로 쓴 버그 설명을 Jira 이슈 설명에 올리기 전에 위키 마크업으로 바꿔야 할 때"
       }
     },
     "luna-prompts/skillnote:plugin-openclaw/skillnote-doctor/SKILL.md": {
@@ -27118,17 +27147,17 @@
     "openartifactsai/open-artifacts:artifact-types/data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e35a9d7af1e8497798a2b99c10f506ece4990cb1",
+      "skill_md_hash": "37c38620f8d13c022fbc8c6ce98845287e5ab8f1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "Then `open-artifacts check <root>` and fix what it names until it reports no errors.",
-        "network_evidence": "In each reader's browser the dashboard makes the datasets' calls and hands your scripts the answers.",
+        "code_evidence": "Artifact {action: \"call\", url, name: \"check\"}",
+        "network_evidence": "A live query's connector is an MCP server the owner set up for open artifacts",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visualization",
-        "summary_ko": "숫자, 차트, 표를 한 페이지에 모아 KPI 추적판, 성과표, 정기 보고서로 구성한 대시보드를 만들고 고칩니다. 열 때마다 연결된 데이터 원천이나 올려 둔 파일의 값으로 다시 계산해 그리며, 각 수치가 어디서 왔고 얼마나 최신인지도 함께 보여 줍니다. 필요하면 기존 대시보드의 화면과 데이터 설정도 바꿀 수 있습니다.",
+        "summary_ko": "연결된 MCP 커넥터의 실시간 조회, 업로드한 파일, 계산식으로 숫자를 가져와 차트와 표가 담긴 대시보드 페이지를 만들고 고칩니다. 페이지는 누군가 열 때마다 데이터를 다시 계산해 보여 주며, 각 수치가 어디에서 왔는지도 함께 표시합니다. 정기 보고서나 KPI 추적에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27142,7 +27171,7 @@
             "데이터 시각화"
           ]
         },
-        "use_when": "매출이나 가입자 같은 숫자를 차트와 표가 있는 대시보드로 정리해 매번 최신 값으로 보고 싶을 때"
+        "use_when": "여러 소스의 월별 매출과 목표 달성률을 한 화면에서 항상 최신 숫자로 보는 대시보드가 필요할 때"
       }
     },
     "openartifactsai/open-artifacts:artifact-types/docs/SKILL.md": {
@@ -41849,6 +41878,36 @@
         "use_when": "구독 중인 CLI 모델을 WorkBuddy에서 쓰려는데 연결이 만료되었거나 이미지·도구 기능이 빠져 있을 때"
       }
     },
+    "zl0070047/cinematic-video-skills:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "806e8df53c4af0116b386fabb62c5a37119ae2d6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python3 -B scripts/demo.py test-run",
+        "network_evidence": "python3 -m pip install -r requirements.txt",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Blender와 FFmpeg로 영상 제작 과정을 샷 단위 작업으로 나누고, 각 단계마다 독립된 두 명의 검수를 거쳐 실패한 부분만 되돌려 재검사하도록 안내하는 제작 매뉴얼입니다. 실사 인물은 표준 인체 기본 메시를 바탕으로 해부 구조를 단계별로 만들고, 동물과 식물은 Tripo 흐름을 따릅니다. 기계적 3D 검사를 통과해도 최종 시각 검수를 거치기 전에는 외부 공개를 허용하지 않는 기준을 제시합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "Blender 인물 모델링",
+            "CG 영상 제작",
+            "영상 품질 검수",
+            "모션 검사"
+          ]
+        },
+        "use_when": "Blender로 실사 인물이나 광고용 CG 영상을 만들고 단계별로 품질을 검수해야 할 때"
+      }
+    },
     "zubair-trabzada/ai-agency-claude:agency/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42138,6 +42197,11 @@
       "reason": "copied from source",
       "skill_md_hash": "cec51ef130e56369ea4a4d2a57f15a447541b692"
     },
+    "dipqi/warganetizer:SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "bf4e604d4367582690410fce408ae1aafc97d676"
+    },
     "elayadesign/ai-design-skills:skills/figma-designer/SKILL.md": {
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
@@ -42252,6 +42316,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "0f45223999cef2a521711a96d1d74435789596e9"
+    },
+    "taxueseek/argo:SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "reassurance in prose",
+      "skill_md_hash": "278f2a95df2f093262a4c0de39ae826fe0274c19"
     },
     "technillogue/ptx-isa-markdown:cuda_skill/SKILL.md": {
       "prompt_version": "v6",

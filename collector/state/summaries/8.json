@@ -3358,31 +3358,32 @@
     "anton-abyzov/vskill:skills/excalidraw-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cbd2e8ab8ace0babdd6135ccab3edd04830a98cb",
+      "skill_md_hash": "002ca14e615ac333cebb91507332674112bd0829",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "python3 scripts/excalidraw_build.py scene.json -o out.excalidraw",
-        "network_evidence": "claude mcp add --transport http --scope user excalidraw https://mcp.excalidraw.com",
+        "category": "documents",
+        "code_evidence": "python3 scripts/excalidraw_lint.py scene.json --camera",
+        "network_evidence": "mcp__excalidraw__create_view",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "Excalidraw MCP로 다이어그램을 그린 뒤, 같은 원본으로 저장소용 .excalidraw 파일이나 Obsidian용 .excalidraw.md 파일을 만들어 줍니다. 레이아웃을 수식으로 계산하고 겹침과 잘림을 린터로 검사하며, 복잡한 다이어그램은 실제 렌더링 결과를 확인해 수정합니다. MCP 서버가 없으면 등록 여부를 먼저 점검합니다.",
+        "subcategory": "diagram",
+        "summary_ko": "Excalidraw MCP로 그린 다이어그램을 같은 원본에서 .excalidraw 파일이나 Obsidian .excalidraw.md 드로잉으로 저장해 줍니다. 좌표를 레이아웃 공식으로 계산하고, 상자 넘침이나 겹침을 오프라인 린터로 검사한 뒤, 실제 렌더러로 미리보기 이미지를 만들어 확인하는 순서로 진행합니다. MCP 서버가 없으면 먼저 설정 여부를 확인하고, 등록은 사용자 동의를 받은 뒤에 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "designer",
-            "developer"
+            "product"
           ],
           "use_cases": [
             "다이어그램 작성",
-            "아키텍처 시각화",
+            "아키텍처 도식",
             "Excalidraw 파일 생성",
             "Obsidian 드로잉"
           ]
         },
-        "use_when": "흐름도나 아키텍처 다이어그램을 만들어 저장소나 Obsidian 볼트에 .excalidraw 파일로 남겨야 할 때"
+        "use_when": "흐름도나 아키텍처 다이어그램을 Excalidraw로 그려 저장소나 Obsidian 볼트에 파일로 남겨야 할 때"
       }
     },
     "antopolskiy/kanban-md:.agents/skills/kanban-md/SKILL.md": {
@@ -5871,31 +5872,32 @@
     "bisque-cloud/presenter:skills/present/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2030b22e2bf9f3418874030159fc63223c7f2731",
+      "skill_md_hash": "029e041e20fe1bce38788d7d5854778116949a42",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "**No credentials.** `node present.mjs login` prints a URL and a pairing code;",
+        "account_evidence": "node present.mjs login prints a URL and a pairing code; have the user open the URL and approve, and it saves the key to",
         "category": "documents",
         "code_evidence": "node present.mjs doctor",
-        "network_evidence": "curl -fsSL https://download.bisque.today/bisque-voice/install.sh | sh   # macOS, Linux",
+        "network_evidence": "node present.mjs publish --html index.html \\",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "작성한 설계 문서, 풀 리퀘스트, 웹사이트 같은 내용을 슬라이드로 정리하고 각 장면에 음성 설명을 붙여 공유할 수 있는 링크로 게시합니다. 슬라이드는 먼저 공개되어 음성이 만들어지는 동안에도 바로 볼 수 있고, 고친 장면만 다시 만들어 반영합니다. 발표 자료를 영상처럼 보여 줘야 할 때 쓸 수 있습니다.",
+        "summary_ko": "bisque-cloud의 present 도구로 설계 문서, 풀 리퀘스트, 웹사이트 같은 작업 내용을 나레이션이 붙은 슬라이드 발표로 만들어 공유 가능한 링크로 올려 줍니다. 에이전트가 index.html 슬라이드를 작성하고, 이 컴퓨터에서 음성 합성으로 해설을 입힌 뒤 발표 페이지를 게시합니다. 음성 엔진과 계정 설정을 점검한 뒤 발표를 만들며, 게시 중에도 슬라이드별 진행 상황을 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "general",
             "product",
             "developer"
           ],
           "use_cases": [
-            "발표 자료 제작",
-            "나레이션 영상 공유",
-            "보고서 발표",
-            "슬라이드 만들기"
+            "발표 자료 만들기",
+            "나레이션 슬라이드",
+            "발표 링크 공유",
+            "보고서 발표화"
           ]
         },
-        "use_when": "보고서나 설계 문서를 나레이션이 붙은 발표 자료로 만들어 팀에 공유해야 할 때"
+        "use_when": "설계 문서나 PR 내용을 해설이 붙은 발표 링크로 팀에 공유해야 할 때"
       }
     },
     "bitwize-music-studio/claude-ai-music-skills:skills/check-take/SKILL.md": {
@@ -10989,34 +10991,6 @@
         "use_when": "Frappe에서 새 DocType의 필드와 탭 구성을 정해야 하거나 기존 폼이 너무 복잡해 다시 설계해야 할 때"
       }
     },
-    "dlborjigin/zanmenliaotian-ai-exporter:SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8826875e1f9307816c32cb92d83505d66ae0a93d",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "1. Run `scripts/wechat_export.py onboard --json`. If it reports",
-        "network_evidence": "Remote media completion requires another explicit network confirmation and stays disabled otherwise.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "communication",
-        "summary_ko": "Windows용 WeChat의 대화 기록을 사용자가 고른 대화, 기간, 메시지 종류에 맞춰 ZIP 파일로 정리합니다. 연락처 목록도 따로 내보낼 수 있습니다. 첨부 파일은 별도로 확인을 받은 경우에만 함께 담으며, 내보내기가 끝나면 포함된 건수와 제외된 건수를 요약해 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "메신저 대화 백업",
-            "채팅 기록 내보내기",
-            "연락처 목록 추출"
-          ]
-        },
-        "use_when": "WeChat에서 특정 사람과 나눈 지정 기간의 대화나 사진을 파일로 보관해야 할 때"
-      }
-    },
     "dleerdefi/claude-code-construction:skills/schedule-extractor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14815,31 +14789,31 @@
     "gokalpgecekusu/artcraft-skills:cadcraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "73fbc2ef3cb67ac8d9d5b5a84f411e38a94054fd",
+      "skill_md_hash": "5ef30b9eea714bba328d6af237606152ca1f6ef2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "cadcraft-cli convert plan.pdf plan.dxf",
-        "network_evidence": "3. **Install from the release** — only when the app is missing: download the zip and `SHA256SUMS.txt`,",
+        "category": "development",
+        "code_evidence": "\"/Applications/CADCraft.app/Contents/MacOS/CADCraft\" --version",
+        "network_evidence": "Invoke-WebRequest \"$rel/$a\" -OutFile \"$dir\\$a\" -UseBasicParsing",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "CADCraft는 AutoCAD와 비슷한 조작감의 오픈소스 2D 도면 작성 앱입니다. DXF와 DWG 도면을 열어 선, 치수, 해치, 블록, 외부 참조를 편집하고, 도면을 PDF나 PNG로 출력할 수 있습니다. 자주 쓰는 명령은 단축키와 명령줄로 입력합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "DXF와 DWG 도면을 읽고 고치고 저장하는 오픈소스 2D 캐드 앱 CADCraft의 스킬입니다. 선·원·치수·해치·블록·외부 참조 같은 도면 작업을 명령으로 수행하고, 도면 내용을 요약하거나 PNG·PDF·SVG로 내보낼 수 있습니다. 에이전트는 헤드리스 CLI나 MCP로 같은 명령 체계를 호출해 스크립트처럼 도면을 만들고 저장 결과를 확인합니다. 3D 모델링은 다루지 않으며, DWG 왕복 저장은 손실이 있을 수 있어 저장 후 경고 항목을 확인해야 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "2D 도면 작성",
-            "DXF·DWG 편집",
-            "PDF 도면 가져오기",
-            "도면 변환과 출력"
+            "2D 도면 편집",
+            "DXF·DWG 변환",
+            "도면 자동화",
+            "PDF 가져오기"
           ]
         },
-        "use_when": "기존 DXF 도면을 고치거나 PDF 도면의 선을 가져와 편집 가능한 새 도면을 그려야 할 때"
+        "use_when": "도면을 2D 캐드로 열어 치수와 해치를 넣거나 DWG를 PDF나 PNG로 변환해야 할 때"
       }
     },
     "gokalpgecekusu/artcraft-skills:deckcraft/SKILL.md": {
@@ -23289,7 +23263,7 @@
     "max-sixty/worktrunk:.claude/skills/writing-user-outputs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8780d8ebcce8a4474b9b919ef455ca85389c277a",
+      "skill_md_hash": "c9f441f32b4b1b3d319058b7ceda019d4926a927",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -23299,19 +23273,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "worktrunk CLI가 사용자에게 보여 주는 메시지, 진행 표시, 도움말 문구를 만들거나 고칠 때 따라야 할 출력 규칙을 정리한 문서입니다. 성공·경고·힌트 메시지의 기호와 색, stdout과 stderr를 나누는 기준, 긴 출력의 페이징, 경로 표시 방식을 어떻게 맞출지 알려 줍니다. 명령 출력 코드를 수정하기 전에 읽으면 일관된 문구와 스냅샷 테스트 방법을 확인할 수 있습니다.",
+        "summary_ko": "worktrunk CLI가 사용자에게 보여 주는 메시지, 경고, 힌트, 도움말, 진행 표시의 형식 규칙을 정리한 문서입니다. 명령 코드에서 출력 함수를 쓸 때 색, 기호, 표준 출력과 표준 오류의 구분, 페이저, 경로 표기 등 정해진 방식을 따르도록 안내합니다. 이 스킬은 worktrunk 코드를 고치는 에이전트가 참고하는 내부 지침이며, 일반 사용자가 직접 호출하는 기능은 아닙니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CLI 출력 형식",
-            "메시지 스타일 가이드",
-            "stdout과 stderr 구분"
+            "CLI 출력 형식 맞추기",
+            "경고와 힌트 메시지 작성",
+            "표준 출력과 오류 출력 구분"
           ]
         },
-        "use_when": "worktrunk의 명령 출력 코드나 도움말 문구를 수정하면서 메시지 형식과 색 규칙을 맞춰야 할 때"
+        "use_when": "worktrunk의 명령 출력 코드나 도움말, 스냅샷 텍스트를 새로 쓰거나 고칠 때"
       }
     },
     "maxforai/tokenless:plugins/claude-code/skills/context-compression/SKILL.md": {
@@ -25362,30 +25336,31 @@
     "motherduckdb/agent-skills:skills/motherduck-build-dashboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "adb6f0609913587fe543a9329cf2a7a9586d1006",
+      "skill_md_hash": "87e23090173cee67cbcc168e3b139af5410bd73e",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Use the active remote MotherDuck MCP server or local MotherDuck server to verify the relevant schema, grain and keys.",
         "category": "data",
-        "code_evidence": "Use the active remote MotherDuck MCP server or local MotherDuck server to verify the relevant schema, grain and keys.",
-        "network_evidence": "Use the active remote MotherDuck MCP server or local MotherDuck server to verify the relevant schema, grain and keys.",
+        "code_evidence": "Plan one bounded query per independent section.",
+        "network_evidence": "When MotherDuck MCP is available, call `get_dive_guide` before writing Dive code and before every `save_dive`, `update_dive`, or `edit_dive_content`.",
         "requires_external_account": true,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "visualization",
-        "summary_ko": "MotherDuck 데이터를 바탕으로 한 가지 이야기를 전달하는 분석 대시보드를 Dive로 설계합니다. 실제 스키마와 지표를 확인한 뒤 핵심 KPI, 주요 차트, 세부 섹션을 고르고, 섹션별 SQL을 검증해 화면 구성과 저장 절차까지 정리합니다. 대시보드 질문에 맞는 분석 계획과 저장된 Dive 확인 단계를 안내합니다.",
+        "summary_ko": "MotherDuck 데이터를 바탕으로 하나의 분석 이야기를 중심에 둔 대시보드(Dive)를 설계하고 만드는 스킬입니다. 실제 스키마와 지표를 먼저 확인한 뒤, 섹션별로 검증된 SQL을 나누어 작성하고 그 결과를 화면 구성에 연결합니다. 필요하면 저장과 업데이트까지 안내하며, 저장 전에는 사용자의 확인을 받도록 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "대시보드 설계",
-            "KPI 시각화",
-            "MotherDuck Dive 구성"
+            "분석 차트 구성",
+            "MotherDuck Dive 작성",
+            "섹션별 SQL 검증"
           ]
         },
-        "use_when": "여러 테이블의 매출 데이터를 경영진이 한눈에 보는 KPI와 추이 차트가 있는 대시보드로 만들어야 할 때"
+        "use_when": "MotherDuck 테이블의 매출이나 사용자 지표를 경영진이 한눈에 볼 수 있는 대시보드로 만들어야 할 때"
       }
     },
     "motiful/product-shots:skills/product-shots-detail-page/SKILL.md": {
@@ -29534,30 +29509,32 @@
     "parthjadhav/app-store-screenshots:skills/app-store-screenshots/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7ee22a4a19bc9b0778533d0ce349f5f581d1e80d",
+      "skill_md_hash": "44270caf1e101137a2be692705dd4d066a562291",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "marketing",
-        "code_evidence": "bun install      # or pnpm install / yarn / npm install",
+        "category": "design",
+        "code_evidence": "npx skills add ParthJadhav/ios-marketing-capture",
         "network_evidence": "npx skills add ParthJadhav/ios-marketing-capture",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "advertising",
-        "summary_ko": "앱스토어와 구글 플레이에 올릴 스크린샷 광고 이미지를 만드는 편집기를 갖춘 프로젝트를 만들어 줍니다. 화면마다 헤드라인과 배경, 기기 프레임을 바꾸며 문구를 다듬고, 언어와 기기별로 필요한 해상도의 PNG를 한 번에 내려받을 수 있습니다. 앱 캡처를 넣으면 화면 여러 장이 하나의 메시지를 이어 전하는 구성도 만들 수 있습니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "앱스토어와 구글 플레이에 올릴 스크린샷을 광고처럼 보이도록 만드는 편집기를 Next.js 템플릿으로 세팅해 줍니다. 아이폰, 아이패드, 맥, 안드로이드 등 기기별 화면을 배치하고 헤드라인과 레이아웃을 편집한 뒤, 기기와 언어별 크기에 맞춰 PNG 묶음으로 내보낼 수 있습니다. 여러 화면에 걸친 기기 배치와 언어별 문구도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "designer",
             "marketer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
-            "앱스토어 스크린샷",
+            "앱스토어 스크린샷 제작",
             "구글 플레이 스크린샷",
-            "마케팅 이미지 제작"
+            "마케팅 이미지 내보내기",
+            "앱 마케팅 자산 제작"
           ]
         },
-        "use_when": "앱스토어와 구글 플레이에 올릴 앱 스크린샷 광고 이미지를 기기와 언어별 규격에 맞춰 만들어야 할 때"
+        "use_when": "앱 출시용 스크린샷을 기기별 크기와 여러 언어로 한꺼번에 만들어야 할 때"
       }
     },
     "parthjadhav/ios-marketing-capture:SKILL.md": {
@@ -37335,6 +37312,35 @@
         "use_when": "CloudBase 저장소에서 변경 사항을 설명 문서로 정리하거나 이슈 초안을 써야 할 때"
       }
     },
+    "tencentcloudbase/skills:skills/auth-nodejs-cloudbase/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6748ee6d924cd9952e1a825a5c8d7865f55a1996",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Ask for:\n     - `env` – CloudBase environment ID",
+        "category": "development",
+        "code_evidence": "npm install 명령이 없고 SKILL.md에서 'Install the latest `@cloudbase/node-sdk` from npm if it is not already available.'라고 안내하지만 에이전트가 셸 명령을 실행하라는 지시는 찾지 못했습니다. 코드 예시는 결과물에 들어가는 코드입니다.",
+        "network_evidence": "Install the latest `@cloudbase/node-sdk` from npm if it is not already available.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "CloudBase 클라우드 함수나 Node 백엔드에서 호출한 사용자의 신원을 확인하고, uid나 휴대폰·이메일 같은 로그인 식별자로 사용자 정보를 조회하는 방법을 안내합니다. 기존 사용자 시스템의 사용자를 커스텀 로그인 티켓으로 CloudBase에 연결하는 서버 쪽 코드도 다룹니다. 로그인 화면이나 로그인 제공자 설정은 이 스킬의 범위가 아닙니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CloudBase 인증",
+            "사용자 정보 조회",
+            "커스텀 로그인 티켓 발급",
+            "호출자 식별"
+          ]
+        },
+        "use_when": "기존 회원 시스템의 사용자를 CloudBase 로그인에 연결하려고 Node 백엔드에서 커스텀 로그인 티켓을 발급해야 할 때"
+      }
+    },
     "terryfyl/claude-statistical-analysis-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -38686,17 +38692,17 @@
     "tubeagentkit/youtube-transcript-skills:skills/youtube-transcript/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "971ef18794c99c5a296843543f417f1f004c34b9",
+      "skill_md_hash": "c783a13aa25ae3764e9d1e8465747d9d5d892e9e",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Needs an API key; the skill can create the account in the conversation from the user's email and a 6-digit code.",
         "category": "research",
         "code_evidence": "scripts/fetch_transcript.sh <video> [language] [timestamps|plain] [translate] [mode]",
-        "network_evidence": "curl -s \"https://getyoutubetranscript.com/api/v1/transcript?v=<VIDEO_ID_OR_URL>&language=en\" \\",
+        "network_evidence": "Calls the getyoutubetranscript.com API, which is metered - 1 credit per successful request;",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "YouTube 영상의 자막을 가져와 내용을 요약하거나 인용하고 분석할 수 있게 해 줍니다. 영상 자막이 없으면 음성 인식으로 만든 AI 자막도 받을 수 있으며 이때는 영상 길이 기준으로 크레딧이 더 듭니다. 채널, 재생목록, 검색 결과, 댓글, 영상 정보 등 YouTube 데이터도 함께 조회할 수 있습니다. API 키가 필요하며 요청마다 크레딧이 차감됩니다.",
+        "summary_ko": "YouTube 영상의 자막을 가져와 내용을 요약하거나 인용·분석할 수 있게 해 줍니다. 자막이 없는 영상은 음성 인식으로 만든 AI 자막을 쓸 수 있으며 영상 길이에 따라 크레딧이 더 듭니다. 채널·재생목록·검색 결과, 영상 상세와 댓글도 함께 조회할 수 있습니다. 처음 쓸 때는 이메일 인증 코드로 API 키를 만드는 절차가 대화 안에서 진행되며, 요청마다 크레딧이 차감됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38711,7 +38717,7 @@
             "댓글 수집"
           ]
         },
-        "use_when": "유튜브 강의 영상의 자막을 받아 핵심 내용을 정리하고 싶을 때"
+        "use_when": "유튜브 강의 영상의 발언 내용을 요약하거나 특정 구절을 인용해야 할 때"
       }
     },
     "tubelabhq/youtube-research-skills:skills/niche-watchlist/SKILL.md": {
@@ -41813,6 +41819,36 @@
           ]
         },
         "use_when": "블렌더에서 게임용 캐릭터의 관절 변형이나 표정 리깅을 만들고 내보내기 전에 검증해야 할 때"
+      }
+    },
+    "youngjunning/joystack:skills/engineering/joy-arch/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6908f00396a9a3870cc99b3bc7d7065834c0af43",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "business-ops",
+        "summary_ko": "업무 흐름과 제품 목표를 먼저 정리한 뒤, 사업·제품·기술 아키텍처 중 무엇을 결정해야 하는지 판단하도록 돕습니다. 대안을 같은 성과 기준으로 비교하고, 가장 불확실한 가정을 확인할 가장 저렴한 점검 방법을 제시합니다. 결과로는 권고안과 기각한 대안의 이유, 배포와 운영 책임, 검증 근거가 정리됩니다. 단순 구현이나 일반 커리어 조언에는 쓰지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "아키텍처 의사결정",
+            "제품 범위 설정",
+            "AI 시스템 설계",
+            "시스템 진화 계획"
+          ]
+        },
+        "use_when": "신규 제품이나 시스템의 구축·구매 방식을 정해야 하는데 근거와 비용을 함께 따져야 할 때"
       }
     },
     "yrui-cmd/cell:plugins/cell-ppt-edited/skills/cell-ppt-edited/SKILL.md": {

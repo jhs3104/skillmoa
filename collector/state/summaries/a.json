@@ -3,17 +3,17 @@
     "0x0funky/agent-sprite-forge:skills/generate2dmap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "511aeea6a0c5802ea69c9e04effe6c24063d6007",
+      "skill_md_hash": "f805b36240e6fb94daa628978c0709a24e283fb8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "API, when a key is configured: OpenAI (`OPENAI_API_KEY`), Google Gemini (`GEMINI_API_KEY`), xAI (`XAI_API_KEY`), BytePlus Seedream (`ARK_API_KEY`) or fal.ai (`FAL_KEY`)",
+        "account_evidence": "API (when a key is configured): OpenAI (`OPENAI_API_KEY`), Google Gemini (`GEMINI_API_KEY`), xAI (`XAI_API_KEY`), BytePlus Seedream (`ARK_API_KEY`) or fal.ai (`FAL_KEY`)",
         "category": "development",
         "code_evidence": "python \"<skill-dir>/scripts/<tool>.py\" ...",
-        "network_evidence": "Map art (terrain, tiles, props, plates, parallax layers) is image generation by default, through generate2dmedia route_media.py (the API when a key is configured",
+        "network_evidence": "Map art (terrain, tiles, props, plates, parallax layers) is image generation by default, through generate2dmedia route_media.py",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "2D 게임의 맵과 씬을 기획하고 제작하는 스킬입니다. 탑다운과 사이드스크롤 맵, 타일맵, 소품 세트, 패럴랙스 배경, HD-2D 전투·스토리 배경을 만들고, 충돌과 이동 경로를 검사한 뒤 브라우저에서 바로 확인할 수 있는 미리보기를 제공합니다. 완성한 맵은 Tiled, Godot 4, LDtk 형식으로 내보낼 수 있습니다. 맵 그림은 이미지 생성으로 만들고, 레이아웃과 충돌, 출입구, 시작 위치는 데이터로 작성해 검증합니다.",
+        "subcategory": "frontend",
+        "summary_ko": "2D 게임의 맵과 장면을 계획하고 만듭니다. 탑다운과 횡스크롤 레벨, 타일맵, 소품 세트, 패럴랙스 배경, HD-2D 장면을 다루며, 충돌과 도달 가능성을 검사하고 브라우저에서 바로 걸어 볼 수 있는 미리보기를 만듭니다. 결과물은 Tiled, Godot 4, LDtk로 내보낼 수 있습니다. 맵 그림은 이미지 생성으로 만들고 레이아웃, 충돌, 출입구, 시작 위치는 데이터로 기록합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -22,12 +22,13 @@
           ],
           "use_cases": [
             "2D 맵 제작",
-            "타일맵 데이터 작성",
-            "패럴랙스 배경",
-            "게임 씬 내보내기"
+            "타일맵 구성",
+            "게임 레벨 미리보기",
+            "Tiled 내보내기",
+            "HD-2D 장면 제작"
           ]
         },
-        "use_when": "플레이어가 이동할 방 두 개를 충돌과 출입구가 있는 타일맵으로 만들고, Tiled에서 열 수 있게 내보내야 할 때"
+        "use_when": "충돌과 출입구가 있는 탑다운 맵을 만들어 브라우저에서 걸어 보고 Tiled로 옮겨야 할 때"
       }
     },
     "0xhughs/director-skills:SKILL.md": {
@@ -1143,33 +1144,31 @@
     "agents365-ai/drawio-skill:skills/drawio-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f98b8b79c8804f6ad5956a2c8ecf461c4e0e742e",
+      "skill_md_hash": "1b86a300e446a8fd859596af5ef36493c8cdf61b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "python3 scripts/diagramctl.py build model.json --from ir -o architecture.drawio",
-        "network_evidence": "WebFetch",
+        "code_evidence": "python3 scripts/diagramctl.py doctor",
+        "network_evidence": "| MCP host (Claude Desktop, Cursor, VS Code, Codex) should call these workflows | Register `scripts/diagramctl_mcp.py`; read `references/mcp.md` |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "draw.io에서 열어 계속 편집할 수 있는 .drawio 파일로 아키텍처, UML, ERD, 시퀀스, BPMN, 네트워크, 스윔레인 다이어그램을 만들어 줍니다. 설명이나 코드, 인프라 정의, SQL, API 스키마에서 다이어그램을 생성하고, 기존 다이어그램은 동기화, 검색, 검토, 내보내기로 다룹니다. 생성 후 구조 검증과 시각 확인을 거쳐 최종 파일을 전달합니다.",
+        "summary_ko": "코드나 설명으로부터 아키텍처, UML, ERD, 시퀀스, BPMN, 네트워크, 스윔레인 다이어그램을 수정 가능한 .drawio 파일로 만들어 줍니다. 기존 다이어그램의 동기화, 질의, 검토, 내보내기도 지원하며, 편집 가능한 원본과 PNG·SVG·PDF 같은 결과물을 함께 만듭니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer",
-            "product"
+            "designer"
           ],
           "use_cases": [
             "아키텍처 다이어그램",
-            "draw.io 편집",
-            "코드 기반 다이어그램 생성",
-            "ERD 작성",
-            "다이어그램 동기화"
+            "draw.io 다이어그램 작성",
+            "다이어그램 동기화",
+            "다이어그램 검토"
           ]
         },
-        "use_when": "코드나 인프라 정의에서 만든 아키텍처 구조도를 draw.io에서 직접 수정할 수 있는 파일로 받아야 할 때"
+        "use_when": "배포 구성이나 서비스 구조를 draw.io에서 바로 고칠 수 있는 다이어그램으로 정리해야 할 때"
       }
     },
     "agentscope-ai/skills:skills/QA_source_index-en/SKILL.md": {
@@ -2700,33 +2699,33 @@
     "alva-ai/skills:skills/alva/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "38e03c806a71a020a95ca3db7f33e72e745e205a",
+      "skill_md_hash": "1ea95e361bb49c758dd5083809d50e690e90b434",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The `alva` CLI and authentication are already configured.",
         "category": "research",
-        "code_evidence": "Run cloud JavaScript with `alva run --local-file <path>` or `--code`, following",
-        "network_evidence": "Alva is a personal investment Agent with 250+ financial data sources,",
+        "code_evidence": "Run cloud JavaScript with `alva run --local-file <path>` or `--code`",
+        "network_evidence": "Run cloud JavaScript with `alva run --local-file <path>` or `--code`",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "market-research",
-        "summary_ko": "Alva 플랫폼을 통해 기업과 암호화폐를 조사하고, 투자 가설(Thesis)을 정리해 근거와 함께 검토하도록 돕습니다. 재무 데이터와 시장 분석을 바탕으로 질문에 답하고, 필요하면 모니터링 알림, Playbook 대시보드, 백테스트, 포트폴리오 시뮬레이션까지 이어서 진행합니다. 답변에는 출처와 시점을 함께 표시하며, 사용자의 요청 범위 안에서 결과를 확인해 전달합니다.",
+        "summary_ko": "Alva 플랫폼을 통해 기업과 암호화폐 리서치, 재무 데이터 조회, 시장 분석을 진행하고 투자 가설(Thesis)을 함께 검토합니다. 필요하면 모니터링 알림, 백테스트, 포트폴리오 시뮬레이션, 호스팅 대시보드(Playbook)까지 이어서 만들 수 있습니다. 질문의 성격에 맞춰 답변, 차트, 자동화 중 필요한 결과물을 고르고 근거와 확인 시점을 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
             "data",
-            "product"
+            "general"
           ],
           "use_cases": [
             "투자 리서치",
+            "시장 분석",
             "재무 데이터 조회",
-            "투자 가설 검토",
-            "시장 모니터링",
-            "백테스트"
+            "백테스트",
+            "알림 설정"
           ]
         },
-        "use_when": "특정 기업의 최근 실적이 내 투자 가설을 뒷받침하는지 근거를 찾아 확인하고 싶을 때"
+        "use_when": "특정 종목의 실적과 최근 주가 변동 원인을 출처와 함께 정리하고 내 투자 가설을 검증해야 할 때"
       }
     },
     "am-will/codex-skills:skills/gpt-5-6-prompt-builder/SKILL.md": {
@@ -5442,47 +5441,46 @@
     "bklit/bklit-ui:skills/bklit-ui-migrate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "34f092b366f504bc579468c885e681aab95b38b4",
+      "skill_md_hash": "c572b700e8081be91f76b30977359c12fb3481a1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Run the detector from the project root (Node ≥ 18, no install):",
+        "category": "data",
+        "code_evidence": "node <skill-dir>/scripts/detect-recharts.mjs . --format=table",
         "network_evidence": "npx shadcn@latest add @bklit/line-chart @bklit/bar-chart @bklit/y-axis @bklit/legend",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "bklit-ui-migrate는 Recharts, shadcn 차트 래퍼, TanStack Charts로 만든 차트를 bklit UI 차트로 옮기는 과정을 안내합니다. 프로젝트의 차트를 먼저 목록으로 정리하고, 그대로 옮길 수 있는지 조건이 필요한지 나눈 뒤, 확인을 받은 차트부터 데이터와 색상, 라벨을 보존하며 하나씩 바꿉니다. 옮기지 않은 차트와 그 이유도 함께 정리해 줍니다.",
+        "subcategory": "visualization",
+        "summary_ko": "bklit-ui 저장소의 차트 마이그레이션 스킬로, Recharts나 shadcn 차트, TanStack Charts로 만든 차트를 bklit 차트 컴포넌트로 옮기는 작업을 돕습니다. 프로젝트의 차트를 찾아 목록화하고 바꾸기 쉬운 것과 우회가 필요한 것, 그대로 둘 것으로 분류한 뒤 필요한 bklit 항목을 설치하고 데이터, 색상, 레이블을 유지한 채 파일 단위로 코드를 다시 씁니다. 마지막으로 남은 Recharts 사용처와 그 이유를 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer"
+            "data"
           ],
           "use_cases": [
             "차트 라이브러리 마이그레이션",
-            "Recharts 교체",
-            "shadcn 차트 변환",
+            "Recharts를 bklit으로 변환",
             "스파크라인 교체"
           ]
         },
-        "use_when": "기존 Recharts나 shadcn 차트를 bklit UI 차트로 바꾸거나 스파크라인 의존성을 정리해야 할 때"
+        "use_when": "기존 Recharts나 shadcn 차트를 bklit 차트로 바꾸거나 작은 스파크라인 차트만 옮기고 싶을 때"
       }
     },
     "bklit/bklit-ui:skills/bklit-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "03fd26f7479392a3c14a2a7e20349d2b4bee896d",
+      "skill_md_hash": "52a1f86e55eee7ff12e9d8ee6bdaefac3d469cc4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "!`npx shadcn@latest info --json`",
-        "network_evidence": "npx shadcn@latest add @bklit/<item>",
+        "network_evidence": "npx shadcn@latest add https://bklit.com/r/line-chart.json",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "React와 Next.js 앱에 Bklit UI 차트를 설치하고 조합하는 방법을 안내합니다. 선 그래프, 막대, 파이, 히트맵, 지구본 등 여러 차트를 shadcn 레지스트리로 프로젝트에 복사해 넣고, 설치된 소스를 읽어 속성 이름과 기본값을 확인한 뒤 툴팁과 테마 토큰까지 맞춰 줍니다. React Native와 Expo 앱용 베타 차트도 다룹니다.",
+        "summary_ko": "React나 Next.js 앱에 차트를 추가할 때 쓰는 shadcn 레지스트리 스킬입니다. 선, 영역, 막대부터 캔들스틱, 원형, 히트맵, 지구본 지도까지 골라 설치하면 소스 파일이 components/charts 아래에 복사되어 직접 수정할 수 있습니다. 툴팁, 축, 범례, 테마 토큰 설정과 애니메이션 조정 방법도 함께 안내합니다. React Native와 Expo에서는 베타 차트를 설치하는 방법을 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5490,13 +5488,12 @@
             "designer"
           ],
           "use_cases": [
-            "차트 설치",
-            "데이터 시각화",
-            "대시보드 구성",
-            "툴팁 설정"
+            "차트 구현",
+            "대시보드 시각화",
+            "데이터 시각화 컴포넌트"
           ]
         },
-        "use_when": "데이터를 React 앱의 선 그래프, 막대 차트, 대시보드 KPI 카드로 시각화해야 할 때"
+        "use_when": "React 앱 대시보드에 월별 매출 추이 차트를 넣고 툴팁과 축을 맞춰야 할 때"
       }
     },
     "blacktwist/social-media-skills:skills/caption-writer-sms/SKILL.md": {
@@ -7083,29 +7080,30 @@
     "cdmx-in/security-review:plugin/security-audit-dast/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d7442807eb2e7dd4d2d019fb614ad9584a07204e",
+      "skill_md_hash": "1fb3f6869f44e830e677d4bec5d0269efec4284c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Run an authorized dynamic scan (ZAP, nuclei) or authorization probe against a running app.",
-        "network_evidence": "Only runs when the user types /security-audit-dast <url>.",
+        "code_evidence": "Only runs when the user types /security-audit-dast <url>.",
+        "network_evidence": "Run an authorized dynamic scan (ZAP, nuclei) or authorization probe against a running app.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "실행 중인 웹 애플리케이션을 ZAP과 nuclei 같은 도구로 동적 점검하고, 앞선 보안 감사에서 얻은 라우트 목록을 바탕으로 접근 권한 문제가 실제로 있는지 확인합니다. 기존 보안 감사 보고서가 있으면 '동적 발견' 섹션을 덧붙여 정적 점검 결과와 함께 볼 수 있습니다. 응답에 포함된 비밀값은 출력하거나 저장하지 않습니다.",
+        "summary_ko": "실행 중인 웹 앱에 대해 동적 보안 점검을 수행합니다. 대상 주소를 받은 뒤 소유 또는 허가 여부를 먼저 확인하고, 허가된 범위 안에서 ZAP 기준선 점검과 nuclei 탐지 템플릿으로 취약점을 찾습니다. 앞선 정적 점검에서 얻은 경로 목록으로 권한 문제를 확인하고, 결과를 기존 보안 감사 보고서에 동적 점검 항목으로 덧붙입니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "동적 취약점 점검",
-            "접근 권한 검증",
-            "보안 감사 보고"
+            "동적 보안 점검",
+            "취약점 스캔",
+            "권한 검증",
+            "보안 감사 보고서"
           ]
         },
-        "use_when": "배포 전 실행 중인 웹 앱에 대해 동적 취약점 점검과 접근 권한 검증이 필요할 때"
+        "use_when": "실행 중인 스테이징 서버의 웹 취약점을 허가받은 범위에서 점검하고 보고서에 결과를 추가해야 할 때"
       }
     },
     "cdppcorp/kese-kit:skills-ko/kesekit-fix-ko/SKILL.md": {
@@ -7459,6 +7457,35 @@
           ]
         },
         "use_when": "랜딩 페이지에 데모 영상으로 바뀌는 버튼이나 차트 변화 애니메이션을 넣고 싶을 때"
+      }
+    },
+    "charliecl-lau/hireready:skills/benchmark-resume/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "47a74889d7c08bf38f623343fec4f808c0191792",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "[the checker](scripts/check_resume.py) must print `RESULT: PASS` for that file.",
+        "network_evidence": "Follow [For agents](https://github.com/Charliecl-Lau/HireReady#for-agents) in the README.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "business-ops",
+        "summary_ko": "HireReady는 이력서를 정리된 비교 기준과 견주어 시장에서 어떤 위치인지 보고서로 보여 주고, 짧은 근거 질문을 거쳐 이력서 전체나 한 항목을 고쳐 쓰거나 특정 공고에 맞게 조정하도록 돕습니다. 사용자가 직접 제출하는 지원서를 준비하고 자동으로 채우는 기능도 있습니다. 세 기능은 각각 따로 쓸 수 있으며 영어와 중국어 번체·간체를 지원합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "이력서 벤치마크",
+            "이력서 개선",
+            "맞춤형 이력서",
+            "지원서 작성"
+          ]
+        },
+        "use_when": "같은 직무 지원자들과 비교해 내 이력서의 경쟁력을 알고 싶거나, 채용 공고에 맞춰 이력서 항목을 고쳐야 할 때"
       }
     },
     "chatboxai/chatbox:.claude/skills/cherry-pick-pro/SKILL.md": {
@@ -14940,17 +14967,17 @@
     "gokalpgecekusu/artcraft-skills:anicraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca36f1f6688f4869e3ab2dbfea0b66a69b22e64f",
+      "skill_md_hash": "07daeec677e49fbfebc6d97e2c86d5d8c5c1a1ac",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "\"/Applications/AniCraft.app/Contents/MacOS/anicraft-cli\" --version",
+        "code_evidence": "anicraft-cli exec test.anicraft draw.rect '{\"x\":10,\"y\":10,\"w\":50,\"h\":50}' --save test.anicraft --in-place",
         "network_evidence": "curl -fLO \"$REL/$ASSET\" && curl -fLO \"$REL/SHA256SUMS.txt\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "AniCraft는 2D 벡터 애니메이션을 만드는 오픈소스 스튜디오(얼리 알파)로, 무대, 타임라인, 키프레임, 트윈, 심볼 등으로 애니메이션을 구성하고 GIF, APNG, WebP, PNG, SVG, Lottie, HTML 등으로 내보낼 수 있습니다. 명령줄 도구 anicraft-cli로 같은 작업을 자동화할 수 있으며, 스킬은 설치 버전을 확인하고 샘플 문서로 시험 실행한 뒤 프레임을 렌더링해 결과를 검증하는 순서로 진행합니다.",
+        "subcategory": "image",
+        "summary_ko": "AniCraft는 프레임별 애니메이션과 트위닝을 다루는 2D 벡터 애니메이션 도구입니다. 스테이지, 타임라인, 키프레임, 심볼, 본 등으로 장면을 만들고 PNG, GIF, APNG, WebP, Lottie, HTML 캔버스 등으로 내보낼 수 있습니다. 명령줄 도구 anicraft-cli로 같은 편집 명령을 스크립트나 MCP 클라이언트에서 실행할 수도 있으며, 현재는 얼리 알파 단계입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14958,13 +14985,13 @@
             "developer"
           ],
           "use_cases": [
-            "2D 애니메이션 제작",
-            "GIF 내보내기",
+            "2D 벡터 애니메이션",
+            "스프라이트 시트 내보내기",
             "Lottie 내보내기",
-            "스프라이트 시트 생성"
+            "애니메이션 자동화"
           ]
         },
-        "use_when": "2D 캐릭터나 도형 애니메이션을 만들어 GIF나 Lottie 파일로 내보내야 할 때"
+        "use_when": "직접 그린 캐릭터나 도형을 움직이는 2D 애니메이션을 만들고 GIF나 Lottie로 내보내야 할 때"
       }
     },
     "golbin/agent-skills:skills/prd/SKILL.md": {
@@ -22160,30 +22187,30 @@
     "luongnv89/skills:skills/agent-text-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e57cded7c9fb88bdc64ddecce1c773917634e6a1",
+      "skill_md_hash": "fd8722a4d19279297256e2fd52ead09e86a555f4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 <skill dir>/scripts/agent_text_audit.py",
-        "network_evidence": "git fetch origin && git pull --rebase origin \"$branch\"",
+        "network_evidence": "Through prune and full audit then run `git switch -c chore/agent-text-audit-<YYYYMMDD>` after",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "에이전트가 읽는 AGENTS.md, CLAUDE.md, 규칙 파일, 스킬, 설계 문서를 점검해, 코드나 검사 도구로 옮길 수 있는 규칙은 린터와 테스트로 바꾸고 이미 코드에 적힌 내용을 되풀이하는 문장은 삭제 후보로 정리합니다. 남은 문장은 에이전트가 실제로 결과를 바꾸는지 맹검 비교 실험으로 측정하며, 삭제는 사용자 확인 뒤에만 진행합니다. 작업은 별도 브랜치에서 진행되고 저장소 파일은 사용자 승인 없이 바뀌지 않습니다.",
+        "summary_ko": "AGENTS.md, CLAUDE.md, 규칙 파일, 스킬, 문서 같은 에이전트용 텍스트를 점검합니다. 규칙을 린터나 테스트로 옮겨 기계가 확인하게 하고, 다른 문서와 중복된 문장은 삭제 후보로 표시합니다. 블라인드 비교 실험으로 어떤 문서가 에이전트 결과를 실제로 바꾸는지 측정하며, 삭제는 사용자 확인을 거친 뒤에만 진행합니다. 점검 범위와 단계는 요청에 따라 목록 작성만 하거나 측정까지 할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "에이전트 지침 점검",
-            "AGENTS.md 정리",
-            "규칙을 린터로 전환",
-            "에이전트 문서 효과 측정"
+            "에이전트 지침 문서 정리",
+            "규칙을 린터와 테스트로 전환",
+            "에이전트 텍스트 효과 측정"
           ]
         },
-        "use_when": "에이전트 지침 문서가 길어져 어떤 문장이 실제로 도움이 되는지 확인하고 쓸모없는 문장을 정리해야 할 때"
+        "use_when": "에이전트 지침 문서가 길어져 어떤 내용을 남기고 어떤 내용을 지울지 근거를 갖춰 정리해야 할 때"
       }
     },
     "lusor-ai/skills:skills/apps/amazon-shopping/SKILL.md": {
@@ -24193,6 +24220,36 @@
         "use_when": "Flutter 앱의 상태 관리와 화면 이동 구조를 정하고 성능과 테스트까지 점검해야 할 때"
       }
     },
+    "mintdotgg/mint-threejs-skills:plugins/mint-threejs/skills/threejs-game/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "36485bb353da49393cef1f9bd16e169f1f078ad5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Start from this kit, even when the game looks quite different",
+        "network_evidence": "Use the `mint-free-models` connector (`search_free_3d_models`) to search over 700 human-made and museum-scanned CC0 models",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "game-dev",
+        "summary_ko": "브라우저에서 바로 실행되는 3D 게임을 만들거나 고치는 스킬입니다. 무료 CC0 3D 모델로 장면을 채우고, 걷기·운전·카메라·터치 입력·효과음을 갖춘 시작 화면과 일시정지, 승패 화면이 있는 작은 게임을 단계별로 구성합니다. 모델이 검게 보이거나 크기가 어긋나거나 바닥을 뚫는 문제도 함께 점검합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "3D 브라우저 게임 제작",
+            "three.js 게임 수정",
+            "게임 모델 배치",
+            "모바일 터치 조작"
+          ]
+        },
+        "use_when": "브라우저에서 돌아가는 3D 달리기나 수집 게임을 만들고, 휴대폰 터치로도 조작되게 하고 싶을 때"
+      }
+    },
     "mirage-hq/tesseract:skills/tesseract-motion/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24988,30 +25045,31 @@
     "muratcankoylan/agent-skills-for-context-engineering:skills/context-compression/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a32dfc4576d43b58976c478c47c7dbd4ea401317",
+      "skill_md_hash": "fa3f186da6f1429ab18a27e8fd9e56f7a6de39da",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run full test suite",
-        "network_evidence": "When provided with a manual migration example or reference PR, use it as a template to understand the target pattern rather than exploring the codebase from scratch. The example reveals constraints st",
+        "code_evidence": "python scripts/compression_evaluator.py",
+        "network_evidence": "[CompAct-Bench](https://arxiv.org/abs/2611.25673) varies the cut on successful trajectories while controlling the retention ratio.",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "긴 에이전트 대화에서 작업 의도, 수정한 파일, 결정 사항, 위험, 다음 단계를 구조화된 요약으로 압축해 작업을 이어 가도록 돕는 방법을 정리한 스킬입니다. 파일 경로와 함수 이름처럼 빠지면 다시 탐색해야 하는 정보를 별도 섹션에 보존하는 방식을 설명하며, 요약 품질은 질문을 던져 확인하는 프로브 평가로 점검하는 절차를 함께 다룹니다. 에이전트 세션의 컨텍스트 압축 기준과 요약 템플릿을 제공합니다.",
+        "summary_ko": "긴 대화를 다음 작업자가 바로 이어받을 수 있는 체크포인트로 줄여 줍니다. 현재 목표와 범위, 사용자의 정정, 결정 사항, 파일 변경과 열린 위험을 남기고, 도구 호출과 결과의 짝을 끊지 않는 자리에서 자릅니다. 여러 번 요약을 거듭해도 이전 결정이 흐려지지 않도록 기록을 대조해 갱신하는 방법을 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
+            "대화 요약",
             "컨텍스트 압축",
-            "세션 요약",
-            "핸드오프 문서 작성",
-            "압축 품질 평가"
+            "작업 인계",
+            "체크포인트 작성"
           ]
         },
-        "use_when": "긴 코딩 세션이 컨텍스트 한도에 가까워져 수정 파일과 결정 사항을 잃지 않으면서 대화를 요약해야 할 때"
+        "use_when": "긴 대화가 컨텍스트 한계에 가까워져 중간 요약을 만들고 같은 작업을 이어가야 할 때"
       }
     },
     "mxyhi/ok-skills:kimi-webbridge/SKILL.md": {

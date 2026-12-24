@@ -3666,30 +3666,30 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ce6c0dcedc44fee958c30ff2772d6fd795106e6e",
+      "skill_md_hash": "1f109bf946991e63c64065173a37c9e4dc37aa27",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "It notarizes the app and the DMG with the `ardia` notarytool profile (an App Store Connect API key in the login keychain, set up 2026-09-26) and",
-        "category": "ai-agents",
-        "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
-        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
+        "account_evidence": "`RELEASE_PROVISIONING_PROFILE=<Developer ID profile> scripts/release.sh <version>`, then `gpui-smoke.sh dist/<version>",
+        "category": "devops",
+        "code_evidence": "`RELEASE_PROVISIONING_PROFILE=<Developer ID profile> scripts/release.sh <version>`, then `gpui-smoke.sh dist/<version>",
+        "network_evidence": "gh release view v<version> -R ardia-browser/ardia --json body -q .body > /tmp/body.md",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Ardia 브라우저의 새 버전을 안정판이나 나이틀리로 배포하는 절차를 안내합니다. git 로그를 바탕으로 릴리스 노트를 쓰고, 버전을 올린 뒤 빌드와 서명, 패키징을 거쳐, 숨겨진 인스턴스에서 스모크 테스트를 하고, GitHub 릴리스와 Sparkle 피드를 게시합니다. 이어서 ardia.dev의 릴리스 노트, 다운로드 링크, 랜딩 페이지 설명과 스크린샷까지 갱신해 사이트에 반영합니다.",
+        "subcategory": "release",
+        "summary_ko": "Ardia 브라우저의 안정 버전과 나이틀리 빌드를 사용자에게 내보내는 전 과정을 안내합니다. git 기록을 바탕으로 한국어 릴리스 노트를 쓰고, 버전을 올린 뒤 빌드, 서명, 숨김 인스턴스 점검을 거쳐 GitHub 릴리스와 자동 업데이트 피드를 게시합니다. 사이트의 다운로드 링크, 소개 문구, 스크린샷도 새 버전에 맞춰 함께 갱신합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "릴리스 배포",
+            "앱 릴리스",
             "릴리스 노트 작성",
-            "Sparkle 업데이트 피드 게시",
+            "자동 업데이트 배포",
             "사이트 배포"
           ]
         },
-        "use_when": "Ardia에 고친 항목들이 쌓여서 나이틀리나 안정판 새 버전을 사용자에게 내보내야 할 때"
+        "use_when": "수정 사항이 쌓여 Ardia를 나이틀리나 안정 버전으로 배포하고 사이트 릴리스 노트를 갱신해야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -6796,17 +6796,17 @@
     "bytebase/dbhub:.claude/skills/testing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0aa3d4420b3518e9f524b5f5b3c97967eaa32dd7",
+      "skill_md_hash": "14cc685c429942199c516b99612562b1f7b4fbb5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "testing",
         "code_evidence": "pnpm test              # Run all tests (unit + integration)",
         "network_evidence": "Network access to pull Docker images",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "DBHub 프로젝트의 단위 테스트와 Testcontainers 기반 통합 테스트를 실행하고, 실패한 테스트나 Docker 컨테이너 문제를 진단하는 방법을 안내합니다. 테스트 명령 선택, 통합 테스트 작성 규칙, CI 실패 점검 절차를 함께 다룹니다. 개발자가 DBHub 코드를 수정한 뒤 테스트가 통과하는지 확인하고, 새 테스트를 추가할 때 참고할 수 있습니다.",
+        "subcategory": "test-writing",
+        "summary_ko": "DBHub 프로젝트의 단위 테스트, Testcontainers 기반 데이터베이스 통합 테스트를 실행하고 실패 원인을 찾는 절차를 안내합니다. Docker 컨테이너 문제, CI 테스트 실패 조사, 새 테스트 추가 방법도 함께 다룹니다. 테스트 명령어와 파일 위치, 데이터베이스별 이미지와 실행 조건을 정리해 어떤 테스트를 어떻게 돌릴지 판단하는 데 도움을 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6816,10 +6816,10 @@
             "테스트 실행",
             "통합 테스트 디버깅",
             "Docker 컨테이너 문제 해결",
-            "CI 테스트 실패 분석"
+            "CI 테스트 실패 조사"
           ]
         },
-        "use_when": "DBHub에서 코드를 고친 뒤 테스트 실패 원인을 찾거나 Docker 기반 통합 테스트를 돌려야 할 때"
+        "use_when": "DBHub에서 테스트가 실패해 원인을 찾거나 Docker 기반 통합 테스트를 새로 돌려야 할 때"
       }
     },
     "bytefer/geo-seo-codex:skills/geo-crawlers/SKILL.md": {
@@ -12940,6 +12940,35 @@
         "use_when": "FSB 확장 프로그램이나 소개 사이트의 화면을 수정하거나, 목업과 프로토타입을 새로 만들어야 할 때"
       }
     },
+    "futantan/agent-skills.md:skills/find-agent-skills/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fa3195d2d2979db0f7d0d7ef9e1d3370662ecd53",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "curl -s \"https://agent-skills.md/api/v1/skills?q=release+notes&limit=20\"",
+        "network_evidence": "curl -s \"https://agent-skills.md/api/v1/skills?q=release+notes&limit=20\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "agent-skills.md 디렉터리에서 원하는 작업에 맞는 에이전트 스킬을 검색하고, 후보마다 SKILL.md 본문과 스크립트를 읽어 적합성과 위험 요소를 점검한 뒤 가장 맞는 스킬과 설치 명령을 골라 줍니다. 설치는 사용자가 동의한 뒤에만 진행합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "스킬 검색",
+            "스킬 추천",
+            "스킬 설치 안내"
+          ]
+        },
+        "use_when": "원하는 작업에 쓸 Claude Code나 Codex용 스킬이 있는지 찾고 싶을 때"
+      }
+    },
     "futrx-com/futrx-skills:code-refactorer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17540,30 +17569,31 @@
     "itpartypattaya/hermes-dreaming:skills/dreaming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "31cde0c89bb8f58a82fb1510ef97efc82005918d",
+      "skill_md_hash": "2fc30183cd406fdf4e8a4e1c47fdb085a2bd1988",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/dream.py\" --dry-run",
+        "code_evidence": "python3 \"${HERMES_SKILL_DIR}/scripts/install.py\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Hermes 에이전트의 메모리를 밤마다 정리하는 dreaming 스킬입니다. 사람이 실제로 한 말로 후보 사실을 검증해 보존할 만한 것만 추천하고, 오래된 기억이 아직 유효한지 질문하며, 메모리 파일이 가득 차기 전에 경고합니다. 기억 쓰기와 삭제는 에이전트가 직접 결정하며, 사용자의 답변에 따라 기록하거나 거절합니다.",
+        "summary_ko": "Hermes 에이전트의 메모리를 밤마다 정리해 주는 스킬입니다. 사람이 실제로 한 말로 후보 사실을 검증하고, 보존할 만한 것만 메모리에 추가하도록 제안하며, 오래된 항목이 아직 유효한지 질문합니다. 메모리 파일이 가득 차기 전에 경고하고, 사용자의 답변에 따라 메모리와 사실 저장소를 갱신하거나 거부 목록에 기록합니다. 스크립트는 메모리를 직접 쓰지 않습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
-            "에이전트 메모리 정리",
-            "사실 검증과 중복 병합",
-            "메모리 용량 관리"
+            "메모리 정리",
+            "사실 검증",
+            "야간 메모리 통합",
+            "중복 사실 병합"
           ]
         },
-        "use_when": "에이전트 메모리에 쌓인 사실을 매일 밤 정리하고 오래된 정보를 확인하고 싶을 때"
+        "use_when": "에이전트 메모리에 쌓인 오래된 사실이나 중복 항목을 정리하고 싶을 때"
       }
     },
     "itsmostafa/aws-agent-skills:skills/ec2/SKILL.md": {
@@ -23054,58 +23084,60 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "299d7a887b3280b0efc0ec5bcb071eb58b833f0a",
+      "skill_md_hash": "cb45b9264e1baab9a3fb4b7be4d4f623d94086be",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "scripts/signing-preflight.sh --check-range origin/main HEAD",
-        "network_evidence": "./scripts/pr-status.sh [[-R owner/repo | -R host/group/project] PR | owner/repo#N | PR URL | MR URL] [--json] [--watch] [--stuck-after MIN] [--threads]",
+        "code_evidence": "./scripts/pr-status.sh [[-R owner/repo | -R host/group/project] PR | owner/repo#N | PR URL | MR URL] [--json] [--watch] [--stuck-after MIN] [--threads]",
+        "network_evidence": "Outside contributors' open PRs: new, changed since your review, unmarked, unchanged:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "GitHub PR을 만들고 리뷰하고 병합하는 과정을 Conventional Commits, 서명, DCO 규칙에 맞춰 안내합니다. 리뷰 스레드와 CI 상태를 확인해 병합 가능 여부를 판단하고, 병합 충돌, 스택 PR 의존성, 훅 설정 문제도 다룹니다. 병합 게이트가 닫혀 있으면 병합을 거부하는 스크립트를 함께 사용합니다. 릴리스 생성과 BLOCKED PR 진단은 다른 스킬의 몫입니다.",
+        "summary_ko": "Git 브랜치 전략, Conventional Commits 작성, PR 생성과 리뷰, PR 머지 게이트 확인과 머지까지 Git 협업 흐름 전반을 안내합니다. 머지 전 리뷰 스레드, CI, 서명, DCO 서명 오프를 확인하고, 스크립트로 PR 상태 조회와 다수 PR 일괄 머지를 돕습니다. GitHub 중심이며 GitLab MR 상태 조회와 Forgejo/Gitea 로컬 서명 머지도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 생성과 리뷰",
-            "Git 브랜치 관리",
-            "PR 병합",
-            "커밋 규칙 적용"
+            "Git 워크플로",
+            "PR 머지",
+            "커밋 규칙",
+            "충돌 해결"
           ]
         },
-        "use_when": "PR 리뷰 스레드를 정리하고 서명된 커밋을 rebase한 뒤 게이트를 통과시켜 병합해야 할 때"
+        "use_when": "여러 PR을 리뷰 스레드와 서명 조건을 확인한 뒤 안전하게 머지해야 할 때"
       }
     },
     "lum1104/video-to-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "43f142f72192bf41a93950167ec5f1d914f62944",
+      "skill_md_hash": "cf1eebc4e2872613761f19aa42bb11866b2ffaf0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Run ENGINE submit WORKSPACE TASK_ID TASK_PATH/output/result.json yourself.",
-        "network_evidence": "Analyze → Decompose → Author → Review",
+        "category": "ai-agents",
+        "code_evidence": "\"$V2S_ENGINE\" run SOURCES... --workspace WORKSPACE --host codex --output-language LANGUAGE --analysis-depth auto",
+        "network_evidence": "\"$V2S_ENGINE\" import-captions \"QUERY\" --url URL --file FILE",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "learning",
-        "summary_ko": "영상 튜토리얼이나 재생목록, 강의를 분석해 특정 소프트웨어 작업을 단계별로 익힐 수 있는 재사용 가능한 스킬로 만들어 줍니다. 작업 중 막힌 조작은 근거를 모아 바로 적용할 수 있게 정리하고, 전체 강의는 여러 개의 초점이 분명한 스킬로 나눠 설치합니다. 결과는 영상 근거에 맞춰 검증된 뒤 저장됩니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "영상 튜토리얼을 분석해 낯선 소프트웨어 작업 절차를 재사용 가능한 스킬로 정리합니다. 재생목록이나 강의 전체도 근거를 기반으로 학습, 연습, 참조용 스킬 묶음으로 만들고 설치까지 진행합니다. 작업이 막힐 때 해당 조작법을 빠르게 익히는 용도로도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "general"
           ],
           "use_cases": [
-            "영상 강의 학습",
-            "소프트웨어 사용법 익히기",
-            "튜토리얼을 스킬로 변환"
+            "영상 튜토리얼 학습",
+            "스킬 자동 생성",
+            "강의 재생목록 변환",
+            "소프트웨어 조작법 정리"
           ]
         },
-        "use_when": "처음 쓰는 소프트웨어 기능이 막혀 튜토리얼 영상을 보며 익혀야 할 때"
+        "use_when": "처음 쓰는 소프트웨어의 특정 조작법을 영상으로 익혀 반복해서 쓸 스킬로 만들고 싶을 때"
       }
     },
     "lunarxuan/video-prompt-reverse:SKILL.md": {
@@ -30634,31 +30666,31 @@
     "pexoai/pexo-skills:skills/pexo-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b3587248818b09cef9b9562f9f867f604ab2a0ce",
+      "skill_md_hash": "236012228921b76101c90f67253727e9a9b0e422",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires PEXO_API_KEY configured in ~/.pexo/config before use.",
-        "category": "ai-agents",
+        "account_evidence": "Requires PEXO_API_KEY",
+        "category": "design",
         "code_evidence": "bash \"$SKILL_ROOT/scripts/pexo-chat.sh\" \"$pid\" \"Make a video about our coffee subscription.\"",
-        "network_evidence": "Pexo's external API calls via pexo-chat.sh and pexo-upload.sh; upload of user-approved briefs and assets",
+        "network_evidence": "Authenticated requests use https://pexo.ai or the explicitly configured https://test2.pexo.ai.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "사용자가 말한 영상 아이디어를 Pexo에 전달하면, 대본과 장면 구성, 모델 선택, 음악과 자막까지 포함한 완성형 AI 영상을 만들어 줍니다. 사진, 문서, URL, 오디오를 첨부할 수 있고, 진행 상태를 확인해 완성된 영상과 링크를 받을 수 있습니다. 영상 생성 전에는 사용자에게 비용 견적을 보여 주고 승인을 받습니다.",
+        "subcategory": "video",
+        "summary_ko": "Pexo 외부 API를 통해 텍스트, 문서, 이미지, URL, 스크립트, 오디오를 바탕으로 5~120초 길이의 완성형 AI 영상을 만들어 줍니다. 장면별로 적합한 모델을 자동 선택하고, 음악, 자막, 립싱크, 여러 장면의 연결까지 포함한 결과물을 받을 수 있습니다. 진행 중에는 프로젝트 상태를 확인하고 생성 전에 비용 확인을 요청하며, 사용자가 승인한 내용과 파일만 전송합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "marketer",
-            "general"
+            "designer"
           ],
           "use_cases": [
             "AI 영상 제작",
             "제품 광고 영상",
-            "숏폼 영상",
-            "이미지 기반 영상"
+            "SNS 숏폼 영상",
+            "이미지 기반 영상 생성"
           ]
         },
-        "use_when": "제품 사진으로 쇼핑몰용 광고 영상을 만들어야 할 때"
+        "use_when": "제품 사진으로 쇼핑몰이나 SNS에 올릴 짧은 광고 영상을 만들어야 할 때"
       }
     },
     "phantom-con-artist/unparalleled-skillset:.agents/skills/unparalleled/SKILL.md": {
@@ -31133,6 +31165,34 @@
         "use_when": "쇼핑몰 상품 설명을 전환율 높게 고치거나 장바구니 이탈 메일을 만들어야 할 때"
       }
     },
+    "posaune0423/pstack-orca:skills/benchmark-checklist/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d40f91b7c9993b88f01b5d6d69fa0aa7e0f267b1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "Profile in a run you do not report, because profilers and tracers slow the work down.",
+        "network_evidence": "Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a gu",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "성능 측정 결과를 보고하거나 그 결과로 판단하기 전에 측정이 믿을 만한지 점검하는 체크리스트입니다. 병목 지점이 무엇인지, 양쪽이 같은 조건으로 튜닝됐는지, 한계를 넘지 않았는지, 오류와 실제 작업 수행 여부, 반복 재현성, 전체 경로에서 의미가 있는지를 차례로 확인합니다. 결과는 빠름, 느림, 차이 없음, 판단 불가 중 하나의 판정과 단위, 실행 횟수, 범위, 병목을 담은 보고 형식으로 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "성능 벤치마크 검증",
+            "성능 회귀 점검",
+            "PR 성능 보고"
+          ]
+        },
+        "use_when": "벤치마크를 돌린 뒤 속도 향상이나 성능 저하를 PR이나 보고서에 적기 전에 결과를 검증해야 할 때"
+      }
+    },
     "postzen-dev/linkedin-agent-skill:skills/li-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31549,31 +31609,30 @@
     "qingyuna/answer-me-with-html:skills/answer-me-with-html/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ecc9f0bf5fd9cf8a191b138b25d66668dc12f90e",
+      "skill_md_hash": "fd2ef5582feac6299c90320cf1ed9a158c4bea90",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "productivity",
         "code_evidence": "node \"${CLAUDE_SKILL_DIR}/scripts/am.mjs\" render - <<'AM_EOF'",
         "network_evidence": "The CLI is bundled in this skill's directory: `scripts/am.mjs`, a single file with no dependencies to install; it needs only Node.js 20+. If `node` is not found or is older than v20, tell the user, sh",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "HTML 한 페이지로 답을 정리해 주는 도구입니다. 모델이 짧은 Markdown 초안을 쓰면 번들 CLI가 레이아웃, 색상, 다이어그램을 만들어 한 페이지를 생성합니다. 흐름, 비교, 진단처럼 그림이 있어야 이해가 쉬운 질문에서 답을 시각적으로 보여 줍니다. 설정 변경, 정리, 업데이트와 설명 영상 제작도 같은 스킬로 다룹니다.",
+        "subcategory": "learning",
+        "summary_ko": "Claude가 쓴 짧은 마크다운 초안을 바탕으로 번들 CLI가 한 페이지짜리 시각 HTML 설명 페이지를 만듭니다. 흐름, 구조, 비교, 진단 결과처럼 그림이 있으면 이해가 쉬운 답변을 페이지로 정리하며, 색과 레이아웃은 CLI가 맡습니다. 페이지에는 문장 길이와 어려운 표현을 점검하는 검사가 함께 적용됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
-            "HTML 시각 요약",
-            "다이어그램 작성",
-            "아키텍처 설명",
-            "비교 표 정리"
+            "설명 페이지 만들기",
+            "구조 시각화",
+            "답변 정리"
           ]
         },
-        "use_when": "여러 개념이 어떻게 연결되는지 흐름도나 구조도로 보여 줘야 이해가 쉬울 때"
+        "use_when": "여러 단계가 얽힌 요청 흐름이나 시스템 구조를 그림으로 설명해야 할 때"
       }
     },
     "qixing-jk/all-api-hub:.agents/skills/add-app-language/SKILL.md": {
@@ -32431,17 +32490,17 @@
     "remi-kailli/blender-procedural-animation-skill:skills/procedural-blender-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "08dd18a189e4215e4b93fa2167cfe265611a3250",
+      "skill_md_hash": "f5543bd9e3e0d75ec4b21fe2cb05b85cf1b29695",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": "python scripts/gpu_lock.py run --lock gpu.lock --role ROLE --wait 1500 --timeout 600 -- blender -b shot.blend --python-exit-code 3 --python scripts/render_frames.py -- film.json frames",
-        "network_evidence": "Also test, **from a sub-agent**, one image generation and two agents in parallel, then declare the result to the script.",
+        "network_evidence": "Then launch them in one dispatch: one owner per hero component; ask for image generation from a sub-agent to test reference images",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Blender로 3D 애니메이션, 짧은 영상, 3D 정지 이미지를 만들 때 작업 순서와 단계별 검증 기준을 안내합니다. 구성 요소마다 방식을 고르고, 가장 어려운 부분을 최종 품질로 먼저 확인한 뒤 나머지를 제작하도록 짜여 있습니다. 여러 에이전트에 역할을 나누는 절차와 렌더, 인코딩, 결과 점검 스크립트도 함께 제공됩니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "3D 애니메이션 제작 전 과정을 단계별 게이트로 나눠 진행하는 절차서입니다. 브리프 작성, 구성 요소별 제작 방식 선택, 주요 장면의 시험 렌더 검증, 샷 조립과 최종 인코딩까지 순서대로 안내합니다. 각 단계의 통과 기준과 점검 스크립트를 함께 제공해, 결과물이 기준에 맞는지 확인하며 작업을 이어 갈 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -32452,10 +32511,10 @@
             "3D 애니메이션 제작",
             "Blender 렌더링",
             "영상 인코딩",
-            "장면 검증"
+            "품질 검증"
           ]
         },
-        "use_when": "Blender로 캐릭터나 기계가 움직이는 짧은 3D 애니메이션을 여러 장면으로 나눠 제작해야 할 때"
+        "use_when": "Blender로 짧은 3D 애니메이션이나 영상을 여러 장면에 걸쳐 제작해야 하고, 단계마다 품질을 확인하고 싶을 때"
       }
     },
     "remotion-dev/claude-code-plugin:skills/remotion-create/SKILL.md": {

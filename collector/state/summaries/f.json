@@ -16374,6 +16374,33 @@
         "use_when": "KiCad 기판 설계를 끝내고 제조사에 Gerber, BOM, 위치 파일을 보내 주문해야 할 때"
       }
     },
+    "hminhphi/kicad-pcb-workflow:skills/pcb-placement/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "397028f937d2d60b944139f0e9c64b81f1adad3c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "| `place.py --dump placement.json` | the board's current placement as JSON (a start, or a record before a re-layout) |",
+        "network_evidence": "* Through the MCP (`batch_move_components`): it **mirrors the rotation when it flips a part to the bottom**, so on a",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "KiCad 기판에서 부품을 어디에 놓을지 정하는 배치 도면을 좌표 데이터로 만들고, 실제 풋프린트 기준으로 부품 겹침과 기판 외곽 이탈을 검사합니다. 전원 입력, 레귤레이터, MCU 모듈과 안테나, 커넥터 순서 같은 배치 원칙에 따라 위치를 잡고, 결과를 기판에 적용하거나 MCP 배치 묶음으로 내보냅니다. 상하면 그림도 만들어 라우팅 전에 배치를 확인받을 수 있게 돕습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "PCB 부품 배치",
+            "기판 레이아웃 점검"
+          ]
+        },
+        "use_when": "회로 설계를 마치고 새 기판에 부품을 처음 배치하거나, 배선 작업 전에 배치를 점검해야 할 때"
+      }
+    },
     "hoangnguyen0403/agent-skills-standard:.codex/skills/brainstorm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18488,6 +18515,35 @@
           ]
         },
         "use_when": "Jira 스토리나 버그가 막혔는지, 정체되었는지 확인하고 조치 방향을 정해야 할 때"
+      }
+    },
+    "jdadahan/soonos-dj-skills:skills/dj-digging/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "de7b1f7adf29fbbcf84128d5e1d115e90f6878b8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "audio",
+        "code_evidence": null,
+        "network_evidence": "- **Use the result.** Read `get_dj_signature` once.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "audio",
+        "summary_ko": "두 기준 곡과 DJ가 채우려는 음악적 공백을 바탕으로 브리지 트랙을 찾기 위한 탐색 브리프를 만듭니다. 레이블 카탈로그, 리믹스 크레딧, 사운드 용어로 나눈 세 가지 검색 경로와 리듬, 저음, 보컬 밀도, 편곡 기준의 청취 표를 제공합니다. 앞 곡의 마지막 구간을 후보에 이어 붙여 보고 다음 곡의 보컬이 들어오기 전까지 자연스럽게 빠져나갈 수 있는지 확인하는 절차도 안내합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "DJ 셋 연결",
+            "브리지 트랙 탐색",
+            "트랙 검색어 작성",
+            "청취 기준 정리"
+          ]
+        },
+        "use_when": "페이더를 올리기 전에 두 곡 사이를 이어 줄 보컬 없는 브리지 트랙을 찾아야 할 때"
       }
     },
     "jeffhuber/grokbot-imessage-skill:SKILL.md": {
@@ -22165,29 +22221,29 @@
     "luongnv89/asm:skills/skill-shortener/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "29235d9dddd373a47c16141ee7e11794fa8c0c62",
+      "skill_md_hash": "3cf5c057f8c86f3f9147f292e7a3797dbb0ca7a4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "python3 \"$SS/scripts/measure_skill.py\" \"$SKILL_PATH\" --json --out .skill-shortener/baseline.json",
+        "code_evidence": "python3 \"$SS/scripts/measure_skill.py\" \"$SKILL_PATH\" --json --out \"${RUN_DIR:?}/baseline.json\"",
         "network_evidence": "git -C \"$SKILL_PATH\" fetch origin && git -C \"$SKILL_PATH\" pull --rebase origin \"$branch\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "긴 SKILL.md를 줄이되 에이전트가 매번 필요로 하는 지시는 본문에 남기고, 나머지 섹션은 참조 파일로 옮기거나 삭제 대상으로 분류합니다. 줄 수를 기준으로 삼지 않고 원래 절차가 그대로 유지되는지 검증하며, 계획을 보여준 뒤 승인을 받고 적용합니다. 적용 전에는 원본 스냅샷을 남기고, 결과가 나빠지면 되돌릴 수 있습니다.",
+        "summary_ko": "긴 SKILL.md를 줄이는 리팩터링 도구입니다. 각 섹션을 항상 남길 것, 제거할 것, 별도 파일로 옮길 것으로 나누고, 필요한 내용은 references와 scripts로 분리해 본문을 짧게 만듭니다. 작업 전에 스냅샷을 만들고, 줄인 뒤에는 검증 스크립트와 프런트매터 검사로 빠진 내용이 없는지 확인합니다. 분석만 하고 멈추는 모드도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "SKILL.md 줄이기",
-            "점진적 공개 구조 적용",
+            "SKILL.md 축소",
+            "점진적 공개 적용",
             "스킬 토큰 비용 절감"
           ]
         },
-        "use_when": "SKILL.md 본문이 길어 토큰 비용이 커졌고, 절차를 망가뜨리지 않으면서 참조 파일로 나누고 싶을 때"
+        "use_when": "SKILL.md가 너무 길어 매 호출마다 토큰 비용이 커졌고, 동작을 바꾸지 않으면서 본문만 줄이고 싶을 때"
       }
     },
     "luongnv89/claude-howto:03-skills/doc-generator/SKILL.md": {
@@ -25819,30 +25875,29 @@
     "muratcankoylan/agent-skills-for-context-engineering:skills/context-fundamentals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f61443be6e233572cede0a111a4287518742d02e",
+      "skill_md_hash": "29bf1680e3764d908aa3253ca22c536f9a7f4fdc",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
+        "code_evidence": "For a local demonstration, run `python3 scripts/context_manager.py` from this directory.",
+        "network_evidence": "[Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) measured answer accuracy as evidence moved through the input.",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "ai-engineering",
-        "summary_ko": "LLM에 들어가는 컨텍스트가 무엇으로 이루어지고 어떻게 주의(attention)를 받는지 개념을 설명해 주는 스킬입니다. 컨텍스트를 무한정 쌓는 저장소가 아니라 유한한 주의 예산으로 보고, 중요한 제약을 앞과 뒤에 두는 배치 원칙, 점진적 로딩, 정보 밀도 판단 같은 기준을 정리해 줍니다. 디버깅이나 압축 같은 실제 작업은 다른 스킬로 넘기도록 안내합니다.",
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "에이전트가 각 턴에서 실제로 무엇을 볼 수 있었는지 되짚어, 변경이 기존 연동을 깨는지 판단하는 근거를 정리하는 방법을 안내합니다. 컨텍스트 용량을 점검해 긴 입력 때문에 증거가 밀려났는지, 모델이 주의를 제대로 기울이지 못했는지 구분하고, 필요한 파일만 골라 추가로 읽을 기준도 제시합니다. 결론은 현재 증거가 뒷받침하는 범위와 그 결론을 바꿀 최소한의 추가 확인을 함께 적는 형태로 나옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "컨텍스트 엔지니어링 개념 학습",
-            "LLM 프롬프트 구조 설계",
-            "에이전트 온보딩 자료"
+            "컨텍스트 윈도우 분석",
+            "에이전트 근거 추적",
+            "호환성 검토"
           ]
         },
-        "use_when": "에이전트 프롬프트가 길어져 성능이 떨어지는 이유를 이해하고 컨텍스트 설계 원칙을 팀에 설명해야 할 때"
+        "use_when": "ID 타입 변경 같은 수정이 이미 배포된 가져오기 기능을 깨는지 검토하면서, 에이전트가 어떤 자료를 봤는지 추적해야 할 때"
       }
     },
     "murphytrueman/design-system-ops:skills/agent-instructions/SKILL.md": {
@@ -28527,7 +28582,7 @@
     "openartifactsai/open-artifacts:skills/open-artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "27516b4a712bcdfdcda145b54fa66fbdf1254706",
+      "skill_md_hash": "c50e8fb8f359cadc864ef820722593df7d0403cb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -28536,24 +28591,22 @@
         "network_evidence": "Artifact {action: \"share\", url, lan: true, role: \"viewer\"} or lan: false to stop.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "notes-calendar",
-        "summary_ko": "Open Artifacts 데몬을 통해 슬라이드, 디자인, 화이트보드, 대시보드, 문서, 모션 영상 같은 결과물을 로컬 페이지로 만들어 주는 스킬입니다. 만든 결과물은 사용자가 직접 편집하고 댓글을 남기며 내보낼 수 있고, 남긴 댓글은 에이전트에게 다시 전달되어 수정에 반영됩니다. 작업 유형에 맞는 편집기를 고르고, 파일을 채운 뒤 페이지를 열어 보여 줍니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Open Artifacts 데몬으로 슬라이드, 디자인, 화이트보드, 대시보드, 문서, 모션 영상 등 여러 종류의 결과물을 만들어 로컬 페이지에서 보고 편집하고 댓글을 남길 수 있게 합니다. 페이지에서 보낸 댓글은 에이전트에게 전달되어 수정에 반영되고, 완성본은 PDF나 PNG 등으로 내보낼 수 있습니다. 어떤 종류인지는 요청 내용에 맞춰 고릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "product",
-            "designer"
+            "general"
           ],
           "use_cases": [
             "슬라이드 제작",
+            "디자인 시안",
             "문서 작성",
             "대시보드 제작",
-            "댓글 기반 수정",
-            "결과물 공유"
+            "댓글 기반 수정"
           ]
         },
-        "use_when": "발표용 슬라이드나 기획 문서를 만들어 팀에게 보여주고 댓글을 받아 고쳐야 할 때"
+        "use_when": "발표용 슬라이드나 랜딩 페이지 시안을 만들어 여러 번 고치고 팀원에게 댓글을 받아야 할 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/affiliate-marketing/SKILL.md": {
@@ -33895,17 +33948,17 @@
     "servosity/msp-skills:skills/abnormal/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "194fcd14bd2c842a80bc069318666409a1fb41b4",
+      "skill_md_hash": "850cec9b1ca2438347e4d256eb438f1ede230d21",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Mint a REST API token in the Abnormal portal under Settings → Integrations → Abnormal REST API, then export it as `ABNORMAL_API_TOKEN`.",
         "category": "security",
-        "code_evidence": "bash <(curl -fsSL https://raw.githubusercontent.com/Servosity/msp-skills/abnormal-v0.1.14/skills/abnormal/install.sh)",
-        "network_evidence": "bash <(curl -fsSL https://raw.githubusercontent.com/Servosity/msp-skills/abnormal-v0.1.14/skills/abnormal/install.sh)",
+        "code_evidence": "abnormal-cli triage --since 24h --top 20 --agent",
+        "network_evidence": "Every threat, case, vendor, employee, and dashboard operation from Abnormal's official API",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "security-review",
-        "summary_ko": "Abnormal Security의 이메일 위협 데이터를 터미널에서 조회하고 처리하는 CLI입니다. 위협을 심각도 순으로 정렬한 SOC 대기열을 만들고, 조치가 실제로 완료됐는지 확인하며, 직원의 계정 탈취 위험과 벤더 이메일 침해 현황을 한 번에 보여 줍니다. 대시보드 집계를 묶어 고객 보고서용 표나 CSV로 뽑을 수도 있습니다.",
+        "subcategory": "vulnerability",
+        "summary_ko": "Abnormal Security 테넌트의 위협 메일, 케이스, 직원과 벤더 정보를 터미널에서 조회하는 CLI 스킬입니다. 위협을 심각도와 최신성 순으로 정렬한 SOC 트리아지 목록, 직원 계정 탈취 위험 요약, 벤더 이메일 침해 점검, 대시보드 집계 보고서를 얻을 수 있습니다. 조치 후 완료 여부를 확인하는 기능도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33913,13 +33966,13 @@
             "general"
           ],
           "use_cases": [
-            "이메일 위협 분류",
-            "피싱 캠페인 대응",
+            "이메일 위협 트리아지",
             "계정 탈취 조사",
-            "고객 보안 보고서"
+            "벤더 이메일 침해 점검",
+            "보안 보고서 작성"
           ]
         },
-        "use_when": "Abnormal 테넌트에서 이번 교대에 먼저 확인할 위협을 심각도 순으로 뽑아야 할 때"
+        "use_when": "Abnormal에서 받은 이메일 위협을 우선순위 순서로 확인하고 오늘 먼저 처리할 건을 정해야 할 때"
       }
     },
     "sfkislev/flue:skills/illustrator/SKILL.md": {
@@ -37829,17 +37882,17 @@
     "tobihagemann/turbo:claude/skills/apply-findings/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4067d205893529783ba8e489362e5b189b3c0ec4",
+      "skill_md_hash": "e38b910c6d8ce691f0d4c8894ef56acfd194dfa7",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Then use the TaskList tool and proceed to any remaining task.",
-        "network_evidence": null,
+        "code_evidence": "rerun that reproduction against the fix through each entry point that reaches the failing code;",
+        "network_evidence": "with its own dependency install and discarded afterward.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "앞선 리뷰에서 /evaluate-findings로 판정을 받은 지적 사항을 실제 코드 수정으로 반영합니다. 각 지적을 파일 순서대로 확인하며, 수정이 원래 실패를 모든 경로에서 막는지와 입력 범위가 바뀌지 않는지 점검합니다. 판단이 어려운 항목은 사용자에게 선택지를 물어본 뒤 처리하고, 마지막에 항목별 처리 결과를 표로 정리합니다.",
+        "summary_ko": "코드 리뷰에서 평가를 마친 지적 사항 중 수락된 것을 파일 순서대로 코드에 반영합니다. 수정 전에 지적이 현재 코드에서도 성립하는지 다시 확인하고, 고친 뒤에는 같은 문제가 다른 곳에 남았는지 찾아 맞춥니다. 사용자의 이전 결정을 뒤집거나 판단이 필요한 항목은 질문으로 올려 선택을 받은 뒤 처리하고, 결과는 항목별 표로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37847,11 +37900,11 @@
           ],
           "use_cases": [
             "코드 리뷰 반영",
-            "리뷰 지적 수정",
-            "코드 수정 검증"
+            "지적 사항 수정",
+            "리팩터링"
           ]
         },
-        "use_when": "리뷰에서 나온 지적 사항 중 채택한 것을 코드에 실제로 반영해야 할 때"
+        "use_when": "리뷰에서 나온 지적 사항을 평가까지 마친 뒤 실제 코드 수정으로 한꺼번에 반영해야 할 때"
       }
     },
     "tomascortereal/claude-code-setup:skills/gsd-add-phase/SKILL.md": {
@@ -38175,17 +38228,17 @@
     "tripo-developer/tripo-studio-mcp:skills/tripo-studio-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "629f8b1cb89cda6486d968387434ce97d68fb504",
+      "skill_md_hash": "3eb8470aeaf0f96e75288630542f23d087c02e31",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Use the connected Tripo Studio MCP to create 3D models from text or images",
-        "category": "design",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": "Use the connected Tripo Studio MCP to create 3D models from text or images",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "visual-design",
-        "summary_ko": "Tripo Studio 서비스에 연결된 MCP로 텍스트나 이미지에서 3D 모델을 만들고, 형상과 재질을 편집하고, 리깅이나 애니메이션을 적용하고, 파일을 가져오거나 내보내며, 작업 상태를 추적하거나 복구합니다. 요청한 결과물만 전달하고, 작업이 끝나기 전에 막히면 확인된 장애 내용을 보고합니다.",
+        "subcategory": "mcp",
+        "summary_ko": "Tripo Studio MCP 서버를 통해 텍스트나 이미지로 3D 모델을 만들고, 형상과 재질을 편집하고, 리깅과 애니메이션을 적용하고, 파일을 가져오거나 내보내는 작업을 진행합니다. 제출한 작업의 상태를 추적하고 완료된 결과를 전달하거나 실패 원인을 보고합니다. Tripo Studio 안에서 이런 작업을 요청할 때 쓰는 연동 스킬입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38195,11 +38248,11 @@
           "use_cases": [
             "3D 모델 생성",
             "3D 모델 편집",
-            "모델 리깅과 애니메이션",
-            "3D 파일 내보내기"
+            "애니메이션 내보내기",
+            "작업 상태 추적"
           ]
         },
-        "use_when": "텍스트나 이미지로 만든 3D 모델을 Blender에서 쓸 수 있는 파일로 내보내고 애니메이션까지 적용해야 할 때"
+        "use_when": "텍스트나 이미지로 만든 3D 모델을 Tripo Studio에서 편집하고 애니메이션이 포함된 파일로 내보내야 할 때"
       }
     },
     "tronghieu/agent-skills:skills/data-scientist/SKILL.md": {

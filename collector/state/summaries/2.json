@@ -62,30 +62,31 @@
     "0x0funky/agent-sprite-forge:skills/video2dsprite/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "28644caea4b72fd07941da1c133dd77ac72eafb5",
+      "skill_md_hash": "ff809cfc065b72c2e86a75bc13d986a82d7b8e5a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "`python \"<skill-dir>/scripts/sprite_set.py\" run --plan <set>/set_plan.json`",
-        "network_evidence": "- **Claude Code:** no media tools; `route_media.py` takes the route.",
+        "account_evidence": "The configured key is the owner's consent, so there is no per-call question.",
+        "category": "design",
+        "code_evidence": "python \"<skill-dir>/scripts/sprite_set.py\" run --plan <set>/set_plan.json",
+        "network_evidence": "Clips come from generate2dmedia `route_media.py`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "승인된 캐릭터 그림 한 장으로 대기, 걷기, 달리기, 공격, 점프, 피격 같은 동작마다 짧은 영상을 만들고, 배경을 투명하게 따낸 뒤 프레임을 같은 위치와 크기에 맞춰 게임용 스프라이트 세트로 묶어 줍니다. 각 동작은 수치 검사와 직접 확인을 거쳐 승인하거나 다시 생성할 수 있습니다. 결과물은 고정 크기 PNG 프레임, 투명 WebM, iPhone용 패킹 MP4, PNG 대체본과 JS 런타임 메타데이터입니다.",
+        "subcategory": "image",
+        "summary_ko": "승인된 캐릭터 정지 이미지 하나로 idle, walk, run, attack 등 동작별 영상을 만들고, 배경을 투명하게 따서 프레임을 정렬한 뒤 게임용 스프라이트 세트로 묶어 줍니다. 각 동작은 검수와 재생성을 거치며, 결과물은 고정 캔버스 프레임, 투명 WebM, 패킹 MP4, PNG 대체본과 엔진 메타데이터로 나옵니다. 제공된 영상 클립도 같은 방식으로 처리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "캐릭터 스프라이트 애니메이션",
-            "2D 게임 모션 제작",
-            "영상 기반 스프라이트 생성"
+            "캐릭터 애니메이션",
+            "스프라이트 시트 제작",
+            "영상에서 스프라이트 변환",
+            "투명 WebM 및 MP4 패키징"
           ]
         },
-        "use_when": "승인된 캐릭터 그림 한 장을 걷기, 공격 등 여러 동작의 애니메이션 스프라이트 세트로 바꿔야 할 때"
+        "use_when": "승인된 캐릭터 한 장으로 걷기, 공격, 점프 등 여러 동작의 2D 게임 스프라이트를 영상으로 만들어야 할 때"
       }
     },
     "0xe1337/thesis-figure-skill:skills/thesis-figure-grill/SKILL.md": {
@@ -3058,17 +3059,17 @@
     "alibaba/skill-up:skills/skill-upper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9aa8d24f73238474013dbe7a6439a0f0ea84f6cf",
+      "skill_md_hash": "b01b140a94134c433913a5bddba32c7d7510bfaf",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Provider API keys resolve from `--api-key`, environment variables, or `~/.skill-up/credentials.yaml`;",
+        "account_evidence": "Set `OPENSANDBOX_API_KEY` (and related env) as needed.",
         "category": "ai-agents",
-        "code_evidence": "command -v skill-up && skill-up --version",
+        "code_evidence": "skill-up run <skill-root>/evals/eval.yaml",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/alibaba/skill-up/main/install.sh | bash",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "Codex나 DSH 플러그인으로 Skill 사용 기록과 피드백을 남기고 검토하거나, skill-up CLI로 Skill의 평가 케이스를 만들고 실행해 실패 원인을 진단하고 개선 과정을 반복하도록 도와줍니다. 평가 설정 파일과 케이스 파일을 작성하고 검증하며, 결과 보고서를 읽어 어떤 케이스가 왜 실패했는지 정리합니다.",
+        "summary_ko": "스킬의 동작을 평가 케이스로 정의하고 skill-up CLI로 실행해 통과율과 실패 원인을 보고 받을 수 있습니다. 평가 파일 초안 작성, 설정 검증, 실패 진단과 개선 절차를 단계별로 안내하며, 관찰 기록과 검토 기능은 호스트 플러그인이 있을 때만 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3076,13 +3077,12 @@
           ],
           "use_cases": [
             "스킬 평가",
-            "평가 케이스 작성",
+            "eval 케이스 작성",
             "회귀 테스트",
-            "스킬 개선",
-            "Anthropic evals 마이그레이션"
+            "스킬 개선"
           ]
         },
-        "use_when": "내 스킬이 기대한 대로 동작하는지 평가 케이스로 검증하고 실패한 부분을 고쳐야 할 때"
+        "use_when": "내가 만든 에이전트 스킬이 제대로 동작하는지 eval.yaml과 케이스로 검증하고 실패 항목을 고치고 싶을 때"
       }
     },
     "alice-dot-io/caterpillar:example_skills/code-reviewer/SKILL.md": {
@@ -21796,7 +21796,7 @@
     "jup-ag/agent-skills:.plugins/integrate-jupiter/claude/skills/integrating-jupiter/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "03d6d5147b83ff562dc88b99f0df84095ad208d8",
+      "skill_md_hash": "ed00a781b9b015cb9fed92ae45e09926692bec8f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Auth: `x-api-key` from [developers.jup.ag](https://developers.jup.ag/) (optional: requests without a key are keyless and limited to 0.5 RPS; use a key in production for higher limits).",
@@ -21806,7 +21806,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "Jupiter의 스왑, 렌딩, 리밋 주문, DCA, 가격, 토큰 검색 등 여러 API를 어떤 상황에 어떤 엔드포인트로 호출할지 정리해 주는 개발 가이드입니다. 견적 조회부터 서명, 실행, 실패 시 재시도까지의 흐름과 오류 코드 처리 방법을 안내하며, 실서비스에 적용할 때 주의할 점도 함께 제시합니다.",
+        "summary_ko": "Jupiter의 스왑, 대출, 리미트 주문, DCA, 가격 조회 API를 어떤 엔드포인트로 호출할지 고르고, 주문 생성부터 서명과 전송, 오류 재시도까지의 흐름을 정리해 줍니다. 요청 헤더와 토큰 단위 변환, 주문 만료 처리, 429 응답 대응 같은 운영 시 주의점도 함께 다룹니다. 개발자가 Jupiter API를 연동할 때 참고하는 가이드입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -21815,11 +21815,11 @@
           "use_cases": [
             "Jupiter API 연동",
             "토큰 스왑 구현",
-            "리밋 주문 및 DCA",
-            "오류 처리 및 재시도"
+            "리미트 주문과 DCA",
+            "Solana 트랜잭션 전송"
           ]
         },
-        "use_when": "Solana 앱에 토큰 스왑이나 리밋 주문, DCA 기능을 Jupiter API로 붙여야 할 때"
+        "use_when": "Jupiter 스왑이나 리미트 주문을 내 앱에 연동하면서 어떤 API를 어떤 순서로 호출할지 정해야 할 때"
       }
     },
     "justinz183/elon-skill:SKILL.md": {
@@ -24841,17 +24841,17 @@
     "lufox-digital/jira-skill:skills/jira-communication/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1ec7890adc27402bc08c5cc31aab12f57069a9cc",
+      "skill_md_hash": "b055f6ec7b72b1dcb49d4400d312f9ad9db018ca",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
+        "account_evidence": "Authentication Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
         "category": "productivity",
         "code_evidence": "uv run --python \"$PY\" \"${CLAUDE_SKILL_DIR}/scripts/core/jira-issue.py\" get PROJ-123",
-        "network_evidence": "Requires python 3.11+, uv. Jira Server/DC or Cloud instance with API access.",
+        "network_evidence": "Jira URL이나 이슈 키(PROJ-123)가 나오면 이 스킬이 자동으로 실행되며 Jira 인스턴스 API에 접속합니다.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Jira 이슈를 명령줄에서 조회하고 갱신하는 스크립트 묶음입니다. 티켓 정보 확인, 담당자와 상태 변경, 댓글과 작업 시간 기록, 첨부 파일 관리, 스프린트와 보드 조회를 다룹니다. 쓰기 작업 뒤에는 티켓의 현재 상태가 함께 표시되어 미할당이나 잘못된 해결 상태를 바로 알아챌 수 있습니다. 댓글과 설명의 위키 마크업은 게시 전에 취소선 오류와 구문을 검사합니다.",
+        "summary_ko": "Jira 이슈, 스프린트, 보드, 링크, 필드, 작업 시간, 첨부 파일, 사용자를 명령줄 스크립트로 조회하고 수정합니다. 티켓 키나 Jira URL을 주면 작업 시작, QA 검토, 상태 변경 중 목적에 맞는 명령을 골라 실행하며, 댓글과 설명을 올리기 전에 위키 마크업 오류를 점검합니다. 쓰기 작업 뒤에는 티켓의 현재 상태와 주의할 점을 함께 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24862,11 +24862,11 @@
             "Jira 이슈 관리",
             "댓글 작성",
             "작업 시간 기록",
-            "상태 전환",
-            "스프린트 조회"
+            "스프린트 관리",
+            "티켓 상태 변경"
           ]
         },
-        "use_when": "Jira 티켓 번호나 URL을 받아 담당자 지정, 상태 전환, 댓글 작성을 한 번에 처리해야 할 때"
+        "use_when": "Jira 티켓을 열어 작업을 시작하거나 상태를 바꾸고 댓글과 작업 시간을 남겨야 할 때"
       }
     },
     "lukapiskorec/craftbot:skills/draft-fabrication-plans/SKILL.md": {
@@ -28253,29 +28253,30 @@
     "motherduckdb/agent-skills:skills/motherduck-build-cfa-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1b06aec05ca24c402b90819541b281f45303ac16",
+      "skill_md_hash": "ef751d4d218a18ef6b008e230bac35a1f96c7d4a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- `motherduck-rest-api` -- provision per-customer service accounts, tokens, and Dive embed sessions",
+        "account_evidence": null,
         "category": "development",
-        "code_evidence": "Read [the execution reference](references/EXECUTION_REFERENCE.md) only to run the bundled examples or reproduce their validation.",
+        "code_evidence": "Build or change work creates the requested in-scope files or services and validates them.",
         "network_evidence": "Use the active remote MotherDuck MCP server or local MotherDuck server to verify the relevant schema, grain and keys.",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "MotherDuck 기반 분석 기능을 고객용 애플리케이션에 넣을 때 고객별 데이터 분리, 백엔드 라우팅, 조회 API 설계를 정리해 주는 스킬입니다. 3계층 구조를 기본으로 삼아 격리 모델, 연결 방식, 첫 구현 범위, 검증과 배포 순서를 계획으로 제시합니다. 실제 MotherDuck 서버에 연결되어 있으면 스키마와 키를 먼저 확인한 뒤 계획을 세웁니다.",
+        "summary_ko": "MotherDuck 분석 데이터를 고객에게 보여 주는 앱을 만들 때 고객별 데이터 격리, 백엔드 라우팅, 서빙 API 구조를 어떻게 잡을지 정리해 줍니다. 서빙 방식과 격리 모델, 연결 전략을 고르고, 허용된 지표와 필터만 노출하는 API 계약, 첫 구현 범위, 검증과 배포 순서가 담긴 계획을 제시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
             "고객용 분석 앱",
-            "테넌트 데이터 격리",
-            "백엔드 API 설계"
+            "테넌트 격리",
+            "분석 API 설계"
           ]
         },
-        "use_when": "고객사별로 분리된 분석 화면을 웹 서비스에 붙이려는데 데이터 격리와 API 설계를 먼저 정해야 할 때"
+        "use_when": "고객별로 분리된 분석 데이터를 웹이나 모바일 앱에 노출하는 API를 설계해야 할 때"
       }
     },
     "motion-team/creative-strategy-skills:hook-writing/SKILL.md": {
@@ -28551,31 +28552,31 @@
     "muratcankoylan/agent-skills-for-context-engineering:skills/advanced-evaluation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b11dd770ab961fba2d817a56e1d3f68f82c5e58d",
+      "skill_md_hash": "234aaae8479bf11f3f9791c4bfd7c3c187fc2754",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "Version-control evaluation prompts and run regression tests before deploying prompt changes.",
-        "network_evidence": "- Autonomous loop governance, locked rubrics, rollback, or PR approval boundaries: `harness-engineering`.",
+        "category": "ai-agents",
+        "code_evidence": "python3 scripts/evaluation_example.py right left",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "LLM이 낸 답변을 다른 LLM에게 채점하게 하는 평가 시스템을 설계하고 점검하는 방법을 안내합니다. 정답이 있는 항목은 기준별 직접 채점으로, 어조나 문체처럼 정답이 없는 항목은 두 답변을 비교하는 방식으로 나눠 설계합니다. 위치 편향과 길이 편향을 줄이는 절차, 채점 기준표와 신뢰도 보정 방법도 함께 다룹니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "LLM 심사자(judge)가 평가 기준이 주관적인 결과물을 일관되게 판단하도록 보정하는 절차를 안내합니다. 단독 점수와 쌍비교 중 무엇을 쓸지 정하고, 제시 순서에 따른 편향을 검사하며, 어떤 판단을 사람이 다시 검토해야 하는지 나눕니다. 결과로 자동 승인 범위와 검토 기준을 정할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "product"
           ],
           "use_cases": [
-            "LLM 출력 평가",
-            "채점 기준표 작성",
-            "모델 답변 비교",
-            "평가 편향 점검"
+            "LLM 심사자 보정",
+            "쌍비교 평가",
+            "편향 검사",
+            "자동 판정 기준 설정"
           ]
         },
-        "use_when": "LLM 채점 결과가 실행할 때마다 달라 평가 시스템을 고쳐야 하거나, 두 모델 답변 중 어느 쪽이 나은지 자동 판정 기준을 세워야 할 때"
+        "use_when": "팀이 만든 LLM 심사 결과가 믿을 만한지 확인하고, 자동 판정에 맡길 범위를 정해야 할 때"
       }
     },
     "muratcankoylan/agent-skills-for-context-engineering:skills/context-optimization/SKILL.md": {
@@ -33358,17 +33359,17 @@
     "quangpl/browser-extension-skills:skills/extension-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7e2c57b140ed4bd3d02f9243a0a2f61a99795890",
+      "skill_md_hash": "6c2dea7fd4332bb6e624d1c3e7578388e32df4c5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": "npm install -D sharp",
         "network_evidence": "npm install -D sharp",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "크롬 확장 프로그램에 필요한 아이콘 16~128px 세트와 웹스토어 등록용 스크린샷, 홍보 타일을 만들고 public 폴더 구조까지 정리합니다. 로고 파일이 없으면 간단한 SVG 아이콘을 직접 디자인해 PNG 크기별로 변환하고, 크기가 맞는지 검사합니다. Gemini 키가 없으면 수동 생성용 프롬프트를 제공합니다.",
+        "subcategory": "image",
+        "summary_ko": "크롬 확장 프로그램에 필요한 아이콘(16~128px)과 Chrome 웹 스토어 스크린샷, 홍보 타일을 한 번에 만들어 줍니다. 원본 로고가 없으면 간단한 SVG 아이콘을 직접 그린 뒤 여러 크기의 PNG로 변환하고, 스토어용 자리표시자 이미지도 만듭니다. 마지막으로 파일 크기를 확인해 누락된 자산을 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33377,11 +33378,12 @@
           ],
           "use_cases": [
             "크롬 확장 아이콘 제작",
-            "웹스토어 등록 이미지",
-            "public 폴더 구성"
+            "웹 스토어 스크린샷",
+            "홍보 타일 제작",
+            "SVG를 PNG로 변환"
           ]
         },
-        "use_when": "크롬 확장 프로그램을 웹스토어에 올리기 전에 아이콘과 스토어 등록 이미지를 한꺼번에 준비해야 할 때"
+        "use_when": "크롬 확장 프로그램을 웹 스토어에 올리기 전에 아이콘과 스토어 등록용 이미지를 한꺼번에 준비해야 할 때"
       }
     },
     "questflowai/investorskills:skills/arthur-hayes-liquidity/SKILL.md": {
@@ -33969,29 +33971,29 @@
     "repowise-dev/repowise:plugins/claude-code/skills/dead-code-cleanup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4f22242a480b8e0cab1019c649952affff97c4b7",
+      "skill_md_hash": "275f2b1aed5b1efff837e217e828d6539a8c8522",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
-        "network_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier. Useful parameters:",
+        "code_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier.",
+        "network_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier.",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "Repowise 플러그인의 스킬로, 프로젝트에서 아무도 쓰지 않는 파일과 심볼을 신뢰도 순으로 찾아 보여 줍니다. 삭제 전에는 의존 관계를 다시 확인하고, 최근에 수정된 코드는 오탐일 수 있다고 표시합니다. 삭제는 파일 단위, 내부 심볼, 외부 공개 심볼 순서로 진행하도록 안내합니다.",
+        "summary_ko": "프로젝트에서 아무도 쓰지 않는 파일, 함수, 공개 심볼을 신뢰도 등급별로 찾아 정리해 줍니다. 삭제 전에 의존 관계와 최근 변경 이력을 다시 확인하도록 안내하며, 확실한 항목만 삭제 대상으로 제시하고 나머지는 조사 후보로 나눠 보여 줍니다. 파일 단위 삭제부터 시작해 위험이 큰 공개 심볼은 마지막에 다루는 순서를 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "미사용 코드 정리",
-            "데드 코드 탐지",
-            "리팩터링"
+            "데드 코드 정리",
+            "미사용 코드 찾기",
+            "코드 리팩터링"
           ]
         },
-        "use_when": "프로젝트에서 사용되지 않는 파일이나 export를 찾아 안전하게 정리하고 싶을 때"
+        "use_when": "프로젝트에 쓰이지 않는 코드가 쌓여 릴리스 전에 안전하게 정리해야 할 때"
       }
     },
     "respira-press/agent-skills-wordpress:skills/activity-report-composer/SKILL.md": {
@@ -38597,6 +38599,35 @@
         "use_when": "점검 범위에 든 루트 도메인의 하위 도메인 전체를 파악해 탐색 대상을 정해야 할 때"
       }
     },
+    "sugarforever/boring-video-studio:skills/boring-video/learn-production-taste/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "524aff7f3af62e797021a56ff5b68460b900fe52",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "- **Rule:** a reusable judgment for a stage, e.g. \"reveal a connector when the narration reaches it\".",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "영상 제작 뒤에 남긴 수정과 반복 요청을 모아, 다음 에피소드에 적용할 제작 기본값과 검토 규칙을 프로젝트의 취향 파일에 정리합니다. 저장 전에 변경안을 보여 주고 승인받으며, 기존 항목을 합치거나 정리하는 작업도 같은 방식으로 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "영상 제작 취향 저장",
+            "제작 기본값 관리",
+            "검토 규칙 정리"
+          ]
+        },
+        "use_when": "영상 하나를 만든 뒤 같은 수정을 반복했을 때 그 선호를 다음 에피소드의 기본값으로 저장하고 싶을 때"
+      }
+    },
     "suleimanodetoro/skills:skills/review-react-native/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39964,17 +39995,17 @@
     "therandomsecurityguy/signet:.cursor/skills/signet-registry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d17b1873584fb6f9f3a47c58608304fdc2ef0959",
+      "skill_md_hash": "51eb007c710e663147132c235a9da0c981b142b6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "All reads go through the MCP gateway (`service/mcp`) at `http://localhost:3000/mcp`",
+        "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": "All reads go through the MCP gateway (`service/mcp`) at `http://localhost:3000/mcp`",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Signet 레지스트리에서 이미 있는 스킬과 에이전트를 찾고, 실제 구현 파일을 불러와 인증과 출처를 확인한 뒤 작업에 적용하도록 안내합니다. 새 스킬을 만들기 전에 중복 여부를 먼저 점검하는 절차를 따릅니다. 읽기 전용 MCP 게이트웨이를 통해 검색, 조회, 검증을 진행하며 레지스트리 상태를 바꾸지 않습니다.",
+        "summary_ko": "Signet 레지스트리에서 이미 존재하는 스킬과 에이전트를 검색하고, 세부 정보를 살펴본 뒤 실제 구현 파일을 가져오도록 안내합니다. 가져온 파일은 해시 검증과 인증, 출처 확인을 거쳐 신뢰할 수 있는지 판단하게 하며, 검증이 끝난 뒤에만 작업에 적용하고 사용한 키와 버전을 밝히도록 정리합니다. 중복 작성을 줄이고 검증되지 않은 자산을 쓰지 않도록 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39983,11 +40014,11 @@
           ],
           "use_cases": [
             "스킬 검색",
-            "스킬 검증",
-            "에이전트 레지스트리 연동"
+            "레지스트리 신뢰 검증",
+            "에이전트 온보딩"
           ]
         },
-        "use_when": "새 기능을 만들기 전에 레지스트리에 같은 역량의 스킬이 있는지 확인하고 싶을 때"
+        "use_when": "새 스킬을 직접 쓰기 전에 레지스트리에 같은 기능이 있는지 확인하고, 그 구현을 신뢰하고 써야 할 때"
       }
     },
     "thinkflowlab/agentdescent:agentdescent/integrations/SKILL.md": {
@@ -40051,32 +40082,30 @@
     "tielixir/blender-anything:skills/blender-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e87547d0bcb2638a3b08cee3f4f7daa6334e8010",
+      "skill_md_hash": "2a37a8fdfe9d1014d3bc2d2bb4f4df8c6312ceed",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
         "code_evidence": "scripts/frames.py extract clip.mp4 work/frames --fps 4",
-        "network_evidence": "- Build in **background Blender** (`blender -b`). It is faster, and it leaves any Blender the person has open alone. A Blender MCP server is handy for showing the result, not needed for the work.",
+        "network_evidence": "Python 패키지 설치 명령 uv pip install --python .venv \"numpy>=1.24\" \"scipy>=1.10\" \"pillow>=10\" 은 패키지를 내려받습니다.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "휴대폰으로 찍은 영상이나 겹치는 사진을 바탕으로 실제 크기에 맞는 3D 장면을 Blender에 만들어 줍니다. 카메라 경로와 조명, 노출을 영상과 맞추고, 렌더링 결과를 원본 프레임과 비교하며 장면을 다듬습니다. 방, 가게, 건물 외벽 등 장소와 물체에 모두 쓸 수 있고, 원하면 측정값만 뽑아 줍니다.",
+        "summary_ko": "휴대폰으로 찍은 영상이나 겹치는 사진을 바탕으로 실제 크기의 3D 장면을 Blender에 재구성합니다. 카메라 경로와 조명, 노출을 영상에 맞춰 맞추고, 측정값과 그 오차를 함께 정리합니다. 공간, 물체, 실내 계측이 필요할 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "designer",
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "영상 기반 3D 모델링",
-            "실제 치수 측정",
-            "카메라 매칭",
-            "조명 맞춤 렌더링"
+            "영상 기반 3D 재구성",
+            "실측 도면 제작",
+            "Blender 장면 렌더링"
           ]
         },
-        "use_when": "휴대폰으로 찍은 방이나 가게 영상을 실제 치수에 맞는 Blender 3D 모델로 바꾸고 싶을 때"
+        "use_when": "휴대폰으로 찍은 방이나 가게 영상을 Blender의 실제 크기 3D 모델로 만들어야 할 때"
       }
     },
     "tikoci/routeros-skills:routeros-command-tree/SKILL.md": {
@@ -40550,33 +40579,32 @@
     "tonyzedginidze/svgdiagram:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "475a37db3e3e6e93c4072468a1c5f48c03c32764",
+      "skill_md_hash": "7f7ccf65882e380ac597786955d37638ef17993d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "npx svgdiagram-ai render <id> --parameters content.json --out docs/architecture.svg",
-        "network_evidence": "npm install https://github.com/tonyzedginidze/svgdiagram/releases/download/v0.2.0/svgdiagram-ai-0.2.0.tgz",
+        "network_evidence": "npm install --allow-remote=root https://github.com/tonyzedginidze/svgdiagram/releases/download/v0.3.1/svgdiagram-ai-0.3.1.tgz",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "팀 구조, 일정, 프로세스, 비교표처럼 내용의 형태에 맞는 1,073개 디자인 템플릿 중 하나를 골라 JSON으로 넣은 내용을 SVG 다이어그램으로 만들어 줍니다. 완성된 SVG 파일을 지정한 경로에 저장해 문서나 슬라이드에 바로 넣을 수 있습니다.",
+        "summary_ko": "팀 구조, 일정, 프로세스, 아키텍처, 비교표, SWOT 같은 1,073개의 디자인 템플릿 중 내용에 맞는 것을 골라 JSON 내용을 채우면 SVG 다이어그램 파일이 만들어집니다. 후보를 검색하고 비교한 뒤 렌더링하며, 색상과 글꼴, 다크 모드 등 스타일도 옵션으로 조정할 수 있습니다. 생성된 SVG 파일은 사용자의 것으로 저작자 표시나 카피레프트 제약이 없습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
             "developer",
+            "designer",
             "product"
           ],
           "use_cases": [
             "다이어그램 제작",
-            "SVG 생성",
-            "플로우차트 작성",
-            "아키텍처 다이어그램",
-            "인포그래픽 제작"
+            "아키텍처 그림",
+            "흐름도 작성",
+            "SVG 생성"
           ]
         },
-        "use_when": "README나 발표 자료에 넣을 아키텍처 다이어그램, 로드맵, 조직도를 SVG 파일로 만들어야 할 때"
+        "use_when": "README나 문서, 슬라이드에 넣을 프로세스 흐름도나 조직도, 아키텍처 그림을 깔끔한 SVG 파일로 만들어야 할 때"
       }
     },
     "trainwithshubham/skills:skills/linkedin-review/SKILL.md": {
@@ -44428,30 +44456,29 @@
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/my-router/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1bdc746649bbdd9b44c6ab3c2e9558c26e3c6dc1",
+      "skill_md_hash": "a0559c2f73459214189c5bd9deca5fb571b34ca3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Only if the router dispatches a skill that runs commands",
+        "code_evidence": "Run its `show` and `doctor` commands before answering, and never state a model name or effort level from memory.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "사용자의 요청 문장과 작업 폴더의 파일 종류를 보고 어떤 전문 스킬을 실행할지 골라 주는 라우터입니다. 리뷰, 목업, README 다듬기, 편집 가능한 그림, 에이전트 모델 확인 등으로 연결하며, 맞는 스킬이 없으면 기본 동작으로 넘어갑니다. 프로젝트별 규칙은 배포 때 덮어써지지 않는 로컬 파일에 추가할 수 있습니다.",
+        "summary_ko": "작업 요청의 키워드와 작업 폴더의 파일 종류를 보고 맞는 도메인 스킬을 골라 넘겨 주는 라우팅 스킬입니다. 범위가 분명한 작업은 바로 해당 스킬로 보내고, 탐색이나 계획이 필요한 큰 작업은 바깥 워크플로가 먼저 진행하도록 구분합니다. 사람이 직접 호출하기보다 다른 워크플로 안에서 동작하는 구성 요소이며, 프로젝트별 스킬 규칙은 로컬 파일에 추가할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "스킬 라우팅",
-            "작업 분기",
-            "프로젝트별 스킬 등록"
+            "스킬 자동 선택",
+            "작업 라우팅",
+            "에이전트 워크플로 구성"
           ]
         },
-        "use_when": "여러 작업 스킬 중 어떤 것을 써야 할지 매번 떠올리기 어려울 때 요청에 맞는 스킬을 자동으로 고르고 싶을 때"
+        "use_when": "리뷰나 그림 제작처럼 여러 스킬 중 어떤 것을 써야 할지 애매한 요청을 받았을 때"
       }
     },
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/readme-polish/SKILL.md": {

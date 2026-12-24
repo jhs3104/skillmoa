@@ -91,31 +91,31 @@
     "0x0funky/agent-sprite-forge:skills/generate2dsprite/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "932687fff2d878416874b1eb0fa06e2bea639e76",
+      "skill_md_hash": "ff6bb3dbb7852c2e84b402c9cb7278fb3bd7c0b3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "API 키 (OPENAI_API_KEY, GEMINI_API_KEY, XAI_API_KEY, ARK_API_KEY, FAL_KEY) 중 하나가 설정되어 있어야 API 경로를 쓸 수 있습니다.",
-        "category": "other",
-        "code_evidence": "python \"<skill-dir>/scripts/master_still.py\" generate --spec <json> --takes 3 --output-dir <new>",
-        "network_evidence": "Each take goes through generate2dmedia `route_media.py` (API key first, then the local daemon)",
+        "account_evidence": "Image generation is the default art source for characters, creatures, props, icons and FX. Record it as `art_source` (`api`, `host_image`, `existing`, or `code` only on request)",
+        "category": "design",
+        "code_evidence": "python \"<skill-dir>/scripts/<tool>.py\" ...",
+        "network_evidence": "Each tool writes a new `--output-dir`: it refuses an existing one",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "게임에 바로 넣을 수 있는 2D 캐릭터, 크리처, 소품, 아이콘, 이펙트를 만듭니다. 캐릭터는 승인한 마스터 정지 이미지를 먼저 고르고, 이펙트와 아이콘은 스프라이트 시트로 만듭니다. 이후 배경 제거, 프레임 분할과 정렬, 크기 맞춤, 팔레트 정리를 거쳐 Aseprite JSON이나 Godot용 파일로 내보냅니다. 기본은 고화질 마감이며 픽셀 마감은 요청할 때 적용합니다.",
+        "subcategory": "image",
+        "summary_ko": "게임에 넣을 2D 캐릭터, 크리처, 보스, 소품, 아이콘, 이펙트를 만듭니다. 먼저 기준이 되는 마스터 이미지 한 장을 만들어 승인받은 뒤, 스프라이트 시트나 프레임 묶음을 게임 엔진용 파일로 정리해 줍니다. 이미지 생성은 설정된 API나 로컬 도구를 통해 진행되며, 캐릭터 동작은 마스터 이미지에서 액션별 영상 클립으로 이어집니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
             "2D 스프라이트 제작",
-            "스프라이트 시트 분할",
-            "게임 엔진 내보내기",
-            "프레임 애니메이션 클립"
+            "게임 캐릭터 마스터 이미지",
+            "스프라이트 시트 생성",
+            "엔진용 애니메이션 내보내기"
           ]
         },
-        "use_when": "게임에 쓸 캐릭터나 아이콘, 이펙트 이미지를 여러 프레임으로 나눠 엔진용 파일로 내보내야 할 때"
+        "use_when": "게임에 쓸 캐릭터나 소품의 스프라이트 시트와 엔진용 애니메이션 프레임이 필요할 때"
       }
     },
     "0xdarkmatter/claude-mods:skills/api-design-ops/SKILL.md": {
@@ -731,6 +731,37 @@
           ]
         },
         "use_when": "업워크에서 인터뷰 초대를 받았는데 수락할지 거절할지 정하고 짧은 답장을 보내야 할 때"
+      }
+    },
+    "aburakk/paywall-expert:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a660f937604da87da0d9050e031e05e0602a6c52",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "python3 SKILL_DIR/scripts/pw.py COMMAND --help",
+        "network_evidence": "`bench --metric view_paid|view_trial|trial_paid|price --category photo --country JP --plan weekly --value 2.1`: use `--region Europe` for a region",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "앱의 페이월, 가격, 오퍼를 두고 출시, 보류, 되돌리기, 먼저 수정 중 무엇을 할지 판단해 줍니다. 입력한 A/B 테스트나 전후 비교 결과를 읽고, 가격 인상이 손익분기와 설치당 비용에 비추어 맞는지 따지며, 결제 단계에서 가장 약한 지점을 찾습니다. 페이월 화면을 점검하고 개선 문안을 제안하며, 과거 결정을 기록해 같은 판단을 반복하지 않도록 돕습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "product",
+            "marketer",
+            "developer"
+          ],
+          "use_cases": [
+            "페이월 테스트 판단",
+            "구독 가격 결정",
+            "결제 전환율 분석",
+            "앱 심사 거절 위험 점검"
+          ]
+        },
+        "use_when": "구독 앱에서 가격을 올릴지, 새 페이월 테스트 결과를 출시할지 결정해야 할 때"
       }
     },
     "actionbook/rust-skills:skills/core-fix-skill-docs/SKILL.md": {
@@ -9835,17 +9866,17 @@
     "coystan/lean-mexican-law:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "40fd5c7125bc9b7855e60f5e54c7dc50768e8ede",
+      "skill_md_hash": "b1a476f20ce8a18b2eb7bd427a32b493d6ee45e4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "legal",
-        "code_evidence": "python3 tools/export_faults.py --out-dir build/faults_bundle",
+        "category": "research",
+        "code_evidence": "lake build \"${MODS[@]}\" Iniciativas Cases",
         "network_evidence": "Download `mx_law_registry.sqlite.zst` from [GitHub Releases](https://github.com/CoyStan/lean-mexican-law/releases) and launch the read-only stdio MCP server (see [docs/MCP.md](docs/MCP.md)):",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "legal",
-        "summary_ko": "멕시코 연방법과 주법 824개의 구조를 조회하고 Lean 정리 증명으로 검증하는 저장소 도구입니다. 법 간 참조, 위헌 판결, 시행규정 누락 같은 항목을 확인하고, 입법 초안을 기존 법과 대조해 점검하는 데 쓸 수 있습니다. 증명은 고정된 법문과 모델을 기준으로 하며 법률 자문이나 효력 판단으로 제시하지 않습니다.",
+        "subcategory": "academic",
+        "summary_ko": "멕시코 연방법과 주법 824개의 구조를 조회하고 형식 검증하는 Lean 기반 저장소입니다. 법 간 교차 참조와 위헌 무효 판결, 시행령 공백을 점검하고, 입법 초안을 기존 법과 대조하는 도구를 제공합니다. 검증 명령으로 증명 결과를 확인할 수 있으며, 법률 자문이 아닌 형식적 성질의 확인에 쓰입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9853,12 +9884,13 @@
             "general"
           ],
           "use_cases": [
-            "멕시코 법령 조회",
-            "법령 구조 검증",
-            "입법안 점검"
+            "멕시코 법률 구조 조회",
+            "법률 형식 검증",
+            "입법안 대조",
+            "시행령 공백 점검"
           ]
         },
-        "use_when": "멕시코 법률 조항 간 참조 관계나 위헌 판결 영향을 Lean 증명으로 확인해야 할 때"
+        "use_when": "멕시코 법률 조문 간 참조나 시행령 누락 여부를 구조적으로 확인해야 할 때"
       }
     },
     "cpt13-g/build-research-evidence:.agents/skills/experiment-runner/SKILL.md": {
@@ -11550,29 +11582,30 @@
     "dimon94/skills:skills/ael/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "665f123a5023a26e03b5cb8bf7f087882c1cafeb",
+      "skill_md_hash": "923845b56405c6789022d3162d2096238118880d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "1. Run `ael setup --yes --skills none --no-daemon` to initialize `.ael/kcl.mod`.",
-        "network_evidence": "1. **Check CLI availability**: Run `command -v ael`. If missing, tell the user to install `@0xff-ai/ael` (with platform optional binary, e.g., `@0xff-ai/ael-darwin-arm64`, or `curl -fsSL https://ael.s",
+        "category": "ai-agents",
+        "code_evidence": "Install with `curl -fsSL https://ael.sh | sh` (into `~/.local/bin`); npm platform packages lag releases.",
+        "network_evidence": "Install with `curl -fsSL https://ael.sh | sh` (into `~/.local/bin`); npm platform packages lag releases.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "AEL 명세 파일(.ael/)을 새 프로젝트나 기존 저장소에 세워, 모듈별 소유 범위와 금지된 의존 관계, 핵심 불변식과 설계 결정을 한곳에 정리하게 해 줍니다. 이후 기능을 바꿀 때는 수정 전에 파일별 계약을 확인하고, 변경 뒤 검사를 통과시키는 순서로 작업을 진행합니다. 버전이 올라가면 명세를 실제 코드에 맞춰 다시 맞춥니다. 검사는 TypeScript, Rust, Python, Go, C 등에서 지원됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "AEL 명세 작업을 이 저장소의 워크플로에 맞춰 안내하는 스킬입니다. 코드 이해와 리뷰, 첫 명세 작성, 명세 수정, 계약에 맞춘 구현, CLI 업그레이드 중 어떤 작업인지 먼저 골라 해당 절차를 읽고 따르게 합니다. 사용자의 운영 방식에 맞춘 규칙도 함께 적용합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "모듈 경계 명세",
-            "아키텍처 검사",
-            "코드 변경 계약 확인"
+            "AEL 명세 관리",
+            "코드 리뷰",
+            "명세 기반 구현",
+            "CLI 업그레이드"
           ]
         },
-        "use_when": "기존 저장소의 모듈 경계와 설계 결정을 명세로 남기거나, AI 에이전트가 코드를 고치기 전에 수정 금지 영역을 확인해야 할 때"
+        "use_when": "AEL 명세가 있는 저장소에서 명세를 수정하거나 계약 기반으로 코드를 고쳐야 할 때"
       }
     },
     "dimon94/skills:skills/create-formal-verification-skill/SKILL.md": {
@@ -13120,31 +13153,31 @@
     "enjalot/moonshine:plugins/moonshine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "df232d37228a00847ae6a391ce5f8bc7866bdde5",
+      "skill_md_hash": "05ba8b8e0c98852dd6b104a8c9994b98ed7e4c72",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Run the 9-step Editing Pass in `EDITORIAL.md` over the prose, section by section.",
-        "network_evidence": "Load every page in a browser (headless is fine) and fail on any console error or uncaught exception.",
+        "code_evidence": "Run the 9-step Editing Pass in `EDITORIAL.md` section by section, then run `node <plugin>/scripts/slop.mjs <project-or-file>` and fix every flagged span",
+        "network_evidence": "Shine: `ARTICLE.md` \"Citations and Notes\"",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "Moonshine은 복잡한 기술 개념을 Distill.pub 스타일의 인터랙티브 웹 글로 풀어내도록 돕습니다. 대화로 개념, 독자, 핵심 통찰을 정한 뒤 구조를 잡고, 시각화와 설명 문장을 함께 만들며, 완성 전에 편집 점검과 브라우저 확인을 거칩니다. 결과는 단일 HTML 파일(shine)이나 Vite와 React 프로젝트(still) 중 하나로 만들어집니다.",
+        "summary_ko": "Moonshine은 복잡한 기술 개념을 인터랙티브한 웹 글로 풀어 주는 스킬입니다. 먼저 설명할 개념과 독자, 핵심 통찰을 대화로 정한 뒤, 이해의 순서에 맞춘 글의 구조를 제안하고, 그림과 본문을 함께 만들어 나갑니다. Vite와 React 프로젝트(still)와 단일 HTML 파일(shine) 중 형식을 고를 수 있으며, 완성 전 편집과 검증 단계를 거칩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "writer",
-            "researcher",
-            "developer"
+            "researcher"
           ],
           "use_cases": [
-            "기술 개념 설명글 작성",
-            "인터랙티브 시각화 제작",
-            "탐색형 글 만들기"
+            "기술 개념 설명 글",
+            "인터랙티브 시각 에세이",
+            "explorable explanation 제작"
           ]
         },
-        "use_when": "기술 개념을 그림과 조작 가능한 시각화로 설명하는 글을 웹에 올리고 싶을 때"
+        "use_when": "복잡한 기술 개념을 독자가 직접 만져 보며 이해하는 설명 글로 만들어야 할 때"
       }
     },
     "erfnzdeh/arvancloud-agent-skill:skills/arvancloud-api/SKILL.md": {
@@ -13556,6 +13589,35 @@
           ]
         },
         "use_when": "한 물건을 여러 중고 거래 플랫폼에 올렸는데 한 곳에서 팔려 나머지 게시글을 한꺼번에 내려야 할 때"
+      }
+    },
+    "evermind-ai/everos:skills/everos-memory/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b5e35b5e03f6e8567398d94d5b2a04d1dcf72c5d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "`uvx everos-mcp`, or via EverOS Cloud at `https://everos-mcp.evermind.ai/mcp`).",
+        "network_evidence": "EverOS Cloud at `https://everos-mcp.evermind.ai/mcp`).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "EverOS 장기 메모리에 저장된 선호, 제약, 결정을 찾아 현재 대화에 활용하고, 사용자가 요청하면 특정 기억이나 세션을 삭제합니다. 저장할 때는 API 키나 비밀번호 같은 민감 정보를 빼고 참조 정보만 남깁니다. 메모리는 Markdown 파일로 관리됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "장기 메모리 관리",
+            "이전 결정 찾기",
+            "저장된 기억 삭제"
+          ]
+        },
+        "use_when": "지난 대화에서 정한 결정이나 선호를 다시 확인해야 하거나, 특정 기억을 목록에서 골라 지워야 할 때"
       }
     },
     "every-app/seo-party-skills:skills/competitor-strategy/SKILL.md": {
@@ -15302,17 +15364,17 @@
     "futunnopen/futu-agent-hub:skills/quote-trade-skills/futu-crypto/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f6ee1f43354885ba59e092774036374ea1473d5b",
+      "skill_md_hash": "36ac0d60543f9f5bb83d2cf6dc3aee8f3bdad753",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Futu 계정 로그인(futu auth login)이 필요합니다.",
+        "account_evidence": "Futu 계정 로그인이 필요하며 futu auth login 명령으로 로그인해야 합니다.",
         "category": "finance",
         "code_evidence": "if command -v futu >/dev/null 2>&1; then futu auth status --format json; elif [ -x \"$HOME/.futu/bin/futu\" ]; then \"$HOME/.futu/bin/futu\" auth status --format json; else echo '__FUTU_CLI_MISSING__'; fi",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/FutunnOpen/futu-cli/main/scripts/install.sh | sh",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "investing",
-        "summary_ko": "Futu의 futu CLI로 암호화폐 계좌와 잔고를 조회하고, 최대 매수·매도 수량 확인, 주문 넣기·정정·취소, 주문과 체결 내역 조회를 도와줍니다. 실제 자산이 움직이므로 계정, 거래쌍, 방향, 수량, 가격을 실행 전에 사용자에게 확인받습니다. 명령과 응답 필드는 원래 표기를 유지하고 답변은 사용자 언어로 합니다.",
+        "summary_ko": "Futu CLI로 암호화폐 계좌의 잔고와 최대 매수·매도 수량을 확인하고, 주문을 넣거나 정정·취소하며 주문과 체결 내역을 조회하도록 돕습니다. 실제 주문 전에는 미리보기를 보여 주고, 사용자가 확인한 뒤에만 실행합니다. 명령과 응답 필드는 원래 표기를 유지합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15321,11 +15383,10 @@
           "use_cases": [
             "암호화폐 주문",
             "계좌 잔고 조회",
-            "주문 체결 조회",
-            "주문 정정·취소"
+            "주문 체결 조회"
           ]
         },
-        "use_when": "퓨투 계좌에서 암호화폐 잔고를 확인하고 특정 거래쌍의 매수 주문을 넣거나 기존 주문을 정정·취소해야 할 때"
+        "use_when": "업비트나 바이낸스 같은 거래소가 아닌 Futu 계좌의 코인 잔고를 보고 비트코인 주문을 넣거나 취소해야 할 때"
       }
     },
     "g2i-ai/agents:skills/brief/SKILL.md": {
@@ -23890,29 +23951,29 @@
     "luongnv89/asm:.agents/skills/verify/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "59297b60133ed936dd57d82a010cfbde20288404",
+      "skill_md_hash": "b25183ecf82e62779deb07a7f9e3b3fc2c608c41",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "Run the commands exactly as written. Do not add retries, fixed sleeps or longer timeouts to make a step pass.",
-        "network_evidence": "Install.",
+        "category": "development",
+        "code_evidence": "npm run build > $RUN_DIR/build.log 2>&1",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "asm CLI를 빌드한 뒤 feature-map.md에 정리된 기능을 격리된 홈 폴더에서 하나씩 실행해 PASS, FAIL, UNVERIFIED로 판정합니다. 커밋 전에 변경이 기존 기능을 깨지 않았는지 확인할 때 쓰는 asm 저장소 전용 검증 절차입니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "asm CLI를 빌드한 뒤 feature-map.md에 적힌 기능들을 격리된 홈 폴더에서 차례로 실행하고, 각 기능을 PASS, FAIL, UNVERIFIED로 판정해 커밋 전 검증 결과를 남깁니다. 실행 기록과 결과 표는 실행 폴더에 보관되며 끝난 뒤 임시 파일은 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "asm 기능 검증",
-            "CLI 빌드 확인",
+            "CLI 빌드 검증",
+            "기능 회귀 테스트",
             "커밋 전 점검"
           ]
         },
-        "use_when": "asm 저장소에서 변경을 커밋하기 전에 기능 전체가 예상대로 동작하는지 확인해야 할 때"
+        "use_when": "asm에 변경을 가한 뒤 커밋하기 전에 전체 기능이 예상대로 동작하는지 확인해야 할 때"
       }
     },
     "luongnv89/claude-howto:03-skills/claude-md/SKILL.md": {
@@ -27398,60 +27459,59 @@
     "muratcankoylan/agent-skills-for-context-engineering:examples/interleaved-thinking/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "62d7967da57708551a8086951b92e6dc15aad8d8",
+      "skill_md_hash": "1911638cf43f1d2aae1d4c045482584b2dea4439",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Powered by**: MiniMax M2.1",
+        "account_evidence": "The [example package](README.md) can collect new traces and propose changes using a configured model endpoint.",
         "category": "ai-agents",
-        "code_evidence": "rto optimize \"Research AI papers\" --max-iterations 5 --generate-skill",
-        "network_evidence": "This skill uses MiniMax M2.1's interleaved thinking to provide deep insight into agent decision-making and generate concrete improvements.",
-        "requires_external_account": true,
-        "runs_external_code": true,
+        "code_evidence": "Use existing sanitized captures first.",
+        "network_evidence": "The [example package](README.md) can collect new traces and propose changes using a configured model endpoint.",
+        "requires_external_account": false,
+        "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "에이전트가 남긴 추론 과정을 분석해 맥락 저하, 도구 혼동, 지시 이탈 같은 문제를 찾아내고, 그 결과를 바탕으로 프롬프트를 고칠 방향을 제안합니다. 실패한 작업이나 성능이 떨어진 에이전트의 원인을 파악하고 개선안을 얻고 싶을 때 사용할 수 있습니다. 분석 결과는 점수와 패턴 목록으로 정리되며, 반복 개선 과정의 기록을 바탕으로 재사용할 수 있는 스킬 문서를 만드는 기능도 있습니다.",
+        "summary_ko": "실패한 에이전트 실행 기록에서 근거 없이 내려진 첫 판단 지점을 찾아내고, 같은 상황을 재현하는 절차를 설계합니다. 도구 호출과 결과를 ID로 짝지어 요청 실패, 빈 응답, 무시된 결과를 구분하고, 프롬프트나 하네스 변경을 같은 사례에 적용해 시험할 수 있도록 정리합니다. 근거가 되는 자료가 없으면 빠진 관찰을 밝히고 재현 계획을 제시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 디버깅",
-            "추론 과정 분석",
-            "프롬프트 최적화",
-            "에이전트 성능 개선"
+            "에이전트 실패 원인 분석",
+            "도구 호출 기록 검토",
+            "프롬프트 변경 검증"
           ]
         },
-        "use_when": "에이전트가 같은 종류의 작업에서 반복해서 실패해 그 원인을 추론 과정에서 찾고 프롬프트를 고쳐야 할 때"
+        "use_when": "에이전트가 같은 종류의 실패를 반복할 때 어느 단계에서 근거 없이 답했는지 찾고 싶을 때"
       }
     },
     "muratcankoylan/agent-skills-for-context-engineering:skills/bdi-mental-states/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "30853f09bd2093d474af37cacb9ff2941e657e10",
+      "skill_md_hash": "49ed8daf97bb08d3f2c45d348899ebc3802f0c4a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "외부 RDF 맥락을 에이전트의 믿음, 욕구, 의도 구조로 바꿔 모델링하는 방법을 안내합니다. 세계 상태에서 믿음을 만들고, 그 믿음이 동기가 되는 욕구와 계획을 세운 의도를 연결해 추적할 수 있는 근거 사슬을 만듭니다. 실행 결과는 다시 RDF로 내보내며, 경쟁 질의로 모델이 질문에 답하는지 검증하는 절차도 포함합니다.",
+        "summary_ko": "출근 중 에이전트가 어떤 믿음과 목표를 바탕으로 경로를 골랐는지 RDF 관찰 기록에서 되짚어 설명합니다. 근거가 뒤늦게 바뀌면 계획을 어떻게 수정해야 하는지도 시점별로 보여 줍니다. SPARQL 질의로 설명을 검증하는 방법을 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "data"
+            "researcher"
           ],
           "use_cases": [
-            "BDI 모델링",
-            "RDF 기반 에이전트 추론",
-            "에이전트 판단 추적",
-            "온톨로지 설계"
+            "에이전트 의사결정 추적",
+            "계획 수정 설명",
+            "SPARQL 검증"
           ]
         },
-        "use_when": "외부 RDF 데이터를 에이전트의 믿음과 의도로 바꾸어 판단 과정을 설명 가능하게 만들어야 할 때"
+        "use_when": "에이전트가 왜 특정 계획을 선택했는지, 그 뒤 들어온 정보가 계획을 어떻게 바꿨는지 추적해야 할 때"
       }
     },
     "musoyangrigor/gitx-skill:gitx/SKILL.md": {
@@ -32911,17 +32971,17 @@
     "remi-kailli/blender-procedural-animation-skill:skills/three-d-hands-contacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "466057bacfcee99a57c674fd8de9a4a49972c5a5",
+      "skill_md_hash": "a0d46a97d42a50041a72360012dbe520420e4ed4",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "python3 \"<skill_dir>/scripts/audit_contacts.py\" \"<track.json>\" --report \"<new_report.json>\"",
+        "category": "ai-agents",
+        "code_evidence": "Via `terminal`: `python3 \"<skill_dir>/scripts/audit_contacts.py\" \"<track.json>\" --report \"<new_report.json>\"`.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Blender로 만드는 3D 캐릭터의 손 제스처와 물체 접촉을 설계하고 검증하는 방법을 정리한 스킬입니다. 잡기, 받치기, 놓기 같은 동작의 의도를 먼저 정하고, 손가락 모양과 접촉 지점, 전환 타이밍을 나눠 다듬습니다. 접촉 점과 법선, 간격을 측정하는 감사 스크립트로 움직임 중 접촉 상태를 확인하며, 결과는 측정값과 시각 근거, 남은 문제를 구분해 보고합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "애니메이션 캐릭터의 손 제스처와 물체를 잡거나 받치는 접촉 동작을 설계하고 검증하는 방법을 안내합니다. 손의 의도와 모양을 정한 뒤 접촉 지점과 물체 기준 좌표를 맞추고, 움직임 속에서 떠 있음이나 미끄러짐, 관통이 없는지 확인합니다. 손이 없는 캐릭터에는 같은 기능을 하는 끝부분 동작으로 바꿔 적용합니다. 검사 도구로 측정 데이터의 접촉 거리와 법선을 확인할 수 있으며, 결과는 수치와 시각 증거, 남은 문제로 나누어 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -32930,12 +32990,12 @@
           ],
           "use_cases": [
             "3D 손 애니메이션",
-            "그립과 접촉 설계",
-            "접촉 충돌 검증",
-            "Blender 애니메이션"
+            "물체 잡기 동작",
+            "접촉 검증",
+            "블렌더 애니메이션"
           ]
         },
-        "use_when": "3D 애니메이션에서 캐릭터가 핸들이나 물건을 잡을 때 손이 뒤집히거나 물체를 관통하거나 미끄러지는 문제를 고쳐야 할 때"
+        "use_when": "캐릭터가 핸들이나 난간을 잡는 장면에서 손이 물체에서 뜨거나 관통해 보여 접촉을 고쳐야 할 때"
       }
     },
     "remotion-dev/skills:skills/remotion-create/SKILL.md": {
@@ -33058,17 +33118,17 @@
     "renoise-ai/renoise-plugins-official:skills/director/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "48d609588dd9b40ca15beca750c448bd43332ee4",
+      "skill_md_hash": "2e9b7af9cd5145081742bf69f924fb5481340c10",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Three.js and Blender animation, 3D product renders, simulations, motion graphics",
+        "category": "other",
+        "code_evidence": "Build exact graphics, typography, logos, UI, data, and controllable 3D in code with the available editor, sandbox, or local shell",
         "network_evidence": "With a shell, download a supplied video link with yt-dlp and register it as a material.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "제품 광고, 숏폼, 브랜드 필름, 짧은 드라마 등 영상의 기획부터 완성까지 맡아 진행합니다. 장면마다 AI 생성과 코드 제작을 나누어 쓰고, 그래픽이나 글자, 데이터처럼 정확해야 하는 부분은 코드로 만들며, 인물 연기나 배경처럼 자연스러운 움직임은 생성으로 처리합니다. 대본, 스토리보드, 샷 리스트만 필요할 때도 사용할 수 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "하나의 영상 기획을 대본, 스토리보드, 샷 리스트로 정리하고, 샷마다 AI 생성 또는 코드로 만들지 골라 완성본까지 이끄는 제작 디렉터 스킬입니다. 3D, 그래픽, 텍스트, 차트처럼 정확해야 하는 장면은 코드로 만들고 인물 연기나 배경 같은 장면은 생성하도록 나누며, 여러 장면에 나오는 인물과 화풍을 일관되게 맞추는 절차도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33078,13 +33138,13 @@
           ],
           "use_cases": [
             "영상 기획",
-            "제품 광고 영상",
-            "숏폼 영상 제작",
+            "광고 영상 제작",
             "스토리보드 작성",
-            "영상 제작 조율"
+            "숏폼 영상 제작",
+            "3D 렌더 및 모션 그래픽"
           ]
         },
-        "use_when": "제품 소개 영상이나 틱톡용 광고 영상을 처음부터 기획하고 완성해야 할 때"
+        "use_when": "제품 광고나 숏폼 영상을 처음부터 기획해서 대본과 샷 리스트를 만들고 완성까지 가야 할 때"
       }
     },
     "respira-press/agent-skills-wordpress:skills/custom-post-type-architect/SKILL.md": {
@@ -38148,17 +38208,17 @@
     "tencentedgeone/edgeone-makers-tools:skills/edgeone-makers-tools/references/makers-edge-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98bcd3161963e207b14d349de8686eebc18445bc",
+      "skill_md_hash": "e17618d6a89e8d4a5b39e573fafd18f494cce7a3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "You must enable KV Storage in the EdgeOne Makers console, create a namespace, and bind it to your project before using KV.",
+        "account_evidence": "Prerequisites: You must enable KV Storage in the EdgeOne Makers console, create a namespace, and bind it to your project before using KV.",
         "category": "development",
         "code_evidence": null,
         "network_evidence": "fetch() for outbound HTTP requests",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "EdgeOne Makers에서 V8 기반의 가벼운 엣지 함수를 만들어 간단한 API와 응답을 엣지에서 처리하는 방법을 안내합니다. 파일 경로로 라우팅을 잡고, HTTP 메서드별 핸들러와 동적 경로를 나누어 쓰며, KV 저장소 읽기·쓰기와 환경 변수 접근을 다룹니다. Node.js 내장 모듈과 npm 패키지는 쓸 수 없어 Web 표준 API 중심으로 코드를 작성합니다.",
+        "summary_ko": "EdgeOne Makers에서 V8 기반의 가벼운 엣지 함수를 만들어 간단한 API를 구현하는 방법을 안내합니다. 경로별 라우팅, HTTP 메서드 처리, 동적 경로, 요청과 응답 처리, KV 저장소 읽기와 쓰기, 환경 변수 사용을 예제 코드와 함께 다룹니다. Node.js 내장 모듈과 npm 패키지는 쓸 수 없고, 코드 크기와 실행 시간 제한이 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38166,12 +38226,12 @@
           ],
           "use_cases": [
             "엣지 함수 작성",
-            "API 라우팅",
+            "API 엔드포인트 구현",
             "KV 저장소 연동",
-            "EdgeOne Makers 배포"
+            "동적 라우팅"
           ]
         },
-        "use_when": "EdgeOne Makers에서 지연 시간이 짧은 간단한 API를 만들고 KV 저장소에 값을 저장해야 할 때"
+        "use_when": "EdgeOne Makers에서 지연 시간이 짧은 API 엔드포인트를 엣지에 올리고 KV 저장소에 값을 읽고 쓰는 함수를 만들어야 할 때"
       }
     },
     "tenfoldmarc/video-edit-skill:SKILL.md": {
@@ -42906,19 +42966,19 @@
     "yzhao062/anywhere-agents:packages/pypi/anywhere_agents/composer/skills/implement-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0bc121d8c087af98cfc39d3cd54ac432ffa9c467",
+      "skill_md_hash": "44f4344913270be51d6509d0a5893798c2f9e124",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run `<diff command chosen in Phase 1b>` to see the diff.",
-        "network_evidence": "Only if the user asks for Auto-terminal channel; relies on dispatch scripts that call external CLIs.",
+        "account_evidence": "Auto-terminal reviewer backends such as Codex, Claude, Agy, or Grok require their own installed CLI and credentials to dispatch, and the skill cannot run Auto-terminal without them",
+        "category": "productivity",
+        "code_evidence": "Run `<python> <scripts-dir>/style-audit.py --repo <repo>`, resolving `<scripts-dir>` through the same lookup order as the other scripts.",
+        "network_evidence": "Only if the reviewer CLI is installed (e.g., `npx` or `pip install` is used for dispatchers)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "작성한 변경 사항을 다른 AI 에이전트가 검토하게 하고, 받은 피드백을 Blocking, Important, Nit 등으로 나눠 정리한 뒤 수정하고 다시 검토하는 과정을 반복합니다. 코드, 논문, 제안서, 일반 글 모두에 쓸 수 있으며, 검토자는 Codex, Claude, Agy, Grok 중에서 고르거나 직접 복사해 전달하는 방식으로 연결합니다. 각 라운드마다 지적 사항의 처리 결과를 기록해 루프가 언제 끝나야 하는지 판단하도록 돕습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "스테이지된 변경이나 계획 문서를 다른 AI 에이전트가 검토하게 하고, 받은 지적을 분류해 반영하는 과정을 여러 차례 반복합니다. 코드, 논문, 제안서, 일반 텍스트 모두 다룰 수 있으며, 지적마다 반영·보류·재확인 여부를 정해 수정본을 다시 검토받습니다. 검토자는 Codex, Agy, Claude, Grok 중에서 고를 수 있고, 검토 결과는 Review 파일로 저장되어 최종 정리에 쓰입니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "researcher",
@@ -42926,12 +42986,13 @@
           ],
           "use_cases": [
             "코드 리뷰",
+            "계획 검토",
             "논문 검토",
             "제안서 검토",
-            "피드백 반영 루프"
+            "검토 피드백 정리"
           ]
         },
-        "use_when": "staged 변경이나 계획 문서를 다른 에이전트에게 검토받고 지적 사항을 반영하며 여러 라운드 반복해야 할 때"
+        "use_when": "스테이지한 코드 변경이나 작성 중인 문서를 다른 에이전트에게 여러 차례 검토받고 피드백을 정리해야 할 때"
       }
     },
     "yzmw123/dify-workflow-dsl-skill:SKILL.md": {
@@ -43980,11 +44041,6 @@
     }
   },
   "summary_failures": {
-    "0x0funky/agent-sprite-forge:skills/generate2dsprite/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "b674411e2d06231c9c0ab83e8686ec78139c6648"
-    },
     "2389-research/binary-re:skills/static-analysis/SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
