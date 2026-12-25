@@ -1164,20 +1164,49 @@
         "use_when": "중국어로 쓴 장면 설명을 16:9나 세로형 AI 이미지로 빠르게 뽑아 보고 싶을 때"
       }
     },
+    "agentic-os-org/anolisa:benchmark/claweval-runner/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6d13197d027be90787c7942110dcdf6b8ecc3e30",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": null,
+        "network_evidence": "# ce-runner MCP server names",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "test-writing",
+        "summary_ko": "ClawEval 벤치마크 작업을 실행할 때 작업별 MCP 서버 이름을 안정적으로 만들고, 세션 기록(트랜스크립트)을 정확히 찾아 채점하도록 돕는 러너 도구의 동작 규칙을 정리한 문서입니다. 긴 작업 ID나 특수문자가 있는 ID도 도구 이름이 어긋나지 않도록 처리하며, 변경된 세션 파일이 여럿이면 채점하지 않고 재시도 가능한 상태로 표시합니다. 보고서 생성 시에는 task.yaml의 잘못된 값을 빈 텍스트로 처리해 분석 스크립트가 중단되지 않게 합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "벤치마크 실행",
+            "세션 트랜스크립트 매칭",
+            "MCP 서버 이름 처리",
+            "테스트 보고서 생성"
+          ]
+        },
+        "use_when": "ClawEval 벤치마크 작업 결과가 세션 파일을 찾지 못하거나 MCP 도구 이름이 어긋나 채점이 빠질 때"
+      }
+    },
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7e26ca4a6f5995a5731fb9f906c18438cb335ff3",
+      "skill_md_hash": "9ad82757246886ff5f637a94240646bba21ed1b0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Write the following to `~/.claude/settings.json`:",
+        "account_evidence": "Method A: Native Installer (Recommended)",
         "category": "development",
         "code_evidence": "bash scripts/install-claude-code.sh",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 설정하는 절차를 안내합니다. 네이티브 설치를 먼저 시도하고 실패하면 npm, nvm 순서로 전환하며, 필요한 시스템 패키지도 확인합니다. 설치 뒤에는 DashScope(Qwen) 같은 외부 API 엔드포인트를 settings.json에 설정하는 방법도 함께 다룹니다.",
+        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 기본 설정을 끝내 줍니다. 네이티브 설치를 먼저 시도하고 실패하면 npm, nvm 순서로 대체 방법을 안내합니다. 필요하면 DashScope(Qwen) 같은 외부 API 주소와 키를 settings.json에 설정하는 과정도 도와주며, 설치 후 버전 확인과 간단한 테스트 실행으로 동작을 점검합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1185,11 +1214,12 @@
           ],
           "use_cases": [
             "Claude Code 설치",
-            "리눅스 개발 환경 구성",
-            "DashScope API 설정"
+            "리눅스 개발 환경 설정",
+            "npm 설치 대체 경로",
+            "API 제공자 설정"
           ]
         },
-        "use_when": "리눅스 서버나 PC에 Claude Code를 처음 설치하고 Qwen 같은 제3자 API로 연결하고 싶을 때"
+        "use_when": "리눅스 서버나 개발 환경에 Claude Code를 처음 설치하고 Qwen 같은 외부 API로 연결해야 할 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -4208,30 +4238,30 @@
     "athola/night-market-flow:.claude/skills/night-market-collective-memory/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d1e1b5f623651867e4ce3d6cefdb16c061a35350",
+      "skill_md_hash": "6453c7497573764a8c9908dc8a235a2819a47ecf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "rg -il \"your terms\" docs/research/ docs/adr/ CHANGELOG.md",
+        "code_evidence": "gh api graphql -f query='",
         "network_evidence": "gh api graphql -f query='",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "night-market 저장소의 공동 기억 장치를 다루는 스킬입니다. 과거의 설계 결정, 토론, 교훈을 다시 조사하기 전에 먼저 찾아보게 하고, 새로 얻은 지식은 디스커션, 의사 결정 일지, ADR 중 알맞은 곳에 나누어 기록하도록 안내합니다. 기록 층위를 고르는 기준과 최근 학습 다이제스트가 끊겼는지 점검하는 방법도 함께 알려 줍니다.",
+        "summary_ko": "night-market-flow 저장소에서 GitHub Discussions, 결정 저널, ADR에 쌓인 프로젝트 기록을 먼저 찾아보도록 돕습니다. 이미 정해진 설계나 과거 논의를 다시 조사하기 전에 어디에 무엇이 남아 있는지 확인하고, 새 결정이나 교훈을 알맞은 기록 층에 나누어 남기는 절차를 안내합니다. Discussion을 새로 만들거나 댓글을 달기 전에는 사용자의 확인을 받습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "과거 결정 검색",
-            "설계 결정 기록",
-            "ADR 관리",
-            "의사 결정 일지 작성"
+            "프로젝트 기록 검색",
+            "의사결정 기록",
+            "ADR 조회",
+            "GitHub Discussions 관리"
           ]
         },
-        "use_when": "같은 저장소의 과거 결정이나 실패를 다시 조사하기 전에 기존 기록부터 찾아봐야 할 때"
+        "use_when": "이미 검토했던 설계나 실패 원인을 다시 조사하기 전에 프로젝트 기록부터 확인해야 할 때"
       }
     },
     "atian-create/lingzao-skill:skills/xhs-account-diagnosis/SKILL.md": {
@@ -4327,17 +4357,17 @@
     "augustusw/audio-tldr-skill:skills/audio-tldr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dd45f10ec7724dc7b6adc56090d1b228df8875ff",
+      "skill_md_hash": "d99e5895758899a9acf8914f4cad7eb9d71639a3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "audio",
+        "category": "research",
         "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/correct.py\" prepare \"<URL or file path>\"",
-        "network_evidence": "`downloading: 1m00s elapsed` for a URL, then:",
+        "network_evidence": "Give it a YouTube/podcast URL or a local audio/video file — it uses a YouTube video's human-written captions",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "audio",
-        "summary_ko": "유튜브 영상, 팝캐스트, 로컬 오디오·비디오 파일의 내용을 받아쓰기한 뒤 핵심 요점, 요약, 번역 중 원하는 형태로 정리해 줍니다. 같은 원본을 다른 관점으로 다시 요약할 때는 받아쓰기 결과를 재사용해 처음부터 다시 받아쓰지 않습니다. 이름이나 용어가 음성 때문에 잘못 적힌 부분은 발음이 비슷한 표기를 찾아 고칩니다.",
+        "subcategory": "web-research",
+        "summary_ko": "유튜브 영상, 팟캐스트, 로컬 오디오·비디오 파일의 내용을 핵심 요점과 요약으로 정리해 줍니다. 유튜브 영상은 사람이 올린 자막을 활용하고, 그 밖의 파일은 음성을 글로 옮긴 뒤 내용을 정리합니다. 한 번 옮긴 내용은 저장해 두어, 같은 자료를 다른 관점으로 요약하거나 번역해 달라고 할 때 다시 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4346,11 +4376,12 @@
           "use_cases": [
             "영상 요약",
             "팟캐스트 요약",
-            "음성 번역",
-            "핵심 요점 정리"
+            "음성 받아쓰기",
+            "핵심 정리",
+            "번역"
           ]
         },
-        "use_when": "한 시간짜리 팟캐스트나 강의 영상의 핵심만 빠르게 파악하고 싶을 때"
+        "use_when": "긴 강의나 팟캐스트를 끝까지 듣지 않고 핵심만 빠르게 파악해야 할 때"
       }
     },
     "avivgerz-hue/glowup-ui:skills/glowup-ui/SKILL.md": {
@@ -6609,17 +6640,17 @@
     "brycewang-stanford/auto-empirical-research-skills:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c2ae63fd2fa1da20149cd974eeb0b87866c631a",
+      "skill_md_hash": "d03b06fbc738c25189228126c2185e91294b57c3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "research",
         "code_evidence": "python3 scripts/find-skill.py \"staggered difference-in-differences event study\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "실증 연구 요청을 1,151개 스킬로 이루어진 카탈로그에서 알맞은 스킬 하나로 연결해 줍니다. 인과추론, 계량경제, 복제, 데이터 수집, 원고 작성, 심사 대응, 인용 확인, AIGC 문체 교정 등 단계별로 분류하고, 선택한 스킬의 SKILL.md만 읽어 진행하도록 안내합니다. 원데이터에서 Word 원고까지 이어지는 전체 파이프라인으로 가는 입구 역할도 합니다.",
+        "subcategory": "academic",
+        "summary_ko": "실증 연구 요청을 1,152개 스킬 카탈로그에서 단계별로 골라 해당 스킬 하나만 불러오는 라우터입니다. 인과추론, 계량경제, 재현, 데이터 수집, 원고 작성, 심사 대응, 인용 확인, AIGC 흔적 수정, 원데이터부터 Word 원고까지의 전체 흐름을 다룹니다. 전체 저장소를 한꺼번에 읽지 않고 필요한 스킬의 SKILL.md만 읽도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6627,13 +6658,13 @@
             "data"
           ],
           "use_cases": [
-            "실증 연구 스킬 라우팅",
-            "계량경제 분석 방법 찾기",
-            "논문 작성 워크플로",
-            "인용 확인과 심사 대응"
+            "실증 연구 설계",
+            "계량경제 분석",
+            "논문 원고 작성",
+            "인용 확인"
           ]
         },
-        "use_when": "실증 논문에 필요한 분석 방법이나 작업 단계에 맞는 스킬을 찾아야 할 때"
+        "use_when": "연구 설계나 방법에 맞는 실증 분석 스킬을 찾아 원데이터부터 Word 원고까지 진행하려 할 때"
       }
     },
     "brycewang-stanford/free-research-crew:crew/skills/status/SKILL.md": {
@@ -9885,17 +9916,17 @@
     "daymade/claude-code-skills:debugging-network-issues/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "260765dd70947c08f84b19b6adf622456774d6e7",
+      "skill_md_hash": "f6d46d588e746cb5d2ebc48445166fafe43bb7d0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "curl -sS -o \"$A_BODY\" --max-time \"$BUDGET\" \\",
+        "code_evidence": "B=$(timeout \"$BUDGET\" ssh <host> 'cat /dev/zero' 2>/dev/null | wc -c)",
         "network_evidence": "\"http://<host>:<port>/<a-large-object>\" || A_RC=$?",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "네트워크, 스트리밍, 프로토콜 장애에서 원인을 한 줄의 로그만 보고 단정하지 않도록, 가설마다 반증 조건을 정한 뒤 경로를 한 단계씩 바꿔 가며 원인이 있는 계층을 좁혀 줍니다. 모든 요청이 성공하는데 전송 속도만 떨어지는 경우에는 같은 방향과 같은 시간 예산으로 두 경로의 속도를 재어 공유 경로 문제인지 확인하는 방법을 안내합니다. 조사 과정은 증상, 근거, 실험, 수정 검증으로 나누어 기록합니다.",
+        "summary_ko": "증상이 모호하거나 한 줄 로그로 원인을 단정하기 어려운 네트워크·스트리밍·프로토콜 장애를 다룹니다. 가설마다 반증 조건을 먼저 정하고, 같은 요청을 경로만 바꿔 비교하는 계층별 격리 실험으로 어느 구간이 원인인지 좁혀 갑니다. 모든 응답이 200인데 전송만 느린 경우에도 전송 속도를 측정해 두 경로를 비교하는 방법을 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -9903,11 +9934,12 @@
           ],
           "use_cases": [
             "네트워크 장애 원인 분석",
-            "스트리밍 끊김 진단",
-            "처리량 저하 조사"
+            "SSE 스트리밍 끊김 진단",
+            "처리량 저하 조사",
+            "CDN 타임아웃 분석"
           ]
         },
-        "use_when": "SSE 스트림이 일정 시간 뒤 끊기거나 모든 요청이 200으로 성공하는데 전송만 느려, 로그 한 줄로 원인을 단정하기 어려울 때"
+        "use_when": "SSE 스트림이 약 130초 뒤 끊기거나 연결이 리셋되는데 로그 한 줄로는 원인을 특정할 수 없을 때"
       }
     },
     "deanpeters/product-manager-skills:skills/agent-orchestration-advisor/SKILL.md": {
@@ -11729,32 +11761,30 @@
     "edyx0/precise-3d:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "283f93bf8999e458b24598ca7cc7fbc1611f82c6",
+      "skill_md_hash": "87d25065612dee9856ecb534678efd34224a1abf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Use when modelling a head or body from a character sheet in Blender by script",
-        "network_evidence": "[Motion Ground](https://github.com/egebese/motion) as an inspector",
+        "code_evidence": "Build a 3D character that matches its approved drawing detail by detail",
+        "network_evidence": "For foot slide in an exported GLB walk, [references/foot-slide.md](references/foot-slide.md) explains how to use [Motion Ground](https://github.com/egebese/motion) as an inspector",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "승인된 캐릭터 시트를 기준으로 3D 머리와 몸을 세부까지 맞춰 모델링하는 순서와, 기성 애니메이션 클립을 발 미끄러짐이나 떨림 없이 이어 붙이는 방법을 안내합니다. 원본을 보존한 채 측정으로 차이를 찾고 필요한 부분만 고치며, 판단은 점수 대신 검토자가 볼 장면으로 하도록 정리되어 있습니다. 여러 인물이 앉아 대화하는 장면과 표정 작업까지 단계별 참고 문서로 제공합니다.",
+        "summary_ko": "시트 그림에 맞춰 3D 캐릭터의 머리와 몸을 단계별로 모델링하고, 기성 애니메이션 클립을 발이 미끄러지거나 떨리거나 팔다리가 겹치지 않게 이어 붙이는 방법을 안내합니다. 원본 그림과 클립을 먼저 측정하고, 작은 변경을 하나씩 적용한 뒤 검수자가 실제로 볼 화면을 나란히 비교하도록 진행합니다. 앉아서 대화하는 여러 인물의 장면과 표정, 발 미끄럼 점검 절차도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
             "3D 캐릭터 모델링",
             "애니메이션 클립 연결",
-            "발 미끄러짐 점검",
-            "표정 작업",
-            "다인 앉은 장면 연출"
+            "발 미끄럼 점검",
+            "게임 엔진 애니메이션"
           ]
         },
-        "use_when": "승인된 캐릭터 시트대로 3D 캐릭터를 만들거나 걷기·앉기 클립이 어색하게 보여 검토자에게 보내기 전 점검해야 할 때"
+        "use_when": "승인된 캐릭터 시트를 Blender 스크립트로 3D 모델링했는데 검수자가 그림과 다르다고 할 때"
       }
     },
     "efounders/10x-method-skills:skills/bant-qualifier/SKILL.md": {
@@ -14107,31 +14137,31 @@
     "gaurav-gosain/tuios:skills/tuios/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "69201dbbbe8d316efec8a565130cff998d11e36f",
+      "skill_md_hash": "6783c806ec5b4f932e3a2548da588f8f91c0b580",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "tuios run -s \"$TUIOS_SESSION\" -w build --timeout 600000 -- make test",
-        "network_evidence": "Copy a file or a folder to or from another machine. Use this, not scp or rsync.",
+        "code_evidence": "tuios cp --json --conflict skip ./report.pdf HOST:",
+        "network_evidence": "tuios cp --json --conflict skip ./report.pdf HOST:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "tuios 창 안에서 실행 중인 에이전트가 같은 세션의 다른 창을 읽고 입력하며, 다른 에이전트의 답을 기다리거나 메일로 소통하는 방법을 안내합니다. 작업 상태를 알리고, 사람에게 질문하거나 폼을 보여 주며, 다른 기기와 파일을 주고받는 명령도 다룹니다.",
+        "summary_ko": "tuios 창 안에서 실행 중인 에이전트가 같은 세션의 다른 패널을 읽고 입력하며, 다른 에이전트에게 작업을 맡기고 답을 받는 방법을 안내합니다. 패널 상태를 보고하고, 사람에게 질문하거나 확인을 기다리며, tuios cp로 다른 컴퓨터와 파일을 주고받는 절차도 다룹니다. 여러 에이전트를 조율하는 작업 흐름에 맞춰 명령을 골라 쓰도록 돕습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
-            "tuios 창 제어",
-            "에이전트 간 협업",
-            "작업 상태 보고",
-            "파일 복사"
+            "에이전트 협업",
+            "터미널 패널 제어",
+            "원격 파일 복사",
+            "작업 상태 보고"
           ]
         },
-        "use_when": "tuios 창에서 돌아가는 에이전트가 다른 에이전트에게 작업을 맡기고 결과를 받아야 할 때"
+        "use_when": "tuios 패널에서 작업 중인 에이전트가 다른 에이전트와 협업하거나 다른 컴퓨터로 파일을 옮겨야 할 때"
       }
     },
     "gauss314/skills:skills/alpaca-trading/SKILL.md": {
@@ -23934,7 +23964,7 @@
     "luongnv89/asm:skills/find-me-skills/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e79199ab80e7b76e834e126752b465d4150b4c09",
+      "skill_md_hash": "650e60d0b1eaa75c0a2bdde7d6e474772c83f0a4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -23944,12 +23974,11 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "목표나 프로젝트 상황을 말하면 필요한 Agent Skill을 찾아 실행 순서대로 정리해 줍니다. 각 스킬이 맡는 역할과 단계별 입력·출력을 보여 주고, 승인한 계획은 한 번에 설치할 수 있는 번들 파일로 만들어 줍니다. 이미 설치된 스킬은 번들에서 제외합니다.",
+        "summary_ko": "프로젝트 목표나 현재 상황을 대화로 정리한 뒤, 실제 asm 카탈로그에서 맞는 Agent Skill을 찾아 실행 순서가 있는 단계별 계획으로 보여 줍니다. 승인하면 한 번에 설치할 수 있는 번들 파일을 만들어 설치 명령을 안내합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "general",
-            "developer"
+            "general"
           ],
           "use_cases": [
             "스킬 탐색",
@@ -23957,7 +23986,7 @@
             "스킬 번들 설치"
           ]
         },
-        "use_when": "프로젝트에 어떤 스킬이 맞는지 모르고, 어떤 순서로 실행할지 정해야 할 때"
+        "use_when": "앱을 만들고 있는데 마케팅을 처음부터 해야 해서 어떤 스킬을 어떤 순서로 써야 할지 모를 때"
       }
     },
     "luongnv89/asm:skills/refresh-index/SKILL.md": {
@@ -29755,29 +29784,30 @@
     "okx/onchainos-skills:skills/okx-dapp-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "19b93d430b78d231ad3a0235c7977ce962c76260",
+      "skill_md_hash": "2146c1f78a9a92a09b49042bb58b697775512988",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "npx skills add okx/plugin-store --skill \"$TARGET_PLUGIN\" --yes --global",
-        "network_evidence": "curl -fsSL --max-time 5 \"https://api.github.com/repos/okx/plugin-store/contents/skills\" 2>/dev/null",
+        "category": "finance",
+        "code_evidence": "SKILLS_LIST=$(npx skills list 2>/dev/null)",
+        "network_evidence": "curl -fsSL --max-time 5 \"https://api.github.com/repos/okx/plugin-store/contents/skills\" 2>/dev/null \\",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "이 스킬은 지원되는 DApp 관련 요청을 해당 OKX 플러그인으로 연결합니다. 사용자가 Polymarket, Aave, Hyperliquid 같은 프로토콜에서 작업하거나 비교·조회하려 할 때 적합한 플러그인을 찾아 설치 여부를 먼저 확인하고, 설치된 뒤에는 원래 요청을 그 플러그인으로 이어 처리합니다. 지원 목록에 없는 DApp은 가까운 대안을 제시하며, 서명이나 트랜잭션 전송은 이 라우터가 직접 하지 않습니다.",
+        "subcategory": "finance",
+        "summary_ko": "Aave, Hyperliquid, Polymarket 등 지원되는 DApp에 관한 요청을 해당 프로토콜 전용 OKX 플러그인으로 연결해 줍니다. 필요한 플러그인이 없으면 설치 여부를 먼저 확인하고, 원래 요청을 그 플러그인으로 이어서 처리합니다. 목록에 없는 DApp은 비슷한 대안과 일반 DeFi 경로를 안내하고, 여러 DApp을 비교해 고를 때도 도움을 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "DApp 라우팅",
-            "DeFi 프로토콜 선택",
-            "플러그인 설치 안내"
+            "DApp 찾기",
+            "DeFi 프로토콜 비교",
+            "예측 시장 베팅",
+            "프로토콜 전용 작업 연결"
           ]
         },
-        "use_when": "특정 DEX나 렌딩 프로토콜에서 스왑, 예치, 포지션 조회를 하려는데 어떤 플러그인을 써야 할지 모를 때"
+        "use_when": "Aave나 Hyperliquid 같은 DApp에서 예치, 스왑, 베팅을 하려는데 어떤 플러그인을 써야 할지 모를 때"
       }
     },
     "ollygarden/opentelemetry-agent-skills:skills/otel-collector/SKILL.md": {
@@ -30129,7 +30159,7 @@
     "openartifactsai/open-artifacts:artifact-types/slides/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "67492c94cf63f10709a0fff1969bcd5a78ce9ec2",
+      "skill_md_hash": "9bc97be095c01b94a685c8e2d6064387f8a57608",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -30139,21 +30169,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "발표 자료 한 벌을 로컬 파일로 만들고 고칠 수 있습니다. 각 슬라이드는 HTML로 저장되며, 슬라이드 목록과 개요 화면에서 순서를 확인하고 글과 스타일을 직접 바꾸거나 발표자 노트와 화면 전환을 넣을 수 있습니다. 요청이나 댓글을 에이전트에게 보내 수정을 맡기는 방식으로 진행하며, 완성한 덱은 PDF, HTML, PowerPoint로 내보낼 수 있습니다.",
+        "summary_ko": "발표, 보고, 강연에 쓸 슬라이드 덱을 제목, 슬라이드 순서, 개요, 글꼴을 갖춘 한 벌로 만들어 줍니다. 각 슬라이드는 기본 16:9 화면에 맞춰 만들어지며, 화면에서 글자와 배치를 직접 고치고 발표자 노트와 화면 전환 효과를 넣을 수 있습니다. 완성된 덱은 전체 화면 발표나 PDF, PowerPoint, HTML 파일로 내보낼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "product",
-            "marketer",
             "general"
           ],
           "use_cases": [
             "발표 자료 제작",
-            "슬라이드 편집",
-            "PDF 내보내기"
+            "슬라이드 수정",
+            "PDF·PPTX 내보내기"
           ]
         },
-        "use_when": "보고, 강의, 제안 발표에 쓸 슬라이드 덱을 처음 만들거나 기존 덱의 슬라이드를 고쳐야 할 때"
+        "use_when": "발표, 보고, 강연에 쓸 슬라이드 덱을 새로 만들거나 기존 덱의 내용과 배치를 고쳐야 할 때"
       }
     },
     "openclaw/clawhub:.agents/skills/axiom-alerting/SKILL.md": {
@@ -33925,29 +33954,30 @@
     "rohasnagpal/legal-ai-skills:plugins/legal-ai-skills/skills/activity-decision-logger/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "07792888e8357e6bd2fdd2fe59034ea25f8b23cb",
+      "skill_md_hash": "94b3cf8d8891eb57ee89ea997ce9933441007110",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "legal",
         "code_evidence": "node <skill-directory>/scripts/append-log.mjs <authorised-matter-directory> < entry.json",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "법률 사건의 활동과 결정 기록을 출처, 조치 내용, 결정 이유, 불확실성, 수정 이력, 승인 여부와 함께 남기는 스킬입니다. 기록은 관찰된 작업과 밝혀진 결정 중심으로 쌓이며, 수정이나 대체 결정은 기존 항목을 지우지 않고 새 항목으로 덧붙입니다. 기록 누락은 따로 보고하고, 로그 파일에 항목을 추가하는 보조 스크립트를 쓸 수 있습니다.",
+        "subcategory": "legal",
+        "summary_ko": "법률 업무용 플러그인의 사건 기록 스킬로, 사건별 작업 내역과 결정의 근거, 불확실한 점, 수정과 승인 이력을 출처와 함께 정리합니다. 관찰된 작업과 사용자가 밝힌 결정만 남기며 모델의 내부 사고 과정은 기록하지 않고, 수정은 기존 항목을 지우지 않고 덧붙입니다. 기록에서 빠진 부분과 누락 가능성도 함께 짚어 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "사건 활동 기록",
-            "결정 사유 기록",
-            "감사 로그 관리"
+            "사건 기록 관리",
+            "의사결정 기록",
+            "작업 이력 정리",
+            "수정 이력 관리"
           ]
         },
-        "use_when": "법률 사건에서 누가 무엇을 언제 했고 왜 그렇게 결정했는지 감사 가능한 기록을 남겨야 할 때"
+        "use_when": "사건 작업의 결정 근거와 수정 이력을 출처와 함께 남기고, 기록에서 빠진 부분을 점검해야 할 때"
       }
     },
     "rohitg00/skillkit:skills/find-skills/SKILL.md": {
@@ -44364,7 +44394,7 @@
     "minih3/video-skills:skills/ad-hook-swap/SKILL.md": {
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
-      "skill_md_hash": "77b4a5fd5e525077fb1e3ff867496792af04f554"
+      "skill_md_hash": "9192a0e7714a38b81d7416523a00201e9e0de1f7"
     },
     "motherduckdb/agent-skills:skills/motherduck-create-flight/SKILL.md": {
       "prompt_version": "v6",
