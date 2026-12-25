@@ -5391,6 +5391,35 @@
         "use_when": "Android와 iOS, 데스크톱을 하나의 Compose Multiplatform 프로젝트로 만들면서 플랫폼별 코드를 어디에 둘지 정해야 할 때"
       }
     },
+    "atlas-agents-hub/muse-hub:skills/shared/consent-and-effects/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a5fd258cf00abbe542b52708447b178d595d601b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "역할 라벨이나 설정 파일만으로 도구 사용 권한이 생기지 않도록, 워크플로가 도구를 호출하거나 데이터를 바꾸거나 외부 서비스에 접속하기 전에 실제 권한과 사용자 지시, 작업 성격을 확인하는 절차입니다. 비용, 개인정보 범위, 수신자, 재시도 여부와 중단 조건을 기록하고 필요한 승인을 받게 합니다. 실행 뒤에는 결과를 다시 조회해 확인하며, 결과가 불확실하면 그 상태를 그대로 남기도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "에이전트 권한 관리",
+            "외부 서비스 호출 승인",
+            "작업 전 점검"
+          ]
+        },
+        "use_when": "에이전트가 외부 API를 호출하거나 고객 데이터를 수정하기 전에 어떤 승인이 필요한지 정리해야 할 때"
+      }
+    },
     "atlasomnia/donna-starter:skills/dogfood/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11596,6 +11625,36 @@
         "use_when": "실제 아이폰이나 아이패드에서 설정 메뉴나 앱 화면을 반복 조작하거나 앱 충돌 로그를 확인해야 할 때"
       }
     },
+    "deusyu/translate-book:.agents/skills/translate-book-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "00669a884f5947787cbe6030d7a91b4fa834cff2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 -B .agents/skills/translate-book-design/scripts/visual_check.py",
+        "network_evidence": "python3 -m pip install playwright",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "번역된 책의 HTML 리더, 이중 언어 배치, 목차, 글꼴, 전자책 템플릿을 설계하고 여러 화면 너비에서 렌더링해 확인하는 작업을 돕습니다. 스크린샷을 직접 보며 레이아웃과 인쇄 결과의 결함을 찾아 토큰이나 템플릿 단계에서 고치고 다시 검증합니다. 일반 책 번역에는 필요하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "HTML 리더 디자인",
+            "이중 언어 레이아웃",
+            "전자책 템플릿 검증",
+            "반응형 화면 점검"
+          ]
+        },
+        "use_when": "번역 책의 HTML 리더나 전자책 템플릿 레이아웃을 바꾸고 여러 화면 크기에서 결과를 확인해야 할 때"
+      }
+    },
     "devcelio/resume-template:skills/build-pdf/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -15876,17 +15935,17 @@
     "galleonlabs/hypergrok-trading-desk:skills/desk-execution-protocol/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6b669593087ae113ecac904aa54346434da8d093",
+      "skill_md_hash": "8ed39ede156b458a5658e1efdd4abe578a27695b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Query `userRole` for the public API wallet address on this network: require `role: agent` and `data.user` equal to the ticket's account.",
+        "account_evidence": "`HYPERLIQUID_ACCOUNT_ADDRESS` equals the ticket's account. Query `userRole` for the public API wallet address on this network: require `role: agent` and `data.user` equal to the ticket's account.",
         "category": "finance",
         "code_evidence": "Send exactly once. Do not wrap the send in a retry loop. Set a finite timeout (10-15 seconds is plenty).",
-        "network_evidence": "Query `userRole` for the public API wallet address on this network: require `role: agent` and `data.user` equal to the ticket's account.",
+        "network_evidence": "Query `userRole` for the public API wallet address on this network",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "investing",
-        "summary_ko": "승인된 거래 티켓을 하이퍼리퀴드에 한 번만 전송하고, 전송 전 점검표와 결과 대조까지 맡는 실행 절차입니다. 전송 전에는 네트워크, 계정, 가격, 주문 형식, 중복 방지 식별자를 확인하고, 결과가 불분명하면 재전송 없이 주문 상태를 조회해 실제 체결 여부를 맞춰 보게 합니다. 취소, 정정, 레버리지 변경, 청산 같은 후속 조치도 각각 별도 승인 단계로 나눠 기록합니다.",
+        "summary_ko": "승인된 주문 티켓을 하이퍼리퀴드에서 한 번만 전송하고 결과를 대조하는 절차를 정리합니다. 전송 전 점검 항목, 주문 형식 규칙, 응답이 불확실할 때의 처리, 체결 보고서 작성 방법을 다룹니다. 트레이딩 데스크 안에서 실행 담당자가 쓰는 운영 지침입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -15894,12 +15953,13 @@
             "general"
           ],
           "use_cases": [
-            "암호화폐 선물 주문 실행",
-            "주문 전송 결과 대조",
-            "거래 티켓 승인 절차 관리"
+            "암호화폐 주문 실행",
+            "주문 전송 점검",
+            "체결 대조",
+            "실행 보고서 작성"
           ]
         },
-        "use_when": "승인된 매매 티켓을 실제로 하이퍼리퀴드에 보내거나 취소, 정정, 청산해야 할 때"
+        "use_when": "승인된 매매 티켓을 거래소에 보내기 전후로 점검하고 주문 상태를 대조해야 할 때"
       }
     },
     "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/game-ui-ux/SKILL.md": {
@@ -19310,17 +19370,17 @@
     "imbad0202/academic-research-skills:academic-paper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "87ab0e2408af84af529b5ce9307814f2e78954fd",
+      "skill_md_hash": "491c26af209c04eb7003e898d5dbaa944adddbc0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "Phase 7 formatting runs Pandoc and LaTeX conversions, and revision mode runs scripts/ars_apply_revision_patch.py",
-        "network_evidence": "citation verification via DOI or WebSearch is required for every citation",
+        "category": "documents",
+        "code_evidence": "Phase 7 formatter runs Pandoc and LaTeX output, and the citation check mode includes a script step: scripts/check_acronyms.py --scopes body",
+        "network_evidence": "Citation verification requires looking up DOIs or running WebSearch for every citation, as stated in the Anti-Patterns table: Every citation must be verified via DOI or WebSearch",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "연구 질문과 자료를 바탕으로 논문을 단계별로 구성해 주는 학술 논문 작성 도구입니다. 설정 인터뷰, 문헌 탐색 전략, 논문 구조와 개요, 논거 구성, 초안 작성, 인용 점검, 이중 언어 초록, 모의 동료 심사를 거쳐 LaTeX, DOCX, PDF, Markdown 형식의 결과물을 만듭니다. 기존 원고의 일부를 고치거나 심사의견을 정리하고 반론 초안을 점검하는 모드도 함께 제공합니다.",
+        "subcategory": "office",
+        "summary_ko": "논문의 설정 확인부터 문헌 조사, 구조 설계, 초안 작성, 인용 검사, 한영 초록, 모의 심사, LaTeX·DOCX·PDF 출력까지 단계별로 진행해 학술 논문 초안을 만드는 스킬입니다. 기존 원고의 일부 수정, 심사 의견 정리, 인용 확인, 답변서 점검, AI 사용 고지 작성 같은 모드도 있습니다. 각 단계마다 사용자가 설정과 개요를 확인하며 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19330,12 +19390,12 @@
           "use_cases": [
             "논문 초안 작성",
             "논문 수정",
+            "인용 검사",
             "초록 작성",
-            "인용 점검",
             "심사 의견 정리"
           ]
         },
-        "use_when": "연구 결과를 학술지 투고용 논문 초안으로 정리해야 하거나, 받은 심사 의견에 맞춰 원고를 수정해야 할 때"
+        "use_when": "심사 의견을 받은 논문의 수정 로드맵을 정리하고 답변 방향을 정해야 할 때"
       }
     },
     "imbad0202/academic-research-skills:sr-screener/SKILL.md": {

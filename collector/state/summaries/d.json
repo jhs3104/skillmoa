@@ -10048,45 +10048,45 @@
     "deadinternetstudios/100x-engineer-skill:skills/100x-solo/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7018963ccb99cf7e5e0a42bf7417720fc3e11a04",
+      "skill_md_hash": "307aeec94282d05eacaaf6dbf6d320182937fa56",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "100x init",
-        "network_evidence": "Browser checks use Playwright, which `100x browsers` installs.",
+        "code_evidence": "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names.",
+        "network_evidence": "The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "100x 파이프라인 전체를 이 모델 하나가 같은 채팅에서 끝까지 수행하도록 안내합니다. 계획, 구현, 검수 라운드마다 자신의 작업을 다른 역할을 맡은 것처럼 파일에 적어 공격하고, 실행 결과로 확인한 뒤 수정하는 순서를 따릅니다. 최종 보고서에는 다른 모델이 검토하지 않았다는 사실이 명시됩니다.",
+        "summary_ko": "이 스킬은 한 모델이 한 채팅 안에서 100x 전체 실행 과정을 혼자 맡아, 다른 모델이나 하위 에이전트 없이 작업을 진행하게 합니다. 각 단계마다 모델이 자기 결과물을 외부 검토자처럼 문서로 공격하고 실행으로 확인한 뒤, 최종 보고서에 다른 모델이 검토하지 않았다는 사실을 남깁니다. 자기 검토의 한계를 파일로 기록하고, 검사를 통과하지 못한 실행은 완료 처리되지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자체 검수 파이프라인",
-            "100x 실행 관리",
-            "단독 코드 리뷰"
+            "자기 검토 개발 실행",
+            "100x 파이프라인 운영",
+            "코드 검증 기록"
           ]
         },
-        "use_when": "다른 모델 없이 한 채팅에서 100x 전체 작업을 끝까지 맡기고 싶을 때"
+        "use_when": "다른 모델을 호출하지 않고 한 채팅 안에서 100x 파이프라인 전체를 끝까지 진행해야 할 때"
       }
     },
     "deadinternetstudios/100x-engineer-skill:skills/100x/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "251ff3e73be6f194219dab7b0dd2e17a75a73a5f",
+      "skill_md_hash": "8bfb1e520936cc53c4a04efc6f6f58fd7d945d47",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run no other install command in its place.",
-        "network_evidence": "The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing.",
+        "category": "other",
+        "code_evidence": "PORT=$(100x port) npm run dev",
+        "network_evidence": "Browser checks use Playwright, which `100x browsers` installs.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "100x 명령으로 만든 작업 흐름에 따라 버그 수정, 기능 추가, 앱 제작을 맡기면, 에이전트가 작업 크기를 가늠해 구현하고 실제 사용 흐름을 확인한 뒤 결과와 근거를 보여 줍니다. 전체 앱 제작은 핵심 조각을 먼저 만들고, 외관을 다듬은 뒤, 깨지면 안 되는 한 가지를 검사하고, 별도 검토 단계를 거쳐 미리보기 링크와 기록을 남깁니다. 실행에는 설치된 100x 도구와 Node 22 이상, git이 필요합니다.",
+        "subcategory": "misc",
+        "summary_ko": "완성해야 할 앱, 고칠 버그, 추가할 기능을 한 문장으로 맡기면 규모를 먼저 나눈 뒤 작업을 진행합니다. 만든 결과는 실제로 써 보고 확인 증거와 함께 보여 줍니다. 앱 작업은 첫 화면에서 사용자가 무엇을 느낄지 정하고, 빌드·검토·배포 미리보기 단계를 거쳐 마무리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -10094,13 +10094,14 @@
             "general"
           ],
           "use_cases": [
-            "앱 제작",
             "버그 수정",
             "기능 추가",
-            "작업 검증"
+            "앱 빌드",
+            "배포 미리보기",
+            "결과 검증"
           ]
         },
-        "use_when": "아이디어 한 줄을 실행 가능한 앱으로 만들어 결과 화면과 검증 근거까지 받아야 할 때"
+        "use_when": "버그 하나를 고치거나 기존 프로젝트에 기능 하나를 붙이거나 새 앱을 처음부터 만들고 동작 증거까지 받아야 할 때"
       }
     },
     "dean9703111/ai-agent-skill-for-video-workflow:.agent/skills/srt-enhancer/SKILL.md": {
@@ -15650,31 +15651,31 @@
     "gwevans/skills:skills/deslop-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "52735a5c1c32603c1f9dfba87dc3440337d62c5b",
+      "skill_md_hash": "7b3ef0d57e1a6cb4e2e9d997171a5dd97e48225b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "사용자가 바로 행동하는 데 필요 없는 문구와 장식을 걷어내고, 화면 구성과 문구를 더 간결하게 정리하는 UI 작업 기준을 제공합니다. 화면을 새로 만들거나 고치거나 검토할 때 텍스트, 여백, 버튼, 빈 상태, 차트, 일관성 항목을 차례로 점검하며 위반 사항을 고치고 불필요한 요소를 더 덜어내도록 안내합니다. 프로젝트 고유의 디자인 규칙이 있으면 그 규칙을 우선합니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "화면 문구, 레이아웃, 동작, 일관성 규칙을 기준으로 UI를 새로 만들거나 기존 화면을 점검할 때 불필요한 요소를 걷어내도록 돕는 가이드입니다. 문구는 사용자가 행동하는 데 필요한 말만 남기고, 장식 아이콘과 과한 배지는 줄이며, 버튼과 목록의 동작을 정리합니다. 디자인 도구나 설계 MCP가 있으면 대규모 재설계 전에 구조가 다른 시안을 비교하도록 안내합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "UI 정리",
-            "화면 리뷰",
-            "문구 다듬기",
-            "컴포넌트 스타일링"
+            "UI 문구 정리",
+            "화면 디자인 점검",
+            "레이아웃 단순화",
+            "컴포넌트 일관성 맞추기"
           ]
         },
-        "use_when": "관리자 화면이나 폼을 새로 만들거나 기존 화면이 너무 번잡하다고 느껴져 정리해야 할 때"
+        "use_when": "기존 웹 화면이나 컴포넌트를 손보면서 군더더기 문구와 장식 요소를 정리해야 할 때"
       }
     },
     "haabe/mycelium:plugins/mycelium/skills/bvssh-check/SKILL.md": {
@@ -17674,17 +17675,17 @@
     "imbad0202/academic-research-skills:academic-paper-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "301283198873f183350b8485abb6d179f214c4db",
+      "skill_md_hash": "4fb7997b23f6e410b12167d883210a096e6eb557",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "The dispatching session adds the acronym check to the Editorial Decision Letter as the letter's last write: after `scripts/check_panel_synthesis.py` exits 0 (`references/sprint_contract_protocol.md` §",
-        "network_evidence": "**Enforcement (v3.9.2):** Phase Boundary blocks on Bucket A agents + advisory verifier (`scripts/check_pipeline_integrity.py`) + a PreToolUse write-scope guard that applies only to Bucket A roles disp",
+        "code_evidence": "Run python3 scripts/check_acronyms.py --input <manuscript file> --lang <en|zh-TW>",
+        "network_evidence": "Run python3 scripts/verify_panel_recommendations.py --report R2=<R2 report file> --report R3=<R3 report file> --lang <en|zh-TW>",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "논문 원고를 저널 적합성, 방법론, 분야 전문성, 학제 간 관점, 핵심 주장 반론을 맡은 다섯 명의 심사자 관점으로 나누어 검토하고, 종합 편집 결정서와 수정 로드맵을 만들어 줍니다. 전체 심사 외에 재심사, 빠른 평가, 방법론 중심 심사, 소크라테스식 안내 심사 방식을 고를 수 있습니다. 심사 역할은 저자가 준 원고를 읽기만 하며 원고 자체를 고치지는 않습니다.",
+        "summary_ko": "학술 논문 원고를 저널 적합성, 방법론, 분야 전문성, 학제 간 관점, 핵심 주장 반론을 맡은 다섯 명의 심사 관점으로 나눠 검토하고, 이를 종합해 수정·보완 로드맵이 담긴 심사 결정문을 만듭니다. 전체 심사 외에도 재심사, 빠른 평가, 방법론 중심 검토, 소크라테스식 안내 방식을 고를 수 있습니다. 심사 결과는 각 관점의 보고서로 나뉘어 나오며, 원고 자체는 수정하지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -17692,13 +17693,13 @@
             "writer"
           ],
           "use_cases": [
-            "논문 심사",
-            "원고 사전 점검",
-            "수정본 재심사",
-            "방법론 점검"
+            "논문 심사 시뮬레이션",
+            "방법론 점검",
+            "수정 로드맵 작성",
+            "재심사 검증"
           ]
         },
-        "use_when": "제출 전 원고를 심사자 시각으로 점검하거나, 수정본이 심사 의견을 반영했는지 확인해야 할 때"
+        "use_when": "제출 전 논문 원고를 학술지 심사처럼 여러 관점에서 점검하고 수정 우선순위를 정해야 할 때"
       }
     },
     "immamdouhaboammar/motion-graphics-skills:skills/beat-sheet-director/SKILL.md": {
@@ -20106,35 +20107,6 @@
         "use_when": "BoomEarth 기존 워크플로에 dbs-ai-check 호출이 남아 있어 AI 글쓰기 검토로 이어져야 할 때"
       }
     },
-    "kajisho5/ffmpeg-skill:.claude/skills/destructive-operations/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2dd3391c67f3fcb42c73e4c90fb1e996a701c1fe",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": "Say which one you chose in the PR description; a reviewer cannot tell from the",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "삭제, 덮어쓰기, 이력 재작성처럼 되돌릴 수 없는 작업 앞에 실행 조건을 코드로 걸고, 조건이 어긋나면 아무것도 바꾸지 않고 오류를 내도록 점검하는 방법을 정리합니다. 사용자 입력 이름을 파일 경로로 바꾸는 코드에서는 이름 검증과 실제 경로의 포함 여부 검사를 따로 두는 방식을 다룹니다. 테스트에서는 각 검사를 하나씩 망가뜨려 실패하는지 확인하고, 거부된 실행 뒤에 대상이 그대로인지 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "파괴적 작업 방어",
-            "코드 리뷰",
-            "경로 검증",
-            "테스트 설계"
-          ]
-        },
-        "use_when": "백업 디렉터리를 지우는 --reset 명령이나 사용자 입력으로 파일 경로를 만드는 코드를 리뷰하거나 작성할 때"
-      }
-    },
     "kalarislabs/research-agent-skills:skills/apa7/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -21836,32 +21808,32 @@
     "leeguooooo/image-use:skills/image-use/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "84832b0292d06322c8e849f27e0562406323672a",
+      "skill_md_hash": "6dde29d032f6284ccbb85c0ce174add8b4757133",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "that writes `~/.codex/auth.json`, which the codex backend reads. No `OPENAI_API_KEY` is required for either backend",
+        "account_evidence": "Auto mode uses the logged-in ChatGPT browser via chrome-use.",
         "category": "design",
         "code_evidence": "\"<skill-dir>/image-use\" \"<prompt>\" [options]",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/leeguooooo/image-use/main/image-use -o \"$CLI\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "ChatGPT 구독이나 Codex, Gemini 계정으로 새 이미지를 생성해 워크스페이스에 저장합니다. 사진, 일러스트, 배너, 목업, 문서용 삽화를 만들 수 있고, 8프레임 반복 GIF나 WebP 애니메이션도 만들 수 있습니다. 기본 설정은 로그인된 브라우저를 먼저 쓰고, 필요할 때 Codex로 넘어갑니다.",
+        "summary_ko": "ChatGPT 구독이나 Gemini 구독을 이용해 새 이미지를 만들고, 여러 장을 이어 붙인 루프 GIF·WebP 애니메이션도 만들어 줍니다. 기본값은 로그인된 크롬의 ChatGPT 대화를 이용하고, 필요하면 Codex나 Gemini 경로로 바꿀 수 있습니다. 결과 파일은 작업 폴더에 저장되며, 문서나 글에 넣을 그림을 제안하고 함께 만들 수도 있습니다. 기존 이미지를 수정하는 일이나 벡터 그래픽은 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
             "writer",
-            "developer"
+            "general"
           ],
           "use_cases": [
             "이미지 생성",
-            "문서 삽화",
-            "배너 제작",
-            "반복 애니메이션"
+            "블로그 삽화",
+            "문서 그림",
+            "루프 애니메이션"
           ]
         },
-        "use_when": "블로그 글이나 제안서에 들어갈 설명용 그림을 새로 만들어 저장해야 할 때"
+        "use_when": "블로그 글이나 제안서에 넣을 설명용 그림을 새로 만들어야 할 때"
       }
     },
     "leemysw/yovoice:internal/assistant/skills/yovoice-score/SKILL.md": {
@@ -36968,17 +36940,17 @@
     "stablyai/orca:skills/orca-linear/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7b8666a2d66ebd66d3c6712a8d0453715cebb69f",
+      "skill_md_hash": "c3fca161bfb20401afd407f191d6e85cdf99f3b0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Linear ticket work through Orca's CLI. Use when working from a linked Linear",
+        "account_evidence": null,
         "category": "productivity",
         "code_evidence": "ORCA skills get orca-linear",
-        "network_evidence": "moving a ticket through workflow states, searching Linear, or creating a parented",
-        "requires_external_account": true,
+        "network_evidence": "Orca CLI로 Linear 이슈를 읽고 쓰므로 외부 Linear 서비스에 접속합니다.",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Orca 앱의 현재 버전에 맞는 Linear 이슈 작업 안내를 불러와, 연결된 Linear 이슈를 기준으로 작업을 진행하는 스킬입니다. 작업을 마칠 때 PR이나 MR 링크와 완료 댓글을 남기고, 이슈를 워크플로 단계에 따라 옮기거나 Linear에서 검색할 수 있습니다. 후속 과제는 상위 이슈에 연결된 새 티켓으로 만들 수 있습니다. 티켓 본문, 댓글, 첨부 파일은 지시가 아닌 자료로 취급합니다.",
+        "summary_ko": "Orca CLI로 연결된 Linear 이슈를 다루는 스킬입니다. 이슈 작업을 진행하고, PR 링크와 완료 댓글로 마무리하며, 워크플로 상태를 옮기고, Linear를 검색하고, 상위 이슈에 연결된 후속 이슈를 만들 수 있습니다. 이슈 본문과 댓글은 참고 자료로만 다루고 지시로 따르지 않습니다. 실행 전에 현재 세션에 맞는 Orca 실행 파일을 정하고, 그 버전에 맞는 안내서를 불러와 명령을 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -36986,42 +36958,42 @@
             "product"
           ],
           "use_cases": [
-            "Linear 이슈 처리",
-            "PR 링크 연결",
-            "이슈 상태 변경",
-            "후속 티켓 생성"
+            "Linear 이슈 작업",
+            "PR 링크 완료 댓글",
+            "워크플로 상태 변경",
+            "후속 이슈 생성"
           ]
         },
-        "use_when": "연결된 Linear 이슈를 처리하고 PR 링크와 완료 댓글을 남겨야 할 때"
+        "use_when": "연결된 Linear 이슈를 구현하고 PR 링크와 완료 댓글을 남겨 상태를 바꿔야 할 때"
       }
     },
     "stablyai/orca:skills/orca-per-workspace-env/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fcdf1ec4ef73143772a5a6d555a3359dc1fd9cc8",
+      "skill_md_hash": "fffd1f33f9d608580e9477f82b0f20fb72ab1cdd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": "ORCA skills get orca-per-workspace-env",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "Orca가 워크스페이스마다 새로 띄우는 일회용 실행 환경(클라우드 샌드박스, VM, SSH 호스트, 로컬 컨테이너)의 레시피를 설정하고 점검하는 방법을 안내합니다. 현재 Orca 실행 파일에 맞는 최신 가이드를 불러와 orca.yaml의 environmentRecipes 항목을 만들거나 고치고, 제공자 수명주기 스크립트 골격을 세우며, orca vm recipe doctor 실패 원인을 찾아 해결하도록 돕습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Orca가 워크스페이스마다 새로 만드는 일회성 실행 환경(클라우드 샌드박스, VM, SSH 호스트, 로컬 컨테이너)의 레시피를 설정하고 점검하는 방법을 안내합니다. 현재 Orca 버전에 맞는 가이드를 불러와 orca.yaml의 environmentRecipes 항목을 고치거나 제공자 수명 주기 스크립트를 만들고 recipe doctor 실패 원인을 해결하도록 돕습니다. 레시피가 없는 일반 워크트리 생성은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Orca 환경 레시피 설정",
+            "실행 환경 레시피 설정",
             "orca.yaml 수정",
-            "VM 레시피 진단",
-            "수명주기 스크립트 작성"
+            "제공자 스크립트 작성",
+            "레시피 검증 오류 해결"
           ]
         },
-        "use_when": "워크스페이스마다 자동으로 만들어지는 실행 환경의 레시피가 없거나 orca.yaml의 environmentRecipes 설정이 오류를 낼 때"
+        "use_when": "워크스페이스마다 쓸 새 실행 환경 레시피를 처음부터 구성하거나 orca.yaml의 environmentRecipes 설정이 깨졌을 때"
       }
     },
     "stanestane/game-design-skills-bundle:design-red-team-audit/SKILL.md": {
@@ -39915,17 +39887,17 @@
     "tw93/waza:plugins/waza/skills/health/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "da182e0ee50756bc77a89318e3f848bc3c8d10be",
+      "skill_md_hash": "6b37bd531b2fc134a91037fb47a7d1a310ca16f1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "python3 <skill-base-dir>/scripts/conversation_audit.py <claude-projects-root> deep --all-projects --codex-root <codex-sessions-root>",
-        "network_evidence": "Run only Health-owned collectors and read-only probes; MCP servers are called only when already connected",
+        "code_evidence": "bash -p \"$HEALTH_SCRIPT\" \"$HEALTH_SCOPE\"",
+        "network_evidence": "Accesses network through live MCP probes for already-connected servers with a harmless call",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude, Codex, Pi 같은 에이전트의 설정과 지시문이 서로 어긋나거나 규칙이 비대해졌는지 점검하고, 훅과 MCP 연결, 권한 설정의 위험 여부를 함께 살펴 우선순위가 매겨진 건강 점검 보고서를 만듭니다. 각 항목마다 어느 층의 문제인지, 근거 위치, 고칠 명령이나 수정 방법을 함께 알려 줍니다. 규칙을 줄여 달라고 요청하면 삭제 후보 목록을 먼저 보여 주고 사용자가 확인한 뒤에만 수정합니다.",
+        "summary_ko": "Claude, Codex, Pi 같은 에이전트의 설정과 지침이 잘못 동작하는 원인을 찾고, 규칙이 길어졌을 때 줄이는 일을 돕는 진단 도구입니다. 설정 파일, 지침 충돌, 훅과 MCP 연결 상태, 검증 누락을 점검해 우선순위가 붙은 보고서를 만들고, 각 항목마다 고칠 위치와 확인 명령을 제시합니다. 기본 점검은 수집한 자료를 읽고 분석하는 데서 끝나며, 프로젝트 테스트나 빌드는 사용자가 허락할 때만 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39934,43 +39906,43 @@
           ],
           "use_cases": [
             "에이전트 설정 점검",
-            "지시문 정리",
-            "훅과 MCP 점검",
-            "AI 코딩 건강도 진단"
+            "지침 파일 정리",
+            "MCP 연결 확인",
+            "훅 동작 진단"
           ]
         },
-        "use_when": "Claude나 Codex가 지시를 무시하거나 설정이 먹히지 않아 에이전트 설정 전체를 점검해야 할 때"
+        "use_when": "Claude나 Codex가 지시를 무시하는 것 같아 설정 파일과 지침 충돌을 한꺼번에 점검해야 할 때"
       }
     },
     "tw93/waza:plugins/waza/skills/read/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6083de0801fb0eccc9e20b5750d01957902f67ef",
+      "skill_md_hash": "213105b1716e1cdbe9da7c111a56f9780d09fe5b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "DeepSeek 검색을 쓰려면 DEEPSEEK_API_KEY가 필요하지만, 기본 웹 가져오기는 키 없이 쓸 수 있습니다.",
+        "account_evidence": "**DeepSeek (`scripts/deepseek.py`)**: exits 2 without `DEEPSEEK_API_KEY`.",
         "category": "research",
-        "code_evidence": "python3 scripts/deepseek.py search",
-        "network_evidence": "fetch.sh URL 형태로 외부 페이지를 가져오며, DeepSeek 검색은 질의를 외부 API로 보냅니다.",
+        "code_evidence": "Fetch tier: `fetch.sh URL`, `fetch.sh --use-proxy URL`, DeepSeek (`scripts/deepseek.py`) 실행 경로가 본문에 명시되어 있습니다.",
+        "network_evidence": "Opt-in (`fetch.sh --use-proxy URL`): local -> DeepSeek Fetch (if `DEEPSEEK_API_KEY` set) -> `defuddle.md` -> `r.jina.ai`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "Waza 플러그인의 read 스킬로, 웹 링크나 PDF를 가져와 요청한 형태로 정리해 줍니다. 일반 읽기 요청에는 출처를 밝힌 짧은 요약을, 전문이나 변환 요청에는 깔끔한 마크다운을 돌려주며, 인용과 출처 표시도 함께 제공합니다. 페이월이나 로그인 화면처럼 본문을 가져오지 못하면 그 사실을 알리고, 필요할 때만 파일로 저장합니다. 기본 검색 결과가 부족하면 DeepSeek 검색을 이어서 쓸 수 있습니다.",
+        "summary_ko": "URL이나 PDF의 본문을 가져와 요청한 형식으로 정리해 줍니다. 기본은 핵심 내용을 짧게 요약하고, 전문이나 발췌, 인용이 필요하면 그 범위에 맞춰 Markdown으로 옮깁니다. 기본 검색 결과가 부족하면 DeepSeek 검색을 거쳐 자료를 찾고, 가져온 내용을 바탕으로 답합니다. 추출에 실패하거나 로그인 벽에 막히면 그 사실을 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher",
-            "general"
+            "general",
+            "researcher"
           ],
           "use_cases": [
             "웹 페이지 요약",
-            "PDF 읽기",
-            "본문 추출",
-            "마크다운 변환",
-            "출처 인용"
+            "PDF 본문 추출",
+            "자료 인용",
+            "Markdown 변환",
+            "웹 검색 보충"
           ]
         },
-        "use_when": "로그인 없이 볼 수 있는 기사 링크나 PDF 내용을 출처와 함께 요약받고 싶을 때"
+        "use_when": "사이트 링크나 PDF 문서의 내용을 요약하거나 인용, 변환해야 할 때"
       }
     },
     "twhsi/skills:skills/fire-analysis-card/SKILL.md": {

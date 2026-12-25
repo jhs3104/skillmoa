@@ -1196,17 +1196,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9ad82757246886ff5f637a94240646bba21ed1b0",
+      "skill_md_hash": "ef29aa339b700e55c71475a6d5b0e551e1939158",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Method A: Native Installer (Recommended)",
+        "account_evidence": "Configure `~/.claude/settings.json` with their API provider",
         "category": "development",
-        "code_evidence": "bash scripts/install-claude-code.sh",
+        "code_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 기본 설정을 끝내 줍니다. 네이티브 설치를 먼저 시도하고 실패하면 npm, nvm 순서로 대체 방법을 안내합니다. 필요하면 DashScope(Qwen) 같은 외부 API 주소와 키를 settings.json에 설정하는 과정도 도와주며, 설치 후 버전 확인과 간단한 테스트 실행으로 동작을 점검합니다.",
+        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 필요한 패키지와 PATH를 맞춰 줍니다. 네이티브 설치가 실패하면 npm, nvm 순서로 대체 방법을 시도하며, DashScope(Qwen) 같은 사용자 지정 API 엔드포인트를 ~/.claude/settings.json에 설정하는 과정도 안내합니다. 설치 후 버전 확인과 간단한 테스트 실행으로 동작을 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1215,11 +1215,10 @@
           "use_cases": [
             "Claude Code 설치",
             "리눅스 개발 환경 설정",
-            "npm 설치 대체 경로",
-            "API 제공자 설정"
+            "DashScope API 연동"
           ]
         },
-        "use_when": "리눅스 서버나 개발 환경에 Claude Code를 처음 설치하고 Qwen 같은 외부 API로 연결해야 할 때"
+        "use_when": "리눅스 서버나 개발 환경에 Claude Code를 처음 설치하고 Qwen 같은 외부 API 키로 연결해야 할 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -2922,31 +2921,32 @@
     "aminblg/simpleenglish:skills/simple-english/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9656cc112fa4a92d8ca9679396e9c675bf63be50",
+      "skill_md_hash": "f60b837963b98e2a8c1cbc2f13ebf5b550598bbf",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "measures the draft against them, and compares a rewrite with its source.",
-        "network_evidence": "It gets human samples of the type of text that the user asked for",
+        "code_evidence": "8. One word, one meaning, for the whole document. Use `make sure that` for check, verify, confirm, validate, ensure. Use `configuration` for config, settings, options. Break noun chains over three wor",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "영문 문서를 한 번만 읽어도 외부 독자가 이해할 수 있도록 쉬운 영어로 고쳐 써 주는 스킬입니다. 항공 분야 표준인 ASD-STE100의 규칙을 바탕으로 완전한 문장, 능동태, 단순 시제, 한 단어 한 뜻을 적용하고, 절차문에서는 조건을 먼저 두고 명령을 뒤에 씁니다. 오류 메시지, 런북, 릴리스 노트처럼 용도에 맞는 형식과 과장된 표현을 걷어낸 문장도 함께 다룹니다.",
+        "summary_ko": "문서, README, 런북, 오류 메시지, 릴리스 노트처럼 사실과 절차를 담은 영어 글을 ASD-STE100의 간결한 영문 원칙에 따라 쉬운 영어로 쓰거나 고쳐 줍니다. 조건을 먼저 밝히고 능동태와 단순 시제를 쓰며, 한 단어에 한 뜻을 유지해 비원어민 독자도 한 번에 읽을 수 있게 합니다. 과장된 수식어와 AI 특유의 상투적 표현은 지웁니다. 필요하면 더 깊은 점검 단계를 선택할 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "writer",
-            "developer"
+            "developer",
+            "writer"
           ],
           "use_cases": [
-            "영문 문서 교정",
-            "README 작성",
+            "영문 기술 문서 작성",
+            "README 다듬기",
             "오류 메시지 개선",
+            "장애 보고서 작성",
             "릴리스 노트 작성"
           ]
         },
-        "use_when": "영어 README나 런북을 해외 동료와 비원어민 독자도 한 번에 이해하도록 고쳐 써야 할 때"
+        "use_when": "영어로 된 설치 절차나 장애 보고서를 해외 동료와 공유하기 전에 쉬운 문장으로 다듬어야 할 때"
       }
     },
     "ampcode/amp-contrib:.agents/skills/ralph/SKILL.md": {
@@ -20649,34 +20649,6 @@
         "use_when": "중국어로 된 공문서 워드 파일의 문장부호와 서식을 일괄로 맞춰야 할 때"
       }
     },
-    "kajisho5/ffmpeg-skill:.claude/skills/first-try-probe/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "40c4ebd8cdef04e18d982de3894c746109b3aa59",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "python3 tests/first_try.py --brief > tools.txt",
-        "network_evidence": "contract, and every line of shipped code is reported against the PR. A help string costs",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "도구 이름과 한 줄 설명만 보고 새 에이전트가 짠 호출을 실제로 실행해, 첫 시도에 잘못 쓰이는 옵션을 찾아냅니다. 잘못 실행된 호출은 도움말 문구나 공통 힌트로 바로잡고, 발견 내용을 기록 파일에 남겨 테스트가 다시 확인하도록 합니다. 도구 사용성을 측정하거나 베타 도구를 정식으로 올리기 전에 쓰는 절차입니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "도구 사용성 점검",
-            "CLI 옵션 개선",
-            "ffmpeg 도구 테스트"
-          ]
-        },
-        "use_when": "ffmpeg 도구의 옵션 이름이 헷갈려 에이전트가 잘못된 플래그를 쓰는지 점검하고 개선할 때"
-      }
-    },
     "kalarislabs/research-agent-skills:skills/abstract-and-title/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37295,17 +37267,17 @@
     "stablyai/orca:skills/orca-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c7b269ecbec8476d73228f74125bfc1f994bac38",
+      "skill_md_hash": "cdd70a7215db367958b47cdaa0e549017b7f4914",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "ORCA skills get orca-cli",
-        "network_evidence": "\"Orca browser\". Also use for opening, testing, screenshotting, or checking how a local or",
+        "network_evidence": "  \"ask/tell/message another agent\" (including an agent on a paired Orca server), or",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Orca 앱의 워크트리, 폴더 맥락, 터미널, 저장소, 자동화, 워크트리 댓글과 내장 브라우저를 CLI로 다루는 방법을 안내합니다. 자식 워크트리에 코딩 에이전트를 띄우고, 다른 에이전트에게 작업을 넘기거나 메시지를 주고받으며, 터미널 출력을 읽고 입력을 보내는 일을 Orca 안에서 처리하도록 돕습니다. 로컬이나 외부 웹 페이지를 Orca 내장 브라우저에서 열어 렌더링을 확인하고 스크린샷을 찍는 데도 쓰입니다.",
+        "summary_ko": "Orca에서 관리하는 워크트리와 폴더 맥락, 터미널, 저장소, 자동화를 다루고, 워크트리에 하위 에이전트를 띄우거나 터미널 출력을 읽고 입력을 보내는 일을 돕습니다. 다른 에이전트에게 작업을 넘기거나 메시지를 주고받는 흐름도 정리할 수 있습니다. Orca에 내장된 브라우저로 로컬이나 외부 웹 페이지를 열어 확인하고 화면을 캡처하는 일도 지원합니다. 실행 전에 현재 설치된 Orca 버전에 맞는 가이드를 불러와 명령을 맞춥니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37313,12 +37285,12 @@
           ],
           "use_cases": [
             "워크트리 관리",
-            "에이전트 간 작업 전달",
+            "에이전트 작업 인계",
             "터미널 제어",
-            "내장 브라우저 테스트"
+            "Orca 브라우저 테스트"
           ]
         },
-        "use_when": "Orca 워크트리에서 자식 워크트리를 만들어 다른 에이전트에게 작업을 넘기거나, 웹 페이지가 어떻게 보이는지 Orca 내장 브라우저로 확인해야 할 때"
+        "use_when": "Orca 워크트리에서 다른 에이전트에게 작업을 넘기거나 실행 중인 터미널의 출력을 확인해야 할 때"
       }
     },
     "starraider/typo3-skills:skills/google-adsense-search/SKILL.md": {
@@ -40116,31 +40088,33 @@
     "tw93/kami:plugins/kami/skills/kami/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ade1f0dc3a95ca5ad1c6e6fee0b1bb21b6ef88cc",
+      "skill_md_hash": "c26c758e50ab826cbbaa2fa6b3c79f449bf913d9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "python3 scripts/build.py --deliver filled.html content.json",
-        "network_evidence": "It keeps a local daily marker and, at most once a day, reads Kami's latest published GitHub Release;",
+        "network_evidence": "Source Han Serif SC is not bundled (`brew install --cask font-source-han-serif-sc` / `apt-get install fonts-noto-cjk`).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "이력서, 한 장짜리 요약, 백서, 편지, 포트폴리오, 슬라이드, 소셜 카드, 랜딩 페이지를 세리프 서체, 따뜻한 종이색, 잉크 블루 강조색의 템플릿으로 정리해 줍니다. 원고를 핵심 내용으로 추린 뒤 템플릿에 채우고, 빠진 수치나 자료는 임의로 메우지 않고 [DATA NEEDED] 표시로 남깁니다. 결과는 PDF와 HTML로 받을 수 있습니다.",
+        "summary_ko": "Kami 템플릿으로 이력서, 한 장짜리 기획서, 백서, 편지, 포트폴리오, 슬라이드, 소셜 카드 같은 인쇄형 문서를 세리프 서체와 따뜻한 배경의 레이아웃으로 조판합니다. 입력한 내용을 문서 형식에 맞게 정리한 뒤 빌드 검사를 거쳐 PDF와 페이지 이미지를 만들어 줍니다. 정보가 빠진 곳은 표시해 두어 추측으로 채우지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "designer"
+            "designer",
+            "writer",
+            "product"
           ],
           "use_cases": [
+            "PDF 제작",
             "이력서 작성",
-            "한 장짜리 요약 문서",
-            "PDF 문서 디자인",
-            "슬라이드 제작"
+            "문서 조판",
+            "슬라이드 디자인",
+            "소셜 카드 제작"
           ]
         },
-        "use_when": "이력서나 제안서를 깔끔한 세리프 서체의 PDF 문서로 정리해 제출해야 할 때"
+        "use_when": "엑셀로 받은 월별 매출과 메모를 한 장짜리 PDF 보고서로 깔끔하게 조판해야 할 때"
       }
     },
     "tyh-labs/unsloth-buddy:SKILL.md": {
