@@ -5989,17 +5989,17 @@
     "charleswiltgen/axiom:axiom-codex/skills/axiom-analyze-triage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e99f8f64bd121d84288a9a409f63454644919a13",
+      "skill_md_hash": "d97065b5eed8a7157e1ebe8ac029af0e4c2d1947",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Sentry auth token (SENTRY_AUTH_TOKEN) or App Store Connect access is required to fetch issues.",
+        "account_evidence": "Locate the token per the skill's lookup order (`SENTRY_AUTH_TOKEN` env",
         "category": "development",
         "code_evidence": "axsym triage --latest-version <latest_version> --os-floor <floor> --min-users <n> < /tmp/corpus.jsonl",
         "network_evidence": "GET /api/0/projects/{org}/{proj}/issues/?query=is:unresolved&limit=100",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "Sentry나 App Store Connect에서 가져온 운영 환경 크래시와 행(hang) 이슈 목록을 묶어 분류하고, 실제 버그로 보이는 묶음을 영향받은 사용자 수 순서로 정리한 보고서를 만듭니다. 노이즈로 의심되는 이슈도 빠지지 않고 별도 항목에 사유와 함께 남아 직접 검토할 수 있습니다. 단일 크래시 파일은 다루지 않습니다.",
+        "summary_ko": "Sentry나 App Store Connect에서 가져온 미해결 크래시와 행 이슈를 묶어 빈도와 영향 사용자 수 순으로 정리합니다. 실제 버그로 보이는 묶음을 먼저 보여 주고, 잡음으로 분류된 이슈도 사유와 함께 별도 목록에 남겨 빠뜨리지 않습니다. 단일 크래시 파일은 다루지 않으며, 그런 경우에는 다른 분석 절차를 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -6008,11 +6008,11 @@
           "use_cases": [
             "크래시 분류",
             "행 이슈 분석",
-            "운영 크래시 우선순위",
+            "운영 오류 우선순위",
             "Sentry 이슈 정리"
           ]
         },
-        "use_when": "Sentry나 App Store Connect에 쌓인 운영 크래시를 어떤 것부터 고칠지 우선순위를 정해야 할 때"
+        "use_when": "Sentry나 App Store Connect에 쌓인 운영 크래시와 행 이슈 묶음에서 먼저 고칠 버그 순서를 정해야 할 때"
       }
     },
     "charlie947/motion-graphics-skills:skills/launch-video/SKILL.md": {
@@ -10775,6 +10775,36 @@
           ]
         },
         "use_when": "기존 요구사항 문서나 구현 계획서를 실행 전에 빠진 부분과 모순이 없는지 점검해야 할 때"
+      }
+    },
+    "everyinfra/everyinfra-agent-plugins:dlt-context/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7c8f0486a627e9fb2b18da00c21e6a8ec8ab4231",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "api_key = \"your_api_key_here\"",
+        "category": "data",
+        "code_evidence": "uv add dlt duckdb httpx",
+        "network_evidence": "curl -s \"https://api.everyinfra.com/api/v1/social/catalog?compact=1\"",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "database",
+        "summary_ko": "EveryInfra가 제공하는 Wildberries, 쿠팡, 틱톡 샵, 샤오훙수(小红书), 아마존, Keeta 같은 공개 이커머스·소셜 데이터를 dlt 파이프라인으로 가져와 DuckDB, Postgres, BigQuery, Snowflake 중 원하는 곳에 적재하도록 돕습니다. 상품 ID나 검색어를 지정하면 상품 정보와 리뷰를 테이블 형태로 모을 수 있고, 소스 함수를 불러와 파이프라인을 실행하는 예시가 함께 제공됩니다. everyinfra_social_source로 다른 플랫폼 데이터도 가져올 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "이커머스 데이터 수집",
+            "소셜 플랫폼 데이터 적재",
+            "DuckDB 적재",
+            "dlt 파이프라인 구성"
+          ]
+        },
+        "use_when": "쿠팡이나 틱톡 샵 상품 데이터를 정기적으로 모아 DuckDB나 Postgres 테이블에 쌓아야 할 때"
       }
     },
     "evolink-ai/awesome-gpt-6-3-astra-guide-and-use-cases:skills/motion-graphics-music-video/SKILL.md": {
@@ -17547,30 +17577,31 @@
     "johnwayneeee/cleantv:skills/android-tv-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "299d5907c06c8c562642744e39efbbd8d0147624",
+      "skill_md_hash": "a310952f8db4cd5f86968ca29aa2572a584369ed",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "health-lifestyle",
+        "category": "devops",
         "code_evidence": "python <skill>/scripts/<name>.py",
         "network_evidence": "Set up an Android TV or Google TV over network ADB",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "lifestyle",
-        "summary_ko": "안드로이드 TV나 구글 TV를 네트워크 ADB로 연결해 불필요한 기본 앱을 정리하고, 화면 인식과 마이크·카메라 접근을 차단한 뒤 성능, 화질, 음질을 조정합니다. 홈 화면은 깔끔한 런처로 바꾸며, 단계마다 TV 화면 캡처로 결과를 확인하고 원래 상태로 되돌릴 수 있게 기록합니다. 삼성 Tizen, LG webOS, Fire TV는 대상이 아닙니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "안드로이드 TV나 구글 TV를 네트워크 ADB로 연결해 불필요한 기본 앱을 끄고, 화면 인식과 마이크·카메라 접근을 차단하고, 성능과 화질·음질을 조정한 뒤 홈 화면을 깔끔한 런처로 바꾸는 단계를 안내합니다. 각 단계는 TV 화면 캡처나 명령으로 확인하며, 되돌릴 수 있도록 원래 값을 기록합니다. 삼성 Tizen, LG webOS, Fire TV는 대상이 아닙니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "TV 기본 앱 정리",
-            "TV 개인정보 설정",
+            "안드로이드 TV 초기 설정",
+            "기본 앱 비활성화",
+            "TV 개인정보 보호 설정",
             "TV 홈 화면 교체",
-            "TV 성능 최적화"
+            "화질·음질 조정"
           ]
         },
-        "use_when": "안드로이드 TV나 구글 TV의 기본 앱이 많아 느리고 화면 인식 기능을 끄고 싶을 때"
+        "use_when": "새로 산 안드로이드 TV의 제조사 기본 앱과 광고 기능을 줄이고 홈 화면을 정리하고 싶을 때"
       }
     },
     "joinclass/ai-ceo-framework:skills/upgrade-automation/SKILL.md": {

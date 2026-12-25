@@ -6995,7 +6995,7 @@
     "charleswiltgen/axiom:axiom-codex/skills/axiom-analyze-test-failures/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "51e7f7c4d91b0970d6809bce8bb7491ac6a11002",
+      "skill_md_hash": "415d29b0b62b478453833acf2572f1e9d895ca86",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -7005,7 +7005,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "Swift Testing 테스트 코드를 훑어 간헐적으로 실패하는 원인을 찾아 줍니다. confirmation 누락, @MainActor 격리 문제, 병렬 실행 중 공유 상태 충돌, 대기 시간에 의존하는 검증, .serialized 설정 누락 등을 점검하고, 각 항목마다 원인과 수정 예시를 정리합니다. 테스트가 크래시로 끝난 경우에는 크래시 리포트를 읽어 원인을 좁혀 봅니다.",
+        "summary_ko": "Swift Testing 테스트 코드를 훑어 간헐적으로 실패하는 원인을 찾아 줍니다. 콜백을 기다리지 않는 async 테스트, 메인 액터 격리 누락, 테스트 간 공유 상태, 고정 sleep, .serialized 누락, 날짜 비교 같은 패턴을 점검하고 파일별 근거와 수정 예시를 정리합니다. 테스트가 크래시로 끝났다면 크래시 리포트를 읽어 원인을 좁히는 절차도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7017,7 +7017,7 @@
             "CI 테스트 실패 진단"
           ]
         },
-        "use_when": "로컬에서는 통과하는데 CI에서만 Swift 테스트가 간헐적으로 실패할 때"
+        "use_when": "로컬에서는 통과하지만 CI에서 Swift 테스트가 가끔 실패할 때"
       }
     },
     "chatandbuild/chatchat-skills:skills/add-provider-doc/SKILL.md": {
@@ -30047,6 +30047,36 @@
         "use_when": "영업 리드 목록을 우선순위대로 나눠 이번 주에 연락할 곳을 정해야 할 때"
       }
     },
+    "owenpawling/cerberus-re-skill:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "162697957cc7d78ced775474d0dbd0edb5e10a98",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "Prefer the Python CLI: `cerberus-re` or `python3 -m cerberus_re_skill`.",
+        "network_evidence": "When driving through MCP, prefer `cerberus-mcp`. It exposes the core RE loop",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Apple 바이너리를 정적 분석(Ghidra), 동적 분석(LLDB), 계측(Frida)으로 나눠 같은 흐름으로 반복 분석하도록 돕는 도구입니다. 함수, 문자열, 심볼, Objective-C와 Swift 메타데이터, 상호 참조, 런타임 히트를 JSON이나 Markdown 결과물로 남겨 분석 근거를 정리합니다. 실행 중 프로세스에 붙는 작업은 명시적으로 허용해야 진행됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "바이너리 역공학",
+            "Apple 바이너리 분석",
+            "Frida 계측",
+            "런타임 추적"
+          ]
+        },
+        "use_when": "macOS나 iOS 앱 바이너리의 함수 구조와 런타임 동작을 단계별로 확인하고 결과를 문서로 남겨야 할 때"
+      }
+    },
     "owl-listener/ai-design-skills:skills/ai-alignment-reasoning/harm-anticipation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42233,33 +42263,31 @@
     "wuwangzhang1216/directorskill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "84991f293d9a0fafb99da596202959c2342c39af",
+      "skill_md_hash": "b14a73a937dc25df645dba9bdc9692aaefa2bdcf",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "needs no network, no API keys, and no MCP server.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "시나리오나 줄거리, 참고 이미지를 받아 감독 관점의 제작 문서를 만듭니다. 장면의 하위 텍스트 분석, 비트 시트, 연출 노트, 샷 리스트, 키프레임과 영상 모션 프롬프트, 연속성 정리, 실패 영상 진단까지 다룹니다. 영상 생성 모델의 조작 방식에 맞춰 프롬프트를 구성하고, 필요하면 특정 감독의 연출 스타일을 한 가지 적용합니다. 영상 작업을 계획 단계부터 나누어 진행하려는 사람에게 맞습니다.",
+        "subcategory": "ai-engineering",
+        "summary_ko": "시나리오나 글, 이미지와 영상 자산을 받아 샷 리스트, 키프레임 프롬프트, 영상 모션 프롬프트, 사운드 계획, 편집 타임라인, 연속성 정리표 등 촬영과 AI 영상 제작에 쓸 결과물을 만들어 줍니다. 장면의 감정 흐름과 시각적 주제를 먼저 정하고, 인물의 동선과 카메라 위치를 맞춘 뒤 프롬프트를 씁니다. 실패한 생성 결과가 있으면 원인 코드를 짚어 고칠 순서를 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "writer",
-            "general"
+            "writer"
           ],
           "use_cases": [
             "영상 연출 계획",
             "샷 리스트 작성",
             "AI 영상 프롬프트",
-            "키프레임 설계",
-            "영상 실패 진단"
+            "키프레임 설계"
           ]
         },
-        "use_when": "AI 영상 생성 전에 장면별 샷 리스트와 키프레임 프롬프트를 짜야 할 때"
+        "use_when": "영상 한 편을 샷 단위로 나눠 AI 영상 생성 계획을 세워야 할 때"
       }
     },
     "wuyoscar/gpt-image2-skill:skills/get-prompt-from-image/SKILL.md": {

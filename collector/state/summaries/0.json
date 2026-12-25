@@ -1077,17 +1077,17 @@
     "agentic-os-org/anolisa:src/os-skills/devops/docker-admin/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ece8f07a04e223e725e46575432adcb1f866795",
+      "skill_md_hash": "487814a8b64b5be5d5c7eba56dc11211c6ab17e4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "devops",
-        "code_evidence": "docker ps                        # running containers",
+        "code_evidence": "command -v docker podman",
         "network_evidence": "command is missing from the image (for example no `curl`), the interval is too",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "단일 서버에서 돌아가는 Docker 또는 Podman 컨테이너의 상태, 헬스 체크, 로그를 점검하고 재시작 반복이나 종료 원인을 찾아 줍니다. 디스크 공간을 정리할 때는 삭제 대상을 먼저 목록으로 보여 주고 확인을 받은 뒤 한 범주씩 진행합니다. docker compose 프로젝트의 up, down, restart, pull도 같은 방식으로 다룹니다.",
+        "subcategory": "monitoring",
+        "summary_ko": "단일 서버에서 도커(또는 포드맨) 컨테이너의 상태와 헬스체크를 점검하고, 로그를 과다 출력 없이 읽으며, 비정상 종료나 재시작 반복 원인을 찾습니다. 디스크 공간은 정리 대상을 먼저 목록으로 확인한 뒤 단계별로 회수하고, 도커 컴포즈 프로젝트의 실행과 중지도 관리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1095,13 +1095,13 @@
             "general"
           ],
           "use_cases": [
-            "컨테이너 장애 진단",
-            "로그 분석",
-            "Docker 디스크 정리",
-            "docker compose 관리"
+            "컨테이너 상태 점검",
+            "컨테이너 로그 분석",
+            "도커 디스크 정리",
+            "도커 컴포즈 관리"
           ]
         },
-        "use_when": "서버에서 컨테이너가 계속 재시작되거나 헬스 체크가 실패해 원인을 찾아야 할 때"
+        "use_when": "서버에서 컨테이너가 계속 재시작되거나 디스크가 가득 차서 어떤 객체를 지워도 되는지 확인하며 정리해야 할 때"
       }
     },
     "agenticmatrix/coderix:resources/skills/web-bridge/SKILL.md": {
@@ -5725,35 +5725,6 @@
           ]
         },
         "use_when": "흩어진 자료나 기존 JSONL·CSV 파일을 파인튜닝용 학습 데이터셋으로 정리하고 내보내야 할 때"
-      }
-    },
-    "bharinosha/stock-research:skills/options/alphagbm-bps-backtest/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8998746b9c8d2174fa28422e3c047532e41457fd",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "풋 스프레드 전략을 과거 데이터로 검증하는 방법을 정리한 참고 문서입니다. 전략의 원리와 진행 절차, 적용 시 한계를 설명받을 수 있으며, 실제 주문이나 외부 API 호출은 하지 않습니다. 레거시 구현 메모는 과거 자료로만 다루고, 실시간 분석이 필요하면 지원되는 워크플로를 사용하라고 안내합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "researcher",
-            "general"
-          ],
-          "use_cases": [
-            "풋 스프레드 전략 검토",
-            "옵션 백테스트 방법 이해",
-            "전략 한계 파악"
-          ]
-        },
-        "use_when": "옵션 풋 스프레드 전략의 과거 성과를 검토하는 방법과 한계를 이해하고 싶을 때"
       }
     },
     "biasia/voxel-icon:skill/voxel-icon/SKILL.md": {
@@ -10735,6 +10706,34 @@
         "use_when": "세션을 끝내며 다음 작업자가 이어 할 수 있도록 인수인계 노트를 남기거나 기존 노트를 이어받아야 할 때"
       }
     },
+    "dylanma8232-art/daming-os:daming_os/resources/daming-recall/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b0b114a027f0412c35594f0f3a553b80019f3683",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "Otherwise use the project's Daming MCP memory_recall with the subject and the missing property.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "Muse Code에서 Daming OS 프로젝트 메모리를 답변 전에 조용히 확인해, 반복 작업의 기본값과 이전 결정을 복구합니다. 같은 오류가 다시 나타나거나 대화가 압축된 뒤 이어서 작업할 때도 관련 기록을 찾아 현재 요청에 맞춰 반영합니다. 기록은 참고 자료로만 다루고 현재 지시를 우선하며, 명시적인 정정은 이후를 위해 저장합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "프로젝트 메모리 조회",
+            "반복 작업 기본값 복구",
+            "오류 재발 대응"
+          ]
+        },
+        "use_when": "같은 작업을 다시 맡기거나 대화가 압축된 뒤 이어서 작업할 때, 또는 이전과 같은 방식으로 납품해 달라는 요청을 받았을 때"
+      }
+    },
     "dynatrace/dynatrace-for-ai:skills/dt-app-dashboards/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -12579,17 +12578,17 @@
     "finom/vovk:skills/base/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "388b312df7fdcec7d1bcf3aeeae57467cb4deff2",
+      "skill_md_hash": "d5b6021870c49934fd3be3592f1094393f6a5b03",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "- **Segment**: `src/app/api/[[...vovk]]/route.ts` serves `/api/*`. Create it once with `npx vovk new segment`.",
+        "code_evidence": "npx vovk new segment",
         "network_evidence": "Deeper topics, one skill each: `procedure` (`.fn()`, content types, uploads, downloads, server actions), `decorators` (auth, `meta`, stacking), `authorization` (permissions, ownership checks, lists by",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Vovk.ts 프로젝트에서 API를 만들 때 필요한 기본 틀을 정리합니다. 프로젝트 구조, 엔드포인트 작성 예시, 요청 검증과 상태 코드, 에러 응답 형식, CORS를 다루고, 스키마·타입 클라이언트·OpenAPI 문서를 얻는 방법도 안내합니다. 세부 주제는 별도 스킬로 나뉘어 있어 필요한 부분에서 골라 쓸 수 있습니다.",
+        "summary_ko": "Vovk.ts로 API와 서버 코드를 만들 때 필요한 기본 구조를 안내합니다. 프로젝트 폴더 구성, 엔드포인트 작성, 요청 검증과 응답 상태 코드, 오류 형식, CORS, 클라이언트와 OpenAPI 문서 생성 방법을 한곳에서 확인할 수 있습니다. 세부 주제는 별도 스킬에서 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12597,12 +12596,13 @@
           ],
           "use_cases": [
             "API 엔드포인트 작성",
-            "요청 검증과 에러 처리",
+            "요청 검증",
+            "오류 응답 설정",
             "타입 클라이언트 생성",
-            "OpenAPI 문서 작성"
+            "OpenAPI 문서 생성"
           ]
         },
-        "use_when": "Vovk.ts 프로젝트에서 API 엔드포인트, 요청 검증, 에러 응답을 처음 만들거나 고칠 때"
+        "use_when": "Vovk.ts 프로젝트에서 데이터를 불러오는 페이지, 폼, 서버 액션이나 API 엔드포인트를 새로 만들거나 고쳐야 할 때"
       }
     },
     "finom/vovk:skills/init/SKILL.md": {
@@ -12840,31 +12840,31 @@
     "first-fluke/oh-my-agent:skills/oma-explanation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fa217a4b09761df8d7b86539a107265c99234567",
+      "skill_md_hash": "606260280ee729782c75fd395bd82823db45d72e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "Run `oma explain render` and `oma explain validate` to produce and check the HTML; the draft is rendered and validated by these commands.",
-        "network_evidence": "`gh pr diff` for PR refs only; network is read-only `gh pr diff` for PR refs only.",
+        "code_evidence": "Run `oma explain validate <file>` and the final-HTML secret scan",
+        "network_evidence": "network is read-only `gh pr diff` for PR refs only.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "변경된 코드(PR, 브랜치, 커밋 범위, 현재 작업 내용)나 특정 주제를 읽기 쉬운 단일 HTML 문서로 설명합니다. 배경지식, 핵심 직관과 예시 데이터, 이해하기 좋은 순서의 코드 해설, 확인용 퀴즈 순서로 구성되며, 주제 설명은 다이어그램과 표를 곁들인 한 장짜리 요약으로 만들어집니다. 작성 과정에서 저장소의 실제 내용을 먼저 살펴보고, 완성된 파일은 오프라인에서 열 수 있도록 저장합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "코드 변경(PR, 브랜치, 커밋 범위, 현재 변경분)이나 특정 주제를 읽고, 배경·핵심 직관·코드 순서 설명·퀴즈가 담긴 오프라인 HTML 해설 문서를 만들어 줍니다. 초안을 Markdown으로 작성한 뒤 렌더러로 HTML을 만들고 검증하며, 주제 모드에서는 한 페이지짜리 시각 자료로 정리합니다. 전체 코드베이스를 지식 그래프로 탐색하고 싶다면 별도 경로로 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "writer"
+            "product"
           ],
           "use_cases": [
-            "코드 변경 설명",
-            "PR 해설 문서",
+            "코드 변경 해설",
+            "PR 설명 문서",
             "온보딩 자료",
-            "HTML 설명서"
+            "HTML 문서 생성"
           ]
         },
-        "use_when": "팀원이 직접 짜지 않은 PR이나 브랜치 변경을 이해하도록 설명 문서가 필요할 때"
+        "use_when": "리뷰 전에 팀원에게 이번 PR의 변경 배경과 흐름을 문서로 설명해 줘야 할 때"
       }
     },
     "firstp1ck/pi-coding-agent-forge:pi-extension-hyprland-wiki-local/skills/hyprland-local/SKILL.md": {
@@ -13280,17 +13280,17 @@
     "fossasia/arnstack:skills/file-pr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5c27b0b632e297318890c293f14901e34eaeff9e",
+      "skill_md_hash": "c504f29686638001a7ad9ff4e8b69c811fd21363",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "The helper checks the signed-in Free plan, inactive usage billing and remaining included reviews before each run.",
+        "account_evidence": "The helper checks the signed-in Free plan, inactive usage billing and remaining",
         "category": "development",
         "code_evidence": "From the target checkout run `node <file-pr-skill-dir>/scripts/coderabbit.mjs <base-ref>` before opening",
         "network_evidence": "Run automatically when repository rules permit sharing the diff with CodeRabbit.",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "로컬 diff를 기준 브랜치와 비교해 목표에 맞는지 확인한 뒤, 문제 설명과 해결 방식을 담은 간결한 PR을 엽니다. 기존 PR 여부, 기존 사용처에 대한 영향, 회귀 위험과 검증 공백을 점검하고 PR 본문에 정리합니다. 관련 없는 문제는 이번 PR에 섞지 않고 이슈나 별도 PR로 나눕니다. 실행 전 CodeRabbit 리뷰 도우미를 돌려 발견 사항을 확인하고 수정합니다.",
+        "summary_ko": "작업한 브랜치의 변경 내용을 기준 브랜치와 대조해 검토하고, 기존 PR 여부를 먼저 확인한 뒤 문제 설명과 해결 방법이 드러나는 간결한 풀 리퀘스트를 엽니다. 설명에는 검증 방법과 회귀 위험, 발견한 범위 밖 문제의 처리 결과가 함께 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13298,27 +13298,27 @@
           ],
           "use_cases": [
             "PR 작성",
-            "코드 리뷰 준비",
-            "커밋 정리"
+            "변경 내용 검토",
+            "풀 리퀘스트 생성"
           ]
         },
-        "use_when": "작업한 브랜치의 변경 사항을 저장소에 PR로 올리고 리뷰를 받아야 할 때"
+        "use_when": "작업을 마친 브랜치를 저장소에 올리고 리뷰 요청용 PR을 열어야 할 때"
       }
     },
     "fossasia/arnstack:skills/full-stop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bbf465e56081c82f1ce7f8e44174d45cecf029da",
+      "skill_md_hash": "b138c0fcb6dc821b3459f932f884a01b1438bd2d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Once the PR is filed, use `babysit-pr`",
+        "account_evidence": null,
         "category": "development",
         "code_evidence": "Verify every change directly (repro before/after, repo checks,",
-        "network_evidence": "use `agy-loop` to verify changes.",
-        "requires_external_account": true,
+        "network_evidence": "Babysit to ready:",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "작업을 끝까지 진행해 사용자가 바로 머지할 수 있는 상태의 PR을 준비하는 스킬입니다. 변경을 최소한으로 만들고, 변경한 부분을 직접 검증한 뒤 PR을 열고, CI와 리뷰 봇을 확인해 준비 상태에서 멈춥니다. 머지는 하지 않으며, 사용자가 반박하면 PR을 WIP로 표시하고 다시 작업합니다. 마지막에는 PR 링크, 검증 결과, 남은 위험을 정리해 보고합니다.",
+        "summary_ko": "사용자가 요청한 작업을 끝까지 처리해 PR을 병합 직전 상태까지 준비합니다. 브랜치에서 최소한의 변경을 만들고 직접 검증한 뒤, 실제 PR을 열어 CI와 리뷰 봇을 확인하고, 병합 가능 여부를 점검한 다음 결과를 보고합니다. 병합은 하지 않고 사용자에게 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13326,12 +13326,12 @@
           ],
           "use_cases": [
             "PR 작성",
-            "변경 검증",
             "CI 확인",
-            "리뷰 대응"
+            "리뷰 대응",
+            "브랜치 작업"
           ]
         },
-        "use_when": "기능이나 버그 수정을 PR 상태까지 끝내고 머지 직전 검토만 남기고 싶을 때"
+        "use_when": "요청한 기능 수정을 PR까지 올리고 CI와 리뷰 피드백을 정리해 사용자가 직접 병합할 수 있는 상태로 만들어야 할 때"
       }
     },
     "fr33d3m0n/threat-modeling:SKILL.md": {
@@ -13978,60 +13978,59 @@
     "garrytan/gstack:browse/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "73ec39bc09f3b7fff748f4f36d3d70c341e44f2f",
+      "skill_md_hash": "034aa0df978e6f5458a28372d5318adc1537fe83",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "aside repl '",
-        "network_evidence": "const pg = await openTab(\"<url>\");",
+        "code_evidence": "Run the setup check above. On `READY`, drive Aside.",
+        "network_evidence": "Open <url>. Read-only, do not submit or change anything.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "사용자가 실제로 쓰는 브라우저의 탭을 열어 페이지를 읽고, 버튼 클릭이나 입력 같은 흐름을 따라가며, 화면 캡처와 콘솔 오류를 정리해 보고합니다. 변경 전후 차이와 링크 상태도 함께 확인할 수 있습니다. Aside를 쓸 수 없으면 gstack의 헤드리스 브라우저로 같은 절차를 진행합니다. 로그인이 필요하면 사용자가 직접 로그인한 뒤 작업을 이어갑니다.",
+        "summary_ko": "사용자가 실제로 쓰는 브라우저(Aside)에서 페이지를 열고 클릭 흐름을 따라가며 화면을 캡처하고 콘솔 오류를 확인해 결과를 보고합니다. Aside를 쓸 수 없으면 gstack의 헤드리스 브라우저로 같은 절차를 진행합니다. 대상이 로컬이 아닌 사이트에서 데이터를 바꾸는 작업은 실행 전에 사용자에게 먼저 확인을 받습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer"
+            "product"
           ],
           "use_cases": [
-            "웹 페이지 확인",
-            "스크린샷 캡처",
-            "콘솔 오류 점검",
-            "클릭 흐름 검증"
+            "페이지 열기와 화면 캡처",
+            "클릭 흐름 점검",
+            "콘솔 오류 확인",
+            "배포 후 렌더링 확인"
           ]
         },
-        "use_when": "배포된 페이지가 실제로 잘 뜨는지 확인하고 콘솔 오류와 스크린샷을 버그 보고에 붙여야 할 때"
+        "use_when": "배포된 페이지가 제대로 뜨는지 확인하고 버그 제보용 스크린샷과 콘솔 오류 목록이 필요할 때"
       }
     },
     "garrytan/gstack:captain/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "741c1a1a8c6274d929398f4ad0e042ec0dd2aa02",
+      "skill_md_hash": "60088501d332d82b9b7c3aa19d1583bc6b40287d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "~/.claude/skills/gstack/bin/gstack-ship-queue train build --prs \"$PINS\"",
-        "network_evidence": "gh pr merge \"$PR\" --repo \"$REPO\" --squash --match-head-commit \"$MERGE_SHA\"",
-        "requires_external_account": false,
+        "account_evidence": "Capy's \"charged\" amount leaves out what runs on your own API keys, so don't use that one.",
+        "category": "ai-agents",
+        "code_evidence": "const { output } = await tools.capy.bash({ command: `cp '${GSTACK}/runaway-stopper/check.js' '${DIR}/money-check.js' 2>/dev/null; cat '${DIR}/money-check.js'` });",
+        "network_evidence": "Fill in the first two lines and run this with `execute`:",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "여러 AI 코딩 에이전트 레인이 올린 READY 요청을 한 컨트롤러가 모아 기준 브랜치에 순서대로 병합하도록 돕는 스킬입니다. 병합 열차 구성, 슬롯별 검증, 불안정 테스트의 일일 정리, 다이제스트와 승인 기록 관리를 다룹니다. 병합 권한은 컨트롤러에만 있고 레인은 READY 블록까지만 책임집니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 코딩 에이전트를 한 명의 Captain이 감독하며 작업 단위마다 별도 스레드와 브랜치에서 변경을 진행하게 합니다. 하루 지출 한도를 먼저 정하고, 그 한도 안에서 워커 수를 계산해 시작하며, 각 워커가 자신의 변경을 테스트 통과 후 직접 병합하는 흐름입니다. 되돌릴 수 없는 위험이 있는 변경만 다른 모델이 검토하도록 나눕니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 병합 관리",
-            "에이전트 협업 조정",
-            "불안정 테스트 정리",
-            "병합 열차 운영"
+            "에이전트 작업 분배",
+            "일일 지출 한도 관리",
+            "자동 병합 워크플로"
           ]
         },
-        "use_when": "여러 코딩 에이전트가 동시에 올린 PR들을 하나의 기준 브랜치에 안전하게 순서대로 합쳐야 할 때"
+        "use_when": "여러 코딩 에이전트에게 작업을 나눠 맡기면서 하루 사용 금액을 넘지 않게 관리해야 할 때"
       }
     },
     "garyson26/trident-secops-skills:skills/assembly-programming/SKILL.md": {
@@ -25143,6 +25142,36 @@
         "use_when": "에픽을 스프린트에 넣을 수 있는 스토리로 쪼개고 이번 스프린트 용량에 맞게 배정해야 할 때"
       }
     },
+    "microck/skills:skills/micr-documentation-site/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8813042c886dc78b6a055a566d7f470792fba697",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "npx @fumadocs/cli@latest agent",
+        "network_evidence": "fetch `https://www.fumadocs.dev/llms.txt` to see every current package, layout, plugin, and integration",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "presentation",
+        "summary_ko": "저장소의 실제 소스 코드와 공개 인터페이스를 조사해 Fumadocs 기반 문서 사이트를 처음부터 구성하는 방법을 안내합니다. 페이지 구조 설계, 명령어와 API 문서 작성, 로고와 라이트·다크 색상 테마 적용, 빌드와 대비 검증까지 단계별로 진행합니다. Fumadocs 공식 CLI와 최신 문서를 확인하며 설정을 맞추므로 기존 앱에 문서 사이트를 덧붙이는 경우에도 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "Fumadocs 문서 사이트 구축",
+            "API 문서 자동 생성",
+            "다크 모드 테마 설정",
+            "문서 빌드 검증"
+          ]
+        },
+        "use_when": "오픈소스 라이브러리나 CLI의 공개 문서를 Fumadocs 사이트로 만들고 로고와 다크 모드까지 맞춰야 할 때"
+      }
+    },
     "microsoft/apm:.agents/skills/apm-spec-guardian/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -29410,7 +29439,7 @@
     "orchestratorinc/agent-orchestrator:.agents/skills/ao-desktop-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b178f04f51d96e4acbf7f5abbfdf3fae4497f291",
+      "skill_md_hash": "118f3648ed93d91420fda421c092f38da1bfdaee",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -29420,7 +29449,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "AO Electron 데스크톱 앱을 현재 체크아웃에서 실행하고 재시작하며, 격리된 데이터 또는 실제 AO 데이터로 네이티브 창에서 확인할 수 있게 해 줍니다. 여러 PR 브랜치를 로컬에서 합쳐 UI를 검토하고, 남은 Electron 프로세스나 포트 충돌, 프리로드 불일치를 진단하는 절차를 따릅니다. 단순 렌더러 화면 캡처에는 웹 경로를 먼저 쓰라고 안내합니다.",
+        "summary_ko": "AO 데스크톱 앱을 현재 체크아웃에서 실제 Electron 창으로 실행하고 재시작하는 절차를 안내합니다. 격리된 개발 데이터와 실제 AO 데이터 중 원하는 쪽을 골라 띄울 수 있고, 여러 PR 브랜치를 로컬에서 합쳐 UI를 검토하게 해 줍니다. 중복 실행된 Electron 프로세스나 포트 충돌, preload 불일치 문제도 확인하고 정리하는 방법을 함께 다룹니다. 렌더러만 확인하는 작업은 웹 경로를 먼저 쓰라고 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -29429,11 +29458,10 @@
           "use_cases": [
             "Electron 앱 실행",
             "데스크톱 앱 디버깅",
-            "PR 브랜치 로컬 검토",
-            "프로세스 및 포트 점검"
+            "PR 브랜치 로컬 검토"
           ]
         },
-        "use_when": "Electron 메인이나 프리로드 코드를 바꾸어 네이티브 창에서 실제 동작을 확인해야 할 때"
+        "use_when": "메인 프로세스나 preload, 네이티브 창 동작을 실제 Electron 창에서 확인해야 할 때"
       }
     },
     "orchestratorinc/agent-orchestrator:integrations/grok-bot/published/ao-event/SKILL.md": {
@@ -29607,36 +29635,6 @@
           ]
         },
         "use_when": "웹 앱의 JS 번들이나 설정 파일을 내려받아 노출된 키, 토큰, 내부 엔드포인트가 있는지 확인해야 할 때"
-      }
-    },
-    "owenpawl/cerberus-re-skill:SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "162697957cc7d78ced775474d0dbd0edb5e10a98",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "security",
-        "code_evidence": "Prefer the Python CLI: `cerberus-re` or `python3 -m cerberus_re_skill`.",
-        "network_evidence": "When driving through MCP, prefer `cerberus-mcp`. It exposes the core RE loop",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "vulnerability",
-        "summary_ko": "Apple 바이너리를 정적 분석(Ghidra), 동적 분석(LLDB), 계측(Frida)으로 나눠 같은 흐름으로 반복 분석하도록 돕는 도구입니다. 함수, 문자열, 심볼, Objective-C와 Swift 메타데이터, 상호 참조, 런타임 히트를 JSON이나 Markdown 결과물로 남겨 분석 근거를 정리합니다. 실행 중 프로세스에 붙는 작업은 명시적으로 허용해야 진행됩니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "researcher"
-          ],
-          "use_cases": [
-            "바이너리 역공학",
-            "Apple 바이너리 분석",
-            "Frida 계측",
-            "런타임 추적"
-          ]
-        },
-        "use_when": "macOS나 iOS 앱 바이너리의 함수 구조와 런타임 동작을 단계별로 확인하고 결과를 문서로 남겨야 할 때"
       }
     },
     "p697/youmind-skill:SKILL.md": {
