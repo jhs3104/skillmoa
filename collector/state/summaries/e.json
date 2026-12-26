@@ -7312,17 +7312,17 @@
     "ccusage/ccusage:.agents/skills/fix-ci/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8098c241c9e323ef1fda4b80feadb088e6706a1f",
+      "skill_md_hash": "f8f2264fb6c6b2606bdbe4be45c7e83e29bb2c6c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "devops",
         "code_evidence": "1. Read the check state with `gh pr checks`, then pull the failing job logs with",
         "network_evidence": "1. Read the check state with `gh pr checks`, then pull the failing job logs with",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "GitHub Actions에서 실패한 PR 검사를 gh로 확인하고, 실패 로그에서 첫 번째 실패 단계를 찾아 원인을 진단합니다. 표에 맞춰 로컬에서 같은 명령을 재현한 뒤 가장 작은 원인만 고치고, 커밋과 푸시까지 이어서 진행합니다.",
+        "subcategory": "monitoring",
+        "summary_ko": "GitHub Actions에서 실패한 PR 체크의 로그를 읽고 실패 원인을 찾아, 로컬에서 같은 실패를 재현한 뒤 가장 작은 원인부터 고치는 절차를 안내합니다. 수정 후에는 커밋과 푸시까지 이어서 진행합니다. 원인이 생성된 결과물이나 포맷 문제라면 손으로 고치지 않고 재생성한 결과를 커밋하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7331,10 +7331,10 @@
           "use_cases": [
             "CI 실패 진단",
             "GitHub Actions 로그 분석",
-            "PR 검사 수정"
+            "PR 체크 수정"
           ]
         },
-        "use_when": "PR의 CI 검사가 실패해 로그를 확인하고 최소 범위로 고쳐 다시 통과시켜야 할 때"
+        "use_when": "PR의 CI 체크가 실패해서 로그를 보고 원인을 찾아 고쳐야 할 때"
       }
     },
     "cesaroeduardo/antiwebslop:skills/antiwebslop/SKILL.md": {
@@ -19948,35 +19948,6 @@
         "use_when": "3DGS 학습 코드에서 렌더링 아티팩트가 생겨 CUDA 커널이나 손실 함수 구현의 원인을 찾아야 할 때"
       }
     },
-    "jacklandrin/onlyswitch:doc/skills/writing-plans/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9cb003295298d4cb9517759f2df3501e70ec3e10",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Run: `pytest tests/path/test.py::test_name -v`",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "OnlySwitch 프로젝트의 명세나 요구사항을 바탕으로 여러 단계로 나뉜 구현 계획 문서를 만듭니다. 각 작업마다 수정할 파일, 실패하는 테스트 작성, 최소 구현, 검증, 커밋 순서를 짧은 단계로 정리해 주며, 계획은 doc/plan 폴더에 저장됩니다. 계획을 마친 뒤에는 작업별로 하위 에이전트를 나눠 실행할지, 현재 세션에서 순서대로 실행할지 고를 수 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "구현 계획 작성",
-            "작업 분할",
-            "TDD 계획",
-            "OnlySwitch 개발"
-          ]
-        },
-        "use_when": "OnlySwitch에 여러 단계가 필요한 기능을 넣기 전에 명세를 실행 가능한 작업 계획으로 바꿔야 할 때"
-      }
-    },
     "jackreis/neurodivergent-visual-org:.claude/skills/gitnexus/gitnexus-debugging/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24117,6 +24088,35 @@
           ]
         },
         "use_when": "여러 AI 코딩 에이전트가 같은 저장소를 읽는데 CLAUDE.md와 AGENTS.md 내용이 어긋나서 하나로 합쳐야 할 때"
+      }
+    },
+    "lusor-ai/lusor:kits/social-trend-to-mobile-action/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5c0b550f5a242e34596a50cb86744a4d3f61e25b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Lusor API key from the workspace sidebar",
+        "category": "research",
+        "code_evidence": "LUSOR_API_KEY=\"lusor_...\" APP=youtube QUERY=\"espresso\" VIDEO_LIMIT=2 npm start",
+        "network_evidence": "Discover trending creators through hosted /v1/search video search",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "market-research",
+        "summary_ko": "유튜브, 틱톡, 인스타그램에서 주제 키워드로 영상을 검색해 engagement가 가장 높은 크리에이터를 찾고, 같은 휴대폰의 앱에서 그 채널이나 프로필의 이름, 구독자 수, 영상 수, 소개글, 주요 영상 제목을 읽어 정리합니다. 프로필을 읽기만 하며 구독, 좋아요, 댓글 같은 동작은 하지 않습니다. 결과는 정해진 JSON 형식으로 출력됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "researcher"
+          ],
+          "use_cases": [
+            "크리에이터 발굴",
+            "트렌드 조사",
+            "채널 정보 확인"
+          ]
+        },
+        "use_when": "특정 주제의 인기 크리에이터를 찾아 실제 휴대폰 앱에서 채널 정보를 확인해야 할 때"
       }
     },
     "lusor-ai/lusor:skills-unverified/apple-reminders/SKILL.md": {
@@ -29026,6 +29026,35 @@
         "use_when": "장치 상태를 실시간 그래프로 보고 버튼으로 제어하는 Connect 앱을 새로 만들어야 할 때"
       }
     },
+    "nonlooped/roblox-suite:roblox-audio/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "309c34b8002b96f272d0f2ec832281cda5092050",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "Roblox 게임의 오디오를 모듈형 오디오 그래프로 구성하고 디버그하는 방법을 안내합니다. 2D·3D 공간 음향, 이펙트 연결, 음성 인식과 음성 합성, 기존 Sound 코드의 이전 방법을 다룹니다. 새 작업에는 AudioPlayer, AudioEmitter, Wire 같은 실제 API 이름을 써서 그래프를 짜도록 돕습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Roblox 오디오 그래프",
+            "3D 공간 음향",
+            "레거시 Sound 마이그레이션",
+            "음성 인식과 합성"
+          ]
+        },
+        "use_when": "Roblox 게임에서 배경음악과 효과음을 버스로 묶고 3D 거리 감쇠를 설정하거나 기존 Sound 코드를 오디오 그래프로 옮겨야 할 때"
+      }
+    },
     "nopefallacy/vertical-video-editing-skills:skills/video-editing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30689,31 +30718,31 @@
     "openfilm/openfilm:plugins/film/skills/film/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0e67d01851397a9866e37bb7cf988186533338b5",
+      "skill_md_hash": "b8e4923d7f0f0ba9447b89badbce6ce93f13b72e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "openfilm film look 4.5",
-        "network_evidence": "Run this in the project to isolate a specific person or object. It downloads SAM 2.1 Tiny on first use (about 83 MB)",
+        "category": "design",
+        "code_evidence": "`openfilm film look assets/a.mp4` is a media file. Reading a picture it saves shows it to you.",
+        "network_evidence": "It downloads SAM 2.1 Tiny on first use (about 83 MB), processes the frames locally and prints a mask file path and CSS.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "OpenFilm 프로젝트의 film.html, 페이지, 미디어 파일을 편집해 영상을 만드는 방법을 안내하는 스킬입니다. 트랙과 클립 배치, 자막, 전환 효과, 소리 조정을 다루며, 표시한 시점의 화면을 확인하고 필요하면 영상 파일로 내보내도록 돕습니다. 사용자가 Studio에서 편집한 내용은 보존하도록 정해져 있습니다.",
+        "subcategory": "video",
+        "summary_ko": "OpenFilm 스튜디오에서 만든 영상 프로젝트를 편집하는 방법입니다. film.html에 클립을 트랙별로 배치하고, 자르기, 속도 조절, 디졸브, 자막 타이밍을 HTML과 CSS로 고칠 수 있습니다. 편집 후에는 openfilm 명령으로 원하는 시점의 장면을 확인하며 결과를 맞춥니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "general"
+            "marketer"
           ],
           "use_cases": [
             "영상 편집",
-            "OpenFilm 프로젝트 수정",
-            "장면 전환 설정",
-            "음향 조정"
+            "HTML 기반 영상 제작",
+            "자막 타이밍 조정",
+            "장면 프레임 확인"
           ]
         },
-        "use_when": "OpenFilm으로 만든 영상 프로젝트의 장면 순서, 자막, 전환, 음향을 고쳐야 할 때"
+        "use_when": "Studio에서 받은 영상의 장면 순서나 자막 타이밍을 고쳐야 할 때"
       }
     },
     "openlair/openskill:tasks-evolved/3d-scan-calc/environment/skills/evo-mass-report-output/SKILL.md": {
@@ -34985,7 +35014,7 @@
     "runkids/skillshare:skills/skillshare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "74bc354f276e412b8b7567a7ecc413bad0ac292f",
+      "skill_md_hash": "eef60b9ee2f9cd2a45a46172dba09818622e9c23",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -34995,7 +35024,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 도구에 흩어진 스킬, 에이전트, 설정, 공유 메모를 하나의 원본에서 관리하고 각 도구에 배포하는 Skillshare CLI 사용법을 안내합니다. 스킬 설치와 동기화, 프로젝트별 설정, MCP 연결 정보와 플러그인 관리, 백업 복구와 문제 진단까지 필요한 명령을 상황에 맞게 찾아 쓸 수 있도록 돕습니다.",
+        "summary_ko": "여러 AI 도구에 흩어진 스킬, 에이전트, 공유 메모, 훅, 플러그인, MCP 연결 설정을 하나의 원본에서 관리하고 각 도구에 배포하도록 돕는 Skillshare CLI 사용 안내입니다. 설치, 동기화, 백업 복구, 프로젝트별 설정, 세션 회고 같은 작업을 요청에 맞는 참조 문서를 골라 순서대로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35003,13 +35032,13 @@
             "general"
           ],
           "use_cases": [
-            "스킬 동기화",
-            "AI 도구 설정 관리",
+            "AI 도구 스킬 동기화",
             "MCP 설정 관리",
-            "백업 복구"
+            "프로젝트별 에이전트 설정",
+            "스킬 백업과 복구"
           ]
         },
-        "use_when": "여러 AI 도구에 같은 스킬과 설정을 맞춰 배포하고 동기화 문제를 점검해야 할 때"
+        "use_when": "여러 AI 도구에 같은 스킬과 MCP 설정을 나눠 주고 싶을 때"
       }
     },
     "ruslanlap/cavemenko:skills/cavemenko-commit/SKILL.md": {
@@ -43011,7 +43040,7 @@
     "xberg-io/xberg:.ai-rulez/skills/api-server-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "68c425ca29cca46d59bfdcc4dd9c02d47b4938e3",
+      "skill_md_hash": "3b9de8857eb067456c889c425596d116d1d9a602",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -43021,7 +43050,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "backend",
-        "summary_ko": "문서 추출 기능을 REST API 서버와 MCP 도구로 제공하는 Xberg 서버 코드를 고칠 때 참고하는 가이드입니다. 라우트, 미들웨어, 캐시 엔드포인트, 서버 시작, MCP 도구와 리소스의 구조와 규칙을 정리해 두어, 변경 전에 어떤 파일과 테스트를 봐야 하는지 알려 줍니다. 개발자가 API나 MCP 쪽을 수정할 때 확인할 항목을 한곳에서 볼 수 있습니다.",
+        "summary_ko": "Xberg 문서 추출 서버의 REST 경로, 미들웨어, 캐시, 인증, 오류 처리와 MCP 도구·리소스·프롬프트 구성을 정리한 참고 문서입니다. 라우트를 추가하거나 MCP 도구를 등록할 때 따라야 할 규칙과 확인할 테스트를 알려 줍니다. 서버 설정은 환경 변수로 조정합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -43029,47 +43058,48 @@
           ],
           "use_cases": [
             "REST API 수정",
-            "MCP 도구 추가",
-            "캐시 엔드포인트 변경",
-            "서버 미들웨어 설정"
+            "MCP 도구 등록",
+            "서버 인증 설정",
+            "캐시 엔드포인트 관리"
           ]
         },
-        "use_when": "Xberg 서버의 REST 경로나 MCP 도구를 새로 추가하거나 고쳐야 할 때"
+        "use_when": "Xberg 서버에 새 REST 경로나 MCP 도구를 추가하거나 인증, CORS, 캐시 엔드포인트를 수정해야 할 때"
       }
     },
     "xberg-io/xberg:skills/xberg-extracting-keywords/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "213055fb32c4378e7e11e3b789d6891b5ad8e7df",
+      "skill_md_hash": "26ab631629cc03ff9db68edae5f6db4800841981",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
+        "category": "documents",
         "code_evidence": "xberg extract paper.pdf --format json",
-        "network_evidence": null,
+        "network_evidence": "xberg cache warm --all-embeddings",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "PDF나 문서에서 YAKE 또는 RAKE 방식으로 핵심 키워드를 뽑아 추출 결과에 담아 줍니다. 문서의 언어를 감지하고, 텍스트를 임베딩 벡터로 바꿔 검색이나 RAG에 쓸 수 있게 해 줍니다. 키워드는 설정 파일이나 JSON 옵션으로 켜고, 임베딩은 별도 embed 명령으로 실행합니다.",
+        "subcategory": "pdf",
+        "summary_ko": "PDF나 문서에서 YAKE 또는 RAKE 알고리즘으로 핵심 키워드를 뽑아 추출 결과에 담아 줍니다. 키워드 개수와 최소 점수, 불용어 언어를 설정으로 조정할 수 있습니다. 또한 --detect-language 옵션으로 문서의 언어를 감지하고, embed 명령으로 텍스트를 임베딩 벡터로 바꿔 RAG나 검색에 쓸 수 있게 해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher",
-            "data"
+            "data",
+            "developer"
           ],
           "use_cases": [
             "키워드 추출",
-            "문서 언어 감지",
-            "임베딩 생성"
+            "언어 감지",
+            "임베딩 생성",
+            "RAG 준비"
           ]
         },
-        "use_when": "논문이나 보고서에서 주요 키워드 목록을 자동으로 뽑아 색인이나 요약에 활용해야 할 때"
+        "use_when": "문서에서 핵심 키워드를 자동으로 뽑거나 다국어 문서의 언어를 확인하고, 검색용 임베딩을 만들어야 할 때"
       }
     },
     "xberg-io/xberg:skills/xberg-extracting-tables/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c131b01a42fe25ef8cee0b35bc04433a58f01ae5",
+      "skill_md_hash": "8017dbabfbe9011dfcb3060214459fbdaac65463",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -43078,8 +43108,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "pdf",
-        "summary_ko": "PDF, 스프레드시트, 이미지에 담긴 표를 찾아 셀 구조를 복원하고, 마크다운 표나 셀 단위로 접근할 수 있는 구조화된 표 데이터로 꺼내 줍니다. 레이아웃 인식을 켜고 표 모델을 골라 정확도와 속도 사이에서 조절하며, 표가 누락되거나 칸이 어긋날 때 확인할 설정 방법도 안내합니다.",
+        "subcategory": "office",
+        "summary_ko": "PDF, 스프레드시트, 이미지에 담긴 표를 찾아 셀 단위 데이터로 꺼내 줍니다. 레이아웃 인식으로 표 영역을 찾고, 표 모델을 골라 마크다운 표나 셀 배열 형태로 결과를 받을 수 있습니다. 병합 셀과 중첩 표는 원래 구조가 그대로 남지 않는다는 점을 알고 쓰면 됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43087,13 +43117,12 @@
             "general"
           ],
           "use_cases": [
-            "PDF 표 추출",
-            "스프레드시트 변환",
-            "재무제표 데이터 정리",
-            "마크다운 표 생성"
+            "표 추출",
+            "PDF 표 변환",
+            "스프레드시트 데이터 정리"
           ]
         },
-        "use_when": "재무제표나 청구서 PDF에서 표 숫자를 뽑아 엑셀이나 분석에 옮겨야 할 때"
+        "use_when": "재무제표나 청구서에 있는 표를 엑셀이나 마크다운 표로 옮겨 정리해야 할 때"
       }
     },
     "xiangruiai/xiangruiai-toolkit:skills/知识管理/knowledge-system-maintainer/SKILL.md": {
@@ -45331,7 +45360,7 @@
     "taylorwilsdon/google_workspace_mcp:skills/managing-google-workspace/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "1eca37b37e7da8d8659bc7b99fd47c543db9955f"
+      "skill_md_hash": "cce90e67651378207a4903f76cd4594e949500bf"
     },
     "tronghieu/agent-skills:skills/critical-thinking/SKILL.md": {
       "prompt_version": "v6",

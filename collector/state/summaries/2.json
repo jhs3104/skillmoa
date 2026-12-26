@@ -3871,30 +3871,32 @@
     "andrewstellman/quality-playbook:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cbe48f61ec5d64292077411b629db2b523de6424",
+      "skill_md_hash": "a5264c307ef5522906c2fc331bbbcb95fa18d6ee",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Phase 4 Council of Three uses multiple AI model providers, and the default roster names models that require external provider access.",
-        "category": "development",
-        "code_evidence": "python3 <install_root>/bin/qpb_validate.py <target-repo>",
-        "network_evidence": "Council roster runs against default members claude-opus-4.7, gpt-5.5, claude-sonnet-4.6 via bin/council_config.py",
-        "requires_external_account": true,
+        "account_evidence": "Council roster default: `claude-opus-4.7`, `gpt-5.5`, `claude-sonnet-4.6`",
+        "category": "testing",
+        "code_evidence": "Run the code review protocol (all three passes) as described in File 3.",
+        "network_evidence": "- The skill never submits, marks a PR ready, comments upstream, or merges; it never runs a `submit.sh` unless the operator asks in this session.",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "기존 코드베이스의 동작 요구사항을 코드와 문서에서 도출하고, 그 요구사항을 기준으로 기능 테스트, 3단계 코드 리뷰, 다중 AI 명세 감사를 거쳐 버그 보고서와 검증된 패치를 만들어 줍니다. 프로젝트 전용 품질 문서 묶음도 함께 생성되며, 단계별로 진행하면서 각 단계의 결과를 파일로 남깁니다. 실행 전에 설치 검증과 단계별 게이트 확인을 거치도록 안내합니다.",
+        "subcategory": "qa",
+        "summary_ko": "대상 저장소의 코드에서 동작 요구사항을 도출하고, 이를 검증하는 기능 테스트와 3단계 코드 리뷰, 여러 모델이 참여하는 명세 감사를 거쳐 버그 보고서와 수정 패치를 만들어 주는 품질 점검 절차입니다. 탐색, 요구사항 생성, 리뷰, 감사, 검증 순서로 진행되며 각 단계의 산출물은 quality 폴더에 남습니다. 결과로 요구사항 문서, 품질 기준서, 테스트 파일, 버그 목록을 받을 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "코드 품질 감사",
-            "버그 발견",
-            "회귀 테스트 작성",
-            "명세 대조 검토"
+            "품질 감사",
+            "기능 테스트 생성",
+            "코드 리뷰",
+            "버그 보고서 작성",
+            "명세 감사"
           ]
         },
-        "use_when": "테스트는 통과하지만 명세와 어긋나는 버그가 있을지 확인하고, 발견된 결함을 재현 테스트와 함께 정리해야 할 때"
+        "use_when": "코드 구조 리뷰만으로는 놓치는 의도 위반 버그를 찾아 프로젝트 전체 품질 체계를 만들어야 할 때"
       }
     },
     "andrian-syh/roblox-best-practices-skill:roblox-best-practices/SKILL.md": {
@@ -11278,7 +11280,7 @@
     "daydayup-xq/cns-skills:skills/cns-research-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2ef42fa956dea36578e8e03ed81303822324a514",
+      "skill_md_hash": "1fc6cad7478701a175d683301a855dfb8c408d27",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -11288,9 +11290,9 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "연구 주제를 시작하거나 다시 이어갈 때, 경쟁하는 설명들을 비교하고 다음에 무엇을 조사할지 정해 줍니다. 후보 가설을 3~5개 만들어 짝지어 비교하고, 각 가설이 틀렸다면 어떤 결과로 드러날지 미리 적습니다. 결과는 근거 기록으로 남겨 여러 세션에 걸친 연구가 흐트러지지 않게 돕습니다. 계산 실험 프로젝트에서는 실행 기록과 지표를 확인한 뒤 판단을 이어 갑니다.",
+        "summary_ko": "연구를 시작하거나 이어갈 때 여러 설명이 맞서는 상황에서 다음에 무엇을 검증할지 고르도록 도와줍니다. 후보 가설을 3~5개 만들어 서로 비교하고, 각 후보가 맞다면 관찰될 중간 결과와 반증 조건을 정리합니다. 연구 기록은 질문별로 나누어 남기며, 계산 실험이 있는 프로젝트에서는 실행 기록과 지표 확인 절차를 함께 따릅니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "data"
@@ -11298,11 +11300,11 @@
           "use_cases": [
             "연구 방향 설정",
             "가설 비교",
-            "실험 기록 관리",
-            "계산 실험 검증"
+            "실험 설계",
+            "연구 기록 관리"
           ]
         },
-        "use_when": "여러 세션에 걸쳐 진행하는 연구에서 다음 조사 방향을 정하거나 상충하는 설명 중 무엇을 먼저 검증할지 고민될 때"
+        "use_when": "여러 가설이 경쟁하는데 다음에 어떤 실험을 먼저 해야 할지 정하기 어려울 때"
       }
     },
     "daymade/claude-code-skills:cli-demo-generator/SKILL.md": {
@@ -11569,30 +11571,31 @@
     "denissergeevitch/ex-ussr-kinship-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2503c4f18ff5c5802f6f49dad9e116ea10462ade",
+      "skill_md_hash": "e3ca51a5a3c5aa4c3212f0be6898e830b7933ccd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "research",
         "code_evidence": "python3 \"/path/to/installed-skill/scripts/audit_evidence.py\" --case-dir \"/path/to/case\"",
-        "network_evidence": "Use available search, catalogues/APIs and local materials.",
+        "network_evidence": "Check the [canonical repository](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) once at research start.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "구소련과 러시아 제국 지역의 가계를 조사하는 스킬입니다. 교회 대장, 민사·군사·이주·강제이주 기록과 색인되지 않은 스캔을 찾아 동명이인을 구분하고, 근거 사슬을 세워 친족 관계를 확인하거나 반박합니다. 결과는 출처와 증거 수준을 표시한 보고서로 정리되며, 요청하면 기존 가계도를 참고 자료로 읽고 출처가 달린 GEDCOM 파일을 만듭니다.",
+        "subcategory": "web-research",
+        "summary_ko": "구소련과 러시아 제국 지역의 교회 기록, 민적, 군사·이주 기록 등을 바탕으로 가계를 조사하고 주장을 검증하는 스킬입니다. 동명이인을 구분하고 출처별 증거 사슬을 세워 결론의 신뢰도를 단계별로 표시하며, 요청하면 출처가 달린 GEDCOM 가계도도 만들어 줍니다. 확인되지 않은 혈연관계는 단정하지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
             "가계 조사",
-            "교회 대장 검색",
-            "친족 관계 검증",
+            "족보 검증",
+            "교회 기록 검색",
             "GEDCOM 내보내기"
           ]
         },
-        "use_when": "러시아나 우크라이나 등 구소련 지역 조상의 기록을 찾아 동명이인을 가리고 친족 관계를 검증해야 할 때"
+        "use_when": "러시아어 교회 기록과 민적 자료로 할아버지 세대의 출생지와 동명이인 여부를 확인해야 할 때"
       }
     },
     "denysdovhan/home-assistant-developer:skills/home-assistant-card/SKILL.md": {
@@ -11656,31 +11659,31 @@
     "deusyu/translate-book:.agents/skills/translate-book-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "00669a884f5947787cbe6030d7a91b4fa834cff2",
+      "skill_md_hash": "91a6a092fc44afc2c7003b57b51777716c6bfd42",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": "python3 -B .agents/skills/translate-book-design/scripts/visual_check.py",
-        "network_evidence": "python3 -m pip install playwright",
+        "network_evidence": "python3 -m pip install playwright pillow",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "번역된 책의 HTML 리더, 이중 언어 배치, 목차, 글꼴, 전자책 템플릿을 설계하고 여러 화면 너비에서 렌더링해 확인하는 작업을 돕습니다. 스크린샷을 직접 보며 레이아웃과 인쇄 결과의 결함을 찾아 토큰이나 템플릿 단계에서 고치고 다시 검증합니다. 일반 책 번역에는 필요하지 않습니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "번역된 책의 HTML 리더, 병렬 대조 레이아웃, 목차 탐색, 전자책 템플릿을 만들거나 고칠 때 화면을 설계하고 여러 화면 너비와 인쇄 출력에서 렌더링 결과를 확인합니다. 스크린샷을 직접 열어 여백, 줄 정렬, 대비, 목차가 가리는 내용을 점검하고 결함은 토큰이나 템플릿 원본에서 고칩니다. 일반 책 번역에는 필요하지 않은 작업입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "HTML 리더 디자인",
-            "이중 언어 레이아웃",
-            "전자책 템플릿 검증",
-            "반응형 화면 점검"
+            "번역서 레이아웃 설계",
+            "HTML 리더 화면 점검",
+            "전자책 템플릿 수정",
+            "반응형 화면 렌더링 검증"
           ]
         },
-        "use_when": "번역 책의 HTML 리더나 전자책 템플릿 레이아웃을 바꾸고 여러 화면 크기에서 결과를 확인해야 할 때"
+        "use_when": "번역서 HTML 리더나 전자책 템플릿의 레이아웃을 바꾼 뒤 모바일과 데스크톱, 인쇄본에서 깨지지 않는지 확인해야 할 때"
       }
     },
     "devcelio/resume-template:skills/build-pdf/SKILL.md": {
@@ -16113,29 +16116,30 @@
     "gentleman-programming/gentle-shell:skills/provider-defect-report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9f3e1a5bd9708f1f60558a2794b0dd0b333f03b1",
+      "skill_md_hash": "521850e1e473cc4c103b68e20a194b503d648200",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run the Execution Steps",
-        "network_evidence": "search open and closed issues in `Gentleman-Programming/gentle-ai`.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Gentle AI 호출이 직접 일으킨 provider 결함일 때만, 사용자 동의를 받은 뒤 개인정보를 제거한 진단 정보로 gentle-ai 저장소에 신고하거나 기존 이슈에 발생 사례를 남기는 절차를 안내합니다. 동의하지 않으면 GitHub에 아무것도 기록하지 않고 작업을 이어가거나 멈춥니다. 중복 이슈를 먼저 찾고, 수정본이 배포되었는지 확인한 뒤 설치 버전에 맞는 조치를 제안합니다.",
+        "account_evidence": "Only after explicit consent and that final privacy scan, search open and closed issues in `Gentleman-Programming/gentle-ai`.",
+        "category": "other",
+        "code_evidence": "Only after explicit consent and that final privacy scan, search open and closed issues in `Gentleman-Programming/gentle-ai`.",
+        "network_evidence": "Only after explicit consent and that final privacy scan, search open and closed issues in `Gentleman-Programming/gentle-ai`.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "misc",
+        "summary_ko": "Gentle AI 호출이 직접 실패했을 때 사용자 동의를 받은 뒤 개인정보를 제거한 진단 정보로 Gentle AI 저장소에 결함을 보고하거나 기존 이슈에 발생 사례를 남기는 절차를 안내합니다. 먼저 같은 결함이 열린 이슈나 닫힌 이슈에 있는지 확인하고, 이미 배포된 수정이 설치한 빌드에 있는지 따져 보고 댓글이나 새 보고서 작성을 결정합니다. 동의하지 않거나 중단을 고르면 GitHub에 아무것도 남기지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "Gentle AI 결함 신고",
-            "GitHub 이슈 중복 확인",
+            "Gentle AI 결함 보고",
+            "GitHub 이슈 댓글 작성",
             "개인정보 제거 진단"
           ]
         },
-        "use_when": "Gentle AI 호출이 실패하거나 거부되어 gentle-ai 저장소에 결함을 신고할지 결정해야 할 때"
+        "use_when": "Gentle AI 명령이 실패하거나 거부되어 그 결함을 Gentle AI 이슈로 보고할지 결정해야 할 때"
       }
     },
     "gentleman-programming/gentleman-skills:community/java-21/SKILL.md": {
@@ -17585,30 +17589,31 @@
     "hanlulong/econ-slides-skill:skills/econ-slides/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1fc210e03ba105a9f781157a4d99ce3496be42e0",
+      "skill_md_hash": "0bdd3fccb7a492ceca04114801a2ccebd682df87",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "python3 <skill-dir>/scripts/round.py talk.tex --plan structure-plan.md \\",
-        "network_evidence": "run --with pymupdf python`. If none works, offer to create it; until then run only `compile_deck.py`",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "경제학 논문을 LaTeX Beamer 발표 자료로 만들어 줍니다. 학회, 세미나, 구직용 새 덱을 짜거나, 이미 있는 덱의 제목과 수치, 표, 그림만 고치거나, 짧은 버전과 다른 학회용 버전을 만듭니다. 토론자용 슬라이드와 발표 스크립트도 작성하고, 모든 슬라이드를 컴파일해 글자 크기와 수치 일치 여부를 확인합니다.",
+        "summary_ko": "경제학 논문을 LaTeX/Beamer 발표 자료로 바꿔 줍니다. 학회, 세미나, 취업 시장 발표용 슬라이드를 새로 만들거나, 기존 덱의 제목·숫자·표·그림을 고치고 분량을 줄이거나 다른 발표 자리에 맞춥니다. 토론자 슬라이드와 발표 스크립트도 함께 다루며, 최종 PDF가 컴파일되는지와 슬라이드 내용이 근거와 맞는지 검사합니다. 발표 내용과 스타일은 저자가 정하고, 스킬은 그 결정을 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher"
+            "researcher",
+            "writer"
           ],
           "use_cases": [
-            "학회 발표 자료",
-            "세미나 슬라이드",
-            "발표 스크립트",
-            "토론자 슬라이드"
+            "학술 발표 슬라이드 제작",
+            "Beamer 덱 수정",
+            "발표 스크립트 작성",
+            "토론자 슬라이드 제작"
           ]
         },
-        "use_when": "기존 LaTeX 발표 자료의 슬라이드 하나나 수치를 고치고 나서 PDF를 다시 확인해야 할 때"
+        "use_when": "학회 발표 40분 분량의 Beamer 슬라이드를 논문에서 만들어야 하거나, 기존 덱의 숫자와 그림을 최신 결과로 고쳐야 할 때"
       }
     },
     "hanmariyang/giting-skills:plugins/app-menu/skills/app-menu/SKILL.md": {
@@ -24926,17 +24931,17 @@
     "lufox-digital/jira-skill:skills/jira-communication/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b055f6ec7b72b1dcb49d4400d312f9ad9db018ca",
+      "skill_md_hash": "66fcb9489fed397fb8f9b3863d077b87a9ebf380",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Authentication Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
+        "account_evidence": "Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
         "category": "productivity",
         "code_evidence": "uv run --python \"$PY\" \"${CLAUDE_SKILL_DIR}/scripts/core/jira-issue.py\" get PROJ-123",
-        "network_evidence": "Jira URL이나 이슈 키(PROJ-123)가 나오면 이 스킬이 자동으로 실행되며 Jira 인스턴스 API에 접속합니다.",
+        "network_evidence": "Auto-triggers on Jira URLs and issue keys (PROJ-123)",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Jira 이슈, 스프린트, 보드, 링크, 필드, 작업 시간, 첨부 파일, 사용자를 명령줄 스크립트로 조회하고 수정합니다. 티켓 키나 Jira URL을 주면 작업 시작, QA 검토, 상태 변경 중 목적에 맞는 명령을 골라 실행하며, 댓글과 설명을 올리기 전에 위키 마크업 오류를 점검합니다. 쓰기 작업 뒤에는 티켓의 현재 상태와 주의할 점을 함께 보여 줍니다.",
+        "summary_ko": "Jira 이슈를 CLI로 조회하고 수정하며, 댓글, 상태 전환, 작업 시간, 첨부 파일, 스프린트, 링크, 사용자 검색까지 처리합니다. 티켓을 쓰기 전에 담당자와 상태를 확인하도록 안내하고, 댓글과 설명의 Jira 위키 마크업을 전송 전에 점검합니다. 쓰기 명령이 끝나면 티켓의 현재 상태를 함께 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24946,12 +24951,12 @@
           "use_cases": [
             "Jira 이슈 관리",
             "댓글 작성",
+            "상태 전환",
             "작업 시간 기록",
-            "스프린트 관리",
-            "티켓 상태 변경"
+            "스프린트 관리"
           ]
         },
-        "use_when": "Jira 티켓을 열어 작업을 시작하거나 상태를 바꾸고 댓글과 작업 시간을 남겨야 할 때"
+        "use_when": "Jira 티켓을 담당자로 지정하고 상태를 바꾸면서 댓글과 작업 시간을 남겨야 할 때"
       }
     },
     "lukapiskorec/craftbot:skills/draft-fabrication-plans/SKILL.md": {
@@ -41228,7 +41233,7 @@
     "udecode/ustack:skills/cleanup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b8085204fa51ad970b694b4101c5d1e4f8de6bc",
+      "skill_md_hash": "977ca23b3b5bbc5b99010f20c6ee0e58d13efc11",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -41238,20 +41243,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "git 워크트리, Next.js 캐시, 테스트용 Postgres DB, Bun·npx·uv·Docker 캐시를 점검해 디스크 사용량을 정리하는 스킬입니다. 먼저 삭제 없이 분류 결과를 보여 주고, 확인된 항목만 제거한 뒤 실제로 확보된 용량을 다시 측정해 보고합니다. 진행 중인 체크아웃은 보존하며, 소유자가 지정하지 않은 항목은 목록으로만 남깁니다.",
+        "summary_ko": "git worktree, Next.js 빌드 캐시, 로컬 테스트 Postgres DB, Bun·npx·uv·Docker 캐시를 점검해 유휴 항목을 정리하는 스킬입니다. 먼저 분류 결과만 보여 주고, 실행 중인 체크아웃은 남겨 둡니다. 삭제하기 전에 워크트리의 미반영 변경과 커밋을 저장해 두어 나중에 복구할 수 있습니다. 디스크 사용량 점검도 함께 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "디스크 공간 확보",
-            "워크트리 정리",
+            "디스크 정리",
+            "git worktree 정리",
             "빌드 캐시 삭제",
             "로컬 DB 정리"
           ]
         },
-        "use_when": "로컬 저장소의 워크트리와 빌드 캐시가 쌓여 디스크 공간이 부족해졌을 때"
+        "use_when": "여러 워크트리와 빌드 캐시 때문에 디스크 공간이 부족해 안전하게 정리하고 싶을 때"
       }
     },
     "uditakhourii/branerail:SKILL.md": {
@@ -43651,7 +43656,7 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "01db37326b79c5625d6ee395350eb6090f405b73",
+      "skill_md_hash": "334f3ae59a2b849561e679acca78be7e92036d46",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -43661,7 +43666,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 학술 자료 등 116가지 형식에서 텍스트, 표, 메타데이터, 이미지를 뽑아내는 코드를 Python, Node.js, Rust, CLI로 작성할 수 있게 돕습니다. 설치부터 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리까지 다룹니다. 추출 결과는 문서별 본문, 표, 메타데이터 필드로 나뉘어 제공됩니다.",
+        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 학술 자료 등 여러 형식의 문서에서 본문 텍스트, 표, 메타데이터, 이미지를 뽑아낼 수 있도록 Python, Node.js, Rust 코드를 작성하는 방법을 안내합니다. 설치부터 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리, 플러그인까지 다룹니다. 결과는 문서별 content와 tables 등으로 나뉘어 제공됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43671,11 +43676,11 @@
           "use_cases": [
             "문서 텍스트 추출",
             "표 추출",
-            "OCR 처리",
-            "일괄 문서 변환"
+            "OCR 설정",
+            "일괄 문서 처리"
           ]
         },
-        "use_when": "여러 형식의 문서에서 본문과 표를 뽑아 Python이나 Node.js 프로그램에 넣어야 할 때"
+        "use_when": "여러 PDF와 Word 파일에서 본문과 표를 뽑아 Python이나 Node.js 프로그램에 넣어야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {

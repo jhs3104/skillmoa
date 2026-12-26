@@ -5153,17 +5153,17 @@
     "besty0728/unity-skills:SkillsForUnity/unity-skills~/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1d4ac9fd45b64578d15fed15f0140f7d2c8a19fd",
+      "skill_md_hash": "ba273f2dda2f20299cad8a0f7d7074f679f7f814",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "POST /skill/<name> for all actions (JSON body, even reads). Target by `name`, `path` or `entityId`.",
-        "network_evidence": "Operate the Unity Editor via local REST API",
+        "code_evidence": "Use REST for Editor work. Load [design docs](skills/INDEX.md) for advice; before C#, read [script design](skills/scriptdesign/MODULE.md)",
+        "network_evidence": "Operate the Unity Editor via local REST API — create, edit and batch-edit GameObjects, components, scripts, scenes, prefabs, assets and materials, run tests",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Unity 에디터를 로컬 REST API로 조작해 게임 오브젝트, 컴포넌트, 스크립트, 씬, 프리팹, 에셋, 머티리얼을 만들고 수정하며 여러 항목을 일괄 편집하고 테스트를 실행하도록 도와줍니다. 또한 Unity 아키텍처와 설계 질문에 답하며, 작업 전 대상 에디터 인스턴스를 확인하는 절차를 거칩니다.",
+        "summary_ko": "Unity 에디터를 로컬 REST API로 조작해 게임오브젝트, 컴포넌트, 스크립트, 씬, 프리팹, 에셋, 머티리얼을 만들고 수정하며 테스트를 실행합니다. 여러 항목을 한 번에 일괄 편집할 수 있고, 에디터 상태를 확인한 뒤 변경 결과를 읽어 검증합니다. Unity 아키텍처와 설계 질문에도 답합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5171,13 +5171,13 @@
             "general"
           ],
           "use_cases": [
-            "Unity 씬 편집",
-            "게임 오브젝트 일괄 수정",
+            "Unity 에디터 자동화",
+            "씬 오브젝트 일괄 편집",
             "Unity 테스트 실행",
-            "Unity 아키텍처 질문"
+            "Unity 설계 질문"
           ]
         },
-        "use_when": "Unity 에디터에서 여러 오브젝트와 컴포넌트를 한꺼번에 수정하거나 씬 구성을 자동화해야 할 때"
+        "use_when": "Unity 프로젝트의 씬 오브젝트와 컴포넌트를 여러 개 한꺼번에 수정하거나 테스트를 돌려야 할 때"
       }
     },
     "bingowon/apple-rag-mcp:skills/apple-dev-docs/SKILL.md": {
@@ -8100,31 +8100,30 @@
     "clickhouse/loom:skills/loom/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fc379e61578f1c6bca237fafca348399c1df8390",
+      "skill_md_hash": "950a471d11eefa36e1112f48fa99a5301f76d5cb",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "`POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body",
+        "account_evidence": "The token fixes `org` and the namespaces you may read and write.",
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "`POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body",
+        "network_evidence": "| HTTP | `POST /v1/memory.set` with `Authorization: Bearer <token>` and a JSON body |",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Loom이라는 서버에 결정 사항, 제약, 작업 상태를 저장하고 필요할 때 다시 불러오는 방법을 알려 줍니다. 작업을 시작할 때 관련 맥락을 한 번에 불러오고, 확정된 사실은 키 단위로 저장해 다음 세션이나 다른 에이전트가 찾아 쓸 수 있게 합니다. 무엇을 어디에 저장할지, 저장 결과와 검색 응답을 어떻게 읽을지, 작업을 마칠 때 무엇을 기록할지까지 정리합니다.",
+        "summary_ko": "Loom 서버를 이용해 정보를 저장하고 여러 세션과 에이전트가 함께 쓰도록 하는 방법을 안내합니다. 결정 사항과 제약 조건은 키 단위 메모리로, 긴 문서는 지식 저장소로, 진행 중인 작업 상태는 작업 메모리로 나누어 기록합니다. 새 작업을 시작할 때 맥락을 묶어 불러오고, 출처와 저장 시점이 붙은 결과를 확인하면서 이전 작업을 이어갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "에이전트 메모리",
-            "세션 간 작업 이어가기",
-            "작업 상태 공유",
-            "문서 저장과 검색"
+            "에이전트 메모리 저장",
+            "세션 간 작업 이어받기",
+            "에이전트 간 작업 공유",
+            "긴 문서 보관"
           ]
         },
-        "use_when": "여러 세션에 걸쳐 이어지는 작업의 결정 사항과 제약을 다음 세션이나 다른 에이전트가 찾아 쓸 수 있도록 저장해야 할 때"
+        "use_when": "여러 세션이나 에이전트에 걸친 프로젝트에서 이전 결정과 진행 상태를 이어받거나 다른 에이전트에게 작업을 넘겨야 할 때"
       }
     },
     "cloudai-x/claude-workflow-v2:skills/designing-tests/SKILL.md": {
@@ -12346,17 +12345,17 @@
     "evanca/flutter-ai-rules:skills/effective-dart/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7a52be72ff8dbc87d2021020e571f809b9a77d89",
+      "skill_md_hash": "f8299d8dd573d98b5200665e1f41ab950006b19d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "    dart format --output=none --set-exit-if-changed .",
+        "code_evidence": "dart format --output=none --set-exit-if-changed .",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Dart 코드를 쓰거나 리뷰할 때 이름 짓기, 타입 명시, 문서 주석, 임포트 구조, 포맷 등을 Effective Dart 가이드라인에 맞추도록 도와줍니다. 리뷰 시에는 명명, 타입, 클래스 수정자, 문서화, 포맷, 분석 항목을 순서대로 점검하는 절차를 따릅니다. 테스트 작성 예시도 함께 제공합니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "Dart 코드를 작성하거나 리뷰할 때 Effective Dart 가이드라인에 맞춰 이름 규칙, 타입 명시, 클래스 수정자, 문서 주석, import 구조를 점검하고 고쳐 줍니다. 리뷰 단계에서는 포맷과 정적 분석 결과까지 확인하도록 안내합니다. 결과는 읽기 쉽고 관례에 맞는 Dart 코드입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12364,12 +12363,12 @@
           ],
           "use_cases": [
             "Dart 코드 리뷰",
-            "Flutter 코드 스타일 점검",
-            "이름 짓기 개선",
+            "Flutter 코드 스타일 정리",
+            "이름 규칙 점검",
             "문서 주석 작성"
           ]
         },
-        "use_when": "Dart나 Flutter 코드의 스타일과 이름을 가이드라인에 맞게 정리하거나 리뷰해야 할 때"
+        "use_when": "Dart나 Flutter 코드의 이름, 타입, 문서 주석을 팀 스타일 가이드에 맞춰 정리해야 할 때"
       }
     },
     "evanklem/evanflow:skills/evanflow-debug/SKILL.md": {
@@ -17335,6 +17334,35 @@
         "use_when": "ARM64 트레이스 로그에서 특정 값이 어디서 만들어져 어디로 흐르는지 알아야 할 때"
       }
     },
+    "id-robots/clawbox:config/default-skills/docs-maker/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f6fbc303e86b9eb12b81aeca5b24071ed34b2c0c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "Build the document with tools on the box, in this order of preference:",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "office",
+        "summary_ko": "견적서, 청구서, 제안서, 편지, 스프레드시트를 채팅으로 요청하면 DOCX, PDF, XLSX 파일로 만들어 대화창에 다시 보내 줍니다. 품목과 단가, 수량을 주면 합계와 부가세를 코드로 계산해 문서에 넣고, 문서가 열리는지까지 확인합니다. 회사 정보가 기억에 없으면 빈칸을 표시해 채워 넣을 수 있게 합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "견적서 작성",
+            "청구서 작성",
+            "PDF 문서 생성",
+            "엑셀 스프레드시트 만들기"
+          ]
+        },
+        "use_when": "거래처에 보낼 견적서나 청구서를 품목과 금액이 맞는 PDF 파일로 빠르게 만들어야 할 때"
+      }
+    },
     "idocohen560/claude-unity-game-studio:unity-knowledge-skills/skills/unity-async-patterns/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -22241,6 +22269,34 @@
         "use_when": "에이전트 지침 문서가 길어져 어떤 내용을 남기고 어떤 내용을 지울지 근거를 갖춰 정리해야 할 때"
       }
     },
+    "lusor-ai/lusor:skills-unverified/android-files/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6c08c936edf846cdfa7968fb4d7eb8873fa5fa41",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "misc",
+        "summary_ko": "Android 파일 앱(Files)에서 다운로드 폴더와 그 안의 하위 폴더를 차례로 열어 원하는 폴더가 있는지 확인합니다. 각 단계마다 경로를 다시 확인하며, 이름이 정확히 같은 폴더만 열어 줍니다. 같은 이름의 파일이 있거나 상위 위치를 확인할 수 없으면 멈추고 알려 줍니다. 사용자가 요청한 경우에만 새 폴더를 만들며, 이름에 오타가 없는지 확인한 뒤 한 번만 제출합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "안드로이드 파일 찾기",
+            "다운로드 폴더 정리",
+            "폴더 생성"
+          ]
+        },
+        "use_when": "안드로이드 폰의 다운로드 폴더 안에서 특정 폴더를 찾거나 새로 만들어야 할 때"
+      }
+    },
     "lusor-ai/skills:skills/apps/amazon-shopping/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24892,17 +24948,17 @@
     "morluto/rea:.agents/skills/reverse-engineer-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "86f116fac23db917382f04c7e00bbf0c23ca7a27",
+      "skill_md_hash": "28e6342123e9562c14b5b9965716fe4972d60290",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "For a global npm or Bun installation, run `rea update`. For a setup made with",
-        "network_evidence": "- Passive traffic capture of a SPA starts with the page's own origin. If the app",
+        "code_evidence": "npx -y rea-agents@latest analyze-javascript-application /absolute/path/to/app --detail complete --json",
+        "network_evidence": "Browser action the agent must perform (click, type, navigate): `capture_browser_scenario` with declared actions.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "REA 도구로 배포된 바이너리, 패키지, 펌웨어, 브라우저 대상을 분석해 특정 기능이 어떻게 구현됐는지 설명하고 버전 차이를 비교합니다. 필요하면 디컴파일 결과를 함께 정리하며, 관찰한 사실과 추정, 확인되지 않은 부분을 구분해 보고합니다. 소스 저장소만 보는 일반 구조 분석에는 쓰지 않습니다.",
+        "summary_ko": "REA 도구로 배포된 바이너리, 패키지, 펌웨어, 브라우저 대상을 분석해 기능을 설명하고 버전 차이를 비교하거나 디컴파일 결과를 정리합니다. 각 결론에 증거 ID와 확인되지 않은 부분을 함께 적어 관찰한 사실과 추론을 구분합니다. 웹 앱이나 데스크톱 앱을 에이전트가 쓸 수 있는 환경으로 기록해 묶는 작업도 지원합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -24910,14 +24966,13 @@
             "researcher"
           ],
           "use_cases": [
-            "바이너리 역분석",
+            "바이너리 분석",
             "디컴파일",
-            "앱 기능 추적",
             "버전 비교",
-            "펌웨어 분석"
+            "웹 앱 환경 구축"
           ]
         },
-        "use_when": "소스 코드가 없는 배포된 앱이나 펌웨어에서 특정 기능의 동작을 확인하거나 두 버전의 차이를 비교해야 할 때"
+        "use_when": "배포된 앱이나 바이너리의 기능을 근거와 함께 설명하거나 두 버전의 차이를 비교해야 할 때"
       }
     },
     "motiful/product-shots:skills/product-shots-main-image/SKILL.md": {
@@ -36078,7 +36133,7 @@
     "talkstream/ru-text:skills/ru-score/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1e03840aba3cb2f62891c3445d5738b6234cc415",
+      "skill_md_hash": "ae79dcb104e0f485770d069d6faec441c46f4ff9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -36088,7 +36143,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "러시아어 텍스트를 타이포그래피, 언어 품질, 문법, 구조, 독자에게 필요한 정확성 다섯 가지 기준으로 0.0~10.0점 사이에서 채점합니다. 점수와 함께 각 항목에서 문제가 되는 문장 일부를 인용해 짚어 주며, 원본 파일은 수정하지 않습니다. 텍스트 종류에 따라 UI 문구나 업무 이메일 기준을 추가로 적용합니다.",
+        "summary_ko": "러시아어 텍스트를 타이포그래피, 언어 명확성, 문법, 구조, 독자에게 필요한 정확성의 다섯 항목으로 0~10점 채점해 종합 점수와 등급을 알려 줍니다. 각 항목에서 문제 구절을 최대 세 개까지 인용해 보여 주며, 파일은 수정하지 않고 점수와 지적만 돌려줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -36097,11 +36152,11 @@
           ],
           "use_cases": [
             "러시아어 텍스트 채점",
-            "문장 품질 점검",
-            "교정 전 평가"
+            "글 품질 점검",
+            "교정 전 진단"
           ]
         },
-        "use_when": "러시아어로 쓴 보고서나 이메일, 기사 초안을 숫자 점수로 빠르게 평가하고 싶을 때"
+        "use_when": "러시아어로 쓴 글의 품질을 숫자 점수로 한눈에 확인하고 싶을 때"
       }
     },
     "tamdogood/builder-essential-skills:skills/create-marketing-kit/SKILL.md": {
@@ -40651,17 +40706,17 @@
     "xixihhhh/ai-short-drama-skill:skills/dramake-character-bible/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "18a61b7bc8b916c7eeb84876aabb48f2fbd4a90c",
+      "skill_md_hash": "dcfe31462c08d5c1552da5c423e8b7d05354d23c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "`python3 scripts/validate_plan.py --voice-bible voice-bible.csv`",
-        "network_evidence": "`npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en`",
+        "category": "ai-agents",
+        "code_evidence": "python3 scripts/validate_plan.py --voice-bible voice-bible.csv",
+        "network_evidence": "npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "드라메이크(Dramake) 영상 제작 파이프라인에서 쓰는 캐릭터·소품·목소리 설정집을 만들어 줍니다. 인물, 크리처, 반복 등장하는 소품, 장소, 화자 음성을 영상 생성 전에 고정해 두어 블록마다 얼굴, 의상, 소품 글씨, 목소리가 달라지지 않게 합니다. 캐릭터 설정 문서, 소품 설정 문서, 음성 설정 CSV, 참조 자산 관계표를 정리하며, 다음 스토리보드 단계의 기준 자료가 됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 영상 생성 전에 반복 등장하는 인물, 캐릭터, 소품, 장소, 목소리의 설정 문서를 만들어 블록마다 얼굴, 의상, 소품 글자, 화자 음색이 달라지지 않도록 기준을 잡아 줍니다. 매체에 맞는 설정 방식을 먼저 정하고, 인물과 소품 목록, 참조 이미지의 우선순위 표, 화자별 음성 목록을 차례로 작성합니다. 영상 제작 파이프라인의 첫 단계로 쓰이며, 다음 단계인 스토리보드 작업에 넘길 자료를 준비합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40669,43 +40724,43 @@
             "writer"
           ],
           "use_cases": [
-            "AI 숏폼 드라마 제작",
-            "캐릭터 설정집",
-            "소품 일관성 관리",
-            "음성 설정"
+            "AI 영상 캐릭터 일관성",
+            "소품 설정 문서",
+            "음성 설정표",
+            "참조 이미지 관리"
           ]
         },
-        "use_when": "여러 블록에 걸쳐 같은 인물, 소품, 화자 목소리가 바뀌지 않도록 AI 숏폼 드라마를 제작해야 할 때"
+        "use_when": "여러 씬에 같은 인물과 소품이 나오는데 AI 영상마다 얼굴이나 의상, 라벨 글자가 바뀌어 일관성을 잡아야 할 때"
       }
     },
     "xixihhhh/ai-short-drama-skill:skills/dramake-en/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cd0e57f0f15a1d4014ba6d8dc6613d7ebf2a2605",
+      "skill_md_hash": "abb993b5d6457fd789c6a6d65c899ce1ca76f965",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "design",
         "code_evidence": "python3 scripts/init_project.py my-drama --scope pack --lang en --clean-deliverable",
         "network_evidence": "npx skills add xixihhhh/ai-short-drama-skill --skill dramake",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "AI로 짧은 드라마와 단편 영상을 만드는 전 과정을 안내하는 스킬입니다. 아이디어, 개요, 소설, 대본, 콘티, 기존 영상 중 하나를 넣으면 기획, 인물과 소품 고정, 장면 설계, 생성 프롬프트 구성, 검수, 러프컷 편집까지 단계별로 정리합니다. 스킬 설명에는 여러 AI 도구와 영상 모델을 쓸 수 있다고 나와 있으며, 실제 실행 방법은 사용자가 고릅니다.",
+        "subcategory": "video",
+        "summary_ko": "Dramake 파이프라인으로 아이디어, 줄거리, 대본, 콘티, 또는 기존 영상을 일관성 있는 숏드라마와 단편 영상으로 만들어 줍니다. 주인공의 능동적 선택, 인물과 소품, 공간, 카메라 동선을 먼저 고정하고 등장인물 수와 물리적 인과가 화면에 보이는지 확인하면서 단계별로 진행합니다. 각 단계는 검수 기준을 통과해야 다음으로 넘어가며, 최종적으로 편집 타임라인과 러프 컷을 얻습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
             "writer"
           ],
           "use_cases": [
-            "AI 숏드라마 제작",
-            "단편 영상 기획",
-            "영상 생성 프롬프트 설계",
-            "러프컷 편집"
+            "숏드라마 제작",
+            "단편 영상 제작",
+            "AI 영상 생성",
+            "영상 편집"
           ]
         },
-        "use_when": "짧은 드라마나 단편 영상의 대본과 콘티를 AI 영상 생성용 작업 단위로 나눠야 할 때"
+        "use_when": "아이디어나 대본을 여러 장면의 AI 숏드라마 최종 컷으로 만들어야 할 때"
       }
     },
     "xoai/sage:skills/api/SKILL.md": {

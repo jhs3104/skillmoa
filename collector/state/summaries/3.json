@@ -3086,17 +3086,17 @@
     "armelhbobdad/bmad-module-skill-forge:skills/skf-analyze-source/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "996e6f4d4e0d90a75d17dcbf8cbd35942ef7ac72",
+      "skill_md_hash": "fc83bf40341176a7242f0b5d4c5653308d455229",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "uv run {emitEnvelopeHelper} emit-halt --workflow skf-analyze-source --run-dir \"{run_dir}\" --target stderr < \"{run_dir}/halt.json\"",
+        "code_evidence": "uv run \"{preflightHelper}\" --project-root \"{project-root}\" --config-only",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "큰 저장소나 여러 서비스로 이루어진 프로젝트에서 스킬로 만들 만한 단위를 찾아내고, 각 단위의 내보내기와 연동 지점을 정리한 뒤 추천 스킬 브리프 파일을 만들어 줍니다. 자동 모드에서는 이미 있는 스킬과 겹치는지, 모노레포를 여러 브리프로 나눌지, 문서만 있는 대상인지 먼저 확인합니다. 대화형으로 실행하면 단계마다 확인을 받으며 진행합니다.",
+        "summary_ko": "큰 저장소나 여러 서비스로 이루어진 프로젝트에서 스킬로 만들 만한 독립 단위를 찾아 줍니다. 각 단위의 외부 노출 함수와 연동 지점을 매핑한 뒤, 추천 순위와 함께 스킬 브리프 파일을 만들어 기존 프로젝트를 스킬 체계에 편입하는 출발점을 제공합니다. 대화형으로 단계마다 확인하며 진행하고, 자동 모드에서는 단일 스킬이나 모노레포 분할 등 조건에 따라 경로를 고릅니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3104,11 +3104,11 @@
           ],
           "use_cases": [
             "스킬 후보 발굴",
-            "브라운필드 온보딩",
+            "코드베이스 분석",
             "스킬 브리프 생성"
           ]
         },
-        "use_when": "기존 대형 저장소에 AI 에이전트 스킬을 처음 도입하려고 어떤 기능을 스킬로 만들지 골라야 할 때"
+        "use_when": "기존 대형 저장소를 여러 AI 에이전트 스킬로 나눌 후보를 찾고 싶을 때"
       }
     },
     "arnabbagxd/brand-building-skills:skills/brand-measurement/SKILL.md": {
@@ -10839,17 +10839,17 @@
     "everyinfra/everyinfra-agent-plugins:dlt-context/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "df0fdbee046e1c8f2d2003a5969895493700a074",
+      "skill_md_hash": "b26ed7950b0e0f9151d2ceaf642b1617718da622",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "api_key = \"your_api_key_here\"",
+        "account_evidence": "Or set `export EVERYINFRA_API_KEY=...` (onboarding guide: `https://everyinfra.com/auth.md`).",
         "category": "data",
-        "code_evidence": "uv add dlt duckdb httpx",
+        "code_evidence": "    uv add dlt duckdb httpx",
         "network_evidence": "curl -s \"https://api.everyinfra.com/api/v1/social/catalog?compact=1\"",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "이커머스, 소셜, 지역 커머스 플랫폼의 공개 데이터를 dlt 파이프라인으로 수집해 DuckDB, Postgres, BigQuery, Snowflake 같은 저장소에 적재하는 코드를 만들어 줍니다. 쿠팡, 틱톡샵, 샤오훙슈, 아마존 등 플랫폼별 소스 함수에 상품 ID나 키워드를 넣어 데이터를 가져오고, 필요한 설정 방법과 파이프라인 예시도 함께 정리해 줍니다.",
+        "summary_ko": "EveryInfra 플랫폼의 공개 커머스·소셜 API에서 상품, 리뷰, 검색 결과 같은 데이터를 dlt 파이프라인으로 가져와 DuckDB, Postgres, BigQuery, Snowflake 등에 적재하도록 도와줍니다. 와일드베리스, 쿠팡, 틱톡샵, 샤오훙수(小红书), 아마존, 키타 등 플랫폼별로 준비된 소스 함수를 가져다 쓰는 방식이며, 적재할 대상과 플랫폼을 정하면 실행 코드까지 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -10857,12 +10857,13 @@
             "developer"
           ],
           "use_cases": [
-            "전자상거래 데이터 수집",
-            "상품·리뷰 데이터 적재",
-            "dlt 파이프라인 구축"
+            "이커머스 데이터 수집",
+            "상품 리뷰 적재",
+            "dlt 파이프라인 구축",
+            "데이터 웨어하우스 적재"
           ]
         },
-        "use_when": "쿠팡이나 아마존의 상품과 리뷰 데이터를 주기적으로 모아 분석용 데이터베이스에 넣어야 할 때"
+        "use_when": "여러 쇼핑몰이나 소셜 플랫폼의 상품·리뷰 데이터를 정해진 스키마로 모아 데이터 웨어하우스에 넣어야 할 때"
       }
     },
     "evolink-ai/awesome-gpt-6-3-astra-guide-and-use-cases:skills/motion-graphics-music-video/SKILL.md": {
@@ -11849,6 +11850,36 @@
           ]
         },
         "use_when": "로그인해 둔 사이트에서 양식을 채우거나 버튼을 눌러야 하고 일반 HTTP 요청으로는 페이지를 읽을 수 없을 때"
+      }
+    },
+    "fxrnands/kisalora-animation:plugins/animation-2-5d/skills/animation-2-5d/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "36a4bb8046173e033e67e1e9aa313b536a467dd6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node tools/build.mjs && node tools/render.mjs --cek 30,140,250",
+        "network_evidence": "python3 \"$SKILL/scripts/setup.py\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "1080x1920 세로 형식의 2.5D 카툰 짧은 애니메이션을 대본, 목소리, 스토리보드, 자막, 썸네일까지 한 번에 만들어 줍니다. 아이디어만 말하면 8개의 후보를 제안하고, 선택한 이야기와 목소리에 맞춰 장면을 만들며, 최종 영상과 제목·설명 문구를 받을 수 있습니다. 작업 중간에는 스토리보드를 보여 주고 승인을 받은 뒤 애니메이션을 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "designer"
+          ],
+          "use_cases": [
+            "짧은 애니메이션 제작",
+            "쇼츠 영상 제작",
+            "자막 및 썸네일 제작",
+            "스토리보드 작성"
+          ]
+        },
+        "use_when": "쇼츠나 릴스용 짧은 카툰 영상을 대본부터 완성본까지 직접 만들어야 할 때"
       }
     },
     "gaasher/agent-loop-skills:loops/dueling-autoresearch/SKILL.md": {
@@ -13245,29 +13276,29 @@
     "gokalpgecekusu/artcraft-skills:artcraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "76d93b1cba1b6535941e3e17d401b2664de9b25a",
+      "skill_md_hash": "b7fc3fcf3315b345d9baa5cdf587bcadfd148665",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 21 skills",
-        "network_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 21 skills",
+        "category": "ai-agents",
+        "code_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 22 skills",
+        "network_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 22 skills",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "ArtCraft 앱 스킬 모음에서 작업에 맞는 앱 스킬을 골라 불러오는 라우터입니다. 사진, 문서, 슬라이드, 시트, PDF, 영상, 음향, CAD, 3D, 노트, 메일 등 원하는 작업을 말하거나 파일 형식을 알려 주면 해당 앱의 스킬을 찾아 연결해 줍니다. 여러 앱이 걸린 작업은 앱별로 나눠 파일을 주고받는 흐름을 안내합니다. 실제 명령과 절차는 선택된 앱 스킬에서 확인하도록 합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "ArtCraft 스킬 21종 중에서 지금 하려는 작업에 맞는 앱 스킬을 골라 불러오는 라우터입니다. 앱 이름이나 파일 형식, 작업 설명을 바탕으로 사진 편집, 문서, 슬라이드, 영상, 3D CAD 등 적합한 스킬을 안내하고, 여러 앱이 겹치는 작업은 구분 기준을 알려 줍니다. 실제 명령과 검증 절차는 각 앱 스킬이 담당합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "ArtCraft 앱 선택",
             "스킬 라우팅",
-            "크리에이티브 작업 분류"
+            "ArtCraft 앱 선택",
+            "스킬 설치"
           ]
         },
-        "use_when": "사진, PDF, 슬라이드 등 어떤 ArtCraft 앱이 필요한지 모를 때 작업에 맞는 스킬을 찾고 싶을 때"
+        "use_when": "사진 편집, 문서 작성, 영상 편집처럼 작업을 설명했는데 어떤 ArtCraft 앱을 써야 할지 모를 때"
       }
     },
     "gokapso/agent-skills:skills/integrate-whatsapp-calling/SKILL.md": {
@@ -21418,17 +21449,17 @@
     "lufox-digital/jira-skill:skills/jira-syntax/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "74678aff021623e20c8a92bb80a1a69a1b0814d1",
+      "skill_md_hash": "b4a1ca719ac54b7af470c7025475e2277b717726",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "${CLAUDE_SKILL_DIR}/scripts/validate-jira-syntax.sh path/to/content.txt",
-        "network_evidence": "POST /rest/api/1.0/render returns the HTML Jira will produce for any markup, before anything is posted.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Jira 설명과 댓글을 쓸 때 Markdown을 Jira 위키 마크업으로 바꿔 주는 문법 안내 스킬입니다. 버그 리포트와 기능 요청 템플릿을 제공하고, 제출 전에 스크립트로 문법을 검사하는 단계를 포함합니다. 흔한 실수와 올바른 표기도 함께 정리되어 있습니다.",
+        "summary_ko": "Jira 설명, 댓글, 이슈 본문처럼 Jira에 올릴 글을 Jira 위키 마크업 형식으로 바꿔 주는 스킬입니다. 버그 리포트와 기능 요청 템플릿을 채워 쓸 수 있고, 제출 전에 문법 검사 스크립트로 잘못된 표기를 찾아냅니다. 마크다운으로 쓴 제목, 굵은 글씨, 코드 블록, 표, 링크가 Jira에서 깨지지 않도록 고쳐 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -21439,10 +21470,10 @@
             "Jira 위키 마크업 변환",
             "버그 리포트 작성",
             "기능 요청 작성",
-            "문법 검사"
+            "Jira 문법 검사"
           ]
         },
-        "use_when": "Markdown으로 쓴 버그 설명을 Jira 이슈 설명에 올리기 전에 위키 마크업으로 바꿔야 할 때"
+        "use_when": "마크다운으로 정리한 버그 내용을 Jira 이슈 설명에 올리기 전에 위키 마크업으로 바꿔야 할 때"
       }
     },
     "luna-prompts/skillnote:plugin-openclaw/skillnote-doctor/SKILL.md": {
@@ -24010,31 +24041,31 @@
     "misakago/langcore-live2d-studio:.agents/skills/nb3-live2d-studio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "edb353a593f49d4749b7dd98aa56319dbc74c77d",
+      "skill_md_hash": "8c73cda231cd195655c74fa8ce406446f04454f2",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Configure `GEMINI_API_KEY` and run `batch_split.py` (or supply aligned RGBA layers from Nano Banana 3 / Google AI Studio / an artist), then resume.",
-        "category": "design",
-        "code_evidence": "Run split: `uv run scripts/nb3-batch-split/batch_split.py \"<master_image>\" out/split --workers 8`",
+        "category": "development",
+        "code_evidence": "uv run scripts/nb3-batch-split/batch_split.py \"<master_image>\" out/split --workers 8",
         "network_evidence": "Bundle MediaPipe Vision WASM + `face_landmarker.task` locally under `public/mediapipe/` (zero runtime CDN dependencies).",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "캐릭터 설정 시트 한 장으로 Live2D 스타일의 웹 캐릭터와 데스크톱·모바일 겸용 스튜디오를 처음부터 만드는 작업 절차를 안내합니다. 레이어 분해, 리깅과 물리 설정, 얼굴 추적, 시각 QA, 정적 배포까지 여섯 단계를 따라가며 결과물을 웹에서 바로 쓸 수 있는 묶음으로 정리합니다. 이미 완성된 캐릭터를 패키지로 공유하거나 스튜디오에 추가하는 경로도 다룹니다.",
+        "subcategory": "frontend",
+        "summary_ko": "캐릭터 설정화 한 장을 바탕으로 웹에서 움직이는 Live2D 캐릭터와 데스크톱·모바일용 스튜디오 화면을 만드는 전체 과정을 안내합니다. 레이어 분해, 리깅, 물리 움직임, 얼굴 추적, 시각 점검, 정적 배포까지 단계별로 다루며, 이미 완성된 캐릭터를 스튜디오 저장소에 추가하거나 패키지로 공유하는 경우에는 필요한 단계만 따라갈 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "Live2D 캐릭터 제작",
             "웹 아바타 스튜디오",
             "얼굴 추적 아바타",
-            "정적 사이트 배포"
+            "캐릭터 패키지 배포"
           ]
         },
-        "use_when": "캐릭터 시트 이미지를 웹에서 움직이는 아바타로 만들어 배포하고 싶을 때"
+        "use_when": "설정화 한 장으로 웹에서 움직이는 Live2D 아바타를 처음부터 만들어 브라우저에 올려야 할 때"
       }
     },
     "misterbrookt/zeroplot:skills/zeroplot/SKILL.md": {
@@ -28090,17 +28121,17 @@
     "orchestratorinc/agent-orchestrator:backend/internal/skillassets/using-ao/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6e4be2209e219c9d90d0ac73a63f05f9f6de526e",
+      "skill_md_hash": "1d5e55c7618d3f73a9cc085fcf80569381da73f5",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Orchestrator Cloud",
         "category": "ai-agents",
         "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project; exit `10` lists what a person must do in `next_actions`)",
-        "network_evidence": "Use `ao spawn` and `ao send` only for what these don't cover.",
+        "network_evidence": "| `pr` | Merge a PR or resolve its review threads | Completing a reviewed change | `ao pr merge` / `ao pr resolve-comments` |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Orchestrator의 ao CLI로 워커 세션, 프로젝트, 메시지, 브라우저 미리보기, 데몬을 다루는 방법을 안내합니다. 처음 설정할 때는 ao setup으로 데몬, 에이전트, GitHub, 프로젝트를 한 번에 준비하고, 작업은 ao task start로 프로젝트의 오케스트레이터에 넘겨 시작 여부를 확인합니다. 기존 에이전트 대화를 가져오는 절차도 포함합니다.",
+        "summary_ko": "Orchestrator 데몬을 제어하는 ao CLI의 명령 체계를 안내합니다. 처음 설정할 때는 setup으로 데몬, 에이전트, GitHub, 프로젝트를 한 번에 준비하고, 작업은 task로 프로젝트의 오케스트레이터에 넘겨 시작 여부와 결과를 확인하는 흐름을 따릅니다. 세션, 메시지, 브라우저 미리보기, 기존 에이전트 세션 가져오기 같은 작업의 명령과 사용 시점도 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -28110,11 +28141,11 @@
           "use_cases": [
             "Orchestrator 초기 설정",
             "ao CLI 세션 관리",
-            "기존 에이전트 세션 가져오기",
-            "작업 위임과 결과 확인"
+            "작업 위임과 결과 확인",
+            "기존 에이전트 세션 가져오기"
           ]
         },
-        "use_when": "Orchestrator를 처음 설정하거나 ao CLI로 워커 세션과 프로젝트를 관리해야 할 때"
+        "use_when": "Orchestrator를 처음 설정하거나 ao CLI로 작업을 넘기고 세션 상태를 확인해야 할 때"
       }
     },
     "ordinarychart/r08-composiohq-awesome-claude-skills-ecommerce:SKILL.md": {

@@ -770,29 +770,31 @@
     "actual-software/actual-plugin:skills/actual/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c464cc47fcf4538e65b7dbbd418b25c51117dd24",
+      "skill_md_hash": "ed63fce59f395e4d23da0f614ac2b9ab6b244d63",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "actual login — Sign in to Actual AI (browser OAuth)",
-        "category": "development",
+        "account_evidence": "`actual login` runs a browser OAuth flow (auth-code + PKCE + a `127.0.0.1` loopback). It needs a human at a browser, so an agent cannot complete it inside a non-interactive shell.",
+        "category": "ai-agents",
         "code_evidence": "Runs and troubleshoots plan-check and impl-check against ADR rules in .actual/rules/",
-        "network_evidence": "Sign in to Actual AI (browser OAuth) — login uses Actual AI services; advisor and adr commands reach Actual AI",
+        "network_evidence": "Sign in to Actual AI (browser OAuth) | `actual login` runs a browser OAuth flow (auth-code + PKCE + a `127.0.0.1` loopback).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "Actual CLI로 .actual/rules/의 ADR 규칙에 맞춰 구현 계획과 코드 변경을 검사하고, 위반으로 막힌 판정을 확인하는 방법과 파일에 적용되는 규칙을 찾는 방법을 안내합니다. 또 docs/adr/에 직접 쓴 ADR을 Actual 형식으로 정리해 규칙 파일로 만드는 흐름과 CLI 설치, 로그인, 문제 해결 절차도 함께 다룹니다. 검사 실행과 규칙 정리는 사용자의 요청에 따라 진행합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Actual CLI로 저장소의 ADR 규칙(.actual/rules/)을 기준으로 구현 계획과 코드 변경을 점검하고, 위반 시 차단 사유와 해결 방법을 보여 줍니다. 파일에 적용되는 규칙 찾기, 규칙 재정의 절차, 로그인과 상태 확인, docs/adr/의 ADR 생성·검사·정규화, CLI 설치와 문제 해결 안내도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "아키텍처 규칙 검사",
-            "ADR 규칙 관리",
-            "구현 계획 검토"
+            "아키텍처 규칙 점검",
+            "ADR 관리",
+            "계획 검토",
+            "CLI 설정 및 문제 해결"
           ]
         },
-        "use_when": "팀이 docs/adr/에 쓴 아키텍처 결정이 실제 코드 변경에 적용되는지 확인하고 싶을 때"
+        "use_when": "우리 저장소의 아키텍처 결정(ADR)에 맞는지 구현 계획이나 변경 사항을 확인해야 할 때"
       }
     },
     "addyosmani/agent-skills:skills/api-and-interface-design/SKILL.md": {
@@ -4472,31 +4474,31 @@
     "ayangabryl/asciify-engine:skills/asciify-engine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "909e2a2f7e6ed43788746dc0714a12f4695320d2",
+      "skill_md_hash": "e80aed913cbb6ccbc1d41865da4e50b0b5897acf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "npx -y asciify-engine@latest photo.jpg -f text -w 80 --cell-aspect 2.4",
-        "network_evidence": "npx -y asciify-engine@latest loop.gif -o loop.svg",
+        "category": "design",
+        "code_evidence": "npx -y asciify-engine@latest photo.jpg -f text -w 80 --cell-aspect 2.4     # reply text (omit --cell-aspect in terminal)",
+        "network_evidence": "npx -y asciify-engine@latest loop.gif -o loop.svg                           # animated CSS-only SVG (plays in READMEs)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "이미지, GIF, 영상, 3D 모델을 ASCII 아트, 점자, 다이어그램 등으로 변환하고 React나 Next.js 화면에 넣을 수 있는 creative 엔진 패키지 사용법을 안내합니다. CLI로 첨부 파일을 텍스트나 SVG로 바꾸는 방법과 웹 히어로, 배경, 영상 프레임을 만드는 방법을 함께 다룹니다.",
+        "subcategory": "visual-design",
+        "summary_ko": "asciify-engine 패키지로 이미지, GIF, 영상, 3D 모델을 ASCII 아트로 바꾸거나 디더링, 셰이더 배경, 웹 컴포넌트 같은 효과를 React, Vue, Svelte 등 여러 프레임워크에 넣는 방법을 안내합니다. 에이전트가 직접 캔버스 코드를 짜지 않고 라이브러리 API와 CLI로 결과물을 만들도록 돕습니다. 파일 변환이나 웹 화면 효과가 필요할 때 어떤 명령과 컴포넌트를 쓸지 골라 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
             "ASCII 아트 변환",
             "웹 배경 효과",
-            "이미지 디더링",
-            "영상 프레임 렌더링"
+            "디더링 이미지",
+            "CLI 이미지 변환"
           ]
         },
-        "use_when": "첨부한 사진이나 GIF를 ASCII 아트 SVG나 텍스트로 바꾸거나 웹 히어로 배경을 ASCII 효과로 만들어야 할 때"
+        "use_when": "웹사이트 히어로 영역에 ASCII 배경 효과를 넣거나 첨부된 이미지를 SVG 아트로 바꿔야 할 때"
       }
     },
     "b44x/ai-polish-skills:skills/apteki/SKILL.md": {
@@ -10106,32 +10108,31 @@
     "deadinternetstudios/100x-engineer-skill:skills/100x/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8bfb1e520936cc53c4a04efc6f6f58fd7d945d47",
+      "skill_md_hash": "eb8cf10005a9b460f0770c6e17483394802e5d72",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "development",
         "code_evidence": "PORT=$(100x port) npm run dev",
         "network_evidence": "Browser checks use Playwright, which `100x browsers` installs.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "완성해야 할 앱, 고칠 버그, 추가할 기능을 한 문장으로 맡기면 규모를 먼저 나눈 뒤 작업을 진행합니다. 만든 결과는 실제로 써 보고 확인 증거와 함께 보여 줍니다. 앱 작업은 첫 화면에서 사용자가 무엇을 느낄지 정하고, 빌드·검토·배포 미리보기 단계를 거쳐 마무리합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "앱이나 기능을 새로 만들거나 버그를 고친 뒤, 실제 사용 흐름대로 돌려 보고 결과를 증거와 함께 보여 주는 작업 절차입니다. 작업 규모를 먼저 나눠 고칠 것, 기능 추가, 새 앱 중 하나로 정하고, 앱은 단계별로 빌드, 다듬기, 검수, 배포 미리보기를 거쳐 마무리합니다. 질문이 모호하면 짧게 되물어 확인합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
+            "앱 빌드",
             "버그 수정",
             "기능 추가",
-            "앱 빌드",
-            "배포 미리보기",
             "결과 검증"
           ]
         },
-        "use_when": "버그 하나를 고치거나 기존 프로젝트에 기능 하나를 붙이거나 새 앱을 처음부터 만들고 동작 증거까지 받아야 할 때"
+        "use_when": "동작하지 않는 버그를 고치거나 기존 프로젝트에 기능을 하나 붙이거나 새 앱을 처음부터 만들어 결과물과 증거를 받고 싶을 때"
       }
     },
     "dean9703111/ai-agent-skill-for-video-workflow:.agent/skills/srt-enhancer/SKILL.md": {
@@ -17734,17 +17735,17 @@
     "imbad0202/academic-research-skills:academic-paper-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4fb7997b23f6e410b12167d883210a096e6eb557",
+      "skill_md_hash": "423ea025b444ffd6f5d968dabe521e3660ab630d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "Run python3 scripts/check_acronyms.py --input <manuscript file> --lang <en|zh-TW>",
-        "network_evidence": "Run python3 scripts/verify_panel_recommendations.py --report R2=<R2 report file> --report R3=<R3 report file> --lang <en|zh-TW>",
+        "category": "other",
+        "code_evidence": "Run `python3 scripts/check_acronyms.py --input <manuscript file> --lang <en|zh-TW>` on the reviewed manuscript",
+        "network_evidence": "Sends only the suggested titles and identifiers to bibliographic indexes via `python3 scripts/verify_panel_recommendations.py`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "학술 논문 원고를 저널 적합성, 방법론, 분야 전문성, 학제 간 관점, 핵심 주장 반론을 맡은 다섯 명의 심사 관점으로 나눠 검토하고, 이를 종합해 수정·보완 로드맵이 담긴 심사 결정문을 만듭니다. 전체 심사 외에도 재심사, 빠른 평가, 방법론 중심 검토, 소크라테스식 안내 방식을 고를 수 있습니다. 심사 결과는 각 관점의 보고서로 나뉘어 나오며, 원고 자체는 수정하지 않습니다.",
+        "subcategory": "misc",
+        "summary_ko": "학술 논문 한 편을 분야를 자동으로 파악한 뒤, 저널 적합성 심사자, 방법론 심사자, 분야 심사자, 교차 학문 심사자, 반론 담당자 다섯 역할이 각자 관점에서 심사 보고서를 씁니다. 이후 편집 종합 단계에서 공통 지적과 이견을 정리해 게재 결정 서한과 수정 로드맵을 만듭니다. 전체 심사 외에도 재심사, 빠른 평가, 방법론 집중, 소크라테스식 안내 모드를 고를 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -17758,7 +17759,7 @@
             "재심사 검증"
           ]
         },
-        "use_when": "제출 전 논문 원고를 학술지 심사처럼 여러 관점에서 점검하고 수정 우선순위를 정해야 할 때"
+        "use_when": "제출 전 논문을 저널 심사처럼 여러 각도에서 점검하고 수정 우선순위를 정해야 할 때"
       }
     },
     "immamdouhaboammar/motion-graphics-skills:skills/beat-sheet-director/SKILL.md": {
@@ -23333,29 +23334,29 @@
     "magebyte-zero/spec-superflow:skills/release-archivist/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "43f8c6d66caac18263c6dee8112bcd148d400674",
+      "skill_md_hash": "10e2303c31fcfaea3293e4c820196b4c8a1a32d0",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "Read `SSF resume <change-dir> --json`. In `executing`, complete verification and logical closure.",
+        "category": "development",
+        "code_evidence": "Use `SSF workflow complete <dir> --verification-command \"<required check command>\"`. It runs final verification once; do not run the identical full suite immediately before invoking it.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "release",
-        "summary_ko": "spec-superflow 플러그인에서 구현을 마친 변경을 마무리하는 스킬입니다. 최종 검증 결과를 확인하고 핵심 확인 내용과 남은 위험을 정리해 보관 가능 여부를 알려 줍니다. 검증이 실패하면 실패 내역을 남긴 채 작업 상태로 되돌려 집중 수정하게 하고, 위험을 알고 끝내는 경우에는 검증 성공이 아니라 위험 수용으로 기록합니다. 검증된 변경은 기록된 대상에 맞춰 통합 절차를 밟고, 브랜치 전달은 브랜치와 작업 트리를 그대로 두고 결과를 보고합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "spec-superflow 변경 작업을 마무리하는 스킬입니다. 최종 검증을 한 번 실행하고, 완료 상태와 남은 위험을 정리해 보고합니다. 검증이 통과하면 병합 준비 상태로 닫고, 실패가 남아 있으면 사용자가 명시적으로 수락한 위험으로만 완료 처리합니다. 병합과 정리는 별도로 허가된 경우에만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "변경 마무리",
-            "최종 검증",
-            "브랜치 전달"
+            "변경 마무리 검증",
+            "완료 상태 정리",
+            "병합 전 점검"
           ]
         },
-        "use_when": "구현과 테스트가 끝나 최종 검증 후 변경을 마무리하고 보관하거나 전달해야 할 때"
+        "use_when": "구현이 끝나고 검증까지 마친 spec-superflow 변경을 최종 정리하고 아카이브할 준비를 해야 할 때"
       }
     },
     "magnus919/agent-skills:actuarial-risk-modeling/SKILL.md": {
@@ -26332,17 +26333,17 @@
     "moi-computer/moi:skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6fb4ac74807c2d6d73b76a85401f53b029f3270a",
+      "skill_md_hash": "d32630aaefb73e9ea5565f4904f916a04a01579a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "moi check --only views/<id>",
-        "network_evidence": "moi remote read .moi/views/dashboard.tsx",
+        "network_evidence": "Collab needs Moi Cloud, so it is not in every workspace.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Moi 워크스페이스 안에서 채팅으로 위젯과 뷰 같은 앱 조각을 만들고 고치는 방법을 안내합니다. 개요 화면의 위젯, 전체 화면의 뷰, 테마와 설정, 환경 변수, 실시간 공유 데이터까지 다루며, 작업 후에는 해당 화면으로 이동해 브라우저와 런타임 로그로 동작을 확인하도록 이끕니다. 사용자는 채팅으로 요청한 화면을 워크스페이스에 직접 붙여 쓸 수 있습니다.",
+        "summary_ko": "Moi 워크스페이스에서 채팅으로 에이전트와 협업하면서 개요 화면의 위젯과 전체 화면 뷰를 직접 만들고 고칠 수 있게 도와줍니다. 대시보드 카드나 데이터 화면을 요청하면 React 컴포넌트를 작성하고 빌드해 브라우저에 바로 반영하며, 테마와 워크스페이스 설정도 함께 조정합니다. Moi 워크스페이스를 쓰는 사용자를 위한 가이드이며, 다른 환경에서는 쓸 수 없습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26350,13 +26351,12 @@
             "product"
           ],
           "use_cases": [
-            "워크스페이스 위젯 제작",
-            "전용 뷰 제작",
-            "워크스페이스 테마 설정",
-            "Moi CLI 사용"
+            "Moi 위젯 제작",
+            "워크스페이스 뷰 구성",
+            "테마와 설정 변경"
           ]
         },
-        "use_when": "Moi 워크스페이스의 개요 화면에 보여줄 위젯이나 전용 뷰를 만들거나 수정해야 할 때"
+        "use_when": "Moi 개요 화면에 매출이나 작업 현황을 보여주는 위젯을 추가하고 싶을 때"
       }
     },
     "molly554/replycueai_public:skills/kol-roi-report/SKILL.md": {
@@ -38088,7 +38088,7 @@
     "talkstream/ru-text:skills/ru-check/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1790c447db07628955fd129879af580d8c1782a5",
+      "skill_md_hash": "7b26e3da8e37dfcfb248c6124d7c1dc6e5178f86",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -38098,21 +38098,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "러시아어 텍스트를 ru-text 규칙 모음에 비추어 검수하여, 맞춤법과 문체, 타이포그래피 문제를 찾아 각 항목의 근거와 제안 문장을 정리해 줍니다. 원본 파일은 수정하지 않고 교정된 텍스트를 결과로 돌려주며, 자동 실행 시에는 빠른 점검으로 시작해 근거가 나오면 전체 검수로 넘어갑니다.",
+        "summary_ko": "러시아어 텍스트를 ru-text 참조 자료 전체와 대조해 타이포그래피, 문체, 문법, AI 생성 문장의 흔적까지 점검합니다. 각 지적에 근거 규칙과 제안 교정문을 붙여 돌려주며, 검사 대상 파일은 수정하지 않습니다. 정기 점검 지시가 있으면 빠른 점검으로 시작해 근거가 나오면 전체 점검으로 넘어갑니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
             "러시아어 교정",
             "문체 점검",
-            "타이포그래피 검수",
-            "러시아어 메일 검토"
+            "stop-word 검사",
+            "타이포그래피 점검"
           ]
         },
-        "use_when": "러시아어로 쓴 보고서나 기사, 고객 메일 초안을 발송 전에 맞춤법과 문체까지 한꺼번에 점검해야 할 때"
+        "use_when": "러시아어 글을 고객이나 독자에게 보내기 전에 ru-text 기준으로 전체 교정과 문체 점검을 받고 싶을 때"
       }
     },
     "tanstack/cli:packages/cli/skills/query-docs-library-metadata/SKILL.md": {
@@ -39978,32 +39978,31 @@
     "tw93/waza:plugins/waza/skills/read/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "213105b1716e1cdbe9da7c111a56f9780d09fe5b",
+      "skill_md_hash": "1b3bdb19914e5eb0d50ac0381b5789e32c7bc7b2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "**DeepSeek (`scripts/deepseek.py`)**: exits 2 without `DEEPSEEK_API_KEY`.",
+        "account_evidence": null,
         "category": "research",
-        "code_evidence": "Fetch tier: `fetch.sh URL`, `fetch.sh --use-proxy URL`, DeepSeek (`scripts/deepseek.py`) 실행 경로가 본문에 명시되어 있습니다.",
-        "network_evidence": "Opt-in (`fetch.sh --use-proxy URL`): local -> DeepSeek Fetch (if `DEEPSEEK_API_KEY` set) -> `defuddle.md` -> `r.jina.ai`.",
+        "code_evidence": "python scripts/deepseek.py",
+        "network_evidence": "fetch.sh --use-proxy URL",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "URL이나 PDF의 본문을 가져와 요청한 형식으로 정리해 줍니다. 기본은 핵심 내용을 짧게 요약하고, 전문이나 발췌, 인용이 필요하면 그 범위에 맞춰 Markdown으로 옮깁니다. 기본 검색 결과가 부족하면 DeepSeek 검색을 거쳐 자료를 찾고, 가져온 내용을 바탕으로 답합니다. 추출에 실패하거나 로그인 벽에 막히면 그 사실을 알려 줍니다.",
+        "summary_ko": "URL이나 PDF의 본문을 가져와 요청한 형태로 정리해 주는 스킬입니다. 일반 읽기에는 핵심 요약을, 인용이나 전문 변환을 요청하면 해당 내용을 Markdown으로 제공합니다. 기본 추출이 실패하면 다른 추출 경로를 순서대로 시도하며, 로그인 벽이나 추출 실패는 명시해 알려 줍니다. 검색 결과가 부족할 때 DeepSeek 검색으로 자료를 보강하는 기능도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
-            "웹 페이지 요약",
-            "PDF 본문 추출",
-            "자료 인용",
-            "Markdown 변환",
-            "웹 검색 보충"
+            "URL 읽기",
+            "PDF 요약",
+            "웹 페이지 변환",
+            "자료 인용"
           ]
         },
-        "use_when": "사이트 링크나 PDF 문서의 내용을 요약하거나 인용, 변환해야 할 때"
+        "use_when": "논문 PDF나 웹 기사 링크를 받아 핵심 내용을 빠르게 파악하거나 인용문을 뽑아야 할 때"
       }
     },
     "twhsi/skills:skills/fire-analysis-card/SKILL.md": {
@@ -42502,30 +42501,29 @@
     "xixihhhh/ai-short-drama-skill:skills/dramake-anti-slop-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f281242cc5a3c94af5587bd60d26a6a7a851aa44",
+      "skill_md_hash": "74abccc779a9a132597c3176cba2856a25e79371",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "python3 scripts/reference_frames.py sheets clip.mp4 review.jpg",
-        "network_evidence": "`npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en`",
+        "category": "design",
+        "code_evidence": "python3 scripts/init_project.py --clean-script qa/script-draft.md deliverables/script.md",
+        "network_evidence": "npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "AI로 만든 숏드라마 클립을 편집 타임라인에 넣기 전에 서사 이해, 인물과 소품 일관성, 물리적 접촉과 공간 연속성, 코미디 전달력, 음성과 입 모양을 차례로 점검하는 검수 절차입니다. 프레임과 음성을 직접 확인하고 P0 문제를 가려내며, 가장 작은 수정 방법을 골라 줍니다. 여러 후보는 맞춤 점수표로 비교합니다.",
+        "subcategory": "ui-ux",
+        "summary_ko": "AI로 만든 짧은 드라마 영상 클립을 편집에 넣기 전에 네 단계로 검수하는 QA 절차입니다. 인물과 소품의 일관성, 물리적 접촉과 공간 연속성, 무음 상태에서 희극 연출이 읽히는지, 음성과 입 모양이 맞는지를 실제 프레임과 오디오로 확인합니다. 후보 영상은 점수표로 비교해 가장 작은 수정 방법을 고르고, 내부 QA 파일이 사용자용 대본에 섞이지 않도록 확인하는 게이트도 함께 제공합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "designer",
             "general"
           ],
           "use_cases": [
-            "AI 영상 검수",
-            "영상 품질 점검",
-            "클립 수정 판단"
+            "AI 영상 QA",
+            "영상 클립 검수",
+            "숏드라마 제작 점검"
           ]
         },
-        "use_when": "AI 영상 클립을 편집에 쓰기 전에 인물 얼굴 변형, 소품 위치 오류, 입 모양 불일치 같은 문제를 확인해야 할 때"
+        "use_when": "AI 영상 클립을 편집 타임라인에 넣기 전에 인물 불일치나 물리 오류, 입 모양 오류가 있는지 점검해야 할 때"
       }
     },
     "xobotyi/cc-foundry:plugins/backend/skills/statsd/SKILL.md": {
@@ -44675,6 +44673,11 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "506a34f004749dfcd4b41c9bf588f07c3d4d8759"
+    },
+    "gentleman-programming/gentle-ai:internal/assets/skills/branch-pr/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "c4e78ca618155653b43bb31e006f7f38d3dce17e"
     },
     "indranilbanerjee/digital-marketing-pro:skills/aeo-audit/SKILL.md": {
       "prompt_version": "v6",
