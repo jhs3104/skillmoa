@@ -8701,17 +8701,17 @@
     "daymade/claude-code-skills:cloudflare-troubleshooting/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "89aec3674a4891657c2debe2bf2d8c3e7d40a043",
+      "skill_md_hash": "916db10873d0afec0752176a7ff333973708784b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloudflare Dashboard → My Profile → API Tokens → View Global API Key",
+        "account_evidence": "Global API Key location: Cloudflare Dashboard → My Profile → API Tokens → View Global API Key",
         "category": "devops",
-        "code_evidence": "curl -X GET \"https://api.cloudflare.com/client/v4/zones/{zone_id}/settings/ssl\" \\",
-        "network_evidence": "curl -X GET \"https://api.cloudflare.com/client/v4/zones/{zone_id}/settings/ssl\" \\",
+        "code_evidence": "curl -X PATCH \"https://api.cloudflare.com/client/v4/zones/{zone_id}/settings/ssl\" \\",
+        "network_evidence": "curl -s -X GET \"https://api.cloudflare.com/client/v4/zones?name=<domain>\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "Cloudflare 설정을 API로 직접 조회해 리다이렉트 루프, SSL 오류, DNS 문제, 원점 서버 오류의 원인을 찾는 절차를 안내합니다. SSL 모드, HTTPS 강제 설정, 페이지 규칙, DNS 레코드 같은 실제 설정값을 확인한 뒤 근거에 맞는 한 가지 수정을 적용하고, 외부에서 정상 접속되는지 다시 확인하도록 돕습니다.",
+        "summary_ko": "Cloudflare 도메인의 SSL 모드, 리다이렉트, DNS 레코드, DNSSEC, 인증서 같은 설정을 API로 직접 조회해 문제 원인을 확인하는 진단 절차입니다. 설정을 추측하지 않고 실제 값을 확인한 뒤, 원인에 맞는 최소한의 변경을 적용하고 결과를 다시 조회해 검증하도록 안내합니다. ERR_TOO_MANY_REDIRECTS 같은 리다이렉트 오류와 Workers 커스텀 도메인 연결 충돌도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8719,13 +8719,13 @@
             "general"
           ],
           "use_cases": [
-            "Cloudflare 설정 점검",
+            "Cloudflare 설정 진단",
             "리다이렉트 루프 해결",
-            "SSL 오류 진단",
-            "DNS 문제 확인"
+            "SSL 모드 점검",
+            "DNS 레코드 확인"
           ]
         },
-        "use_when": "사이트에 ERR_TOO_MANY_REDIRECTS나 526 같은 SSL 오류가 떠서 Cloudflare 설정을 점검해야 할 때"
+        "use_when": "Cloudflare를 거친 사이트에서 ERR_TOO_MANY_REDIRECTS나 SSL 오류가 나서 원인을 API로 확인해야 할 때"
       }
     },
     "dbreunig/building-with-jev-skill:skills/jev/SKILL.md": {
@@ -22908,7 +22908,7 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-3d/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cafede4884c931628aa09d3937b3003e05898253",
+      "skill_md_hash": "be91bdd19c6f8a4f912794fb3b8dfa8863403205",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -22917,21 +22917,21 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "melonJS에서 3D와 2.5D 장면을 만드는 방법을 정리합니다. Y축이 아래를 향하고 +Z가 앞을 향하는 좌표계를 먼저 익히고, Camera3d를 켜서 메시, 빌보드 스프라이트, 조명, 그림자, 안개, 하늘을 배치합니다. 등각 투영, 궤도 카메라, 레이 기반 피킹, 3D 충돌처럼 자주 막히는 지점도 함께 다룹니다.",
+        "subcategory": "frontend",
+        "summary_ko": "melonJS에서 2.5D와 3D 장면을 만드는 방법을 다룹니다. Camera3d 옵트인, 메시와 빌보드, 그림자와 안개, 원근 및 직교 투영, 피킹과 충돌을 설정하는 순서를 안내합니다. 좌표계가 OpenGL과 반대(Y 아래 방향, +Z 전방)라는 점을 먼저 짚어 주어 배경이나 조명을 잘못 놓는 실수를 줄이는 데 도움을 줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "3D 장면 구성",
             "melonJS 카메라 설정",
-            "메시와 조명 배치",
-            "3D 피킹과 충돌"
+            "메시와 조명 설정",
+            "그림자와 안개 설정"
           ]
         },
-        "use_when": "melonJS 게임을 2.5D나 3D 화면으로 바꾸거나 Camera3d로 메시와 조명을 배치하려 할 때"
+        "use_when": "melonJS 2D 게임에 3D 오브젝트나 원근 카메라를 추가하거나 그림자와 조명을 설정해야 할 때"
       }
     },
     "memento-teams/memento-skills:builtin/skills/skill-creator/SKILL.md": {
@@ -39710,30 +39710,29 @@
     "wenaixi/dsh-ponytail:skills/ponytail-debt/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2417bb17a791b8cfeb1ecf8230c2da29b1f892dc",
+      "skill_md_hash": "61f10d606645da838d27462e1e3b769045b6088f",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "grep -rnE --exclude-dir={node_modules,.git,dist,build,lib} '(#|//) ?ponytail:' .",
+        "category": "development",
+        "code_evidence": "grep -rnE --exclude-dir={node_modules,.git,dist,build,lib} '(#|//) ?(shortcut|ponytail):' .",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "프로젝트 안의 ponytail: 주석을 모아 의도적으로 미뤄 둔 간소화 지점을 한 장의 목록으로 정리합니다. 각 항목마다 파일과 줄 번호, 제한 사항, 다시 검토할 조건을 보여 주고, 조건이 빠진 항목은 따로 표시합니다. 코드는 수정하지 않고 보고만 합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "프로젝트에서 'shortcut:' 주석(예전 'ponytail:' 포함)으로 표시된 의도적 간소화를 모아 파일별 부채 목록으로 정리합니다. 각 항목의 한계와 재검토 조건을 주석에서 뽑아 보여 주고, 재검토 조건이 없는 항목은 따로 표시합니다. 코드는 수정하지 않고 보고만 합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "기술 부채 점검",
-            "TODO 주석 정리",
-            "코드 리뷰 준비"
+            "코드 주석 목록화",
+            "간소화 구현 추적"
           ]
         },
-        "use_when": "코드에 남긴 임시 처리와 나중에 할 일을 한눈에 확인하고 싶을 때"
+        "use_when": "팀이 미뤄 둔 간소화 구현이 얼마나 쌓였는지 한눈에 확인하고 싶을 때"
       }
     },
     "wenlan-app/wenlan:.claude/skills/run-wenlan-app/SKILL.md": {
@@ -41621,32 +41620,31 @@
     "yushui2022/moltskin-browser:moltskin/_skills/moltskin-browser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e3b7f34b6de61fdb02b2d6a25781acc79a0c8872",
+      "skill_md_hash": "dfc84120ad147dff86bd7fe8388a8163b76b261b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
+        "category": "development",
         "code_evidence": "moltskin-browser run <<'EOF'",
-        "network_evidence": "moltskin-browser site youtube search \"AI agent\" --limit 5",
+        "network_evidence": "moltskin-browser site youtube channel \"@JeffSu\" --limit 5 --format table",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "Moltskin 브라우저를 에이전트에서 조종해 웹 페이지를 열고, 스냅샷의 번호 참조로 클릭과 입력을 묶어 한 번에 처리합니다. 프로필을 지정하지 않으면 개인 기본 브라우저를 쓰고, 지정하면 계정별로 분리된 환경에서 실행합니다. 주요 12개 플랫폼은 전용 명령으로 크리에이터 정보나 검색 결과를 가져올 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Moltskin 브라우저를 에이전트에서 제어해 웹 페이지를 열고 읽고 클릭과 입력을 수행합니다. 프로필을 지정하지 않으면 사용자의 기본 브라우저에서 로그인된 사이트를 그대로 쓰고, 프로필을 지정하면 계정과 프록시를 분리한 환경에서 작업합니다. 여러 단계를 한 번의 스크립트로 묶어 실행하며, 주요 12개 플랫폼의 조회 명령도 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "researcher",
-            "marketer"
+            "researcher"
           ],
           "use_cases": [
-            "웹 브라우저 자동화",
-            "웹 페이지 조사",
-            "플랫폼 게시물 검색",
-            "다중 계정 브라우저 관리"
+            "브라우저 자동화",
+            "웹 페이지 조회",
+            "다계정 관리",
+            "플랫폼 데이터 수집"
           ]
         },
-        "use_when": "여러 단계의 웹 작업을 로그인된 개인 브라우저에서 한 번에 처리하거나, 계정별로 분리된 브라우저로 여러 사이트를 점검해야 할 때"
+        "use_when": "여러 계정을 분리한 브라우저에서 쇼핑몰이나 플랫폼 데이터를 반복 수집하거나 로그인된 웹 작업을 자동화해야 할 때"
       }
     },
     "yuwen-cool/actions-speedup:SKILL.md": {
@@ -42559,6 +42557,11 @@
     }
   },
   "summary_failures": {
+    "a-pavithraa/springboot-skills-marketplace:plugins/springboot-architecture/skills/fix-audit/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "cc8646e323f8d9d3496bff08e32a2f277c891161"
+    },
     "aeonfun/diel-cloud:skills/auto-merge/SKILL.md": {
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
@@ -42732,7 +42735,7 @@
     "taxueseek/argo:SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "278f2a95df2f093262a4c0de39ae826fe0274c19"
+      "skill_md_hash": "42fd57eba05f6e4db89b1cd6211691b44442e176"
     },
     "technillogue/ptx-isa-markdown:cuda_skill/SKILL.md": {
       "prompt_version": "v6",

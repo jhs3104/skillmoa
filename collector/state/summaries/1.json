@@ -4939,31 +4939,31 @@
     "bam-bam-2/solo-skills:skills/book-pdf/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "626e3154c30fbd8c8684a3076babfe57e80477f4",
+      "skill_md_hash": "731bb092fed9d1c00c465092dccf81fffb946cc5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "magick cover.jpg -gravity center -crop 2100x382+0+0 +repage -resize 760x check_cover.jpg",
-        "network_evidence": "<script src=\"https://unpkg.com/pagedjs/dist/paged.polyfill.js\"></script>",
+        "code_evidence": "python3 scripts/build_book.py 원고.md --title \"혼자 일하는 법\" --author \"홍길동\" --publisher \"OO출판사\" \\",
+        "network_evidence": "조판할 때 `npx`가 `@vivliostyle/cli`를 내려받아 실행한다. 처음 한 번은 인터넷이 필요하다.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "마크다운 원고를 표지, 타이틀 페이지, 판권 페이지, 쪽번호가 달린 목차, 장마다 러닝헤더가 붙은 본문을 갖춘 PDF나 EPUB 전자책으로 만들 수 있게 안내합니다. 장이 시작될 때마다 새 페이지가 열리고 표나 문단이 페이지 중간에서 끊기지 않도록 배치를 다듬는 방법도 담겨 있습니다. 겟백 브랜드 규격에 맞춘 표지와 판매 플랫폼 썸네일을 만드는 절차도 함께 다룹니다.",
+        "summary_ko": "마크다운 원고를 표지, 표제지, 차례, 장 머리글, 판권을 갖춘 PDF와 EPUB 전자책으로 만들어 줍니다. 완성된 PDF는 깨진 글자, 빈 쪽, 어긋난 차례를 점검해 보고서로 정리합니다. 원고는 고치지 않고, 받는 사람마다 다른 사본을 만드는 기능도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "writer",
-            "designer"
+            "general"
           ],
           "use_cases": [
-            "전자책 제작",
-            "PDF 책 편집",
-            "표지 디자인",
-            "판매 플랫폼 썸네일"
+            "원고 책 만들기",
+            "전자책 PDF 제작",
+            "PDF 점검",
+            "이름별 사본 제작"
           ]
         },
-        "use_when": "마크다운 원고를 단순 문서가 아니라 실제 책처럼 보이는 PDF나 EPUB 산출물로 만들어야 할 때"
+        "use_when": "강의 내용이나 직접 쓴 원고를 서점에 놓을 법한 책 형태의 PDF나 전자책으로 묶어야 할 때"
       }
     },
     "bankrbot/skills:aeon-deal-flow/SKILL.md": {
@@ -8480,30 +8480,30 @@
     "clickhouse/loom:skills/loom-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b1e8e3b41b650c8c5075697ba5073977733c8402",
+      "skill_md_hash": "d89e7ca68e8897a216e5270c732b3b0df377eec0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Pass `namespace` when you know the repository's code namespace",
+        "account_evidence": "(`code.repos` lists them). `org` comes from the token.",
         "category": "development",
-        "code_evidence": "| why this line or code exists | `code.why` through `loom_op` (`path`, `start_line`, `end_line`, `at_commit`: `git merge-base HEAD origin/HEAD`); `no_readable_run`: say no run you can read is linked, ",
-        "network_evidence": "over HTTP, `GET /v1/health`): if it is",
+        "code_evidence": "| rename a symbol | `loom_code_rename_plan` (`name`, `new_name`); apply it by running its `patch_command` |",
+        "network_evidence": "(`loom_op {op: \"mentor.guide\"}`; over HTTP, `GET /v1/health`): if it is",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Loom으로 색인된 코드베이스에서 심볼의 정의와 시그니처, 호출자, 변경의 영향 범위를 검색 대신 바로 찾아 줍니다. 개념으로 찾는 검색, 문자열 검색, 파일 개요, 다이어그램, 모듈 문서 초안, PR 검토 요약까지 질문에 맞는 Loom 도구를 골라 씁니다. 결과에는 인덱싱된 커밋 기준 줄 번호와 근거가 함께 붙습니다.",
+        "summary_ko": "Loom으로 색인된 코드베이스에서 grep이나 파일 열기 전에 먼저 답을 찾는 스킬입니다. 함수나 클래스의 정의와 시그니처, 호출자, 변경이 영향을 주는 범위를 확인하고, 개념 검색이나 Mermaid 다이어그램으로도 코드 구조를 파악할 수 있습니다. 색인되지 않은 저장소에서는 사용할 수 없습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 탐색",
-            "호출 관계 파악",
+            "심볼 정의 찾기",
+            "호출자 찾기",
             "변경 영향 분석",
-            "PR 검토"
+            "코드 구조 파악"
           ]
         },
-        "use_when": "Loom으로 색인된 저장소에서 함수나 심볼이 어디 정의됐는지, 누가 호출하는지, 변경이 무엇에 닿는지 알고 싶을 때"
+        "use_when": "색인된 저장소에서 함수나 클래스가 어디 정의됐는지, 누가 호출하는지, 변경이 어디까지 영향을 주는지 알아야 할 때"
       }
     },
     "cloudai-x/threejs-skills:skills/threejs-fundamentals/SKILL.md": {
@@ -10881,31 +10881,32 @@
     "doorlessai/stickman-video-director:skills/directing-stickman-videos/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "33bafdd274afb557c360ce93708f9d6e474cb7b7",
+      "skill_md_hash": "064b64736c1a82f677a4a31d69425aebcf75444a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Run `node scripts/autopilot.mjs style-check --style B2 --ratio 16:9` with the actual selection.",
-        "network_evidence": "Offer optional lowest-resolution representative browser trials (Google Flow unless otherwise chosen).",
+        "category": "other",
+        "code_evidence": "node scripts/autopilot.mjs style-check --style B2 --ratio 16:9",
+        "network_evidence": "B accepts topics, briefs, articles and scripts; default English unless overridden. B10 defaults to an action/caption timeline with music, SFX and ambience. Follow [selected-provider execution](referen",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "주제, 메모, 기사, 대본을 스틱맨(막대 인간)과 화이트보드 애니메이션 스타일의 MP4 영상으로 만들어 줍니다. 설명 영상, 짧은 이야기, 쇼츠와 틱톡용 콘텐츠를 20가지 스타일 중에서 고를 수 있습니다. 콘티와 영상 생성 프롬프트를 먼저 받을 수도 있고, 음성과 자막, 효과음을 입혀 완성본까지 이어서 만들 수도 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "주제, 메모, 기사, 대본을 바탕으로 화이트보드와 막대 인형 스타일의 애니메이션 MP4 영상을 만드는 스킬입니다. 스토리보드를 짠 뒤 모델용 프롬프트와 클립을 준비하거나, 코드로 음성, 자막, 효과음을 합성해 로컬에서 영상을 완성하는 두 가지 방식을 제공합니다. 스타일과 화면 비율을 고른 뒤 실제 인코딩 결과를 확인하는 절차를 거칩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "marketer",
             "writer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
-            "설명 영상 제작",
-            "쇼츠 제작",
-            "스틱맨 애니메이션",
-            "화이트보드 영상"
+            "막대 인형 영상 제작",
+            "화이트보드 애니메이션",
+            "유튜브 쇼츠 제작",
+            "설명 영상 제작"
           ]
         },
-        "use_when": "기사나 메모를 스틱맨 설명 영상으로 바꿔 유튜브 쇼츠나 틱톡에 올려야 할 때"
+        "use_when": "설명 영상이나 쇼츠용 막대 인형 애니메이션을 원고에서 완성 파일까지 만들어야 할 때"
       }
     },
     "dotnet/skills:.agents/skills/improve-skill-quality/SKILL.md": {
@@ -14106,17 +14107,17 @@
     "gaurav-gosain/tuios:skills/tuios/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6783c806ec5b4f932e3a2548da588f8f91c0b580",
+      "skill_md_hash": "aa31aa2d5627f8301934289ff9f0b0e84b760018",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "tuios cp --json --conflict skip ./report.pdf HOST:",
-        "network_evidence": "tuios cp --json --conflict skip ./report.pdf HOST:",
+        "code_evidence": "tuios run -s \"$TUIOS_SESSION\" -w build --timeout 600000 -- make test",
+        "network_evidence": "Copy a file or a folder to or from another machine. Use this, not scp or rsync.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "tuios 창 안에서 실행 중인 에이전트가 같은 세션의 다른 패널을 읽고 입력하며, 다른 에이전트에게 작업을 맡기고 답을 받는 방법을 안내합니다. 패널 상태를 보고하고, 사람에게 질문하거나 확인을 기다리며, tuios cp로 다른 컴퓨터와 파일을 주고받는 절차도 다룹니다. 여러 에이전트를 조율하는 작업 흐름에 맞춰 명령을 골라 쓰도록 돕습니다.",
+        "summary_ko": "tuios 창 안에서 실행 중인 에이전트가 같은 세션의 다른 패널을 읽고 입력하며, 다른 에이전트에게 작업을 맡기고 답을 받아옵니다. 사람에게 질문하거나 상태를 보고하고, 다른 머신과 파일을 복사하는 방법도 안내합니다. 명령 표로 작업별 실행 방법을 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14124,13 +14125,13 @@
             "general"
           ],
           "use_cases": [
-            "에이전트 협업",
             "터미널 패널 제어",
-            "원격 파일 복사",
-            "작업 상태 보고"
+            "에이전트 간 협업",
+            "파일 복사",
+            "작업 대기"
           ]
         },
-        "use_when": "tuios 패널에서 작업 중인 에이전트가 다른 에이전트와 협업하거나 다른 컴퓨터로 파일을 옮겨야 할 때"
+        "use_when": "tuios 패널에서 실행 중인 에이전트가 다른 패널의 작업 결과를 확인하거나 다른 에이전트에게 일을 넘겨야 할 때"
       }
     },
     "gauss314/skills:skills/alpaca-trading/SKILL.md": {
@@ -14282,30 +14283,31 @@
     "get-bb/bb:.bb/skills/monthly-release-email/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "51f65525625cf2ce5972abc437ff29c06e6e6ab6",
+      "skill_md_hash": "85a2f507aa3db9f37bf1f5379390db516b7296f3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- **Resend.** A login to the Resend team that sends from mail.getbb.app, with",
+        "account_evidence": "**Resend.** A login to the Resend team that sends from mail.getbb.app, with access to broadcasts and contacts.",
         "category": "productivity",
         "code_evidence": "node scripts/monthly-email/render-email.mjs scripts/monthly-email/issues/<yyyy-mm>.json",
-        "network_evidence": "1. **Range.** `git fetch -q origin`, then take every release dated in the month",
+        "network_evidence": "Run `release-themes` for the range.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "communication",
-        "summary_ko": "bb의 한 달치 릴리스를 모아 'What's new in bb' 월간 소식 이메일 초안을 만들어 줍니다. 사용자에게 의미 있는 기능을 테마별로 묶고, 제목과 미리보기, 본문과 그래픽을 정한 뒤 각 주장을 소스 코드와 대조해 확인합니다. 검토를 거쳐 발송할 수 있는 이메일이 완성됩니다.",
+        "subcategory": "automation",
+        "summary_ko": "bb의 한 달 치 출시 내용을 모아 월간 'What's new in bb' 이메일을 만들고 Resend로 보내는 절차입니다. 해당 월 릴리스에서 주제를 고르고 문안과 이미지를 준비한 뒤, 주장과 이미지를 원본 태그와 대조해 확인합니다. 검토자의 승인을 거쳐 테스트 발송과 예약 발송까지 이어집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "marketer",
-            "product"
+            "product",
+            "marketer"
           ],
           "use_cases": [
-            "월간 릴리스 소식 이메일",
-            "릴리스 노트 요약",
-            "이메일 제목과 그래픽 작성"
+            "월간 출시 이메일",
+            "릴리스 노트 정리",
+            "Resend 발송",
+            "이메일 검증"
           ]
         },
-        "use_when": "한 달 동안의 bb 릴리스를 독자가 읽을 월간 소식 이메일로 정리해 검토에 올려야 할 때"
+        "use_when": "bb 월간 출시 이메일을 이번 달 구독자에게 보내야 할 때"
       }
     },
     "getagentseal/founder-playbook:skills/100m-offers/SKILL.md": {
@@ -15948,17 +15950,17 @@
     "haowjy/creative-writing-skills:skills/nonfiction-writing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6b2fbbf9cda7ba42eb9aee096bc8e889f3b88905",
+      "skill_md_hash": "aa7edf26c39c940561ff9d469a9b88cd4d1934b9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Run the outside read whose question you need answered:",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "에세이, 기사, 인물 소개, 연설문, 튜토리얼, 리뷰 같은 논픽션 글을 기획하고 쓰고 고칠 때 독자가 글에서 무엇을 하려는지 먼저 정하고, 주장을 앞에 둘지 뒤에 둘지 같은 전달 방식을 맞추도록 돕습니다. 근거 자료는 출처 위치와 실제로 읽은 범위를 적은 메모로 초안과 분리해 모으고, 문장을 다듬기 전에 글 형식별로 자주 생기는 구조 문제를 먼저 점검합니다. 마지막으로 낯선 독자의 눈으로 읽어 보는 방법도 안내합니다.",
+        "summary_ko": "기사, 에세이, 인물 소개, 연설문, 설명글, 튜토리얼, 리뷰, 리서치 글을 기획하고 초안을 쓰고 고칠 때 독자가 이 글로 무엇을 하려는지부터 정해 구조를 먼저 점검하도록 돕습니다. 출처 메모를 초안과 분리해 정리하고, 근거가 약한 주장과 빠진 자료를 표시합니다. 마지막으로 새 독자의 눈으로 글을 다시 읽는 방법을 안내합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -15966,13 +15968,13 @@
             "researcher"
           ],
           "use_cases": [
-            "논픽션 글쓰기",
+            "비출판 글쓰기",
             "기사 초안",
-            "에세이 퇴고",
-            "리서치 노트 정리"
+            "에세이 구조 점검",
+            "출처 정리"
           ]
         },
-        "use_when": "기사나 에세이, 연설문 초안이 있는데 독자에게 잘 전달되는지 구조부터 점검하고 고쳐야 할 때"
+        "use_when": "기사나 에세이 초안을 쓰거나 고쳐야 하는데 독자가 무엇을 얻어야 하는지와 근거 정리가 흐릿할 때"
       }
     },
     "harperreed/dotfiles:.claude/skills-archive/fleet-manager/SKILL.md": {
@@ -19893,17 +19895,17 @@
     "jmschrei/auto-optimize:skills/auto-optimize-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bb3da4c67d53e7aabdd265b65b9346e9e2b76f7e",
+      "skill_md_hash": "0ca6b759c22196618b79c650aadfbc2203819a51",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "`end`, `final`, `validate`, `run_iteration.py`, `width` and `prove` take",
-        "network_evidence": "`ship.py post` pushes and opens what they reviewed.",
+        "code_evidence": "Search for a faster, leaner or smaller implementation of code by running",
+        "network_evidence": "Covers the interview, a git worktree per iteration, optimizing a copy of a GitHub",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "빠른 실행, 적은 메모리, 작은 출력 크기를 목표로 코드를 작은 실험 여러 개로 바꿔 보고, 출력 검증을 통과하고 개선이 확인된 변경만 남깁니다. 벤치마크와 기준선을 먼저 만든 뒤 한 번에 한 아이디어씩 측정하며, 채택된 변경은 다음 시도의 출발점이 됩니다. 마지막에는 원래 파일에 적용하거나 브랜치로 정리하거나, 검토를 거쳐 GitHub PR로 올릴 수 있습니다.",
+        "summary_ko": "코드의 속도, 메모리, 출력 크기를 개선하는 구현을 여러 번의 작은 실험으로 찾아 나갑니다. 벤치마크와 기준선을 만든 뒤 아이디어마다 여러 시드의 중앙값으로 결과를 비교하고, 살아남은 변경을 최종 보고서와 적용 또는 PR로 정리합니다. 출력 일치 같은 조건은 먼저 정한 기준으로 검사합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -19911,12 +19913,11 @@
           ],
           "use_cases": [
             "코드 성능 최적화",
-            "메모리 사용량 줄이기",
-            "출력 결과 검증",
+            "실험 자동화",
             "최적화 PR 작성"
           ]
         },
-        "use_when": "느린 함수나 스크립트를 출력 결과는 그대로 둔 채 더 빠르거나 가볍게 만들고 싶을 때"
+        "use_when": "느린 함수나 스크립트의 실행 속도를 올리면서 출력 결과는 그대로 유지해야 할 때"
       }
     },
     "jmstar85/oh-my-githubcopilot:.github/skills/ask/SKILL.md": {
@@ -23990,7 +23991,7 @@
     "luongnv89/claude-howto:.claude/skills/self-assessment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f290db38bf6a4aa44d80b2ca062a9625e4b0ea7a",
+      "skill_md_hash": "00530e6c19871683867ba588948f1e6e47b4d526",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -24000,20 +24001,18 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "learning",
-        "summary_ko": "Claude Code를 얼마나 활용하는지 질문에 답하면서 진단합니다. 빠른 진단은 8개 항목으로 초급, 중급, 고급 단계를 정하고, 심층 진단은 10개 기능 영역별 점수와 부족한 부분을 보여 줍니다. 결과를 바탕으로 우선순위가 정해진 학습 경로와 실습 과제를 제안합니다.",
+        "summary_ko": "Claude Code 사용 수준을 퀴즈로 진단하고, 기능 영역별 점수와 부족한 부분을 보여 줍니다. 점수에 맞춰 단계별 학습 순서와 연습 과제를 정리해 주며, 간단 진단과 상세 진단 중 하나를 고를 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "developer",
             "general"
           ],
           "use_cases": [
             "Claude Code 실력 진단",
-            "학습 경로 설계",
-            "기능별 부족한 부분 확인"
+            "학습 경로 설계"
           ]
         },
-        "use_when": "Claude Code를 어느 정도 쓰는지 확인하고 다음에 무엇을 배울지 정하고 싶을 때"
+        "use_when": "Claude Code를 어느 수준까지 쓰는지 확인하고 다음에 무엇을 배울지 정하고 싶을 때"
       }
     },
     "luongnv89/claude-howto:03-skills/refactor/SKILL.md": {
@@ -24871,29 +24870,30 @@
     "marcosmodly/marketing-skill:skills/ad-copy-generator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d8aa4d3cad0dd9a9306bd72a40aeb1b59a97db4e",
+      "skill_md_hash": "97208f604c8afc5ef903c2f7866f5b426d1b24db",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "   ${CLAUDE_PLUGIN_ROOT}/scripts/video/slop.js --text <file>`, and",
-        "network_evidence": "- The offer/product/source content (paste, file, URL, or \"our",
+        "code_evidence": "file and run `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/copy_check.py",
+        "network_evidence": "   - The offer/product/source content (paste, file, URL, or \"our",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "advertising",
-        "summary_ko": "하나의 제품이나 혜택을 Meta(페이스북·인스타그램), 구글 검색, 링크드인 광고 문구로 바꿔 줍니다. 통증 포인트, 구체적 이점, 사회적 증거, 긴급성처럼 서로 다른 훅 각도로 버전을 나누고, 플랫폼별 글자 수 제한에 맞춘 뒤 각 항목의 글자 수를 표로 보여 줍니다. 금지어와 AI 티가 나는 표현도 점검해 고쳐 줍니다.",
+        "summary_ko": "제품이나 제안 하나를 바탕으로 Meta, Google 검색, LinkedIn 광고 문구를 여러 버전으로 씁니다. 각 버전은 고통, 혜택, 사회적 증거, 긴급성처럼 서로 다른 훅을 쓰며, 플랫폼별 글자 수 제한에 맞춰 표로 정리합니다. Google 검색 광고는 제목과 설명을 여러 줄 준비해 Google이 조합을 테스트할 수 있게 합니다. 근거 없는 수치나 주장은 넣지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "marketer"
           ],
           "use_cases": [
-            "광고 문구 작성",
-            "A/B 테스트 문구",
-            "검색 광고 제목"
+            "광고 문구",
+            "A/B 테스트",
+            "Google 검색 광고",
+            "Meta 광고"
           ]
         },
-        "use_when": "제품 하나를 두고 A/B 테스트할 Meta, 구글 검색, 링크드인 광고 문구 여러 버전이 필요할 때"
+        "use_when": "유료 광고 문구를 A/B 테스트용 여러 버전으로 만들어야 할 때"
       }
     },
     "marcosmodly/marketing-skill:skills/community-post-generator/SKILL.md": {
@@ -30392,30 +30392,29 @@
     "openonion/connectonion:skills/session-handoff/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7a89146e2c07341d9109c9c65edabb1214169a61",
+      "skill_md_hash": "9548d6e29eeae4c5b8e3fa37e5d826d13b8dadca",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
         "code_evidence": "If needed, run `pip install connectonion`. Check `co handoff --help` and",
-        "network_evidence": "co handoff send <who> \"the user's task\" --report report.json",
+        "network_evidence": "If needed, run `pip install connectonion`. Check `co handoff --help` and",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "communication",
-        "summary_ko": "Codex나 Claude Code 세션의 작업 맥락을 정리해 다른 사람이나 그의 에이전트에게 넘기는 도구입니다. 보내기 전에 세션 내용을 미리보기로 보여 주고, 비밀값과 개인 정보를 가리는 과정을 거친 뒤 사용자가 승인한 내용만 전달합니다. 받은 인계 자료는 사용자가 수락할 때만 저장하고 요약해 줍니다.",
+        "summary_ko": "ConnectOnion의 co handoff 명령으로 진행 중인 Codex나 Claude Code 세션의 요청 범위, 현재 상태, 결정과 그 이유, 보류된 질문을 정리해 다른 사람이나 그의 에이전트에게 넘길 수 있게 합니다. 보내기 전에 전체 미리보기를 확인하고, 자격 증명이나 개인 정보를 가린 뒤 사용자가 승인한 내용만 전달합니다. 받은 쪽은 인수인계 내용을 요약해 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "세션 인계",
+            "코딩 세션 인수인계",
             "작업 맥락 전달",
-            "민감 정보 가리기"
+            "민감 정보 검토 후 공유"
           ]
         },
-        "use_when": "진행 중인 코딩 작업의 맥락을 동료나 그의 에이전트에게 넘겨야 할 때"
+        "use_when": "진행 중이던 코딩 세션의 맥락을 동료에게 넘겨 그가 이어서 작업하게 해야 할 때"
       }
     },
     "openqa-cn/codexqa:skills/codexqa-code-reviewer/SKILL.md": {
@@ -31676,17 +31675,17 @@
     "phuryn/product-engineering:agent-harness/skills/flight-deck/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "740dc1fe4dab9963a9220d3dd4c5840a533e7425",
+      "skill_md_hash": "f2a18914ec4ffcd75adf01f15db286b076ce5d71",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run `npx` is not present; the closest concrete command is: 'Read `STATUS.md` first, then skim the last few decisions in `LOG.md`.' — no executable command",
-        "network_evidence": null,
+        "code_evidence": "Use `assets/owner-page.html`, following `references/owner-page.md`; use `OWNER.md` only when the tool does not exist.",
+        "network_evidence": "When the Artifact tool exists, build the initiative its own page in the first pass, as an artifact with a database (`capabilities: {db: {}}`), and send its link before the first builder starts.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "긴 작업이 컨텍스트 압축 뒤에도 상태를 잃지 않도록 STATUS.md와 LOG.md에 현재 상태와 결정 이력을 나눠 기록하고, 소유자가 답할 수 있는 웹 페이지를 함께 관리하는 방식을 안내합니다. 진행 보고나 상태 덱을 만들 때는 이 파일들에서 내용을 뽑아 간결하게 정리합니다. 여러 단계로 이어지는 빌드나 장시간 실행 작업의 진행 상황을 정확히 유지하려는 사람에게 맞습니다.",
+        "summary_ko": "오래 이어지는 작업의 현재 상태를 STATUS.md와 LOG.md, 그리고 소유자용 페이지에 기록해, 컨텍스트가 압축된 뒤에도 무엇이 실행 중이고 무엇이 막혀 있는지 다시 확인할 수 있게 합니다. 실행 중인 작업과 대기 조건, 결정이 필요한 질문을 정리하고, 소유자가 답할 수 있는 짧은 페이지로 진행 상황을 보여 줍니다. 짧은 작업에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31694,13 +31693,13 @@
             "product"
           ],
           "use_cases": [
-            "장시간 작업 상태 관리",
-            "진행 상황 보고",
-            "컨텍스트 압축 대응",
-            "소유자 확인 페이지"
+            "장기 작업 상태 관리",
+            "진행 보고서 작성",
+            "컨텍스트 압축 대비",
+            "소유자 결정 요청"
           ]
         },
-        "use_when": "여러 시간 걸리는 빌드와 리뷰가 컨텍스트 압축을 넘어 이어져야 하고, 소유자에게 보여 줄 진행 상태 페이지가 필요할 때"
+        "use_when": "위임한 빌드와 리뷰가 여러 시간 이어져 컨텍스트가 압축되기 전에 진행 상황을 정리해야 할 때"
       }
     },
     "phuryn/work-humanizer:skills/work-humanizer/SKILL.md": {
@@ -37501,30 +37500,30 @@
     "suboss87/fdeops:skills/build-or-not/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "49d592c76e3f4161b707fff3b4759f6e40dd653c",
+      "skill_md_hash": "2c708edd4ba4a7b96cb298d81898eec58dfad218",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "business-ops",
-        "summary_ko": "하나의 업무에 AI 에이전트를 붙일 가치가 있는지 기획 단계에서 검토해 주는 스킬입니다. 먼저 일반 소프트웨어나 단일 모델 호출로 충분한지 확인하고, 정답 기준과 오류 허용 범위를 점검한 뒤 구축, 보류, 방향 전환, 백로그 중 하나의 판정을 내립니다. 코드는 만들지 않고 판단 자료만 정리하며, 여러 후보의 우선순위는 다른 스킬에서 다룹니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "하나의 업무 후보가 AI 에이전트를 붙일 만한지 문서로 먼저 검토합니다. 단순한 규칙 코드나 모델 한 번의 호출로 충분한지, 잘못되면 안 되는 오류를 막을 수단이 있는지, 정답 기준을 누가 확인하는지를 따져 구축, 보류, 방향 전환, 백로그 중 하나의 판정을 내립니다. 실제 구축 없이 판단 근거와 미확인 사항을 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "product",
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "AI 에이전트 도입 판단",
-            "AI 후보 업무 검토",
-            "구축 전 타당성 점검"
+            "PoC 전 타당성 검토",
+            "업무 자동화 적합성 평가"
           ]
         },
-        "use_when": "누군가 한 업무에 에이전트를 붙이자고 제안해 개발 시간을 쓰기 전에 가부를 가려야 할 때"
+        "use_when": "AI 에이전트를 도입하자는 요청을 받았는데 그 업무에 정말 에이전트가 필요한지 개발 전에 확인해야 할 때"
       }
     },
     "sugarforever/01coder-agent-skills:skills/codex-session-manager/SKILL.md": {
@@ -44328,7 +44327,7 @@
     "marcosmodly/marketing-skill:skills/community-post-generator/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "86bb1d181d506fa22ab51cdebc6a1b9ec0ff6695"
+      "skill_md_hash": "cef5db40b09b239292ff7d8ba8d37630e4d22864"
     },
     "microsoft/azure-skills:skills/azure-deploy/SKILL.md": {
       "prompt_version": "v6",

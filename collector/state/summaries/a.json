@@ -4713,7 +4713,7 @@
     "bbuf/ai-infra-auto-driven-skills:skills/llm-torch-profiler-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "87ad4b0cd573535b30eae061790e9f866a742446",
+      "skill_md_hash": "1dfce63b8d7c8963e99e6e0873193e1a4bd99a16",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -4723,21 +4723,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "SGLang, vLLM, TensorRT-LLM, TokenSpeed 서버에서 얻은 Torch Profiler 트레이스를 분석해 커널별 원인, 겹침 가능성, 융합 패턴을 표로 정리합니다. 이미 저장된 트레이스 파일을 읽거나, 실행 중인 서버에 프로파일링 구간을 걸어 결과를 받을 수 있습니다. 가장 큰 병목 구간과 분석 신뢰도도 함께 제시합니다.",
+        "summary_ko": "SGLang, vLLM, TensorRT-LLM, TokenSpeed 서버에서 나온 Torch Profiler 트레이스를 분석해 커널별 소요 시간과 소스 위치, 겹쳐 실행되는 구간, 융합 가능한 연산 패턴을 세 개의 표로 정리합니다. 기존 트레이스 파일을 입력하거나 실행 중인 서버에서 프로파일을 캡처하며, 결과는 병목 구간과 분석 신뢰도를 함께 담습니다. 표의 수치는 최적화 후보를 찾기 위한 관찰이며, 속도 향상이나 정확도 동등성을 확인하지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "data"
+            "researcher"
           ],
           "use_cases": [
             "Torch Profiler 트레이스 분석",
             "LLM 추론 성능 병목 찾기",
-            "커널 융합 기회 점검",
-            "GPU 유휴 구간 분석"
+            "커널 융합 후보 파악",
+            "CUDA Graph 공백 점검"
           ]
         },
-        "use_when": "LLM 서버의 추론 지연 원인을 찾으려고 Torch Profiler 트레이스의 커널 시간과 GPU 유휴 구간을 봐야 할 때"
+        "use_when": "LLM 추론 서버에서 디코드 단계의 GPU 커널 꼬리 지연이나 CUDA Graph 공백을 찾아야 할 때"
       }
     },
     "bbuf/ai-infra-auto-driven-skills:skills/sglang-explainer-video/SKILL.md": {
@@ -5183,17 +5183,17 @@
     "bingowon/apple-rag-mcp:skills/apple-dev-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b621637eaf192d1126864bda5722b4aae925d0a3",
+      "skill_md_hash": "ef8c32864c4cb7db7e69c00bb6a8d404485acf32",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "apple-rag auth status --json",
-        "network_evidence": "apple-rag fetch \"https://developer.apple.com/documentation/swiftui\" --json",
+        "code_evidence": "apple-rag search \"SwiftUI NavigationStack path binding\" --limit 3 --json",
+        "network_evidence": "MCP connects to `https://mcp.apple-rag.com` using Streamable HTTP.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "mobile",
-        "summary_ko": "Apple RAG로 SwiftUI와 UIKit의 API 시그니처, 사용 가능한 OS 버전, 폐기 여부를 Apple 공식 문서에서 찾아 확인해 줍니다. WWDC 발표 내용도 같은 방식으로 검증하며, 답변에는 관련 문서 URL이 함께 붙습니다. Apple 문서, WWDC 발표, 제3자 자료는 구분해서 전달합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Apple 프레임워크의 API 동작, 가용성, 지원 중단 여부, WWDC 발표 내용을 Apple 문서 색인에서 찾아 근거 링크와 함께 확인해 주는 스킬입니다. 특정 API를 검색하거나 프레임워크의 목록을 탐색하고, 알려진 문서 주소를 직접 가져와 답변합니다. 검색 결과가 없으면 범위를 좁혀 한 번 더 찾고, 찾지 못한 내용은 추정하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5201,11 +5201,11 @@
           ],
           "use_cases": [
             "Apple API 확인",
-            "SwiftUI 문서 검색",
-            "WWDC 발표 내용 검증"
+            "WWDC 발표 내용 확인",
+            "Apple 프레임워크 탐색"
           ]
         },
-        "use_when": "SwiftUI나 UIKit API의 정확한 시그니처와 최소 OS 버전을 확인해야 할 때"
+        "use_when": "SwiftUI나 UIKit API의 시그니처, 최소 지원 OS 버전, 지원 중단 여부를 확인해야 할 때"
       }
     },
     "biosshot/easyeda-copilot:mcp/docs/SKILL.md": {
@@ -9994,20 +9994,49 @@
         "use_when": "맥을 덮지 않고 몇 시간짜리 작업을 돌리거나 특정 프로세스가 끝날 때까지 잠들지 않게 하고 싶을 때"
       }
     },
-    "daydayup-xq/cns-skills:skills/cns-figure-skill/SKILL.md": {
+    "daydayup-xq/cns-skills:skills/cns-evolve-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0d84a9d5da2d1413451465500116a65daa300209",
+      "skill_md_hash": "b5c2177ac6b7ed8ca0aba49cc4470b047d548c34",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 <skill_dir>/scripts/cns_evolve.py <command> [args...]",
+        "network_evidence": "Otherwise, it also checks upstream duplicates via `gh` when installed.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "반복되는 스킬 마찰과 오작동을 기록해 두었다가, 여러 프로젝트에서 같은 문제가 확인되면 설치된 스킬을 짧게 다듬거나 불필요한 규칙을 덜어내도록 돕습니다. 작업 중에는 끼어들지 않고 신호만 모으며, 필요할 때 오프라인 정리 브리프를 만들어 사용자가 검토한 뒤 반영합니다. 스킬 개선 내용을 상위 저장소에 보고할 이슈 초안도 민감 정보를 지운 뒤 만들고, 사용자가 승인하기 전에는 등록하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "스킬 개선",
+            "규칙 정리",
+            "스킬 이슈 초안"
+          ]
+        },
+        "use_when": "같은 스킬이 여러 프로젝트에서 반복해서 헛돌아 설치된 스킬 규칙을 줄이거나 고쳐야 할 때"
+      }
+    },
+    "daydayup-xq/cns-skills:skills/cns-figure-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d8b8ae3a34c811fa9e72d3d3567fd9a09bac39f8",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
         "category": "documents",
-        "code_evidence": "python scripts/cns_figure_kit.py 실행 명령은 본문에 명시되지 않음; 본문에 \"import cns_figure_kit as cns\" 코드 블록 존재",
-        "network_evidence": "Gallery 조회: fig1.search_gallery_inspiration(section=\"results\", discipline=..., pattern=..., target_venue=...) 라이브 CNS Gallery 앵커링",
+        "code_evidence": "python 실행 명령이 본문 코드 블록에 있음: import cns_figure_kit as cns   # Mode 2: exact-mm Matplotlib plots, shared palette, legends & handoff",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "Cell, Nature, Science 등 주요 학술지와 탑 컨퍼런스 논문에 실을 그림을 만드는 스킬입니다. 개념도나 Fig. 1 계열은 HTML/SVG로 그려 PDF, SVG, PNG로 내보내고, 정량 결과 그림은 실제 데이터로 Matplotlib 벡터 그림을 만들며 Source_Data 추적과 PDF 글꼴 점검까지 돕습니다. 여러 실험 결과를 먼저 그림 배치 계획으로 정리하는 단계도 있습니다.",
+        "summary_ko": "Cell, Nature, Science 계열 학술지와 주요 학회 논문에 넣을 과학 그림을 만드는 스킬입니다. 개념도와 Fig. 1 계열 그림은 HTML/SVG로 구성해 PDF, SVG, PNG로 내보내고, 실험 데이터 그림은 Matplotlib으로 밀리미터 단위 크기를 맞춰 벡터 그림으로 그립니다. 그림마다 범례 초안과 설명 README도 함께 만들며, 원자료에 없는 수치는 그리지 않도록 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -10016,12 +10045,12 @@
           ],
           "use_cases": [
             "논문 그림 제작",
-            "Fig. 1 개념도",
-            "결과 그림 작성",
-            "학술지 규격 맞춤"
+            "연구 개요도",
+            "데이터 결과 그림",
+            "학술지 규격 그림"
           ]
         },
-        "use_when": "논문 Fig. 1 개념도나 결과 그림을 학술지 규격에 맞춰 PDF와 SVG로 완성해야 할 때"
+        "use_when": "논문 Fig. 1용 연구 개요도나 실험 데이터 결과 그림을 학술지 규격에 맞춰 만들어야 할 때"
       }
     },
     "daymade/claude-code-skills:auto-repo-setup/SKILL.md": {
@@ -14323,17 +14352,17 @@
     "get-bb/bb:plugins/bb-guide/skills/bb-plugin-authoring/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4eb30dc03acf12a4fd7dac8ecc48dcde64378f41",
+      "skill_md_hash": "c9fe86a5830363c946f3584488eb6f980631c859",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Build the plugin and verify the affected contracts and user workflow.",
-        "network_evidence": "To find where a plugin can extend the app, open the Plugin Guide in bb or",
+        "code_evidence": "Run `bb plugin types` if the SDK types may be out of date.",
+        "network_evidence": "Install or reload the plugin when the request needs a live check, and try the user's workflow.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "BB 플러그인을 만들거나 고칠 때 따라야 할 절차와 계약을 안내하는 스킬입니다. CLI 명령, 에이전트 도구, 제공자, 화면 요소를 추가하는 방법을 필요한 참고 문서만 골라 읽도록 정리해 줍니다. 구현 후에는 빌드와 검증 절차를 거쳐 변경한 부분이 실제로 동작하는지 확인하도록 돕습니다.",
+        "summary_ko": "bb 앱에 기능을 더하는 플러그인을 만들거나 고치는 작업을 돕습니다. 서버 코드, CLI 명령, 에이전트 도구, 공급자, 앱 화면 중 필요한 부분을 골라 구현하고, 현재 설치된 SDK 타입에 맞춰 이름을 확인합니다. 빌드와 테스트로 확인한 뒤 필요하면 플러그인을 설치하거나 다시 불러와 실제 작업 흐름을 시험합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -14341,12 +14370,12 @@
           ],
           "use_cases": [
             "플러그인 개발",
+            "bb 앱 확장",
             "에이전트 도구 추가",
-            "CLI 명령 추가",
-            "UI 확장"
+            "플러그인 API 마이그레이션"
           ]
         },
-        "use_when": "BB에 CLI 명령이나 에이전트 도구를 추가하는 플러그인을 새로 만들거나 기존 플러그인을 수정해야 할 때"
+        "use_when": "bb에 새 기능을 붙이는 플러그인을 만들거나, 기존 플러그인을 고치거나 V1 API에서 새 API로 옮겨야 할 때"
       }
     },
     "getaero-io/gtm-eng-skills:drafts/event-host-prep-dossiers/SKILL.md": {
@@ -24512,6 +24541,35 @@
         "use_when": "여러 사용자나 역할이 있는 웹 서비스에서 다른 사용자의 주문 내역이나 관리자 화면에 접근되는지 확인해야 할 때"
       }
     },
+    "modelengine-group/nexent:.claude/skills/skill-creator/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b7f86598b002c99a6be96026443217b6af3c561d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "scripts/init_skill.py <skill-name> --path <output-directory>",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "새 스킬을 만들거나 기존 스킬을 고칠 때 따를 절차를 안내합니다. 필요한 기능을 예시로 정리한 뒤 스크립트, 참고 문서, 템플릿을 계획하고, 초기화 스크립트로 스킬 폴더를 만들어 SKILL.md를 작성하게 돕습니다. 마지막으로 검증 스크립트로 형식을 확인해 배포용 패키지로 묶는 과정까지 이어집니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "스킬 만들기",
+            "SKILL.md 작성",
+            "스킬 패키징"
+          ]
+        },
+        "use_when": "나만의 에이전트 스킬을 처음 만들거나 기존 스킬의 설명과 구성을 다시 정리해야 할 때"
+      }
+    },
     "modular/skills:import-model/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31697,6 +31755,35 @@
           ]
         },
         "use_when": "재현되지 않거나 원인을 짐작하기 어려운 오류가 발생해 체계적으로 원인을 찾고 고쳐야 할 때"
+      }
+    },
+    "rtur2003/claude-code-promts-skills:skills/capability-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2a88a4c0fd6ae0536d3cb071da8ee07e5813aa38",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/audit.py\" owner/repo another/repo@v1.2.0        # from GitHub, without cloning",
+        "network_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/audit.py\" owner/repo another/repo@v1.2.0        # from GitHub, without cloning",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Claude Code 플러그인, 스킬, MCP 서버를 설치하기 전에 전체 파일을 읽고 실행 훅, 외부 호출, 자격 증명 접근, 숨은 문자, 난독화된 명령 같은 위험 신호를 목록으로 보여 줍니다. 설치나 실행 없이 GitHub 저장소나 로컬 폴더를 검사하며, 잠금 파일로 업데이트 후 바뀐 내용을 확인할 수 있습니다. 결과는 사람이 직접 읽어야 할 부분을 짚는 질문이며, 안전하다는 판정은 내리지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "플러그인 보안 점검",
+            "스킬 설치 전 검사",
+            "MCP 서버 검토",
+            "업데이트 변경 확인"
+          ]
+        },
+        "use_when": "남이 만든 플러그인이나 MCP 서버를 설치하거나 업데이트하기 전에 무엇을 실행할 수 있는지 확인해야 할 때"
       }
     },
     "rudybear/renderdoc-skill:.claude/skills/renderdoc-gpu-debug/SKILL.md": {
@@ -42557,11 +42644,6 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "d4f3e69c08d5271a0602dc500d6c680adcadafe5"
-    },
-    "daydayup-xq/cns-skills:skills/cns-evolve-skill/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "f57c1fd2082710c32fbdb59628f4d00a374b6075"
     },
     "desko77/claude-code-skills-1c:skills/1c-bsp-registration/SKILL.md": {
       "prompt_version": "v6",

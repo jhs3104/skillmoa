@@ -3076,32 +3076,31 @@
     "aperivue/medsci-skills:skills/analyze-stats/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "794e2a88935a625e9af89fb16cf4c8fa41994142",
+      "skill_md_hash": "2e81325848815844a400d4eb16a90429d0c16f50",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "Generate reproducible code (Python preferred, R when necessary) for medical research analyses,",
-        "network_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/check_separation.py\" \\",
+        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/check_generated_code.py {script.py} --strict",
+        "network_evidence": "- If an R package is unavailable, suggest `install.packages()` and wait for user confirmation.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "의료 연구 데이터를 통계 분석하는 스킬로, 재현 가능한 Python(필요 시 R) 코드를 생성해 실행하고 결과를 바탕으로 Table 1, 진단 정확도, 일치도, 회귀, 생존분석, 성향점수, 반복측정 모델 등을 정리합니다. 결과 수치는 실행된 출력에서만 가져오며, 논문용 표와 그림, 결과 문단, 방법 문단 초안을 만들어 줍니다. 원자료 전에 개인정보 여부를 확인하고, 분석 계획은 사용자 승인 후 실행합니다.",
+        "summary_ko": "연구 데이터를 읽고 분석 계획을 먼저 확인한 뒤, 재현 가능한 Python 또는 R 코드로 Table 1, 진단 정확도, 일치도, 회귀, 생존분석, 성향점수, 가중 조사 분석 등을 수행합니다. 결과는 논문용 표, 그림, 결과 문단으로 정리되며 주요 학술지 양식에 맞춰 만들어집니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "researcher",
             "data"
           ],
           "use_cases": [
-            "의학 연구 통계 분석",
-            "Table 1 작성",
+            "의학 통계 분석",
+            "논문 표 작성",
             "진단 정확도 분석",
-            "생존분석",
-            "논문용 표 생성"
+            "생존분석"
           ]
         },
-        "use_when": "보유한 연구 데이터로 환자 특성표나 진단 성능 분석을 돌려 논문 결과 표와 본문 수치가 필요할 때"
+        "use_when": "연구 데이터를 Table 1, ROC, 생존분석 등 논문에 넣을 통계 결과와 표로 정리해야 할 때"
       }
     },
     "apify/agent-skills:skills/apify-actor-runtime/SKILL.md": {
@@ -4514,7 +4513,7 @@
     "bbuf/ai-infra-auto-driven-skills:model-pr-optimization-history/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ea3bb96d0011351122249be6213b3ea532793dda",
+      "skill_md_hash": "435826988d9cebf5a159ddd0b39413af3278c358",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -4524,20 +4523,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "SGLang, vLLM, TensorRT-LLM, TokenSpeed의 모델별 최적화 PR 기록을 질의하고 읽어, 특정 모델 구현 경로와 과거 빠른 경로, 커널 융합 사례, 회귀 위험, 검증 항목을 정리하도록 돕습니다. 읽은 문서와 PR 번호, 소스 파일을 실행 노트에 남기는 절차를 따릅니다.",
+        "summary_ko": "SGLang, vLLM, TensorRT-LLM, TokenSpeed의 모델별 PR 이력 문서를 찾아 읽고, 특정 모델 최적화 작업에 앞서 관련 소스 경로, 커널과 퓨전 아이디어, 회귀 위험, 검증 항목을 정리해 줍니다. 모델 식별자나 PR 주소로 문서를 조회하며, 조사 결과는 실행 메모로 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "researcher"
           ],
           "use_cases": [
-            "모델 서빙 최적화",
-            "PR 이력 조회",
-            "커널 융합 검토",
-            "회귀 위험 확인"
+            "모델 추론 최적화",
+            "PR 이력 조사",
+            "서빙 프레임워크 비교",
+            "회귀 위험 점검"
           ]
         },
-        "use_when": "서빙 프레임워크에서 특정 모델의 최적화 작업을 시작하기 전에 과거 PR 이력에서 관련 소스 경로와 위험 요소를 확인해야 할 때"
+        "use_when": "Qwen이나 DeepSeek 모델의 서빙 속도를 높이려는데 다른 프레임워크에서 이미 바뀐 PR과 소스 경로를 먼저 확인해야 할 때"
       }
     },
     "bbuf/ai-infra-auto-driven-skills:skills/model-compute-simulation/SKILL.md": {
@@ -6996,17 +6996,17 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2d756c3ae2e3d93479176f63127b1715d5421df3",
+      "skill_md_hash": "80b3384ee11bf70fcf9ccf0995ea76ed304daf9d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "npx kordoc@4.26.15",
+        "code_evidence": "npx kordoc@4.26.17",
         "network_evidence": "처음 실행할 때 npm 다운로드가 필요하면 사용자에게 알린다.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "한국 공문서인 HWP, HWPX, HWPML 파일을 읽어 Markdown으로 바꾸고, Markdown 원고로 HWPX 공문서를 만들며, 기존 HWPX·HWP의 서식을 유지한 채 내용을 고치거나 빈칸을 채우는 작업을 돕습니다. 두 문서를 신구대조표로 비교하고, HWPX 구조를 검증하거나 조판 미리보기를 만들 수 있으며, 지정한 PDF·DOCX·XLS·XLSX를 Markdown으로 변환합니다. 명령은 버전을 고정한 npx 실행으로 진행됩니다.",
+        "summary_ko": "한글(HWP·HWPX) 공문서를 읽어 Markdown으로 바꾸고, Markdown 원고로 공문서 HWPX를 새로 만듭니다. 기존 서식의 빈칸을 채우거나 내용을 고쳐 쓸 수 있고, 두 버전의 차이를 신구대조표로 비교하며, 구조 검증과 미리보기 이미지를 만들 수 있습니다. 작업은 지정한 파일을 새 경로에 저장하는 방식으로 진행됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7014,14 +7014,14 @@
             "writer"
           ],
           "use_cases": [
-            "HWP 문서 읽기",
-            "HWPX 공문서 생성",
-            "서식 채우기",
-            "공문서 신구대조",
+            "HWP 읽기",
+            "HWPX 생성",
+            "공문서 서식 채우기",
+            "신구대조표 비교",
             "HWPX 검증"
           ]
         },
-        "use_when": "받은 HWP 공문서를 검색하거나 요약하기 쉽도록 Markdown으로 바꿔야 할 때"
+        "use_when": "받은 HWP 공문을 Markdown으로 옮겨 내용을 검토하거나, 보고서 초안을 기관 양식의 HWPX로 만들어야 할 때"
       }
     },
     "christos-antono/npctalk:.agents/skills/npc-actions/SKILL.md": {
@@ -13508,6 +13508,34 @@
         "use_when": "원격으로 녹화한 인터뷰 두 명의 화면을 나란히 배치하거나 다중 카메라로 찍은 현장 인터뷰를 DaVinci Resolve에서 편집해야 할 때"
       }
     },
+    "fossasia/arnstack:skills/agent-history/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "186f276061ed0101b2f12c2e0a0168bc3ed1e008",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 기기와 에이전트 프로필에서 코딩 에이전트가 로컬 세션 기록을 얼마나 오래 보관하는지 점검하고, 원하는 보관 기간과 비교해 차이를 표로 정리합니다. 설정 파일의 키와 기본값, 정리 주기를 버전에 맞는 문서로 확인하고, 승인된 항목에 한해 변경안과 되돌리기 방법을 준비하거나 적용 후 값을 다시 읽어 검증합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "에이전트 세션 보관 기간 점검",
+            "에이전트 설정 변경 계획",
+            "로컬 기록 정리 정책 확인"
+          ]
+        },
+        "use_when": "여러 머신의 Claude Code나 Codex 세션 기록이 언제 자동 삭제되는지 확인하고 보관 기간을 맞춰야 할 때"
+      }
+    },
     "foyzulkarim/skills:dev-pipeline/skills/move-to-worktree/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14418,36 +14446,37 @@
     "get-bb/bb:plugins/account-pool/skills/account-pool/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d3a2a9e1dd35dca4eea7c474d835bd2de33fb7a5",
+      "skill_md_hash": "cca1585f3fb10981fc5814ca50406d9e9d17cca3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use stdin or the supported sign-in flows for credentials; never put secret values",
+        "account_evidence": "Add, re-sign in, or order pooled Claude and Codex accounts",
         "category": "ai-agents",
-        "code_evidence": "Use `bb pool --help` for available commands.",
-        "network_evidence": "Pooled rate-limit failures can be retried by Provider Retry using the pool’s earliest usable account,",
+        "code_evidence": "bb pool status --json",
+        "network_evidence": "Claude and Codex accounts are pooled and routed to providers",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 제공자 계정을 하나의 풀로 묶어 사용량 한도에 따라 요청을 보낼 계정과 순서를 정합니다. 계정 로그인과 재인증, 라우팅과 장애 전환 설정을 확인하고 고치며, 한도 초과로 실패한 요청이 풀의 다른 계정으로 다시 시도되었는지도 재시도 결정 내역과 대기 중인 재시도 상태로 점검합니다.",
+        "summary_ko": "Claude와 Codex 계정을 여러 개 묶어 관리하는 Account Pooler의 계정 추가, 재로그인, 순서 설정을 안내하고, 할당량 초과나 429, 로그인 오류가 난 스레드를 진단합니다. 먼저 현재 풀과 계정 상태를 읽어 확인한 뒤 변경하고, 변경 후에도 같은 방법으로 결과를 다시 확인합니다. 인증 정보는 입력 흐름이나 표준 입력으로 전달하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "AI 계정 풀 설정",
-            "계정 로그인 관리",
-            "사용량 기반 요청 라우팅",
-            "요청 제한 장애 대응"
+            "계정 풀 관리",
+            "로그인 오류 복구",
+            "할당량 초과 진단",
+            "계정 순서 설정"
           ]
         },
-        "use_when": "여러 AI 계정 중 한도에 걸린 계정이 많아 요청이 자주 실패할 때 계정 라우팅과 장애 전환 순서를 점검해야 할 때"
+        "use_when": "Claude나 Codex 계정이 할당량 초과(429)나 로그인 오류로 멈춘 스레드를 풀에서 다시 살려야 할 때"
       }
     },
     "get-bb/bb:plugins/automations/skills/automations/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "444637760302e5bb12151d531cc1e3470f4905b2",
+      "skill_md_hash": "2e35347b1300e10dd25ca730bc9b98fa8830529b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -14457,7 +14486,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "BB에서 정해진 시각이나 주기에 에이전트 작업이나 스크립트가 실행되도록 자동화를 예약하고, 목록 확인과 일시 중지, 재개, 수동 실행, 삭제까지 관리하는 스킬입니다. 요약이나 판단이 필요한 일은 에이전트 방식으로, 결과가 코드로 정해지는 감시나 알림은 스크립트 방식으로 나누어 설정하며, 실행할 내용이 없을 때는 조용히 건너뛰도록 설계할 수 있습니다.",
+        "summary_ko": "정해진 시각이나 반복 주기에 맞춰 에이전트 프롬프트나 스크립트를 자동으로 실행하도록 등록하고, 목록 조회·일시 정지·재개·실행 기록 확인·삭제까지 관리합니다. 조건을 감시하거나 상태를 점검하는 스크립트는 결과가 없으면 조용히 건너뛰고, 추론이 필요한 작업은 새 스레드나 지정한 스레드에서 에이전트가 처리하도록 설정합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14465,41 +14494,43 @@
             "general"
           ],
           "use_cases": [
-            "반복 작업 자동화",
-            "정기 리포트 생성",
-            "스크립트 예약 실행"
+            "예약 작업 등록",
+            "반복 실행 자동화",
+            "자동화 실행 기록 확인",
+            "조건 감시 스크립트"
           ]
         },
-        "use_when": "정해진 주기마다 리포트를 만들거나 수치가 기준을 넘으면 알림을 보내는 반복 작업을 설정해야 할 때"
+        "use_when": "매일 아침 특정 조건을 확인해 알림을 보내거나, 정해진 시간마다 요약 작업을 반복 실행하도록 예약해야 할 때"
       }
     },
     "get-bb/bb:plugins/bb-account/skills/bb-account/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d5e11bbfaa74538f63540a73261b963de40d913a",
+      "skill_md_hash": "da744fc5c3af106f4ed6be9c4d92427b0e4deeb3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Sign in with GitHub, claim a handle if asked, and approve.",
+        "account_evidence": "Sign in or out only when the user asks: both change what the whole server can",
         "category": "ai-agents",
-        "code_evidence": "bb account status [--json]",
-        "network_evidence": "`https://getbb.app/link?code=XXXX-XXXX` link and the code, then returns.",
+        "code_evidence": "bb account login [--json] prints a `https://getbb.app/link?code=XXXX-XXXX` link and returns.",
+        "network_evidence": "`bb account login --code XXXX-XXXX` pairs with a one-time code from the",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "bb 서버를 getbb.app 계정에 로그인하거나 로그아웃하고, 원격 접속과 호스팅 서비스가 어떤 계정을 쓰는지 확인하는 방법을 안내합니다. 브라우저 링크나 일회용 코드로 연결하면 서버가 계정 인증을 스스로 마무리하고, 로그아웃하면 서버 인증이 폐기되어 원격 접속이 멈춥니다. 계정 삭제는 웹 대시보드에서만 가능합니다.",
+        "summary_ko": "이 bb 서버를 getbb.app 계정에 연결하거나 연결을 끊는 스킬입니다. 계정 상태를 확인하고, 브라우저 링크나 일회용 코드로 로그인하며, 로그아웃하면 원격 접근과 호스팅 서비스가 함께 멈춥니다. 계정을 바꿀 때는 이전 계정에서 이 서버 연결이 해제됩니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
             "계정 로그인",
-            "원격 접속 설정",
-            "계정 로그아웃"
+            "계정 로그아웃",
+            "원격 접근 설정",
+            "서버 계정 연결"
           ]
         },
-        "use_when": "이 bb 서버를 getbb.app 계정에 연결하거나 해제해야 하고 원격 접속 상태를 확인하고 싶을 때"
+        "use_when": "bb가 로그아웃 상태라고 알려 줄 때, 또는 서버를 다른 getbb.app 계정으로 바꾸거나 계정 연결을 끊어야 할 때"
       }
     },
     "getaero-io/gtm-eng-skills:engineering/warm-intro-scoring/SKILL.md": {
@@ -15790,37 +15821,37 @@
     "hanlulong/econ-paper-review-skill:econ-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f1cdad28874799a7c431710db2f6c7a2f2664a3",
+      "skill_md_hash": "043dc6162cc2921ae809e6345ad88c4933b9235d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "Use a Python 3.10+ interpreter from `PATH` to run `SKILL_ROOT/scripts/setup_econ_review.py --runtime-path`.",
-        "network_evidence": "Deidentified search protects the outbound query; it does not require hiding verified public results from the author.",
+        "category": "writing",
+        "code_evidence": "Run `\"REVIEW_PYTHON\" \"SKILL_ROOT/scripts/finalize_review.py\" review/supporting --preflight` first: it lists the remaining problems at once and changes nothing",
+        "network_evidence": "Run `\"REVIEW_PYTHON\" \"SKILL_ROOT/scripts/finalize_review.py\" review/supporting --preflight` first: it lists the remaining problems at once and changes nothing",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "경제학 논문, 워킹페이퍼, 학위논문을 식별 전략, 추론, 증거, 논리 측면에서 점검하고 근거가 확인된 지적만 모아 심사 보고서를 만듭니다. 각 지적에는 문제가 되는 문장, 권장 수정 방향, 수정 후 확인할 조건이 붙고, 편집 수정 사항과 우선순위별 수정 계획도 함께 제공합니다. 원고 자체는 수정하지 않고 판단만 정리하며, 수정 작업은 별도 단계로 넘깁니다.",
+        "subcategory": "editing",
+        "summary_ko": "경제학 논문이나 워킹 페이퍼를 심사위원 수준으로 검토해 식별 전략, 추론, 근거, 수식, 기여도, 문장 명확성의 문제를 찾아냅니다. 원고의 주장과 실증 설계를 먼저 재구성한 뒤, 근거가 확인된 지적만 남겨 심사 보고서, 문장 교정 의견, 수정 계획을 함께 만듭니다. 원고 자체는 수정하지 않으며, 논문 작성이나 재작성은 econ-write 스킬이 맡습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "writer"
           ],
           "use_cases": [
             "경제학 논문 심사",
-            "실증 설계 점검",
+            "식별 전략 점검",
             "심사 보고서 작성",
             "수정 계획 수립"
           ]
         },
-        "use_when": "경제학 논문 초고를 제출 전에 심사자 관점에서 점검하고 수정 우선순위를 정해야 할 때"
+        "use_when": "경제학 논문 초고를 제출 전에 심사위원처럼 점검하고 식별 전략과 추정 결과의 약점을 정리해야 할 때"
       }
     },
     "haowjy/creative-writing-skills:skills/creative-writing-muse/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "efdcb0cc85aa951f042b1e80533853cdc05785e9",
+      "skill_md_hash": "20f7d206a5d2f58992fbd4ba80c671a844b94fa9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -15830,21 +15861,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "작가와 함께 이야기의 방향을 잡고, 실제 사례와 다른 작품을 조사한 뒤 설정과 줄거리를 점검하는 창작 파트너 역할을 맡습니다. 장면과 챕터 초안은 writer 에이전트에 맡기고, 받은 초안과 검토 결과를 직접 종합해 작가에게 보여 줍니다. 프로젝트 메모리도 함께 관리합니다.",
+        "summary_ko": "작가와 함께 이야기의 방향을 잡고, 실제 사례와 다른 작품을 먼저 조사한 뒤 줄거리와 초안을 다듬는 창작 파트너 모드입니다. 장면과 장 초안은 작가 대신 writer 에이전트에 맡기고, 결과를 직접 검토해 정리해서 보여 줍니다. 에이전트가 없는 환경에서는 대화 안에서 초안을 쓰고 점검합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "writer",
             "general"
           ],
           "use_cases": [
-            "소설 초안 작성",
-            "줄거리 구성",
-            "설정 조사",
-            "원고 검토"
+            "소설 집필",
+            "줄거리 구상",
+            "초안 작성",
+            "창작 메모 관리"
           ]
         },
-        "use_when": "연재나 단편의 줄거리와 설정을 여러 번 검토하며 초안을 다듬어야 할 때"
+        "use_when": "연재나 장편 소설의 설정, 줄거리, 장면 초안을 여러 차례 고쳐 가며 프로젝트 메모를 함께 관리해야 할 때"
       }
     },
     "haowjy/creative-writing-skills:skills/media-production/SKILL.md": {
@@ -16639,17 +16670,17 @@
     "howardz27/poster-generator-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bef71398d105192a708d8794cf4f9eda622db64f",
+      "skill_md_hash": "5a099ced7bd04fe0f992f663ae65fdfa0246e1fb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "python3 <skill_dir>/scripts/analyze_reference.py <ref_image> --grid poster/{topic-slug}/ref1_grid.png",
+        "code_evidence": "python3 <skill_dir>/scripts/check_timing.py source-{slug}.md prompts/poster.md",
         "network_evidence": "Generates production-ready, designer-grade posters using **Pure Text-Only De-Themed Visual Grammar Cards** (`references/styles/<style>.md`), **High-Fidelity Reference Visual DNA Transfer** (`reference",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "포스터 문구와 주제를 받아 여러 화풍 중 하나를 골라 이미지 생성 도구로 포스터를 만들어 줍니다. 크리스마스·새해·춘절·발렌타인 같은 명절 포스터 모드도 지원하며, 참고 이미지가 있으면 스타일과 배치를 옮기고 QR 코드나 로고는 이미지 생성 후 정확한 픽셀로 합성합니다. 결과물은 문구 오타와 임의 추가 요소를 점검한 뒤 포스터 파일로 전달됩니다.",
+        "summary_ko": "사용자가 제공한 문구와 조건을 바탕으로 제품 포스터, 행사 포스터, 모집 포스터, 명절 포스터 등의 이미지를 만드는 절차를 안내합니다. 스타일 참고 이미지가 있으면 그 색과 구도를 따르고, 없으면 주제에 맞는 스타일을 골라 프롬프트를 작성합니다. 렌더링 후 문구 오탈자와 참고 이미지와의 일치 여부를 점검하며, QR 코드가 있으면 이미지 생성 후 원래 QR을 정확히 합성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16658,12 +16689,12 @@
           ],
           "use_cases": [
             "포스터 제작",
-            "행사 홍보 이미지",
-            "명절 포스터",
-            "참고 이미지 기반 디자인"
+            "행사 홍보물",
+            "제품 시각물",
+            "명절 포스터"
           ]
         },
-        "use_when": "행사 안내문이나 채용 공고용 포스터를 여러 화풍 중에서 골라 시안으로 만들어야 할 때"
+        "use_when": "행사나 제품을 알리는 포스터를 만들어야 하는데 문구와 참고 이미지를 정리해 한 번에 결과물을 받고 싶을 때"
       }
     },
     "howseen-ai/claude-motion-design:skill/motion-design/SKILL.md": {
@@ -17702,17 +17733,17 @@
     "imbad0202/academic-research-skills-codex:plugins/ars-codex/skills/academic-research-suite/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6936ef06654726c4387a0dbd71cc7c14f5f9c603",
+      "skill_md_hash": "9dece31343a06f1f224aa712629224451b7bebdb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Bash(python3 *)",
-        "network_evidence": "allowed-tools: Read, Glob, Grep, WebSearch, Bash(uv *), Bash(python *), Bash(python3 *)",
+        "code_evidence": "Bash(python *) allowed-tools; scripts like check_acronyms.py are run on saved drafts",
+        "network_evidence": "Use Codex browsing and authoritative web sources for current facts and citation checks.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "연구 질문 정리부터 문헌 조사, 초안과 수정, 논문 심사 시뮬레이션, 인용 검사, 파이프라인 실행까지 학술 연구 작업을 단계별로 안내합니다. 사용자의 요청에 맞는 워크플로를 골라 필요한 참조 파일만 불러와 진행하며, 원고 수정은 사용자가 요청한 부분에만 적용합니다. 인용 존재 여부는 가능한 경우 공식 메타데이터로 확인하고, 확인되지 않은 항목은 미확인으로 표시합니다.",
+        "summary_ko": "연구 질문 정리, 문헌 고찰, 논문 초안과 수정, 초록과 인용 점검, 가상 심사 등 학술 논문 작업을 단계별로 안내하는 라우터입니다. 요청 내용에 맞는 워크플로를 골라 해당 지침과 참고 자료만 불러와 진행하며, 주제가 막연하면 먼저 연구 질문을 좁히는 질문부터 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17720,14 +17751,14 @@
             "writer"
           ],
           "use_cases": [
-            "문헌 조사",
-            "논문 수정",
+            "논문 초안 작성",
+            "문헌 고찰",
             "인용 확인",
-            "논문 심사 시뮬레이션",
-            "연구부터 논문까지"
+            "심사 대응",
+            "초록 작성"
           ]
         },
-        "use_when": "논문 초안의 일부 문단을 수정하거나 심사위원 코멘트에 대응할 준비를 해야 할 때"
+        "use_when": "연구 주제는 정해졌지만 논문 초안을 쓰거나 심사 의견에 맞춰 원고를 고쳐야 할 때"
       }
     },
     "imbad0202/experiment-agent:SKILL.md": {
@@ -27740,29 +27771,30 @@
     "open-gsd/gsd-core:skills/gsd-autopause/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a174d62f180e03b7933179bc064843f62bac2990",
+      "skill_md_hash": "3a529c71ae18e4446e43ba51dac0b36d3b134191",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": "AP_HOOK=\"$AP_HOME_HOOKS/gsd-pause-hook.js\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "GSD 프로젝트에서 자동 일시정지 기능의 상태를 확인하고, 다음 멈춤 시점에 일시정지를 요청하거나, 이 세션을 비우지 않고 유지하도록 설정하고, 최근 자동 일시정지 기록을 목록으로 볼 수 있게 해 줍니다. 기능은 기본적으로 꺼져 있으며 Claude Code에서만 동작합니다. 실제 일시정지 기록은 /gsd-pause-work 명령이 작성합니다.",
+        "subcategory": "automation",
+        "summary_ko": "Claude Code 세션의 자동 일시정지(autopause) 상태를 확인하고, 다음 중단 시점에 일시정지를 요청하거나 현재 세션을 비우지 않도록 설정하며, 최근 기록 목록을 보여 줍니다. 자동 일시정지는 기본적으로 꺼져 있으며 설정을 켜야 동작합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "자동 일시정지 관리",
-            "세션 상태 확인",
-            "일시정지 기록 조회"
+            "세션 일시정지 요청",
+            "작업 기록 확인"
           ]
         },
-        "use_when": "Claude Code 세션을 다음 멈춤에서 자동으로 일시정지하고 싶거나 최근 자동 일시정지 기록을 확인해야 할 때"
+        "use_when": "긴 작업 세션을 다음 중단 시점에 일시정지하고 싶거나 자동 일시정지 설정과 최근 기록을 확인해야 할 때"
       }
     },
     "openai/skills:skills/.curated/define-goal/SKILL.md": {
@@ -32485,35 +32517,6 @@
         "use_when": "디자이너가 준 앱 화면 시안 이미지를 실제로 동작하는 HTML 페이지로 빠르게 옮겨야 할 때"
       }
     },
-    "rtur2003/claude-code-promts-skills:.agents/skills/deterministic-checks/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "f2299147aa4ad1bf9a21f40f8c3f485148a00d71",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "bash ${CLAUDE_SKILL_DIR}/scripts/scan.sh [path]   # defaults to .",
-        "network_evidence": "description: Use before committing, opening a PR, or reporting a task done — when you want ground-truth confirmation there are no conflict markers, live-looking credentials, debug leftovers, untracked",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "커밋, PR 작성, 작업 완료 보고 전에 저장소를 훑어 충돌 표식, 실제 키처럼 생긴 문자열, 디버그용 출력 문장, 티켓 번호 없는 TODO와 FIXME, 5MB를 넘는 파일을 찾아 파일과 줄 번호로 알려 줍니다. 찾은 항목이 실제 문제인지는 직접 확인해야 하며, 문서 예시처럼 오탐이 나는 경로는 제외 패턴으로 걸러낼 수 있습니다. 통과했다는 결과는 이 다섯 가지가 없다는 뜻이고 전체 검토를 대신하지 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "커밋 전 점검",
-            "PR 전 점검",
-            "노출된 키 탐지",
-            "충돌 표식 찾기"
-          ]
-        },
-        "use_when": "커밋이나 PR을 올리기 전에 충돌 표식과 노출된 키가 남아 있지 않은지 확인해야 할 때"
-      }
-    },
     "ruc-datalab/skilladam:integrations/claude-code/skilladam/skills/skilladam-optimize/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34554,36 +34557,6 @@
           ]
         },
         "use_when": "배포 전 ABAP 프로그램이나 클래스를 오프라인으로 감사하고 릴리스 가능 여부를 판단해야 할 때"
-      }
-    },
-    "shubhamsaboo/awesome-llm-apps:agent_skills/arabic-text-doctor/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "22cbec99288be001b87a4ef1ffe3a8a8fa38bdf2",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "python3 scripts/arabic_doctor.py check README.ar.md",
-        "network_evidence": "- Checking an Arabic translation file before a pull request",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "editing",
-        "summary_ko": "PDF에서 복사한 아랍어의 표시용 문자, 페르시아 문자로 바뀐 글자, 늘림 기호와 보이지 않는 제어 문자, 섞여 쓰인 숫자와 구두점 등을 찾아 줍니다. 기계적으로 고칠 수 있는 부분만 교정 방안으로 보여 주며, 적용 전에 차이를 확인하도록 안내합니다. 문장의 뜻이나 맞춤법, 문체는 판단하지 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "writer",
-            "general"
-          ],
-          "use_cases": [
-            "아랍어 교정",
-            "텍스트 정규화",
-            "아랍어 문서 점검",
-            "RTL 문서 인코딩 정리"
-          ]
-        },
-        "use_when": "PDF에서 복사한 아랍어 README나 번역 문서의 검색이 잘 안 되고 숫자와 쉼표가 뒤섞여 보일 때"
       }
     },
     "shubhamsaboo/awesome-llm-apps:agent_skills/shift-brief/SKILL.md": {
@@ -39918,34 +39891,6 @@
         "use_when": "Swift로 데이터베이스 드라이버를 설계하면서 와이어 프로토콜, 커넥션 풀, 쿼리 안전성 구조를 정해야 할 때"
       }
     },
-    "wenlan-app/wenlan:plugin-agents/skills/wenlan-recall/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "349bab4d5002b6580b9665f357f9b8b4af9aff26",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "raw_args=\"<the full argument string passed to /wenlan-recall>\"",
-        "network_evidence": "recall(query=\"<expanded query>\", space=<resolved if non-empty>, memory_type=<inferred>)",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "notes-calendar",
-        "summary_ko": "Wenlan 로컬 메모리에서 질문과 관련된 기억을 찾아 주는 스킬입니다. 질문을 검색하기 좋은 형태로 다듬어 한 번 검색하고, 결과를 원래 질문에 맞게 다시 정렬해 상위 3~5개를 보여 줍니다. 기억에 수정 이력이 있으면 버전과 병합 정보를 함께 표시합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "general"
-          ],
-          "use_cases": [
-            "메모 검색",
-            "의사결정 이력 확인",
-            "기억 조회"
-          ]
-        },
-        "use_when": "이전에 내린 결정이나 말한 내용을 다시 확인해야 하는데 정확한 키워드가 떠오르지 않을 때"
-      }
-    },
     "wentong2022-arch/flowforge-skill:skills/FlowForge/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40157,30 +40102,30 @@
     "wonseokjung/reversebusiness:skill/reversebusiness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "65a73131f0206a88fe18658c150528a387b4ccb8",
+      "skill_md_hash": "74363e2231506de78a5ffc95257a7182537a2248",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "node \"<이 스킬 폴더>/tools/collect.mjs\" <주소> --out ./rebiz-out",
+        "category": "ai-agents",
+        "code_evidence": "npx --allow-git=root github:wonseokjung/reversebusiness <주소>",
         "network_evidence": "node \"<이 스킬 폴더>/tools/collect.mjs\" <주소> --out ./rebiz-out",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "사업 웹사이트 주소 하나를 읽어 누가 왜 돈을 내는지, 핵심 사용 흐름, 화면과 기능 구성, 기술 구성을 6칸짜리 해부 리포트로 정리합니다. 근거가 없는 내용은 모름으로 표시하고, 본 것과 추정을 구분해 근거 장부와 함께 남깁니다. 이를 바탕으로 같은 문제를 다른 방식으로 푸는 내 제품의 명세와 출발점을 만들고, 원본 글이나 이름이 겹치는지 검사합니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "사업 웹사이트 주소 하나를 읽어 누가 왜 돈을 내는지, 핵심 사용자 흐름, 화면과 기능 지도, 기술 구성, 근거와 모르는 것을 여섯 칸의 리포트로 정리합니다. 본 것과 추정, 모르는 것을 구분해 적고, 같은 문제를 푸는 내 제품의 명세와 원본과 겹치지 않는지 검사하는 과정도 함께 안내합니다. 결과는 브라우저에서 열리는 해부 화면으로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "product",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
-            "경쟁 서비스 분석",
-            "사업 구조 파악",
-            "제품 기획 조사"
+            "사업 구조 분석",
+            "경쟁 서비스 조사",
+            "제품 기획 준비"
           ]
         },
-        "use_when": "남의 서비스가 어떻게 돈을 버는지 알아보고 내 제품 기획 전에 구조를 파악해야 할 때"
+        "use_when": "남의 서비스를 참고해 내 제품을 기획하기 전에 그 사업이 어떻게 돈을 버는지 먼저 파악해야 할 때"
       }
     },
     "woodyxu/vibe-coding-standard-workflow:skills/vibe-coding-standard-workflow/SKILL.md": {
