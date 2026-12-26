@@ -15538,17 +15538,17 @@
     "garrytan/gstack:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e3eb8edd5e7c3ebaf43003528d32a6ccd57b97e8",
+      "skill_md_hash": "e97c0a274cfd9104408651cc9e8cc6c854733838",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "ai-agents",
         "code_evidence": "~/.claude/skills/gstack/bin/gstack-skill-load start --skill \"gstack\" --model \"claude\"",
-        "network_evidence": "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git /tmp/gstack-bootstrap && bash /tmp/gstack-bootstrap/capy/bootstrap.sh",
+        "network_evidence": "**Fresh Capy machine (`load gstack` / first-time Capy Drive setup):** if `~/.capy/drive/*/skills/gstack/SKILL.md` is not installed yet, run `bash capy/bootstrap.sh` from this checkout (or `git clone -",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "gstack의 라우터로서, 요청 내용을 보고 기획, 리뷰, 배포, 문서, 보안, 디자인 등 알맞은 gstack 스킬로 연결해 줍니다. 테스트나 버그 찾기는 직접 앱을 실행해 확인하고, 브라우저 조작이나 화면 확인은 /browse로 넘깁니다. 어느 스킬에도 맞지 않으면 바로 답변합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "gstack 라우터 스킬입니다. 요청을 읽고 테스트·QA, 브라우저 조작, 기획, 코드 리뷰, 배포, 문서, 보안, 디자인 등 맞는 gstack 스킬로 보내 줍니다. 맞는 스킬이 없으면 직접 답합니다. 테스트 요청은 앱을 직접 실행해 확인하고 결과를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -15557,39 +15557,40 @@
           ],
           "use_cases": [
             "스킬 라우팅",
-            "gstack 스킬 선택",
-            "개발 워크플로 연결"
+            "작업 분류",
+            "gstack 스킬 선택"
           ]
         },
-        "use_when": "어떤 gstack 스킬을 써야 할지 모르겠고 요청을 적절한 스킬로 보내고 싶을 때"
+        "use_when": "어떤 gstack 스킬을 써야 할지 모르겠고, 요청을 알맞은 스킬로 연결해 처리하고 싶을 때"
       }
     },
     "garrytan/gstack:ci-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a6d4c9771d1856e4752ef466cb00271faf0856e7",
+      "skill_md_hash": "12cb96398dc7c6b416146de86d186ea536caef58",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires GH_TOKEN, GITHUB_TOKEN, or gh auth login for speed profiling",
+        "account_evidence": "PR speed & critical-path profile** (requires `GH_TOKEN`, `GITHUB_TOKEN`, or `gh auth login`; 2-phase `head_sha` collector, rolling 14d window ending now):",
         "category": "devops",
         "code_evidence": "~/.claude/skills/gstack/bin/gstack-ci-audit static --root .",
         "network_evidence": "~/.claude/skills/gstack/bin/gstack-ci-audit speed --days 14 --runs 100",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "monitoring",
-        "summary_ko": "GitHub Actions 워크플로의 실행 시간, PR 병목 구간, 러너 사용 비용, 캐시와 동시 실행 설정을 점검해 CI가 느리거나 비싼 이유를 찾아 줍니다. 결과는 보고서로만 제공되며, 워크플로나 스크립트는 사용자가 수정을 요청하기 전까지 고치지 않습니다. 정적 점검, PR 속도 분석, 청구서 대조 등 목적에 맞는 모드를 고를 수 있습니다.",
+        "summary_ko": "GitHub Actions 워크플로를 점검해 PR 실행 시간과 가장 오래 걸리는 작업 경로, 러너 사용 시간과 비용 추세, 캐시와 동시 실행 설정의 문제를 찾아 보고합니다. 수정은 사용자가 요청하기 전에는 하지 않고, 발견한 항목과 측정된 소요 시간, 병목의 비중을 정리해 줍니다. 저장소 전체를 읽는 정적 점검과 최근 실행 기록을 바탕으로 한 속도 분석을 목적에 맞게 골라 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 속도 분석",
-            "GitHub Actions 비용 점검",
-            "CI 병목 찾기"
+            "CI 속도 점검",
+            "GitHub Actions 비용 분석",
+            "CI 병목 찾기",
+            "캐시와 동시 실행 설정 점검"
           ]
         },
-        "use_when": "GitHub Actions 빌드가 느려져 PR 대기 시간이 길어졌고 러너 비용도 늘어 원인을 찾아야 할 때"
+        "use_when": "GitHub Actions가 느려져 PR 대기 시간이 길어졌거나 러너 비용이 갑자기 늘었을 때"
       }
     },
     "gazmagik/iso-24495:skills/iso-24495-code/SKILL.md": {
@@ -19580,31 +19581,30 @@
     "jame581/godotprompter:skills/3d-essentials/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3a280adda4e19ea5b9ddbd30d949cb0f3d650bb6",
+      "skill_md_hash": "bac6f26070e597fbb13f463067160c372c80410e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "외부 링크: https://github.com/godotengine/godot/pull/119414",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "game-dev",
-        "summary_ko": "Godot 4.3 이상에서 3D 장면을 꾸밀 때 재질, 조명, 그림자, 환경 효과, 안개, 데칼, LOD와 오클루전 컬링을 어떻게 설정할지 단계별로 안내합니다. 각 항목의 설정 방법과 GDScript, C# 코드 예시를 함께 보여 주어 장면의 모습과 렌더링 부담을 함께 조정할 수 있게 돕습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Godot 4.3 이상에서 3D 장면을 만들 때 재질, 조명, 그림자, 환경과 전역 조명, 안개, LOD, 오클루전 컬링, 데칼을 어떻게 설정하는지 안내합니다. 노드 구성과 코드 예시를 GDScript와 C#으로 함께 보여 주며, 렌더러별로 쓸 수 있는 기능이 다르다는 점과 흔한 문제 해결법도 정리합니다. 참고 문서로 세부 레시피와 버전별 변경 사항을 연결합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
-            "Godot 3D 재질 설정",
-            "조명과 그림자 튜닝",
-            "환경 효과와 안개",
+            "Godot 3D 조명 설정",
+            "3D 재질 설정",
+            "그림자와 안개 조정",
             "LOD와 컬링 최적화"
           ]
         },
-        "use_when": "3D 장면이 검게 보이거나 그림자와 안개가 어색해서 Godot의 조명과 환경 설정을 손봐야 할 때"
+        "use_when": "Godot에서 3D 씬의 조명이 어둡거나 그림자가 어색하고, 재질과 환경 설정을 정리해야 할 때"
       }
     },
     "jamesmcroft/obsidian-ai-second-brain:.github/skills/vault-note-creation/SKILL.md": {
@@ -43627,17 +43627,17 @@
     "zhoy0409-debug/polish-sci-figures:adapters/portable-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "48e303df255b6e473a4ca6eaf61ed56e83efac99",
+      "skill_md_hash": "bd70742d8eb372ca8abf0ecec2f647d4d0985e36",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
+        "category": "documents",
         "code_evidence": "python suite/sci_figures.py doctor --font \"DejaVu Sans\" --json",
-        "network_evidence": "python -m pip install -r suite/requirements.txt",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "데이터 표, 보정된 현미경·블롯 이미지, 기존 SVG를 과학 논문용 그림으로 만들고 다듬는 도구 모음입니다. 표 데이터에 맞는 차트 후보를 미리보기와 함께 제안하고, 여러 패널을 조합해 출판용 결과물을 만듭니다. 이미지 재사용 여부를 점검하는 기능도 있으며, 결과를 Figure Studio 편집 프로젝트나 HTML 편집 페이지로 넘겨 글꼴, 색, 위치를 직접 조정할 수 있습니다.",
+        "subcategory": "presentation",
+        "summary_ko": "데이터 차트, 보정된 이미지, 다중 패널 구성 figure를 만들고 다듬어 출판용 결과물로 정리해 주며, 필요하면 편집 가능한 Figure Studio 페이지도 함께 준비합니다. 표나 이미지로 시작해 적합한 그림 후보를 미리보기로 비교하고, 이미지 재사용 여부도 점검할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43645,13 +43645,13 @@
             "data"
           ],
           "use_cases": [
-            "과학 그림 제작",
-            "데이터 차트 생성",
+            "과학 그래프 제작",
+            "논문 figure 구성",
             "이미지 중복 점검",
-            "논문 그림 편집"
+            "figure 편집"
           ]
         },
-        "use_when": "연구 데이터 표를 논문 제출용 차트와 여러 패널 그림으로 정리해야 할 때"
+        "use_when": "논문에 넣을 표 데이터를 적합한 그래프로 바꾸고 여러 패널을 한 장의 figure로 묶어야 할 때"
       }
     },
     "zhtyyx/codex-seo:skills/seo-cluster/SKILL.md": {

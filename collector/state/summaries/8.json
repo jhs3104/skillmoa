@@ -326,30 +326,31 @@
     "7onez/cti-expert:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6ca1e24bfb1a91e759d6e7dbbf296ae3b247f598",
+      "skill_md_hash": "fd129bb577ebeb1cb9dfa6284586b868832df902",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "security",
+        "category": "research",
         "code_evidence": "uv run scripts/proxy/proxy.py add http://user:pass@host:3128 --label res-1",
-        "network_evidence": "| `threat-intel.md` | AbuseIPDB, GreyNoise, OTX, VirusTotal, **URLScan.io**, **CIRCL CVE**, **NVD API**, **ransomware.live** |",
+        "network_evidence": "1. Static fetch first for plain HTML pages (WebFetch, curl, or `pivot_extract.py <url>`)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "vulnerability",
-        "summary_ko": "도메인, IP, 이메일, 사용자명, 전화번호 같은 시작점에서 출발해 공개 정보를 수집하고 연관된 인프라와 식별자를 단계적으로 추적합니다. 수집한 자료는 출처와 신뢰도를 함께 적어 정리하고, 위협 분석 보고서와 요약본으로 만들어 줍니다. 기본은 API 키 없이 진행되며, 키를 추가하면 조사 범위가 넓어집니다.",
+        "subcategory": "web-research",
+        "summary_ko": "대상 도메인, 사람, 이메일, 사용자명, 전화번호 등을 입력하면 공개 정보를 조사해 출처와 신뢰도를 붙인 분석 결과를 정리합니다. 도메인의 하위 도메인, 인증서, 웹 인프라 연결고리를 따라가며 같은 운영자로 보이는 대상을 묶고, 근거가 약한 연결은 후보로 구분합니다. 결과는 요약본과 상세 보고서 형태로 받을 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "researcher"
+            "researcher",
+            "data"
           ],
           "use_cases": [
+            "위협 인텔리전스 조사",
+            "도메인 인프라 분석",
             "OSINT 조사",
-            "위협 인텔리전스 보고서",
-            "도메인 인프라 추적",
-            "유출 정보 점검"
+            "유출 정보 확인"
           ]
         },
-        "use_when": "공개된 도메인이나 이메일, 사용자명을 바탕으로 피싱·사기 인프라의 연관 도메인과 운영자 단서를 추적해야 할 때"
+        "use_when": "의심스러운 도메인이나 이메일이 어떤 인프라와 연결되는지 출처가 붙은 보고서로 확인해야 할 때"
       }
     },
     "917dhj/deeppapernote:skills/research-memory/SKILL.md": {
@@ -1087,17 +1088,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-openclaw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bba7b74dcab11308309af9b9a98c1ae10e66a121",
+      "skill_md_hash": "3a47134f4d802df517cd899ca69fd89df29662d9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Run exactly this script from the installed skill directory for full install:",
+        "account_evidence": "Alibaba Cloud Model Studio/DashScope/百炼 API Key is pay-as-you-go unless the",
         "category": "ai-agents",
         "code_evidence": "python3 /home/ecs-user/.copilot-shell/skills/install-openclaw/scripts/install_openclaw.py \\",
         "network_evidence": "Uses npm registry `https://registry.npmmirror.com` by default; override with `--npm-registry`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenClaw를 대화형 질문 없이 설치하고 알리바바 클라우드 Model Studio(百炼) API 키, Base URL, 모델 설정까지 한 번에 맞춰 줍니다. 종량제, Coding Plan, Token Plan 중 요금제에 맞춰 설정을 쓰고, 모델 연결을 먼저 확인한 뒤 로컬 게이트웨이를 띄우고 짧은 메시지로 동작을 검증합니다. 필요하면 DingTalk 연동도 함께 설정합니다.",
+        "summary_ko": "OpenClaw를 대화형 질문 없이 설치하고 알리바바 클라우드 Model Studio(百炼) 설정으로 연결해 줍니다. 요금제(従量 결제, Coding Plan, Token Plan)와 API 키, Base URL, 모델을 확인한 뒤 Node.js와 npm이 없으면 설치하고 설정 파일을 쓰며, 로컬 게이트웨이를 띄우고 실제 메시지로 동작을 확인합니다. 필요하면 DingTalk 채널도 함께 설정합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1106,12 +1107,12 @@
           ],
           "use_cases": [
             "OpenClaw 설치",
-            "알리바바 클라우드 모델 설정",
-            "로컬 게이트웨이 구성",
-            "DingTalk 연동"
+            "알리바바 클라우드 모델 연결",
+            "로컬 게이트웨이 설정",
+            "DingTalk 채널 설정"
           ]
         },
-        "use_when": "OpenClaw를 처음 설치하고 알리바바 클라우드 API 키로 로컬에서 바로 쓸 수 있게 설정해야 할 때"
+        "use_when": "OpenClaw를 처음 설치하고 알리바바 클라우드 API 키로 바로 쓸 수 있게 설정해야 할 때"
       }
     },
     "agenticresourceregistry/agenticresourceregistry:observal_cli/skills/observal-agents/SKILL.md": {
@@ -12010,7 +12011,7 @@
     "el4cteo/blender-skills:skills/blender-camera-framing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "50d898979a462e07a8ca866d3026659771d04f26",
+      "skill_md_hash": "2871d0d3ae3a74659dddbd7206f0045a73c0b75e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -12019,8 +12020,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "Blender에서 카메라 프레이밍을 점검하고 새 카메라를 맞춰 줍니다. 지정한 피사체가 안전 영역 안에 들어오는지 여러 프레임에 걸쳐 확인하고, 잘리는 가장자리와 여유 공간 부족을 보고합니다. 필요하면 피사체를 기준으로 고정 카메라를 만들어 줍니다. 장면 파일을 직접 수정하지 않고 결과 수치와 확인할 프레임 목록을 제공합니다.",
+        "subcategory": "visual-design",
+        "summary_ko": "Blender 장면에서 카메라가 피사체를 안전 영역 안에 담는지 프레임 단위로 점검하고, 필요하면 새 카메라를 맞춰 줍니다. 잘려 나가는 가장자리, 제품 여백, 세로형이나 직교 구도 등을 확인할 수 있으며, 결과로 어느 프레임이 밖으로 벗어나는지와 가장 빠듯한 프레임 목록을 받습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -12029,12 +12030,11 @@
           ],
           "use_cases": [
             "카메라 프레이밍 점검",
-            "3D 카메라 맞춤",
-            "안전 영역 확인",
-            "제품 컷 구도"
+            "3D 제품 구도 설정",
+            "애니메이션 프레임 검수"
           ]
         },
-        "use_when": "제품 사진이나 인물 컷에서 피사체가 잘리거나 문구 공간이 부족한지 프레임별로 확인해야 할 때"
+        "use_when": "Blender 애니메이션에서 제품이나 인물이 프레임 가장자리에서 잘리지 않는지 여러 프레임에 걸쳐 확인해야 할 때"
       }
     },
     "elastic/agent-skills:skills/cloud/provisioning/SKILL.md": {
