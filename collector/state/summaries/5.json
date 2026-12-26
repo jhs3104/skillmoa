@@ -474,31 +474,32 @@
     "abdelaalimouid/tellgis:skills/tellgis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "87a74e709c4d927e397d057d2b763603e24c4694",
+      "skill_md_hash": "23d26ca4b4a719f557816a68983099a812874ba0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "data",
-        "code_evidence": "bash <skill>/scripts/qgis_python.sh <skill>/scripts/check_imagery.py <folder> [--area zone.gpkg]",
-        "network_evidence": "Find and download Sentinel-2 with `scripts/s2_search.py` and `scripts/s2_download.py`: open catalogue, no account, only the needed extent",
+        "category": "development",
+        "code_evidence": "Run scripts with QGIS's own Python, or `qgis.core` and `processing` are not found: `bash <skill>/scripts/qgis_python.sh my_script.py args`",
+        "network_evidence": "Find and download Sentinel-2 with `scripts/s2_search.py` and `scripts/s2_download.py`: no account, only the area needed.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visualization",
-        "summary_ko": "QGIS 도구로 지도와 공간 데이터 작업을 처리하고, 결과가 틀리지 않았는지 확인 절차를 거쳐 보여 줍니다. 좌표 표 가져오기, 버퍼, 면적과 개수 집계, 경사, 분수계, 좌표계 변환, 단계별벌 지도와 인쇄 레이아웃을 다룹니다. 위성 밴드 계산 전에는 반사율 변환 공식과 구름 처리를 먼저 점검합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "QGIS 도구로 지도 작업을 수행하고 결과의 조용한 실수를 점검해 주는 스킬입니다. 표 좌표의 점 생성, 조인, 버퍼, 면적과 개수 집계, 경사, 유역, 재투영, 등급별 지도 같은 일상 작업은 검증된 절차로 처리하고, 위성 영상 밴드는 계산 전에 반사율 변환과 마스크를 확인합니다. 긴 작업은 계획 승인 후 번호가 붙은 스크립트와 작업 보고서로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
-            "GIS 지도 작성",
+            "GIS 지도 작업",
             "공간 데이터 분석",
             "위성 영상 지수 계산",
-            "QGIS 프로젝트 작업"
+            "QGIS 프로젝트 정리"
           ]
         },
-        "use_when": "좌표가 있는 표를 지도 위 점으로 바꾸고 행정구역별 개수와 면적을 집계해 인쇄용 지도로 만들어야 할 때"
+        "use_when": "좌표가 있는 표를 지도 점으로 바꾸고 행정구역별 면적과 개수를 집계해 인쇄용 지도로 만들어야 할 때"
       }
     },
     "abinauv/business-consulting:skills/benchmarking/SKILL.md": {
@@ -3390,17 +3391,17 @@
     "anilcancakir/wind_kit:skills/wind-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fb514b24f102a82ab49ce305feb20f1b79628fea",
+      "skill_md_hash": "cd9d1274c61d3dbeed975c77018d228b4d7187db",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run `dart analyze` on the touched files",
-        "network_evidence": null,
+        "code_evidence": "flutter pub add wind_kit material_ui",
+        "network_evidence": "flutter pub add wind_kit material_ui",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "Flutter 앱의 UI를 Tailwind 문법의 className으로 스타일링하도록 돕습니다. 다크 모드 짝 토큰, 상태 접두사, 반응형 레이아웃을 포함해 wind_kit 위젯 트리를 작성하고 고칩니다. 완성 후에는 라이트와 다크 모드에서 화면을 확인하는 절차를 따릅니다.",
+        "subcategory": "mobile",
+        "summary_ko": "wind_kit을 쓰는 Flutter 앱에서 Tailwind 문법의 className으로 UI 스타일을 지정하고 W-위젯으로 화면을 짜거나 고칠 때 참고하는 가이드입니다. 다크 모드 색상 짝 누락, 행 안 너비 넘침, 스크롤과 포커스 같은 흔한 실수를 점검하는 기준을 제공합니다. 필요한 토큰과 위젯 인자를 찾아 적용하도록 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3409,12 +3410,11 @@
           ],
           "use_cases": [
             "Flutter UI 스타일링",
-            "다크 모드 대응",
-            "반응형 레이아웃",
-            "Tailwind 스타일 className"
+            "다크 모드 색상 짝 점검",
+            "레이아웃 오버플로 수정"
           ]
         },
-        "use_when": "wind_kit을 쓰는 Flutter 앱에서 className이나 W 위젯으로 화면을 만들거나 고쳐야 할 때"
+        "use_when": "wind_kit 기반 Flutter 화면의 색상, 레이아웃, 오버플로 문제를 고치거나 새 화면을 className으로 짜야 할 때"
       }
     },
     "animaresearch/skills:04-skill-sanitizer/SKILL.md": {
@@ -4761,6 +4761,35 @@
           ]
         },
         "use_when": "프로젝트의 docs 폴더나 README 같은 마크다운 문서를 새로 쓰거나 기존 내용을 정확하게 고쳐야 할 때"
+      }
+    },
+    "atlas-agents-hub/muse-hub:skills/shared/evidence-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e821e5398ba5b8ec2dd1efeb9845b8f3494322c5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "주장이나 완료 보고를 받아들이기 전에 근거의 수준을 나눠 평가합니다. 제안, 실행, 테스트, 통합, 독립 검증 단계를 구분하고, 원본 출처와 호스트 기록을 확인한 뒤 뒷받침되는 범위만큼만 결론을 정리합니다. 확인되지 않은 결과는 미확인으로 표시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "완료 보고 검증",
+            "근거 등급 평가",
+            "에이전트 결과 점검"
+          ]
+        },
+        "use_when": "에이전트가 끝냈다고 보고한 작업을 완료로 인정하기 전에 실제로 실행되고 검증되었는지 확인해야 할 때"
       }
     },
     "atmirrr/persian-motion-director:SKILL.md": {
@@ -11272,29 +11301,30 @@
     "eai-org/agent-toolkit:skills/compact-docs-writer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9e3796a67631d17bb6608d59efac546cd77a719e",
+      "skill_md_hash": "e841a39fbb3db1acab94a37525a1ab9409cda562",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "scripts/check-doc.sh",
+        "category": "writing",
+        "code_evidence": "Bash 도구를 허용하고 scripts/check-doc.sh 실행을 지시하며, 'git log -S' 명령으로 규칙의 출처를 찾도록 합니다.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "문서를 에이전트가 매번 읽어도 부담이 적도록 규칙과 의도를 모두 유지하면서 가장 짧은 문장으로 다시 쓰거나 새로 작성합니다. 변경 전후를 unified diff와 단어 수 차이로 보여 주고, 승인을 받은 뒤에만 원본 파일에 적용합니다. 문서가 바뀔 때 함께 고쳐야 할 링크나 참조도 함께 찾아 제안합니다.",
+        "subcategory": "editing",
+        "summary_ko": "프로젝트 문서를 규칙과 의도를 그대로 둔 채 토큰을 가장 적게 쓰는 형태로 다시 쓰거나 새로 작성해 줍니다. 원본과 수정안의 단어 차이를 파일에서 직접 계산해 보여 주고, 승인한 뒤에만 파일에 반영합니다. 에이전트가 반복해서 읽는 버전 관리 문서에 맞춰 설계되었습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "문서 압축",
-            "에이전트 문서 작성",
-            "토큰 절약"
+            "에이전트 문서 정리",
+            "문서 리팩터링"
           ]
         },
-        "use_when": "버전 관리되는 에이전트용 문서가 길어져 매 실행마다 토큰이 낭비될 때"
+        "use_when": "에이전트가 매번 읽는 저장소 문서의 토큰 비용을 줄이면서 규칙은 빠짐없이 남겨야 할 때"
       }
     },
     "easyeda/easyeda-eprj3-skill:SKILL.md": {
@@ -13250,31 +13280,30 @@
     "first-fluke/oh-my-agent:skills/oma-brainstorm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5ed655925ee277bcea5ce24076eae66a981436c5",
+      "skill_md_hash": "ce5365243c078e94286461c06cdc16a1b35410df",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run-specific critique and `result-*.md` reports belong in `.agents/results/`",
+        "code_evidence": "Follow `.agents/skills/brainstorm/SKILL.md`. It owns the questions, the comparison, the blind review, the decision events and the place of the saved design.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "아이디어를 설계로 옮기기 전에 목표, 제약, 대안 접근법을 한 질문씩 정리합니다. 여러 접근법을 장단점과 함께 비교한 뒤 승인받은 설계를 구간별로 확정하고, 검토를 거쳐 docs/decisions 아래 설계 문서로 저장한 다음 계획 단계로 넘깁니다. 코드는 작성하지 않습니다.",
+        "summary_ko": "새 기능이나 제품 아이디어를 설계 문서로 정리하기 전에 목표와 제약을 질문으로 좁히고, 접근법 두세 가지를 비교해 추천안을 제시합니다. 사용자가 구간별로 승인한 설계는 맹검 검토를 거쳐 docs/decisions 아래 저장되며, 이후 계획 단계로 넘길 수 있습니다. 설계가 승인되기 전에는 코드나 작업 계획을 만들지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "general",
             "developer",
             "product"
           ],
           "use_cases": [
-            "아이디어 구체화",
-            "설계 대안 비교",
-            "설계 문서 작성"
+            "기능 설계 탐색",
+            "설계 문서 작성",
+            "접근법 비교"
           ]
         },
-        "use_when": "새 기능 아이디어가 막연해서 구현 계획을 세우기 전에 설계 방향을 정해야 할 때"
+        "use_when": "아이디어는 있지만 요구사항이 모호해서 구현이나 작업 분해 전에 설계 방향을 정해야 할 때"
       }
     },
     "flam-ing/korean-business-pg-skills:korean-business-registration-hometax/SKILL.md": {
@@ -16199,31 +16228,30 @@
     "haowjy/creative-writing-skills:skills/creative-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "93a7939dae750ad2e5bffd1401cb4e02dd3f2fd4",
+      "skill_md_hash": "0b123d7f0a86f136e2740934ffc7a6d5c9ce0c2c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": null,
+        "code_evidence": "Shift into active grounding and inspiration research. Load `/research-web` if it",
         "network_evidence": "Load `/research-web` if it is available and not already loaded.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "이야기, 인물, 장면을 구상할 때 실제 역사와 전설, 직업 현장의 세부 정보를 찾아 정리합니다. 다른 작품들이 같은 장면을 어떻게 풀었고 독자가 어떻게 반응했는지도 함께 살펴 장면마다 쓸 만한 장치와 피해야 할 흔한 전개를 구분해 줍니다. 찾은 자료는 출처와 검증 상태를 붙여 정리하며, 작가의 결정 전까지는 설정으로 확정하지 않은 외부 참고 자료로 보관합니다.",
+        "summary_ko": "소설, 인물, 장면을 만들 때 막연하거나 일반적인 설정을 실제 역사, 전설, 직업 관행으로 바꿔 줍니다. 1차 자료와 전문가 기록을 먼저 찾고, 다른 작품과 독자 반응을 함께 살펴 각 발견이 이야기에 무엇을 바꾸는지 정리합니다. 결과는 작가의 결정을 돕는 참고 자료로 쓰이며 설정으로 확정되지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "writer",
-            "researcher"
+            "writer"
           ],
           "use_cases": [
-            "창작 자료 조사",
-            "인물과 배경 고증",
-            "장면 구성 참고",
-            "서사 장치 분석"
+            "소설 자료 조사",
+            "인물 설정",
+            "장면 디테일",
+            "창작 영감"
           ]
         },
-        "use_when": "소설 속 인물의 직업이나 시대 배경이 막연하거나 일반적으로 들려 실제 사례를 찾아 장면을 고쳐야 할 때"
+        "use_when": "배경 시대의 실제 생활이나 직업 관행을 몰라 장면의 디테일을 사실에 맞게 채워야 할 때"
       }
     },
     "harness/harness-skills:skills/access-control/manage-roles/SKILL.md": {
@@ -44484,7 +44512,7 @@
     "k8adev/aiwkf:plugins/agents/skills/orchestrate/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "f5d65c23001b6a0b6f90186ddc1a2f87d93f69fe"
+      "skill_md_hash": "452d309aa69d5b3ea0b993fc8a0c0be40ebebcd5"
     },
     "l-serim/webauto-audit-skiils:webauto-audit-skiils/SKILL.md": {
       "prompt_version": "v6",
