@@ -326,17 +326,17 @@
     "7onez/cti-expert:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fe78eda5a5ed0ff0096c8e801b5a4885463ae329",
+      "skill_md_hash": "1fd856a930b35cb65a527c577083ba6992ca413e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "1. Static fetch first for plain HTML pages (WebFetch, curl, or `pivot_extract.py <url>`)",
-        "network_evidence": "5. Fall back to archive (Wayback) → web search → web fetch → direct curl — no investigation blockers",
+        "code_evidence": "uv run scripts/proxy/proxy.py test                    # confirm each proxy's egress IP",
+        "network_evidence": "Static fetch first for plain HTML pages (WebFetch, curl, or `pivot_extract.py <url>`)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "도메인, IP, 이메일, 사용자명, 전화번호 중 하나를 대상으로 넣으면 연결된 인프라와 계정, 유출 흔적을 단계적으로 따라가며 조사합니다. 각 발견 사항에 출처와 신뢰도가 붙고, 확인된 연결과 추정 연결을 구분해 분석가용 보고서로 정리합니다. 여러 출처를 교차 확인하므로 같은 운영자로 보이는 대상들을 묶는 작업에 활용할 수 있습니다.",
+        "summary_ko": "도메인, 이메일, 사용자명, 전화번호 같은 대상의 공개 흔적을 모아 인프라와 계정 간 연결 관계를 추적하는 OSINT·위협 인텔리전스 분석 도구입니다. 조사 결과마다 출처와 신뢰도를 붙이고, 노출 범위와 연결 구조를 정리한 보고서로 묶어 줍니다. 여러 단계의 조사를 한 번에 진행하거나 단계별 안내를 받으며 진행할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -344,13 +344,12 @@
           ],
           "use_cases": [
             "OSINT 조사",
+            "위협 인텔리전스",
             "도메인 인프라 추적",
-            "사기 사이트 점검",
-            "유출 자격증명 조회",
-            "사이버 위협 보고서"
+            "조사 보고서 작성"
           ]
         },
-        "use_when": "의심스러운 도메인이나 사기 조직의 연결된 사이트와 운영자 흔적을 보고서로 정리해야 할 때"
+        "use_when": "도메인이나 이메일 주소에서 연결된 인프라와 노출 정보를 찾아 출처가 붙은 보고서로 정리해야 할 때"
       }
     },
     "917dhj/deeppapernote:skills/research-memory/SKILL.md": {
@@ -533,31 +532,32 @@
     "ab604/claude-code-r-skills:.claude/skills/project-environments/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "23c266903e117c546a3759f23f3cca17ed42642a",
+      "skill_md_hash": "3355b264e615f99edd83a28a1fe7ec859a0b5285",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "uv init --python 3.13 myanalysis && cd myanalysis",
-        "network_evidence": "pak::pkg_install(c(\"dplyr\", \"bioc::DESeq2\", \"stanli\"))",
+        "code_evidence": "pixi run --frozen python scripts/02_summarise.py",
+        "network_evidence": "pixi add python=3.13 polars seaborn great_tables pyarrow   # conda names",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Python과 R을 함께 쓰는 분석 프로젝트에서 패키지 버전을 나중에도 같은 상태로 다시 만들 수 있도록 환경을 구성하는 방법을 정리합니다. 프로젝트 형태에 따라 uv, pak과 renv, pixi 중 맞는 도구를 고르고, 잠금 파일을 함께 관리하는 방법을 안내합니다. 각 분석 단계를 Make 타깃으로 묶고 Parquet 같은 파일로 데이터를 주고받게 하는 파이프라인 예시도 담겨 있습니다.",
+        "summary_ko": "Python과 R을 함께 쓰는 분석 프로젝트의 실행 환경을 같은 버전으로 다시 만들 수 있도록 설정하는 방법을 안내합니다. Python은 uv, R은 pak과 renv, 여러 언어나 samtools 같은 명령줄 도구가 섞이면 pixi를 고르고, 분석 단계는 Make로 파일을 주고받으며 연결하는 구성을 다룹니다. 잠금 파일을 커밋하는 기준과 언어 사이에 데이터를 넘기는 형식도 함께 설명합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
-            "data"
+            "data",
+            "researcher"
           ],
           "use_cases": [
-            "프로젝트 환경 구성",
-            "패키지 버전 고정",
-            "Python과 R 병행 분석",
-            "분석 파이프라인 구성"
+            "프로젝트 환경 설정",
+            "패키지 잠금 관리",
+            "Make 파이프라인 구성",
+            "Python과 R 데이터 전달"
           ]
         },
-        "use_when": "Python과 R을 섞은 분석 프로젝트를 새로 시작하거나 패키지 버전을 고정해 결과를 재현해야 할 때"
+        "use_when": "Python과 R을 섞은 분석 프로젝트를 새로 시작하거나 패키지를 추가하고, 단계별 스크립트를 재현 가능하게 묶어야 할 때"
       }
     },
     "abdullaalzarooni/ultimate-real-estate-calculator:skills/airbnb-report/SKILL.md": {
@@ -13003,30 +13003,30 @@
     "fallow-rs/fallow-skills:fallow/skills/fallow-cloud-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "04cd153595573560ddbda1895c0e6dafc721c058",
+      "skill_md_hash": "da2c54e80946c09141e98faaacf52dbbccbfd03e",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The user creates the keys in the Fallow Cloud dashboard, stores them as the secrets that the plan names, and deploys.",
-        "category": "devops",
-        "code_evidence": "npx fallow@4.0.1 coverage setup --cloud --json",
-        "network_evidence": "Run `npx fallow@4.0.1 coverage setup --cloud --json` at the repository root.",
+        "category": "ai-agents",
+        "code_evidence": "npx fallow@4.1.0 coverage setup --cloud --json",
+        "network_evidence": "Run `npx fallow@4.1.0 coverage setup --cloud --json` at the repository root.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "JavaScript나 TypeScript 앱의 운영 실행 정보를 Fallow Cloud에 연결해 주는 설정 절차입니다. 비콘 설치, 커밋 SHA를 맞추는 코드 조각 추가, CI에서 정적 목록과 소스맵 업로드 및 배포 등록 단계를 안내하고, 운영 데이터가 도착했는지 확인합니다. 에러, CPU 시간, 브라우저 프레임 시간 등 추가 신호는 사용자가 고른 것만 붙입니다. 이미 연결된 저장소의 데이터 조회나 로컬 코드 품질 도구 설정에는 쓰지 않습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "JavaScript나 TypeScript 앱을 Fallow Cloud의 운영 환경 실행 커버리지에 연결합니다. 비콘 설치, 코드 스니펫 추가, CI에서 소스맵과 정적 목록 업로드, 배포 등록까지 같은 커밋 SHA로 맞춰 주고, 마지막에 데이터가 들어왔는지 확인하는 순서로 진행합니다. 오류, CPU 시간 등 추가 신호도 원하는 것만 골라 붙일 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Fallow Cloud 연결",
-            "운영 런타임 커버리지 수집",
-            "CI 배포 설정",
-            "배포 후 연결 점검"
+            "운영 환경 커버리지 연결",
+            "Fallow Cloud 설정",
+            "CI 배포 파이프라인 구성",
+            "데이터 미수신 원인 진단"
           ]
         },
-        "use_when": "앱을 운영 배포한 뒤 Fallow Cloud에 실행 커버리지가 전혀 보이지 않아 연결 단계를 점검하고 맞춰야 할 때"
+        "use_when": "운영 중인 앱에서 실제 실행된 함수를 Fallow Cloud에서 보고 싶은데 대시보드에 데이터가 전혀 나타나지 않을 때"
       }
     },
     "fallow-rs/fallow-skills:fallow/skills/fallow-review/SKILL.md": {
@@ -14001,7 +14001,7 @@
     "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/game-ai/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "44832c77908c2707538dbf819ea736380c8cde43",
+      "skill_md_hash": "de0bdf8edfbba909175010f80b4db918ccf2b189",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -14011,20 +14011,20 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "game-dev",
-        "summary_ko": "적을 추격하고 순찰하는 NPC의 행동을 설계할 때 쓰는 스킬입니다. 상태 머신, 행동 트리, 유틸리티, GOAP 중에서 상황에 맞는 결정 모델을 고르고, 시야와 청각 감지, 조향, A* 경로 탐색을 엔진에 상관없이 구성하는 방법을 안내합니다. 적이 벽을 뚫고 보거나 모서리에서 멈추는 문제를 진단하는 데에도 도움이 됩니다.",
+        "summary_ko": "적 캐릭터와 NPC의 행동을 설계할 때 쓰는 가이드입니다. 상태 기계, 행동 트리, 유틸리티, GOAP 중 상황에 맞는 결정 방식을 고르고, 시야 감지, 조향, A* 경로 탐색을 나누어 구현하는 방법을 안내합니다. 순찰이나 추격이 멈추거나 벽을 뚫어 보는 문제를 점검하는 순서도 포함됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "게임 AI 설계",
-            "적 추격 로직",
-            "A* 경로 탐색",
-            "NPC 상태 머신"
+            "적 AI 설계",
+            "NPC 행동 구현",
+            "경로 탐색",
+            "AI 디버깅"
           ]
         },
-        "use_when": "적이 순찰하다 플레이어를 쫓아야 하는데 벽 너머를 보거나 모서리에서 멈추는 문제를 고쳐야 할 때"
+        "use_when": "순찰하는 적이 플레이어를 쫓다가 모퉁이에서 멈추거나 벽 너머의 플레이어를 보고 있을 때"
       }
     },
     "ganyuanran/aegis:skills/communicating-concisely/SKILL.md": {
@@ -22936,6 +22936,35 @@
         "use_when": "새 Rails 기능의 테스트를 작성하거나 기존 테스트 코드를 리뷰할 때, 또는 느리고 간헐적으로 실패하는 Rails 테스트 스위트를 고쳐야 할 때"
       }
     },
+    "marginsystems/threejs-game-rendering:experiments/threejs-procedural-humans/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6350c66cd6c17376f8772b60b0567bd6bd7061c4",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "1. Run [prepare.mjs](scripts/prepare.mjs) with a **new project folder** as its argument.",
+        "network_evidence": "It copies the generation code and fetches a pinned MIT locomotion library.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "game-dev",
+        "summary_ko": "Three.js 씬에 코드로 만든 스타일 인간 캐릭터를 넣고, 걷기, 달리기, 회전, 멈춤 동작을 절차적으로 생성합니다. 새 프로젝트 폴더에 생성 코드와 동작 라이브러리를 복사해 두고, 속도와 방향 명령을 주면 발 접촉과 관절 움직임이 자동으로 계산됩니다. 체형과 걸음걸이를 바꿔 여러 인물을 만들 수 있고, 동작 점검 스크립트로 발 미끄러짐과 관절 겹침을 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "3D 캐릭터 동작 생성",
+            "Three.js 게임 씬",
+            "절차적 애니메이션",
+            "걷기와 달리기 구현"
+          ]
+        },
+        "use_when": "Three.js 게임 씬에 뛰고 걷는 인물을 여러 명 넣되 애니메이션 파일 없이 코드로 움직임을 만들어야 할 때"
+      }
+    },
     "mariadb-operator/mariadb-operator:.agents/skills/mariadb-operator-comment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24195,31 +24224,31 @@
     "michaelrubloff/splat-walkthrough:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bda2b56254d62248293466abfc3ddf3361a087ec",
+      "skill_md_hash": "2b56266d798cb25aad3cc36d3aecfdab1dd3a060",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "development",
         "code_evidence": "python -I tools/shotqa.py <file> -- <vidqa options>",
         "network_evidence": "| Review window | Notes: `review/mcp/instructions.md`. Route check/setup: `review/README.md` Commands/The MCP server. |",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "휴대폰으로 찍은 Gaussian splat 스캔(.ply/.spz)을 걷는 영상으로 만드는 단계별 작업 절차입니다. 경로 설계, 내레이션과 자막, 1080p 미리보기, 4K/6K/8K와 유튜브용 최종 파일까지 검토를 거치며 진행합니다. 프로젝트마다 쌓인 교훈 문서를 읽고 새 교훈을 추가합니다. Remotion, HyperFrames, PlayCanvas 중 하나로 렌더링합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "휴대폰으로 찍은 가우시안 스플랫(.ply/.spz) 스캔을 걸어 다니는 영상으로 만드는 과정을 안내합니다. 경로 설계, 목소리와 자막, 4K·6K·8K 및 유튜브용 고해상도 파일 제작, 구멍이나 흐림 같은 문제 수정까지 단계별로 진행합니다. 각 단계마다 확인 지점에서 사용자 승인을 받으며, 작업 내용은 다음 프로젝트에 쓸 교훈으로 누적됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "general"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "스캔 영상 제작",
-            "둘러보기 영상",
-            "고해상도 영상 출력",
-            "내레이션과 자막 추가"
+            "3D 스캔 영상 제작",
+            "가우시안 스플랫 렌더링",
+            "유튜브 고해상도 영상 출력",
+            "영상 수정"
           ]
         },
-        "use_when": "휴대폰으로 찍은 공간 스캔을 둘러보기 영상으로 만들어야 할 때"
+        "use_when": "휴대폰으로 찍은 3D 스캔을 Remotion이나 PlayCanvas로 걸어 다니는 영상으로 만들어야 할 때"
       }
     },
     "michaelshimeles/rstack:greploop-apps/SKILL.md": {
@@ -27678,7 +27707,7 @@
     "nyldn/claude-octopus:codex-skills/flow-develop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f603594d263d1d2eec04f9451e137c31121fd5db",
+      "skill_md_hash": "d8742c94acfe98ca8744e8192eda33337b24b552",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27688,7 +27717,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "계획된 기능을 여러 외부 AI 제공자와 나누어 구현하고, 구현 후 테스트 실행과 코드 리뷰로 변경 사항을 검증하는 스킬입니다. 구현 전에 프로젝트 상태를 확인하고, 체크포인트 태그와 상태 기록을 남긴 뒤 다음 검증 단계로 넘깁니다. 단순한 한두 파일 수정이나 코드 읽기에는 맞지 않습니다.",
+        "summary_ko": "사용 가능한 외부 AI 제공자들이 합의된 계획을 나눠 구현하고, 변경 사항을 검증해 결과를 정리해 주는 개발 단계 워크플로입니다. 구현 전 프로젝트 상태를 확인하고, 여러 관점의 구현안을 종합한 뒤 코드 리뷰와 테스트 실행을 거쳐 결과를 보여 줍니다. 구현 방향은 사용자 확인 후에 적용되며, 체크포인트 태그와 상태 기록도 함께 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27696,11 +27725,11 @@
           ],
           "use_cases": [
             "기능 구현",
-            "코드 변경 검증",
-            "구현 계획 실행"
+            "코드 리뷰",
+            "회귀 테스트 실행"
           ]
         },
-        "use_when": "승인된 구현 계획을 여러 파일에 걸쳐 실제 코드로 옮기고 테스트까지 확인해야 할 때"
+        "use_when": "합의된 기능 계획을 여러 AI 관점으로 검토해 실제 코드로 구현하고 테스트까지 확인해야 할 때"
       }
     },
     "nyldn/claude-octopus:skills/flow-define/SKILL.md": {

@@ -467,17 +467,17 @@
     "ab604/claude-code-r-skills:.claude/skills/r-machine-learning/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c9b1cb17284ac58da71e112ee06d01fb70a6577",
+      "skill_md_hash": "0a0b57a63ebf7cde858b5aab3478fafa92c7b1fd",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "train_xgb <- function(fit_prep, valid_prep, params = xgb_params) {",
+        "code_evidence": "fold_ids <- make_group_folds(data, \"subject_id\", \"outcome\", k = 5)",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "machine-learning",
-        "summary_ko": "R에서 이진 결과를 예측하는 머신러닝 모델을 만들 때 XGBoost, LightGBM, CatBoost, 엘라스틱 넷, 익스트림 트리를 학습하고 앙상블로 묶는 방법을 정리한 스킬입니다. 같은 대상자의 데이터가 학습과 검증에 섞이지 않도록 대상자 단위로 교차 검증을 나누고, 전처리와 조기 종료를 학습 구간 안에서만 처리하는 절차를 안내합니다. 시계열 특성은 시점 이전 정보만 쓰도록 파생 변수를 만드는 방법을 다룹니다.",
+        "summary_ko": "R에서 XGBoost, LightGBM, CatBoost, 엘라스틱넷, Extra Trees를 학습하고 스택으로 앙상블하는 절차를 다룹니다. 같은 사람의 데이터가 학습과 검증에 섞이지 않도록 대상자 단위로 교차검증을 나누고, 시간에 따른 특성을 과거 정보만으로 만드는 방법을 알려 줍니다. 결과 지표로 AUC와 폴드별 편차를 함께 보고하는 방법까지 포함합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -486,18 +486,18 @@
           ],
           "use_cases": [
             "R 머신러닝 모델링",
-            "그룹 교차 검증",
-            "앙상블 스태킹",
-            "누수 방지 특성 설계"
+            "종단 데이터 교차검증",
+            "그래디언트 부스팅",
+            "앙상블 스태킹"
           ]
         },
-        "use_when": "종단 설문처럼 한 사람이 여러 행을 가진 데이터로 예측 모델을 만들면서 교차 검증 성능이 과대평가되지 않게 하고 싶을 때"
+        "use_when": "사람별로 여러 번 측정한 종단 데이터로 이진 결과를 예측하는 R 모델을 만들고 성능을 정직하게 평가해야 할 때"
       }
     },
     "ab604/claude-code-r-skills:.claude/skills/r-oop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff69745f3e0077e96aa8d674ad5889ba30f69a58",
+      "skill_md_hash": "0ffeeb8b2939307967652cab93d1cc9cce723032",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -507,21 +507,19 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "R에서 클래스를 설계할 때 S7, S3, S4, vctrs 중 어떤 방식이 맞는지 판단하도록 돕고, 각 방식의 클래스 정의와 메서드 작성 예시를 제공합니다. 새 프로젝트에서 속성 검증이 있는 S7 클래스를 만드는 방법, 기존 S3 클래스를 점진적으로 S7로 옮기는 전략, 날짜나 단위처럼 벡터처럼 동작하는 객체에 vctrs를 고르는 기준을 정리합니다. 패키지로 배포할 때 외부 제네릭의 S7 메서드를 로드 시 등록해야 하는 점과, 단순한 데이터에는 클래스를 만들지 않는 편이 나은 경우도 짚어 줍니다.",
+        "summary_ko": "R에서 클래스를 설계할 때 S7, S3, S4, vctrs 중 어떤 객체지향 체계를 고를지 판단하도록 돕습니다. 벡터처럼 동작하는 클래스, 속성 검증이 필요한 구조화된 클래스, 간단한 S3 클래스 각각에 맞는 코드 예시와 비교표를 제공하고, S3에서 S7로 옮기는 방법과 패키지에서 S7 메서드를 등록하는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
             "R 클래스 설계",
-            "S7 클래스 작성",
-            "S3에서 S7로 마이그레이션",
-            "vctrs 벡터 클래스"
+            "S7 마이그레이션",
+            "객체지향 체계 선택"
           ]
         },
-        "use_when": "R 패키지에서 새 클래스를 만들어야 하는데 S7, S3, S4, vctrs 중 어떤 방식을 골라야 할지 정해야 할 때"
+        "use_when": "R로 새 클래스를 만들어야 하는데 S7, S3, S4, vctrs 중 무엇을 써야 할지 정해야 할 때"
       }
     },
     "abhixv/google-m3-expressive-design-skill:skills/m3-expressive/SKILL.md": {
@@ -12208,6 +12206,35 @@
         "use_when": "여러 웹 페이지의 내용을 모아 출처와 함께 조사 보고서를 만들어야 할 때"
       }
     },
+    "extra-chill/wp-openclaw:skills/wp-openclaw-setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9bcc715eea6ab2c6005f6fceb33167920e1c9b8c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "SITE_DOMAIN=example.com ./setup.sh",
+        "network_evidence": "git clone https://github.com/Sarai-Chinwag/wp-openclaw.git",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "로컬 컴퓨터에서 원격 VPS에 WordPress와 OpenClaw 환경을 설치하도록 단계별로 안내합니다. 새 사이트, 기존 WordPress 추가, 사이트 이전 중 상황을 먼저 확인하고 설치 명령과 계획을 정리한 뒤, 설치 후 사이트 접속과 OpenClaw 상태를 점검하는 순서로 진행합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "서버 설치",
+            "WordPress 설정",
+            "OpenClaw 설치"
+          ]
+        },
+        "use_when": "새 VPS에 WordPress와 OpenClaw를 함께 설치하거나 기존 WordPress 사이트에 OpenClaw를 붙여야 할 때"
+      }
+    },
     "fabricioctelles/skills:skills/coolify-operator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18065,17 +18092,17 @@
     "jacob-bd/gemini-notebook-mcp-cli:src/notebooklm_tools/data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "63f6e1671ff22819c6cc9ed3d04850ece196aec8",
+      "skill_md_hash": "320902ebc8bfef83b86692900e0b088e0b6e3cda",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "nlm login                           # Launch browser, extract cookies (primary method)",
+        "account_evidence": "Gemini Notebook meters chat and Studio usage as compute against two simultaneous",
         "category": "productivity",
-        "code_evidence": "nlm notebook create \"Title\"            # Create notebook, returns ID",
-        "network_evidence": "nlm source add <nb-id> --url \"https://example.com/page\"           # Web page",
+        "code_evidence": "Run `nlm --ai` to get comprehensive AI-optimized documentation",
+        "network_evidence": "Otherwise, `nlm source add <nb-id> --url \"https://example.com/page\"`",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "Gemini Notebook(구 NotebookLM)의 노트북을 nlm 명령이나 MCP 도구로 다루는 방법을 안내합니다. 노트북에 웹페이지, 텍스트, 구글 드라이브 문서를 소스로 모으고, 소스 기반 질문과 자료 조사를 진행하며, 팟캐스트, 보고서, 퀴즈, 슬라이드, 영상, 사이트 같은 결과물을 만드는 순서와 옵션을 정리해 줍니다.",
+        "summary_ko": "Gemini Notebook(구 NotebookLM)의 노트북, 소스, 리서치, 근거 기반 질의응답을 nlm CLI와 MCP 도구로 다루는 방법을 안내하는 스킬입니다. 팟캐스트, 보고서, 퀴즈, 슬라이드, 인포그래픽, 만화, 영상 같은 Studio 산출물을 만드는 순서와 옵션을 정리해 주며, 삭제나 생성 전에는 사용자 확인을 거치도록 되어 있습니다. 원하는 결과에 맞는 명령과 작업 흐름을 골라 진행하는 데 도움을 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18083,13 +18110,13 @@
             "general"
           ],
           "use_cases": [
-            "소스 기반 질의응답",
-            "팟캐스트 생성",
-            "자료 조사",
-            "학습 자료 만들기"
+            "노트북 소스 관리",
+            "근거 기반 질의응답",
+            "Studio 산출물 생성",
+            "자료 조사"
           ]
         },
-        "use_when": "여러 자료를 노트북에 모아 두고 팟캐스트나 보고서 같은 결과물로 정리해야 할 때"
+        "use_when": "여러 웹페이지와 문서를 노트북에 모아 팟캐스트나 요약 보고서를 만들고 싶을 때"
       }
     },
     "jacobjandon/onionclaw:SKILL.md": {
@@ -35544,6 +35571,36 @@
         "use_when": "제출 전 논문 원고의 문장을 자연스럽게 다듬고 AI 작성 흔적을 줄여야 할 때"
       }
     },
+    "sickn33/agentic-awesome-skills:skills/100-looks/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f371fe82c32ac5c38bd41800168bd031c1fab519",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "- If the project already has the `@google/design.md` package, run its lint on the look file. If it does not, do not download anything for this. Tell the user they can run `npx @google/design.md@0.5.0 ",
+        "network_evidence": "- If the project already has the `@google/design.md` package, run its lint on the look file. If it does not, do not download anything for this. Tell the user they can run `npx @google/design.md@0.5.0 ",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "앱이나 웹 페이지에 일상 사물에서 가져온 100가지 디자인 중 하나를 적용해 줍니다. 선택한 디자인의 색상, 글꼴, 간격, 모서리 값을 DESIGN.md 파일로 프로젝트에 넣고, 그 값을 CSS 변수로 옮겨 화면 스타일을 다시 입힙니다. 대비와 포커스 표시를 점검한 뒤 어떤 디자인을 썼는지와 점검하지 못한 항목을 알려 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "UI 스타일 적용",
+            "DESIGN.md 작성",
+            "테마 디자인",
+            "CSS 변수 설정"
+          ]
+        },
+        "use_when": "일반적인 템플릿처럼 보이는 웹 화면에 주방이나 카페 같은 특정 분위기의 디자인을 입히고 싶을 때"
+      }
+    },
     "sickn33/agentic-awesome-skills:skills/aas-discover/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40277,33 +40334,31 @@
     "useapi/muse-api:skills/muse-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5260ff792e66a4b28d28d90f44cce82155ef0984",
+      "skill_md_hash": "3457b4c19ad0d02a02c9c7158c0a3299429c957b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "USEAPI_TOKEN 환경 변수에 useapi.net API 토큰이 필요하고, useapi.net에 추가된 Muse 계정이 있어야 합니다.",
-        "category": "ai-agents",
+        "account_evidence": "Their Muse account must already be added (https://useapi.net/docs/start-here/setup-muse).",
+        "category": "design",
         "code_evidence": "scripts/image.sh \"<prompt>\" [image_1=<assetId> ...]",
-        "network_evidence": "useapi.net Muse API를 통해 Muse 계정에서 이미지와 영상을 생성하고 파일을 내려받습니다.",
+        "network_evidence": "IMG=$(scripts/upload.sh grandma.jpg)",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Meta의 Muse 에이전트를 통해 최대 30초 길이의 소리 있는 AI 이미지와 영상을 만들어 줍니다. 텍스트로 이미지를 만들거나 여러 사진을 한 장으로 합치고, 옛 사진을 복원·채색하며, 사진이 대사를 하는 영상이나 영상 속 인물을 바꾼 영상을 만들 수 있습니다. 작업 결과의 assetId를 다음 작업에 넘겨 같은 파일을 다시 올리지 않고 이어서 만들 수 있으며, 완성된 .webp나 .mp4 파일을 내려받습니다.",
+        "subcategory": "video",
+        "summary_ko": "Meta의 Muse 에이전트로 소리가 포함된 최대 30초 분량의 AI 이미지와 영상을 만들어 줍니다. 글로 이미지를 만들거나 여러 사진을 한 장으로 합치고, 오래된 사진을 복원하거나 채색하며, 사진에 대사를 입혀 말하는 영상을 만들 수 있습니다. 앞 작업의 결과 파일은 같은 계정 안에서 다음 작업의 입력으로 이어져, 사진을 다시 올리지 않아도 됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "marketer",
-            "general"
+            "marketer"
           ],
           "use_cases": [
+            "AI 영상 제작",
             "AI 이미지 생성",
-            "AI 영상 생성",
-            "옛 사진 복원",
-            "말하는 사진 영상",
-            "영상 속 인물 교체"
+            "오래된 사진 복원",
+            "말하는 사진 영상"
           ]
         },
-        "use_when": "옛 가족사진을 복원하고 움직이는 대사 영상으로 만들어야 할 때"
+        "use_when": "오래된 가족사진을 복원하고 채색한 뒤 인물이 대사를 말하는 짧은 영상으로 만들고 싶을 때"
       }
     },
     "utopai-research/pai-code:skills/groups-compose/SKILL.md": {
@@ -44274,11 +44329,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "0998796413faf77cf6f6c0812fef228d075ce8bc"
-    },
-    "useapi/muse-api:skills/muse-video/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "744505c838f635445cdc0ed1510626554eb13a80"
     },
     "vicnaum/vics-agent-skills:skills/ai-conversation-extractor/SKILL.md": {
       "prompt_version": "v6",

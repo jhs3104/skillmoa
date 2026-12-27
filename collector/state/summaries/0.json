@@ -6625,29 +6625,31 @@
     "brycewang-stanford/awesome-journal-skills:AAAI-Skills/skills/aaai-submission/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "15967a9955929f83c34db0737a6719d7d61d98d3",
+      "skill_md_hash": "255fcd9399b2b5010ecd0e63f57e3783b280d4f1",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
+        "category": "documents",
         "code_evidence": "python3 tools/preflight.py paper.pdf --venue aaai-skills   # from a clone of the AJS repository",
-        "network_evidence": "Use this for an AAAI main technical track submission audit. Reopen the current conference page,",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "AAAI 메인 기술 트랙 논문을 제출 전에 점검해, 준비됨·보완 필요·준비 안 됨 중 하나로 판정하고 수정 순서를 정리해 줍니다. 페이지 제한, 익명성, 재현성 체크리스트, 보충 자료, 저자 수 제한, 중복 투고, AI 사용 정책을 확인하며, 마감 전에 가장 먼저 고쳐야 할 항목을 짚어 줍니다.",
+        "subcategory": "pdf",
+        "summary_ko": "AAAI 메인 기술 트랙 논문을 제출하기 전에 OpenReview 준비 상태, 이중 맹검 익명성, 페이지 제한, 재현성 체크리스트, 보충 자료, 저자 수 제한, 중복 제출 규정, AI 사용 정책을 점검합니다. 막힐 위험이 큰 항목부터 수정 순서를 정해 주고, 익명성 누수를 찾는 순서와 제출 전 증빙 목록도 함께 제공합니다. 점검 기준은 제출 직전에 학회 페이지에서 다시 확인하라고 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "researcher"
+            "researcher",
+            "developer"
           ],
           "use_cases": [
             "AAAI 논문 제출 점검",
-            "익명성 검사",
-            "재현성 체크리스트 확인"
+            "이중 맹검 익명성 확인",
+            "재현성 체크리스트 점검",
+            "저자 수 및 중복 제출 확인"
           ]
         },
-        "use_when": "AAAI 메인 트랙 논문을 마감 전에 익명성, 페이지 수, 체크리스트 등을 한꺼번에 점검해야 할 때"
+        "use_when": "AAAI 메인 트랙 논문을 마감 전에 제출 가능 상태인지 최종 점검해야 할 때"
       }
     },
     "brycewang-stanford/free-research-crew:crew/skills/gate/SKILL.md": {
@@ -6887,17 +6889,17 @@
     "cavoiie/fluent-cfd-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7c6477ff8f59a931e8fe0cf135619318873666bf",
+      "skill_md_hash": "c9356585ac1cbfb7086c832d30cee8c6d531045c",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "2. Call `launch_fluent` only after stating that Fluent will start and may consume a license.",
-        "category": "other",
-        "code_evidence": "2. Call `launch_fluent` only after stating that Fluent will start and may consume a license.",
-        "network_evidence": "description: Guide Ansys Fluent and PyFluent CFD simulation workflows with MCP tool-use discipline. Use when Codex works on Fluent, PyFluent, Fluent TUI, CFD or fluid simulation setup, case/data files",
-        "requires_external_account": true,
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run `python scripts/calculators TOOL INPUT.json`. Use Python 3.10+, SI or explicit units and project files outside this folder. No solver or contract is needed.",
+        "network_evidence": null,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "Ansys Fluent와 PyFluent로 진행하는 CFD 시뮬레이션을 설정부터 결과 검증까지 순서대로 정리해 주는 스킬입니다. 목표 물리량과 단위, 경계조건, 메쉬 품질을 먼저 확인하고, 잔차 감소만으로 수렴을 판단하지 않도록 모니터 안정화와 질량·에너지 보존을 함께 점검하게 돕습니다. 짧은 스모크 런으로 설정 오류를 먼저 찾은 뒤 본 계산을 진행하고, 마지막에 검증 상태와 남은 위험 요소를 보고하도록 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Ansys Fluent와 PyFluent 케이스의 격자, 경계조건, 과도 해석, 수렴 문제를 진단하고 설정을 점검하는 데 도움을 줍니다. 이상 신호가 처음 나타난 지점을 추적해 물리적 원인과 확인할 위치를 제시하며, 필요한 계산은 단위를 먼저 맞춘 뒤 보여 줍니다. 필요하면 저장된 케이스를 검사하고 수렴 이력이나 격자 민감도를 분석하는 절차도 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -6905,13 +6907,14 @@
             "developer"
           ],
           "use_cases": [
-            "CFD 시뮬레이션 설정",
-            "Fluent 수렴 검증",
-            "메쉬 품질 점검",
+            "CFD 해석 진단",
+            "Fluent 케이스 점검",
+            "격자 품질 확인",
+            "수렴 분석",
             "PyFluent 자동화"
           ]
         },
-        "use_when": "Fluent로 유동이나 열전달 해석을 설정하고, 수렴과 결과의 타당성을 검증해야 할 때"
+        "use_when": "Fluent 해석 결과가 수렴하지 않거나 y+와 근벽 격자, 시간 간격 설정이 맞는지 확인해야 할 때"
       }
     },
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/behavioral-marketing/SKILL.md": {
@@ -13949,7 +13952,7 @@
     "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/audio-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2c1671f011ae42ed38decae740abfda294e6f5d5",
+      "skill_md_hash": "d89a333cb827c7af53873e8e67bc4e8f9f40ee80",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -13958,23 +13961,22 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "게임의 음량 슬라이더, 버스 구성, 음량 목표, 대사 중 음악 낮추기, 전투에 반응하는 적응형 음악과 반복되는 발소리 변주를 설계하는 방법을 다룹니다. Godot, Unity, FMOD와 Wwise에 맞춘 대응 방식도 함께 제시하며, 믹스가 찢어지거나 펌핑될 때 원인을 찾는 데 도움을 줍니다. 실제 API 사용법은 각 엔진의 전용 스킬을 참고하도록 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "게임의 버스 구조와 볼륨 슬라이더를 설계하고, 음악을 대화 아래로 낮추는 더킹, 전투에 반응하는 적응형 음악, 반복되는 발소리 같은 효과음의 변주를 다룹니다. 설정값을 데시벨로 바꾸는 방법과 음량 목표(LUFS, dBTP)도 함께 정합니다. Godot, Unity, FMOD/Wwise 기준의 구현 방식을 각각 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
-            "게임 오디오 설계",
-            "음량 슬라이더 설정",
+            "게임 오디오 믹싱",
+            "볼륨 슬라이더 설정",
+            "음악 더킹",
             "적응형 음악",
-            "SFX 변주",
-            "믹스 점검"
+            "효과음 변주"
           ]
         },
-        "use_when": "게임 음량 슬라이더를 데시벨로 맞추고 대사가 나올 때 배경음악을 낮춰야 할 때"
+        "use_when": "게임 음악이 전투에 맞춰 바뀌어야 하거나, 대사 때 배경음이 자연스럽게 줄어야 하거나, 발소리가 기계처럼 반복될 때"
       }
     },
     "gamedev-skills/awesome-gamedev-agent-skills:skills/disciplines/input-systems/SKILL.md": {
@@ -14068,17 +14070,17 @@
     "garrytan/gstack:browse/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "034aa0df978e6f5458a28372d5318adc1537fe83",
+      "skill_md_hash": "98b9bc22131b7f4bf5a406ce05a47006ea0d6ea4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Run the setup check above. On `READY`, drive Aside.",
-        "network_evidence": "Open <url>. Read-only, do not submit or change anything.",
+        "code_evidence": "_gs_d() { if command -v gtimeout >/dev/null; then gtimeout 30 \"$@\"; elif command -v timeout >/dev/null; then timeout 30 \"$@\"",
+        "network_evidence": "await pg.goto(\"<url>\", { waitUntil: \"commit\" });                 // Aside keeps raw CDP private: hook in at commit, then wait for load",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "사용자가 실제로 쓰는 브라우저(Aside)에서 페이지를 열고 클릭 흐름을 따라가며 화면을 캡처하고 콘솔 오류를 확인해 결과를 보고합니다. Aside를 쓸 수 없으면 gstack의 헤드리스 브라우저로 같은 절차를 진행합니다. 대상이 로컬이 아닌 사이트에서 데이터를 바꾸는 작업은 실행 전에 사용자에게 먼저 확인을 받습니다.",
+        "summary_ko": "사용자의 실제 브라우저(Aside)에서 페이지를 열고 클릭 흐름을 따라가며 화면 캡처와 콘솔 오류를 확인해 보고합니다. Aside를 쓸 수 없으면 gstack의 헤드리스 브라우저로 같은 절차를 진행합니다. 페이지가 정상적으로 동작하는지 사용자 관점에서 판정하는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14087,12 +14089,11 @@
           ],
           "use_cases": [
             "페이지 열기와 화면 캡처",
-            "클릭 흐름 점검",
-            "콘솔 오류 확인",
-            "배포 후 렌더링 확인"
+            "클릭 흐름 확인",
+            "콘솔 오류 점검"
           ]
         },
-        "use_when": "배포된 페이지가 제대로 뜨는지 확인하고 버그 제보용 스크린샷과 콘솔 오류 목록이 필요할 때"
+        "use_when": "배포한 페이지가 실제로 렌더링되는지 화면과 콘솔 오류로 확인해야 할 때"
       }
     },
     "garrytan/gstack:captain/SKILL.md": {
@@ -27103,36 +27104,7 @@
     "ndragun92/gamedev-craft:skills/gamedev-craft-controls/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6c22410da7772c1c77f698cd55e4b1ab6d060d27",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "If the remaining cooldown is longer than the buffer, refuse the press at once with a reason the player can read.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "dev-tools",
-        "summary_ko": "게임의 입력 매핑과 입력 버퍼, 상황별 동작, 키 재설정을 점검하고 고칩니다. 키가 입력되지 않거나 잘못된 곳으로 가는 문제, 포커스를 잃었을 때 키가 눌린 상태로 남는 문제, 브라우저나 플랫폼 단축키와의 충돌을 단계별로 확인해 원인과 해결 방향을 정리합니다. 구현을 요청하면 가장 작은 변경으로 수정하고, 가능한 경우 결정적 테스트를 추가한 뒤 검증 결과를 함께 보고합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "게임 입력 매핑",
-            "입력 버퍼 조정",
-            "키 재설정 충돌 해결",
-            "브라우저 단축키 충돌"
-          ]
-        },
-        "use_when": "게임에서 키 입력이 늦거나 무시되고, 브라우저 전체화면 종료나 기본 단축키와 겹쳐 조작이 어긋날 때"
-      }
-    },
-    "ndragun92/gamedev-craft:skills/gamedev-craft-director/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "bcb19e2ae18568b303f34c1329d368506a143c75",
+      "skill_md_hash": "cd948d358b499791784c08262aa4be341be5240c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -27141,8 +27113,37 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "게임의 입력 매핑, 입력 버퍼, 상황별 동작, 키 재지정을 점검하고 고칩니다. 키 하나가 두 가지 일을 하지 않도록 바인딩을 정리하고, 포커스를 잃거나 메뉴가 바뀔 때 눌린 상태가 남지 않게 처리합니다. 브라우저나 운영체제가 가로채는 단축키는 피할 대안을 제시하며, 입력이 어긋나는 단계를 재현 기록으로 찾아 최소 변경으로 해결하는 절차를 따릅니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "게임 입력 매핑",
+            "키 재지정",
+            "입력 버퍼 조정",
+            "브라우저 단축키 충돌 해결"
+          ]
+        },
+        "use_when": "게임에서 키를 눌렀는데 캐릭터가 반응하지 않거나, 브라우저 단축키와 충돌하거나, 키 재지정 후 조작이 꼬일 때"
+      }
+    },
+    "ndragun92/gamedev-craft:skills/gamedev-craft-director/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ddec05f409dd16a4a646d5517bdb7be4b7d8487b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run one review cycle at a time",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
         "subcategory": "game-dev",
-        "summary_ko": "게임 개발 마일스톤을 시각, 기획, 엔지니어링 작업으로 나누어 조율하고 결과를 검토하는 방법을 안내합니다. 목표 장면과 테스트 기준을 정한 뒤 담당자별 작업을 배분하고, 통합된 빌드에서 전후를 비교해 다음에 반영할 변경을 결정하도록 돕습니다. 계획 모드에서는 파일을 바꾸지 않고 작업 지시와 점검 항목만 만들며, 구현 모드에서는 허용된 범위 안에서 작업을 끝냅니다.",
+        "summary_ko": "게임 개발 마일스톤을 아트, 기획, 엔지니어링 담당자에게 나눠 맡기고 결과를 통합하는 흐름을 안내합니다. 플레이어가 느껴야 할 장면을 정하고, 각 담당자에게 범위와 완료 기준을 주며, 돌아온 결과를 같은 조건에서 다시 재현해 확인한 뒤 다음 작업을 고르도록 돕습니다. 계획 모드에서는 파일을 바꾸지 않고 작업 지시서와 점검 항목만 만들고, 구현 모드에서는 허용된 범위 안에서 작업을 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27152,11 +27153,11 @@
           ],
           "use_cases": [
             "게임 마일스톤 관리",
-            "작업 분배와 검토",
-            "게임 시각 작업 조율"
+            "에이전트 작업 조율",
+            "게임 빌드 검수"
           ]
         },
-        "use_when": "게임 프로토타입의 한 장면을 완성하려고 여러 담당자의 시각과 로직 작업을 순서대로 맡기고 결과를 검토해야 할 때"
+        "use_when": "여러 명이나 여러 AI 에이전트가 맡은 게임 프로토타입의 아트, 설계, 구현 작업을 하나의 플레이 가능한 빌드로 모아야 할 때"
       }
     },
     "neeeophytee/finding-unknowns-skills:skills/assumption-test/SKILL.md": {
@@ -27781,30 +27782,30 @@
     "nimbleway/agent-skills:skills/account-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ec3597ccef3a64de893a6a1561eac962eb669fad",
+      "skill_md_hash": "19fb44c95121f6ffc88df2babc69e975d4f13bce",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "If neither check succeeds (no Nimble tool is listed and the CLI is missing or fails, or a check returns an auth error or an authorization link), connect it in these steps.",
+        "account_evidence": "Connect Nimble",
         "category": "marketing",
         "code_evidence": "Bash(nimble:*)",
         "network_evidence": "Builds a list of companies that match an ideal customer profile (ICP), each with the reason it fits and a source, using the Nimble `account-discovery` agent template on live",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "sales",
-        "summary_ko": "사용자가 설명한 이상적인 고객 프로필(ICP)에 맞는 회사 목록을 만들어 줍니다. 각 회사마다 이름, 웹사이트, 적합한 이유, 출처를 함께 정리합니다. 업종, 지역, 규모와 같은 조건을 질문으로 확인한 뒤 실시간 웹 자료를 찾아 보여 줍니다.",
+        "summary_ko": "ICP(이상적인 고객 프로필)에 맞는 회사 목록을 웹에서 찾아, 회사마다 적합한 이유와 출처를 함께 정리해 줍니다. 업종, 지역, 규모 같은 조건을 먼저 물어본 뒤 조건에 맞는 회사를 찾아 표로 보여 줍니다. 특정 회사 한 곳을 조사하거나 투자 대상을 찾는 일은 이 스킬의 범위가 아닙니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "marketer",
             "product"
           ],
           "use_cases": [
-            "영업 대상 리스트 작성",
-            "고객 발굴",
+            "잠재 고객 리스트 작성",
+            "타깃 계정 발굴",
             "ICP 기반 회사 탐색"
           ]
         },
-        "use_when": "신규 영업 대상으로 삼을 회사를 조건에 맞춰 여러 곳 찾아야 할 때"
+        "use_when": "우리 제품을 살 만한 회사 목록을 업종과 규모 조건에 맞춰 새로 만들어야 할 때"
       }
     },
     "ninehills/public-skills:herdr/SKILL.md": {
@@ -29623,17 +29624,17 @@
     "orchestratorinc/agent-orchestrator:.agents/skills/ao-desktop-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a1aaef177fa3a947698d1acb9f30c786a528b2c0",
+      "skill_md_hash": "19985ff4766fe2525e715a11868d7f9d1b9665b8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npm run dev:warm",
-        "network_evidence": "npm run dev:warm",
+        "network_evidence": "npm ci",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "AO 데스크톱 앱을 현재 체크아웃에서 실제 Electron 창으로 띄우고 재시작하며, 격리된 데이터 또는 실제 로컬 AO 데이터로 실행해 확인합니다. 여러 PR 브랜치를 로컬에서 합쳐 UI를 함께 검토하고, 오래된 Electron 프로세스나 포트 충돌, preload 브리지 불일치를 진단하는 절차를 안내합니다. 렌더러 전용 화면은 웹 미리보기 경로를 먼저 쓰도록 안내합니다.",
+        "summary_ko": "이 저장소의 실제 Electron 데스크톱 앱을 현재 체크아웃에서 실행하고 다시 시작하며, 네이티브 창에서 변경 사항을 확인하도록 돕습니다. 격리된 개발 데이터나 실제 AO 데이터 중 하나를 골라 데몬과 렌더러를 확인하고, 여러 PR 브랜치를 로컬에서 합쳐 UI를 검토할 수 있습니다. 멈춘 Electron 프로세스나 포트 충돌, preload 불일치도 점검합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -29641,12 +29642,12 @@
           ],
           "use_cases": [
             "Electron 앱 실행",
-            "로컬 UI 검토",
-            "PR 브랜치 병합 미리보기",
-            "프로세스 및 포트 문제 진단"
+            "데스크톱 앱 디버깅",
+            "로컬 PR 통합 검토",
+            "프리로드 브리지 점검"
           ]
         },
-        "use_when": "네이티브 창이나 실시간 데몬이 필요한 AO 변경을 Electron 앱에서 직접 확인해야 할 때"
+        "use_when": "창 제어나 프리로드 브리지처럼 실제 Electron과 네이티브 동작이 필요한 변경을 데스크톱 앱에서 직접 확인해야 할 때"
       }
     },
     "orchestratorinc/agent-orchestrator:integrations/grok-bot/published/ao-event/SKILL.md": {
@@ -41801,31 +41802,31 @@
     "xiaoguai23/cad-operations-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b2a618ae57fe0f309b11c8945e7ffc4545055d83",
+      "skill_md_hash": "02ec092b22242894f7110e4f04fb34a7a9d2d254",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "若后端不接受时间参数，用 `cad-skill drawing-time 输入.dxf --out 新副本.dxf` 加本次时间参数，转换新副本。",
+        "category": "development",
+        "code_evidence": "Draft, revise and verify CAD drawings across disciplines.",
         "network_evidence": "- For STEP/STP/STL/GLB, use `cad-skill project-3d` (MCP `cad_project_external_3d`) for first-angle front/top/left HLR (`OUTLINE`, `HIDDEN`) and full/half sections (`ANSI31` `HATCH`). See [OpenCASCADE ",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "기계 부품과 조립도, 교량과 도로, 공조, 변전소 주접속도, 하수처리장 설비 등 분야별 도면 작업을 단계별로 안내하는 CAD 도면 가이드입니다. 사용자가 준 치수와 가정한 치수를 구분해 확인하고, 기존 도면은 범위 밖 내용을 그대로 두고 부분만 고칩니다. 수정 후에는 도면 상태, 공학 검토, 납품 검증 결과를 따로 정리해 미확인 항목을 함께 알려 줍니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "기계 부품 2D 도면을 처음부터 그리거나 기존 DXF/DWG를 부분 수정하고, 수정 전후 차이와 PDF 출력 상태를 검증해 교부용 파일을 만드는 스킬입니다. 원본 파일은 건드리지 않고 작업 복사본에서 치수 표기, 도면 틀, 레이어를 맞춰 정리합니다. 전기, 토목, 환경 등 분야별 도면 작업도 연결해 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "CAD 도면 작성",
-            "DXF 도면 수정",
-            "도면 검수",
-            "3D 모델링"
+            "DXF DWG 수정",
+            "도면 검증",
+            "PDF 출력"
           ]
         },
-        "use_when": "기존 DXF 도면에서 지정한 구멍이나 치수만 고치고 범위 밖 도형은 그대로 남겨야 할 때"
+        "use_when": "기존 기계 도면의 특정 구멍이나 치수만 바꾸고 나머지 범위는 그대로 보존해야 할 때"
       }
     },
     "xiaotianfotos/skills:dlna/SKILL.md": {
