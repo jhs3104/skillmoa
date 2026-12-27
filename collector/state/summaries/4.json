@@ -3412,19 +3412,19 @@
     "apache/magpie:plugins/magpie-contributor-growth/skills/contributor-to-committer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b77449452b340b94c35de1d1ba0bfbcf8d152455",
+      "skill_md_hash": "598c4eea155cbf13fef49bc6ae9f6ead7519950e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Step 1 — Pre-flight: Check that the code-host adapter is authenticated",
+        "account_evidence": "Check that the code-host adapter is authenticated (the GitHub adapter's auth check is in `operations.md` § Authentication); if it is not, stop and ask the user to log in.",
         "category": "ai-agents",
-        "code_evidence": "uv run --directory <framework>/tools/contributor-metrics contributor-metrics score \\",
+        "code_evidence": "PYTHONPATH=\"$(magpie-python -I -c 'import hashlib,os,sys;h,d,m,i=sys.argv[1:];r=os.path.realpath(os.curdir)",
         "network_evidence": "Activity comes from the code host (`contract:change-request`; the GitHub adapter today) and the tracker",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Apache 프로젝트에서 특정 GitHub 계정의 PR 병합, 리뷰, 이슈, 메일링 리스트 활동을 집계해, 프로젝트의 committer·PMC 참고 기준 수치와 나란히 보여 줍니다. 결과는 읽기 전용 요약이며, 적격 여부를 판단하거나 순위를 매기지 않고 수치만 제시합니다.",
+        "summary_ko": "한 기여자의 GitHub 활동을 프로젝트의 committer 또는 PMC 기준치와 나란히 놓고, 항목별 개수와 차이를 표로 보여 주는 읽기 전용 브리프를 만듭니다. 순위나 상태 판정 없이 숫자만 제시하며, 여러 기여자를 한꺼번에 정리할 수도 있습니다. 자동화된 기여나 반복 댓글은 낮게 반영한 조정 수치를 함께 보여 줍니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "product"
@@ -3432,10 +3432,10 @@
           "use_cases": [
             "기여자 활동 분석",
             "committer 경로 추적",
-            "멘토링 준비"
+            "멘토링 자료 준비"
           ]
         },
-        "use_when": "특정 기여자의 활동이 프로젝트 committer 참고 기준에 비해 어느 정도인지 수치로 확인하고 멘토링 대화를 준비할 때"
+        "use_when": "특정 기여자가 committer 기준에 얼마나 가까운지 숫자로 확인하고 멘토링 대화 자료를 준비해야 할 때"
       }
     },
     "aparente/claude-skills:skills/d-school/SKILL.md": {
@@ -18423,6 +18423,35 @@
         "use_when": "같은 구성의 영상을 여러 편 반복해서 편집하거나 자막이 달린 완성본을 자동으로 뽑아야 할 때"
       }
     },
+    "itiscuthnotcup/genealogy-agent-skills:amish-mennonite-quaker-huguenot-and-religious-minorities-genealogy/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1f727f413ded14674e51f988dbd2ef9b7006388a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "uv run scripts/religious_minorities_cli.py decode-sectarian-records",
+        "network_evidence": "# 2. Live Dutch KB Delpher SRU (Doopsgezinden/Mennonites, Waalse Kerk/Walloons & Hernhutters + :ocr full text)",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "web-research",
+        "summary_ko": "퀘이커, 아미시, 모라비안, 위그노 등 종교 소수집단의 교회 기록을 활용해 시민 등록이 없는 가계를 추적하는 방법을 안내합니다. 퀘이커 월례회 회의록과 이명 증명서, 재세례파의 교회 기록처럼 교파별 문서가 남긴 이주와 혼인 정보를 찾는 순서를 정리합니다. 1752년 전후 퀘이커 날짜 변환과 교파 용어 해독 도구를 포함해, 찾은 기록을 근거와 함께 해석하도록 돕습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "족보 조사",
+            "퀘이커 기록 해석",
+            "종교 소수집단 이주 추적"
+          ]
+        },
+        "use_when": "시민 등록이 끊긴 퀘이커나 재세례파 조상의 이동 경로를 교회 회의록으로 추적해야 할 때"
+      }
+    },
     "itlearning/study-ios:.agents/skills/study-summary/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -18598,31 +18627,30 @@
     "j3lte/dutch-data:skills/bodem/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "70e3d3543646a485e55495d9b9c33c198d00212a",
+      "skill_md_hash": "375ba8bce98466354da3f6f0b39a935ffb9d1123",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "data",
-        "code_evidence": "- Other MCP clients (Claude Desktop, Cursor, Codex, Gemini CLI, …): `bunx --bun @j3lte/dutch-data mcp`",
+        "category": "research",
+        "code_evidence": "  (or `npx -y @j3lte/dutch-data mcp`)",
         "network_evidence": "2. **The tools don't cover the question:** `overheid_get` on `publiek.broservices.nl`, `api.pdok.nl` or",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "dutch-data의 BRO 도구로 네덜란드 주소나 좌표 한 곳의 토양 종류, 지하수위 등급, 지반 높이(NAP)를 조회합니다. 근처 관측정의 연도별 수위와 보링, 사운딩 기록을 찾아 보여 주고, TNO의 3차원 모델로 그 지점 아래 점토, 이탄, 모래의 층별 분포도 확인합니다. 지도 값, 모델 값, 실측 값을 나누어 출처와 함께 정리합니다.",
+        "subcategory": "web-research",
+        "summary_ko": "네덜란드의 주소나 지점에서 토양 유형, 지하수위, 지반 높이(NAP)를 BRO 자료로 조회해 정리합니다. 근처 보링과 사운딩 목록, 측정정 수위의 연도별 변화도 찾아 보여 주고, 지하 30m 안의 층 구성은 GeoTOP 모델로 확인할 수 있습니다. 지도값, 모델값, 실측값을 구분하고 출처를 함께 밝혀 답합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "researcher",
-            "data"
+            "general"
           ],
           "use_cases": [
-            "주소별 토양 유형 조회",
+            "토양 유형 조회",
             "지하수위 확인",
-            "지반 높이 조회",
-            "보링·사운딩 자료 검색"
+            "지반 높이(NAP) 조회",
+            "보링·사운딩 자료 조회"
           ]
         },
-        "use_when": "네덜란드 부지의 지하 토양이나 지하수위를 확인해야 할 때"
+        "use_when": "네덜란드 주소 아래 흙이 점토인지 모래인지, 또는 지하수위가 얼마나 높은지 알아야 할 때"
       }
     },
     "jabrena/plinth:skills/021-problem-framing/SKILL.md": {
@@ -24122,6 +24150,34 @@
         "use_when": "여러 나라나 판매자별로 같은 상품의 Amazon 가격과 평점을 한눈에 비교해야 할 때"
       }
     },
+    "lusor-ai/lusor:skills-unverified/abhibus/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "174348300f32b93e9c7b14e8a148cc92b674830a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "Open it with `phone_open({app: \"com.app.abhibus\"})`.",
+        "network_evidence": "Open it with `phone_open({app: \"com.app.abhibus\"})`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "AbhiBus 안드로이드 앱에서 두 인도 도시 사이의 날짜별 시외버스를 검색해 운영사, 버스 종류, 출발·도착 시각, 소요 시간, 최저 요금, 평점, 남은 좌석을 정리해 줍니다. 요금순이나 평점순으로 정렬하고 침대칸 상·하단 빈자리도 확인할 수 있으며, 예약은 하지 않고 결과만 보고합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "버스 노선 비교",
+            "시외버스 요금 확인",
+            "좌석 배치 확인"
+          ]
+        },
+        "use_when": "인도 두 도시 사이에서 특정 날짜에 어떤 버스가 가장 싸거나 평점이 좋은지 비교해야 할 때"
+      }
+    },
     "lusor-ai/lusor:skills-unverified/apple-files/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24182,17 +24238,17 @@
     "luwill/research-skills:medical-imaging-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "33df53f4e27321bbf0a5341df375aeac42d31d78",
+      "skill_md_hash": "cfba0a6ed351a8d0b332b571e69688c2b86a9f32",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
+        "category": "research",
         "code_evidence": "python3 <skill_dir>/scripts/init_review_project.py --parent <workspace-root> --name <topic-slug> --route <narrative|method-survey|scoping|systematic>",
-        "network_evidence": "Discover the tools available in the current session before selecting a route. Prefer purpose-built literature connectors, the user's authorized Zotero library, local PDFs, and first-source pages. Do n",
+        "network_evidence": "Discover the tools available in the current session before selecting a route. Prefer purpose-built literature connectors, the user's authorized Zotero library, local PDFs, and first-source pages.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "의료 영상 AI 문헌 리뷰를 서사적 리뷰, 방법 조사, 범위 리뷰, 정성적 체계적 리뷰 중 하나의 경로로 계획하고 작성하도록 돕습니다. 검색 결과를 인용 키와 주장 원장으로 추적 가능하게 정리하고, 사람이 맡아야 할 선별과 검증 단계를 표시합니다. 메타분석은 수행하지 않으며, 통합 요청 시 그 이유와 정성적 대안을 안내합니다.",
+        "subcategory": "academic",
+        "summary_ko": "의료영상 AI 문헌 리뷰를 서술형, 방법 비교, 범위 검토, 질적 종합 체계 리뷰 중 하나의 경로로 계획하고 작성하도록 돕습니다. 검색 결과를 가져온 뒤 스크리닝, 추출, 편향 평가 같은 사람 검토 단계를 기록하고, 원고의 주장마다 1차 출처를 연결하는 claim_ledger.csv를 함께 관리합니다. 메타분석이나 통합 추정이 필요한 요청은 수행하지 않고 중단 사유를 설명한 뒤 질적 종합을 제안합니다. 완료되지 않은 검토는 미완료 상태로 표시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -24200,13 +24256,13 @@
             "writer"
           ],
           "use_cases": [
-            "의료 영상 AI 문헌 리뷰",
-            "체계적 문헌 고찰",
-            "범위 리뷰",
+            "의료영상 AI 문헌 리뷰",
+            "체계적 문헌고찰",
+            "범위 검토",
             "인용 근거 추적"
           ]
         },
-        "use_when": "의료 영상 AI 분야의 문헌 리뷰 초안이나 방법 섹션을 인용 근거와 함께 정리해야 할 때"
+        "use_when": "여러 연구의 의료영상 AI 논문을 근거 추적이 가능한 체계적 또는 범위 리뷰 원고로 정리해야 할 때"
       }
     },
     "lwmxiaobei/xiaobei-skills:cloudflare-registrar/SKILL.md": {
@@ -40559,6 +40615,36 @@
         "use_when": "웹사이트에서 폼을 채우거나 버튼을 눌러 데이터를 뽑아내는 브라우저 작업을 에이전트에게 맡기려 할 때"
       }
     },
+    "undertone0809/rudder:server/resources/bundled-skills/rudder-docs/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "0f08e69953d1153b67b065538afcdc6e8e1431c5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Inspect exposed typed Rudder tools first. If capability discovery is needed,",
+        "network_evidence": "For public user guidance, start with",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Rudder의 기능, 명령, 설정 방법을 현재 설치된 버전과 공식 문서를 기준으로 확인해 답합니다. 답변에는 어떤 출처를 확인했는지와 확인하지 못한 부분을 함께 표시합니다. 에이전트 생성이나 플러그인 작업을 명시적으로 요청하면 해당 참고 자료를 읽고 현재 인터페이스를 확인한 뒤 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "Rudder 사용법 확인",
+            "에이전트 생성과 설정",
+            "플러그인 개발 안내",
+            "CLI 명령 확인"
+          ]
+        },
+        "use_when": "Rudder에서 에이전트를 새로 만들거나 설정하려는데 현재 설치된 명령과 정확한 동작을 확인해야 할 때"
+      }
+    },
     "uniswap/uniswap-ai:packages/plugins/uniswap-cca/skills/configurator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -41465,17 +41551,17 @@
     "vshulcz/deja-vu:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4ad33682d8416325df838ec1513a39f5b2f97e71",
+      "skill_md_hash": "56b3947b614583cdd2b8abce80dd7fdff805775c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "deja recall \"<query>\"                  # short ranked session summary, this project first",
-        "network_evidence": "description: Search and recall past AI coding sessions across 55 coding agents (Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Qwen Code, Cline, Zed, and more) on this machine via the deja MCP serv",
+        "network_evidence": "npm install -g @vshulcz/deja-vu && deja install",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "로컬 컴퓨터에 남은 여러 AI 코딩 에이전트의 과거 세션 기록을 검색해, 파일이나 오류, 명령어와 관련된 이전 작업 내용을 찾아 줍니다. 편집이나 디버깅 전에 과거에 어떤 명령과 결정이 있었는지 확인하고 싶을 때 쓸 수 있습니다. MCP 서버가 연결되어 있지 않으면 deja CLI를 직접 호출하며, 설치되어 있지 않으면 설치 명령을 안내합니다.",
+        "summary_ko": "로컬 컴퓨터에 남은 AI 코딩 에이전트의 과거 세션 기록을 검색해, 이전에 내린 결정이나 실행했던 빌드·테스트 명령, 특정 파일의 변경 이력을 다시 찾아 주는 도구입니다. 파일을 고치기 전이나 오류를 디버깅하기 전에 관련 기록을 불러와 같은 작업을 처음부터 다시 추론하지 않도록 돕습니다. 검색 결과는 참고 자료로만 쓰이며, 명령이나 설정을 바꾸기 전에는 사용자 확인을 거칩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41484,11 +41570,11 @@
           "use_cases": [
             "과거 세션 검색",
             "파일 변경 이력 확인",
-            "빌드 명령 확인",
-            "오류 원인 찾기"
+            "빌드·테스트 명령 확인",
+            "오류 원인 추적"
           ]
         },
-        "use_when": "수정하려는 파일이 예전 세션에서 어떻게 바뀌었는지 확인하고 편집해야 할 때"
+        "use_when": "이전 세션에서 정한 결정이나 실행했던 테스트 명령을 다시 확인해야 하고, 수정 전에 해당 파일의 변경 이력을 찾아야 할 때"
       }
     },
     "vstorm-co/pydantic-deepagents:examples/skills/code-review/SKILL.md": {
@@ -45153,11 +45239,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "b8d81d54937e02ab2ecc479db3cd59917b683b56"
-    },
-    "undertone0809/rudder:.agents/skills/maintainer/delivery-lifecycle-maintainer/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "5903a6b7c94141c142168637a1e39179b11b3fb0"
     },
     "win4r/agent-skills-code-review-router:SKILL.md": {
       "prompt_version": "v6",

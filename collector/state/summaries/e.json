@@ -363,17 +363,17 @@
     "57blocks/ai-security-audit:src/skills/sec-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "597402ac317343afd1c0bdf5b130c1e3a9af3854",
+      "skill_md_hash": "61167855b7cb4f231c16367b531483adaac0d320",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py) (`python3 <path> <project root> --out security-audit/raw/deps-manifest.json`)",
-        "network_evidence": "queries OSV for each declared version",
+        "code_evidence": "Run per `run` in tools.yaml, writing results to `security-audit/raw/`.",
+        "network_evidence": "Dependencies without a lockfile. Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "프로젝트 전체를 배포 전에 보안 점검합니다. 필요한 스캐너를 실행하고 여러 관점의 코드 리뷰와 반증 검증을 거쳐, 심각도(P0~P3)와 수정 방향을 붙인 발견 사항 목록과 내부용·고객용 보고서를 만듭니다. 코드는 수정하지 않고 보안 점검 결과 폴더에만 기록합니다. 이전 점검 결과와 비교해 같은 문제가 남았는지, 고쳐졌는지도 확인할 수 있습니다.",
+        "summary_ko": "프로젝트 전체를 대상으로 보안 점검을 진행해, 발견 사항을 P0부터 P3까지 심각도로 나누고 각 항목의 수정 방향을 정리한 내부용과 고객용 보고서를 만들어 줍니다. 여러 관점에서 코드를 검토한 뒤 발견 사항을 다시 검증해 근거가 약한 항목을 걸러냅니다. 원본 코드는 수정하지 않고 보고서와 발견 목록 파일만 만듭니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -382,12 +382,11 @@
           ],
           "use_cases": [
             "보안 점검",
-            "취약점 분석",
             "보안 보고서 작성",
             "배포 전 점검"
           ]
         },
-        "use_when": "배포 전에 프로젝트 전체의 보안 취약점을 점검하고 고객에게 전달할 보고서가 필요할 때"
+        "use_when": "배포 전에 프로젝트 전체의 보안 상태를 점검하고 외부 전달용 보안 보고서가 필요할 때"
       }
     },
     "6eanut/llm-wiki:llm-wiki/SKILL.md": {
@@ -5793,17 +5792,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dca42fbb8fd76cc7efad06219b67452f820e44dd",
+      "skill_md_hash": "bb74420c54072ffecf3093caeeec7ac080f91ed8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "openbrowser-ai install",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
+        "code_evidence": "openbrowser-ai --version 2>/dev/null || true",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 고치고, 실제 브라우저가 뜨는지 확인하는 절차를 안내합니다. 설치 방법을 고른 뒤 설정 파일 상태를 점검하고, MCP 설정 예시를 에이전트별로 제공합니다. 마지막에 임시 프로필로 브라우저를 열어 페이지 제목을 확인하고, 설치 버전과 경로를 정리한 보고서를 출력합니다. 키 없이 CLI와 MCP를 쓸 수 있고, 제공자 키는 선택 사항으로 다룹니다.",
+        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음부터 설치하거나 고치고, 실제 Chrome으로 페이지가 열리는지 확인해 줍니다. 설정 상태를 점검한 뒤 필요한 부분만 바꾸고, 격리된 임시 프로필로 검증한 다음 설치 버전, 설정 경로, 프로필 위치, 검증 결과를 정리해 보고합니다. API 키 없이도 CLI와 MCP를 쓸 수 있고, 키는 선택적인 에이전트 실행에만 필요합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5813,11 +5812,11 @@
           "use_cases": [
             "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 설치 점검",
-            "설치 문제 복구"
+            "브라우저 동작 검증",
+            "설치 복구"
           ]
         },
-        "use_when": "OpenBrowser를 처음 설치했거나 MCP 연결이 깨져서 브라우저가 실제로 동작하는지 점검해야 할 때"
+        "use_when": "OpenBrowser를 처음 설치했는데 CLI와 MCP 서버가 제대로 동작하는지 확인하고 싶을 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -7813,31 +7812,32 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc-documents/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "77ad66de6438006c88d384b368c44177c9ddeac9",
+      "skill_md_hash": "63051e1c2c638fa0a96446caaa80f903de067218",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.21` followed by the relevant arguments below.",
+        "code_evidence": "npx -y kordoc@4.26.23",
         "network_evidence": "Package installation requires network access.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "KorDoc은 한국 공문서의 날짜와 금액 표기, 예산 식과 예산표의 계산을 점검해 줍니다. HWP와 HWPX 파일은 텍스트로 추출하거나 보고서로 새로 만들 수 있고, 양식의 빈칸을 채워 저장한 뒤 내용을 다시 읽어 확인합니다. 원본과 수정본의 차이를 비교하고 문서 구조 검증 오류도 알려 줍니다.",
+        "summary_ko": "한국 공문의 날짜와 금액 표기, 예산 표 계산을 공개된 짧은 발췌문으로 점검합니다. 파일 작업에서는 HWP, HWPX, PDF, Office 문서를 읽어 Markdown으로 추출하고, 보고서 생성, 양식 채우기, 두 파일 비교, 구조 검증을 수행합니다. 채우기 전에는 대상 필드를 미리 확인하고, 저장 후 결과를 다시 읽어 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
-            "data"
+            "general",
+            "writer"
           ],
           "use_cases": [
-            "공문서 표기 점검",
-            "예산표 계산 검토",
-            "HWP 양식 채우기",
-            "HWPX 파일 비교"
+            "HWP 문서 읽기",
+            "HWPX 양식 채우기",
+            "공문 표기 점검",
+            "예산 표 계산 검사",
+            "문서 비교"
           ]
         },
-        "use_when": "기관 보고서나 예산표의 숫자와 날짜 표기를 검토하거나 HWPX 양식을 채워 제출본을 만들어야 할 때"
+        "use_when": "공문 초안의 날짜 표기를 확인하거나 HWP·HWPX 양식의 빈칸을 채우고 결과를 검증해야 할 때"
       }
     },
     "christitustech/titstack:.agents/skills/photocraft/SKILL.md": {
@@ -11054,17 +11054,17 @@
     "di-sukharev/loop-code-review-skill:loop-code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0fc244019a941e3a6b31164ca0f6b49d4b7c0e70",
+      "skill_md_hash": "672b11e32bb9dc8472a09859b1e2522bc60bc3bf",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Use this skill before committing changes.",
+        "code_evidence": "Verify claims against actual definitions, types, and callers in the codebase instead of guessing from the diff.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "작성한 코드 변경을 이전 리뷰 내용을 모르는 새 리뷰어 서브에이전트가 전체 diff와 새 파일을 대상으로 검토합니다. 요구사항 충족 여부와 버그, 회귀, 데이터 안전 문제를 찾아 수용할 만한 지적만 고치고, 더 이상 지적 사항이 없을 때까지 최대 5라운드 반복합니다. 라운드마다 점수와 수정 내역, 실행한 점검, 남은 위험을 정리해 보고하며, 커밋이나 배포는 사용자 승인 없이 하지 않습니다.",
+        "summary_ko": "새로 시작한 리뷰어 하위 에이전트들이 코드 변경 전체를 독립적으로 검토하고, 요구사항 미충족, 버그, 회귀, 위험을 찾아 수정하는 과정을 여러 라운드 반복합니다. 발견 사항은 우선순위별로 채택 또는 기각하며, 검사가 통과하고 깨끗한 라운드가 끝나면 결과를 보고합니다. 커밋 전 변경분의 최종 점검에 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11073,11 +11073,10 @@
           "use_cases": [
             "코드 리뷰",
             "버그 점검",
-            "커밋 전 검토",
-            "회귀 방지"
+            "커밋 전 검토"
           ]
         },
-        "use_when": "커밋 전에 여러 파일에 걸친 코드 변경이 요구사항을 충족하는지 독립적인 시각으로 다시 확인하고 싶을 때"
+        "use_when": "커밋하기 전에 코드 변경에서 놓친 버그나 요구사항 누락을 독립적인 리뷰로 한 번 더 확인해야 할 때"
       }
     },
     "dianel555/dskills:skills/agent-wiki/SKILL.md": {
@@ -12013,6 +12012,37 @@
           ]
         },
         "use_when": "SCI 논문 초록이나 본문을 영문 투고 전에 문법과 표현을 다듬어야 할 때"
+      }
+    },
+    "dt-wanf/sci-skills:skills/sci-skills-manuscript-writing/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f6744727719ab00dca4f52146b1d5a415c777769",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "drafting",
+        "summary_ko": "SCI 논문 원고의 제목, 초록, 서론, 관련 연구, 방법, 결과, 고찰, 결론과 투고 자료를 확인된 근거를 바탕으로 작성하거나 재구성해 줍니다. 근거가 빠진 부분은 표시하고 주장의 강도를 원래 수준에 맞춰 유지합니다. 결과 그림이나 설명 그림을 넣을 위치와 목적도 제안하며, 그림 제작은 사용자 승인 뒤에 진행합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "researcher",
+            "writer"
+          ],
+          "use_cases": [
+            "논문 원고 작성",
+            "초록 작성",
+            "서론과 고찰 정리",
+            "투고 자료 준비",
+            "그림 위치 제안"
+          ]
+        },
+        "use_when": "연구 결과를 SCI 투고용 원고의 각 섹션으로 정리해야 하는데 근거가 어디서 부족한지 함께 확인하고 싶을 때"
       }
     },
     "dujonwalker/project-nova:mcp-skills/forgejo-mcp/SKILL.md": {
@@ -17249,30 +17279,30 @@
     "haowjy/creative-writing-skills:skills/arc-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "74ab38f056dfaaa7726588847017bad9350a0fd3",
+      "skill_md_hash": "6d5712e297561e0a1b14d90365cd4bd7527a39d6",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": null,
-        "network_evidence": "handled the same kind of arc (one `web-researcher` each, loading",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "작가와 함께 아크의 독자 약속, 시점, 결말 같은 결정을 먼저 정리한 뒤, 1장으로 문체와 거리감을 확인하고 나머지 장을 빠르게 초안으로 씁니다. 장을 쓰는 중 앞선 설정이 바뀌면 이전 장을 되돌려 고치지 않고 기록해 두고 이어 쓰며, 완성된 초안은 전체를 한 번에 점검해 결정 지도와 다시 손볼 장 목록으로 정리해 줍니다.",
+        "summary_ko": "전체 장편이나 여러 장 구성을 한 번에 초안까지 빠르게 써 보는 실험적 스킬입니다. 먼저 작가와 설정, 결말, 문체를 정한 뒤 1장을 시험 집필해 목소리를 확인하고, 이후 장들은 순서대로 초안을 이어 씁니다. 마지막에 전체를 한꺼번에 검토해 결정 지도를 남깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "장편 소설 초안",
-            "연재 소설 기획",
-            "문체 검증",
-            "장 단위 일관성 점검"
+            "여러 장 구성 설계",
+            "전체 구성 검토"
           ]
         },
-        "use_when": "여러 장짜리 소설의 전체 줄거리를 먼저 설계하고 초안을 빠르게 뽑고 싶은데, 1장 문체가 맞는지 먼저 확인하고 싶을 때"
+        "use_when": "여러 장으로 이루어진 소설의 전체 구조를 먼저 잡고 초안을 빠르게 뽑아 보고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/creative-writing-craft/SKILL.md": {
@@ -19283,30 +19313,31 @@
     "inference-sh/skills:ui/agent-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7231baedf46d97970cbc62b5b1875812913c6526",
+      "skill_md_hash": "6280933076f218d1ea95b339fed45dbe035a6763",
       "summary": {
         "accesses_network": true,
         "account_evidence": "INFERENCE_API_KEY=inf_...",
         "category": "ai-agents",
         "code_evidence": "npx shadcn@latest add https://ui.inference.sh/r/agent.json",
-        "network_evidence": "npm install @inferencesh/sdk",
+        "network_evidence": "npx shadcn@latest add https://ui.inference.sh/r/agent.json",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "React나 Next.js 앱에 붙이면 채팅형 AI 어시스턴트 화면을 바로 만들 수 있는 에이전트 컴포넌트입니다. 스트리밍 응답, 도구 실행 상태 표시, 사용자 승인 절차, JSON 기반 위젯을 포함하며 브라우저에서 도는 클라이언트 도구와 폼 자동 입력도 지원합니다. 설치 후 API 프록시 경로와 환경 변수를 설정하면 에이전트 설정 객체로 동작을 정의할 수 있습니다.",
+        "summary_ko": "React나 Next.js 화면에 바로 넣을 수 있는 AI 에이전트 채팅 컴포넌트를 설명합니다. 대화 실행, 도구 호출 진행 상태, 사용자 승인 절차, 스트리밍 응답, JSON으로 그리는 위젯을 하나의 컴포넌트에 담아 챗 인터페이스와 코파일럿형 화면을 만들 때 쓸 수 있습니다. 브라우저에서 실행되는 클라이언트 도구와 폼 자동 입력 예시도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "AI 채팅 UI",
-            "코파일럿 화면",
+            "AI 채팅 UI 구현",
+            "에이전트 화면 구성",
             "사용자 승인 흐름",
             "폼 자동 입력"
           ]
         },
-        "use_when": "React 또는 Next.js 제품에 AI 채팅 기능이나 사용자 승인이 필요한 코파일럿 화면을 넣어야 할 때"
+        "use_when": "React나 Next.js 서비스에 AI 어시스턴트 채팅창과 사용자 승인이 필요한 에이전트 화면을 붙여야 할 때"
       }
     },
     "infranodus/skills:skill-llm-wiki/SKILL.md": {
@@ -21470,6 +21501,34 @@
           ]
         },
         "use_when": "브라질 마켓플레이스에서 어떤 카테고리에 들어갈지 정하기 전에 그 카테고리의 규모와 경쟁 강도를 빠르게 확인해야 할 때"
+      }
+    },
+    "joshpocock/claude-dating-skills:skills/dating-date-planner/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7075c67864dab91a04f4ddead9b77e6b1e6fb162",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "If you can search the web: Search for real, currently operating venues that fit the plan",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "communication",
+        "summary_ko": "두 사람의 관심사, 지역, 예산, 분위기를 바탕으로 첫 데이트나 초기 데이트 계획을 세워 줍니다. 웹 검색이 가능하면 실제 운영 중인 장소를 찾아 후보를 2~3곳 제시하고, 하루·활동·장소 하나를 담은 짧은 초대 메시지를 써 줍니다. 대안 계획, 시간, 간단한 안전과 이동 메모도 함께 정리합니다. 웹 검색이 안 되면 사용자가 아는 장소 이름을 받아 그 안에서 초대 문구를 만듭니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "첫 데이트 계획",
+            "데이트 장소 추천",
+            "데이트 신청 메시지"
+          ]
+        },
+        "use_when": "마음에 드는 상대에게 첫 데이트를 제안하려는데 장소와 메시지를 정해야 할 때"
       }
     },
     "josssphzhou/openzine:plugins/openzine/skills/openzine/SKILL.md": {
@@ -25282,29 +25341,29 @@
     "maverickmaltin/marketplace-skill:skills/mp-available/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f0b7aa4fa7857a5d31025f4adb4fcc7908f580f4",
+      "skill_md_hash": "a6900603a1fa3332e121f7ce433e6e0311a5065e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "2. **Read the inbox** in the seller's Chrome, exactly as in /negotiator's step 2, but only keep",
+        "account_evidence": "Reads the inbox through Claude in Chrome",
         "category": "marketing",
         "code_evidence": "python3 -I \"${CLAUDE_SKILL_DIR}/../negotiator/market.py\" status",
-        "network_evidence": "2. **Read the inbox** in the seller's Chrome, exactly as in /negotiator's step 2, but only keep",
+        "network_evidence": "Reads the inbox through Claude in Chrome",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "ecommerce",
-        "summary_ko": "페이스북 마켓플레이스 받은편지함에서 '아직 판매 중인가요?'와 가격을 묻는 메시지에 한 번에 답장해 줍니다. 답변에는 판매 가능, 판매 완료, 거래 대기 중 상태와 가격, 다음 두 번의 픽업 가능 시간과 장소가 담기며, 가격 흥정이나 거래 조건을 묻는 대화는 남겨 둡니다.",
+        "summary_ko": "페이스북 마켓플레이스 메시지함에서 \"아직 판매 중인가요?\"라는 문의에 판매 여부, 가격, 가능한 픽업 시간과 장소를 담아 답장하도록 도와줍니다. 메시지함을 읽어 문의를 분류하고 답장 초안을 쓴 뒤 확인을 거쳐 보냅니다. 가격 흥정이나 거래 조건 같은 복잡한 대화는 다른 협상 스킬로 넘깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "중고거래 문의 응대",
-            "판매 상태 안내",
-            "픽업 시간 조율"
+            "중고거래 문의 응답",
+            "마켓플레이스 판매",
+            "가격 문의 답변"
           ]
         },
-        "use_when": "마켓플레이스 판매글에 '아직 판매 중인가요?' 문의가 쌓여 하나씩 답하기 어려울 때"
+        "use_when": "마켓플레이스에 올린 물건에 \"아직 팔렸나요?\" 문의가 여러 개 쌓여 일일이 답하기 어려울 때"
       }
     },
     "max-cu/skillgo:examples/tell-jokes/SKILL.md": {
@@ -32672,6 +32731,34 @@
           ]
         },
         "use_when": "고객 사례 문서를 발표용 1분짜리 애니메이션 데모로 바꿔야 할 때"
+      }
+    },
+    "polar-bear-org/claude-skills:packs/account-executives-pack/skills/acct-buying-signals/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "53b7befd70cb2701f3a90349da96ce87b2c86693",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "With Claude in Chrome I read the public pages myself; otherwise paste them.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "sales",
+        "summary_ko": "영업 담당자가 이미 관리하는 고객사 한두 곳에서 최근 공개적으로 바뀐 점을 날짜와 링크가 붙은 표로 정리해 줍니다. 각 신호마다 무엇을 뜻할 수 있는지를 추론으로 표시하고, 그에 맞춰 던질 수 있는 질문을 함께 적습니다. 찾아봤지만 나오지 않은 신호 유형도 따로 기록하므로 빈칸이 확인된 빈칸인지 구분할 수 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer"
+          ],
+          "use_cases": [
+            "고객사 트리거 이벤트 조사",
+            "영업 콜 준비",
+            "고객사 동향 점검"
+          ]
+        },
+        "use_when": "통화 전에 담당 고객사에 전화할 이유가 될 최근 변화를 찾아야 할 때"
       }
     },
     "popostai/popost:skills/popost/SKILL.md": {
@@ -41032,35 +41119,6 @@
         "use_when": "커밋 전에 변경한 코드에 놓친 문제나 실패하는 테스트가 없는지 확인하고 싶을 때"
       }
     },
-    "undertone0809/rudder:.agents/skills/maintainer/product-acceptance-verifier-maintainer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "0d797f96f3bbfe3a4926170710a2a13104e69a96",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "Reproduce through the same public surface a user would use.",
-        "network_evidence": "Use production-shaped data.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "구현이 끝난 최종 후보를 실제 UI, 데스크톱, CLI, 런타임 환경에서 독립적으로 검증하는 스킬입니다. 요구된 기준을 사용자가 보는 화면과 동작의 결과로 확인하고, 후보와 환경의 정체를 고정한 뒤 PASS, FAIL, QUESTION 중 하나의 판정과 근거 목록을 돌려줍니다. 코드 diff 검토나 수정 작업은 하지 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "기능 인수 검증",
-            "UI 동작 확인",
-            "릴리스 전 최종 점검"
-          ]
-        },
-        "use_when": "구현 후 릴리스 대상 화면이나 실행 환경이 요구대로 동작하는지 다른 사람이 실제 사용 흐름으로 확인해야 할 때"
-      }
-    },
     "unpaidattention/fable5-methodology:skills/architecture-decisions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -45298,6 +45356,11 @@
       "prompt_version": "v6",
       "reason": "stray letters",
       "skill_md_hash": "a55bdfecd3e2b29c0466e158f960f3ef6975e180"
+    },
+    "comol/ai_rules_1c:content/skills/1c-form-inspect/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 2 errors",
+      "skill_md_hash": "c8b6e2e2e27b9a6baae8b9793c20b257ce1f9332"
     },
     "coreyhaines31/marketingskills:skills/ai-seo/SKILL.md": {
       "prompt_version": "v6",

@@ -1417,30 +1417,31 @@
     "ahmadrosid/nakama:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bfa9d20027430cfa1196062c052cba2bb9e8b188",
+      "skill_md_hash": "91b8b09bd3456cbe8095387e8e8f3a8c98136842",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Run every `gh` call outside the sandbox. Prefer `gh api` (REST) to `gh pr` /",
         "category": "devops",
-        "code_evidence": "gh api repos/ahmadrosid/nakama/releases/latest --jq .tag_name",
+        "code_evidence": "gh api -X POST repos/ahmadrosid/nakama/actions/workflows/unit-tests.yml/dispatches -f ref=main",
         "network_evidence": "gh api repos/ahmadrosid/nakama/releases/latest --jq .tag_name",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Nakama 저장소의 새 릴리스를 만들고 운영 서버에 배포하는 절차를 안내합니다. main 브랜치의 CI 상태와 위험한 변경을 확인하고, 패치 버전을 올려 태그를 만든 뒤 사용자용 변경 사항이 담긴 릴리스 노트를 작성합니다. 이후 Docker 이미지 다이제스트를 확인해 플랫폼 이미지 페이지에서 롤아웃을 진행하고, 카나리 인스턴스에서 새 버전이 뜨는지 검증합니다.",
+        "summary_ko": "Nakama 저장소의 새 릴리스를 만들고 호스팅 플랫폼에 올리는 절차를 안내합니다. main 점검, 패치 버전 올림, 테스트, 태그와 Docker 이미지 확인, 사용자용 변경 요약이 담긴 릴리스 노트 작성, 프로덕션 롤아웃과 채널 워커 점검까지 순서대로 진행합니다. 프로덕션 배포는 사용자가 요청했을 때만 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "릴리스 발행",
+            "릴리스 생성",
+            "버전 올림",
             "Docker 이미지 배포",
-            "운영 롤아웃",
+            "프로덕션 롤아웃",
             "릴리스 노트 작성"
           ]
         },
-        "use_when": "Nakama 새 버전을 태그로 발행하고 운영 플랫폼에 롤아웃해야 할 때"
+        "use_when": "Nakama의 새 버전을 GitHub 릴리스로 내보내고 운영 플랫폼에 롤아웃하고 검증해야 할 때"
       }
     },
     "ahmedbenaw/pstack:skills/create-verification-skill/SKILL.md": {
@@ -4474,31 +4475,31 @@
     "ayangabryl/asciify-engine:skills/asciify-engine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9bf2f935b2caa6990eeafffd215e63f30cb8918e",
+      "skill_md_hash": "4243cdfcc1ccb8dbcf39b20867b407fb28a287d1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "development",
         "code_evidence": "npx -y asciify-engine@latest photo.jpg -f text -w 80 --cell-aspect 2.4",
-        "network_evidence": "npx -y asciify-engine@latest photo.jpg -f text -w 80 --cell-aspect 2.4",
+        "network_evidence": "npx -y asciify-engine@latest loop.gif -o loop.svg",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "이미지, GIF, 영상, 3D 모델을 ASCII 아트로 변환하고, 디더링과 WebGL2 셰이더 배경, 마우스 호버·클릭 효과를 React, Vue, Svelte, Angular 등 여러 프레임워크에 넣을 수 있게 돕는 도구 모음입니다. 첨부 파일이나 링크를 CLI로 바로 변환해 텍스트나 SVG로 받아볼 수 있고, 웹 히어로 배경이나 영상 프레임 렌더링도 같은 엔진으로 처리합니다. 손으로 캔버스 루프를 짜는 대신 정해진 API와 프리셋을 사용하도록 안내합니다.",
+        "subcategory": "frontend",
+        "summary_ko": "asciify-engine npm 패키지로 이미지, GIF, 영상, 3D 모델을 아스키 아트로 바꾸고, 웹 화면의 배경과 호버 효과로 쓸 수 있게 돕습니다. CLI로 첨부 이미지를 바로 변환해 텍스트나 SVG로 받을 수 있고, React·Vue·Svelte 등 프레임워크용 컴포넌트 예제도 제공합니다. 직접 캔버스 루프를 짜지 않고 준비된 프리셋과 프로그래머블 훅으로 작업을 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "ASCII 아트 변환",
+            "아스키 아트 변환",
             "웹 배경 효과",
             "디더링 이미지",
-            "3D 모델 변환"
+            "CLI 이미지 변환"
           ]
         },
-        "use_when": "첨부한 사진이나 GIF를 ASCII 아트 SVG나 텍스트로 바꿔 보여 줘야 할 때"
+        "use_when": "첨부된 사진이나 GIF를 아스키 아트 SVG나 텍스트로 바꿔 답변이나 README에 넣어야 할 때"
       }
     },
     "b44x/ai-polish-skills:skills/apteki/SKILL.md": {
@@ -7144,30 +7145,30 @@
     "cherryhq/cherry-studio:.agents/skills/agent-notes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b18deb2e2bcacadc2bb96b5732599c6d5bba244f",
+      "skill_md_hash": "be8e3dfb5425c1469714b239bf32a9b665a20d29",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "pnpm agent-notes:check-transition --base <verified-spec-ref>",
+        "code_evidence": "pnpm agent-notes:archive --note <English-path> --disposition <B1|B2|B3|B4|superseded> --successor \"<target>\"",
         "network_evidence": "Create the Spec PR through `gh-create-pr`; `Spec PR` is `This PR`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Cherry Studio 저장소에서 변경 사항에 Agent Note가 필요한지 판단하고, Spec 작성과 리뷰, 버그 수정 결정 기록, 노트의 제안·구현·거부·보관 상태 전환을 안내합니다. 기존 노트와의 대체 관계를 확인하고 승인 흐름을 정리하는 데 도움을 줍니다.",
+        "summary_ko": "Cherry Studio 변경에 Agent Note가 필요한지 판단하고, Spec 작성·수정·검토 과정에서 기존 결정과 충돌을 찾아 정리하는 절차를 안내합니다. 노트의 제안·구현·기각·보관 상태 전환과 Spec 스택 승인 규칙, 검증 명령 실행 순서까지 단계별로 따라갈 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "Agent Note 작성",
-            "Spec 리뷰",
-            "버그 수정 결정 기록",
+            "Spec 검토",
+            "설계 결정 기록",
             "노트 상태 전환"
           ]
         },
-        "use_when": "Cherry Studio 변경에 Agent Note나 Spec이 필요한지 정하고 노트 상태를 옮겨야 할 때"
+        "use_when": "Cherry Studio에 기능이나 구조 변경을 넣기 전에 Agent Note 작성 여부를 정하고 Spec을 올려야 할 때"
       }
     },
     "cherryhq/cherry-studio:.agents/skills/cherry-electron-dev/SKILL.md": {
@@ -8493,17 +8494,17 @@
     "comol/ai_rules_1c:content/skills/1c-impact/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "25b0c378bf6c89175ac5947210a84d20765ae1f8",
+      "skill_md_hash": "c880d6af2708156cbd020510a07ca7bc72fb69be",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Use `content/rules/mcp-first-search.md` for available routes.",
-        "network_evidence": "`trace_impact(object_name, direction=\"downstream\", depth=3, relationship_types?)`",
+        "code_evidence": "Для эксп",
+        "network_evidence": "allowed-tools: mcp__1c-graph-metadata-mcp__get_event_subscriptions",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "1C 설정이나 코드를 바꾸기 전에 어떤 프로시저가 호출하는지, 어떤 객체를 참조하는지, 어떤 이벤트 구독이 걸려 있는지 찾아 영향 범위를 정리합니다. 기본 구성과 확장 구성을 함께 확인하며, 결과가 잘리거나 불완전하면 그 사실과 확인하지 못한 범위를 함께 알려 줍니다. 이름 변경, 삭제, 리팩터링, 내보내기 변경 전에 쓰는 분석 절차입니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "1C 설정이나 코드를 바꾸기 전에 어떤 객체와 루틴이 영향을 받는지 찾아 줍니다. 호출자, 사용처, 이벤트 구독, 레지스터 기록 문서를 기본 설정과 확장 설정 전반에서 모아 영향 범위를 정리하며, 결과가 불완전하면 미확인 범위를 따로 밝힙니다. 이름 변경, 삭제, 리팩터링, 공용 함수 이동 전에 쓰는 분석 절차입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -8511,12 +8512,12 @@
           ],
           "use_cases": [
             "1C 영향 분석",
-            "호출 관계 확인",
-            "이벤트 구독 점검",
-            "리팩터링 사전 점검"
+            "호출자 찾기",
+            "리팩터링 사전 점검",
+            "이벤트 구독 확인"
           ]
         },
-        "use_when": "1C 객체 이름을 바꾸거나 프로시저를 삭제하기 전에 어디서 쓰이는지 확인해야 할 때"
+        "use_when": "1C에서 공용 함수나 객체 이름을 바꾸거나 삭제하기 전에 어디서 쓰이는지 확인해야 할 때"
       }
     },
     "compdfkit/compdf-skills:skills/compdf-compress-pdf/SKILL.md": {
@@ -21110,17 +21111,17 @@
     "knowifylab/understand-anything:understand-anything-plugin/skills/understand/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8335d4150b75011d1e9660503379e45ed20d29a0",
+      "skill_md_hash": "32baacb5010ad1ed9c92cd4fa64285ba550ed92b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "node \"$PLUGIN_ROOT/scripts/check-core-build.mjs\"",
-        "network_evidence": "node \"$PLUGIN_ROOT/hooks/update-check.mjs\"",
+        "code_evidence": "Run `node \"$PLUGIN_ROOT/scripts/check-core-build.mjs\"`",
+        "network_evidence": "Use `node \"$PLUGIN_ROOT/hooks/update-check.mjs\"`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "프로젝트 소스를 분석해 아키텍처 구성 요소와 파일·함수·클래스 사이의 관계를 담은 지식 그래프를 만들고, 이를 인터랙티브 대시보드에서 탐색할 수 있게 합니다. 변경된 파일만 다시 분석하는 증분 갱신과 학습용 가이드 투어도 함께 만들며, 질문에 대해 기존 그래프에서 관련 맥락을 찾아 답할 수 있습니다.",
+        "summary_ko": "프로젝트 코드를 분석해 파일, 함수, 클래스와 그 관계를 담은 대화형 지식 그래프(knowledge-graph.json)를 만듭니다. 아키텍처 계층을 나누고, 처음 보는 사람이 따라가며 익힐 수 있는 가이드 투어와 파일별 학습 설명도 함께 생성합니다. 결과는 대시보드에서 탐색할 수 있으며, 다음 실행에서는 바뀐 파일만 다시 분석해 그래프를 갱신합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -21129,10 +21130,10 @@
           "use_cases": [
             "코드베이스 구조 파악",
             "아키텍처 시각화",
-            "모듈 의존 관계 분석"
+            "온보딩 자료 생성"
           ]
         },
-        "use_when": "낯선 저장소의 구조와 모듈 간 의존 관계를 한눈에 파악해야 할 때"
+        "use_when": "낯선 저장소의 구조와 모듈 사이 의존 관계를 한눈에 파악해야 할 때"
       }
     },
     "kodekateam/superior-skills:skills/superior-api-security/SKILL.md": {
@@ -21898,32 +21899,32 @@
     "leeguooooo/image-use:skills/image-use/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6dde29d032f6284ccbb85c0ce174add8b4757133",
+      "skill_md_hash": "0553d7408729a5c31ba5018234a06d06139d2f68",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Auto mode uses the logged-in ChatGPT browser via chrome-use.",
+        "account_evidence": "사용자가 ChatGPT 구독 또는 Codex 로그인을 준비해야 생성할 수 있습니다. 기본 경로는 chatgpt.com에 로그인된 Chrome이 필요합니다.",
         "category": "design",
-        "code_evidence": "\"<skill-dir>/image-use\" \"<prompt>\" [options]",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/leeguooooo/image-use/main/image-use -o \"$CLI\" \\",
+        "code_evidence": "\"$CLI\" --version   # confirm it runs (needs python3 ≥ 3.10 on PATH)",
+        "network_evidence": "  curl -fsSL https://raw.githubusercontent.com/leeguooooo/image-use/main/image-use -o \"$CLI\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "ChatGPT 구독이나 Gemini 구독을 이용해 새 이미지를 만들고, 여러 장을 이어 붙인 루프 GIF·WebP 애니메이션도 만들어 줍니다. 기본값은 로그인된 크롬의 ChatGPT 대화를 이용하고, 필요하면 Codex나 Gemini 경로로 바꿀 수 있습니다. 결과 파일은 작업 폴더에 저장되며, 문서나 글에 넣을 그림을 제안하고 함께 만들 수도 있습니다. 기존 이미지를 수정하는 일이나 벡터 그래픽은 맞지 않습니다.",
+        "summary_ko": "ChatGPT 구독이나 Codex, Gemini 계정으로 새 이미지를 생성해 워크스페이스에 저장합니다. 사진, 일러스트, 배너, 목업, 문서 삽화를 만들 수 있고, 여러 장을 이어 붙인 짧은 반복 GIF나 WebP 애니메이션도 만들 수 있습니다. 기본 설정에서는 로그인된 ChatGPT 브라우저를 먼저 쓰고, 사용할 수 없으면 Codex로 넘어갑니다. 기존 이미지를 편집하는 작업은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "writer",
-            "general"
+            "marketer",
+            "writer"
           ],
           "use_cases": [
             "이미지 생성",
-            "블로그 삽화",
-            "문서 그림",
-            "루프 애니메이션"
+            "문서 삽화",
+            "배너 제작",
+            "반복 애니메이션"
           ]
         },
-        "use_when": "블로그 글이나 제안서에 넣을 설명용 그림을 새로 만들어야 할 때"
+        "use_when": "블로그 글이나 제안서에 들어갈 개념 그림을 새로 그려 프로젝트 폴더에 넣어야 할 때"
       }
     },
     "leemysw/yovoice:internal/assistant/skills/yovoice-score/SKILL.md": {
@@ -23180,37 +23181,6 @@
           ]
         },
         "use_when": "여행 날짜와 인원이 정해진 뒤 Booking.com에서 가격과 평점이 맞는 숙소를 골라야 할 때"
-      }
-    },
-    "luwill/research-skills:paper-slide-deck/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "3eb9ef53f7863421d8652ee38fffaf9b13bce7e6",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Image generation needs either a `GOOGLE_API_KEY`/`GEMINI_API_KEY` (Gemini API) or the",
-        "category": "documents",
-        "code_evidence": "npx -y bun ${SKILL_DIR}/scripts/detect-figures.ts --pdf source-paper.pdf --output figures.json",
-        "network_evidence": "Image generation needs either a `GOOGLE_API_KEY`/`GEMINI_API_KEY` (Gemini API) or the",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "논문이나 글의 내용을 읽고 슬라이드 한 장씩을 스타일이 살아 있는 이미지로 만들어 PPTX와 PDF로 묶어 줍니다. 여러 화풍 중에서 고를 수 있고, 읽거나 공유하기 좋은 흐름으로 장면을 구성합니다. PDF 논문이라면 그림과 표를 찾아 원본에서 잘라 넣을 수 있습니다. 이미지 안에 들어간 글자와 수식, 숫자는 AI가 그리기 때문에 생성 후 직접 확인해야 합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher",
-            "writer",
-            "marketer"
-          ],
-          "use_cases": [
-            "논문 요약 슬라이드",
-            "카드뉴스 제작",
-            "발표 자료 이미지화",
-            "PDF 그림 추출"
-          ]
-        },
-        "use_when": "논문이나 글을 블로그나 소셜 미디어에 올릴 카드형 슬라이드 이미지로 바꿔야 할 때"
       }
     },
     "lwq-star/ultraplot-figures:SKILL.md": {
@@ -27538,29 +27508,29 @@
     "nejib1/free-llm:skills/free-llm-apis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1fb9637d946adc008a85e08a5d2673a86ee0b837",
+      "skill_md_hash": "1c623ea7364fce5843958a7b7d091102964d687f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": "npx github:nejib1/Free-LLM        # guided setup, dashboard on http://localhost:4000",
-        "network_evidence": "- `https://free-llm.com/catalog.json` — live",
+        "network_evidence": "Free tiers change weekly: for the freshest data fetch the JSON feed below instead of trusting old copies of this file.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "여러 LLM API 제공자의 기본 URL, 가입 조건, 사용 제한, 모델 ID를 한곳에 모아 사용자 상황에 맞는 엔드포인트를 고르도록 돕는 안내서입니다. 코딩 에이전트나 OpenAI 호환 도구에 연결할 모델을 비교하고, 여러 키를 하나의 주소 뒤에 묶어 한 곳이 제한에 걸려도 다른 곳으로 넘기는 라우터 설정 방법도 알려 줍니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "카드 등록 없이 쓸 수 있는 무료 LLM API 제공자를 골라, 기본 주소와 가입 조건, 요청 한도, 모델 ID를 정리해 줍니다. 코딩 에이전트에 연결할 때는 여러 무료 키를 하나의 주소로 묶어 한도에 걸리면 다른 키로 이어 쓰게 하는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "LLM API 찾기",
-            "OpenAI 호환 엔드포인트 연결",
-            "코딩 에이전트 모델 설정"
+            "무료 LLM API 찾기",
+            "OpenAI 호환 엔드포인트 설정",
+            "코딩 에이전트 모델 연결"
           ]
         },
-        "use_when": "에이전트 코딩 도구에 연결할 OpenAI 호환 LLM 엔드포인트와 모델을 가입 조건과 사용 제한을 따져 골라야 할 때"
+        "use_when": "무료 LLM API 키나 OpenAI 호환 엔드포인트가 필요하고, 코딩 에이전트에 연결할 무료 모델을 찾을 때"
       }
     },
     "nekocode/filetree-skill:skills/filetree/SKILL.md": {
@@ -31980,17 +31950,17 @@
     "qixing-jk/all-api-hub:.agents/skills/sponsor-catalog/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dcbd7fde119f67d03af791bd9656cccea46d871a",
+      "skill_md_hash": "e0f937218719d677e62023814d5d82937a3fc830",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
         "code_evidence": "Run `git status --porcelain` and preserve unrelated work.",
-        "network_evidence": "Read public documentation or check ordinary non-affiliate links when needed to establish the findings",
+        "network_evidence": "Read public documentation or check ordinary non-affiliate links when needed to establish the findings;",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "all-api-hub 저장소의 스폰서 카탈로그, 제휴 소개 문구, 로고 자산, README와 문서의 스폰서 목록을 함께 점검하고 갱신하는 절차를 안내합니다. 기존 스폰서 항목과 공개 JSON 카탈로그 버전을 찾아 어디를 고쳐야 하는지 정리하며, 스폰서 추가나 변경 요청에 맞춰 누락된 표시 위치를 확인합니다. 단순 문서 수정이 아니라 스폰서 관련 변경과 감사에 쓰이며, 계정 연동 가능 여부는 확인된 정보로만 판단합니다.",
+        "summary_ko": "all-api-hub 저장소에서 스폰서 카탈로그, 제휴 소개 문구, 아이콘과 자산, README·문서의 스폰서 목록을 함께 맞춰 갱신하는 절차를 안내합니다. 기존 스폰서를 감사하거나 새 스폰서를 추가할 때 어느 파일을 고쳐야 하는지 찾고, 사용자가 준 문구와 링크를 보존한 채 공개 JSON 스키마까지 검토하도록 돕습니다. 단순한 문서 수정에는 쓰지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32000,11 +31970,11 @@
           "use_cases": [
             "스폰서 카탈로그 관리",
             "제휴 문구 갱신",
-            "README 스폰서 목록 동기화",
-            "공개 JSON 카탈로그 점검"
+            "README 스폰서 목록 수정",
+            "스폰서 아이콘 자산 정리"
           ]
         },
-        "use_when": "all-api-hub에 새 스폰서를 추가하거나 기존 스폰서의 문구, 로고, 카탈로그 순서를 바꿔야 할 때"
+        "use_when": "all-api-hub에 새 스폰서를 추가하거나 기존 스폰서 정보를 바꾸면서 README, 문서, 공개 카탈로그를 함께 맞춰야 할 때"
       }
     },
     "qtzx06/yolodex:.agents/skills/label/SKILL.md": {
@@ -38581,32 +38551,31 @@
     "teydra/openautark:apps/desktop/resources/skills/autark/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d98e9e914c507a33628a617cad2cb4cc13ac562c",
+      "skill_md_hash": "e44b6e686e6ed5e0251e5ee8a0fcf90dca85eb53",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "knowledge.open autark/<page>",
-        "network_evidence": "Notion, GitHub, Slack, Home Assistant, any MCP server, a mailbox, sending or reading mail, a REST API",
+        "code_evidence": null,
+        "network_evidence": "- Notion, GitHub, Slack, Home Assistant, any MCP server, a mailbox, sending or reading mail, a REST API:",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Autark 앱 자체에 대한 질문을 처리하며, 설정 변경, 화면 테마, 대시보드와 위젯, 모델과 제공자, 외부 앱 연결 같은 작업을 어디서 어떻게 해야 하는지 안내합니다. 필요한 항목을 찾아 해당 페이지를 열어 확인한 뒤 변경을 적용하고, 실제로 반영됐는지 다시 읽어 확인하는 흐름으로 진행합니다. 앱이 동작하지 않을 때의 점검 방법도 함께 다룹니다.",
+        "summary_ko": "Autark 앱 자체에 대한 질문이나 설정 변경을 도와줍니다. 설정, 화면 스타일, 대시보드와 플러그인, 모델과 제공자, 외부 앱 연결 등 질문에 맞는 안내 페이지를 골라 파일 위치와 호출 방법을 확인한 뒤 직접 바꿉니다. 변경 후에는 실제로 반영됐는지 다시 읽어 확인하고, 무엇이 바뀌었는지 한 줄로 알려 줍니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "general",
             "developer"
           ],
           "use_cases": [
             "Autark 설정 변경",
-            "앱 화면 테마 조정",
-            "대시보드 및 플러그인 구성",
-            "외부 앱 연결",
-            "앱 오류 점검"
+            "플러그인 제작",
+            "앱 문제 해결",
+            "외부 앱 연결"
           ]
         },
-        "use_when": "Autark에서 설정이나 화면을 바꾸거나 위젯, 플러그인, 외부 앱 연결을 추가하려는데 방법을 모를 때"
+        "use_when": "Autark에서 모델 제공자를 바꾸거나 화면 색을 조정하고 싶은데 어디서 어떻게 바꾸는지 모를 때"
       }
     },
     "thedaviddias/skill-check:docs/skills/split-into-references/SKILL.md": {
@@ -38669,30 +38638,31 @@
     "thedotmack/claude-mem:cowork/skills/top-of-mind/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d48b49b604f81f1db23e47775ccfaebc99cfb999",
+      "skill_md_hash": "75fe7641d06c75bd73657c9ac2404e1339816a8e",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Both come from the cmem.ai memory connector (the plugin's Connectors tab).",
         "category": "ai-agents",
-        "code_evidence": null,
+        "code_evidence": "A how-to graph, the steps of the jobs they keep asking for, is imported on their computer with `npx claude-mem top-of-mind import <path>`; its steps reach this list once cmem.ai reads them.",
         "network_evidence": "Marks made here reach their computers through Cloud Sync, and marks made there show up here.",
         "requires_external_account": true,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "사용자가 반복해서 말한 규칙과 작업별로 지정한 도구를 cmem.ai 메모리에 짧은 목록으로 정리해 두고, 프롬프트마다 맞는 항목만 에이전트에 알려 줍니다. 잘못된 도구를 고쳐 준 기록이 쌓이면 목록에서 우선순위가 바뀌고, 오래 다시 쓰이지 않은 항목은 자연스럽게 밀려납니다. 하위 에이전트에게 작업을 맡기기 전에 어떤 규칙과 도구가 맞는지 확인해 지시문에 넣을 수도 있습니다.",
+        "summary_ko": "사용자가 반복해서 말한 작업 규칙과 용도별 도구를 짧은 목록으로 기억해 두고, 프롬프트마다 맞는 항목만 에이전트에게 전달하는 Claude-Mem용 스킬입니다. 목록은 다시 언급되면 위로 올라가고, 잘못된 도구 사용이 교정되면 내려가며, 오래 언급되지 않으면 자연스럽게 밀려납니다. 하위 작업을 맡기기 전에 관련 규칙과 도구를 골라 전달하는 데도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "에이전트 규칙 관리",
-            "도구 지정",
-            "메모리 기반 설정"
+            "작업 규칙 기억",
+            "도구 선택 교정",
+            "하위 에이전트 지시문 작성",
+            "프롬프트별 규칙 전달"
           ]
         },
-        "use_when": "같은 규칙을 여러 번 말하거나 에이전트가 엉뚱한 도구를 써서 고쳐 줘야 할 때"
+        "use_when": "같은 작업 규칙을 반복해서 말하거나 특정 작업에 쓸 도구를 지정했을 때, 또는 하위 에이전트에게 맡길 작업 지시문을 쓰기 전에 관련 규칙을 고르고 싶을 때"
       }
     },
     "thedotmack/claude-mem:plugin/skills/build-and-release/SKILL.md": {
@@ -40294,36 +40264,6 @@
           ]
         },
         "use_when": "여러 플랫폼에 올릴 콘텐츠를 준비하면서 어떤 자체 미디어 스킬이나 도구를 설치해야 할지 모를 때"
-      }
-    },
-    "undertone0809/rudder:.agents/skills/maintainer/release-maintainer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "69fbfa994dcf21485fdedd118380cd50841f3508",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "Rudder 발행에 필요한 npm 신뢰 발행 설정과 GitHub 환경 권한이 필요합니다.",
-        "category": "development",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
-        "network_evidence": "Release workflow를 dispatch하고 npm, GitHub Releases에서 상태를 읽어 공개 표면을 확인합니다.",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "Rudder 릴리스를 점검하고 준비하며 실행, 복구, 검증까지 이어 주는 메인테이너 가이드입니다. npm 패키지, GitHub Release, Desktop 자산, 태그, dist-tag, 변경 기록, 설치 확인을 같은 소스 커밋 기준으로 맞춰 확인합니다. 상황에 맞는 절차 문서 하나만 골라 읽고, 정식 릴리스와 카나리 배포, 롤백, 부분 실패 복구를 다룹니다. 읽기 전용 준비 상태 확인과 직접 발행 요청을 모두 처리합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "릴리스 배포",
-            "릴리스 점검",
-            "배포 복구",
-            "npm dist-tag 관리",
-            "설치 검증"
-          ]
-        },
-        "use_when": "Rudder 정식 버전을 배포하거나 npm·GitHub Release·Desktop 산출물이 일부만 올라가 복구가 필요할 때"
       }
     },
     "uni-helper/skills:skills/vite/SKILL.md": {
@@ -42559,29 +42499,31 @@
     "xixihhhh/ai-short-drama-skill:skills/dramake-anti-slop-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "74abccc779a9a132597c3176cba2856a25e79371",
+      "skill_md_hash": "303e4b779c7138f1ff8438ddac39e51cfecc236d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "other",
         "code_evidence": "python3 scripts/init_project.py --clean-script qa/script-draft.md deliverables/script.md",
         "network_evidence": "npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "AI로 만든 짧은 드라마 영상 클립을 편집에 넣기 전에 네 단계로 검수하는 QA 절차입니다. 인물과 소품의 일관성, 물리적 접촉과 공간 연속성, 무음 상태에서 희극 연출이 읽히는지, 음성과 입 모양이 맞는지를 실제 프레임과 오디오로 확인합니다. 후보 영상은 점수표로 비교해 가장 작은 수정 방법을 고르고, 내부 QA 파일이 사용자용 대본에 섞이지 않도록 확인하는 게이트도 함께 제공합니다.",
+        "subcategory": "misc",
+        "summary_ko": "AI로 만든 숏드라마 영상 클립을 편집 타임라인에 넣기 전에 검수하는 체크 절차입니다. 줄거리 이해, 캐릭터와 소품 일관성, 물리와 연속성, 코미디 전달력, 음성과 입 모양을 나눠 확인하고, 후보 클립을 점수로 비교해 가장 작은 수정 방법을 고릅니다. 내부 QA 자료와 사용자에게 보낼 최종본을 분리하는 검사도 포함합니다. 전체 Dramake 자료 묶음이 설치되어 있으면 관련 스크립트로 검증을 돌립니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general"
+            "general",
+            "designer"
           ],
           "use_cases": [
-            "AI 영상 QA",
-            "영상 클립 검수",
-            "숏드라마 제작 점검"
+            "AI 영상 클립 검수",
+            "캐릭터 일관성 점검",
+            "영상 편집 전 QA",
+            "숏드라마 제작 검증"
           ]
         },
-        "use_when": "AI 영상 클립을 편집 타임라인에 넣기 전에 인물 불일치나 물리 오류, 입 모양 오류가 있는지 점검해야 할 때"
+        "use_when": "AI로 만든 숏드라마 클립이 편집 타임라인에 들어가기 전에 얼굴, 물리, 음성 문제를 걸러내야 할 때"
       }
     },
     "xobotyi/cc-foundry:plugins/backend/skills/statsd/SKILL.md": {
@@ -44691,11 +44633,6 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "1a4279fadad116810fd6e6b5470562b48ea798e9"
-    },
-    "comol/ai_rules_1c:content/skills/1c-impact/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 2 errors",
-      "skill_md_hash": "d1127bcf9bb93aceaf2f8f1a4549db1f1f3216fe"
     },
     "datopian/portaljs:skills/portaljs-add-geo/SKILL.md": {
       "prompt_version": "v6",

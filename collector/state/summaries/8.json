@@ -326,31 +326,31 @@
     "7onez/cti-expert:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fd129bb577ebeb1cb9dfa6284586b868832df902",
+      "skill_md_hash": "fe78eda5a5ed0ff0096c8e801b5a4885463ae329",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "uv run scripts/proxy/proxy.py add http://user:pass@host:3128 --label res-1",
-        "network_evidence": "1. Static fetch first for plain HTML pages (WebFetch, curl, or `pivot_extract.py <url>`)",
+        "code_evidence": "1. Static fetch first for plain HTML pages (WebFetch, curl, or `pivot_extract.py <url>`)",
+        "network_evidence": "5. Fall back to archive (Wayback) → web search → web fetch → direct curl — no investigation blockers",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "대상 도메인, 사람, 이메일, 사용자명, 전화번호 등을 입력하면 공개 정보를 조사해 출처와 신뢰도를 붙인 분석 결과를 정리합니다. 도메인의 하위 도메인, 인증서, 웹 인프라 연결고리를 따라가며 같은 운영자로 보이는 대상을 묶고, 근거가 약한 연결은 후보로 구분합니다. 결과는 요약본과 상세 보고서 형태로 받을 수 있습니다.",
+        "summary_ko": "도메인, IP, 이메일, 사용자명, 전화번호 중 하나를 대상으로 넣으면 연결된 인프라와 계정, 유출 흔적을 단계적으로 따라가며 조사합니다. 각 발견 사항에 출처와 신뢰도가 붙고, 확인된 연결과 추정 연결을 구분해 분석가용 보고서로 정리합니다. 여러 출처를 교차 확인하므로 같은 운영자로 보이는 대상들을 묶는 작업에 활용할 수 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "researcher",
-            "data"
+            "researcher"
           ],
           "use_cases": [
-            "위협 인텔리전스 조사",
-            "도메인 인프라 분석",
             "OSINT 조사",
-            "유출 정보 확인"
+            "도메인 인프라 추적",
+            "사기 사이트 점검",
+            "유출 자격증명 조회",
+            "사이버 위협 보고서"
           ]
         },
-        "use_when": "의심스러운 도메인이나 이메일이 어떤 인프라와 연결되는지 출처가 붙은 보고서로 확인해야 할 때"
+        "use_when": "의심스러운 도메인이나 사기 조직의 연결된 사이트와 운영자 흔적을 보고서로 정리해야 할 때"
       }
     },
     "917dhj/deeppapernote:skills/research-memory/SKILL.md": {
@@ -1119,17 +1119,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-openclaw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1edbac1dad61072bb15cf456af2d75fe6f40bbf9",
+      "skill_md_hash": "0e9c6eee15044fb2e584d7c6dfc460f1c6c94e94",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Run exactly this script from the installed skill directory for full install:",
+        "account_evidence": "Alibaba Cloud Model Studio/DashScope/百炼 API Key is pay-as-you-go unless the",
         "category": "ai-agents",
         "code_evidence": "python3 /home/ecs-user/.copilot-shell/skills/install-openclaw/scripts/install_openclaw.py \\",
-        "network_evidence": "Uses npm registry `https://registry.npmmirror.com` by default; override with `--npm-registry`.",
+        "network_evidence": "npm registry `https://registry.npmmirror.com` by default; override with `--npm-registry`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "알리바바 클라우드 Model Studio API 키와 요금제(従量 결제, Coding Plan, Token Plan)를 골라 로컬 OpenClaw를 설치하고 설정합니다. 모델 엔드포인트를 먼저 점검한 뒤 Node.js와 npm이 없으면 설치하고, 설정 파일을 쓰고, 게이트웨이를 실행해 실제 메시지로 동작을 확인합니다. 필요하면 DingTalk 채널도 함께 설정할 수 있습니다.",
+        "summary_ko": "알리바바 클라우드 Model Studio(百炼) API 키와 요금제를 기준으로 로컬 OpenClaw를 설치하고 설정하는 스킬입니다. 모델 엔드포인트를 먼저 확인한 뒤 Node.js와 OpenClaw 설치, 설정 파일 작성, 로컬 게이트웨이 시작까지 한 번의 스크립트 실행으로 진행하며, 마지막에 실제 메시지 응답으로 동작을 검증합니다. 필요하면 DingTalk 채널 연결도 설정할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1138,11 +1138,12 @@
           ],
           "use_cases": [
             "OpenClaw 설치",
-            "모델 API 키 설정",
-            "로컬 게이트웨이 구성"
+            "알리바바 클라우드 모델 설정",
+            "로컬 게이트웨이 구성",
+            "DingTalk 채널 연결"
           ]
         },
-        "use_when": "OpenClaw를 처음 설치하면서 알리바바 클라우드 Model Studio API 키와 요금제를 한 번에 연결해야 할 때"
+        "use_when": "알리바바 클라우드 API 키로 로컬 OpenClaw를 처음 설치하고 모델 연결까지 한 번에 마쳐야 할 때"
       }
     },
     "agenticresourceregistry/agenticresourceregistry:observal_cli/skills/observal-agents/SKILL.md": {
@@ -39220,35 +39221,6 @@
         "use_when": "운영 서버에 배포하기 직전에 빌드, 환경 설정, 의존성 상태를 한 번에 확인해야 할 때"
       }
     },
-    "undertone0809/rudder:.agents/skills/maintainer/agent-work-reviewer-maintainer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "8f3551f1dfadaf4ae13ea8fa4c2520b23e845a5c",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Judge whether the work solved the right problem, produced a coherent Rudder",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "code-quality",
-        "summary_ko": "Rudder 저장소의 변경안이나 제안서를 의도, 정확성, 제품 품질, 근거 측면에서 독립적으로 검토해 수락, 근거 보완 필요, 거절 중 하나로 판정합니다. 판정과 함께 근거와 영향을 밝힌 실행 가능한 지적 사항과 수렴 방향을 제시하며, 수정 작업이나 최종 블랙박스 검증은 맡지 않습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "코드 리뷰",
-            "변경안 검토",
-            "제품 품질 점검"
-          ]
-        },
-        "use_when": "Rudder에 올라온 변경안이나 구현 조각이 요청 의도에 맞는지 머지 전에 독립적으로 검토해야 할 때"
-      }
-    },
     "unitoneai/securityskills:roles/soc-analyst/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39927,63 +39899,6 @@
         "use_when": "특정 기업의 데이터 유출 소문을 확인하려고 랜섬웨어 단체의 유출 사이트와 관련 자료를 찾아야 할 때"
       }
     },
-    "vincentkoc/dotskills:skills/agent-device-lab/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d74bae564d09601dd0f62c67d2829cadec47f990",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "including supported hardware/OS and region, the same Apple Account with 2FA,",
-        "category": "testing",
-        "code_evidence": "npx skills add callstack/agent-device --skill agent-device",
-        "network_evidence": "npx skills add callstack/agent-device --skill agent-device",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "맥과 실기기 한 대(안드로이드 또는 아이폰)를 인가된 테스트에 쓸 수 있는 상태로 점검하고 맞춥니다. 기기 신뢰, 개발자 모드, Xcode 상태처럼 막히는 지점을 찾아 무엇을 준비해야 하는지 보고하며, 기기가 준비되면 제한된 상호작용 한 번으로 결과를 확인합니다. 아이폰 미러링을 설정할 때도 같은 방식으로 요구 조건을 확인합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "실기기 테스트 준비",
-            "ADB 기기 점검",
-            "Xcode 기기 신뢰 확인",
-            "아이폰 미러링 설정"
-          ]
-        },
-        "use_when": "안드로이드 실기기나 아이폰으로 앱 테스트를 하기 전에 맥의 도구와 기기 연결 상태를 확인해야 할 때"
-      }
-    },
-    "vincentkoc/dotskills:skills/codebase-memory-mcp/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "674e63402e6fdd4387481f82542b0de0fbd874a8",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "- `scripts/codebase-memory-graph.sh init --repo \"$(git rev-parse --show-toplevel)\" --mode full`",
-        "network_evidence": "   - Use `search_graph`, `trace_path`, and `get_code_snippet` before broad text scans.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "codebase-memory-mcp 그래프를 Git 저장소 기준으로 만들고 검증해, 코드 탐색을 그래프 조회로 시작할 수 있게 합니다. 여러 워크트리는 하나의 소유 체크아웃 그래프를 공유하도록 정리하고, 요청하면 브라우저 뷰어를 열 수 있습니다. 중복된 워크트리 캐시는 점검 목록을 먼저 만들고 검토한 뒤 정리합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드베이스 그래프 구축",
-            "의존성 분석",
-            "워크트리 캐시 정리"
-          ]
-        },
-        "use_when": "여러 브랜치 워크트리로 작업하는 저장소의 코드 그래프를 만들거나, 중복으로 쌓인 그래프 캐시를 정리해야 할 때"
-      }
-    },
     "viprasol-tech/claude-video-editing-skills:plugins/video-studio/skills/accessibility-pack/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40305,7 +40220,7 @@
     "vshulcz/deja-vu:antigravity-plugin/skills/deja-history/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fdcfb0990781f4718f943b6084d687561610982a",
+      "skill_md_hash": "25b050cab4d2e448b4c0e02f65b4ca2c2f255803",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -40315,21 +40230,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "이 머신에서 여러 AI 코딩 도구로 나눈 과거 세션을 검색해, 이미 정한 명명 규칙, 금지된 도구, 병합 전 필수 점검 같은 결정 사항을 찾아 줍니다. 파일 수정, 오류 재분석, 도구 추천 전에 관련 기록을 먼저 확인하도록 돕습니다. 검색은 이 사용자의 세션 기록에만 적용되며 외부 문서는 찾지 않습니다.",
+        "summary_ko": "이 머신에서 여러 AI 코딩 도구로 나눈 과거 세션을 검색해, 사용자가 이미 정한 명명 규칙, 금지된 도구, 머지 전 필수 점검 같은 내용을 찾아 줍니다. 파일이나 오류 문자열 같은 정확한 용어로 찾고, 관련 기록이 있으면 그 맥락을 보고 작업에 반영합니다. 원래 설치 전 기록까지 포함해 검색합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
             "과거 세션 검색",
             "결정 사항 확인",
-            "오류 원인 재사용",
-            "파일 변경 이력 확인"
+            "오류 재발 방지",
+            "코드 변경 이력 조회"
           ]
         },
-        "use_when": "이전에 정한 규칙이나 이미 시도한 해결책이 있는지 확인하고 싶을 때"
+        "use_when": "이전에 정한 결정이나 고친 오류를 다시 조사하지 않으려고 파일 수정이나 머지 전에 과거 세션을 찾아봐야 할 때"
       }
     },
     "vstorm-co/agenticos:.claude/skills/frontend-feature/SKILL.md": {
@@ -41448,17 +41362,17 @@
     "xixihhhh/ai-short-drama-skill:skills/dramake-delivery-qa/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f71989550f60f1b81f29c33c3d6c1f3004c5a9ab",
+      "skill_md_hash": "73127f87bdeb2f4b9cf0efef836f7174bea8e7bd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
         "code_evidence": "python3 scripts/render_roughcut.py --timeline edit-timeline.csv --out-dir dist-review/",
-        "network_evidence": "`npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.39.0/hotclip-mcp-0.39.0.tgz`",
+        "network_evidence": "npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.39.0/hotclip-mcp-0.39.0.tgz",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "승인된 클립과 편집 기록을 검증해 러프컷 미리보기 영상, 휴대폰 화면 비율의 스토리보드 HTML, EDL, 편집 프로그램용 프로젝트, 공통 매니페스트 파일로 묶어 줍니다. 내보내기 전에는 세로 화면 규격, 자막 시간, 오디오 유무, 장면 전환 지점을 점검해 납품 전 문제를 찾도록 돕습니다.",
+        "summary_ko": "Dramake 스킬은 검수를 마친 클립과 편집 계획을 검증한 뒤 편집용 러프컷 영상, 휴대폰 화면 비율의 HTML 스토리보드, EDL, 젠잉(剪映) 초안, shot-manifest.json을 한 번에 만들어 줍니다. 최종 영상은 자막 위치와 오디오, 장면 전환을 점검해 편집 전에 문제를 찾아냅니다. 완성된 결과물을 다른 편집 도구로 넘길 수 있는 데이터 묶음을 정리하는 것이 핵심입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41466,13 +41380,13 @@
             "marketer"
           ],
           "use_cases": [
-            "숏폼 영상 납품",
-            "러프컷 미리보기",
-            "편집 프로그램 패키지",
-            "자막 점검"
+            "러프컷 생성",
+            "편집 프로그램 연동",
+            "스토리보드 제작",
+            "자막 및 내보내기 점검"
           ]
         },
-        "use_when": "승인된 AI 생성 클립을 편집 프로그램에서 이어 쓸 수 있는 러프컷 묶음으로 정리하고 최종 납품 전 점검이 필요할 때"
+        "use_when": "검수된 AI 영상 클립을 러프컷과 편집 프로그램용 파일로 정리해 넘겨야 할 때"
       }
     },
     "xopoko/build-swift-apps:skills/app-icon-studio/SKILL.md": {
@@ -42086,31 +42000,31 @@
     "yrui-cmd/cell:skills/cell_su7/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b7ccc509a9378be4372cbca7b982ab9dae7fb7f2",
+      "skill_md_hash": "7ce510e530ae29ebd9a035744af6ca53b937fe7b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Before uploading, determine the expected cost. When it exceeds 1 credit, ask `본장 이미지...`",
-        "category": "documents",
+        "account_evidence": "Xiaomiao API 키가 필요합니다. If no key was supplied and no existing secure credential verifies, ask once for the key.",
+        "category": "design",
         "code_evidence": "python scripts/run_cell_su7.py --input-image <cleaned-image> --text-manifest <text.json> --output-root <directory> --application ppt|ai --background --thread-id <original-thread-id> --authorize-wake",
-        "network_evidence": "Preserve the original image, validate true vector output; 小描 remote recognition — 'Before submitting the verified cleaned image' with 'submit that returned image directly for path recognition'",
+        "network_evidence": "Slack이나 Google Drive 같은 외부 서비스에서 자료 가져오기 대신 小描 이미지 인식 서비스에 이미지를 올려 결과 SVG를 내려받습니다.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "cell_su7은 이미지를 편집 가능한 PowerPoint나 Illustrator 작업물로 재구성하는 스킬입니다. 원본 이미지의 글자를 기록해 두고 글자를 지운 뒤 벡터로 식별하며, 식별이 끝나면 텍스트를 다시 살아 있는 문자로 복원합니다. 선택한 방식에 따라 빠른 드래그 방식이나 세부 따라 그리기 방식으로 그리는 과정을 보여 주고, 동작을 담은 MP4 동영상도 만들 수 있습니다.",
+        "subcategory": "visual-design",
+        "summary_ko": "이미지를 편집 가능한 PowerPoint나 Illustrator 작업물로 재구성하고, 원본의 글자는 수정 가능한 텍스트로 되살리는 도구입니다. 먼저 이미지에서 글자를 지운 뒤 소비자가 고른 이미지 인식 결과를 받아 텍스트를 복원하고, 빠른 드래그 미리보기, 세부 경로 따라 그리기, 동영상 재생 중 하나로 과정을 보여 줍니다. 결과 파일은 PPTX 또는 AI 형식으로 저장되며, 동영상 선택 시 MP4도 생성됩니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
             "general"
           ],
           "use_cases": [
-            "이미지 벡터 변환",
-            "PPT 편집 자료 만들기",
-            "Illustrator 벡터 작업",
+            "이미지 벡터화",
+            "PPT 편집 파일 제작",
+            "일러스트레이터 작업",
             "텍스트 복원"
           ]
         },
-        "use_when": "이미지를 PPT나 Illustrator에서 수정 가능한 벡터 도형과 글자로 바꿔야 할 때"
+        "use_when": "사진이나 그림을 PPT나 일러스트레이터에서 고쳐 쓸 수 있는 벡터 도안으로 바꾸고 싶을 때"
       }
     },
     "ysskrishna/ai-agent-skills:skills/creative-thinking/SKILL.md": {

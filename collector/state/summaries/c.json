@@ -3578,17 +3578,17 @@
     "archcore-ai/archcore:plugins/archcore-copilot/skills/init/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cb89c500cd4f41b68528ab756fcf1b2a6ef821ce",
+      "skill_md_hash": "9e7edc4e190be2359267f87aa48161296fee185a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Call `mcp__archcore__init_project()` exactly once (pre-gate infrastructure",
-        "network_evidence": "Call `mcp__archcore__list_documents(source=\"local\", types=[\"plan\"], tags=[\"import-plan\"])` for the import plan.",
+        "code_evidence": "    run the CLI availability check and the `cli-gte 0.7.0` host-wiring version gate",
+        "network_evidence": "The canonical installer is documented at https://docs.archcore.ai/start/install/; never suggest another install channel.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "저장소를 읽어 Archcore의 .archcore/ 문서 기반을 처음 채워 줍니다. MCP 설정과 훅, CLAUDE.md·AGENTS.md 관리 블록을 연결하고, 기존 에이전트 지침과 ADR, 코드 구조에서 스택 규칙, 실행 가이드, 데이터 모델, 아키텍처 개요 같은 초기 문서를 만듭니다. 생성 전에 한 번 미리보기를 보여 주고 확인을 받은 뒤에만 파일을 씁니다. import 모드에서는 기존 문서를 네이티브 문서로 변환하고, refresh 모드에서는 이후 추가된 스키마나 설정을 반영합니다.",
+        "subcategory": "notes-calendar",
+        "summary_ko": "저장소를 처음 설정할 때 Archcore 호스트 연결(MCP 설정, 훅, CLAUDE.md/AGENTS.md 관리 블록)을 맞추고, 기존 코드와 작성된 문서를 살펴 .archcore/에 기술 스택 규칙, 실행 가이드, 데이터 모델, 아키텍처 개요, 핵심 모듈 명세 같은 초기 문서를 만듭니다. 생성 전에 미리보기를 보여 주며 확인을 받은 뒤에만 파일을 씁니다. import 모드로 CLAUDE.md, ADR, 문서 사이트의 내부 페이지를 네이티브 문서로 옮기고, refresh 모드로 이후 추가된 스키마나 설정을 반영할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3597,12 +3597,12 @@
           ],
           "use_cases": [
             "Archcore 초기 설정",
-            "저장소 문서 초기화",
-            "CLAUDE.md 마이그레이션",
-            "ADR 가져오기"
+            "프로젝트 문서 초기 구성",
+            "CLAUDE.md 및 ADR 가져오기",
+            "호스트 설정 연결"
           ]
         },
-        "use_when": "새로 클론한 저장소에 Archcore를 처음 설정하거나 기존 CLAUDE.md와 ADR을 Archcore 문서로 옮겨야 할 때"
+        "use_when": "새로 클론한 저장소에서 Archcore를 처음 설정하거나 CLAUDE.md와 ADR 문서를 Archcore 문서로 옮겨야 할 때"
       }
     },
     "archcore-ai/archcore:plugins/archcore/skills/plan/SKILL.md": {
@@ -14828,30 +14828,29 @@
     "gal-a/qikly:.claude/skills/qikly/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ac909ae72188fb9f169eac42768556819d4399c6",
+      "skill_md_hash": "42ceba8a8a508c22516e3120b989834a56523556",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Review tests before running them.",
-        "network_evidence": "For separate provider calls, confirm authorization for the provider, inputs and cost.",
+        "code_evidence": "In the target project, check `--version` with the same command you will",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "qikly는 명세에서 인수 기준을 뺀 채로 코드를 쓰는 에이전트와 테스트를 쓰는 과정을 나눠, 실패할 수 있는 테스트를 만들도록 돕는 도구입니다. 파이썬 모듈을 대상으로 명세에서 테스트를 작성하고, 이미 통과하는 pytest 테스트 모음은 코드에 결함을 심어 얼마나 잡아내는지 점검합니다. 명세가 검증 가능한지 따져 보는 데에도 쓸 수 있습니다.",
+        "summary_ko": "qikly 도구로 명세에서 테스트를 먼저 만들고, 그 명세의 인수 기준은 코드를 작성하는 에이전트에게 보이지 않게 두는 Python·pytest용 스킬입니다. 기존에 통과하는 테스트 모음이 있다면 코드에 일부러 결함을 심어 테스트가 실제로 실패하는지 점수로 확인할 수 있습니다. 명세가 테스트 가능한지 먼저 따져 보는 데에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "명세 기반 테스트 작성",
-            "기존 테스트 스위트 점검",
+            "테스트 스위트 점검",
             "명세 테스트 가능성 검토"
           ]
         },
-        "use_when": "기존 테스트가 모두 통과하는데도 믿기 어려워, 명세만 보고 실패할 수 있는 테스트를 새로 만들어야 할 때"
+        "use_when": "기존 테스트가 통과해도 믿기 어려워 명세를 기준으로 테스트를 새로 작성해야 할 때"
       }
     },
     "galleonlabs/hypergrok-trading-desk:skills/desk-operating-model/SKILL.md": {
@@ -23061,17 +23060,17 @@
     "loopx-project/loopx:skills/loopx-pr-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e8032f6d4a43371f60a260a3ace65a58414f6c26",
+      "skill_md_hash": "15cad96b1b5721adcc1bb103b5eb268c89a27f97",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use `loopx-pr-merge` for approval or merge actions.",
+        "account_evidence": null,
         "category": "development",
         "code_evidence": "Run `loopx pr-review` first, execute the capability-owned review plan for each selected exact head",
         "network_evidence": "Run `loopx pr-review` first, execute the capability-owned review plan for each selected exact head",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "LoopX CLI로 PR 대기열을 불러와 선택한 정확한 head 커밋마다 리뷰 계획에 따라 근거를 확인하고, 검증된 발견 사항을 담은 한국어 중심의 전체 리뷰를 작성해 게시합니다. 승인이나 머지는 이 스킬이 맡지 않으며 PR 머지 단계는 별도 스킬로 넘깁니다.",
+        "subcategory": "git",
+        "summary_ko": "LoopX CLI가 만든 리뷰 계획에 따라 PR 대기열의 각 PR을 정확한 head 커밋 기준으로 검토하고, 확인된 근거를 담은 한국어 중심 리뷰를 작성해 게시 전 검증까지 거치도록 돕습니다. 리뷰 기준과 판정 정책은 CLI가 제공하는 계획을 따르며, 승인과 병합은 별도 스킬로 넘깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -23083,7 +23082,7 @@
             "리뷰 대기열 관리"
           ]
         },
-        "use_when": "여러 PR의 리뷰 대기열을 상태나 기간 조건으로 골라 근거 중심의 한국어 리뷰를 일괄 작성해야 할 때"
+        "use_when": "여러 GitHub PR을 한꺼번에 검토해 근거 있는 리뷰를 남기고 싶을 때"
       }
     },
     "lukapiskorec/craftbot:skills/modular-grids-and-panelization/SKILL.md": {
@@ -23846,31 +23845,31 @@
     "marker-inc-korea/autorag:skills/autorag-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "27c85c93a4c14ae4c14f3c62e1e8f9dc019a4abf",
+      "skill_md_hash": "aa6b51adc845faf52ce8d2b13c0ca1399e61d0b2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Dazzi Models `/login` (check with",
+        "account_evidence": "Jev is required: AutoRAG cannot answer without it.",
         "category": "ai-agents",
         "code_evidence": "command -v autorag >/dev/null || bun install -g @autorag/librarian",
         "network_evidence": "command -v autorag >/dev/null || bun install -g @autorag/librarian",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AutoRAG 문서 검색 도구를 설치하고 검색할 폴더, 검색 모델, 인덱스, 데이터소스를 설정해 주는 스킬입니다. 승인한 폴더를 색인해 로컬 문서에서 근거를 찾고, 설정 상태를 점검해 인덱스가 오래되었거나 연결이 실패할 때 복구 절차를 안내합니다. 자격 증명 값은 출력하지 않고 환경 변수 이름만 저장합니다. 외부 에이전트를 위한 MCP 서버 등록도 함께 다룹니다.",
+        "summary_ko": "AutoRAG 설치와 설정을 단계별로 안내하는 스킬입니다. 문서 폴더를 승인받아 색인을 만들고, 검색에 쓸 모델 하나를 설정한 뒤 상태와 건강 점검까지 확인합니다. 외부 코딩 에이전트가 쓰도록 autorag-mcp를 등록하는 과정도 포함하며, 인증 값은 화면에 출력하지 않고 환경 변수 이름만 저장합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
-            "AutoRAG 설치와 설정",
-            "문서 검색 인덱스 구축",
-            "MCP 서버 등록",
-            "데이터소스 연결"
+            "AutoRAG 설치",
+            "검색 모델 설정",
+            "문서 색인 구축",
+            "MCP 서버 등록"
           ]
         },
-        "use_when": "로컬 문서 폴더를 AutoRAG에 연결해 검색할 수 있게 설정해야 하거나 인덱스와 데이터소스 상태를 복구해야 할 때"
+        "use_when": "AutoRAG가 설치되지 않았거나 init, refresh, health가 실패하고 색인이 오래되어 문서 폴더를 새로 연결해야 할 때"
       }
     },
     "mart337i/odoo-skills:skills/grill-with-docs/SKILL.md": {
@@ -26489,17 +26488,17 @@
     "murphytrueman/design-system-ops:skills/ai-component-description/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a949cf9969660c25857ce820a28f5a9dbbd042b0",
+      "skill_md_hash": "8e4d86624130230d1e0c31f2167106f809f3f578",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Figma MCP",
         "category": "design",
-        "code_evidence": "Bash(cat:*), Bash(find:*), Bash(head:*), Bash(ls:*), Bash(sort:*), Bash(tail:*), Bash(wc:*)",
-        "network_evidence": "Figma MCP reads the current selection or a node URL, so if it returns nothing, ask the user to select the component or paste the node link.",
-        "requires_external_account": false,
+        "code_evidence": "Confirm that every path in this skill's frontmatter `references:` exists relative to this SKILL.md. If any is missing, stop: the install is incomplete, usually because a flattening installer (for exam",
+        "network_evidence": "Figma (MCP connected, or `integrations.figma` with a `file_key`): the component node, its variants, layer structure (for composition) and existing description.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "Figma 컴포넌트의 설명 필드에 넣을 수 있도록 목적, 속성, 잘못된 사용, 조합 규칙, 접근성, 사용 예시의 여섯 섹션으로 나눈 설명문을 만듭니다. 소스 코드, Storybook, Figma 등에서 확인한 내용만 담고, 확인되지 않은 항목은 미검증으로 표시합니다. 기존 설명이 있으면 먼저 보여 주고 어떻게 바꿀지 확인합니다. 완성된 설명은 채팅에 보여 주며, 쓰기 권한이 있는 Figma 연결이 있으면 사용자 승인 후 필드에 저장하고 다시 읽어 확인합니다.",
+        "summary_ko": "디자인 시스템 컴포넌트의 목적, 속성, 잘못된 사용 사례, 조합 규칙, 접근성, 사용 예시를 여섯 개 절로 나눈 설명문을 씁니다. 속성과 접근성 정보는 소스, 스토리북, 피그마에서 확인하고 확인할 수 없는 내용은 미검증으로 표시합니다. 완성된 설명은 피그마 컴포넌트 설명란에 붙여 넣을 수 있는 하나의 텍스트 블록으로 정리되며, 사용자가 승인하면 피그마에 직접 기록하고 다시 읽어 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26507,28 +26506,29 @@
             "developer"
           ],
           "use_cases": [
-            "Figma 컴포넌트 설명 작성",
-            "디자인 시스템 문서화",
-            "AI 에이전트용 컴포넌트 가이드"
+            "컴포넌트 설명 작성",
+            "피그마 설명 필드",
+            "접근성 계약 정리",
+            "디자인 시스템 문서화"
           ]
         },
-        "use_when": "AI 에이전트가 디자인 시스템 컴포넌트를 올바르게 쓰도록 Figma 설명 필드를 채워야 할 때"
+        "use_when": "디자인 시스템 컴포넌트를 피그마 MCP로 AI 에이전트가 올바르게 쓰도록 설명란을 채워야 할 때"
       }
     },
     "murphytrueman/design-system-ops:skills/change-communication/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b5af3fd80e1573291c5c4604c54bd8514c1aad24",
+      "skill_md_hash": "832ace87e478665e2139b2dfb9040df98ae67a44",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Read, Write, Grep, Glob, Bash(cat:*), Bash(ls:*), Bash(git log:*), Bash(git tag:*)",
+        "code_evidence": "Bash(git log:*), Bash(git tag --list:*)",
         "network_evidence": "Confirm that every path in this skill's frontmatter `references:` exists relative to this SKILL.md. If any is missing, stop: the install is incomplete, usually because a flattening installer (for exam",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "디자인 시스템에서 이미 결정된 변경을 릴리스 노트, 마이그레이션 가이드, 팀 공지로 정리합니다. 변경 유형과 영향 범위에 맞춰 공지 강도를 조절하고, 파괴적 변경에는 대상 팀에 직접 알리는 문구와 후속 일정을 함께 씁니다. Figma 라이브러리를 바꾸는 경우에는 디자이너용 게시 노트와 안내도 만듭니다. 확인되지 않은 날짜나 담당자는 목록으로 남깁니다.",
+        "summary_ko": "디자인 시스템에서 이미 결정된 변경을 릴리스 노트, 마이그레이션 가이드, 팀 공지로 정리합니다. 변경 유형과 영향 범위에 맞춰 공지 강도를 조절하며, 파괴적 변경에는 마이그레이션 안내와 직접 알림을, 패치에는 릴리스 노트 항목만 만듭니다. Figma 라이브러리를 바꾸는 경우 디자이너용 게시 노트와 공지도 함께 작성하고, 확정되지 않은 날짜나 담당자 같은 빈 항목은 맨 위에 목록으로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26540,10 +26540,10 @@
             "릴리스 노트 작성",
             "마이그레이션 가이드",
             "팀 변경 공지",
-            "Figma 라이브러리 공지"
+            "디자인 시스템 변경 안내"
           ]
         },
-        "use_when": "디자인 시스템의 컴포넌트 API가 깨지는 방식으로 바뀌어 여러 팀에 마이그레이션 안내를 보내야 할 때"
+        "use_when": "디자인 시스템의 파괴적 변경을 여러 팀과 디자이너에게 알려야 할 때"
       }
     },
     "mvanhorn/cli-printing-press:skills/printing-press-reprint/SKILL.md": {
@@ -37804,30 +37804,29 @@
     "timwuhaotian/killi:.agents/skills/refresh-metrics/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "92f86bb77c805a42b8b0a83611ac420456c8e91b",
+      "skill_md_hash": "39cf68bf67d4ab9363af8724c18df88111db9f91",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Apple silicon Mac, `kimi` and `claude` installed and signed in, and `mimo/mimo-v2.6-pro`",
-        "category": "devops",
-        "code_evidence": "KILLI_BIN=\"$PWD/releases/killi-arm64\" python3 scripts/bench.py  # or killi-linux-* on Linux",
+        "account_evidence": "`kimi` and `claude` installed and signed in, and `mimo/mimo-v2.6-pro`",
+        "category": "development",
+        "code_evidence": "KILLI_BIN=\"$PWD/target/release/killi\" python3 scripts/bench.py",
         "network_evidence": "npm install --prefix <dir> --ignore-scripts @opencode/cli",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "killi의 설치 용량, 실행 속도, 메모리 사용량, 첫 요청 입력 토큰을 Kimi Code 및 Claude Code와 다시 측정하고, 벤치마크와 기능 평가 차트를 새로 그린 뒤 README의 수치를 맞춰 고칩니다. 측정 전 확인할 사항과 측정 순서, 측정값이 흔들리는 원인을 함께 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "killi의 설치 크기, 시작 시간, 메모리, 첫 요청 입력 토큰을 Kimi Code와 Claude Code와 비교해 다시 측정하고, 벤치마크와 평가 차트를 새로 그린 뒤 README의 수치를 갱신하는 절차입니다. 릴리스 후나 도구가 업데이트된 뒤 최신 수치로 문서를 맞출 때 씁니다. 능력 평가는 토큰 비용이 커서 실행 전에 먼저 확인을 받도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "벤치마크 차트 갱신",
-            "성능 지표 측정",
-            "README 수치 갱신",
-            "토큰 사용량 비교"
+            "벤치마크 측정",
+            "성능 차트 갱신",
+            "README 수치 갱신"
           ]
         },
-        "use_when": "killi 새 릴리스 후 README의 크기·속도·메모리·토큰 수치와 벤치마크 차트를 갱신해야 할 때"
+        "use_when": "killi 릴리스 후 README의 크기, 메모리, 토큰 수치와 벤치마크 차트를 최신 값으로 맞춰야 할 때"
       }
     },
     "tinyfish-io/tinyfish-cookbook:12_Days_Of_Agents/form-outreach/SKILL.md": {
@@ -38294,6 +38293,35 @@
           ]
         },
         "use_when": "랜딩 페이지나 제품 화면의 시각 완성도를 높이고 싶은데 어떤 방향으로 디자인해야 할지 정해야 할 때"
+      }
+    },
+    "tradermonty/claude-trading-skills:skills/blind-backtest-replication/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd9bde95b1ef8c44214ee43f744daa5351059d77",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "python3 skills/blind-backtest-replication/scripts/replicate.py demo --output-dir reports/blind-demo",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "market-research",
+        "summary_ko": "독립 구현자가 고정된 전략 규칙을 같은 결과로 재현하는지 비교합니다. 리뷰어와 작성자 자료를 나누어 준비하고, 첫 제출물을 결과 공개 전에 고정한 뒤 날짜별 선정, 신호, 주문, 체결, 비중, 순자산을 차례로 대조해 처음 어긋난 지점을 찾아 보고서로 정리합니다. 일일 계좌 가치가 같아도 거래 내역이 다를 수 있음을 확인하는 데 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "백테스트 재현 검증",
+            "거래 내역 대조",
+            "전략 구현 차이 분석"
+          ]
+        },
+        "use_when": "같은 전략을 두 사람이 따로 구현했을 때 최종 자산은 같아도 어느 날 어떤 주문이 달랐는지 찾아야 할 때"
       }
     },
     "tradermonty/claude-trading-skills:skills/canslim-screener/SKILL.md": {

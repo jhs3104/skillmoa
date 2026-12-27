@@ -62,31 +62,31 @@
     "0x0funky/agent-sprite-forge:skills/video2dsprite/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff809cfc065b72c2e86a75bc13d986a82d7b8e5a",
+      "skill_md_hash": "a4d4d61cb7ada85b2a45ed78c3e5b9ad9b859c18",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The configured key is the owner's consent, so there is no per-call question.",
         "category": "design",
         "code_evidence": "python \"<skill-dir>/scripts/sprite_set.py\" run --plan <set>/set_plan.json",
-        "network_evidence": "Clips come from generate2dmedia `route_media.py`",
+        "network_evidence": "Clips come from generate2dmedia `route_media.py`, then:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "승인된 캐릭터 정지 이미지 하나로 idle, walk, run, attack 등 동작별 영상을 만들고, 배경을 투명하게 따서 프레임을 정렬한 뒤 게임용 스프라이트 세트로 묶어 줍니다. 각 동작은 검수와 재생성을 거치며, 결과물은 고정 캔버스 프레임, 투명 WebM, 패킹 MP4, PNG 대체본과 엔진 메타데이터로 나옵니다. 제공된 영상 클립도 같은 방식으로 처리합니다.",
+        "summary_ko": "승인된 캐릭터 원본 한 장에서 idle, walk, run, attack 등 동작별 영상 클립을 만들고, 배경을 제거해 프레임을 원본 위치에 맞춘 뒤 게임에 쓸 스프라이트 세트로 묶어 줍니다. 각 클립은 품질 검사를 거치며, 루프 또는 타이밍 조정을 거쳐 HD 또는 픽셀 아트로 마무리됩니다. 결과물은 고정 캔버스 프레임, 투명 WebM, 아이폰용 패킹 MP4, PNG 대체본과 엔진 메타데이터로 제공됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "캐릭터 애니메이션",
-            "스프라이트 시트 제작",
+            "2D 캐릭터 애니메이션",
+            "스프라이트 세트 제작",
             "영상에서 스프라이트 변환",
             "투명 WebM 및 MP4 패키징"
           ]
         },
-        "use_when": "승인된 캐릭터 한 장으로 걷기, 공격, 점프 등 여러 동작의 2D 게임 스프라이트를 영상으로 만들어야 할 때"
+        "use_when": "승인된 캐릭터 원본 그림 한 장으로 걷기, 뛰기, 공격 등 여러 동작의 게임용 애니메이션을 만들어야 할 때"
       }
     },
     "0xe1337/thesis-figure-skill:skills/thesis-figure-grill/SKILL.md": {
@@ -9857,17 +9857,17 @@
     "comol/ai_rules_1c:content/skills/1c-form-mockup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "673f9de64e6b31b638f09526129217b082e6176a",
+      "skill_md_hash": "e5777477322955aa9ba212832b03b4e16b7f347d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "testing",
         "code_evidence": "python -X utf8 formmockup.py compare mockup.json Form.form",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "1C 관리형 폼의 목업 JSON을 EDT나 XML로 내보낸 실제 폼과 비교해, 속성·요소·순서·중첩 구조의 차이를 한국어로 보고합니다. 또 HTML과 PNG 화면을 모아 명세 패키지(tz.md와 요소 표)를 만들어 줍니다. 차이가 없으면 종료 코드 0, 차이가 있으면 1, 입력 오류면 2를 돌려주며, 폼 자체나 승인된 모델은 고치지 않습니다.",
+        "subcategory": "qa",
+        "summary_ko": "1C 폼을 승인된 목업 모델과 비교해 속성, 요소, 순서, 중첩 구조의 차이를 한국어로 보고합니다. Form.form이나 Ext/Form.xml을 읽어 차이가 없으면 종료 코드 0, 차이가 있으면 1을 돌려줍니다. HTML 내보내기와 PNG 화면을 모아 tz.md와 패키지 디렉터리를 만들며, 모델을 함께 넣으면 요소 표도 생성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9875,12 +9875,12 @@
             "product"
           ],
           "use_cases": [
-            "1C 폼 구조 비교",
-            "명세 패키지 작성",
-            "목업 검수"
+            "1C 폼 검수",
+            "목업 구조 비교",
+            "화면 명세 패키지 생성"
           ]
         },
-        "use_when": "1C 폼 설계 목업과 실제 구현된 폼 구조가 일치하는지 확인하고, 그 결과를 명세 자료로 정리해야 할 때"
+        "use_when": "1C 관리형 폼이 승인된 목업 JSON과 구조가 맞는지 검수해야 할 때, 또는 화면 명세용 HTML과 PNG를 묶어 기술 명세 패키지를 만들어야 할 때"
       }
     },
     "compdfkit/compdf-skills:skills/compdf-ocr/SKILL.md": {
@@ -11340,17 +11340,17 @@
     "daydayup-xq/cns-skills:skills/cns-research-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1fc6cad7478701a175d683301a855dfb8c408d27",
+      "skill_md_hash": "25ea8ea6c18570c9e721759d4206ac8c3f1a97e9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 <skill_dir>/scripts/cns_lab.py status",
+        "code_evidence": "Use `python3 <skill_dir>/scripts/cns_lab.py`. Resume with `status --brief --track NAME` or `.cns/NOW.md` without reinitializing.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "연구를 시작하거나 이어갈 때 여러 설명이 맞서는 상황에서 다음에 무엇을 검증할지 고르도록 도와줍니다. 후보 가설을 3~5개 만들어 서로 비교하고, 각 후보가 맞다면 관찰될 중간 결과와 반증 조건을 정리합니다. 연구 기록은 질문별로 나누어 남기며, 계산 실험이 있는 프로젝트에서는 실행 기록과 지표 확인 절차를 함께 따릅니다.",
+        "summary_ko": "여러 설명이 맞서거나 다음에 무엇을 조사할지 정해야 하는 연구를 시작하거나 이어갈 때, 질문과 판단 기준을 정리하고 후보 가설을 비교해 다음 실험을 고르도록 돕습니다. 실험 결과와 근거를 질문별로 기록하고 다른 세션에서도 다시 찾아볼 수 있게 남기며, 컴퓨터 실험 프로젝트에서는 실행 기록과 데이터 등록을 함께 관리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11358,13 +11358,13 @@
             "data"
           ],
           "use_cases": [
-            "연구 방향 설정",
+            "연구 질문 정리",
             "가설 비교",
-            "실험 설계",
-            "연구 기록 관리"
+            "실험 기록 관리",
+            "실험 실행 관리"
           ]
         },
-        "use_when": "여러 가설이 경쟁하는데 다음에 어떤 실험을 먼저 해야 할지 정하기 어려울 때"
+        "use_when": "여러 가설이 맞서 있어 다음에 어떤 실험을 해야 할지 정하고, 진행 중인 연구를 세션마다 이어가야 할 때"
       }
     },
     "daymade/claude-code-skills:cli-demo-generator/SKILL.md": {
@@ -16319,29 +16319,31 @@
     "getagentseal/codeburn:plugins/codeburn/skills/cost/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e95f5e8f65d23129a3885a8f1cc4b205dff39144",
+      "skill_md_hash": "81a7bebf297885cd1cc5dddc742cfec04f825cc7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "!`npx -y codeburn@0.9.29 today`",
-        "network_evidence": "!`npx -y codeburn@0.9.29 today`",
+        "category": "finance",
+        "code_evidence": "!`npx -y codeburn@0.10.0 today`",
+        "network_evidence": "!`npx -y codeburn@0.10.0 today`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "CodeBurn이 이 컴퓨터에 남은 Claude Code, Codex 등의 세션 기록을 읽어 오늘 AI 코딩 도구에 든 비용과 토큰 사용량을 보여 줍니다. 총비용, 비용이 가장 많이 든 모델과 프로젝트, 이상해 보이는 점을 다섯 개 이하의 짧은 항목으로 요약하고, 지출을 줄일 수 있는 방법 하나를 제안합니다.",
+        "subcategory": "finance",
+        "summary_ko": "CodeBurn 플러그인의 스킬로, 오늘 Claude Code, Codex 등 AI 코딩 도구에서 쓴 비용과 토큰 사용량을 한눈에 보여 줍니다. 비용이 가장 많이 든 모델과 프로젝트, 이상한 점을 짧은 목록으로 정리하고, 지출을 줄일 방법 하나를 제안합니다. 표시된 숫자만 근거로 요약합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "AI 사용 비용 확인",
+            "AI 코딩 도구 비용 확인",
             "토큰 사용량 점검",
-            "모델별 지출 분석"
+            "모델별 지출 분석",
+            "프로젝트별 지출 점검"
           ]
         },
-        "use_when": "오늘 AI 코딩 도구를 얼마나 썼는지, 어떤 모델이나 프로젝트에 비용이 몰렸는지 확인하고 싶을 때"
+        "use_when": "오늘 AI 코딩 도구에 얼마를 썼는지, 어떤 모델이나 프로젝트가 비용을 많이 들였는지 확인하고 싶을 때"
       }
     },
     "getagentseal/founder-playbook:skills/blue-ocean-strategy/SKILL.md": {
@@ -17790,29 +17792,29 @@
     "haowjy/creative-writing-skills:skills/character-sim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cc4ad066d99b836bc194efd2a8d4637494e88382",
+      "skill_md_hash": "9d979fb1fee525a14a29a2f37ca798514d1e5a17",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "writing",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "persona",
-        "summary_ko": "소설 속 인물의 말투, 그가 아는 것, 지금 느끼는 감정을 바탕으로 그 인물의 입장에서 대화를 이어 갑니다. 인물이 알 수 없는 이후의 전개는 모른 채 반응하므로, 목소리를 찾거나 인물 사이의 관계가 압박을 받을 때 어떤 말이 나오는지 확인할 수 있습니다. 설정 자료가 부족하면 가정한 내용을 먼저 밝힌 뒤 대화에 들어갑니다.",
+        "subcategory": "drafting",
+        "summary_ko": "소설 속 인물의 말투, 지식, 현재 감정 상태를 바탕으로 그 인물이 되어 대화를 이어 갑니다. 인물 설정과 장면, 관계, 감정적 압박을 받아 인물의 1인칭 시점에서 응답하며, 원하면 캐릭터 목소리를 찾아보거나 인물 간 관계를 시험하는 데 쓸 수 있습니다. 설정이 부족하면 가정을 먼저 밝힌 뒤 진행합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "캐릭터 말투 찾기",
-            "인물 대화 연습",
-            "인물 관계 압박 점검"
+            "캐릭터 대화",
+            "인물 목소리 찾기",
+            "관계 시험"
           ]
         },
-        "use_when": "소설 속 인물의 말투와 반응을 직접 대화로 확인하고 싶을 때"
+        "use_when": "소설 속 인물의 말투와 반응을 직접 대화로 확인하며 목소리를 잡고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/project-setup/SKILL.md": {
@@ -19399,17 +19401,17 @@
     "ilyakuprov/spinach:interfaces/agents/spinach-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "24247c869cbac851bf2fb9cacc0ba62f7a53ef17",
+      "skill_md_hash": "fcdaf86c45fd217977e92e13b1332fe7d44faaa2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Execute, verify, deliver",
+        "code_evidence": "Run `run_test('kernel/cuda_product')` from the regression suite to compare the gateway directly with CPU products across random real and complex matrices.",
         "network_evidence": "| Library edit, test, knowledge entry, pull request | [Development](references/development.md) |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "MATLAB 기반 Spinach 라이브러리로 NMR, EPR, DNP, MRI 같은 스핀 계산을 설정하고 실행하며 결과를 검증하는 과정을 돕습니다. 기존 예제와 기능을 먼저 찾아 물리 모델과 수치 근사, 측정 결과를 구분해 정리하고, 스핀 시스템 편집 GUI 작업과 저장소 코드 수정도 다룹니다.",
+        "summary_ko": "Spinach 저장소의 MATLAB 기반 NMR, EPR, MRI 시뮬레이션을 설정하고 실행하며 결과를 검증하고 디버깅하는 절차를 안내합니다. 스핀계 입력과 기저, 맥락 설정을 정리한 뒤 실험 예제를 골라 작은 사례부터 돌려 보고, 물리적 가정과 실행 결과를 구분해 보고합니다. 필요하면 소스 코드 수정과 테스트 작성까지 같은 기준으로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -19418,12 +19420,12 @@
           ],
           "use_cases": [
             "NMR 시뮬레이션",
-            "펄스 시퀀스 설계",
-            "스핀 시스템 설정",
-            "시뮬레이션 결과 검증"
+            "펄스 시퀀스 검증",
+            "MATLAB 시뮬레이션 디버깅",
+            "Spinach 코드 수정"
           ]
         },
-        "use_when": "NMR이나 EPR 펄스 시퀀스 시뮬레이션을 MATLAB Spinach로 설정하고 결과를 검증해야 할 때"
+        "use_when": "NMR이나 EPR 펄스 시퀀스 시뮬레이션 결과를 얻거나 기존 Spinach 예제를 수정해 검증해야 할 때"
       }
     },
     "imagine-art/creativeworkshop-for-agents:skills/creative-workshop/SKILL.md": {
@@ -30253,17 +30255,17 @@
     "nyldn/claude-octopus:codex-skills/octopus-quick/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e6ddcf757ce247cdc229e1eb6c5ec9b48128ee77",
+      "skill_md_hash": "efd049663215c0870eaae5c43bbbc6553f43a002",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "git --literal-pathspecs commit --only -m \"quick: [brief description]",
+        "category": "other",
+        "code_evidence": "Run Step 4 with the SHA printed by the commit step",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "작은 수정 작업을 설계 단계 없이 바로 처리합니다. 오타, 설정값, 한두 파일의 간단한 버그처럼 해결 방법이 명확한 요청을 직접 고친 뒤, 변경 내용을 담은 커밋으로 남기고 작업 상태와 요약 문서를 함께 기록합니다. 여러 파일이 얽히거나 설계 판단이 필요해지면 더 큰 워크플로로 넘기도록 안내합니다.",
+        "subcategory": "misc",
+        "summary_ko": "작은 수정 작업을 전체 워크플로 없이 빠르게 처리합니다. 오타 수정, 설정값 변경, 의존성 업데이트처럼 범위가 좁은 작업을 직접 고치고, 해당 파일만 골라 커밋한 뒤 상태 기록과 변경 요약 파일을 남깁니다. 여러 파일이 얽히거나 설계 판단이 필요한 작업은 전체 워크플로로 넘기라고 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30271,13 +30273,13 @@
           ],
           "use_cases": [
             "작은 코드 수정",
-            "오타 정정",
+            "오타 교정",
             "설정 변경",
             "의존성 업데이트",
-            "작업 기록 남기기"
+            "변경 기록 남기기"
           ]
         },
-        "use_when": "README 오타나 설정 파일 값 하나처럼 해결 방법이 뻔한 작은 수정을 빠르게 커밋으로 남기고 싶을 때"
+        "use_when": "README 오타나 설정 파일 값처럼 변경할 파일과 내용이 분명한 작은 수정을 빠르게 커밋으로 남기고 싶을 때"
       }
     },
     "nyldn/claude-octopus:codex-skills/octopus-research/SKILL.md": {
@@ -32482,6 +32484,34 @@
           ]
         },
         "use_when": "AI 도움으로 쓴 참고문헌 목록을 논문이나 보고서로 제출하기 전에 가짜 인용이 없는지 확인해야 할 때"
+      }
+    },
+    "pickleboxer/pstack:skills/automate-me/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd3636e9a53c7c782cf15254204dccfc854086b5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "- Step 1 mines only history since the skill was last edited (`git log -1 --format=%cI <path>`).",
+        "network_evidence": "Work in a worktree off main. Commit and open a PR. Don't push to main directly.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "사용자의 응답 선호, 위임 습관, 검증 기준 같은 작업 방식을 에이전트가 따를 수 있는 개인용 '-mode' 스킬로 정리해 줍니다. 최근 대화 기록에서 반복되는 패턴을 찾고, 빠진 부분은 질문으로 보완한 뒤 초안을 여러 차례 다듬어 완성합니다. 이미 만든 스킬이 있으면 그 파일을 갱신합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "개인 모드 스킬 작성",
+            "에이전트 작업 방식 반영",
+            "스킬 갱신"
+          ]
+        },
+        "use_when": "내 작업 방식을 에이전트가 따르도록 개인 모드 스킬을 새로 만들거나 기존 스킬을 고치고 싶을 때"
       }
     },
     "pingdotgg/t3code:.agents/skills/record-feature-clip/SKILL.md": {
