@@ -16130,31 +16130,61 @@
     "himself65/finance-skills:plugins/data-providers/skills/fintel-data/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bde7587045736272eb80fdd65eee0de19720aaa4",
+      "skill_md_hash": "083c63c9459779032a1a978fb631541d0410f75f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Both require a Fintel API key.",
-        "category": "data",
+        "category": "finance",
         "code_evidence": "curl -s -H \"X-API-KEY: $FINTEL_API_KEY\" \\",
         "network_evidence": "curl -s -H \"X-API-KEY: $FINTEL_API_KEY\" \"https://api.fintel.io/v1/securities?query=apple&country=us\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "Fintel의 기관 투자자 시장 데이터를 조회해 공매도 잔고, 대주 수수료, 공매도 거래량, 13F 보유 기관, 내부자 거래, 애널리스트 목표가와 등급을 한눈에 정리해 줍니다. 종목 티커나 CUSIP, ISIN으로 증권을 찾은 뒤 요청한 항목을 표와 수치로 보여 주며, 데이터의 출처와 경고 메시지도 함께 전달합니다. 데이터는 사실로만 제시하고 매매 추천은 하지 않습니다.",
+        "subcategory": "investing",
+        "summary_ko": "Fintel의 기관 투자자 시장 데이터를 조회해 공매도 잔고, 대차 수수료, 일별 공매도 거래량, 13F 기관 보유자, 내부자 거래 등을 정리해 보여 줍니다. 종목 이름이나 티커를 입력하면 필요한 데이터를 찾아 출처와 기준일을 함께 표시하며, 조회만 하고 데이터를 수정하지는 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "data",
-            "researcher"
+            "researcher",
+            "general"
           ],
           "use_cases": [
             "공매도 데이터 조회",
-            "13F 기관 보유 확인",
-            "내부자 거래 분석",
-            "애널리스트 목표가 조회"
+            "기관 보유 현황 확인",
+            "내부자 거래 확인",
+            "애널리스트 목표가 확인"
           ]
         },
-        "use_when": "특정 종목의 공매도 잔고나 대주 수수료 추이를 기관 보유 현황과 함께 확인하고 싶을 때"
+        "use_when": "특정 종목의 공매도 잔고와 대차 수수료 추이를 기관 투자자 보유 현황과 함께 확인해야 할 때"
+      }
+    },
+    "himself65/finance-skills:plugins/market-analysis/skills/etf-premium/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "84b921039d2a1bb964d9f942baaa787498dbdd0b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "    if price and prev and nav and nav > 0:",
+        "network_evidence": "        h = yf.Ticker(symbol).history(period=\"5d\", interval=\"5m\", auto_adjust=False)",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "investing",
+        "summary_ko": "ETF의 시장 가격이 순자산가치(NAV)보다 얼마나 높거나 낮은지 계산해 줍니다. 단일 ETF의 괴리율을 보거나, 여러 ETF를 비교하거나, 괴리가 큰 종목을 찾을 수 있습니다. 시장 가격과 NAV의 시점을 맞춰 괴리를 계산하며, 같은 범주의 다른 ETF와 비교해 그 괴리가 흔한 수준인지 설명합니다. 괴리의 원인과 해소 가능성을 함께 보여 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "researcher"
+          ],
+          "use_cases": [
+            "ETF 괴리율 계산",
+            "ETF 비교 분석",
+            "괴리율 스크리닝",
+            "투자 자료 조사"
+          ]
+        },
+        "use_when": "특정 ETF가 기초자산 가치보다 비싸게 거래되는지 할인되어 거래되는지 확인하고 싶을 때"
       }
     },
     "hktitan/skills:skills/khe-brain-benji/SKILL.md": {
@@ -23610,7 +23640,7 @@
     "lyndonkl/claude:skills/abstraction-concrete-examples/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "476510570df52128c5cd124168f49a07a5858ae8",
+      "skill_md_hash": "bffe024575d2ea09c8f4ab7c7accdea7236d6d67",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -23620,22 +23650,22 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "추상적인 원칙을 3~5단계의 사다리로 풀어 주어, 각 단계가 구체적인 실행 예시로 이어지도록 정리해 줍니다. 단계 사이의 연결을 확인하고 엣지 케이스와 숨은 가정을 드러내 원칙이 실제에서 통하는지 점검할 수 있습니다. 대상 독자에 맞춰 설명 수준을 조정하는 데 쓰입니다. 결과물은 사다리 구조를 담은 마크다운 문서로 제시되며, 평가 기준표로 스스로 품질을 확인하는 절차가 포함됩니다.",
+        "summary_ko": "하나의 알려진 원칙을 3~5단계의 구체성 사다리로 풀어 주는 스킬입니다. 맨 위는 보편 원칙이고 맨 아래는 측정 가능한 구체 사례가 되도록 단계를 쌓으며, 단계 사이의 연결과 경계 사례 2~3개를 함께 정리합니다. 대상 독자와 목적을 먼저 확인한 뒤 완성된 사다리 문서를 만들어 주고, 드러난 핵심 통찰과 주의할 경계 사례를 짚어 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general",
-            "product",
-            "writer"
+            "writer",
+            "product"
           ],
           "use_cases": [
-            "추상 원칙을 구체 예시로 풀기",
-            "단계별 설명 문서 작성",
-            "전략과 실행 간격 메우기",
-            "엣지 케이스 점검"
+            "원칙 설명 문서",
+            "단계별 설명 구성",
+            "경계 사례 점검",
+            "계층형 문서 작성"
           ]
         },
-        "use_when": "추상적인 전략이나 원칙을 실무자가 바로 실행할 수 있는 단계별 예시로 바꿔 설명해야 할 때"
+        "use_when": "이미 아는 설계 원칙을 개발자, 기획자, 경영진 등 대상별로 다른 깊이로 설명해야 할 때"
       }
     },
     "lyndonkl/claude:skills/adverse-selection-prior/SKILL.md": {
@@ -42463,6 +42493,36 @@
         "use_when": "퇴사나 이직, 유학, 창업처럼 인생의 갈림길에서 비슷한 선택을 한 사람들의 실제 경험을 참고하고 싶을 때"
       }
     },
+    "yash-kavaiya/research-scholar-agent-skills:skills/ablation-study-designer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e19f73e9c08343a9549f95221a5d827e09b1e68d",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "academic",
+        "summary_ko": "머신러닝 방법의 구성 요소 중 어느 부분이 성능 향상을 만드는지 확인하기 위한 절제 실험을 설계합니다. 제거할 요소와 공정한 대조군, 실행 횟수, 결과 표 구성을 정하고, 실험 전에 각 행의 예상 방향을 적어 둡니다. 결과 칸은 실제 실행이 끝날 때까지 비워 두도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "developer"
+          ],
+          "use_cases": [
+            "절제 실험 설계",
+            "실험 결과 표 작성",
+            "성능 향상 요인 분석",
+            "논문 리뷰 대응"
+          ]
+        },
+        "use_when": "논문에서 모델의 여러 모듈이 성능에 기여한다고 주장했는데 리뷰어가 어느 부분이 효과가 있는지 증명하라고 요청했을 때"
+      }
+    },
     "yaxeen/storytelling-skills:skills/carousel-narratives/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -44210,6 +44270,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "83e248727917dc2a4131f1cf22837e1bdd67985d"
+    },
+    "shihaanhussain/odysseus:plugin/skills/odysseus/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "9163bdc09fdcb0d13785e9c037970add8e9a9a98"
     },
     "shzhao27208/aut_sci_write:skills/sci-polish/SKILL.md": {
       "prompt_version": "v6",

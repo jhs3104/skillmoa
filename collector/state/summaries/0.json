@@ -3669,31 +3669,29 @@
     "aperivue/medsci-skills:skills/batch-cohort/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "475961db46991f780b48cca7a1644bd91c6ad012",
+      "skill_md_hash": "5d7698c89ada64b33fe12f2f455436018e53f129",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/../analyze-stats/scripts/check_generated_code.py --code-dir {batch_dir} --strict",
+        "code_evidence": "Run `/extend-cohort-study` now, passing the same arguments the user gave `/batch-cohort`.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "하나의 검증된 코호트 분석 방법론 템플릿을 여러 노출-결과 조합에 반복 적용하는 스킬입니다. 조합마다 변수만 바꾼 R 또는 Python 스크립트를 만들고, 마스터 실행 스크립트와 결과 요약 행렬을 함께 생성합니다. 조합별 사건 수를 확인하고 다중 비교 보정 열을 넣으며, 요약 행렬은 가설 생성용이라고 명시합니다.",
+        "summary_ko": "medsci-skills 저장소의 이 스킬은 예전 /batch-cohort 명령을 /extend-cohort-study로 넘겨주는 안내 스킬입니다. 사용자가 입력한 인자를 그대로 넘겨 /extend-cohort-study의 배치 모드를 실행하게 합니다. 분석 결과는 이 스킬이 아니라 전달받은 스킬이 만듭니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "researcher",
             "data"
           ],
           "use_cases": [
-            "대량 코호트 분석",
-            "노출-결과 조합 분석",
-            "분석 스크립트 일괄 생성",
-            "요약 행렬 작성"
+            "코호트 연구 분석",
+            "배치 분석 실행"
           ]
         },
-        "use_when": "검증된 분석 하나를 여러 노출과 결과 쌍에 대해 같은 방식으로 돌려 결과를 한 표로 모아야 할 때"
+        "use_when": "예전 /batch-cohort 명령으로 여러 코호트 연구를 한꺼번에 돌리던 습관이 남아 있어 새 명령으로 옮겨야 할 때"
       }
     },
     "apify/mcpc:skills/mcpc/SKILL.md": {
@@ -8139,6 +8137,37 @@
           ]
         },
         "use_when": "동적으로 렌더링되는 웹 페이지에서 특정 데이터를 뽑거나 화면 상태를 확인해야 할 때"
+      }
+    },
+    "codeofaxel/kiln:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "526fad4ca210c10948ace02576a93750f8ab4a0e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "    pip install kiln3d",
+        "network_evidence": "kiln signin        # free account",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Kiln MCP 서버와 CLI로 실제 3D 프린터를 다루며, 아이디어나 사진, 스케치를 출력 가능한 모델로 바꾸고 STL, 3MF, OBJ, STEP 파일을 점검하고 수리하는 일을 돕습니다. 출력 전 미리보기와 출력 가능성 검사를 거쳐 슬라이싱하고 시간과 필라멘트 사용량을 추정하며, 출력 상태를 지켜봅니다. 프린터가 없어도 설계, 점검, 슬라이싱, 추정은 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "3D 프린터 출력",
+            "3D 모델 점검",
+            "STL 파일 수리",
+            "슬라이싱과 출력 시간 추정",
+            "출력 상태 모니터링"
+          ]
+        },
+        "use_when": "집에서 쓸 물건을 설계해 실제 3D 프린터로 뽑고 싶은데 출력 전에 파일을 점검하고 싶을 때"
       }
     },
     "codepawl/creator-generalist:plugins/2d-generalist/skills/paint-with-code/SKILL.md": {
@@ -16861,17 +16890,17 @@
     "himself65/finance-skills:plugins/market-analysis/skills/estimate-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "55086eff495b83a2abdc33063adfcf8d59bd1611",
+      "skill_md_hash": "cb51442a122135c92c505ccb9614f6cfc3f5809a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "    yf.Ticker(\"AAPL\")  # replace with actual ticker",
+        "category": "finance",
+        "code_evidence": "!`python3 -c \"exec('try:\\n import yfinance\\n print(\\'yfinance \\' + yfinance.__version__ + \\' installed\\')\\nexcept Exception:\\n print(\\'YFINANCE_NOT_INSTALLED\\')')\"`",
         "network_evidence": "ticker = yf.Ticker(\"AAPL\")  # replace with actual ticker",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "Yahoo Finance 데이터로 증권사 애널리스트 추정치를 분석합니다. 분기와 연도별 EPS·매출 컨센서스, 추정 범위, 최근 7·30·60·90일 추정치 변화와 상향·하향 수정 비율을 정리하고, 성장률 전망을 업종과 S&P 500과 비교합니다. 과거 실적과 추정치의 차이도 함께 보여 주어 현재 컨센서스를 어떻게 읽을지 판단하는 데 도움을 줍니다.",
+        "subcategory": "financial-analysis",
+        "summary_ko": "yfinance로 가져온 애널리스트 추정치를 바탕으로 기간별 EPS와 매출 컨센서스, 추정치 범위, 7·30·60·90일 전 대비 수정 추세를 정리합니다. 과거 실적 대비 추정 정확도와 S&P 500 및 지정한 경쟁사와의 성장률 비교도 함께 보여 주며, 단일 추정치 조회보다 흐름과 분포를 알고 싶을 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16880,11 +16909,12 @@
           ],
           "use_cases": [
             "애널리스트 추정치 분석",
-            "EPS 추정치 변화 추적",
-            "실적 전망 비교"
+            "EPS 수정 추세 확인",
+            "실적 컨센서스 비교",
+            "성장률 전망 비교"
           ]
         },
-        "use_when": "애널리스트 추정치가 최근 어떻게 바뀌었는지, 다음 분기나 연간 EPS 전망이 상향인지 하향인지 확인하고 싶을 때"
+        "use_when": "특정 종목의 다음 분기와 연간 EPS 추정치가 최근 올라가는지 내려가는지 흐름을 확인해야 할 때"
       }
     },
     "hkustdial/supervisor-skills:skills/paper-polish/SKILL.md": {
@@ -18641,17 +18671,17 @@
     "itiscuthnotcup/genealogy-agent-skills:african-american-and-african-diaspora-genealogy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "44e37849d9a3250845e6ba606e481a7779de110a",
+      "skill_md_hash": "458ede2d022e6f993cf8511a9cfa010f9a3b232a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "uv run scripts/african_diaspora_cli.py route-diaspora \\",
-        "network_evidence": "# 1. Live query of Last Seen: Finding Family After Slavery (informationwanted.org Omeka REST API)",
+        "code_evidence": "uv run scripts/african_diaspora_cli.py last-seen \\",
+        "network_evidence": "Live query of Last Seen: Finding Family After Slavery (informationwanted.org Omeka REST API)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "1870년 미국 센서스에서 이름이 빠진 해방 노예 조상을 찾기 위한 조사 순서를 안내하는 스킬입니다. 해방 이후 신문 광고, 프리드먼 사무국(Freedmen's Bureau) 기록, 프리드먼스 뱅크 자료, 옛 주인의 재산 기록을 함께 살펴 가족과 이웃을 묶어 추적하는 방법을 제시합니다. 명령줄 도구로 Last Seen 광고와 수리남 해방 기록을 검색하고, 1870년 조사 계획과 지역별 기록 경로도 정리해 줍니다.",
+        "subcategory": "academic",
+        "summary_ko": "미국 해방 노예 후손의 1870년 센서스 벽을 넘기 위해 해방민국(Freedmen's Bureau)·해방민 저축은행 기록, 이웃 가구 묶음 추적, 노예주 유산 기록, 해방 후 신문 광고 등 여러 기록을 교차해 확인하는 단계별 계보 조사 절차를 안내합니다. 카리브해, 캐나다, 브라질, 아프리카 지역별로 어떤 기록을 먼저 볼지도 정리하며, 기록이 없다는 흔한 속설을 검증하는 기준을 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18659,13 +18689,43 @@
             "general"
           ],
           "use_cases": [
-            "가계도 조사",
-            "1870년 센서스 장벽 돌파",
-            "해방 이후 가족 찾기",
-            "카리브해 기록 조회"
+            "계보 조사",
+            "1870년 센서스 추적",
+            "해방 노예 기록 검색",
+            "디아스포라 기록 탐색"
           ]
         },
-        "use_when": "1870년 미국 센서스에서 조상의 이름을 찾지 못해 해방 이후 기록으로 추적해야 할 때"
+        "use_when": "미국이나 카리브해 등 아프리카계 조상의 1870년 이후 기록을 찾지 못해 조상의 이름과 출생 지역을 알아내야 할 때"
+      }
+    },
+    "itiscuthnotcup/genealogy-agent-skills:canadian-australian-nz-commonwealth-genealogy/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "baea8220ad53f865e7a2115501f174b970cc6d35",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "uv run scripts/commonwealth_cli.py digitalnz",
+        "network_evidence": "uv run scripts/commonwealth_cli.py digitalnz",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "캐나다, 호주, 뉴질랜드의 공개 기록 API를 질의해 가계 조사 자료를 찾고, 여러 기록 보관소 중 어디를 먼저 볼지 경로를 정해 줍니다. 신문, 군 복무 기록, 디렉터리, 관보, 위키데이터 항목을 모아 결과 파일로 저장하며, 지역별 출생·혼인·사망 기록의 공개 가능 시점도 계산합니다. 이민 간 친척 기록을 통해 막힌 조상 계보를 우회하는 데 쓰입니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "가계 조사",
+            "이민 기록 조회",
+            "호주·뉴질랜드 기록 검색",
+            "공개 기록 열람 시점 확인"
+          ]
+        },
+        "use_when": "영국이나 아일랜드에서 온 조상의 출생지나 부모 이름을 찾지 못해, 호주나 뉴질랜드로 이민 간 형제자매의 기록을 조사해야 할 때"
       }
     },
     "itiscuthnotcup/genealogy-agent-skills:east-and-southeast-asian-genealogy/SKILL.md": {
@@ -24828,30 +24888,30 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-audio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9b9149830f70052c172f2420d7eba2b44a83357f",
+      "skill_md_hash": "43ce17d722b3766dd8a818881349e6d3d79313aa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "audio.init(\"mp3,ogg\");                      // 1. BEFORE preloading any audio",
-        "network_evidence": "`src` is a prefix, not a file.",
+        "code_evidence": "import { audio, loader } from \"melonjs\";",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "game-dev",
-        "summary_ko": "melonJS 게임에 효과음과 배경음악을 넣고 조절하는 방법을 정리한 스킬입니다. 오디오 포맷 초기화와 경로 규칙, 음악 트랙과 효과음의 차이, 오디오 스프라이트, 볼륨과 음소거, 위치 기반 소리, 합성음과 마스터 이펙트, 브라우저 자동재생 잠금을 다룹니다. 소리가 나지 않을 때 원인을 증상별로 찾는 표도 포함합니다.",
+        "summary_ko": "melonJS 게임에 효과음과 배경음악을 넣는 방법을 다룹니다. 오디오 형식 설정과 프리로드 순서를 맞추고, 트랙 재생과 일회성 효과음을 구분해 쓰는 법, 볼륨과 음소거, 일시정지, 위치 기반 소리와 리스너 설정을 정리합니다. 또 브라우저 자동재생 제한으로 소리가 나지 않을 때의 원인과 대처도 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "게임 효과음 구현",
-            "배경음악 재생",
+            "게임 효과음 재생",
+            "배경음악 관리",
             "위치 기반 사운드",
             "오디오 문제 해결"
           ]
         },
-        "use_when": "melonJS 게임에 효과음이나 배경음악을 넣었는데 소리가 나지 않거나 음악이 장면 전환 후에도 계속 재생될 때"
+        "use_when": "melonJS 게임에 배경음악과 효과음을 넣었는데 소리가 나지 않거나 로딩이 실패할 때"
       }
     },
     "membranedev/application-skills:skills/10to8/SKILL.md": {
@@ -38991,17 +39051,17 @@
     "udecode/ustack:skills/launch-film/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5ac13e911914266b8bb051c550867a8e44ac9f48",
+      "skill_md_hash": "77082b5fcb89d0167c3d03e7ab8c3fe3754de3b6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "(passing `GEMINI_API_KEY` in memory or via [`passwords`](../passwords/SKILL.md) `--op-*` flags; never print keys)",
+        "account_evidence": "passing `GEMINI_API_KEY` in memory or via",
         "category": "design",
         "code_evidence": "node <skill>/scripts/fetch-ref.mjs <x-url-or-mp4> --out <run-dir>/refs/<slug>",
         "network_evidence": "node <skill>/scripts/fetch-ref.mjs <x-url-or-mp4> --out <run-dir>/refs/<slug>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "실제 실행 중인 제품 화면 위에 론칭 필름을 구성하고, 그 영상을 대표로 삼는 X 론칭 스레드 묶음까지 만듭니다. 최근 공개된 론칭 영상을 먼저 분석해 장면의 흐름과 음악의 리듬을 잡은 뒤, 장면 설계와 평가를 거쳐 최대 세 차례 수정본을 내고 최종 60fps 마스터를 완성합니다. 완성된 영상에서 짧은 제품 클립 3~5개를 뽑아 스레드에 나눠 올리는 순서까지 안내합니다.",
+        "summary_ko": "실제 제품 화면을 띄운 1920x1080 제품 론칭 영상과, 그 영상을 중심으로 짜인 X 론칭 스레드 게시물 구성을 만듭니다. 최근 인기 론칭 영상의 장면 길이와 음악 흐름을 참고해 이야기 축과 화면 구성을 잡고, 음악에 맞춰 장면을 짠 뒤 검수를 거쳐 최종본을 만드는 순서로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -39011,10 +39071,10 @@
           "use_cases": [
             "제품 론칭 영상",
             "X 론칭 스레드",
-            "제품 트레일러 제작"
+            "제품 트레일러"
           ]
         },
-        "use_when": "제품 출시 소개 영상을 실제 화면으로 만들고 X에 여러 편의 론칭 스레드로 함께 올려야 할 때"
+        "use_when": "새 제품 출시를 알리는 영상과 X 론칭 스레드를 한꺼번에 준비해야 할 때"
       }
     },
     "udecode/ustack:skills/pstack-doctor/SKILL.md": {
@@ -40550,7 +40610,7 @@
     "webmaxru/web-ai-agent-skills:skills/language-detector-api/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dda1aa1d7abfe74bf60605245fda77f25675fba9",
+      "skill_md_hash": "45934433a2ecfa6724606dc315d9b90d8c8377b3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -40560,19 +40620,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "브라우저에서 입력된 텍스트의 언어를 감지하는 Language Detector API를 웹 앱에 붙이는 작업을 도와줍니다. 지원 여부와 모델 다운로드 상태를 확인한 뒤 세션을 만들고, 감지 결과를 신뢰도에 맞춰 보여 주며, 지원되지 않는 환경을 위한 대체 흐름도 함께 설계합니다. 기존 프런트엔드 코드에서 연동 위치를 찾아 디버깅까지 이어갑니다.",
+        "summary_ko": "브라우저에서 제공되는 Language Detector API를 웹 앱에 연결해 입력 텍스트의 언어를 판별하는 코드를 만들고 점검합니다. 지원 여부와 모델 다운로드 상태를 확인한 뒤 세션을 만들고, 언어 후보를 신뢰도 순서대로 보여 줄 수 있게 구성하며, 지원되지 않는 환경을 위한 대체 동작도 함께 설계합니다. 짧거나 여러 언어가 섞인 텍스트는 낮은 신뢰도로 표시하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "언어 감지 연동",
+            "언어 감지",
             "브라우저 AI API 연동",
-            "프런트엔드 디버깅"
+            "웹 앱 입력 처리"
           ]
         },
-        "use_when": "웹 앱의 댓글이나 입력창에서 사용자가 쓴 글의 언어를 브라우저 안에서 판별해 화면에 반영해야 할 때"
+        "use_when": "웹 앱의 댓글 입력창에서 사용자가 쓴 글의 언어를 브라우저 안에서 판별해 맞춤 안내를 띄워야 할 때"
       }
     },
     "wednesday-solutions/alfred:codebase/skills/see-what-a-change-breaks/SKILL.md": {
@@ -40751,7 +40811,7 @@
     "wenlan-app/wenlan:.claude/skills/prove/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "24952fd25565f63fe4fb03c18cb8847ef4c9a5b0",
+      "skill_md_hash": "1eb0d5971550fa80ab44a86248c2e000c829fe2f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -40761,20 +40821,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "wenlan 프로젝트의 데몬, CLI, MCP, 플러그인, 테스트 강도, 동작 추적, 주간 점검 등 표면별 검증 절차를 실행하고 결과를 증거 기록으로 남겨 줍니다. 변경된 범위를 보고 알맞은 점검을 고르며, 화면이 있는 앱은 실제 실행 화면을 직접 확인하도록 안내합니다.",
+        "summary_ko": "wenlan 프로젝트의 데몬, CLI, MCP 서버, 플러그인 연동, 테스트 품질을 각각 검증하는 절차를 안내합니다. 변경된 영역에 맞는 검사 스크립트를 실행하고 결과를 기록하며, 테스트가 실제로 실패할 수 있는지(변이 감사), 테스트가 요구사항과 연결되는지, 주간 점검을 다룹니다. 앱 화면이 바뀐 경우에는 실제 화면을 직접 보고 확인하도록 요구합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "기능 검증",
-            "테스트 강도 점검",
-            "동작 추적",
-            "주간 검증 점검"
+            "wenlan 검증",
+            "변이 테스트 감사",
+            "테스트 추적",
+            "주간 검증 점검",
+            "MCP 연동 확인"
           ]
         },
-        "use_when": "wenlan 코드를 고친 뒤 데몬이나 CLI, MCP 연동이 실제로 동작하는지 증거와 함께 확인해야 할 때"
+        "use_when": "wenlan 코드를 고친 뒤 데몬이나 CLI, MCP 연동이 실제로 동작하는지 기록을 남기며 확인해야 할 때"
       }
     },
     "wenlan-app/wenlan:plugin-codex/skills/capture/SKILL.md": {
@@ -41742,31 +41803,31 @@
     "xiaoguai23/cad-operations-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c24fff72d488317bffe6996fad8da03e4661e8a9",
+      "skill_md_hash": "b2a618ae57fe0f309b11c8945e7ffc4545055d83",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Use `cad-skill check-dwg-editability` directly",
-        "network_evidence": "Install with `npx` or `pip install` is not present; see MCP",
+        "category": "documents",
+        "code_evidence": "若后端不接受时间参数，用 `cad-skill drawing-time 输入.dxf --out 新副本.dxf` 加本次时间参数，转换新副本。",
+        "network_evidence": "- For STEP/STP/STL/GLB, use `cad-skill project-3d` (MCP `cad_project_external_3d`) for first-angle front/top/left HLR (`OUTLINE`, `HIDDEN`) and full/half sections (`ANSI31` `HATCH`). See [OpenCASCADE ",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "기계 부품과 조립도, 교량·도로, 공조 평면, 변전소 주 결선도, 하수처리장 배관 등 여러 분야의 CAD 도면을 코드로 새로 그리거나 기존 DXF·DWG를 부분 수정합니다. 출도 전에 도면 생성 시각과 작도 시간을 묻고, 원본은 건드리지 않은 채 작업 사본에서 수정과 검증을 진행합니다. 레드라인 PDF의 지적 사항을 도면에 반영하는 절차도 포함됩니다.",
+        "subcategory": "diagram",
+        "summary_ko": "기계 부품과 조립도, 교량과 도로, 공조, 변전소 주접속도, 하수처리장 설비 등 분야별 도면 작업을 단계별로 안내하는 CAD 도면 가이드입니다. 사용자가 준 치수와 가정한 치수를 구분해 확인하고, 기존 도면은 범위 밖 내용을 그대로 두고 부분만 고칩니다. 수정 후에는 도면 상태, 공학 검토, 납품 검증 결과를 따로 정리해 미확인 항목을 함께 알려 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "CAD 도면 생성",
-            "DXF·DWG 부분 수정",
-            "레드라인 PDF 반영",
-            "도면 검증"
+            "CAD 도면 작성",
+            "DXF 도면 수정",
+            "도면 검수",
+            "3D 모델링"
           ]
         },
-        "use_when": "기존 DXF나 DWG의 일부 구멍이나 치수만 바꾸고 나머지 도면은 그대로 유지해야 할 때"
+        "use_when": "기존 DXF 도면에서 지정한 구멍이나 치수만 고치고 범위 밖 도형은 그대로 남겨야 할 때"
       }
     },
     "xiaotianfotos/skills:dlna/SKILL.md": {

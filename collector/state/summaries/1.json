@@ -1196,17 +1196,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ef29aa339b700e55c71475a6d5b0e551e1939158",
+      "skill_md_hash": "e30a257b98d4abdd0196e59c20ac038c6d36465a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Configure `~/.claude/settings.json` with their API provider",
+        "account_evidence": "Method A: Native Installer (Recommended)",
         "category": "development",
-        "code_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+        "code_evidence": "bash scripts/install-claude-code.sh",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 필요한 패키지와 PATH를 맞춰 줍니다. 네이티브 설치가 실패하면 npm, nvm 순서로 대체 방법을 시도하며, DashScope(Qwen) 같은 사용자 지정 API 엔드포인트를 ~/.claude/settings.json에 설정하는 과정도 안내합니다. 설치 후 버전 확인과 간단한 테스트 실행으로 동작을 확인할 수 있습니다.",
+        "summary_ko": "Debian, Ubuntu, RPM 계열 Linux에 Claude Code CLI를 설치하고 실행 환경을 맞춰 줍니다. 네이티브 설치를 먼저 시도하고 실패하면 npm, nvm 순서로 대체 방법을 안내합니다. 필요하면 DashScope(Qwen) 같은 외부 API 엔드포인트를 설정 파일에 등록하고, 마지막에 간단한 질문으로 동작을 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1214,11 +1214,11 @@
           ],
           "use_cases": [
             "Claude Code 설치",
-            "리눅스 개발 환경 설정",
-            "DashScope API 연동"
+            "Linux 개발 환경 설정",
+            "API 엔드포인트 설정"
           ]
         },
-        "use_when": "리눅스 서버나 개발 환경에 Claude Code를 처음 설치하고 Qwen 같은 외부 API 키로 연결해야 할 때"
+        "use_when": "Alibaba Cloud Linux 같은 서버에 Claude Code를 설치하고 Qwen API로 연결해 바로 쓰고 싶을 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -14138,17 +14138,17 @@
     "gaurav-gosain/tuios:skills/tuios/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aa31aa2d5627f8301934289ff9f0b0e84b760018",
+      "skill_md_hash": "db484be8f6e31115de8367de282df6d167e54217",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "tuios run -s \"$TUIOS_SESSION\" -w build --timeout 600000 -- make test",
-        "network_evidence": "Copy a file or a folder to or from another machine. Use this, not scp or rsync.",
+        "category": "productivity",
+        "code_evidence": "tuios list-agents -s \"$TUIOS_SESSION\" --json | jq -r '.agents[] | select(.state==\"needs_input\") | .window_id'",
+        "network_evidence": "tuios cp --json --conflict skip ./report.pdf HOST:",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "tuios 창 안에서 실행 중인 에이전트가 같은 세션의 다른 패널을 읽고 입력하며, 다른 에이전트에게 작업을 맡기고 답을 받아옵니다. 사람에게 질문하거나 상태를 보고하고, 다른 머신과 파일을 복사하는 방법도 안내합니다. 명령 표로 작업별 실행 방법을 정리해 줍니다.",
+        "subcategory": "automation",
+        "summary_ko": "tuios 창 안에서 실행 중인 에이전트가 같은 세션의 다른 패니를 읽고 입력하며, 다른 에이전트와 메시지를 주고받고 작업 상태를 보고하도록 돕습니다. 또한 명령의 종료 코드를 받거나 특정 문자열이 나타날 때까지 기다리고, tuios cp로 다른 기기와 파일을 주고받을 수 있습니다. 사람에게 질문하거나 결과 화면을 보여 주는 흐름도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14156,13 +14156,13 @@
             "general"
           ],
           "use_cases": [
-            "터미널 패널 제어",
-            "에이전트 간 협업",
-            "파일 복사",
-            "작업 대기"
+            "터미널 패니 제어",
+            "에이전트 간 작업 전달",
+            "원격 기기 파일 복사",
+            "사용자 질문과 승인"
           ]
         },
-        "use_when": "tuios 패널에서 실행 중인 에이전트가 다른 패널의 작업 결과를 확인하거나 다른 에이전트에게 일을 넘겨야 할 때"
+        "use_when": "여러 터미널 패니에서 도는 작업을 조율하면서 다른 에이전트의 답을 받거나 다른 기기로 파일을 옮겨야 할 때"
       }
     },
     "gauss314/skills:skills/alpaca-trading/SKILL.md": {
@@ -16269,17 +16269,17 @@
     "henkisdabro/wookstar-claude-plugins:plugins/developer/skills/execute-prp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "20cbb1b55d7d295b410a1043c13760a6936b0618",
+      "skill_md_hash": "30c004caa575d3c548269ca55cc7e4480093ed42",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run every command under Validation Gates exactly as written, in order.",
-        "network_evidence": "fetch every documentation URL listed under Research Findings that touches code you will write.",
+        "code_evidence": "Validation Gates exactly as written, in order.",
+        "network_evidence": "4. Validate",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PRP 파일에 적힌 구현 단계를 순서대로 옮기고, 검증 게이트가 모두 통과할 때까지 수정과 재실행을 반복합니다. 마지막에는 성공 기준 항목별로 근거 파일이나 테스트를 붙인 보고서를 받을 수 있습니다. PRP 작성 스킬로 만든 기능 명세를 실제 코드로 완성하려는 개발자에게 맞습니다.",
+        "summary_ko": "PRP 파일에 적힌 구현 단계를 순서대로 따라 기능을 만들고, 검증 게이트를 모두 통과할 때까지 수정과 재실행을 반복합니다. 끝나면 성공 기준 항목마다 근거 파일이나 테스트를 붙여 완료 보고를 정리합니다. prp-generator로 만든 PRP를 기준으로 작업합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16291,7 +16291,7 @@
             "PRP 기반 개발"
           ]
         },
-        "use_when": "PRP 파일로 정리된 기능을 실제 코드로 구현하고 모든 검증 게이트를 통과시켜야 할 때"
+        "use_when": "prp-generator로 만든 기능 명세서를 받아 실제 코드 구현과 검증까지 끝내야 할 때"
       }
     },
     "herdrdev/herdr:skills/herdr/SKILL.md": {
@@ -16964,6 +16964,34 @@
           ]
         },
         "use_when": "AI Gallery에서 필요한 기능을 가진 에이전트 스킬이 있는지 찾아보고 싶을 때"
+      }
+    },
+    "huberyll/ponlai:skills/building-motion-libraries/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f854a65db13d80563b7b62f4c70eb7f3815ce79b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "게임 속 캐릭터가 실제 사람처럼 움직이도록, 모션 캡처 데이터 라이브러리에서 가장 가까운 동작을 찾아 이어 붙이고 전환을 한 곳에서 처리합니다. 손이 몸을 관통하거나 발이 미끄러지고 뜨는 문제를 찾아 점검하는 절차도 함께 다룹니다. 실시간 게임이나 three.js 같은 렌더러에서 사람 캐릭터의 움직임을 다듬을 때 쓰는 방법론입니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "캐릭터 애니메이션",
+            "모션 캡처 라이브러리",
+            "게임 동작 개선"
+          ]
+        },
+        "use_when": "게임 캐릭터의 걷기나 동작이 뻣뻣하거나 발이 미끄러져서 모션 캡처 라이브러리를 도입해야 할 때"
       }
     },
     "huggingface/skills:skills/hf-cloud-sagemaker-production-defaults/SKILL.md": {
@@ -19217,35 +19245,6 @@
           ]
         },
         "use_when": "Abaqus에서 여러 층으로 된 복합재 적층판의 파손 여부를 층별로 판정해야 할 때"
-      }
-    },
-    "jasoncolapietro/suede-creator-skills:skills/suede-agent-teams/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "51ade847fdd0f5f2db7f221b200ff45d5bf0f35f",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "1. Run `git -C <repo> diff --name-only HEAD` and collect all dirty files.",
-        "network_evidence": "lease each repo/issue pair to one worker, and prevent duplicate work.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 에이전트에게 나눠 맡긴 공유 코드 변경을 레인별로 정리하고, 각 레인이 건드릴 파일을 하나의 담당자에게 배정해 충돌을 미리 찾도록 돕습니다. 작업 계약, 레인 상태, 검증 결과를 저장소 안의 장부 파일에 기록해 긴 작업도 이어서 진행할 수 있고, 롤백 계획과 증거 인계 기록도 함께 남깁니다. 반복되는 공개 저장소 기여 작업은 중복 없이 나누도록 관리합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "에이전트 팀 작업 분할",
-            "파일 충돌 점검",
-            "공개 기여 작업 관리"
-          ]
-        },
-        "use_when": "여러 에이전트에게 같은 저장소의 변경을 나눠 맡기기 전에 파일 충돌을 확인하고 싶을 때"
       }
     },
     "javiarmesto/aldc-al-development-collection:skills/al-agent-instructions/SKILL.md": {
@@ -27822,31 +27821,32 @@
     "mvanhorn/panda-panda-panda:skills/panda-panda-panda/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "94ac9a15a016fc8c3c245bd9b02089681816ac55",
+      "skill_md_hash": "cad8d8dd2e4bd9c9735865cd54ad1254f42f92c6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "allowed-tools: \"Bash(python3 *), Bash(open *), Read, Write, Edit\"",
-        "network_evidence": "| `status` | Query live printer state, temperatures, active job, and loaded AMS slot colors/grams/RFID status | No |",
+        "category": "development",
+        "code_evidence": "Bash(python3 *), Bash(open *), Read, Write, Edit",
+        "network_evidence": "For live status and before printing, run `bambu_preflight.py status` to verify the actual printer, AMS assignments and grams.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "Bambu Lab 프린터로 여러 색을 쓰는 3D 출력 작업을 처음부터 끝까지 안내합니다. 현재 AMS에 걸린 필라멘트 색과 잔량을 확인한 뒤, HueForge 유화 부조나 CAD 모델을 설계하고 .3mf 파일로 묶습니다. 슬라이스 결과와 출력 후 조립 단계까지 점검 기록을 남기며 진행합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Bambu Lab 3D 프린터로 여러 색을 쓰는 출력물을 설계하고 점검하는 워크플로입니다. 보유한 필라멘트 색과 장비를 반영해 컨셉을 잡고, CAD로 모델을 만든 뒤 .3mf 파일을 구성하고 슬라이스 결과와 프리뷰를 검토합니다. 최종 전송은 사용자가 Bambu Studio에서 직접 확인해 눌러야 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
+            "developer",
             "designer",
             "general"
           ],
           "use_cases": [
-            "3D 프린팅",
+            "3D 프린팅 설계",
             "멀티컬러 출력",
-            "HueForge 부조",
-            "3MF 패키징"
+            "Bambu Studio 슬라이싱",
+            "AMS 필라멘트 점검"
           ]
         },
-        "use_when": "여러 색 필라멘트로 Bambu Lab 프린터에서 초상화나 동물 부조를 출력하려고 AMS 색을 맞춰야 할 때"
+        "use_when": "보유한 필라멘트로 여러 색 3D 출력물을 설계하고 Bambu Studio에서 출력 직전까지 준비해야 할 때"
       }
     },
     "mysticaltech/marketingskills:skills/form-cro/SKILL.md": {
@@ -34360,31 +34360,31 @@
     "runesleo/agent-video-kit:skills/video-explainer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "143ed9b138e0ca07df53794e1f53de6024d431bb",
+      "skill_md_hash": "6ae94259c508c7ea5530c93103f73c7dbcd50e9f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "node scripts/video-explainer.mjs doctor --output <output-directory>",
-        "network_evidence": "npx skills add runesleo/claude-video-kit --skill video-explainer",
+        "category": "productivity",
+        "code_evidence": "npx skills add runesleo/agent-video-kit --skill video-explainer",
+        "network_evidence": "npx skills add runesleo/agent-video-kit --skill video-explainer",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "리서치 브리프, 완성된 스크립트, 또는 이미 만든 MP4를 세로형 설명 영상으로 정리해 줍니다. 제작 방식을 가장 단순한 것부터 골라 진행하고, 장면마다 전달할 정보와 움직임의 이유를 정한 뒤 최종 영상을 사실, 구성, 음향, 끝 화면 기준으로 검수합니다. 결과에는 통과 여부와 검증 기록이 남아 무엇을 고쳐야 할지 확인할 수 있습니다.",
+        "subcategory": "automation",
+        "summary_ko": "리서치 브리프나 완성된 스크립트, 또는 이미 만들어진 MP4를 바탕으로 9:16 세로형 설명 영상을 만들고 검수하는 스킬입니다. 상황에 맞는 제작 방식을 고르고, 최종 MP4가 길이·오디오·화면 비율 기준을 통과하는지 확인한 뒤 독립 검수 기록을 남깁니다. 업로드나 게시는 하지 않으며, 결과는 로컬 영상과 검증 기록입니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "marketer",
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "설명 영상 제작",
-            "세로형 영상 검수",
-            "MP4 검증",
-            "리서치 요약 영상화"
+            "세로형 MP4 검증",
+            "영상 스크립트 검수"
           ]
         },
-        "use_when": "리서치 내용을 세로형 설명 영상으로 바꾸고 완성된 MP4의 품질을 검수해야 할 때"
+        "use_when": "리서치 자료를 1분 이상의 세로형 설명 영상으로 만들고 게시 전에 품질을 확인해야 할 때"
       }
     },
     "runkids/skillshare:.skillshare/skills/skillshare-contribution-check/SKILL.md": {
@@ -37094,92 +37094,6 @@
         "use_when": "AI 코딩 세션 기록을 커밋하기 전에 실수로 올라간 인증 정보가 없는지 확인하고 싶을 때"
       }
     },
-    "spencermarx/open-code-review:.claude/skills/github-code-review/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7813c7f823a429d72ac370c28f5c7499ca722b26",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "npx ruv-swarm github review-init \\",
-        "network_evidence": "gh pr view 123 --json files,diff | npx ruv-swarm github review-init --pr 123",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "GitHub PR의 변경 내용을 보안, 성능, 구조, 스타일, 접근성 관점의 여러 검토 에이전트가 나눠 점검하고 결과를 PR 댓글이나 리뷰로 정리하는 스킬입니다. 보안 취약점과 성능 영향 같은 항목별 지적과 수정 제안을 한곳에 모아 받을 수 있습니다. 실행에는 ruv-swarm과 claude-flow 도구 설정이 필요합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "PR 코드 리뷰",
-            "보안 점검",
-            "성능 분석"
-          ]
-        },
-        "use_when": "여러 파일이 바뀐 PR을 보안과 성능 기준으로 나눠 함께 검토하고 싶을 때"
-      }
-    },
-    "spencermarx/open-code-review:.claude/skills/github-multi-repo/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "73ff842fe05485c729c657e82c47f65765ee7e23",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "requires: gh-cli@^2.0.0",
-        "category": "devops",
-        "code_evidence": "npx claude-flow skill run github-multi-repo sync \\",
-        "network_evidence": "gh repo list my-organization --limit 100 \\",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "여러 GitHub 저장소를 한 묶음으로 다루며 패키지 버전과 의존성을 맞추고, 문서나 CI 설정을 저장소끼리 동기화하며, 저장소 구조와 템플릿을 정리하는 방법을 안내합니다. 저장소 목록을 조회하고 여러 저장소에 같은 변경을 적용해 PR을 만드는 흐름과 진행 상태를 추적하는 방식을 다룹니다. 이 스킬은 claude-flow와 ruv-swarm 계열 도구를 전제로 합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "다중 저장소 관리",
-            "의존성 버전 동기화",
-            "저장소 구조 정리"
-          ]
-        },
-        "use_when": "여러 저장소에 걸친 의존성 버전을 한꺼번에 맞추고 저장소마다 PR을 만들어야 할 때"
-      }
-    },
-    "spencermarx/open-code-review:.claude/skills/github-project-management/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "cd2fa54e05b0256b190b3f2a52305df2c21b9b43",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "prerequisites:",
-        "category": "productivity",
-        "code_evidence": "npx ruv-swarm github board-init \\",
-        "network_evidence": "npx ruv-swarm github board-init \\",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "GitHub 이슈를 만들고 분류하며, 프로젝트 보드와 스프린트 진행 상황을 자동으로 맞춰 주는 스킬입니다. 이슈를 작은 하위 작업으로 나누어 체크리스트로 정리하고, 오래 방치된 이슈를 찾아 정리하는 흐름을 안내합니다. 보드 열과 라벨의 대응 규칙, 진행률 보고, 칸반이나 스크럼 보드 설정 명령도 함께 다룹니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "product",
-            "developer"
-          ],
-          "use_cases": [
-            "이슈 관리",
-            "프로젝트 보드 정리",
-            "스프린트 계획",
-            "진행 상황 추적"
-          ]
-        },
-        "use_when": "여러 GitHub 이슈의 진행 상황을 프로젝트 보드와 스프린트 단위로 정리하고 추적해야 할 때"
-      }
-    },
     "spences10/svelte-claude-skills:.claude/skills/svelte-runes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37349,6 +37263,35 @@
           ]
         },
         "use_when": "전략 질문을 분석 과제와 작업 계획으로 나눠야 할 때"
+      }
+    },
+    "ssbun/csl-agent-kit:evals/skills/csl-evals/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e0364993f77391c57de4cda9b40dbb66bc13e53e",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run `node evals/scripts/evals.js check <skill-dir>` after each package change.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "CSL Agent Kit 저장소의 스킬 패키지를 검증하고 품질 게이트, 라우팅 예시, 컨텍스트 예산을 점검하는 평가 도구 사용법을 안내합니다. 평가 계약 생성, 승인된 단위 테스트 실행, 관찰된 스킬 동작 채점까지 저장소 관리자가 단계별로 따라 할 수 있게 정리합니다. 최종 사용자용 스킬 제작은 다루지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "스킬 패키지 검증",
+            "라우팅 예시 점검",
+            "평가 계약 생성",
+            "스킬 동작 채점"
+          ]
+        },
+        "use_when": "CSL Agent Kit에 새 스킬을 추가한 뒤 패키지 검증과 라우팅 예시 정합성을 확인해야 할 때"
       }
     },
     "stablyai/orca:skills/orca-cli/SKILL.md": {
@@ -37762,30 +37705,30 @@
     "supercorp-ai/supercov:plugins/supercov/skills/supercov/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c37de9677136cd3ef2f6b04dcd538a175c42b624",
+      "skill_md_hash": "6d354320ff5ef8c9637323d0239023f1d8319f77",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "TYPESAFE_API_KEY",
         "category": "testing",
         "code_evidence": "npx supercov -- <test command>",
-        "network_evidence": "Supercov runs the project's own test command and changes no source, tests or configuration. `npx supercov docs <topic>` prints the guide for the installed version; read it for anything not shown here.",
+        "network_evidence": "npx supercov quality",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "프로젝트의 테스트 명령을 돌려 커버리지를 측정하고, 테스트가 빠진 코드를 찾아 작고 집중된 테스트를 추가하는 과정을 안내합니다. 변경 줄만 골라 보거나, 돌연변이 테스트로 테스트가 실제 버그를 잡는지 확인하는 흐름도 함께 제공합니다. 소스 코드와 설정은 바꾸지 않고 테스트만 수정하며, 추가 전후의 커버리지와 살아남은 돌연변이 수를 보고합니다.",
+        "summary_ko": "supercov CLI로 저장소의 테스트 커버리지, 뮤테이션 테스트, 코드 품질을 측정하고, 찾은 빈틈을 작고 집중된 테스트나 수정으로 바꿔 줍니다. 커버리지 부족 지점을 골라 테스트를 추가하고 전후 수치를 비교하며, 뮤턴트가 살아남으면 그것을 잡는 테스트를 씁니다. 테스트 코드만 고치는 것이 기본입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "테스트 커버리지 측정",
-            "누락된 테스트 작성",
-            "돌연변이 테스트",
-            "테스트 품질 점검"
+            "테스트 커버리지 향상",
+            "뮤테이션 테스트",
+            "테스트 누락 찾기",
+            "코드 품질 점검"
           ]
         },
-        "use_when": "기존 코드에 테스트가 빠져 있어 커버리지를 올리거나 테스트가 버그를 잡는지 확인해야 할 때"
+        "use_when": "테스트 커버리지를 올리거나 테스트가 실제로 버그를 잡는지 확인해야 할 때"
       }
     },
     "svenja-dev/claude-code-skills:skills/code-quality-gate/SKILL.md": {
@@ -44460,11 +44403,6 @@
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
       "skill_md_hash": "f16bcf120e7ea2ff3124abc3e49affdd429ff597"
-    },
-    "mvanhorn/panda-panda-panda:skills/panda-panda-panda/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "7c0dffb74e751c70da0253af65d2183565be1dbb"
     },
     "nexu-io/opentv:skills/music-mv-beat-storyboard/SKILL.md": {
       "prompt_version": "v6",

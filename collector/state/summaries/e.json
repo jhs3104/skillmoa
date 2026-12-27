@@ -215,30 +215,31 @@
     "0xnyk/council-of-high-intelligence:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bc913fca252e9f7f7d3c27a2e35c5ef03bde48aa",
+      "skill_md_hash": "7473d76f96d214bba128cda1f84d6e85b6fb36ab",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Requires NVIDIA_API_KEY or MINIMAX_API_KEY when external providers are used",
         "category": "ai-agents",
-        "code_evidence": "1. Run the detection script via Bash: `bash ~/.claude/skills/council/scripts/detect-providers.sh`",
+        "code_evidence": "cursor-agent -p --mode ask --model {model} --output-format text \"$(cat \"$PROMPT_FILE\")\" 2>/dev/null",
         "network_evidence": "RESP=\"$(curl -sS --max-time {timeout_seconds} -X POST \"{base_url}/chat/completions\" \\",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 역사적 사상가의 관점을 맡은 위원들이 하나의 문제를 독립 분석, 상호 반박, 최종 입장 정리의 세 단계로 검토합니다. 위원 입장을 익명으로 교차 검토해 특정 인물의 권위에 끌리는 판단을 줄이고, 찬반 집계와 함께 판정서를 만듭니다. 판정서에는 합의 내용, 반증 기준, 바로 실행할 다음 단계, 합의되지 않은 쟁점이 담겨 있어 중요한 결정의 근거를 점검하는 데 쓸 수 있습니다.",
+        "summary_ko": "하나의 질문을 역사적 사상가 성격의 여러 페르소나가 나눠 검토하게 하고, 교차 토론과 가중 투표를 거쳐 최종 판단과 반대 의견, 다음 행동을 정리해 줍니다. 복잡한 의사결정에서 한쪽으로 치우친 생각을 줄이고 싶을 때 쓸 수 있습니다. 패널 규모와 모드는 옵션으로 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "general",
+            "product",
+            "developer"
           ],
           "use_cases": [
-            "아키텍처 결정",
-            "제품 전략 검토",
-            "기술 의사결정"
+            "의사결정 검토",
+            "다관점 토론",
+            "전략 판단"
           ]
         },
-        "use_when": "기술 구조나 제품 전략처럼 여러 관점에서 따져 볼 결정을 근거가 담긴 판정으로 정리하고 싶을 때"
+        "use_when": "아키텍처나 가격 전략처럼 여러 관점에서 따져 볼 결정을 한 번에 정리해야 할 때"
       }
     },
     "0xsline/openchatcut:src/agent/skills/beat-sync-montage/SKILL.md": {
@@ -1059,7 +1060,7 @@
     "adsorgcn/workbuddy:experts/ilang-dsh/skills/mem-forever/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3023e11237e64dd554cbe2ee94768038ea57eba9",
+      "skill_md_hash": "f38d88feb6d6c88a601c6642064653136ac36d65",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -1069,20 +1070,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AI 도구가 바뀌어도 사용자의 작업 방식과 진행 상황을 이어서 기억하도록 돕는 기억 체계입니다. 사용자 프로필, 기억 파일 하나씩, 어디까지 했고 다음에 무엇을 할지 적은 인수인계 노트를 한곳에 모아 두고, 작업을 시작할 때 읽고 중요한 단계마다 갱신합니다. 다른 모델이 써 온 인수인계는 기존 기록과 비교해 검토한 뒤에만 반영합니다.",
+        "summary_ko": "AI 도구를 바꾸거나 대화를 새로 시작해도 이전 작업의 진행 상태와 사용자의 작업 방식을 이어받을 수 있도록 기억을 정리합니다. 작업을 시작할 때 사용자 프로필과 인계 노트를 읽고, 중요한 단계마다 진행 상황과 새 메모를 갱신합니다. 다른 모델이 작성해 돌려준 인계 노트는 기존 내용과 대조해 검토한 뒤에만 반영합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
             "developer"
           ],
           "use_cases": [
-            "AI 기억 유지",
-            "세션 간 작업 이어하기",
-            "인수인계 노트 관리"
+            "세션 간 작업 인계",
+            "AI 에이전트 메모리 관리",
+            "사용자 작업 방식 기억"
           ]
         },
-        "use_when": "여러 날에 걸친 작업을 AI 도구를 바꿔 가며 이어서 해야 하고, 중단한 지점을 다음 세션에 넘겨야 할 때"
+        "use_when": "여러 AI 도구에서 이어 하는 프로젝트를 다음 세션에서 이전 진행 상태부터 다시 시작해야 할 때"
       }
     },
     "adversa-ai/secureclaw:secureclaw/SKILL.md": {
@@ -5793,17 +5793,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "76c679df5369119e9507aaa0872547f78fc203ac",
+      "skill_md_hash": "dca42fbb8fd76cc7efad06219b67452f820e44dd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "python3 - <<'PY'",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
+        "code_evidence": "openbrowser-ai install",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 고치고, 실제 브라우저가 열려 페이지 제목을 읽는지 확인하는 과정을 안내합니다. 설정 상태를 점검하고 Chromium을 설치한 뒤 MCP 설정 파일 예시를 제공하며, 마지막에 설치 결과를 짧은 보고서로 정리합니다. 키 없이 쓸 수 있는 경로를 먼저 안내하고, 에이전트 실행용 제공자 키는 선택 사항으로 다룹니다.",
+        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 고치고, 실제 브라우저가 뜨는지 확인하는 절차를 안내합니다. 설치 방법을 고른 뒤 설정 파일 상태를 점검하고, MCP 설정 예시를 에이전트별로 제공합니다. 마지막에 임시 프로필로 브라우저를 열어 페이지 제목을 확인하고, 설치 버전과 경로를 정리한 보고서를 출력합니다. 키 없이 CLI와 MCP를 쓸 수 있고, 제공자 키는 선택 사항으로 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5813,11 +5813,11 @@
           "use_cases": [
             "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 동작 확인",
-            "설치 복구"
+            "브라우저 설치 점검",
+            "설치 문제 복구"
           ]
         },
-        "use_when": "OpenBrowser를 처음 설치해 CLI와 MCP 서버를 연결하고 브라우저가 정상 동작하는지 확인해야 할 때"
+        "use_when": "OpenBrowser를 처음 설치했거나 MCP 연결이 깨져서 브라우저가 실제로 동작하는지 점검해야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -7281,6 +7281,35 @@
         "use_when": "행동주의 투자자가 공개 서한이나 13D를 제출해 캠페인 주장이 실현될 가능성을 따져봐야 할 때"
       }
     },
+    "cayden970207/nb3-pixel-craft:skills/nb3-pixel-paperdoll-craft/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "17c314ab3b72aa521764ea33983ec675844f098f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python3 $S/scripts/paper_doll.py cut look/sheet.png look/top_mine.png --kind top",
+        "network_evidence": "$N --out design.png --prompt-file d.txt --refs d.png --size 16:9",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "image",
+        "summary_ko": "2D 픽셀아트 게임에서 같은 몸 기본형을 쓰는 캐릭터들에게 옷, 머리, 모자를 겹쳐 입히는 종이인형 방식입니다. 하나의 몸에 56칸 동작을 준비해 두어 걷기, 앉기, 차 마시기, 책 읽기 같은 동작을 모든 캐릭터에 같은 방식으로 적용하고, 새 옷을 따로 만들어 어떤 하의와도 맞춰 입힐 수 있습니다. 옷 그림을 시트에서 떼어내고 각 행을 점검한 뒤 레이어를 합쳐 움직이는 장면 파일까지 만들어 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "픽셀아트 캐릭터 의상",
+            "캐릭터 커스터마이징",
+            "게임 캐릭터 동작"
+          ]
+        },
+        "use_when": "여러 NPC가 같은 체형을 쓰는 픽셀아트 게임에 옷 갈아입기 기능이나 새 의상을 추가해야 할 때"
+      }
+    },
     "ccch1mneyyy/dsh-tui:.agents/skills/practice/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -7779,6 +7808,36 @@
           ]
         },
         "use_when": "Compose 화면의 remember 상태나 ViewModel 상태가 여러 곳에 흩어져 있어 소유자를 정하고 LaunchedEffect 키를 점검해야 할 때"
+      }
+    },
+    "chrisryugj/kordoc:plugins/chatgpt/kordoc-documents/skills/kordoc/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "77ad66de6438006c88d384b368c44177c9ddeac9",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.21` followed by the relevant arguments below.",
+        "network_evidence": "Package installation requires network access.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "office",
+        "summary_ko": "KorDoc은 한국 공문서의 날짜와 금액 표기, 예산 식과 예산표의 계산을 점검해 줍니다. HWP와 HWPX 파일은 텍스트로 추출하거나 보고서로 새로 만들 수 있고, 양식의 빈칸을 채워 저장한 뒤 내용을 다시 읽어 확인합니다. 원본과 수정본의 차이를 비교하고 문서 구조 검증 오류도 알려 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "writer",
+            "data"
+          ],
+          "use_cases": [
+            "공문서 표기 점검",
+            "예산표 계산 검토",
+            "HWP 양식 채우기",
+            "HWPX 파일 비교"
+          ]
+        },
+        "use_when": "기관 보고서나 예산표의 숫자와 날짜 표기를 검토하거나 HWPX 양식을 채워 제출본을 만들어야 할 때"
       }
     },
     "christitustech/titstack:.agents/skills/photocraft/SKILL.md": {
@@ -15115,30 +15174,30 @@
     "garrytan/gstack:autoplan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c354aea747d1d5f5ad4f6c975495f71c640ac5c",
+      "skill_md_hash": "31f386a9ca4cbc640ab5d932cfc8a31f9f582132",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "Read \"Research first\" in that `DRIVER.md`. If a design doc exists, start from it:",
+        "accesses_network": false,
+        "account_evidence": null,
         "category": "productivity",
         "code_evidence": "~/.claude/skills/gstack/bin/gstack-autoplan run --out \"$RUN\" --plan \"<ACTIVE_PLAN>\" --native-model \"<YOUR_MODEL>\"",
-        "network_evidence": "Give this tool call its full ten minutes. `<YOUR_MODEL>` is the model you are, so the reader comes from another family:",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "구현 전에 하나의 계획서를 작성해 CEO, 설계, 엔지니어링, 개발자 경험 관점을 한 번에 검토합니다. 작성한 계획은 다른 계열의 모델이 한 번 더 읽고 지적 사항을 반영한 뒤, 사용자가 승인하거나 선택지를 고를 수 있도록 정리합니다. 승인 전에는 코드를 만들지 않으며, 버그 수정처럼 계획이 필요 없는 경우는 바로 수정하도록 안내합니다.",
+        "summary_ko": "기능을 만들기 전에 하나의 계획서를 작성해 승인받도록 돕습니다. CEO, 디자인, 엔지니어링, 개발자 경험 관점을 한 번에 검토해 계획을 정리하고, 다른 계열의 모델이 계획을 한 번 읽어 지적한 사항을 반영합니다. 최종 결정은 사용자가 하며, 승인 전에는 구현하지 않습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
-            "기능 구현 계획 검토",
-            "설계 문서 검토",
+            "기능 계획 검토",
+            "설계 문서 정리",
             "구현 전 승인"
           ]
         },
-        "use_when": "기능을 코딩하기 전에 계획을 한 번에 검토하고 승인받아야 할 때"
+        "use_when": "새 기능을 코딩하기 전에 설계 문서나 초안을 승인 가능한 계획으로 정리하고 싶을 때"
       }
     },
     "garyson26/trident-secops-skills:skills/api-security-automation/SKILL.md": {
@@ -17190,30 +17249,30 @@
     "haowjy/creative-writing-skills:skills/arc-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a1b6d6a23a310c0f64a0b5c123e5462aec09995d",
+      "skill_md_hash": "74ab38f056dfaaa7726588847017bad9350a0fd3",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "handled the same kind of arc (one `web-researcher` each, loading",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "소설이나 연재물의 전체 흐름을 먼저 정한 뒤, 여러 장을 빠르게 초안으로 이어 써서 작품 전체의 구조를 드러내는 스킬입니다. 시작 전에 작가와 설정을 충분히 맞추고, 1장의 문체를 작가가 확인한 뒤 나머지 장을 순서대로 씁니다. 마지막에는 완성된 원고를 한 번에 점검해 결정 사항과 수정 우선순위를 정리해 줍니다.",
+        "summary_ko": "작가와 함께 아크의 독자 약속, 시점, 결말 같은 결정을 먼저 정리한 뒤, 1장으로 문체와 거리감을 확인하고 나머지 장을 빠르게 초안으로 씁니다. 장을 쓰는 중 앞선 설정이 바뀌면 이전 장을 되돌려 고치지 않고 기록해 두고 이어 쓰며, 완성된 초안은 전체를 한 번에 점검해 결정 지도와 다시 손볼 장 목록으로 정리해 줍니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "장편 소설 초고",
-            "연재물 구성",
-            "전체 서사 설계",
-            "챕터 초안 작성"
+            "장편 소설 초안",
+            "연재 소설 기획",
+            "문체 검증",
+            "장 단위 일관성 점검"
           ]
         },
-        "use_when": "여러 장짜리 소설의 전체 구성을 짜고 초고를 빠르게 뽑아 작품 전체의 모양을 확인하고 싶을 때"
+        "use_when": "여러 장짜리 소설의 전체 줄거리를 먼저 설계하고 초안을 빠르게 뽑고 싶은데, 1장 문체가 맞는지 먼저 확인하고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/creative-writing-craft/SKILL.md": {
@@ -23424,31 +23483,31 @@
     "lidge-jun/opencodex:skills/ocx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8ec80bfd568d7fb8dc90547f6b5e18465758e50f",
+      "skill_md_hash": "da7d6eee137bc60991c8649a3732b38be93d710f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "other",
         "code_evidence": "ocx help models",
         "network_evidence": "ocx capabilities --route '/api/providers/{provider}/model-costs' --json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "opencodex 프록시를 CLI(ocx)로 운영하는 방법을 정리한 스킬입니다. 도움말을 오프라인으로 찾아 보고, 실행 중인 프록시의 계정 풀, 제공자, 모델, 라우팅, 사용량 보고를 점검하거나 바꿀 때 어떤 명령을 어떤 순서로 쓸지 안내합니다. 쓰기 작업 전후에는 상태를 확인하고 결과를 다시 읽어 적용 여부를 검증합니다. 키 발급과 별 의 표시 같은 민감하거나 사용자 승인이 필요한 작업은 사람이 직접 하도록 넘깁니다.",
+        "subcategory": "misc",
+        "summary_ko": "opencodex 프록시를 운영하는 ocx CLI 사용법을 안내하는 스킬입니다. 오프라인 도움말로 작업을 찾고, 실행 중인 프록시의 계정 풀, 공급자, 모델, 라우팅, 사용량 보고를 점검하거나 바꿀 때 확인 순서와 검증 방법을 알려 줍니다. 코드베이스 수정이 아니라 프록시 운영에 쓰입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "프록시 운영",
             "계정 풀 관리",
-            "제공자와 모델 설정",
-            "라우팅 설정 점검",
-            "사용량 로그 확인"
+            "모델 설정",
+            "라우팅 점검"
           ]
         },
-        "use_when": "실행 중인 opencodex 프록시의 계정 풀이나 제공자, 모델 설정을 CLI로 점검하거나 바꿔야 할 때"
+        "use_when": "실행 중인 opencodex 프록시의 계정 풀이나 모델 설정을 점검하고 바꿔야 할 때"
       }
     },
     "lintendo/axhub-skills:skills/extract-page-data/SKILL.md": {
@@ -43190,31 +43249,31 @@
     "xiaoguai23/cad-operations-skill:companion-skills/cad-2d-planner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6cef90e70f315b3ef39ff2bef17636585409dee0",
+      "skill_md_hash": "1082c98232be53a7e2e9fbeb5b02156fd7234d90",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "documents",
         "code_evidence": "cad-skill validate-spec path/to/drawing-spec.json",
-        "network_evidence": "7. **Limits & Fits (`GB/T 1800` / `ISO 286`), 1D Tolerance Stack-Up & DFM Preflight (`cad_tolerance_and_dfm`)**:",
+        "network_evidence": "- Resolve fit callouts such as `Ø40 H7/g6` via `cad-skill tolerance-dfm --mode iso-fit --callout \"Ø40 H7/g6\"` (or MCP `cad_tolerance_and_dfm(mode=\"iso_fit\")`) to lock synchronized assembly + hole + sh",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "도면 작업 전에 프로젝트 개요서, 사양서(DOC, DOCX, PDF), 표, 샘플 도면에서 치수와 조건을 뽑아 출처가 남는 도면 사양서 파일로 정리합니다. 빠진 결합 치수는 한 번에 질문하고, 구멍·축 끼움 공차 조회, 치수 사슬 점검, 가공 가능성 검토를 거쳐 2D 기계 도면 작업으로 넘길 수 있게 합니다. 3D 모델링과 DXF 직접 편집은 다루지 않습니다.",
+        "subcategory": "diagram",
+        "summary_ko": "프로젝트 문서, 구형 DOC/DOCX 사양서, PDF, CSV 표, 샘플 도면에서 치수와 요구사항을 뽑아 추적 가능한 도면 계획서(drawing-spec.json)를 만듭니다. 빠진 끼워맞춤 치수는 출도 전에 질문으로 묻고, 공차 끼워맞춤 계산과 치수 사슬 점검, 가공성 점검을 수행합니다. 기계 2D 도면 계획 단계에만 쓰며 3D 모델링은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
+            "developer",
             "product"
           ],
           "use_cases": [
-            "2D 기계 도면 계획",
-            "끼움 공차 계산",
-            "DFM 점검",
-            "도면 사양서 작성"
+            "기계 도면 계획",
+            "공차 끼워맞춤 계산",
+            "치수 사슬 점검",
+            "가공성 검토"
           ]
         },
-        "use_when": "기계 부품 도면을 그리기 전에 치수와 공차 조건을 정리한 계획이 필요할 때"
+        "use_when": "프로젝트 사양서에 적힌 치수로 기계 도면을 그리기 전에 누락된 끼워맞춤 치수와 공차를 확인해야 할 때"
       }
     },
     "xiaoguai23/cad-operations-skill:companion-skills/cad-civil-bridge-road/SKILL.md": {

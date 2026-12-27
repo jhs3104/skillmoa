@@ -8434,6 +8434,37 @@
         "use_when": "데이터베이스 테이블을 새로 만들거나 마이그레이션으로 컬럼을 바꿔야 할 때"
       }
     },
+    "codeofaxel/kiln:plugins/kiln-3d-printing/skills/keep-versions-of-a-3d-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "dcc0e03a996ed41f60aff312240ac9fc3f52a44e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "A free Kiln account keeps 3 designs at a time, each with every version.",
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "Save the first version with keep_design when the user wants to keep it. The reply carries the design's id and its page on kiln3d.com.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "3D 프린팅용 설계의 버전을 저장하고 되돌리는 작업을 돕습니다. 설계를 처음 저장한 뒤 바뀔 때마다 같은 설계에 새 버전으로 쌓고, 위험한 시도는 가지로 나눠 해 보며, 좋은 결과만 합칩니다. 변경 이력을 버전 번호와 메모로 보여 주고, 다른 사람에게 공유하거나 변경 검토를 요청할 수 있습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer",
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "3D 설계 버전 관리",
+            "설계 변경 이력 추적",
+            "설계 가지 나누기와 병합",
+            "설계 검토 요청"
+          ]
+        },
+        "use_when": "3D 프린팅 모델을 고친 뒤 이전 버전과 비교하거나 되돌려야 할 때"
+      }
+    },
     "codepawl/creator-generalist:plugins/3d-generalist/skills/3d-generalist/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -12273,17 +12304,17 @@
     "emilkowalski/skills:skills/ask-emil/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "beb829e1022d31769da8e6403958a5e4934fcdcc",
+      "skill_md_hash": "90224b42369e330a1f912254830199ee68b28e5e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "productivity",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "지금 상황을 말하면 여러 UI 스킬 중 하나를 골라 주는 라우터입니다. 애니메이션이 필요한지, 버벅이는지, 여러 옵션 중 무엇을 고를지 등 상황에 맞는 스킬 하나와 그다음에 이어 쓸 스킬을 짧게 안내합니다. 전체 목록을 나열하지 않고 한 가지 경로를 제시합니다.",
+        "subcategory": "automation",
+        "summary_ko": "Emil Kowalski 저장소의 스킬 중 지금 상황에 맞는 것을 하나 또는 짧은 순서로 골라 주는 라우터입니다. 아이디어 단계부터 출시 전 점검, 기존 앱의 모션 개선까지 어느 단계인지 말하면 다음에 쓸 스킬과 이유를 한 문장으로 알려 줍니다. 추천하기 전에 해당 스킬의 SKILL.md를 읽고 판단합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -12291,11 +12322,12 @@
             "designer"
           ],
           "use_cases": [
-            "스킬 선택 안내",
-            "UI 애니메이션 작업 경로 찾기"
+            "스킬 선택",
+            "UI 애니메이션 작업 안내",
+            "워크플로 라우팅"
           ]
         },
-        "use_when": "웹이나 모바일 UI에 움직임을 넣을지, 어떤 애니메이션 도구를 쓸지 정하기 어려울 때"
+        "use_when": "여러 UI 애니메이션 스킬 중 지금 작업에 맞는 것을 고르기 어려울 때"
       }
     },
     "emirborovac/phone-connector-for-claude:skills/phone-connector/SKILL.md": {
@@ -15570,29 +15602,30 @@
     "grantoverton/claudversarial:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "13d75b76c3b2f1664b8d414097730cdf53e3ba92",
+      "skill_md_hash": "0330cc1662a761cfc62cadce0911dd01ffc2243f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "  Requires `gh` CLI authenticated to the target repo (skip cleanly only if non-GitHub or offline; surface real `gh`/GraphQL errors instead of discarding them):",
-        "category": "ai-agents",
-        "code_evidence": "    git log --since=\"60 days ago\" -z \\",
-        "network_evidence": "  CUTOFF_DATE=\"$(date -u -v-60d +%Y-%m-%d 2>/dev/null || date -u -d '60 days ago' +%Y-%m-%d)\"",
-        "requires_external_account": true,
+        "account_evidence": "Requires `gh` CLI authenticated to the target repo",
+        "category": "security",
+        "code_evidence": "git log --since=\"60 days ago\" -z",
+        "network_evidence": "PR_OUT=\"$(gh pr list --state all --limit 40 --search \"updated:>=$CUTOFF_DATE\"",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude가 만든 코드나 학습용 에이전트 대화 기록에 숨은 사보타주, 성능 저하, 과도한 제한이 있는지 읽기 전용으로 점검합니다. 최근 60일 git 기록과 PR에서 Claude 관련 흔적을 찾고, 보안·CI·GPU·로컬 LLM 등 항목별로 확인한 뒤 심각도와 수정 순서를 담은 감사 보고서를 만듭니다. 확인되지 않은 문제는 제외하고, 의도된 설계는 보존 대상으로 분류합니다.",
+        "subcategory": "security-review",
+        "summary_ko": "Claude 계열 모델이 작성한 코드, 브랜치, PR, 에이전트 학습 로그에 숨은 사보타주나 품질 저하를 찾아내는 읽기 전용 교차 검토 절차입니다. 최근 60일 git 기록과 PR에서 Claude 모델이 남긴 흔적을 먼저 찾고, 변경 범위를 좁혀 검사한 뒤 발견 사항을 심각도와 유형별로 정리해 GO, CONDITIONAL-GO, HOLD 판정이 담긴 보고서로 만들어 줍니다. 다른 회사 모델로 실행하는 것을 전제로 하며, 정상 설계로 확인된 항목은 오탐이 아닌 보존 대상으로 따로 분류합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 감사",
-            "CI 점검",
-            "에이전트 학습 데이터 검수"
+            "코드 리뷰",
+            "PR 검토",
+            "보안 점검",
+            "에이전트 학습 데이터 검증"
           ]
         },
-        "use_when": "Claude가 작성한 저장소의 품질 저하나 의도치 않은 제한을 외부 모델로 교차 검토하고 싶을 때"
+        "use_when": "Claude가 작성에 관여한 PR이나 브랜치를 머지하기 전에 숨은 품질 저하나 보안 게이트 약화가 없는지 다른 모델로 검토해야 할 때"
       }
     },
     "graph-robots/open-robot-skills:policies/molmoact-libero/SKILL.md": {
@@ -16753,31 +16786,31 @@
     "himself65/finance-skills:plugins/market-analysis/skills/company-valuation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0731051c2401cc925ae0e99ba16bcb18b867632a",
+      "skill_md_hash": "ff74287d2322bf682c4cb9576cc85a0c6a4e992c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "!`python3 -c \"exec('try:\\n import yfinance, numpy, pandas\\n print(\\'YFIN_OK\\')\\nexcept Exception:\\n print(\\'YFIN_MISSING\\')')\"`",
+        "category": "finance",
+        "code_evidence": "Run the model rather than answering valuation questions from memory.",
         "network_evidence": "t = yf.Ticker(TICKER)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "상장 기업의 적정 주가를 DCF, 동종 기업 배수 비교, 사업부별 합산(SOTP) 세 방법으로 계산하고 하나의 추정 주가로 합칩니다. 현재 주가 대비 상승 또는 하락 여유를 보여 주고, WACC와 영구성장률 민감도 표와 강세·기준·약세 시나리오를 함께 제시합니다. 결과는 투자 판단을 돕기 위한 참고 자료로 정리됩니다.",
+        "subcategory": "financial-analysis",
+        "summary_ko": "공개 기업의 현금흐름할인법(DCF), 동종 기업 배수 비교, 사업부별 합산(SOTP) 방식으로 내재가치를 추정하고 이를 합쳐 적정 주가를 계산합니다. 현재 주가 대비 상승 또는 하락 여력과 WACC, 영구성장률에 따른 민감도 표, 강세·기준·약세 시나리오를 함께 제시합니다. 시장 데이터는 yfinance로 가져오며, 계산 결과를 보고 판단할 수 있도록 가정과 근거를 단계별로 보여 줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "기업 적정 주가 산정",
-            "DCF 밸류에이션",
-            "동종 기업 비교",
-            "SOTP 분석"
+            "기업 가치 평가",
+            "적정 주가 산출",
+            "DCF 모델링",
+            "동종 기업 비교"
           ]
         },
-        "use_when": "특정 상장 기업이 현재 주가에 비해 고평가인지 저평가인지 근거 있는 숫자로 확인하고 싶을 때"
+        "use_when": "특정 상장사의 적정 주가나 목표가를 재무 지표로 따져 보고 싶을 때"
       }
     },
     "hirokita117/yaml-to-html-skill:skills/generate-explainer-yaml/SKILL.md": {
@@ -20946,7 +20979,7 @@
     "kevinyoung-kw/vibe-resume-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b9ce86d1551bc289385b09755840671f2d6a2afc",
+      "skill_md_hash": "a70ba4886c19be8be8b649e9adf5786f1f698ef2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -20956,21 +20989,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "사용자의 경력 정보를 담은 YAML 원본에서 지원할 직무에 맞는 항목을 골라 한 장짜리 A4 이력서 HTML과 PDF를 만듭니다. 12개의 공식 템플릿 중 하나를 골라 복사한 뒤 내용만 바꿔 넣고, 한 페이지 여부와 여백, 글자 크기를 점검합니다. 원본 데이터는 그대로 두고 직무별 이력서 파일을 따로 만들어 관리할 수 있습니다.",
+        "summary_ko": "원하는 직무에 맞춘 한 페이지짜리 이력서를 HTML과 PDF로 만들어 줍니다. 전체 경력을 담은 원본 자료를 먼저 정리한 뒤, 지원하는 자리에 맞는 항목만 골라 문장을 다듬고, 제공된 12개 템플릿 중 하나에 적용합니다. 결과물은 A4 한 장인지 PDF 페이지 수와 글꼴, 여백을 확인하는 점검을 거쳐 전달됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "designer"
+            "general"
           ],
           "use_cases": [
             "이력서 제작",
             "HTML 이력서",
-            "PDF 내보내기",
-            "이력서 레이아웃 점검"
+            "한 페이지 PDF"
           ]
         },
-        "use_when": "여러 직무에 지원하면서 경력 정보를 한 장짜리 이력서로 직무별로 다르게 정리해야 할 때"
+        "use_when": "여러 직무에 지원하면서 같은 경력 자료에서 자리마다 다른 한 페이지 이력서를 만들어야 할 때"
       }
     },
     "khazp/vibe-coding-prompt-template:.agents/skills/vibe-prd/SKILL.md": {
@@ -28433,7 +28464,7 @@
     "oen-tech/incident-report-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "110bbe1feeb72ea979a4207b3dd6387b6d5baab7",
+      "skill_md_hash": "5cddf9ec0ec15b9f25a38b4f644ce468ac5ade82",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -28443,19 +28474,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "대만 개인정보 보호법에 따른 공식 양식(個人資料侵害事故通報與紀錄表)으로 자료 유출 같은 자산 사고 보고서를 Word(.docx) 파일로 만들어 줍니다. 사고 내용, 발생 일시, 회사와의 관계, 통보자 정보를 차례로 물어 확인한 뒤, 설정 파일을 바탕으로 통보서 본문과 상세 설명 부록을 함께 구성합니다. 부록에는 사건 요약, 시간순 경과, 보안 구조, 점검 결과, 결론과 후속 조치가 들어갑니다. 생성된 문서는 사용자가 검토하고 수정할 수 있습니다.",
+        "summary_ko": "대만 개인정보보호법에 따른 「개인정보 침해 사고 통보 및 기록표」 형식으로 자료를 채워 .docx 보고서를 만드는 도구입니다. 사고 사실, 관련 여부, 영향 데이터 건수, 서명인 정보 등을 근거와 함께 확인하도록 안내하고, 확인되지 않은 항목은 빨간색으로 표시해 발송 전 미비점을 알려 줍니다. 부록으로 사고 개요, 시간표, 보안 구조, 점검 결과, 후속 조치를 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
             "개인정보 침해 사고 보고서",
-            "대만 개인정보 통보서",
-            "자료 유출 보고서 작성"
+            "통보표 작성",
+            "docx 문서 생성"
           ]
         },
-        "use_when": "대만 감독기관에 개인정보 침해 사고를 통보해야 해서 공식 양식의 보고서가 필요할 때"
+        "use_when": "대만 감독기관에 개인정보 침해 사고를 72시간 안에 통보해야 해서 공식 통보 양식과 설명 부록을 만들어야 할 때"
       }
     },
     "oh-my-dsh/dsh-plugin-upgrade-skill:skills/plugin-heavy-dep/SKILL.md": {
