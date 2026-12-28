@@ -13449,30 +13449,30 @@
     "ezrover/esp32-ai-agent-skill:skills/esp32/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c3195dd70f5da778787e3334c5580f648bfd937",
+      "skill_md_hash": "65466aef29d4f992d36c3cbdfaeae61ba34791cc",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "python scripts/validate_pinmap.py --format json < input.json",
-        "network_evidence": null,
+        "code_evidence": "python3 scripts/validate_pinmap.py --format json < input.json",
+        "network_evidence": "`platform = https://github.com/pioarduino/platform-espressif32/releases/download/stable/platform-espressif32.zip`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "ESP32 칩 선택부터 핀 배치, 펌웨어 초기화 코드까지 ESP-IDF와 PlatformIO 기반 개발을 안내합니다. GPIO12처럼 부팅을 방해하거나 보드를 손상시킬 수 있는 핀 설정을 미리 찾아내고, 메모리 배분과 와치독 설정도 함께 점검합니다. 완성된 핀 할당표와 sdkconfig 설정, 선택한 프레임워크에 맞는 초기화 코드를 받을 수 있습니다.",
+        "summary_ko": "ESP32 계열 칩에 센서와 디스플레이를 연결할 때 부팅 실패나 플래시·PSRAM 충돌로 이어질 핀 조합을 미리 걸러내고, 장치에 맞는 GPIO 할당표를 만들어 줍니다. ESP-IDF, Arduino-ESP32, PlatformIO, Rust esp-hal 중 선택한 프레임워크에 맞춘 초기화 코드와 CMake·sdkconfig 설정 조각도 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "ESP32 핀 배치",
-            "펌웨어 초기화 코드",
-            "ESP-IDF 설정",
-            "PlatformIO 프로젝트 구성"
+            "임베디드 펌웨어 개발",
+            "GPIO 핀 배치 검증",
+            "ESP-IDF 초기화 코드",
+            "PlatformIO 프로젝트 설정"
           ]
         },
-        "use_when": "ESP32 보드에 센서와 디스플레이를 연결하면서 핀이 겹치거나 부팅이 실패하지 않도록 배선을 정해야 할 때"
+        "use_when": "ESP32 보드에 여러 센서와 디스플레이를 연결하면서 선택한 핀이 부팅 설정이나 PSRAM과 겹치지 않는지 확인해야 할 때"
       }
     },
     "f/family-migration-story:skills/family-migration-story/SKILL.md": {
@@ -14058,47 +14058,46 @@
     "first-fluke/oh-my-agent:skills/oma-backend/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6ece15917ef014ddcbf02a655171c39544b824ee",
+      "skill_md_hash": "dea730614ad4b62fa02bc9f38928ceabeeca830e",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run them only when the user or the active workflow requires it; otherwise report what was not verified.",
-        "network_evidence": "external APIs and backing services are called only when the task requires them.",
+        "code_evidence": "Run them only when the user or the active workflow requires it.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "REST API, GraphQL 엔드포인트, 인증, 서버 비즈니스 로직, 마이그레이션을 프로젝트의 기존 백엔드 스택에 맞춰 구현하거나 검토합니다. 라우터, 서비스, 리포지토리, 모델 계층을 나누어 입력 검증, 트랜잭션 경계, 오류 처리를 정리하고, 테스트와 검증 결과를 함께 보고합니다. 스키마 설계와 쿼리 튜닝은 oma-db가 맡습니다.",
+        "summary_ko": "서버 API, 인증, 업무 로직, 백그라운드 작업과 API 변경에 필요한 데이터 접근 및 마이그레이션을 프로젝트의 기존 구조에 맞춰 구현하는 스킬입니다. 라우터, 서비스, 저장소 계층을 나누어 검증과 테스트를 포함한 코드를 작성하고, 확인한 검증 결과와 확인하지 못한 부분을 함께 보고합니다. 스키마 설계와 쿼리 튜닝은 oma-db가 맡습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "API 구현",
-            "인증 구현",
-            "서버 로직 작성",
-            "데이터 접근 코드",
-            "마이그레이션 작업"
+            "서버 API 구현",
+            "인증 처리",
+            "백엔드 업무 로직",
+            "DB 마이그레이션"
           ]
         },
-        "use_when": "기존 프로젝트에 새 API 엔드포인트나 로그인 흐름을 추가하면서 검증, 트랜잭션, 테스트까지 맞춰야 할 때"
+        "use_when": "REST나 GraphQL API에 새 엔드포인트를 추가하면서 인증과 DB 접근 코드를 함께 고쳐야 할 때"
       }
     },
     "first-fluke/oh-my-agent:skills/oma-db/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9dde1a1b2f20a9f13fed41012c9f195555c8e244",
+      "skill_md_hash": "6320f65ff1036f642ae60cbab1dfcbcbc27b990c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "Run the project's migration, query-plan, or retrieval-quality commands only after identifying the database engine and migration tool.",
+        "code_evidence": "Run the project's migration, query-plan, or retrieval-quality commands only after you know the database engine and the migration tool.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "database",
-        "summary_ko": "데이터베이스 스키마와 마이그레이션을 설계하고 쿼리와 인덱스를 튜닝하며, 벡터 검색과 RAG 검색 구성, 용량 산정, 백업·복구 전략까지 정리합니다. 작업 결과로 외부·개념·내부 스키마 문서, 데이터 표준표, 마이그레이션 계획, 검토 체크리스트를 받을 수 있습니다. 기존 스키마를 점검하고 워크로드 정보가 부족하면 가정을 명시하고 필요한 쿼리 예시를 요청합니다. 애플리케이션 API 구현은 다른 스킬이 맡습니다.",
+        "summary_ko": "데이터 모델과 스키마, 마이그레이션, 쿼리 튜닝, 벡터 검색 설계를 함께 살펴보고 정규화 방식과 인덱스, 백업 계획을 정리해 줍니다. 기존 스키마와 쿼리를 읽은 뒤 설계, 최적화, 검토 중 필요한 작업을 골라 산출물을 만들고, 위험한 변경은 설계와 실행을 나눠 제안합니다. API 구현이나 인프라 작업은 다른 스킬에 맡기는 구조입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -14109,27 +14108,27 @@
             "스키마 설계",
             "마이그레이션 계획",
             "쿼리 튜닝",
-            "벡터 검색 구성",
+            "벡터 검색 설계",
             "백업 전략"
           ]
         },
-        "use_when": "주문 테이블 스키마를 재설계하고 대용량 데이터를 무중단으로 옮겨야 할 때"
+        "use_when": "기존 테이블과 쿼리가 느려져 인덱스와 스키마를 다시 설계해야 할 때"
       }
     },
     "first-fluke/oh-my-agent:skills/oma-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4ad1ce54db9cd575dde7e47e83dc251b8d327e19",
+      "skill_md_hash": "7e88d73cf3403942e9e0ada3f26cffd64ea07d8b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run `oma docs verify --json`, `oma docs sync <range> --json`, `oma docs i18n --json`, or `oma docs lint --json`",
-        "network_evidence": "Verification regenerates `docs/generated/doc-refs.json`; optional URL results go to `docs/generated/url-drift.json`.",
+        "code_evidence": "For the current tracked edits, run `oma docs sync HEAD --json`, which takes staged and unstaged changes together.",
+        "network_evidence": "No `lychee`, or an incomplete URL scan: report the core results and which URLs are unverified.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "저장소 문서의 링크가 깨졌는지 확인하고, 코드 변경 diff에 맞춰 설명이 어긋난 부분을 찾아 보고합니다. 승인된 범위 안에서만 문서를 고치며, 번역 문서의 내용 차이와 문체 문제도 점검할 수 있습니다. 결과에는 확인한 근거와 직접 확인하지 못한 범위를 함께 정리합니다. 구조상 검사를 통과해도 의미의 정확성이나 번역 품질까지 보장하지는 않습니다.",
+        "summary_ko": "문서가 가리키는 파일과 링크가 실제로 존재하는지 확인하고, 코드 변경에 맞춰 고쳐야 할 문서 부분을 찾아 줍니다. 번역본이 원래 문서와 어긋난 곳도 따로 점검하며, 확인하지 못한 항목은 보고서에 구분해 적어 줍니다. 찾은 내용은 근거와 함께 정리하고, 최소한의 수정안을 만든 뒤 검사를 다시 돌려 결과를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14139,11 +14138,10 @@
           "use_cases": [
             "문서 링크 점검",
             "코드 변경에 따른 문서 동기화",
-            "번역 문서 차이 확인",
-            "문서 문체 점검"
+            "번역 문서 차이 확인"
           ]
         },
-        "use_when": "코드를 바꾼 뒤 README나 가이드의 설명이 실제 동작과 어긋났는지 확인하고 고쳐야 할 때"
+        "use_when": "저장소 문서의 링크가 깨졌는지 확인하고, 최근 코드 변경에 맞춰 문서를 고쳐야 할 때"
       }
     },
     "flaqai/awesome_seo_writing_skill:writer/medium-writer/SKILL.md": {
@@ -15175,31 +15173,31 @@
     "garinmckayl/anima:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2406b20293cc0d6e57dec9ab1099502de7d350f7",
+      "skill_md_hash": "50e35e19e6a39f127e3f67a5f9d4c27eada82682",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
         "code_evidence": "Every example is built with `node examples/<name>/build.mjs`, which writes a standalone HTML page next to the script",
-        "network_evidence": "Real proteins from the Protein Data Bank. `node scripts/fetch-protein.mjs <ID> --preview`",
+        "network_evidence": "Skeletal formulas come from PubChem records.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "생물학 구조와 작동 원리를 등각(isometric) SVG 그림으로 그려 설명하는 스킬입니다. 신경세포, 심장, 세포, 분자 같은 실제 구조는 해부학적으로 그리고, 과정은 필요할 때 기계적 비유로 표시합니다. 그림에 들어가는 수치마다 출처를 달고, 살펴볼 수 있는 상호작용 그림과 설명 카드를 만듭니다.",
+        "summary_ko": "신경세포, 심장, 세포, 분자 같은 생물학적 구조를 실제 모양에 가깝게 그리고, 작동 원리를 등각 투영 SVG 그림으로 보여 줍니다. 수치를 넣을 때는 출처를 함께 표시하고, 필요하면 기계적 비유를 별도 표시와 함께 덧붙입니다. 그림은 카드 형태로 묶여 움직이며, 교육용 설명이고 의학적 조언이 아님을 밝힙니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "researcher",
-            "writer",
-            "general"
+            "general",
+            "researcher"
           ],
           "use_cases": [
-            "생물학 도해 제작",
-            "기전 설명 그림",
-            "교육용 인터랙티브 SVG"
+            "생물학 일러스트",
+            "교육용 인터랙티브 그림",
+            "약리 작용 설명",
+            "분자 구조 시각화"
           ]
         },
-        "use_when": "교육용 생물학 그림이나 신경전달, 약물 작용 같은 기전을 인터랙티브 SVG 도해로 만들어 문서나 발표에 넣어야 할 때"
+        "use_when": "신경 전달이나 약물 작용 원리를 설명하는 교육용 일러스트나 인터랙티브 그림이 필요할 때"
       }
     },
     "garrytan/gstack:autoplan/SKILL.md": {
@@ -23546,30 +23544,31 @@
     "lidge-jun/opencodex:skills/ocx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ee546c41b0768cdd3354ea0a30c08e1fe25e94a3",
+      "skill_md_hash": "d9b01d7b5f2ee2bd3d23413e0fd15278fbf55e27",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": "ocx help models",
-        "network_evidence": "ocx quota --json reads held quota for every account and probes upstream only with --refresh",
+        "network_evidence": "ocx capabilities --route '/api/providers/{provider}/model-costs' --json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "opencodex 프록시를 운영하는 ocx CLI 사용법을 안내합니다. 오프라인 도움말로 작업을 찾고, 실행 중인 프록시의 계정 풀, 제공자, 모델, 라우팅, 사용량 보고를 점검하거나 변경하는 순서를 정리합니다. 쓰기 작업 전 준비 상태와 버전을 확인하고, 파괴적 명령과 비밀값 노출 작업에는 사용자 승인과 사람이 직접 하는 단계를 요구합니다. 코드 수정이 아닌 프록시 운영이 목적입니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "실행 중인 opencodex 프록시를 ocx 명령으로 운영하는 방법을 안내합니다. 오프라인 도움말로 작업 위치를 찾고, 계정 풀, 공급자, 모델, 라우팅, 사용량 보고서, 관리 API 상태를 읽거나 바꿀 때 준비 상태와 버전을 먼저 확인하는 순서를 따릅니다. 별표 누르기, 액세스 키 생성, 유료 배치 제출처럼 사용자가 직접 해야 하는 단계는 에이전트가 맡지 않고 넘깁니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "프록시 운영",
             "계정 풀 관리",
-            "모델 라우팅 설정",
-            "ocx CLI 사용"
+            "모델 및 공급자 설정",
+            "라우팅 점검",
+            "사용량 확인"
           ]
         },
-        "use_when": "실행 중인 opencodex 프록시의 계정 풀이나 모델 라우팅을 점검하고 변경해야 할 때"
+        "use_when": "실행 중인 opencodex 프록시의 계정 풀이나 공급자 설정, 모델 목록을 확인하거나 고쳐야 할 때"
       }
     },
     "lintendo/axhub-skills:skills/extract-page-data/SKILL.md": {
@@ -29558,30 +29557,31 @@
     "nucliweb/webperf-snippets:.claude/skills/webperf/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8d3fc6591515f232ed43a07bc0ff441596f29c88",
+      "skill_md_hash": "d97895adbdc1702a68be94c790eeb6a67744e4c6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Each snippet runs in the page and returns a structured result object.",
-        "network_evidence": "Execute with Chrome DevTools MCP:",
+        "code_evidence": "mcp__chrome-devtools__evaluate_script with `sourcePath` (the absolute path of the script) and `format: \"script\"` → run the snippet",
+        "network_evidence": "mcp__chrome-devtools__navigate_page` → navigate to target URL",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "웹 페이지의 로딩, 렌더링, 상호작용, 미디어, 네트워크 상태를 Chrome DevTools에서 측정하는 스니펫 모음입니다. LCP, TTFB, 이미지 지연 로딩 같은 항목을 점검해 어디가 느린지 찾고, 결과를 기준값과 비교해 개선 방향을 정리해 줍니다.",
+        "summary_ko": "웹 페이지의 LCP, TTFB, 이미지, 상호작용 지연 등 성능 지표를 측정하고 원인을 찾도록 돕는 스니펫 모음입니다. 페이지 감사를 요청하면 관련 스니펫을 골라 실행하고, 측정값을 기준치와 비교해 개선할 항목을 정리해 줍니다. Chrome DevTools에서 실행하는 57개의 측정 스크립트를 주제별로 나누어 사용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
             "웹 성능 측정",
             "LCP 디버깅",
-            "이미지 감사",
-            "Core Web Vitals 점검"
+            "페이지 감사",
+            "이미지 최적화 점검"
           ]
         },
-        "use_when": "웹사이트 로딩이 느리다는 불만을 받고 LCP나 TTFB 같은 지표로 원인을 찾아야 할 때"
+        "use_when": "느린 페이지의 LCP나 TTFB 원인을 측정값으로 확인하고 개선점을 찾아야 할 때"
       }
     },
     "numman-ali/openskills:examples/my-first-skill/SKILL.md": {
@@ -42392,35 +42392,6 @@
         "use_when": "Convex 파일 저장 스킬 이름으로 호출했거나 이 스킬이 어디로 갔는지 물어볼 때"
       }
     },
-    "wdm0006/python-skills:skills/common/ci-permissions/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "c274adc7e60a70fb6a86c58d9720374095c8408b",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "$ gh api -i repos/OWNER/REPO/issues/123/comments -f body=probe",
-        "network_evidence": "description: Give a CI job exactly the credentials it needs and know when it has none — declaring `permissions:` explicitly because the default GITHUB_TOKEN scope is a repo setting, reading the 403's ",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "CI 작업이 필요한 최소 권한만 갖도록 워크플로의 permissions를 명시하고, PR 댓글이나 푸시처럼 쓰기 권한이 필요한 단계가 403으로 실패할 때 누락된 권한을 응답 헤더로 확인하는 방법을 안내합니다. 포크 PR에서 토큰과 시크릿이 제한되는 상황과, 자격 증명 없이 검사할 수 있는 항목을 나누는 방법도 다룹니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "CI 권한 설정",
-            "GitHub Actions 403 해결",
-            "포크 PR 검증",
-            "자격 증명 최소화"
-          ]
-        },
-        "use_when": "워크플로 단계가 PR에 댓글을 달거나 커밋을 푸시하는데 403 오류가 나고 빌드와 테스트는 모두 통과할 때"
-      }
-    },
     "weave-os/router:.agents/skills/pr-merge-ready/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -45415,11 +45386,6 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "1909cc2567730a62cdf50adb6413724246cd2bcd"
-    },
-    "first-fluke/oh-my-agent:skills/oma-docs/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "33c1ee8433595b843128c4583e9445e39eef08cd"
     },
     "hegeldev/hegel-skill:skills/hegel/SKILL.md": {
       "prompt_version": "v6",

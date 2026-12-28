@@ -6333,29 +6333,30 @@
     "boraiks/illustrate:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2a728abc323dca121e2d33ddf43d2fe71b26fbea",
+      "skill_md_hash": "ccd3933d485b620a55c2ab2af4afb92aee0cfc12",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "**Build.** `py scripts/build.py subject.json -o subject.html`. It validates first and writes nothing when a check fails.",
-        "network_evidence": "`py scripts/quotes.py \"https://patents.google.com/patent/US6914514B2/en\" bimetallic steam`",
+        "code_evidence": "- `examples/`: twelve subjects as JSON; `jet-engine` is the canonical one. `scripts/build.py --examples` builds their pages.",
+        "network_evidence": "If a sandbox stops the network (or, later, the browser), ask the user to allow that command.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "제트엔진, 선풍기, 믹서처럼 실제 기계나 장치의 속이 어떻게 생겼고 어떻게 움직이는지를 어린이 참고서 같은 단면 그림 한 장으로 보여줍니다. 그림 위 라벨, 4~6단계의 짧은 설명, 단면을 열고 닫아 보는 슬라이더, 작동하는 장면이 함께 들어가며 곁들이는 상자에는 출처를 밝힌 사실을 담습니다. 생각이나 사람, 동물은 그리지 않습니다.",
+        "summary_ko": "기계, 장치, 몸의 기관처럼 안이 보이지 않는 실제 물건이 어떻게 움직이는지를 어린이 참고서처럼 한 장짜리 그림으로 보여 줍니다. 큰 단면 그림 둘레에 이름표를 달고, 작동 과정을 4~6단계의 짧은 글로 풀며, 출처가 확인된 곁들임 상자와 재미있는 사실을 함께 담습니다. 결과물은 인터넷 없이 열리는 HTML 파일 하나입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
-            "기계 구조 설명",
-            "단면도 그리기",
-            "교육용 일러스트"
+            "기계 단면도",
+            "작동 원리 설명",
+            "교육용 삽화"
           ]
         },
-        "use_when": "진공청소기나 믹서 안이 어떻게 생겼고 어떻게 돌아가는지 그림으로 설명해야 할 때"
+        "use_when": "엔진, 펌프, 진공청소기처럼 안이 보이지 않는 물건이 어떻게 움직이는지 그림으로 설명해야 할 때"
       }
     },
     "boraoztunc/skills:animate-expo/SKILL.md": {
@@ -13239,6 +13240,34 @@
         "use_when": "여러 단계와 도구가 얽힌 작업을 실행 전에 어떤 자원으로 어떤 순서로 처리할지 비교해 보고 싶을 때"
       }
     },
+    "ericosiu/ai-marketing-skills:ai-native-team-scoring/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8943437686c27b1ef59d945b1b0ba4cc55c89b4b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "**A Gemini API key** for Gemini Decision 2. Create one at https://aistudio.google.com/apikey and export it:",
+        "category": "other",
+        "code_evidence": "python3 scripts/decision2.py --check",
+        "network_evidence": "4. **Score with Decision 2.** For each person, send the evidence bundle with the rubric. Ask for:",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "business-ops",
+        "summary_ko": "팀원들이 통화에서 실제로 AI로 무엇을 만들고 배포했는지 근거를 모아, 사람별로 1~10점과 AI 네이티브, 보강형, 점진형, 불가 네 단계 중 하나를 매겨 줍니다. 각 행에는 실제 발언 한 줄과 날짜가 붙고, 근거가 부족한 사람은 낮은 신뢰도로 표시해 리더보드와 요약 보고서로 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "팀 AI 역량 평가",
+            "통화 녹취 분석",
+            "인사 코칭"
+          ]
+        },
+        "use_when": "팀원들의 통화 녹취를 바탕으로 누가 AI로 실제 결과물을 만들고 있는지 분기마다 점검해야 할 때"
+      }
+    },
     "ericosiu/ai-marketing-skills:content-ops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -15972,30 +16001,30 @@
     "glebis/claude-skills:agency-docs-updater/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6718e8a0dca705a54c0d67d63d63f61a33dd4a4f",
+      "skill_md_hash": "daeeac837578c0d35ea86e130f96fcd760a1073e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "TOK=$(python3 -c \"import json,pathlib; print(json.load(open(pathlib.Path('${ZOOM_CREDENTIALS_DIR}')/'oauth_token.json'))['access_token'])\")",
-        "category": "other",
-        "code_evidence": "python3 ${SKILLS_LOCAL_DIR}/agency-docs-updater/scripts/find_transcript.py ${DATE} [--slug ${LAB_SLUG}] [--lab ${LAB_FILTER}] --json",
-        "network_evidence": "python3 ${SKILLS_REPO_DIR}/zoom/scripts/zoom_meetings.py recordings \\",
+        "account_evidence": "Zoom 자격증명과 YouTube 인증, Telegram 봇 연동이 필요합니다.",
+        "category": "devops",
+        "code_evidence": "bash $S/preflight.sh",
+        "network_evidence": "curl -L -H \"Authorization: Bearer ${TOK}\" -o ${VAULT_DIR}/${VIDEO_NAME}.mp4 \"${MP4_DOWNLOAD_URL}\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "Zoom이나 Fathom 녹화를 찾아 편집, 유튜브 업로드, 요약 작성, 사이트 문서 반영, 배포 확인, 텔레그램 공지까지 강의 회의 공개 과정을 순서대로 진행합니다. 회의록은 기존 페이지를 덮어쓰지 않고 관리 구역만 합칩니다. 실행 단계마다 검증 절차가 있어 중간 실패를 확인하며 진행합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "Claude Code 랩 미팅 녹화를 편집, YouTube 업로드, 요약, 미팅 페이지 작성, 사이트 배포, 봇 공지까지 한 번에 진행합니다. 녹화에서 무음과 휴식 구간을 줄이고, 업로드 검증을 거친 뒤 공개 상태로 표시합니다. 중단된 작업은 실행 로그에서 이어서 진행할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "회의 녹화 공개",
-            "유튜브 업로드",
-            "회의록 작성",
+            "랩 미팅 영상 공개",
+            "YouTube 업로드",
+            "미팅 페이지 작성",
             "사이트 배포"
           ]
         },
-        "use_when": "Claude Code 랩 회의 녹화를 유튜브에 올리고 사이트 회의 페이지까지 한 번에 공개해야 할 때"
+        "use_when": "랩 미팅 녹화를 편집해 YouTube에 올리고 사이트 미팅 페이지까지 공개해야 할 때"
       }
     },
     "globalmpc/backendskills:skills/data-integrity/SKILL.md": {
@@ -24640,37 +24669,6 @@
         "use_when": "C#만으로 대화형 웹 화면을 만들면서 Server와 WebAssembly 중 어떤 렌더링 모드를 쓸지 정해야 할 때"
       }
     },
-    "managedcode/dotnet-skills:external-sources/upstreams/ffmpeg-skill/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9e54aecb5a68a18a8a8cc2a86b50bdd987f35392",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "Run `python3 <skill-dir>/scripts/<name>.py`; the table below routes requests, `--help` lists every flag.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "pdf",
-        "summary_ko": "로컬 FFmpeg로 영상과 오디오를 자르고 이어 붙이고, 자막과 로고를 얹고, 소리 크기를 맞추고, 플랫폼별 규격으로 내보내는 편집 작업을 명령 한 번으로 처리합니다. 결과물은 길이, 해상도, 음량 같은 측정값으로 검증해서 알려 줍니다. 클라우드 서비스 없이 이 컴퓨터에서 실행됩니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "marketer",
-            "general"
-          ],
-          "use_cases": [
-            "영상 편집",
-            "자막 입히기",
-            "플랫폼별 내보내기",
-            "오디오 음량 맞추기"
-          ]
-        },
-        "use_when": "휴대폰으로 찍은 영상을 릴스나 쇼츠 규격의 세로 영상과 자막이 들어간 파일로 바꿔야 할 때"
-      }
-    },
     "mapleshaw/yt-dlp-downloader-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -31564,31 +31562,30 @@
     "pqthangv/autointernshipclaude:internship-application/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05e47dcb269ec64b79be41ac33d666bb9a98de86",
+      "skill_md_hash": "90efac8e8779af91a873a42c1d7454f4acaa72b6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
         "code_evidence": "python scripts/find_internships.py --folder \"<job-search folder>\" [filters] --append",
-        "network_evidence": "It adds open postings from the SimplifyJobs list (github.com/SimplifyJobs/Summer2027-Internships)",
+        "network_evidence": "python scripts/find_internships.py --folder \"<job-search folder>\" [filters] --append",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "SimplifyJobs, speedyapply, vanshb03 목록에서 인턴 공고를 찾아 대기열에 담고, 공고마다 한 페이지짜리 맞춤 이력서와 지원서 초안, 입력 기록, 추적표 행을 만들어 줍니다. 기본값은 양식을 채운 뒤 제출 직전에 멈추는 방식이며, 사용자가 제출을 요청할 때만 제출합니다. 링크드인은 다루지 않고 같은 직무를 회사 채용 사이트에서 찾아 지원합니다.",
+        "subcategory": "project-management",
+        "summary_ko": "SimplifyJobs, speedyapply, vanshb03 목록에서 인턴십 공고를 찾아 대기열에 모으고, 각 공고에 맞춘 한 페이지 이력서와 지원서 입력 내용을 정리합니다. 이력서 원본은 Overleaf 프로젝트나 Word 파일을 씁니다. 지원서 제출은 사용자가 직접 요청할 때만 진행하며, 기본값은 입력까지 하고 제출 전에 멈추는 방식입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "developer"
+            "general"
           ],
           "use_cases": [
-            "인턴 공고 검색",
-            "이력서 맞춤화",
-            "지원서 양식 작성",
-            "지원 현황 추적"
+            "인턴십 공고 검색",
+            "이력서 맞춤 수정",
+            "지원서 입력",
+            "지원 기록 관리"
           ]
         },
-        "use_when": "여러 회사의 여름 인턴 공고를 한꺼번에 찾아 이력서를 맞추고 지원서를 준비해야 할 때"
+        "use_when": "여름 인턴 공고를 여러 개 찾아 이력서를 맞춤 수정하고 지원서를 채워야 할 때"
       }
     },
     "prassanna-ravishankar/repowire:relay-native/src/mcp/skills/talk-to-agents/SKILL.md": {
@@ -41552,6 +41549,35 @@
           ]
         },
         "use_when": "프론트엔드 화면을 만든 뒤 흔한 템플릿 티가 나는지, 근거 없는 수치나 문구가 섞였는지 검토해야 할 때"
+      }
+    },
+    "wdm0006/dev-skills:skills/common/ci-permissions/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c274adc7e60a70fb6a86c58d9720374095c8408b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "devops",
+        "code_evidence": "$ gh api -i repos/OWNER/REPO/issues/123/comments -f body=probe",
+        "network_evidence": "description: Give a CI job exactly the credentials it needs and know when it has none — declaring `permissions:` explicitly because the default GITHUB_TOKEN scope is a repo setting, reading the 403's ",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "infrastructure",
+        "summary_ko": "CI 작업이 필요한 최소 권한만 갖도록 워크플로의 permissions를 명시하고, PR 댓글이나 푸시처럼 쓰기 권한이 필요한 단계가 403으로 실패할 때 누락된 권한을 응답 헤더로 확인하는 방법을 안내합니다. 포크 PR에서 토큰과 시크릿이 제한되는 상황과, 자격 증명 없이 검사할 수 있는 항목을 나누는 방법도 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CI 권한 설정",
+            "GitHub Actions 403 해결",
+            "포크 PR 검증",
+            "자격 증명 최소화"
+          ]
+        },
+        "use_when": "워크플로 단계가 PR에 댓글을 달거나 커밋을 푸시하는데 403 오류가 나고 빌드와 테스트는 모두 통과할 때"
       }
     },
     "wednesday-solutions/alfred:codebase/skills/audit-a-module/SKILL.md": {

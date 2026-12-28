@@ -10670,32 +10670,32 @@
     "damionrashford/rivalsearchmcp:plugins/rival-search-mcp-skills/skills/rival-search-mcp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c46b94e86df2ba5396bd1cfb13327afd8ca27d6b",
+      "skill_md_hash": "8e4e9ac789f8d16a48e1ca34d876db9e2234e87b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "uv run scripts/cli.py call-tool <tool_name> --flag value",
-        "network_evidence": "concurrent search across DuckDuckGo, Bing, Yahoo, Mojeek, Wikipedia. Use for general web queries.",
+        "code_evidence": "uv run scripts/cli.py call-tool web_search --query \"open source vector databases\" --num-results 5",
+        "network_evidence": "Needs network access. Uses the RivalSearchMCP tools directly when that server is connected.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "여러 검색 엔진, 커뮤니티, 뉴스, 학술 DB를 한 번에 조회해 주제에 대한 자료를 모읍니다. 웹 페이지 본문 추출, 출처 신뢰도 점수, 출처 간 상충 내용 찾기, PDF와 이미지 텍스트 추출도 지원합니다. 결과는 구조화된 텍스트로 나오며, 그것을 바탕으로 요약과 비교는 에이전트가 직접 작성합니다.",
+        "summary_ko": "웹 검색, 뉴스, 커뮤니티, GitHub, 논문과 데이터셋을 찾아 출처가 있는 답을 정리하도록 돕습니다. 검색 결과에 출처별 품질 점수와 접근하지 못한 출처 목록이 함께 나오고, 필요한 페이지를 골라 읽으며 사실이 엇갈리는 출처를 비교합니다. 답은 읽은 내용을 바탕으로 URL과 함께 작성하게 됩니다. 로그인이 필요한 페이지는 제외됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "marketer",
-            "product"
+            "general"
           ],
           "use_cases": [
             "웹 자료 조사",
-            "경쟁사 분석",
-            "학술 논문 검색",
-            "출처 신뢰도 평가"
+            "출처 검증",
+            "뉴스 검색",
+            "논문 및 데이터셋 탐색",
+            "웹 페이지 읽기"
           ]
         },
-        "use_when": "여러 출처에서 경쟁사나 특정 주제의 최신 동향과 논문 자료를 함께 조사해야 할 때"
+        "use_when": "최신 사실이나 여론을 찾아 출처를 붙여 답해야 하는데 어떤 도구부터 써야 할지 모를 때"
       }
     },
     "danepps/legal-research-skills:codex/cite-check/SKILL.md": {
@@ -11631,17 +11631,17 @@
     "denissergeevitch/ex-ussr-kinship-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c74032f8ba7d59bdbb0da166918c179dbfa57180",
+      "skill_md_hash": "5106ac04fa98353fc3a2be1520dd9522d5d79fec",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 \"/path/to/installed-skill/scripts/hash_artifact.py\" \"/path/to/file\"",
-        "network_evidence": "Check the [canonical repository](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) once at research start. If an update exists, summarize it and offer it in the user’s language.",
+        "code_evidence": "python3 \"/path/to/installed-skill/scripts/audit_evidence.py\" --case-dir \"/path/to/case\"",
+        "network_evidence": "Check the [canonical repository](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) once at research start.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "구소련과 러시아 제국 지역의 가계를 조사해 기록마다 출처와 확인 상태를 정리합니다. 교회 장부, 민적, 군 기록 같은 자료에서 이름과 날짜를 찾아 동명이인을 구분하고, 인물 사이의 관계를 근거 사슬로 검증합니다. 결과는 확인된 내용, 가설, 미해결 질문으로 나누어 보고서로 정리합니다.",
+        "summary_ko": "구소련과 러시아 제국 지역의 가계를 조사해 친척 관계 주장을 검증합니다. 교회 장부, 민사·군사 기록, 이주와 강제이주 기록 등을 근거로 동명이인을 구분하고, 증거 사슬을 세워 결론의 확실성 등급을 매깁니다. 기존 가계도는 단서로 검토하며, 요청하면 출처가 표시된 GEDCOM 파일로 내보냅니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11650,13 +11650,12 @@
           ],
           "use_cases": [
             "가계 조사",
-            "족보 검증",
-            "교회 기록 검색",
-            "친족 관계 검증",
+            "친척 관계 검증",
+            "교회 장부 검색",
             "GEDCOM 내보내기"
           ]
         },
-        "use_when": "구소련 지역 조상의 교회 장부나 민적 기록을 찾아 동명이인을 가려내야 할 때"
+        "use_when": "러시아 제국이나 구소련 지역 조상의 기록을 찾아 친척 관계를 검증해야 할 때"
       }
     },
     "denysdovhan/home-assistant-developer:skills/home-assistant-card/SKILL.md": {
@@ -22994,6 +22993,36 @@
         "use_when": "Flutter 앱 코드를 설명 없이 빠르게 생성하고 analyze 통과 여부만 확인하고 싶을 때"
       }
     },
+    "kingston-115/llm-pid-tuner:skills/pid-tuning/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "505750ba1631b96a0a02fd585372559ecc7070b9",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "scripts/pid_lab.py analyze",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "PID 또는 명시적으로 정의된 피드백 제어기의 응답 로그와 시뮬레이션을 분석해 오버슛, 진동, 느린 추종, 정상상태 오차의 원인을 찾습니다. 기준 상태를 측정한 뒤 제한된 범위의 게인 변경안을 제시하고, 그 결과를 비교해 유지하거나 되돌릴지 판단할 수 있는 실험 기록을 남깁니다. 제어기 부호 규칙을 맞추는 작업도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "PID 게인 튜닝",
+            "제어 루프 진단",
+            "응답 로그 분석",
+            "PID 부호 규칙 변환"
+          ]
+        },
+        "use_when": "PID 제어 루프에서 오버슛이나 진동이 생겨 로그를 바탕으로 게인을 근거 있게 조정해야 할 때"
+      }
+    },
     "kipperacademy/skillpper:good-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30107,32 +30136,32 @@
     "nucliweb/webperf-snippets:.claude/skills/webperf-loading/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1015b68792d35a9fabefd3d69b783ef8692e3886",
+      "skill_md_hash": "a8f0f83eb74c48b2e67afd0b487a0a2794907c6d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
+        "category": "testing",
         "code_evidence": "Run the script with `mcp__chrome-devtools__evaluate_script`, passing the file instead of its code",
         "network_evidence": "Without Chrome DevTools MCP, run the same snippet with the [webperf-snippets CLI](https://webperf-snippets.net/CLI), which loads the page in headless Chromium",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "웹페이지의 로딩 성능을 여러 측면에서 점검합니다. TTFB를 DNS, 연결, 서버 시간으로 나눠 어디서 지연되는지 찾고, 렌더링을 막는 CSS와 스크립트, 폰트 로딩, 리소스 힌트 사용을 확인합니다. 스크립트는 자사와 외부 도메인으로 나눠 영향을 비교하고, 측정 결과에 따라 다음으로 볼 항목을 안내합니다. 결과는 스크립트별 수치와 권장 조치로 정리됩니다.",
+        "subcategory": "qa",
+        "summary_ko": "Chrome DevTools에서 페이지 로딩 성능을 점검하는 스크립트 묶음입니다. TTFB를 DNS, 연결, 서버 시간으로 나누어 보고, 렌더링을 막는 리소스, 스크립트 로딩 방식, 폰트, 리소스 힌트를 차례로 확인해 개선할 항목을 찾아 줍니다. 결과에 따라 다음에 실행할 스크립트도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "data"
           ],
           "use_cases": [
             "TTFB 분석",
             "렌더링 차단 리소스 점검",
-            "스크립트 로딩 최적화",
-            "폰트 로딩 점검",
+            "스크립트 로딩 점검",
+            "폰트 최적화",
             "리소스 힌트 검증"
           ]
         },
-        "use_when": "페이지가 느리게 열리는데 서버 응답, 렌더링 차단 리소스, 외부 스크립트 중 어디가 원인인지 알아야 할 때"
+        "use_when": "페이지 첫 화면이 늦게 뜨는데 서버 응답인지 차단 리소스인지 가려야 할 때"
       }
     },
     "nvidia-ai-iot/deepstream_coding_agent:skills/deepstream-import-vision-model/SKILL.md": {
@@ -40261,29 +40290,31 @@
     "therandomsecurityguy/signet:.cursor/skills/signet-registry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "49c400bf97034e072e800a021ef413340c0c6c9f",
+      "skill_md_hash": "337b07949a1f5eb1aa22c2b10698df1527e14488",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "with `Authorization: Bearer <token>`.",
+        "account_evidence": "Authorization: Bearer <token>",
         "category": "ai-agents",
-        "code_evidence": null,
+        "code_evidence": "Use when you need to find a capability that already exists, load its real implementation",
         "network_evidence": "All reads go through the MCP gateway (`service/mcp`) at `http://localhost:3000/mcp`",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Signet 레지스트리에서 이미 있는 스킬과 에이전트를 검색하고, 실제 구현 파일을 불러와 인증과 출처를 확인한 뒤 사용하도록 안내합니다. 같은 기능을 새로 만들기 전에 기존 자산을 찾게 해 주며, 검증되지 않은 자산은 사용하지 말라고 알려 줍니다. 사용한 스킬이나 에이전트의 키와 버전을 함께 남기도록 돕습니다.",
+        "summary_ko": "Signet 레지스트리에서 이미 있는 스킬과 에이전트를 검색하고, 실제 구현을 불러와 인증과 출처를 확인한 뒤 작업에 적용하도록 안내합니다. 새로 쓰기 전에 기존 기능이 있는지 먼저 찾아 중복을 줄이는 절차입니다. 에이전트가 MCP 게이트웨이를 통해 레지스트리를 조회하는 읽기 중심 워크플로이며, 레지스트리 상태를 바꾸는 작업은 포함하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "스킬 검색",
-            "에이전트 검증",
-            "레지스트리 조회"
+            "스킬 인증 확인",
+            "레지스트리 조회",
+            "에이전트 온보딩"
           ]
         },
-        "use_when": "새 기능을 만들기 전에 Signet 레지스트리에 같은 스킬이 있는지 확인하고 싶을 때"
+        "use_when": "팀 레지스트리에 이미 있는 배포 절차나 인프라 부트스트랩 스킬을 새로 만들기 전에 찾아 검증하고 쓰고 싶을 때"
       }
     },
     "thinkflowlab/agentdescent:agentdescent/integrations/SKILL.md": {
@@ -42924,6 +42955,35 @@
           ]
         },
         "use_when": "중국어 학술 논문을 영문 투고용 원고로 옮기면서 전문 용어를 미리 검토하고 싶을 때"
+      }
+    },
+    "wdm0006/dev-skills:skills/common/app-config/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ab08121ecae3b36a198de7c38d9437d1c4bbfa35",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "grep -rhoE 'config(\\.get\\(|\\[)\"[a-z_]+\"' src/ | grep -oE '\"[a-z_]+\"' | sort -u",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "설정 파일, 환경 변수, 기본값, 저장된 사용자 설정이 실제로 프로그램에 전달되는지 점검하고 고치는 방법을 안내합니다. 존재하지 않는 설정 키 참조, 조용히 무시되는 키, 0이나 false가 기본값으로 바뀌는 문제, 병합 과정에서 기본값이 공유되는 문제를 찾아내도록 도와줍니다. 설정 검증 규칙과 테스트 방법도 함께 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "설정 검증",
+            "설정 파일 점검",
+            "기본값 병합 오류 점검",
+            "설정 테스트 작성"
+          ]
+        },
+        "use_when": "설정 키를 읽었는데 값이 적용되지 않거나 0과 false가 기본값으로 바뀌는 문제를 추적해야 할 때"
       }
     },
     "webflow/webflow-skills:plugins/webflow-skills/skills/cloud-apps/SKILL.md": {

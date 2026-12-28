@@ -9875,29 +9875,29 @@
     "drobins25/craft:plugins/craft/skills/approve/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e1b14e63b70a675a7ed419bc27b16fcef4590d0b",
+      "skill_md_hash": "3f3b57c766a4d5dd6fb997414574376be34f1880",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/write-gate.sh open approve",
+        "code_evidence": "\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/write-gate.sh\" open approve",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "승인 질문을 띄우고, 승인되면 파일 변경 범위를 한 줄로 기록한 뒤 쓰기 게이트를 여는 스킬입니다. 작업이 끝나면 호출한 쪽이 게이트를 닫도록 안내합니다. 승인 없이는 프로젝트 파일을 수정하지 않도록 막는 용도로 쓰입니다.",
+        "summary_ko": "파일을 바꾸기 전에 사용자에게 수정 범위를 보여 주고 쓰기 승인을 받는 스킬입니다. 승인하면 쓰기 게이트를 열고 승인된 내용을 기록으로 남기며, 작업이 끝나면 게이트를 닫습니다. 거절하거나 범위를 조정하도록 선택할 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "파일 쓰기 승인",
-            "쓰기 권한 관리",
-            "에이전트 작업 통제"
+            "쓰기 권한 승인",
+            "파일 수정 통제",
+            "작업 범위 관리"
           ]
         },
-        "use_when": "에이전트가 프로젝트 소스 파일을 수정하려는데 쓰기 훅이 차단해서 사용자 허락을 받아야 할 때"
+        "use_when": "에이전트가 프로젝트 소스 파일을 수정하려는데 쓰기 훅이 차단할 때"
       }
     },
     "drpedapati/sciclaw:skills/beautiful-mermaid/SKILL.md": {
@@ -27651,30 +27651,33 @@
     "openartifactsai/open-artifacts:artifact-types/docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ae2623f7723f4946f993dc103144f8ed4f18fcd5",
+      "skill_md_hash": "b94408f3fbbdadd2d1b7fd238736e24eb069e438",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "**Standalone** (no Artifact tool), the type's own command line does the same work: read `reference/cli.md` before",
-        "network_evidence": "`![title](<YouTube link>)` plays the video in the page. Formats, sizing, cropping, exports: `reference/files.md`.",
+        "category": "documents",
+        "code_evidence": "Each doc command is `Artifact {action: \"call\", url, name, args}`: `create`, `read`, `update`, `batch` and `delete` take `args: {call: <the same JSON as below>}`",
+        "network_evidence": "`open-artifacts upload <root> <file>…` | Stores an image or a video for the doc; prints its `/_blob/<id>` url first.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "Open Artifacts의 Docs 형식으로 보고서, 기획안, 제안서처럼 여러 사람이 함께 보고 고치는 문서를 만들고 수정합니다. 제목, 탭, 블록 단위로 내용을 채우고, 제안 모드로 변경안을 올리거나 댓글과 버전 기록을 남길 수 있습니다. 완성본은 마크다운, 텍스트, 워드, PDF, HTML로 내보내고, 워드나 PDF 파일을 가져와 문서로 옮길 수도 있습니다.",
+        "subcategory": "presentation",
+        "summary_ko": "문서 제목과 여러 탭, 드롭다운 목록을 갖춘 살아 있는 문서를 만들고 고칩니다. 섹션을 하나씩 채우거나 수정안으로 제안해 사람이 수락하거나 거절하게 하며, 마크다운, Word, PDF, HTML로 내보낼 수 있습니다. 로컬 페이지에서 사람들이 함께 편집하고 댓글을 달며 탭별 버전 기록을 살펴볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "general",
             "writer",
             "product"
           ],
           "use_cases": [
             "문서 작성",
-            "문서 공동 편집",
-            "Word·PDF 내보내기"
+            "보고서 작성",
+            "공동 편집",
+            "문서 내보내기",
+            "댓글 검토"
           ]
         },
-        "use_when": "팀과 함께 고치고 댓글을 받을 기획안이나 보고서를 만들어야 할 때"
+        "use_when": "보고서, 기획안, 제안서, 회의록처럼 여러 사람이 함께 보고 댓글을 달며 고쳐 나갈 문서를 만들어야 할 때"
       }
     },
     "openbotx/openbotx:openbotx/skills/http-client/SKILL.md": {

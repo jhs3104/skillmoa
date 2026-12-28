@@ -14070,17 +14070,17 @@
     "garrytan/gstack:browse/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98b9bc22131b7f4bf5a406ce05a47006ea0d6ea4",
+      "skill_md_hash": "cded482603040801d4009405173556f379495b15",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "_gs_d() { if command -v gtimeout >/dev/null; then gtimeout 30 \"$@\"; elif command -v timeout >/dev/null; then timeout 30 \"$@\"",
-        "network_evidence": "await pg.goto(\"<url>\", { waitUntil: \"commit\" });                 // Aside keeps raw CDP private: hook in at commit, then wait for load",
+        "code_evidence": "!`~/.claude/skills/gstack/bin/gstack-skill-load start --skill \"browse\" --model \"claude\"`",
+        "network_evidence": "Drive a real browser via Aside: open pages, click flows, take screenshots, check console.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "사용자의 실제 브라우저(Aside)에서 페이지를 열고 클릭 흐름을 따라가며 화면 캡처와 콘솔 오류를 확인해 보고합니다. Aside를 쓸 수 없으면 gstack의 헤드리스 브라우저로 같은 절차를 진행합니다. 페이지가 정상적으로 동작하는지 사용자 관점에서 판정하는 데 쓸 수 있습니다.",
+        "summary_ko": "사용자가 실제 쓰는 브라우저의 탭을 열어 페이지를 읽고, 버튼 클릭과 입력 같은 흐름을 따라가며 화면 변화를 확인합니다. 콘솔 오류와 스크린샷을 함께 모아 결과를 보고합니다. 로그인이 필요한 페이지도 사용자가 직접 로그인한 세션을 그대로 씁니다. 제출이나 삭제 같은 변경 작업은 실제 계정에서는 먼저 확인을 받고 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14088,12 +14088,13 @@
             "product"
           ],
           "use_cases": [
-            "페이지 열기와 화면 캡처",
-            "클릭 흐름 확인",
-            "콘솔 오류 점검"
+            "브라우저 화면 확인",
+            "클릭 흐름 점검",
+            "콘솔 오류 확인",
+            "스크린샷 캡처"
           ]
         },
-        "use_when": "배포한 페이지가 실제로 렌더링되는지 화면과 콘솔 오류로 확인해야 할 때"
+        "use_when": "배포한 페이지가 실제로 렌더링되는지 화면과 콘솔 오류를 확인하고 버그 제보용 스크린샷을 남겨야 할 때"
       }
     },
     "garrytan/gstack:captain/SKILL.md": {
@@ -14745,17 +14746,17 @@
     "glebis/claude-skills:agent-roundtable/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "abe852f4319c0078d8697e71fddf1bd4781c209e",
+      "skill_md_hash": "668aadff1c3841cd0e57a6b2ef75d359631d091a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "`gemini` ACP needs a working Google OAuth login (`gemini` interactively once); `opencode` connects but fails at the first prompt when its API key is expired.",
+        "account_evidence": "Default agents: `claude,pi,antigravity` (Claude Opus, DeepSeek through Ollama Cloud, Gemini Helium: three model families).",
         "category": "ai-agents",
-        "code_evidence": "node ~/.claude/skills/agent-roundtable/scripts/roundtable.mjs run \\",
-        "network_evidence": "Run and doctor load the saved choices. ACP validates each model against advertised options and confirms the setter response before any turn; every restarted session reapplies it.",
+        "code_evidence": "node \"$SKILL_DIR/scripts/roundtable.mjs\" run \\",
+        "network_evidence": "Use the current conversation's supported question surface.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Codex, Command Code, Gemini, OpenCode, Claude 등 여러 코딩 에이전트가 기능, PR, 작업 명세를 정해진 라운드만큼 토론하고 합의된 명세와 우선순위 작업 목록, 개선안을 만들도록 돕습니다. Claude가 사회를 보며 토론을 정리하고, 다른 에이전트는 최종안에 거부권을 가집니다. 토론이 교착되거나 에이전트가 실패하면 결과를 부분 합의로 표시하고 어떤 에이전트가 빠졌는지 알려 줍니다.",
+        "summary_ko": "여러 코딩 에이전트가 기능, PR, diff, 명세를 각자 독립적으로 검토한 뒤 서로의 의견을 주고받는 토론을 진행합니다. 결과로 우선순위가 매겨진 권고안을 받고, 합의되지 않은 쟁점은 누가 어떤 입장인지 근거와 함께 명시됩니다. 최종 초안에는 에이전트들이 반대할 기회를 주는 검토 단계가 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -14764,12 +14765,12 @@
           ],
           "use_cases": [
             "다중 에이전트 코드 리뷰",
-            "PR 교차 검토",
-            "작업 명세 합의",
-            "기능 설계 검토"
+            "PR 검토",
+            "명세 검토",
+            "기능 감사"
           ]
         },
-        "use_when": "여러 AI 에이전트에게 PR이나 기능 설계를 교차 검토받아 합의된 명세를 얻고 싶을 때"
+        "use_when": "한 명의 리뷰만으로 부족한 PR이나 기능 변경을 여러 에이전트의 교차 검토로 확인하고 싶을 때"
       }
     },
     "glittercowboy/taches-cc-resources:skills/debug-like-expert/SKILL.md": {
@@ -18671,17 +18672,17 @@
     "itiscuthnotcup/genealogy-agent-skills:african-american-and-african-diaspora-genealogy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "458ede2d022e6f993cf8511a9cfa010f9a3b232a",
+      "skill_md_hash": "3796692be330f9b8e672988f1df775c9857d9cfe",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
         "code_evidence": "uv run scripts/african_diaspora_cli.py last-seen \\",
-        "network_evidence": "Live query of Last Seen: Finding Family After Slavery (informationwanted.org Omeka REST API)",
+        "network_evidence": "# 1. Live query of Last Seen: Finding Family After Slavery (informationwanted.org Omeka REST API)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "미국 해방 노예 후손의 1870년 센서스 벽을 넘기 위해 해방민국(Freedmen's Bureau)·해방민 저축은행 기록, 이웃 가구 묶음 추적, 노예주 유산 기록, 해방 후 신문 광고 등 여러 기록을 교차해 확인하는 단계별 계보 조사 절차를 안내합니다. 카리브해, 캐나다, 브라질, 아프리카 지역별로 어떤 기록을 먼저 볼지도 정리하며, 기록이 없다는 흔한 속설을 검증하는 기준을 함께 제시합니다.",
+        "subcategory": "web-research",
+        "summary_ko": "미국 1870년 인구조사에서 이름이 확인되지 않는 흑인 조상과 카리브해, 브라질, 캐나다, 아프리카 계보를 증거 중심으로 추적하는 절차입니다. 해방민국 기록, 프리드먼스 뱅크 서명 장부, 해방 후 가족을 찾는 광고, 노예주의 재산 문서를 차례로 살펴 같은 마을이나 가문에 속한 사람들을 묶어 후보 계보를 좁혀 갑니다. 가족 구전이나 상업용 DNA 지역 비율을 그대로 믿지 않고, 1차 기록으로 검증하는 기준도 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18689,13 +18690,13 @@
             "general"
           ],
           "use_cases": [
-            "계보 조사",
-            "1870년 센서스 추적",
-            "해방 노예 기록 검색",
-            "디아스포라 기록 탐색"
+            "가계 조사",
+            "아프리카 디아스포라 계보",
+            "해방 후 기록 탐색",
+            "족보 추적"
           ]
         },
-        "use_when": "미국이나 카리브해 등 아프리카계 조상의 1870년 이후 기록을 찾지 못해 조상의 이름과 출생 지역을 알아내야 할 때"
+        "use_when": "1870년 이전 기록에서 노예가 된 조상의 이름을 찾지 못해 가족을 추적해야 할 때"
       }
     },
     "itiscuthnotcup/genealogy-agent-skills:canadian-australian-nz-commonwealth-genealogy/SKILL.md": {
@@ -24914,6 +24915,35 @@
         "use_when": "melonJS 게임에 배경음악과 효과음을 넣었는데 소리가 나지 않거나 로딩이 실패할 때"
       }
     },
+    "mem9-ai/drive9:plugins/drive9/skills/drive9/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5051c4bae12a3c317c963e8fa721b66c36e6e916",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "`drive9 create` provisions a workspace and writes credentials to `~/.drive9/config`.",
+        "category": "ai-agents",
+        "code_evidence": "curl -fsSL https://drive9.ai/install.sh | sh",
+        "network_evidence": "curl -fsSL https://drive9.ai/install.sh | sh",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "drive9는 AI 에이전트가 만든 파일을 세션이 바뀌어도 남는 검색 가능한 저장소에 보관하게 해 줍니다. 보고서나 계획 같은 결과물을 저장해 두면 나중의 세션이나 다른 에이전트가 이어서 작업할 수 있고, 내용의 의미로 찾거나 파일 이름, 태그, 날짜, 크기 조건으로 골라 볼 수 있습니다. 로컬 폴더처럼 마운트해 파일을 다루는 방식도 지원합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "세션 간 파일 보관",
+            "에이전트 인수인계",
+            "파일 시맨틱 검색"
+          ]
+        },
+        "use_when": "여러 세션이나 에이전트에 걸쳐 이어 써야 할 보고서나 계획 파일을 저장하고 나중에 찾아야 할 때"
+      }
+    },
     "membranedev/application-skills:skills/10to8/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25122,31 +25152,31 @@
     "mfranzon/print3d:skills/print3d/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9b7427894dd03139b01b7e6fa851d6eb6661fbdf",
+      "skill_md_hash": "f518f8180e1d9a8676cf4d3791508b56e54ee265",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "`print3d make \"<prompt>\"`",
-        "network_evidence": "argument-hint: \"[what to make, a photo of the object, or a shop link]\"",
+        "code_evidence": "print3d make \"<prompt>\"",
+        "network_evidence": "**To replace something sold in a shop** (a listing URL or a product name): also",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "아이디어, 사진 속 물건, 쇼핑몰 상품 정보를 바탕으로 출력할 수 있는 3D 부품을 모델링하고, Bambu Lab과 Elegoo 프린터에 맞게 슬라이싱해 출력 파일을 준비합니다. 미리보기 이미지로 출력 문제와 사진과의 차이를 확인하며 모델을 고쳐 나가고, 최종 3MF 파일과 출력 시트, 시간과 무게 정보를 정리해 줍니다.",
+        "summary_ko": "아이디어, 사물 사진, 판매 상품 페이지 중 하나를 바탕으로 출력할 수 있는 3D 부품 모델을 만들어 줍니다. 모델이 출력 가능한지 검사하고 사진과 얼마나 닮았는지 확인하며, 결과가 깨끗해질 때까지 고쳐 나갑니다. 끝나면 사용하는 프린터에 맞춰 슬라이스한 .3mf 파일과 출력 안내서를 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "3D 프린트 부품 모델링",
-            "사진 속 물건 복제",
-            "쇼핑몰 제품 대체품 출력",
-            "프린터용 슬라이싱"
+            "3D 모델링",
+            "출력용 부품 설계",
+            "3MF 파일 생성",
+            "사진 기반 부품 복제"
           ]
         },
-        "use_when": "사진 속 물건이나 쇼핑몰에서 파는 제품을 직접 3D 프린트로 만들어 쓰고 싶을 때"
+        "use_when": "사진 속 물건과 같은 크기의 교체 부품을 3D 프린터로 뽑아야 할 때"
       }
     },
     "mfranzon/tdd:SKILL.md": {
@@ -34663,36 +34693,6 @@
         "use_when": "보스턴 311 민원 응답 격차를 분석해 시 의회에 제출할 정책 메모를 작성해야 할 때"
       }
     },
-    "sh1rany/stem-study-vault:skills/stem-study-vault/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2f2a989c1c65f0a262b0a11f5089d3439bee4a72",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "python scripts/vault_tools.py",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "learning",
-        "summary_ko": "강의 슬라이드, 연습문제, 기출 자료를 바탕으로 Obsidian에서 쓰는 STEM 학습 노트를 만들고 관리합니다. 각 단원을 개념 이해, 유도 따라가기, 연결된 문제 풀이, 취약점 복습 순서로 구성하고, 자료의 세부 내용과 하위 문항이 빠지지 않도록 확인합니다. 기존 노트는 보존하며 수업 자료가 바뀌면 영향받는 부분만 갱신합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher",
-            "general"
-          ],
-          "use_cases": [
-            "STEM 강의 학습",
-            "Obsidian 학습 노트",
-            "연습문제 연결 학습",
-            "시험 대비 복습"
-          ]
-        },
-        "use_when": "강의 자료와 기출을 한 Obsidian 볼트에서 단원별로 학습하고 복습 기록을 이어 가야 할 때"
-      }
-    },
     "shaishavmaisuria/research-paper-lifecycle-skills:skills/anonymize-paper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40494,35 +40494,6 @@
         "use_when": "Omarchy 플러그인을 마켓플레이스에 제출하기 전에 보안 심사에서 걸릴 부분을 미리 찾고 싶을 때"
       }
     },
-    "wdm0006/python-skills:skills/common/app-config/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "2a6d32245c2d7cc7467577b083d9453572da0a45",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "grep -rhoE 'config(\\.get\\(|\\[)\"[a-z_]+\"' src/ | grep -oE '\"[a-z_]+\"' | sort -u",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "설정 파일과 기본값을 합치는 로더를 만들거나 검토할 때, 오타난 키나 읽히지 않는 설정이 조용히 기본값으로 되돌아가지 않도록 잡아 줍니다. 설정 키와 읽는 코드의 연결을 점검하고, 경계에서 스키마로 검증하며, 불리언이 정수로 통과하는 문제, 0이나 false가 기본값으로 바뀌는 문제, 부분 저장으로 설정이 깨지는 문제를 다룹니다. 각 점검을 테스트로 고정하는 방법도 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "설정 로더 검증",
-            "설정 병합",
-            "설정 키 점검",
-            "설정 저장 관리"
-          ]
-        },
-        "use_when": "설정 키를 추가하거나 설정 로더와 병합 로직을 작성·검토하면서 값이 적용되지 않는 원인을 찾아야 할 때"
-      }
-    },
     "weave-os/router:.agents/skills/extract-to-context/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -43825,7 +43796,7 @@
     "andycungkrinx91/konoha:.agents/dev-skills/konoha-maintenance/SKILL.md": {
       "prompt_version": "v6",
       "reason": "schema: 2 errors",
-      "skill_md_hash": "c02819d24366616b56438dc4d64381d6afeb1dba"
+      "skill_md_hash": "9aa9c6593567ed352dde7cd4e430648844fb2116"
     },
     "aparente/claude-skills:skills/humanizer/SKILL.md": {
       "prompt_version": "v6",
