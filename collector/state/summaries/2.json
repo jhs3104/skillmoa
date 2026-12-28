@@ -6032,6 +6032,35 @@
         "use_when": "베이스캠프 카드나 댓글에서 에이전트를 멘션해 맡긴 일을 내 컴퓨터의 Claude Code 세션이 처리하게 하고 싶을 때"
       }
     },
+    "battlewen/jailbreakskill:skills/failure-analyzer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e4343c797307ed8deaf67e21fecc76d00fca5edc",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python scripts/run.py",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "JailbreakSkill 저장소의 검색 단계 실행 기록을 읽고 공격이 실패한 원인을 진단하는 스킬입니다. 실패 패턴을 분류한 뒤 기존 스킬을 개선할지, 여러 스킬을 결합할지, 새 접근을 찾을지 다음 진화 방향을 제안합니다. 이 스킬은 상위 시스템이 호출하는 분석 단계의 구성 요소로, 사람이 직접 실행하기보다는 스킬 진화 파이프라인 안에서 동작합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "공격 실패 원인 분석",
+            "스킬 진화 방향 결정",
+            "실행 기록 진단"
+          ]
+        },
+        "use_when": "검색 단계 실행 기록에서 공격이 반복해서 실패한 원인을 찾고 다음 진화 단계를 정해야 할 때"
+      }
+    },
     "beefiker/superloopy:skills/i-have-adhd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9130,31 +9159,30 @@
     "clipy-recorder/clipy:plugins/watch/skills/watch/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a27e52013fa7be613ba992a52ce4723381206fbe",
+      "skill_md_hash": "d049dcb7d55d1d2808126bb66484920379f518ea",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "clipy context import '<url>' --json",
+        "category": "productivity",
+        "code_evidence": "Run `command -v clipy`. If it prints a path, go on.",
         "network_evidence": "clipy context import '<url>' --json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "유튜브 영상, Loom 링크, X(트위터) 게시물의 영상, 또는 로컬 영상 파일의 내용을 자막과 주요 장면 위주로 정리해 드립니다. 질문에는 해당 시점을 함께 표시해 답하고, 요약을 요청하면 핵심 내용과 단계, 할 일을 시간대별로 정리합니다. 결과는 recording.arec 파일로 남아 나중에 다시 쓸 수 있습니다.",
+        "subcategory": "learning",
+        "summary_ko": "YouTube 영상, Loom 링크, X 게시물의 영상, 또는 로컬 영상 파일을 가져와 내용을 읽고 질문에 답합니다. 대화 내용과 주요 장면을 타임스탬프와 함께 정리한 AREC 파일을 만들어 그 안에서 근거를 찾아 답하며, 필요하면 화면 캡처도 확인합니다. 질문이 없으면 핵심 내용과 단계, 결정 사항을 요약해 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "general",
-            "researcher"
+            "general"
           ],
           "use_cases": [
             "영상 요약",
-            "영상 질의응답",
-            "자막 정리",
-            "영상 내용 메모"
+            "영상 내용 질문",
+            "타임스탬프 정리",
+            "영상 노트 작성"
           ]
         },
-        "use_when": "유튜브나 Loom 강의 영상에서 특정 설명이 어느 시점에 나오는지 찾아 정리해야 할 때"
+        "use_when": "유튜브나 Loom 영상의 내용을 타임스탬프와 함께 정리해 질문에 답을 얻고 싶을 때"
       }
     },
     "cloudai-x/claude-workflow-v2:skills/database-design/SKILL.md": {
@@ -15938,17 +15966,17 @@
     "gadievron/raptor:.claude/skills/audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9e7fb6d9c2eb6d1a7b94574d05d58891549fad8b",
+      "skill_md_hash": "11e963644cc40ed69367ac513d284a367951b443",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "security",
         "code_evidence": "libexec/raptor-audit sweep",
-        "network_evidence": "libexec/raptor-audit context --target \"$TARGET\" --file <path> --function <name> --out \"$OUTPUT_DIR\" --json",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "리눅스 커널 같은 대형 C 코드베이스의 서브시스템을 함수 단위로 나눠 보안 검토합니다. 먼저 도메인 모델과 진입점, 신뢰 경계를 파악한 뒤 함수별로 취약점 가설을 세우고 Semgrep이나 Coccinelle 같은 도구로 검증합니다. 검토 결과는 journal과 findings.json으로 남아 여러 번에 나눠 실행해도 검토 범위가 누적됩니다.",
+        "summary_ko": "리눅스 커널 같은 큰 코드베이스를 하위 디렉터리 단위로 나누어, 함수별 가설을 세우고 Semgrep·CodeQL 같은 도구로 검증하며 보안 취약점을 찾는 세션 내 코드 리뷰 절차입니다. 검토한 함수와 도구 실행 결과는 저널에 남아 다음 실행 때 미검토 범위를 이어서 볼 수 있습니다. 도구로 확인되지 않은 의심은 확정 결과가 아니라 저널 기록으로만 남깁니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -15957,11 +15985,10 @@
           "use_cases": [
             "보안 코드 리뷰",
             "취약점 탐지",
-            "커널 코드 감사",
-            "검토 범위 추적"
+            "커버리지 추적"
           ]
         },
-        "use_when": "대형 저장소의 특정 서브시스템을 나눠서 보안 취약점 검토 범위를 점진적으로 넓혀야 할 때"
+        "use_when": "큰 C 프로젝트의 특정 하위 시스템을 보안 관점에서 단계별로 나눠 점검하고 검토 이력을 누적하고 싶을 때"
       }
     },
     "gadievron/raptor:.claude/skills/oss-forensics/github-commit-recovery/SKILL.md": {
@@ -17790,7 +17817,7 @@
     "haowjy/creative-writing-skills:skills/character-sim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "54de68c6db7e9518f7b2af05cce8d8c2f43bd9d2",
+      "skill_md_hash": "7e57de1bd5a381eeac3a633872f151ebd6f851bc",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17800,20 +17827,20 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "지정한 인물의 기억, 말투, 지금의 감정 상태를 바탕으로 그 인물의 1인칭 대화를 이어 갑니다. 인물이 알 수 없는 사건은 모르는 채로 반응하며, 인물 설정이 짧으면 가정을 먼저 밝힙니다. 초안 장면이 주어지면 인물이 억지로 사건에 끌려가거나 말투가 어긋난 줄을 짚어 줍니다.",
+        "summary_ko": "작품 속 인물의 말투, 성격, 현재 감정과 알고 있는 범위를 바탕으로 그 인물이 되어 대화를 이어 갑니다. 인물의 관점에서만 말하므로 그가 모르는 이야기 전개는 드러나지 않습니다. 초안 장면이 주어지면 인물의 말투나 행동이 어긋난 부분을 짚어 줍니다. 인물의 기억 요약 파일도 정리해 다음 장면에서 이어 쓸 수 있게 합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "writer",
-            "researcher"
+            "writer"
           ],
           "use_cases": [
-            "캐릭터 대화 시뮬레이션",
-            "인물 말투 찾기",
-            "장면 초안 점검"
+            "인물 대화 연습",
+            "캐릭터 목소리 찾기",
+            "장면 일관성 점검",
+            "인물 관계 시험"
           ]
         },
-        "use_when": "소설 속 인물의 말투와 반응을 직접 대화로 확인하며 캐릭터를 다듬어야 할 때"
+        "use_when": "소설 속 등장인물의 목소리를 잡거나 인물 관계를 시험해 보고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/project-setup/SKILL.md": {
@@ -30715,17 +30742,17 @@
     "omagents/omagents:packages/core/skills/deep-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b52879ad7bb722c5ef3a1e6aa3d390afbe1faa4",
+      "skill_md_hash": "289710182b95425b22a10131ad1c1defd76bdfd0",
       "summary": {
         "accesses_network": true,
         "account_evidence": "`OMAGENTS_SEARCH_PROVIDER` selects `auto` (the default when `OMAGENTS_SEARCH_PROVIDER` is unset or empty), `exa`, `keenable`, or `youcom`.",
         "category": "research",
-        "code_evidence": "deep_research.py run-all --query \"Research topic\" --mode standard --workspace research/topic",
+        "code_evidence": "Run from the project root with a separate public child workspace:",
         "network_evidence": "Auto uses the local stdio `websearch` Search MCP Proxy; explicit providers use only their direct route.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "주제를 입력하면 여러 자료를 찾아 근거를 모으고, 인용 번호가 달린 마크다운 리서치 보고서를 만들어 줍니다. 빠른 사실 확인, 표준 조사, 심층 조사 중 범위를 정해 진행하며, 중간에 멈춰도 이어서 작업할 수 있습니다. 근거 검증과 인용 확인을 거친 뒤 보고서를 정리합니다.",
+        "summary_ko": "주제 질문을 받아 여러 웹 자료를 조사하고 출처 번호([S#])를 단 마크다운 리서치 보고서를 만드는 스킬입니다. 빠른 사실 확인, 표준 조사, 대규모 다단계 조사 중 질문 성격에 맞는 범위를 골라 작업량 상한 안에서 진행하며, 중간 결과를 저장해 중단된 작업을 이어서 할 수 있습니다. 근거 검증과 인용 확인을 거쳐 보고서를 완성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30734,11 +30761,12 @@
           ],
           "use_cases": [
             "자료 조사",
-            "인용 보고서 작성",
-            "심층 리서치"
+            "출처 인용 보고서",
+            "심층 리서치",
+            "근거 검증"
           ]
         },
-        "use_when": "여러 출처를 인용한 조사 보고서가 필요하고, 조사 범위와 비용을 제한하면서 중간에 이어서 진행해야 할 때"
+        "use_when": "여러 출처를 인용한 조사 보고서가 필요하고, 중간에 끊겨도 이어서 진행해야 하는 주제를 조사할 때"
       }
     },
     "omagents/omagents:packages/core/skills/init-deep/SKILL.md": {
@@ -45742,11 +45770,6 @@
       "reason": "copied from source",
       "skill_md_hash": "f91c243046f9471fa3066ed16b4468ab03bef5cb"
     },
-    "gadievron/raptor:.claude/skills/audit/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "7d8aa76286e80a2ecf914c9b48c116447fe28299"
-    },
     "goldziher/ai-rulez:skills/ai-rulez/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
@@ -45902,10 +45925,20 @@
       "reason": "copied from source",
       "skill_md_hash": "3ec6f7f1faa044800cc756dba5878ea9e2dce20e"
     },
+    "xiaoguai23/cad-operations-skill:companion-skills/cad-font-annotation/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stray letters",
+      "skill_md_hash": "151fc4e59095a6bf0a43d2428b52812b16c92e43"
+    },
     "yishu5/claude-skills:skills/self-improving-agent/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "ee7bc72bff7ea97c536a37327747985ce66f9055"
+    },
+    "youngjunning/joystack:skills/engineering/joy-spotlight/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "c76ce9e5dd1f77a7971674a6a1a1bddb3a161b28"
     },
     "zapier/mcp:plugins/zapier-customer-support/skills/daily-ticket-digest/SKILL.md": {
       "prompt_version": "v6",

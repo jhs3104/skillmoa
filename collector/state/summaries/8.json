@@ -7923,33 +7923,63 @@
         "use_when": "웹 앱에 주소 입력 자동완성과 지도 경로 표시 기능을 AWS 기반으로 넣어야 할 때"
       }
     },
+    "clipy-recorder/clipy:plugins/clipy/skills/recordings/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d2656ab0c09e0d4e443cb459e97660154ae73a61",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "If there are no Clipy tools in this conversation, tell the user to connect",
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "If there are no Clipy tools in this conversation, tell the user to connect",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "Clipy 화면 녹화본의 음성 기록, 요약, 주요 장면을 읽어 질문에 답하고, 녹화에서 버그 리포트, 사용 안내, 요약, 수정 요청 목록을 만들어 줍니다. 답변에는 근거가 된 시점을 [01:24] 같은 형식으로 붙이고, 공유 설정 변경이나 댓글 작성 같은 변경은 사용자 확인을 받은 뒤에만 진행합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "화면 녹화 요약",
+            "버그 리포트 작성",
+            "사용 안내 작성",
+            "녹화 검색"
+          ]
+        },
+        "use_when": "팀이 보낸 Clipy 녹화 링크에서 버그 재현 절차와 콘솔 오류를 정리해 이슈로 옮겨야 할 때"
+      }
+    },
     "clipy-recorder/clipy:plugins/record/skills/record/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7dc2704dd35f1140296a3f29e6b23373e7ac22ac",
+      "skill_md_hash": "32b657f33713ee3783edf244382d335554d97b33",
       "summary": {
         "accesses_network": true,
         "account_evidence": "With the Clipy app signed in, the audio goes through Clipy to its speech provider for the transcript",
-        "category": "productivity",
+        "category": "ai-agents",
         "code_evidence": "clipy session start --local --source mac-screen --mic --max 600 --title \"<a short title for what the user is showing>\" --json",
-        "network_evidence": "Clipy은 음성 대본과 핵심 장면을 만들기 위해 녹음 음성을 Clipy를 거쳐 음성 인식 제공자에게 보내고, 대본과 상호작용 데이터를 모델 제공자에게 보냅니다.",
+        "network_evidence": "Clipy to its speech provider for the transcript, and the transcript and interaction data go through Clipy to its model provider to pick the key moments.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "화면을 Clipy로 녹화하면서 말로 설명하는 내용을 받아, 녹화에 담긴 음성 대본과 핵심 장면, 화면 캡처를 읽고 요청한 작업을 이어서 처리합니다. 녹화는 이 컴퓨터에 남기며, 녹화 후 필요한 작업을 정리해 알려 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Clipy 앱으로 화면과 마이크를 녹화해, 말로 설명하며 보여 준 내용을 전사와 주요 장면 스크린샷으로 정리한 뒤 그 내용을 읽고 작업을 이어 갑니다. 녹화는 이 컴퓨터에 남고, 사용자가 요청한 작업을 바로 처리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
             "화면 녹화",
-            "버그 설명 전달",
-            "녹화 내용 기반 작업"
+            "음성 지시 처리",
+            "버그 재현 설명"
           ]
         },
-        "use_when": "화면에서 보여 주는 버그나 설정 문제를 글로 옮기기 어려워 직접 녹화해 설명하고 싶을 때"
+        "use_when": "화면에서 보고 있는 오류나 버튼을 입으로 설명하기 번거로워, 직접 보여 주며 말로 지시하고 싶을 때"
       }
     },
     "cloudai-x/threejs-skills:skills/threejs-loaders/SKILL.md": {
@@ -9122,6 +9152,34 @@
           ]
         },
         "use_when": "코드로 그릴 포스터나 일러스트의 구도와 색을 정하고 여러 차례 수정해야 할 때"
+      }
+    },
+    "costiash/claude-code-docs:plugin/skills/claude-docs-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "198b1ffe1a2f127a019712ac9d00545bd7f3e206",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "bash ~/.claude-code-docs/plugin/skills/claude-docs-audit/scripts/discover-config.sh '<project-dir>'",
+        "network_evidence": "on a docs cache miss the auditor downloads the public documentation page, which carries none of your configuration",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Claude Code 설정을 로컬 문서와 대조해 점검하는 스킬입니다. 설정 파일, 훅, 권한 규칙, MCP 서버, 플러그인, CLAUDE.md, 프로젝트 에이전트와 스킬을 살펴 잘못되었거나 지원이 끝난 항목, 위험하거나 빠진 항목을 찾고, 각 항목에 근거 문서를 붙인 보고서를 만듭니다. 고칠 내용은 diff 형태의 제안으로 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Claude Code 설정 점검",
+            "권한 규칙 검토",
+            "CLAUDE.md 점검"
+          ]
+        },
+        "use_when": "Claude Code 설정이 기대대로 동작하지 않거나 권한과 훅 구성이 문서 기준에 맞는지 확인하고 싶을 때"
       }
     },
     "costiash/claude-code-docs:plugin/skills/claude-docs/SKILL.md": {
@@ -20951,17 +21009,17 @@
     "laststance/skills-desktop:.claude/skills/skills-cli-sync/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98289a969e9f08496c6aba1fc24ef7be79a27cbe",
+      "skill_md_hash": "746031e9e2e3a44e9936f4906e42f772469802ed",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "devops",
         "code_evidence": "node .claude/skills/skills-cli-sync/reconcile-agents.mjs   # constants ↔ SPEC drift gate",
         "network_evidence": "curl -fsSL \"$BASE/src/agents/definitions.ts\" -o /tmp/agents.ts",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "skills-desktop 앱의 에이전트 목록을 상위 vercel-labs/skills CLI 릴리스에 맞춰 동기화하는 절차를 안내합니다. 상위 에이전트 정의를 가져와 설치·스캔 경로와 공용 에이전트 목록을 갱신하고, 문서 에이전트 수치를 고친 뒤 드리프트 검사와 검증 명령을 순서대로 실행하도록 정리합니다. 새 CLI 버전을 반영할 때 누락이나 불일치를 줄이는 데 쓸 수 있습니다.",
+        "subcategory": "release",
+        "summary_ko": "skills-desktop의 에이전트 목록(AGENT_DEFINITIONS)과 범용 에이전트 집합(UNIVERSAL_AGENT_IDS)을 업스트림 skills CLI 릴리스에 맞춰 갱신하는 절차를 안내합니다. 새 에이전트 추가, 제거, 경로 변경을 구분해 상수 파일을 고치고, 관련 문서의 개수와 버전 표기를 맞춘 뒤 검증 명령으로 불일치가 없는지 확인하는 방식으로 진행합니다. 앱 개발자가 CLI 버전을 올릴 때 쓰는 작업 지침입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -20969,11 +21027,12 @@
           ],
           "use_cases": [
             "에이전트 목록 동기화",
-            "스킬 CLI 버전 반영",
-            "설치 경로 점검"
+            "업스트림 CLI 버전 맞춤",
+            "문서 개수 갱신",
+            "동기화 검증"
           ]
         },
-        "use_when": "skills-desktop에 새 vercel-labs/skills CLI 버전을 반영해 에이전트 목록과 문서를 맞춰야 할 때"
+        "use_when": "skills CLI 새 버전이 나와 에이전트 목록과 범용 집합을 업스트림과 맞춰야 할 때"
       }
     },
     "lathe-cli/lathe:internal/latheskill/lathe/SKILL.md": {
@@ -22939,30 +22998,29 @@
     "marginsystems/threejs-game-rendering:experiments/threejs-procedural-humans/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6350c66cd6c17376f8772b60b0567bd6bd7061c4",
+      "skill_md_hash": "84b79e80851e0530f4176647573da53198148c67",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "1. Run [prepare.mjs](scripts/prepare.mjs) with a **new project folder** as its argument.",
+        "code_evidence": "Run [prepare.mjs](scripts/prepare.mjs) with a **new project folder** as its argument.",
         "network_evidence": "It copies the generation code and fetches a pinned MIT locomotion library.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "game-dev",
-        "summary_ko": "Three.js 씬에 코드로 만든 스타일 인간 캐릭터를 넣고, 걷기, 달리기, 회전, 멈춤 동작을 절차적으로 생성합니다. 새 프로젝트 폴더에 생성 코드와 동작 라이브러리를 복사해 두고, 속도와 방향 명령을 주면 발 접촉과 관절 움직임이 자동으로 계산됩니다. 체형과 걸음걸이를 바꿔 여러 인물을 만들 수 있고, 동작 점검 스크립트로 발 미끄러짐과 관절 겹침을 확인할 수 있습니다.",
+        "summary_ko": "Three.js 씬에 코드로 만든 스타일 인간 캐릭터를 배치하고, 걷기·달리기·회전·정지 동작을 절차적으로 생성하는 실험용 스킬입니다. 캐릭터의 체형과 걸음걸이를 조정해 여러 인물을 구분하고, 속도와 방향 명령에 따라 움직임을 만듭니다. 발 접촉과 모션 점검 절차도 포함되어 있습니다. 평지 위의 운동 가능한 인간 체형을 대상으로 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "3D 캐릭터 동작 생성",
-            "Three.js 게임 씬",
-            "절차적 애니메이션",
-            "걷기와 달리기 구현"
+            "Three.js 캐릭터 애니메이션",
+            "절차적 걷기 동작",
+            "게임 씬 인물 배치"
           ]
         },
-        "use_when": "Three.js 게임 씬에 뛰고 걷는 인물을 여러 명 넣되 애니메이션 파일 없이 코드로 움직임을 만들어야 할 때"
+        "use_when": "Three.js 게임 씬에 코드로 움직이는 인물 여러 명을 가볍게 배치하고 싶을 때"
       }
     },
     "mariadb-operator/mariadb-operator:.agents/skills/mariadb-operator-comment/SKILL.md": {
@@ -31082,6 +31140,35 @@
         "use_when": "C++로 만든 기능을 디자이너가 블루프린트 노드로 호출하게 하거나, 지연 실행되는 커스텀 노드를 만들어야 할 때"
       }
     },
+    "quzhiii/thesis-skills:skills/thesis-review-handoff/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "290a31dbad2d7f198b949954727857a47db37b3c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "python scripts/review_handoff.py recheck --project-root <PROJECT_ROOT>",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "office",
+        "summary_ko": "LaTeX로 쓴 논문을 지도교수가 Word에서 검토할 수 있는 사본으로 미리 보여 주고, 확인 후 .docx로 내보냅니다. 교수가 Word에 남긴 댓글을 구조화된 수정 항목으로 정리해 우선순위 검토 목록을 만들고, 수정 후 다시 점검해 남은 문제를 근거와 함께 보여 줍니다. 변환에서 일부 구조가 손상될 수 있다는 한계를 함께 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "writer"
+          ],
+          "use_cases": [
+            "논문 Word 변환",
+            "지도교수 댓글 정리",
+            "수정 후 재점검"
+          ]
+        },
+        "use_when": "지도교수에게 보낼 논문 Word 사본을 만들어야 하거나, 교수가 Word에 단 댓글을 수정 목록으로 바꿔야 할 때"
+      }
+    },
     "qzhang2111/research-pilot:skills/deep-read-to-delta/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37082,6 +37169,35 @@
         "use_when": "일본어 형태소 분석기나 일본어 BERT 모델 중 어떤 것을 써야 할지 고를 때"
       }
     },
+    "taisly/agent:plugins/taisly-repost-short-videos/skills/taisly-repost-short-videos/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "869b30963ee57f7a448c70ed3d5becbf4f694112",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Use [Taisly MCP](https://docs.taisly.com/docs/mcp) at `https://app.taisly.com/mcp` with OAuth. If access is missing or expired, stop and ask the user to connect or reconnect in the client.",
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": "Use [Taisly MCP](https://docs.taisly.com/docs/mcp) at `https://app.taisly.com/mcp` with OAuth.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "한 계정에 새로 올린 숏폼 영상을 연결해 둔 다른 계정들로 자동 재게시되도록 Taisly 규칙을 설정하거나, 기존 재게시 경로를 점검합니다. 먼저 연결된 계정과 규칙 목록을 확인하고, 원본과 대상 계정을 사용자와 함께 정한 뒤 승인을 받아야 규칙을 저장합니다. 단일 영상을 한 번만 올리는 경우에는 게시 작업 흐름으로 넘깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "숏폼 영상 재게시",
+            "SNS 자동 게시",
+            "기존 재게시 경로 점검"
+          ]
+        },
+        "use_when": "한 계정에 올린 숏폼 영상을 다른 플랫폼 계정에도 자동으로 이어서 올리고 싶을 때"
+      }
+    },
     "talljack/echo-type:.agents/skills/expo-tailwind-setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -39492,30 +39608,30 @@
     "vanillagreencom/kendex:skills/code-quality/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "724f826efb908a27028c50c5bd126a40096ca6d7",
+      "skill_md_hash": "dcc73ab3fb608073b9a96c64a8750d575b3dd099",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run only the rows under proof, by name, through the suite's case filter or a disposable wrapper.",
+        "code_evidence": "Before changing code, load only the references for the code being changed:",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "code-quality",
-        "summary_ko": "코드나 스크립트를 작성, 수정, 리팩터링, 테스트할 때 따를 작성 기준을 정리합니다. 실패 처리와 결과의 정직성, 리소스 소유권, 테스트 설계, 근거 확인, 주석과 정리 방법을 다루며, 작업 언어에 맞춰 Rust, Bash, TypeScript, UI 참고 문서를 함께 적용합니다. 저장소별 프로젝트 지침과 충돌하면 그 지침이 우선합니다.",
+        "summary_ko": "코드와 스크립트를 작성, 수정, 리팩터링, 테스트할 때 따를 기준을 정리한 스킬입니다. 실패를 어떻게 드러내고 리소스 소유자를 어떻게 정할지, 테스트를 어떤 기준으로 남길지 판단하는 방법을 안내합니다. Rust, Bash, TypeScript, UI 같은 스택별 참고 문서를 필요할 때 불러와 적용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 작성 기준",
-            "버그 수정",
+            "코드 리뷰",
             "리팩터링",
-            "테스트 작성"
+            "테스트 작성",
+            "버그 수정"
           ]
         },
-        "use_when": "여러 언어가 섞인 저장소에서 코드를 새로 쓰거나 버그를 고치거나 테스트를 추가해야 할 때"
+        "use_when": "여러 파일에 걸친 기능 구현이나 버그 수정 전에 코드 품질 기준과 테스트 방식을 정해야 할 때"
       }
     },
     "vapiai/skills:create-squad/SKILL.md": {

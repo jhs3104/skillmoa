@@ -5634,30 +5634,31 @@
     "basecamp/basecamp-cli:skills/basecamp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2a40abb817180983fd7da99e0f7db39cb57bb1b8",
+      "skill_md_hash": "3e64c28c81d111f1d7e8741c3dcfcad727f9ad48",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Basecamp 계정과 OAuth 인증이 필요하며 basecamp auth status로 확인합니다.",
+        "account_evidence": "Basecamp 계정과 OAuth 로그인이 필요한 CLI를 사용합니다.",
         "category": "productivity",
         "code_evidence": "basecamp <group> <subcommand> --agent --help",
         "network_evidence": "Interact with Basecamp through the Basecamp CLI.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Basecamp CLI를 통해 프로젝트, 할 일, 카드, 메시지, 파일, 일정, 체크인, 담당자, 알림 같은 Basecamp 작업을 에이전트가 대신 조회하고 수정하도록 돕습니다. 먼저 명령의 도움말을 확인해 올바른 하위 명령과 인자를 고른 뒤 실행하며, 쓰기 작업 전에는 변경 범위와 대상 프로젝트를 확인합니다. 오류가 나면 구조화된 오류와 힌트를 읽어 다음 조치를 정합니다.",
+        "summary_ko": "Basecamp 계정의 프로젝트, 할 일, 카드, 메시지, 파일, 일정, 체크인, 알림 등을 Basecamp CLI로 조회하고 변경하는 작업을 돕습니다. 먼저 명령의 도움말을 확인해 정확한 명령과 옵션을 고른 뒤 실행하고, 쓰기 작업 전에는 현재 상태를 확인해 기존 내용을 덮어쓰지 않도록 진행합니다. 댓글에는 부모 기록에 답글을 달고, 결과는 ID나 URL로 정리해 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "product"
           ],
           "use_cases": [
             "Basecamp 할 일 관리",
-            "프로젝트 조회",
+            "프로젝트 현황 조회",
             "메시지와 파일 관리",
-            "일정과 체크인 관리"
+            "일정과 체크인 확인"
           ]
         },
-        "use_when": "Basecamp에 있는 할 일 완료 처리나 카드 이동처럼 프로젝트 작업을 명령으로 처리해야 할 때"
+        "use_when": "Basecamp에 있는 내 할 일이나 마감 임박 항목을 찾아 정리하거나 특정 프로젝트에 카드와 메시지를 추가해야 할 때"
       }
     },
     "battlewen/jailbreakskill:skills/evolve-discover/SKILL.md": {
@@ -9408,17 +9409,17 @@
     "costiash/claude-code-docs:plugin/skills/claude-docs-changelog/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8d0679d5d08a9663c4a64596793040144b06cddb",
+      "skill_md_hash": "e41e15ed87c83fa0d3c291240aabfa5f30467e4e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since <timeframe> --json",
-        "network_evidence": "~/.claude-code-docs/plugin/scripts/fetch-docs.sh get \"<filename>\"",
+        "category": "research",
+        "code_evidence": "~/.claude-code-docs/plugin/scripts/manifest-diff.sh --since '<timeframe>' --json | jq -r '",
+        "network_evidence": "`~/.claude-code-docs/plugin/scripts/fetch-docs.sh get '<filename>'` first. If the",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "Claude Code 공식 문서의 최근 변경 내역을 찾아 카테고리별로 묶고, 각 변경의 요약과 핵심 항목을 정리한 HTML 보고서를 만들어 줍니다. 보고서의 각 카드에서 버튼을 누르면 해당 주제의 코스 생성 명령이 클립보드에 복사되어, 관심 있는 주제를 바로 코스로 만들 수 있습니다. 기본 기간은 최근 7일이며 24시간이나 30일 같은 범위를 지정할 수 있습니다.",
+        "subcategory": "web-research",
+        "summary_ko": "claude-code-docs 저장소에 올라온 최근 Claude Code 문서 변경을 모아 HTML 리포트로 만들어 줍니다. 변경된 문서를 카테고리별로 나누고, 각 문서가 무엇을 다루는지와 확인해 볼 질문을 정리합니다. 카드마다 코스 생성 명령을 클립보드에 복사하는 버튼이 있어 관심 있는 주제를 바로 코스로 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -9426,12 +9427,12 @@
             "general"
           ],
           "use_cases": [
-            "문서 변경 보고서",
-            "변경 내역 요약",
+            "문서 변경 추적",
+            "변경 사항 리포트",
             "코스 생성"
           ]
         },
-        "use_when": "Claude Code 문서가 최근 어떻게 바뀌었는지 기간별로 훑어보고 관심 주제를 코스로 만들고 싶을 때"
+        "use_when": "Claude Code 문서가 최근 어떻게 바뀌었는지 카테고리별로 훑어보고 싶을 때"
       }
     },
     "coupler-io/skills:capability/create-dataflow/SKILL.md": {
@@ -15406,31 +15407,32 @@
     "gnawbit/tabretake:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1897f22526e3942d29052cdb7fd54e2396fb9222",
+      "skill_md_hash": "2689763c1d3a08bbeaf276da484697e1d6372f0f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Use `tabretake preview --config story.json --headless --json` to check steps",
-        "network_evidence": "- **Interactive capture:** `tabretake capture --url https://your-app.com --out demo.json --run`",
+        "category": "documents",
+        "code_evidence": "tabretake preview --config story.json --headless --json",
+        "network_evidence": "Browser recording requires Chrome, Edge, or Playwright Chromium and access to the target app.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "웹 앱 주소나 기존 화면 녹화를 바탕으로 같은 흐름을 반복해서 재현할 수 있는 제품 데모 영상과 README용 GIF를 만들어 줍니다. 가로(16:9)와 세로(9:16) 화면을 함께 만들 수 있고, 세로 영상에는 전체 화면 구성과 마지막 안내 카드를 넣을 수 있습니다. UI가 바뀌면 같은 스토리를 다시 녹화해 최신 화면으로 갱신할 수 있습니다.",
+        "subcategory": "presentation",
+        "summary_ko": "웹 앱 주소나 기존 화면 녹화를 바탕으로 제품 데모 영상과 README용 GIF를 만들어 줍니다. 클릭과 입력 단계를 저장해 두면 UI가 바뀐 뒤에도 같은 흐름을 다시 녹화할 수 있고, 가로(16:9)와 세로(9:16) 결과물을 로컬에서 렌더링합니다. 완성된 MP4와 GIF, 포스터 이미지는 모두 무음입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "marketer",
             "product"
           ],
           "use_cases": [
             "제품 데모 영상",
+            "화면 녹화",
             "README GIF",
-            "세로형 숏폼 영상",
-            "화면 녹화 워크스루"
+            "세로 숏폼 영상"
           ]
         },
-        "use_when": "신규 기능을 소개하는 제품 데모 영상이나 README용 GIF를 UI 변경 후 다시 만들어야 할 때"
+        "use_when": "웹 서비스의 가입이나 온보딩 과정을 보여 주는 데모 영상을 UI 변경 후 다시 만들어야 할 때"
       }
     },
     "gnekt/my-brain-is-full-crew:skills/contact-sync/SKILL.md": {
@@ -18027,17 +18029,17 @@
     "internscience/molclaw:skills/L1_tools/molclaw-admet/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "20640534a40910cfa63f0f05cae0624f4a858de6",
+      "skill_md_hash": "f88beb982e9ebc925f0a731a7b03f9d97dd126d0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
+        "category": "health-lifestyle",
         "code_evidence": "response = await client.session.call_tool(",
         "network_evidence": "For local input files, follow `molclaw-file-transfer` to upload them to the service that will read them.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "MolClaw MCP 도구 predict_admet에 SMILES 목록이나 파일을 넘기면, 분자마다 흡수·분포·대사·배설·독성(ADMET) 관련 41개 속성과 DrugBank 백분위, RDKit 기반 물리화학 속성 8개를 예측해 줍니다. 결과는 JSON으로 받을 수 있고, 큰 결과는 응답에 본문을 담지 않고 파일로 저장해 확인하는 방식을 고를 수 있습니다.",
+        "subcategory": "health",
+        "summary_ko": "입력한 SMILES 분자 목록이나 파일의 흡수, 분포, 대사, 배설, 독성 관련 ADMET 속성 41개를 예측합니다. DrugBank 백분위와 RDKit 물리화학 속성 8개도 함께 계산해 JSON 결과로 받을 수 있고, 결과가 크면 파일로 저장할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18046,11 +18048,11 @@
           ],
           "use_cases": [
             "ADMET 예측",
-            "약물 후보 스크리닝",
-            "분자 물리화학 속성 계산"
+            "약물 후보 비교",
+            "분자 물성 계산"
           ]
         },
-        "use_when": "약물 후보 분자 여러 개의 흡수와 독성 특성을 한꺼번에 미리 비교해야 할 때"
+        "use_when": "여러 후보 화합물의 흡수와 독성 특성을 한 번에 비교해야 할 때"
       }
     },
     "itiscuthnotcup/genealogy-agent-skills:cemetery-headstone-and-burial-forensics/SKILL.md": {
@@ -29199,30 +29201,30 @@
     "openqodex/openqodex:plugins/claude-code/skills/openqodex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "63c951598990451e7cc0fdbd76b66f11391a17a4",
+      "skill_md_hash": "54bdb7b2a6263ed484458e3c3397d5b14e5160b2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npx -y openqodex@0.31.1 review",
-        "network_evidence": "It sends the names and versions of the dependencies in them to osv.dev.",
+        "network_evidence": "semgrep downloads its rule packs from the Semgrep registry on each run.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "푸시하기 전에 현재 변경 내용을 한 번의 명령으로 점검합니다. 변경된 파일에 맞는 보안, 비밀값 노출, 의존성, 린트 검사를 돌리고, 검사 결과마다 별도의 리뷰어가 실제 문제인지 확인합니다. 결과는 판정, 주요 발견 사항, 전체 보고서 경로가 담긴 짧은 영수증으로 정리됩니다.",
+        "summary_ko": "OpenQodex는 푸시 전에 변경된 코드를 한 번의 명령으로 검토합니다. 변경된 파일 종류에 맞는 보안, 비밀값, 의존성, 린트 점검 결과를 모으고, 별도의 리뷰어가 각 지적 사항이 실제 문제인지 확인합니다. 결과는 짧은 영수증으로 보여 주고, 전체 내용은 HTML 보고서 경로로 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "푸시 전 코드 리뷰",
-            "보안 점검",
-            "비밀값 노출 검사",
-            "의존성 취약점 검사"
+            "코드 리뷰",
+            "푸시 전 보안 점검",
+            "비밀값 유출 점검",
+            "의존성 취약점 점검"
           ]
         },
-        "use_when": "푸시하기 전에 변경 내용에 보안 취약점이나 노출된 비밀값, 문제 있는 의존성이 없는지 확인해야 할 때"
+        "use_when": "푸시하기 전에 이번 변경 사항에 보안 문제나 코드 리뷰 지적이 없는지 확인하고 싶을 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-experiment/SKILL.md": {
@@ -32187,6 +32189,36 @@
         "use_when": "회사 로고 색으로 맞춘 보고서, 발표 자료, 엑셀 양식을 여러 개 만들어야 할 때"
       }
     },
+    "quzhiii/thesis-skills:skills/citation-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5f5944af7a4f193f242416f6b34b0a237580ca3b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "python scripts/citation_audit.py --project-root <PROJECT_ROOT>",
+        "network_evidence": "Add `--external` only after the user explicitly opted in.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "LaTeX 논문 프로젝트의 참고문헌 키와 인용 명령을 로컬에서 점검해 누락·중복·미사용 키와 필드 누락을 찾아 줍니다. 주장별 인용 근거 분류와 지도교수 검토용 참고문헌 원장도 만들며, 확인할 수 없는 항목은 UNKNOWN으로 남기고 인용은 자동으로 수정하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "writer"
+          ],
+          "use_cases": [
+            "참고문헌 점검",
+            "인용 일치 확인",
+            "LaTeX 논문 검토",
+            "참고문헌 원장 작성"
+          ]
+        },
+        "use_when": "논문 제출 전에 LaTeX bib 파일과 본문 인용이 맞는지 확인하고 지도교수에게 참고문헌 원장을 보내야 할 때"
+      }
+    },
     "qzhang2111/research-pilot:skills/project-gap-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -34222,30 +34254,31 @@
     "salespeak-ai/buyer-eval-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cfa4f0ada1f72577ad406316efc43ce1da658138",
+      "skill_md_hash": "c6fe529fba1467966d1e766a27db835080996d80",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": "echo \"PROFILE=$(python3 \"$_BEVAL_DIR/bin/profile.py\" show --machine 2>/dev/null || echo unavailable)\"",
-        "network_evidence": "cd \"$_BEVAL_DIR\" && git pull --ff-only origin main && echo \"UPDATED to $(tr -d '[:space:]' < VERSION)\"",
+        "category": "other",
+        "code_evidence": "_BEVAL_DIR=\"${BUYER_EVAL_DIR:-}\"",
+        "network_evidence": "_UPD=$(\"$_BEVAL_DIR/bin/update-check\" 2>/dev/null || true)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "여러 B2B 소프트웨어 업체를 비교할 때, 각 업체가 내세우는 주장을 근거와 대조해 정리합니다. 근거가 뒷받침하는 내용, 서로 충돌하는 부분, 아직 확인되지 않은 점을 표로 나누고, 구매 전에 물어볼 질문을 담은 의사결정 브리프를 채팅과 공유 가능한 HTML 파일로 만듭니다. 기본은 빠른 평가이며 요청하면 심층 평가로 넓힙니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "B2B 소프트웨어 공급사가 내세우는 주장을 조사해 근거가 뒷받침하는지 확인하고, 서로 충돌하는 부분과 아직 답이 없는 질문을 정리해 구매 전 물어볼 질문 목록이 담긴 공유용 의사결정 브리프를 만들어 줍니다. 기본은 빠른 평가이며, 더 깊은 검토를 원하면 심층 평가로 진행할 수 있습니다. 결과는 채팅 요약과 함께 열어 보거나 인쇄할 수 있는 HTML 파일로도 제공됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "product",
-            "researcher"
+            "general"
           ],
           "use_cases": [
-            "B2B 소프트웨어 비교",
-            "벤더 주장 검증",
-            "구매 전 질문 정리"
+            "B2B 소프트웨어 구매 평가",
+            "공급사 주장 검증",
+            "구매 전 질문 정리",
+            "공급사 비교"
           ]
         },
-        "use_when": "여러 B2B 소프트웨어 업체의 도입 주장을 검증하고 구매 전 질문 목록이 필요할 때"
+        "use_when": "여러 B2B 소프트웨어 공급사의 주장이 실제 근거와 맞는지 구매 전에 비교·검증해야 할 때"
       }
     },
     "sanbaoai/logo-generator-skill:skills/logo-colorway-generator/SKILL.md": {
@@ -38634,6 +38667,35 @@
         "use_when": "기존 Terraform 모듈을 리팩터링하면서 보안과 상태 관리 문제를 함께 점검해야 할 때"
       }
     },
+    "test1card/femis-skill:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7689a1db6b221e7237b89e0380bb7dab5d94d8ce",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python scripts/gci.py h1 f1 h2 f2 h3 f3 [--formal-order P] [--grid4 h4 f4] [--abs-tol TOL] [--json]",
+        "network_evidence": "> Your existing CLI, API, or MCP server (Ansys MAPDL/Mechanical/Fluent MCP, FreeCAD MCP, PyAnsys, Abaqus,",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "유한요소해석(FEM/CAE) 작업을 위한 실무 가이드로, 구조·열·CFD 해석의 재료와 경계조건 정리, 메시 수렴(GCI) 판정, 결과 검증 체크리스트를 안내합니다. 간단한 계산기 스크립트로 수렴성과 힘·질량 균형을 확인하고, 결과를 DIAGNOSTIC 또는 QUALIFIED 상태로 구분해 보고하는 방식으로 진행합니다. 해석 도구를 직접 실행하는 에이전트 작업을 위한 라우터 역할을 합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "유한요소해석 검증",
+            "메시 수렴 판정",
+            "CAE 결과 점검"
+          ]
+        },
+        "use_when": "유한요소해석 결과를 설계 판단에 쓰기 전에 메시 수렴과 힘·열 균형을 점검해야 할 때"
+      }
+    },
     "testdino-hq/playwright-skill:pom/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40773,34 +40835,6 @@
         "use_when": "여행이나 출장 전에 도시, 날씨, 모임 성격에 맞춰 짐에 넣을 옷을 정하고 싶을 때"
       }
     },
-    "vanillagreencom/kendex:skills/bot-instructions/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ef66d9a421b91dabedda834ebb5c90ef8064d2e7",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": ".agents/skills/bot-instructions/scripts/bot-instructions render   # validate, then write every enabled output",
-        "network_evidence": "| Copilot code review | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md`, `AGENTS.md` | the pull request head |",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "kendex 패키지의 리뷰 봇 지침 생성기입니다. 하나의 공통 리뷰 원칙과 저장소의 [bot-instructions] 설정 표를 바탕으로 Codex, Copilot, CodeRabbit, Qodo, Macroscope가 읽는 지침 파일을 한꺼번에 만들고, 생성된 파일이 원본과 어긋났는지 점검합니다. 직접 쓴 파일은 덮어쓰지 않고 관리 대상으로 넘겨받을 수 있으며, 봇이 조용히 무시하는 설정도 검증기로 잡아냅니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드 리뷰 봇 설정",
-            "리뷰 지침 파일 생성",
-            "AI 리뷰 규칙 관리"
-          ]
-        },
-        "use_when": "여러 AI 리뷰 봇의 지침 파일을 하나의 리뷰 원칙에서 맞춰 관리하고 싶을 때"
-      }
-    },
     "vanshyadav1408/omentir:.cursor/skills/omentir-marketing-copy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40922,30 +40956,30 @@
     "vercel/vercel-plugin:skills/ai-gateway/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a611eee8f6a51215868af6374f26fc61f50cfb28",
+      "skill_md_hash": "c86a7e384e6c8cd97cd9d7fd59c72e6a5caf3814",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "AI Gateway API key or Vercel OIDC token is required to make requests",
+        "account_evidence": "Use an AI Gateway API key for local scripts, CI, external servers, and non-Vercel deployments. Store it in `AI_GATEWAY_API_KEY` and never print or commit it.",
         "category": "ai-agents",
-        "code_evidence": "npm install @ai-sdk/gateway",
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
         "network_evidence": "curl -fsSL https://ai-gateway.vercel.sh/v1/models",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "Vercel AI Gateway를 프로젝트에 붙이는 방법을 안내합니다. 모델 목록 조회와 인증 설정부터 프로바이더 라우팅과 폴백, 가상 모델, 비용 한도와 로그 확인까지 단계별로 다룹니다. 기존 AI SDK나 OpenAI SDK 호출을 게이트웨이 경로로 옮길 때 어떤 설정을 바꿔야 하는지 정리해 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Vercel AI Gateway 하나로 여러 제공자의 AI 모델을 호출하도록 설정하고 운영하는 방법을 안내합니다. 실행 가능한 모델 ID를 확인해 인증, 라우팅과 대체 모델, 가상 모델, 예산과 사용량 확인까지 단계별로 정리해 줍니다. 기존 AI SDK나 OpenAI SDK 코드를 게이트웨이 경로로 옮길 때 필요한 변경 순서와 검증 항목을 함께 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "AI Gateway 연동",
-            "모델 라우팅과 폴백",
-            "AI 비용 관리",
-            "가상 모델 설정"
+            "AI 모델 게이트웨이 설정",
+            "모델 라우팅과 대체 모델",
+            "AI 사용량과 예산 관리",
+            "SDK 호출 마이그레이션"
           ]
         },
-        "use_when": "여러 AI 모델 호출을 하나의 게이트웨이로 모으고 프로바이더 장애 대비와 비용 관리를 함께 설정해야 할 때"
+        "use_when": "여러 제공자의 모델 호출을 하나의 게이트웨이 설정으로 모으고 싶을 때"
       }
     },
     "vercel/vercel-plugin:skills/auth/SKILL.md": {

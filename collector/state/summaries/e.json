@@ -363,30 +363,31 @@
     "57blocks/ai-security-audit:src/skills/sec-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "61167855b7cb4f231c16367b531483adaac0d320",
+      "skill_md_hash": "041737e4df077a5e3fb397a390c312355c2367c1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Run per `run` in tools.yaml, writing results to `security-audit/raw/`.",
-        "network_evidence": "Dependencies without a lockfile. Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py)",
+        "code_evidence": "Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py) (`python3 <path> <project root> --out security-audit/raw/deps-manifest.json`) in every audit",
+        "network_evidence": "- AI: determine the application type (chat/RAG app, agent or low-code workflow platform, MCP server, MCP client/host/proxy, coding agent or IDE extension, model serving/ML platform; may be several), t",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "프로젝트 전체를 대상으로 보안 점검을 진행해, 발견 사항을 P0부터 P3까지 심각도로 나누고 각 항목의 수정 방향을 정리한 내부용과 고객용 보고서를 만들어 줍니다. 여러 관점에서 코드를 검토한 뒤 발견 사항을 다시 검증해 근거가 약한 항목을 걸러냅니다. 원본 코드는 수정하지 않고 보고서와 발견 목록 파일만 만듭니다.",
+        "summary_ko": "프로젝트 전체를 배포 전에 보안 점검하는 스킬입니다. 필요한 스캐너를 실행하고, 여러 관점의 검토와 반증 검증을 거쳐 취약점 목록(findings.json)과 우선순위별 보고서를 만듭니다. P0·P1은 자세히, P2는 요약, P3는 한 줄씩 보여 주며 각 항목에 수정 방향을 붙입니다. 비즈니스 코드는 수정하지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "product"
+            "researcher"
           ],
           "use_cases": [
-            "보안 점검",
-            "보안 보고서 작성",
-            "배포 전 점검"
+            "보안 감사",
+            "취약점 점검",
+            "배포 전 보안 점검",
+            "보안 보고서 작성"
           ]
         },
-        "use_when": "배포 전에 프로젝트 전체의 보안 상태를 점검하고 외부 전달용 보안 보고서가 필요할 때"
+        "use_when": "배포 전에 프로젝트 전체의 보안 감사 보고서와 우선순위별 취약점 목록이 필요할 때"
       }
     },
     "6eanut/llm-wiki:llm-wiki/SKILL.md": {
@@ -1059,7 +1060,7 @@
     "adsorgcn/workbuddy:experts/ilang-dsh/skills/mem-forever/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f38d88feb6d6c88a601c6642064653136ac36d65",
+      "skill_md_hash": "ed545727d389f83a0a8208cf94c77170e959515f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -1069,19 +1070,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AI 도구를 바꾸거나 대화를 새로 시작해도 이전 작업의 진행 상태와 사용자의 작업 방식을 이어받을 수 있도록 기억을 정리합니다. 작업을 시작할 때 사용자 프로필과 인계 노트를 읽고, 중요한 단계마다 진행 상황과 새 메모를 갱신합니다. 다른 모델이 작성해 돌려준 인계 노트는 기존 내용과 대조해 검토한 뒤에만 반영합니다.",
+        "summary_ko": "AI 에이전트가 사용자의 작업 방식과 진행 상황을 한 저장소에 기억하게 해 줍니다. 세션을 시작할 때 프로필과 인계 메모를 읽어 어디까지 했고 다음에 무엇을 할지 이어받으며, 중요한 지점마다 기억과 인계 메모를 갱신해 저장합니다. 다른 모델이 작성해 돌려준 인계 메모는 기존 기록과 비교해 빠진 경계나 근거 없는 완료 표시가 없는지 확인한 뒤 반영합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "general"
           ],
           "use_cases": [
-            "세션 간 작업 인계",
-            "AI 에이전트 메모리 관리",
-            "사용자 작업 방식 기억"
+            "AI 작업 기억 관리",
+            "세션 간 인계",
+            "인계 메모 검토"
           ]
         },
-        "use_when": "여러 AI 도구에서 이어 하는 프로젝트를 다음 세션에서 이전 진행 상태부터 다시 시작해야 할 때"
+        "use_when": "여러 날에 걸친 작업을 AI 도구를 바꿔 가며 이어서 하고 싶고, 다른 모델이 쓴 인계 메모를 기존 기록에 합치기 전에 검토해야 할 때"
       }
     },
     "adversa-ai/secureclaw:secureclaw/SKILL.md": {
@@ -5792,17 +5793,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3c4e0ba59f8bcde765601aaaab2c70d5bbcabb58",
+      "skill_md_hash": "ab96fd5eb7bad4cd67528addea10912cb0099077",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "openbrowser-ai install",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
+        "code_evidence": "python3 - <<'PY'",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser를 처음 설치하거나 고치고, 키 없이 쓰는 CLI와 로컬 MCP 서버를 설정합니다. 설치 후에는 실제 Chromium으로 페이지를 열어 제목을 확인하는 검증까지 진행하며, 검증에 쓴 임시 프로필과 소켓은 사용자의 데몬을 건드리지 않고 정리합니다. 마지막에는 설치 버전, 설정 경로, 브라우저 경로, MCP 설정 위치, 프로필과 다운로드 경로, 검증 결과를 짧은 보고서로 정리해 줍니다. 제공자 키는 선택 사항인 에이전트 실행에만 필요합니다.",
+        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 고치고, 실제 브라우저가 열리는지 확인하는 설정 절차를 안내합니다. 설치 후 설정 상태와 프로필 경로를 점검하고, 최종적으로 설치 버전과 검증 결과를 정리해 보고합니다. 에이전트 실행에 쓸 외부 모델 키는 선택 사항입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5816,7 +5817,7 @@
             "설치 복구"
           ]
         },
-        "use_when": "OpenBrowser를 처음 설치하고 MCP 서버와 브라우저 프로필을 설정해 실제 브라우저가 동작하는지 확인해야 할 때"
+        "use_when": "OpenBrowser를 처음 설치해 CLI와 MCP 서버를 연결하고 브라우저 동작을 확인해야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -7813,32 +7814,31 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc-documents/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "03c3f0be2356d30468e82ce0cc6af8c7102326e5",
+      "skill_md_hash": "d4ba9220d5740362c6da041020a372bbf9e2e032",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "npx -y kordoc@4.26.24",
+        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.25` followed by the relevant arguments below.",
         "network_evidence": "Package installation requires network access.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "한국 공문서 초안의 날짜·금액 표기와 예산 표의 산술을 점검하고, 문제가 되는 줄 번호와 수정 제안을 알려 줍니다. 파일을 다루려면 Node.js 20 이상 환경에서 HWP·HWPX 문서를 텍스트로 추출하고, 보고서 생성, 양식 채우기, 두 문서 비교, 구조 검증을 할 수 있습니다. 파일 작업 결과는 저장된 사본을 다시 읽어 확인하도록 안내합니다.",
+        "summary_ko": "공문의 날짜와 금액 표기, 예산 표의 계산을 공개된 짧은 발췌문 기준으로 점검하고 고칠 부분을 줄 번호와 함께 알려 줍니다. 파일을 다루려면 Node.js 환경에서 KorDoc CLI로 HWP와 HWPX 문서를 읽고, 보고서로 만들고, 양식을 채우고, 두 문서를 비교하고, 구조를 검증하는 절차를 안내합니다. 파일 작업 결과는 저장된 사본을 다시 열어 확인하도록 되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "writer"
+            "general"
           ],
           "use_cases": [
+            "공문 표기 점검",
+            "예산 표 계산 확인",
             "HWP 문서 읽기",
             "HWPX 양식 채우기",
-            "공문서 표기 점검",
-            "예산 표 검산",
             "문서 비교"
           ]
         },
-        "use_when": "한국 행정 문서나 예산 표를 제출 전에 점검하거나, 받은 HWPX 양식의 빈칸을 채워 저장해야 할 때"
+        "use_when": "기관에 제출할 공문 초안의 날짜와 금액 표기를 공개된 발췌문으로 점검하거나, 한글 문서 양식을 채워야 할 때"
       }
     },
     "christitustech/titstack:.agents/skills/photocraft/SKILL.md": {
@@ -17922,7 +17922,7 @@
     "himself65/auth-spec:skills/create-auth/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "84aa06b16f57130829ea1216be8f16bca17156d1",
+      "skill_md_hash": "fadc5dadaf34587753fe4ddf7a1a37f31e8a30b3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -17932,7 +17932,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "회원가입과 로그인 엔드포인트, 세션 관리, 이메일 인증과 비밀번호 재설정 흐름을 프로젝트 스택에 맞춰 직접 작성해 주는 스킬입니다. 질문에 답하면 선택한 2차 인증, 패스키, API 키 같은 기능을 골라 함께 구성하고, 마이그레이션까지 실행합니다. 인증 라이브러리 없이 코드를 직접 작성합니다.",
+        "summary_ko": "이메일과 비밀번호로 가입하고 로그인하는 인증 엔드포인트를 사용 중인 프로젝트에 맞춰 만들어 줍니다. 가입 후 이메일 인증, 비밀번호 재설정, 세션 조회와 로그아웃까지 포함하며, 이메일 찾기 노출을 막는 응답 방식과 토큰의 일회성 처리를 함께 구성합니다. 선택한 기능에 따라 2단계 인증, 패스키, 매직 링크 등을 추가하며, 인증 라이브러리 대신 직접 작성한 코드를 만듭니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -17940,13 +17940,12 @@
           ],
           "use_cases": [
             "회원가입 로그인 구현",
-            "세션 관리",
-            "이메일 인증",
+            "인증 엔드포인트 생성",
             "비밀번호 재설정",
-            "2차 인증 추가"
+            "이메일 인증"
           ]
         },
-        "use_when": "프로젝트에 회원가입과 로그인을 처음부터 붙여야 하거나 이메일 인증과 비밀번호 재설정을 갖춘 인증 흐름이 필요할 때"
+        "use_when": "프로젝트에 회원가입과 로그인 기능을 처음부터 직접 붙여야 할 때"
       }
     },
     "hktitan/skills:skills/khe-auto/SKILL.md": {
@@ -20186,6 +20185,35 @@
           ]
         },
         "use_when": "PS2 게임 디스크에서 레벨 데이터가 든 아카이브를 풀어 맵 파일을 직접 고쳐야 할 때"
+      }
+    },
+    "jakeschincariol/ecom-skill:ecom-books/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3b3877e709200c0a5c2d963e6d9d9b7cd6edc842",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/books.py\" add sale --ref 1001 --amount 49",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "finance",
+        "summary_ko": "온라인 가게의 매출, 환불, 상품 원가, 배송비, 카드 수수료, 광고비를 하나의 장부(ledger.csv)에 기록하고, 월별 손익과 주문 1건당 수익성(ROAS, 손익분기 ROAS)을 계산해 줍니다. 샘플 주문이나 광고비를 쓰기 전에 월 예산 상한과 비교해 통과 여부를 알려 주며, 최종 지출 결정은 사용자가 합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "매출 장부 관리",
+            "월별 손익 계산",
+            "주문당 수익성 분석",
+            "지출 한도 확인"
+          ]
+        },
+        "use_when": "온라인 가게의 이번 달 실제 수익을 알고 싶거나, 샘플 주문이나 광고비를 쓰기 전에 예산 상한 안에 드는지 확인해야 할 때"
       }
     },
     "jakeschincariol/founder-skill:skills/founder-cfo/SKILL.md": {
@@ -33756,6 +33784,36 @@
         "use_when": "직접 만든 크롬 확장 프로그램을 웹 스토어에 올리기 전에 보안 문제와 정책 위반 가능성을 확인해야 할 때"
       }
     },
+    "quzhiii/thesis-skills:skills/thesis-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8702c39fb117efb7f3440c47d562d96762f62655",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": "python scripts/thesis_audit.py --project-root <PROJECT_ROOT>",
+        "network_evidence": "| \"Could not locate a thesis-skills engine\" | Engine repo/install not found | Pass `--engine-root <repo>`, set `THESIS_SKILLS_HOME`, or re-run the installer (`python install_openclaw.py skills --host ",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "editing",
+        "summary_ko": "thesis-skills 엔진을 사용해 LaTeX 논문 프로젝트를 읽기 전용으로 점검합니다. 인용 무결성, 참고문헌 키 누락과 중복, 깨진 참조, 형식과 구조를 확인해 우선순위가 매겨진 문제 목록과 근거 위치가 포함된 HTML 보고서를 만듭니다. 원본 .tex와 .bib 파일은 수정하지 않으며, 점검 결과는 저자가 판단할 수 있도록 제시됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "writer"
+          ],
+          "use_cases": [
+            "논문 제출 전 점검",
+            "LaTeX 참고문헌 검사",
+            "인용 무결성 확인",
+            "논문 형식 점검"
+          ]
+        },
+        "use_when": "제출 전에 LaTeX 논문에서 남은 인용, 참고문헌, 참조, 형식 문제를 원본을 바꾸지 않고 한꺼번에 확인해야 할 때"
+      }
+    },
     "qwenlm/qwen-code:.qwen/skills/bugfix/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -45516,6 +45574,11 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "c328964f0b8588431352701d9638e1c007823360"
+    },
+    "xiaoguai23/cad-operations-skill:companion-skills/cad-2d-planner/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "758666e3b5b81a7c0276ecbbc930854c25b807ac"
     },
     "xquik-dev/x-twitter-scraper:skills/xquik-mcp/SKILL.md": {
       "prompt_version": "v6",

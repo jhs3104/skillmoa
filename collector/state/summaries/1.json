@@ -238,17 +238,17 @@
     "57blocks/ai-security-audit:src/skills/sec-ai-llm/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a58d9f4fe4f2f15e0347d951e4abbe284e9fbab2",
+      "skill_md_hash": "67b2f8be2890262736a03a6c23d823650652c9b4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "9. **Run tools and tests**: `semgrep --config p/ai-best-practices` + the scan commands in the README;",
-        "network_evidence": "9. **Run tools and tests**: `semgrep --config p/ai-best-practices` + the scan commands in the README;",
+        "code_evidence": "- Run at least one end-to-end indirect injection test with the payloads from [test-prompts](refs/test-prompts.md).",
+        "network_evidence": "Security knowledge pack for LLM / agents / RAG / MCP. Load when the project depends on openai, @anthropic-ai/sdk, anthropic, langchain, langgraph, llamaindex, ai (Vercel AI SDK), @modelcontextprotocol",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "LLM 호출, 에이전트 도구 실행, RAG 검색, MCP 서버와 클라이언트가 포함된 코드를 점검하는 보안 체크리스트입니다. 변경 내용과 관련된 항목만 골라 프롬프트 인젝션, 도구 권한, 모델 출력이 흘러가는 곳, 비용 상한, 공급망 위험을 확인하고, 심각도별 발견 사항을 정리합니다. 다른 감사 절차에서 호출되는 내부용 스킬입니다.",
+        "summary_ko": "LLM, 에이전트, RAG, MCP 서버가 들어간 코드를 작성하거나 고칠 때 확인할 보안 점검표입니다. 프롬프트 인젝션, 도구 권한 상승, 모델 출력이 HTML이나 쿼리로 흘러가는 경로, 테넌트 간 문서 격리, 키 노출과 호출 한도 같은 항목을 코드가 건드리는 부분에 맞춰 골라 읽게 합니다. 발견 사항은 위치, 공격 경로, 영향과 함께 심각도별로 정리됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -256,12 +256,12 @@
           ],
           "use_cases": [
             "LLM 앱 보안 점검",
-            "AI 에이전트 도구 권한 검토",
-            "MCP 서버 보안 검토",
-            "RAG 접근 권한 점검"
+            "AI 에이전트 보안",
+            "MCP 서버 점검",
+            "RAG 데이터 격리"
           ]
         },
-        "use_when": "LLM 호출, 에이전트 도구, RAG, MCP 서버가 들어간 코드를 변경하거나 커밋하기 전에 보안 점검이 필요할 때"
+        "use_when": "LLM 호출이나 도구 연동, RAG, MCP 서버가 들어간 코드를 작성하거나 바꾸고 커밋하기 전에 보안을 확인해야 할 때"
       }
     },
     "62656456/ai-film-skills:experimental/hard-sci-fi-visual-director/SKILL.md": {
@@ -10464,6 +10464,36 @@
           ]
         },
         "use_when": "OpenCode에서 특정 작업만 맡는 서브에이전트를 새로 만들어야 할 때"
+      }
+    },
+    "digitalkeed/blender-agent-skills:skills/3d-export/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4bc2888b091bb05a64041fef27312f78fa35baa3",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Use an available Blender connector or a separate background Blender process.",
+        "network_evidence": "Use an available Blender connector or a separate background Blender process. With the connector, first inspect addon status and scene information; use its image/viewport tool to see the result. If dis",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Blender 장면을 편집 가능한 .blend나 실시간 앱용 glTF/GLB 같은 목적에 맞게 내보내는 절차를 안내합니다. 원본 작업 사본을 따로 두고, 이름과 재질, 외부 텍스처와 연결 라이브러리 의존성을 확인한 뒤 내보낸 파일을 새 장면이나 실제 대상 뷰어에서 다시 열어 치수, 방향, 재질, 애니메이션을 검사합니다. 가능하면 기준이 되는 Blender 화면과 비교해 결과를 보고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "Blender 내보내기",
+            "glTF/GLB 에셋 준비",
+            "3D 에셋 검증",
+            "텍스처 의존성 확인"
+          ]
+        },
+        "use_when": "Blender 장면을 게임 엔진이나 웹 뷰어에서 쓸 glTF 파일로 내보내고 크기와 재질이 깨지지 않았는지 확인해야 할 때"
       }
     },
     "dimon94/skills:skills/architect/SKILL.md": {
@@ -31464,6 +31494,35 @@
           ]
         },
         "use_when": "저장소 문서와 에이전트 지침이 실제 코드와 어긋나 정리가 필요할 때"
+      }
+    },
+    "pedrambuilds/youtube-agent-skill:skills/yt-plan/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d47d2c5885fec9d3def7c49878251d63b8fd2786",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "With Chrome connected (Customize, then Connectors, then Chrome): studio.youtube.com, **Analytics**,",
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": "With Chrome connected (Customize, then Connectors, then Chrome): studio.youtube.com, **Analytics**,",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "유튜브 스튜디오의 시청자 활동 시간대 카드와 저장된 채널 정보를 바탕으로 한 주 동안 올릴 롱폼 영상과 쇼츠의 요일별 계획을 세워 줍니다. 요일마다 업로드 시간, 형식, 가제, 준비 사항을 한 줄씩 정리해 계획 파일로 남기고, 첫 영상 대본 작성으로 이어갈지 묻습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "유튜브 업로드 일정",
+            "쇼츠 기획",
+            "영상 기획"
+          ]
+        },
+        "use_when": "이번 주에 어떤 영상과 쇼츠를 언제 올릴지 정하고 싶을 때"
       }
     },
     "pedrohcgs/claude-code-my-workflow:.agents/skills/blast-radius/SKILL.md": {
