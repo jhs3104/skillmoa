@@ -267,7 +267,7 @@
     "aartiq/servicenow-mcp:skills/servicenow-safe-deployment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "67c673d88c6da803a55606f35782eaeee19a08b1",
+      "skill_md_hash": "ce58b4a5b63224ebb348239a74c2b1d843e2b20c",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Needs the NowAIKit MCP server (nowaikit 5.0 or later)",
@@ -277,7 +277,7 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "ServiceNow의 비즈니스 룰, 스크립트, 플로우, 카탈로그 항목을 만들고 개발·테스트·운영 인스턴스 사이로 옮기는 과정을 안내합니다. 업데이트 세트를 준비하고 미리보기로 변경 내용을 확인한 뒤 ATF 검증을 통과해야 다음 환경으로 올리며, 운영 인스턴스에 반영하기 전에는 반드시 확인을 받습니다.",
+        "summary_ko": "ServiceNow의 비즈니스 룰, 스크립트, 플로우, 카탈로그 항목을 만들고 개발·테스트·운영 인스턴스 사이에 안전하게 옮기는 절차를 안내합니다. 업데이트 세트로 변경을 묶고, 미리보기로 충돌을 확인하고, ATF 테스트를 통과시킨 뒤 대상 인스턴스에 반영합니다. 대상 인스턴스를 확인하고 사용자의 명확한 승인을 받은 후 반영하며, 문제가 생기면 되돌리는 방법도 함께 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -286,11 +286,11 @@
           "use_cases": [
             "ServiceNow 배포",
             "업데이트 세트 관리",
-            "ATF 검증",
-            "환경 간 변경 이관"
+            "ATF 테스트 실행",
+            "인스턴스 간 변경 이관"
           ]
         },
-        "use_when": "ServiceNow 변경 사항을 개발 환경에서 테스트를 거쳐 운영 환경까지 안전하게 배포해야 할 때"
+        "use_when": "ServiceNow 개발 인스턴스에서 만든 변경을 테스트나 운영 인스턴스로 옮겨야 할 때"
       }
     },
     "aas-ee/open-websearch:skills/open-websearch/SKILL.md": {
@@ -5318,33 +5318,33 @@
         "use_when": "내가 둔 체스 대국에서 어디서 무엇을 잘못했는지 수마다 이유를 알고 싶을 때"
       }
     },
-    "brycewang-stanford/awesome-journal-skills:AAAI-Skills/skills/aaai-review-process/SKILL.md": {
+    "brycewang-stanford/awesome-journal-skills:Research-Toolkit-Skills/skills/rt-submission-readiness/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6e71346de3883af7729725da86519dc11e2d2a9d",
+      "skill_md_hash": "d659d8f3e8e227607739e08d4f0557cfb613ef48",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "research",
-        "code_evidence": null,
-        "network_evidence": "Reopen the current review-process page and author FAQ before advising on timing or strategy.",
+        "category": "documents",
+        "code_evidence": "python3 tools/preflight.py draft.tex --venue icml",
+        "network_evidence": "preflight.py <file> --venue \"<venue>\" --json > preflight.json` (add `--online` to look the references up on Crossref and, for a DOI Crossref does not hold, at doi.org;",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "academic",
-        "summary_ko": "AAAI 논문 심사의 1단계와 2단계 흐름에 맞춰 제출 전 준비, 심사 결과 대응, 저자 피드백 작성 순서를 정리해 줍니다. 1단계에서 탈락하는 이유를 짚고, 리뷰가 도착했을 때 사람 리뷰와 AI 리뷰의 오류, 의장단 결정 문제를 구분하는 방법을 안내합니다. 결과는 단계별 판단 표와 결정 위험, 권장 조치, AI 리뷰 처리 방식을 담은 형식으로 나옵니다.",
+        "runs_external_code": true,
+        "subcategory": "pdf",
+        "summary_ko": "논문 제출 직전 원고 파일(.tex/.md/.docx/.pdf)을 대상 학술지나 학회 규정에 맞춰 점검합니다. 페이지 수, 익명성, 필수 진술문, 참고문헌, 자리표시자 등을 결정적 검사로 확인하고, 9개 항목 체크리스트와 심사위원 시뮬레이션으로 보완점을 정리합니다. 수정 후 재실행하면 해결된 항목과 새로 생긴 항목을 비교해 보여 줍니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "researcher"
           ],
           "use_cases": [
-            "AAAI 논문 심사 대응",
-            "학회 제출 전략",
-            "저자 피드백 작성",
-            "심사 단계별 판단"
+            "논문 제출 점검",
+            "학술지 규정 확인",
+            "제출 전 원고 검토",
+            "심사 대응 준비"
           ]
         },
-        "use_when": "AAAI 제출을 준비 중이거나 1단계 탈락 위험, 2단계 추가 심사, 저자 피드백 대응 방향을 정해야 할 때"
+        "use_when": "학회나 학술지 제출을 앞두고 수정한 원고가 규정을 지키는지 마지막으로 확인해야 할 때"
       }
     },
     "brycewang-stanford/many-ppt-skills:SKILL.md": {
@@ -10579,6 +10579,37 @@
         "use_when": "드래그로 닫히는 바텀 시트나 스와이프 카드가 손가락을 따라가지 않고 놓을 때 튈 때"
       }
     },
+    "engenheirodevideo/get-brolls:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "781faf44e0634422cc33ff7e603f5c6dae2d1daa",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "python3 \"scripts/gb.py\" init-brief --project PROJECT",
+        "network_evidence": "Pexels and Pixabay",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "office",
+        "summary_ko": "영상 편집에 쓸 B롤, 보조 영상과 이미지를 찾아 미리보기로 확인하게 해 주는 도구입니다. 사용자가 후보 장면을 직접 보고 승인한 것만 출처와 이용 조건을 기록해 편집용 폴더로 전달합니다. 대본이 필요하면 릴스 대본 작성과 정리도 돕고, 최종 영상 렌더링이나 편집은 하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "B롤 소싱",
+            "영상 보조 자료 검수",
+            "릴스 대본 작성",
+            "편집 프로젝트 전달"
+          ]
+        },
+        "use_when": "인터뷰 영상에 언급된 장면이나 뉴스 화면을 보여줄 B롤을 찾아 편집자에게 넘겨야 할 때"
+      }
+    },
     "enoch3712/rig-hero-skill:skills/rig-compare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11948,30 +11979,31 @@
     "fxrnands/kisalora-animation:plugins/animation-2-5d/skills/animation-2-5d/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f389ae3cee1a28a5f2fc57bae0810218ef5c8b50",
+      "skill_md_hash": "14e3578aac0066dbd886f4b7398f9986555c1511",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "design",
         "code_evidence": "python3 \"$SKILL/scripts/setup.py\"",
         "network_evidence": "python3 \"$SKILL/scripts/setup.py\"",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "짧은 세로형 2.5D 카툰 애니메이션을 만드는 스킬입니다. 아이디어나 naskah(대본)와 음성 파일을 바탕으로 스토리보드, 장면 애니메이션, 음악과 효과음, 자막, 썸네일, 제목과 캡션까지 차례로 만들어 1080x1920 영상으로 렌더링합니다. 단계마다 결과를 보여 주고 승인을 받은 뒤 다음으로 넘어갑니다.",
+        "subcategory": "video",
+        "summary_ko": "짧은 세로 영상용 2.5D 카트론 애니메이션을 만드는 스킬입니다. 아이디어나 대본, 음성 파일을 주면 스토리보드, 애니메이션, 배경음악, 자막, 썸네일, 제목과 캡션까지 준비해 1080x1920 30fps 영상으로 만들어 줍니다. 장면은 웹 기반 3D 코드로 그려져 여러 편을 만들어도 화풍이 일관되게 유지됩니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
+            "designer",
+            "marketer",
             "general"
           ],
           "use_cases": [
-            "짧은 카툰 애니메이션 제작",
-            "쇼츠·릴스 영상 제작",
+            "숏폼 애니메이션 제작",
             "스토리보드 작성",
-            "자막과 썸네일 제작"
+            "자막과 썸네일 만들기"
           ]
         },
-        "use_when": "인도네시아어 쇼츠나 릴스용 짧은 카툰 영상을 아이디어에서 완성 영상까지 만들어야 할 때"
+        "use_when": "숏츠나 릴스에 올릴 짧은 애니메이션을 대본이나 목소리 녹음만으로 처음부터 완성하고 싶을 때"
       }
     },
     "gaasher/agent-loop-skills:loops/dueling-autoresearch/SKILL.md": {
@@ -20077,17 +20109,17 @@
     "lambdatest/kane-cli:.agents/skills/kane-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d71e655e7a7a8e8b105e05614c1a006dcde70e4b",
+      "skill_md_hash": "ce52fcf0931a8d69a2b99825acd02f8391ebb05e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "kane-cli login --oauth 로 로그인해야 하며 TestMu AI 계정이 필요합니다.",
+        "account_evidence": "kane-cli login --oauth",
         "category": "testing",
         "code_evidence": "sh \"<skill dir>/scripts/preflight.sh\"",
-        "network_evidence": "Kane CLI로 TestMu AI 클라우드 브라우저와 실기기를 사용하고 Test Manager에 결과를 기록합니다.",
+        "network_evidence": "kane-cli login --oauth",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "웹 화면과 모바일 앱을 실제 브라우저나 기기에서 자연어 목표대로 실행해 기능 동작을 확인합니다. 요구사항 문서나 설명으로부터 인수 기준과 실행 가능한 테스트를 설계하고, 실행 결과를 증거 묶음으로 남겨 어떤 기준이 검증됐는지 추적할 수 있습니다. 실행 결과는 요약 카드로 정리되어 통과, 실패, 원인 후보를 한눈에 볼 수 있습니다.",
+        "summary_ko": "웹 화면이나 모바일 앱을 실제 브라우저와 기기에서 자연어 목표대로 실행해 기능이 동작하는지 확인합니다. 요구사항 문서나 설명으로부터 사용자 시나리오와 실행 가능한 테스트를 만들고, 실행 결과를 요약 카드와 증거 자료로 정리합니다. 배포 후 주요 흐름을 점검하는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20097,12 +20129,11 @@
           "use_cases": [
             "E2E 테스트",
             "회귀 테스트",
-            "모바일 앱 테스트",
-            "테스트 케이스 설계",
-            "배포 후 검증"
+            "배포 후 점검",
+            "요구사항 기반 테스트 생성"
           ]
         },
-        "use_when": "웹 또는 모바일 앱을 수정한 뒤 주요 사용자 흐름이 실제로 동작하는지 E2E로 확인해야 할 때"
+        "use_when": "웹이나 모바일 앱을 수정한 뒤 주요 화면 흐름이 실제로 동작하는지 확인해야 할 때"
       }
     },
     "langfuse/langfuse:.agents/skills/analyze-cloud-costs/SKILL.md": {
@@ -21633,17 +21664,17 @@
     "lufox-digital/jira-skill:skills/jira-syntax/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4a1ca719ac54b7af470c7025475e2277b717726",
+      "skill_md_hash": "4b80c324e260dd546e68e17b18183b508b7c7a63",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "productivity",
         "code_evidence": "${CLAUDE_SKILL_DIR}/scripts/validate-jira-syntax.sh path/to/content.txt",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Jira 설명, 댓글, 이슈 본문처럼 Jira에 올릴 글을 Jira 위키 마크업 형식으로 바꿔 주는 스킬입니다. 버그 리포트와 기능 요청 템플릿을 채워 쓸 수 있고, 제출 전에 문법 검사 스크립트로 잘못된 표기를 찾아냅니다. 마크다운으로 쓴 제목, 굵은 글씨, 코드 블록, 표, 링크가 Jira에서 깨지지 않도록 고쳐 줍니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Jira 설명, 댓글, 이슈 본문을 작성할 때 쓰는 위키 마크업 안내서입니다. Markdown으로 쓴 내용을 Jira 문법으로 바꾸는 표와 예시를 제공하고, 버그 리포트와 기능 요청 양식을 골라 채울 수 있습니다. 게시 전에 검사 스크립트로 문법 오류를 확인하는 절차도 포함되어 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -21651,13 +21682,13 @@
             "product"
           ],
           "use_cases": [
-            "Jira 위키 마크업 변환",
+            "Jira 이슈 작성",
             "버그 리포트 작성",
             "기능 요청 작성",
             "Jira 문법 검사"
           ]
         },
-        "use_when": "마크다운으로 정리한 버그 내용을 Jira 이슈 설명에 올리기 전에 위키 마크업으로 바꿔야 할 때"
+        "use_when": "Markdown으로 쓴 버그 설명을 Jira 이슈에 올리기 전에 위키 마크업으로 고쳐야 할 때"
       }
     },
     "luna-prompts/skillnote:plugin-openclaw/skillnote-doctor/SKILL.md": {
@@ -28391,31 +28422,31 @@
     "orchestratorinc/agent-orchestrator:backend/internal/skillassets/using-ao/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bc13ac10b325fe547f46152d458281c538e8cba8",
+      "skill_md_hash": "d87c5e3416c29dae84d2d334eead908bc53f469a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "GitHub",
+        "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project;",
-        "network_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project;",
+        "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project; exit `10` lists what a person must do in `next_actions`)",
+        "network_evidence": "ao setup --json` (one command to ready: daemon, agent, GitHub, project",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Orchestrator의 ao CLI로 작업자 세션, 프로젝트, 메시지, 브라우저 미리보기, 데몬을 관리하는 방법을 안내합니다. 처음 설정할 때는 ao setup으로 데몬, 에이전트, GitHub, 프로젝트를 한 번에 준비하고, 사용자가 해야 할 일을 목록으로 알려 줍니다. 작업을 맡긴 뒤 완료를 기다리거나 상태를 확인하는 흐름도 함께 정리되어 있습니다.",
+        "summary_ko": "Orchestrator의 ao CLI로 워커 세션, 프로젝트, 메시지, 브라우저 미리보기, 데몬 제어를 다루는 방법을 정리한 카탈로그 스킬입니다. 처음 설정할 때는 데몬, 에이전트, GitHub, 프로젝트를 한 번에 점검하고 필요한 작업 목록을 알려 주며, 기존 에이전트 세션을 가져오는 절차도 안내합니다. 명령별 세부 사용법은 해당 문서로 연결합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "Orchestrator 초기 설정",
-            "에이전트 세션 관리",
-            "작업 위임과 완료 대기",
-            "기존 세션 가져오기"
+            "Orchestrator 설정",
+            "ao CLI 명령 관리",
+            "워커 세션 관리",
+            "기존 에이전트 세션 가져오기"
           ]
         },
-        "use_when": "Orchestrator를 처음 설정하거나 작업을 넘겨 세션과 프로젝트를 관리해야 할 때"
+        "use_when": "Orchestrator를 처음 설정하거나 ao 명령으로 워커 세션과 프로젝트를 관리해야 할 때"
       }
     },
     "ordinarychart/r08-composiohq-awesome-claude-skills-ecommerce:SKILL.md": {
@@ -31551,17 +31582,17 @@
     "reticlehq/reticle:skills/audit-my-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "645f0be959a6abd4482381e0a2039fd025f13c7a",
+      "skill_md_hash": "3d660aa5831f245cee7fc14c5e9a54c1fcd38894",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`.",
-        "network_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`.",
+        "code_evidence": "reticle_run({ tool: \"reticle_capabilities\", args: { sessionId } })",
+        "network_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`. Everything else: `curl https://docs.reticle.sh/llms.txt`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "Reticle로 실행 중인 웹 앱의 조작 가능한 컨트롤을 차례로 눌러 보고, 반응 없는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면이 어긋나는 곳을 한데 정리해 줍니다. 코드베이스를 몰라도 개발 환경의 앱 전체를 점검할 수 있고, 한 번도 조작되지 않은 컨트롤과 검증 없는 흐름도 따로 알려줍니다.",
+        "subcategory": "qa",
+        "summary_ko": "Reticle로 실행 중인 웹 앱의 접근 가능한 버튼과 입력 요소를 차례로 조작해, 반응하지 않는 컨트롤, 콘솔 오류, 실패한 요청, API 응답과 화면 표시가 어긋난 지점을 한 번에 정리합니다. 아직 검증하지 않은 컨트롤과 검증 단언이 없는 테스트 흐름도 따로 찾아 보고하며, 이전부터 있던 오류와 오늘 변경으로 생긴 문제를 구분해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31569,13 +31600,13 @@
             "product"
           ],
           "use_cases": [
-            "웹 앱 전체 점검",
             "스모크 테스트",
-            "API와 화면 불일치 확인",
-            "반응 없는 버튼 찾기"
+            "배포 전 점검",
+            "웹 앱 전체 점검",
+            "API와 화면 불일치 확인"
           ]
         },
-        "use_when": "배포 전이나 큰 병합, 의존성 업데이트 뒤에 코드를 잘 모르는 웹 앱이 전체적으로 아직 동작하는지 한꺼번에 확인해야 할 때"
+        "use_when": "배포 전이나 큰 병합 뒤에 코드 구조를 모르는 웹 앱이 전체적으로 정상인지 한꺼번에 점검해야 할 때"
       }
     },
     "rfxlamia/skillkit:skills/skillkit-help/SKILL.md": {
@@ -38699,57 +38730,58 @@
     "usejog/joggernaut:skills/ci-cache/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0221aa01294c248b6f376722ce26efb3a28f0749",
+      "skill_md_hash": "e11abd5d393edd31ff0405ec75b2aff6ba7c0ae0",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Needs Python 3.9+ and the GitHub CLI (gh), authenticated. Reads GitHub Actions runs.",
         "category": "devops",
         "code_evidence": "python3 scripts/measure.py cachelog --repo OWNER/NAME --job JOB_ID",
-        "network_evidence": "python3 scripts/measure.py cachelog --repo OWNER/NAME --job JOB_ID",
+        "network_evidence": "gh api repos/OWNER/NAME/actions/caches --paginate",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "GitHub Actions 실행 기록에서 캐시별 적중률과 작업별 설정 시간을 측정해, 의존성이나 빌드 캐시가 매번 실패하는 원인을 찾아 줍니다. 원인을 찾은 뒤에는 PR마다 키나 단계 하나만 바꾸고, 변경 전후 수치를 비교해 효과를 확인하는 절차로 진행됩니다. 테스트를 건너뛰거나 실패를 숨기는 방식은 쓰지 않습니다.",
+        "subcategory": "infrastructure",
+        "summary_ko": "GitHub Actions 실행 기록에서 캐시별 적중률과 작업별 설정 시간을 측정해, 의존성이나 빌드 캐시가 매번 실패하는 원인을 찾아 주는 스킬입니다. 원인이 확인되면 한 번에 하나의 키나 단계만 바꾸는 풀 리퀘스트를 만들고, 변경 전후의 실행 결과를 비교해 보고합니다. Redis 같은 애플리케이션 캐시는 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 캐시 적중률 측정",
+            "CI 캐시 적중률 개선",
             "GitHub Actions 빌드 속도 개선",
-            "의존성 캐시 키 점검"
+            "의존성 캐시 점검",
+            "Docker 레이어 캐시 점검"
           ]
         },
-        "use_when": "GitHub Actions에서 PR마다 의존성을 다시 받고 캐시가 계속 미스(Cache not found)로 끝날 때"
+        "use_when": "CI에서 풀 리퀘스트마다 의존성을 다시 설치하고 캐시가 계속 미스나는 원인을 찾아야 할 때"
       }
     },
     "usejog/joggernaut:skills/ci-diagnose/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "79cc6490bfb2cf64503f809d90b9ebcefb5c6b80",
+      "skill_md_hash": "c283444f7ddf6e60bc36d2ccfddba7a00754c19b",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Needs Python 3.9+ and the GitHub CLI (gh), authenticated. Reads GitHub Actions runs.",
-        "category": "devops",
+        "category": "development",
         "code_evidence": "python3 scripts/measure.py fetch --repo OWNER/NAME --workflow ci.yml \\",
         "network_evidence": "python3 scripts/measure.py fetch --repo OWNER/NAME --workflow ci.yml \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "GitHub Actions의 최근 풀 리퀘스트 실행 기록을 읽어 CI 시간이 어디서 새는지 나누어 보여 줍니다. 대기, 설정, 실행 시간을 나누고, 각 원인이 풀 리퀘스트 대기 시간을 하루에 얼마나 늘리는지 기준으로 수정 순서를 정합니다. 파일은 수정하지 않으며, 수정 전 기준선을 저장하고 실행 전 사용자에게 확인을 받습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "GitHub Actions 실행 기록을 읽어 PR 대기 시간이 어디서 쓰이는지 나누고, 원인별로 하루에 줄일 수 있는 대기 시간을 추정해 우선순위를 정해 줍니다. 저장소를 바꾸지 않는 읽기 전용 진단이며, 수정은 사용자에게 먼저 확인받습니다. 원인이 이미 알려졌거나 빨간 빌드를 고쳐야 한다면 다른 전용 스킬을 쓰라고 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "CI 속도 진단",
-            "GitHub Actions 시간 분석",
-            "CI 비용 점검"
+            "GitHub Actions 대기 시간 분석",
+            "CI 요금 원인 찾기"
           ]
         },
-        "use_when": "GitHub Actions 빌드가 느려 풀 리퀘스트 대기가 길어졌는데 원인을 아직 모를 때"
+        "use_when": "CI가 왜 느린지 원인을 모르는 상태에서 GitHub Actions 대기 시간이나 요금이 어디서 새는지 찾아야 할 때"
       }
     },
     "utkusen/sast-skills:sast-files/.agents/skills/sast-rce/SKILL.md": {

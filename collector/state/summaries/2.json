@@ -1793,6 +1793,34 @@
         "use_when": "만든 스킬이 원하는 때에 호출되는지, 결과물이 기준을 충족하는지 수치와 보고서로 확인해야 할 때"
       }
     },
+    "ahmadrosid/nakama:.agents/skills/issue-reply/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9f0172091a4914e36097c34034b8e4a465b5b17e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Run every `gh` call outside the sandbox. Use `gh api` (REST).",
+        "category": "ai-agents",
+        "code_evidence": "gh api repos/ahmadrosid/nakama/issues/<n> --jq '{title,state,user:.user.login,assignees:[.assignees[].login],labels:[.labels[].name],body}'",
+        "network_evidence": "gh api repos/ahmadrosid/nakama/issues/<n>/comments --paginate --jq '.[]|{u:.user.login,created_at,body}'",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Nakama GitHub 이슈 작성자의 주장을 코드와 관련 PR, 과거 리뷰에 비추어 확인하고, 짧고 친근한 메인테이너 답변 초안을 만듭니다. 초안은 사용자 승인 후에만 이슈에 댓글로 등록됩니다. 이슈에 이미 달린 리뷰와 어긋나지 않도록 맞추고, 결정은 한 가지 이유와 구체적인 예로 뒷받침합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "GitHub 이슈 답변",
+            "이슈 댓글 작성",
+            "PR 리뷰 맥락 확인"
+          ]
+        },
+        "use_when": "Nakama 이슈에 메인테이너 이름으로 답글을 달아야 하는데 무슨 말을 해야 할지 정해야 할 때"
+      }
+    },
     "ahmed-lakosha/odoo-plugins:odoo-report-plugin/odoo-report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -2558,17 +2586,17 @@
     "alesha-pro/inference-optimization-playbook:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7aa128268f548c2f8e4b19cdc25d84f5bfe23698",
+      "skill_md_hash": "77499646b738b6642df3b0ead8aa1f579f88c699",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh",
+        "code_evidence": "python tools/route_sim.py 또는 tools/fit_cost.py --demo 등 도구 실행을 안내하는 문장은 있으나 실행 명령은 본문 근거로 확인되지 않음",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "대형 MoE 모델이 VRAM에 다 들어가지 않을 때 로컬 LLM 추론 속도를 높이거나 느린 원인을 찾는 방법을 정리한 참고서입니다. 전문가 오프로드, 자주 쓰는 전문가 배치, 다중 GPU 분할, 추측 디코딩, 양자화 선택 등 8개 모델 사례의 실험 기록을 바탕으로, 사용자 환경과 가까운 사례를 찾고 병목에 맞는 장을 골라 작은 테스트부터 진행하도록 안내합니다. 결과마다 측정 조건과 재검토 시점이 함께 적혀 있어 같은 판단을 다른 장비에 그대로 옮기지 않도록 돕습니다.",
+        "summary_ko": "로컬 GPU에서 MoE 모델을 돌릴 때 전문가(expert) 가중치를 VRAM과 RAM 사이에서 어떻게 배치하고 캐시할지 정할 때 참고하는 실험 기록 모음입니다. 모델과 하드웨어별로 시도한 방법, 측정값, 결정 이유를 찾아 내 환경과 가장 가까운 사례를 고르도록 돕습니다. 추론 최적화 방법은 말하고 있지만 실행 가능한 스크립트 자체는 설명에 없습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -2577,13 +2605,12 @@
           ],
           "use_cases": [
             "LLM 추론 최적화",
-            "MoE 전문가 오프로드",
-            "다중 GPU 추론 설계",
-            "추측 디코딩 검토",
-            "추론 벤치마크 설계"
+            "MoE 오프로드",
+            "GPU 메모리 배치",
+            "추론 속도 측정"
           ]
         },
-        "use_when": "RTX 3090 여러 장에서 VRAM에 안 들어가는 대형 MoE 모델의 디코딩이 느려 원인과 개선 방법을 찾아야 할 때"
+        "use_when": "로컬 GPU 여러 장에서 MoE 모델을 돌리는데 전문가 오프로드 후 토큰 속도가 느려 원인과 적용 가능한 방법을 찾아야 할 때"
       }
     },
     "alexander-danilenko/cortex-claude-code-plugins:plugins/engineering/cortex-jira/skills/report-comment/SKILL.md": {
@@ -3407,30 +3434,30 @@
     "altryne/jevify:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a9f36b0c0569b8890c90d3a84a055e45826a873a",
+      "skill_md_hash": "4fa80d67147428c01cf39a73a4e2135d0f807a60",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Read credentials only from the environment or specified project env file, keep their values out of output",
+        "account_evidence": "Use an available TypeSafe tool or the project's official SDK.",
         "category": "ai-agents",
-        "code_evidence": "Resolve scripts from this skill's directory and run them from the task directory.",
-        "network_evidence": "Reuse task or session authorization for external inference, data, and spending.",
+        "code_evidence": "npx skills remove jevify",
+        "network_evidence": "npx skills add altryne/vstack -g --skill jevify",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "ai-engineering",
-        "summary_ko": "Jev(TypeSafe)를 에이전트의 의미 판단 도구로 쓰는 스킬입니다. 수백 개의 문서, 긴 도구 출력, 많은 후보 항목을 조건에 맞춰 판단해야 할 때 Jev가 항목별로 예/아니오, 하나의 선택, 척도 점수를 돌려주고, 코드는 그 답으로 목록을 만듭니다. 에이전트는 선택된 근거 자료를 직접 읽고 최종 결과를 정리하며, 판단이 약하면 질문을 고쳐 다시 실행합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "이 저장소의 Jevify 스킬은 더 이상 유지되지 않는 사본이며, 유지되는 스킬은 altryne/vstack에 있습니다. 대량의 문서나 도구 출력을 훑거나 많은 후보를 기준에 맞춰 고를 때, Jev으로 반복되는 의미 판단을 넘기고 결과와 근거를 정리해 줍니다. 사용자에게 이전 방법을 한 번 안내한 뒤 원래 작업을 이어서 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "general"
           ],
           "use_cases": [
             "대량 문서 선별",
-            "의미 기반 판단",
-            "질문 설계"
+            "반복 의미 판단",
+            "후보 항목 평가"
           ]
         },
-        "use_when": "수백 개 리뷰나 긴 로그에서 특정 조건에 맞는 항목만 골라내고 근거를 확인해야 할 때"
+        "use_when": "여러 문서나 긴 도구 출력에서 조건에 맞는 항목을 많이 골라내야 할 때"
       }
     },
     "amazon-quick/amazon-quick-official-catalog:skills/aws-quick/agent-to-quick-skill/SKILL.md": {
@@ -4424,17 +4451,17 @@
     "apify/awesome-skills:skills/apify-actor-idea-validator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "49be450f945090e298b2463e6b76c6036a7b803b",
+      "skill_md_hash": "f2c52e3af23339789db8599ff5b576ee6c549e22",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Apify account ([sign up](https://apify.com))",
-        "category": "research",
+        "category": "ai-agents",
         "code_evidence": "apify actors call steadyfetch/keyword-search-volume-scraper \\",
         "network_evidence": "curl -s \"https://api.apify.com/v2/store?search=zillow&limit=100\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "Apify에 올릴 액터 아이디어를 코드 작성 전에 검증해 주는 스킬입니다. 키워드 검색량과 광고 단가, 대상 사이트 트래픽, 공식 API 유무, 경쟁 액터 수를 조사하고 경쟁 강도에 따라 기능·품질·n8n 수요를 추가로 살펴봅니다. 결과는 만들 가치가 있는지에 대한 판단과 차별화 기능을 담은 마크다운 보고서로 정리됩니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "계획 중인 Apify Actor를 만들기 전에 검색량, 사이트 트래픽, 공식 API 유무, 경쟁 Actor 수를 조사해 만들 가치가 있는지 판단합니다. 경쟁이 치열하면 기능 공백과 이슈 패턴을 추가로 살펴 차별화 포인트를 정리하고, 결론과 근거를 담은 마크다운 보고서를 만듭니다. 채팅에는 판정과 핵심 세 줄, 보고서 경로만 요약해 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4442,13 +4469,13 @@
             "product"
           ],
           "use_cases": [
-            "시장 조사",
-            "액터 아이디어 검증",
-            "경쟁 분석",
+            "Actor 아이디어 검증",
+            "시장 수요 조사",
+            "경쟁 Actor 분석",
             "차별화 기능 도출"
           ]
         },
-        "use_when": "만들려는 Apify 액터가 수요가 있는지, 이미 비슷한 액터가 많은지 코드를 쓰기 전에 확인해야 할 때"
+        "use_when": "Apify에서 만들 스크레이퍼나 API, MCP 서버를 코딩 전에 수요와 경쟁을 따져 보고 싶을 때"
       }
     },
     "apify/awesome-skills:skills/apify-booking-host-leads/SKILL.md": {
@@ -6006,30 +6033,29 @@
     "basecamp/skills:skills/basecamp-connect/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "215dc15b6b26ce8fd964dcf47c730f30fb7ebc60",
+      "skill_md_hash": "cd163ceab29d72abac916fd2a1e955f95b1b63d8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- **The agent**: a Basecamp person of its own, owned by you, connected to this",
+        "account_evidence": "Credentials enter only through `basecamp auth agent connect`, or on the",
         "category": "ai-agents",
         "code_evidence": "basecamp connect -P '<profile>'",
         "network_evidence": "basecamp recordings documents --all --project <bucket_id> --json -P '<profile>'",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "베이스캠프(Basecamp)에서 에이전트를 멘션하거나 카드를 배정하면, 내 컴퓨터의 Claude Code 세션이 요청을 확인하고 백그라운드 하위 에이전트에 작업을 나눠 맡깁니다. 요청마다 먼저 확인 표시를 남기고, 작업할 저장소를 정한 뒤 결과를 베이스캠프 댓글로 돌려받습니다. 누가 에이전트에게 일을 맡길 수 있는지와 어떤 프로젝트를 담당할지는 소유자가 정합니다.",
+        "summary_ko": "베이스캠프(Basecamp)에서 에이전트에게 온 멘션과 배정 요청을 골라 Claude Code 세션이 처리하도록 돕습니다. 요청마다 확인 표시를 남기고, 프로젝트에 맞는 저장소를 골라 백그라운드 하위 에이전트에 작업을 넘긴 뒤 결과를 베이스캠프 댓글로 답하게 합니다. 세션을 열어 두지 않을 때 쓰는 방법도 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "베이스캠프 연동",
-            "에이전트 작업 위임",
-            "요청 알림 감시"
+            "베이스캠프 요청 자동 처리",
+            "작업 위임",
+            "에이전트 커넥터 운영"
           ]
         },
-        "use_when": "베이스캠프 카드나 댓글에서 에이전트를 멘션해 맡긴 일을 내 컴퓨터의 Claude Code 세션이 처리하게 하고 싶을 때"
+        "use_when": "베이스캠프에서 내 에이전트에게 맡긴 요청을 세션을 떠나 있는 동안에도 받아 처리하고 싶을 때"
       }
     },
     "battlewen/jailbreakskill:skills/failure-analyzer/SKILL.md": {
@@ -7234,92 +7260,6 @@
           ]
         },
         "use_when": "인과 효과를 추정하는 회귀 분석을 짜야 하는데 DiD나 도구변수 같은 방법의 코드 구조를 몰라 막힐 때"
-      }
-    },
-    "brycewang-stanford/awesome-journal-skills:AAAI-Skills/skills/aaai-artifact-evaluation/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9a2011caf9f92f214cc2fadd93c78ad9656cc9d8",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "research",
-        "code_evidence": "Verify ZIP integrity before submission; missing or corrupted files may not be fixable during",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "academic",
-        "summary_ko": "AAAI 논문 제출 시 리뷰어가 재현성을 확인할 수 있도록 기술 부록, 코드·데이터 ZIP, 재현 안내 README를 구성하는 방법을 정리합니다. 심사 중에는 보충 자료를 바꿀 수 없다는 전제 아래, 익명성을 지키면서 주요 표와 그림을 재현하는 명령과 기대 결과를 점검하는 절차를 안내합니다. 제출 전 점검 항목과 출력 양식도 함께 제공합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher"
-          ],
-          "use_cases": [
-            "AAAI 보충 자료 준비",
-            "재현성 점검",
-            "익명 제출 파일 정리"
-          ]
-        },
-        "use_when": "AAAI 논문에 첨부할 코드, 데이터, 부록을 익명으로 묶고 재현성 자료를 준비해야 할 때"
-      }
-    },
-    "brycewang-stanford/awesome-journal-skills:AAAI-Skills/skills/aaai-author-response/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "074108dbc86e511886786c5d2cedcefc7d7dad6b",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "writing",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "AAAI 심사 결과가 나온 뒤 제한된 글자 수의 저자 응답문을 쓰도록 돕습니다. 심사 의견을 의사결정에 영향을 주는 사실 오류, 기존 결과의 오독, 새 실험 요구, 어조 문제로 나눈 뒤 가장 중요한 쟁점부터 답합니다. 제출된 논문의 절이나 표를 근거로 짚고, 글자 수 예산과 줄일 항목 목록을 함께 정리합니다. AAAI-27 응답 규정은 아직 공개되지 않아 이전 해 기준을 참고하도록 안내합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "researcher"
-          ],
-          "use_cases": [
-            "AAAI 저자 응답 작성",
-            "심사 의견 대응",
-            "논문 반박문 작성"
-          ]
-        },
-        "use_when": "AAAI 심사 의견이 공개된 뒤 2,500자 안팎의 짧은 저자 응답을 써야 할 때"
-      }
-    },
-    "brycewang-stanford/awesome-journal-skills:AAAI-Skills/skills/aaai-experiments/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "7544035144ca744c604861efb4cbbe2ee7144dfc",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "research",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "academic",
-        "summary_ko": "AAAI 제출 전에 논문의 주장마다 실험 근거가 충분한지 점검하고, 비교군, 절제 실험, 통계 검증, 인간 평가 보고 항목을 정리하도록 돕는 스킬입니다. 주장과 근거를 짝지은 표로 부족한 부분을 찾고, 반박 단계에서는 보완이 어려운 누락 항목을 제출 전에 막을 수 있게 해 줍니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher",
-            "developer"
-          ],
-          "use_cases": [
-            "AAAI 논문 실험 점검",
-            "재현성 체크리스트 정합성",
-            "비교군과 절제 실험 설계",
-            "통계 검증 및 강건성 분석"
-          ]
-        },
-        "use_when": "AAAI 본심사에 논문을 내기 전에 실험 결과가 주장을 충분히 뒷받침하는지 점검해야 할 때"
       }
     },
     "buildwithhanif/claude-animation-skill:plugins/claude-animation/skills/claude-animation/SKILL.md": {
@@ -11659,7 +11599,7 @@
     "denissergeevitch/ex-ussr-kinship-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5106ac04fa98353fc3a2be1520dd9522d5d79fec",
+      "skill_md_hash": "819c15a265fa0498f5170ca654691d29f8f53af5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -11669,7 +11609,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "구소련과 러시아 제국 지역의 가계를 조사해 친척 관계 주장을 검증합니다. 교회 장부, 민사·군사 기록, 이주와 강제이주 기록 등을 근거로 동명이인을 구분하고, 증거 사슬을 세워 결론의 확실성 등급을 매깁니다. 기존 가계도는 단서로 검토하며, 요청하면 출처가 표시된 GEDCOM 파일로 내보냅니다.",
+        "summary_ko": "구소련과 러시아 제국 지역의 교회 장부, 민사·군사·이주 기록 같은 자료를 찾아 가족 관계를 조사합니다. 동명이인을 구분하고, 각 주장을 출처별 근거 사슬로 정리해 확실성 등급과 함께 보고서로 만듭니다. 기존 가계도는 단서로 검토하고, 요청하면 출처가 달린 GEDCOM 파일을 만들 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11677,13 +11617,13 @@
             "general"
           ],
           "use_cases": [
-            "가계 조사",
-            "친척 관계 검증",
-            "교회 장부 검색",
+            "가족사 조사",
+            "구소련 기록 검색",
+            "친족 관계 검증",
             "GEDCOM 내보내기"
           ]
         },
-        "use_when": "러시아 제국이나 구소련 지역 조상의 기록을 찾아 친척 관계를 검증해야 할 때"
+        "use_when": "구소련이나 러시아 제국 지역 조상의 기록을 찾아 동명이인을 구분하고 친족 관계의 근거를 정리해야 할 때"
       }
     },
     "denysdovhan/home-assistant-developer:skills/home-assistant-card/SKILL.md": {
@@ -14410,30 +14350,30 @@
     "erkamyaman/rust-anything:directory/skills/rust-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "88990dab9e5b7e1ddbb0971f36d426be4ecedd67",
+      "skill_md_hash": "f8f564bb62b13a488a1ddaeca5b669f27e5b0fe7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "rust-anything build <crate>",
-        "network_evidence": "If `rust-anything` is not installed, ask the user to install it (`cargo install rust-anything`).",
+        "code_evidence": "rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby bench.rb,",
+        "network_evidence": "If `rust-anything` is not",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "기존 코드를 Rust로 옮기는 과정을 함수 단위로 진행합니다. 원본의 동작을 입력 기록으로 남기고, Rust 포팅을 같은 입력과 비교해 결과가 다른 부분을 찾아냅니다. 검증을 통과한 함수만 원본 대신 Rust를 쓰도록 연결하며, 같은 방식으로 앱 전체를 옮기거나 새 명령줄 도구를 Rust로 작성하는 일도 다룹니다.",
+        "summary_ko": "TypeScript, Python, C, Go 등 여러 언어로 된 코드를 Rust로 옮기는 단계를 안내합니다. 느린 함수 하나를 먼저 골라 Rust로 바꾸거나, 앱 전체를 단위별로 옮겨 독립 Rust 실행 파일로 만드는 작업을 다룹니다. 원본의 동작을 기록해 두고 같은 입력에서 결과가 같은지 비교하며 진행하고, 새 명령줄 도구를 Rust로 만들 때도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 Rust 이식",
-            "핫 함수 성능 개선",
-            "앱 전체 Rust 전환",
-            "CLI 도구 신규 작성"
+            "Rust 마이그레이션",
+            "성능 개선",
+            "코드 포팅",
+            "명령줄 도구 개발"
           ]
         },
-        "use_when": "Python이나 TypeScript로 짠 느린 함수를 Rust로 바꿔 속도를 높이거나, 기존 앱 전체를 Rust로 옮겨야 할 때"
+        "use_when": "Python이나 TypeScript로 된 느린 함수를 Rust로 바꿔 속도를 높이거나 앱 전체를 Rust로 옮겨야 할 때"
       }
     },
     "erp-mafia/accounted-skills:.claude/skills/swedish-daily-bookkeeping/SKILL.md": {
@@ -17817,7 +17757,7 @@
     "haowjy/creative-writing-skills:skills/character-sim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7e57de1bd5a381eeac3a633872f151ebd6f851bc",
+      "skill_md_hash": "5a8231dc3abc5b45520f429c83d608605a65e26c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17826,21 +17766,50 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "작품 속 인물의 말투, 성격, 현재 감정과 알고 있는 범위를 바탕으로 그 인물이 되어 대화를 이어 갑니다. 인물의 관점에서만 말하므로 그가 모르는 이야기 전개는 드러나지 않습니다. 초안 장면이 주어지면 인물의 말투나 행동이 어긋난 부분을 짚어 줍니다. 인물의 기억 요약 파일도 정리해 다음 장면에서 이어 쓸 수 있게 합니다.",
+        "subcategory": "editing",
+        "summary_ko": "캐릭터가 지금 이 시점에 알고 있는 정보만 바탕으로 말하고 행동하도록 대화를 시뮬레이션합니다. 인물 시트, 말투 시트, 이전 기억 노트를 시점에 맞게 추려 전달한 뒤, 캐릭터와 직접 대화하며 목소리와 관계를 시험하거나 초안 장면에서 말투와 행동이 인물답게 나왔는지 점검할 수 있습니다. 서브에이전트를 쓸 수 없는 환경에서는 같은 준비물을 새 채팅에 붙여 넣는 방식으로 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "writer"
+          ],
+          "use_cases": [
+            "캐릭터 대화 시뮬레이션",
+            "인물 말투 점검",
+            "장면 초안 검토",
+            "관계 테스트"
+          ]
+        },
+        "use_when": "소설 초안의 한 장면에서 주인공의 말투와 선택이 지금까지의 설정과 어긋나지 않는지 확인하고 싶을 때"
+      }
+    },
+    "haowjy/creative-writing-skills:skills/critic/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5357c0fa87f2fab935746004737787ab457792cc",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "editing",
+        "summary_ko": "소설 초고, 설정, 개요, 비트 시트를 구조·인물·문체·문장·설정 일관성·사실 관계 측면에서 비평합니다. 인라인 주석과 작가 의도, 스토리 노트, 조사 자료를 묶어 비평가에게 넘기고, 결과 메모와 여백 주석을 받아 검토할 수 있습니다. 하위 에이전트를 쓸 수 없는 환경에서는 새 채팅에 붙여 넣을 브리프와 원고를 준비합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "인물 대화 연습",
-            "캐릭터 목소리 찾기",
-            "장면 일관성 점검",
-            "인물 관계 시험"
+            "소설 비평",
+            "원고 점검",
+            "플롯 구조 검토",
+            "인물 일관성 점검"
           ]
         },
-        "use_when": "소설 속 등장인물의 목소리를 잡거나 인물 관계를 시험해 보고 싶을 때"
+        "use_when": "완성된 초고를 구조와 인물 측면에서 객관적으로 점검받고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/project-setup/SKILL.md": {
@@ -19488,17 +19457,17 @@
     "imbad0202/academic-research-skills:academic-paper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b2474dcdf6c23c5c5287bd7b7d4d12192e65df38",
+      "skill_md_hash": "5f1a2480eab657f95171188f47d4c50353c4a848",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Run `python3 scripts/run_ledger.py show --passport-path <passport>` prints; without one, look in this conversation.",
-        "network_evidence": "Citation verification via DOI or WebSearch is required for every citation.",
+        "code_evidence": "Phase 1 literature search and figure generation with Python matplotlib / R ggplot2 code, and scripts/check_acronyms.py --scopes body runs on the draft",
+        "network_evidence": "Phase 1 - systematic search strategy, source screening; citation verification via DOI or WebSearch",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "연구 질문과 자료를 바탕으로 논문 초안을 단계별로 만들어 줍니다. 설정 면담, 문헌 전략, 구조 설계, 논증 구성, 초안 작성을 거친 뒤 인용 점검, 이중언어 초록, 모의 동료 심사, 출력 서식 변환까지 이어지며, 각 단계마다 사용자가 확인합니다. 여러 모드 중 하나를 골라 초안 작성, 심사 의견 정리, 인용 검사, 초록 작성 등을 따로 실행할 수도 있습니다.",
+        "summary_ko": "초록, 서론, 방법, 결과, 논의로 이어지는 학술 논문 초안을 단계별로 작성하도록 도와줍니다. 연구 질문과 논문 유형, 인용 형식을 먼저 정한 뒤 문헌 구조 설계, 논증 구성, 초안 작성, 인용 검사, 이중언어 초록, 모의 동료 심사를 거쳐 LaTeX·DOCX·PDF·Markdown 형식으로 정리합니다. 기존 원고만 고치거나 초록만 쓰거나 인용만 점검하는 등 필요한 부분만 고르는 모드도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19508,12 +19477,12 @@
           "use_cases": [
             "논문 초안 작성",
             "학술 논문 구조 설계",
-            "인용 형식 점검",
+            "인용 형식 검사",
             "이중언어 초록 작성",
-            "심사 의견 대응"
+            "논문 형식 변환"
           ]
         },
-        "use_when": "연구 결과를 학술지나 학회에 제출할 논문 초안으로 정리해야 할 때"
+        "use_when": "연구 결과를 학술지 투고용 논문 원고로 정리해야 하는데 구조와 인용 형식을 처음부터 잡아야 할 때"
       }
     },
     "imbad0202/academic-research-skills:sr-screener/SKILL.md": {
@@ -21883,7 +21852,7 @@
     "jtydhr88/comfyui-custom-node-skills:plugins/comfyui-custom-nodes/skills/comfyui-node-frontend/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5422168d3d29566938475523172c90671140cb96",
+      "skill_md_hash": "3ce63028ad251247c73cd9d1c83f16fb3052d147",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -21893,7 +21862,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "ComfyUI 커스텀 노드에 자바스크립트로 프론트엔드 기능을 붙이는 방법을 정리한 스킬입니다. 노드 생명주기 훅, 커스텀 위젯, 사이드바 탭, 명령어, 설정, 토스트 알림, 대화상자 등을 어떻게 등록하고 쓰는지 단계별로 안내해 줍니다. 버전별로 바뀐 동작과 제거된 API도 함께 다룹니다.",
+        "summary_ko": "ComfyUI 커스텀 노드에 자바스크립트로 프론트엔드 기능을 붙이는 방법을 정리합니다. 노드 생성이나 그래프 로드 시점에 끼어드는 훅, 커스텀 위젯, 명령어와 단축키, 설정 항목, 사이드바 탭, 토스트 알림과 확인 대화상자를 만드는 절차를 익힐 수 있습니다. 파이썬 서버와 주고받는 이벤트와 라우트 연결 예시도 함께 나옵니다. 설명은 최신 프론트엔드 버전의 변경 사항과 사용하지 말아야 할 옛 API까지 포함합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -21902,10 +21871,10 @@
           "use_cases": [
             "ComfyUI 프론트엔드 확장",
             "커스텀 위젯 제작",
-            "사이드바 탭 추가"
+            "노드 UI 기능 추가"
           ]
         },
-        "use_when": "ComfyUI 노드에 전용 입력 위젯이나 사이드바 패널을 추가하고 싶을 때"
+        "use_when": "ComfyUI 커스텀 노드에 버튼이나 전용 위젯 같은 화면 기능을 추가해야 할 때"
       }
     },
     "julianoczkowski/designer-skills:brief-to-tasks/SKILL.md": {
@@ -25103,17 +25072,17 @@
     "lufox-digital/jira-skill:skills/jira-communication/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "66fcb9489fed397fb8f9b3863d077b87a9ebf380",
+      "skill_md_hash": "d96d0d0a80ef49c03476286892f54179348ef03a",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
         "category": "productivity",
         "code_evidence": "uv run --python \"$PY\" \"${CLAUDE_SKILL_DIR}/scripts/core/jira-issue.py\" get PROJ-123",
-        "network_evidence": "Auto-triggers on Jira URLs and issue keys (PROJ-123)",
+        "network_evidence": "Jira Server/DC or Cloud instance with API access.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Jira 이슈를 CLI로 조회하고 수정하며, 댓글, 상태 전환, 작업 시간, 첨부 파일, 스프린트, 링크, 사용자 검색까지 처리합니다. 티켓을 쓰기 전에 담당자와 상태를 확인하도록 안내하고, 댓글과 설명의 Jira 위키 마크업을 전송 전에 점검합니다. 쓰기 명령이 끝나면 티켓의 현재 상태를 함께 보여 줍니다.",
+        "summary_ko": "Jira 이슈를 CLI 스크립트로 조회하고 수정합니다. 이슈 확인과 작업 시작, 상태 변경, 댓글과 작업 시간 기록, 첨부 파일, 연결, 스프린트, 버전 관리까지 한 번의 명령으로 처리합니다. 댓글과 설명에 쓰는 위키 마크업은 게시 전에 취소선 오류와 문법을 검사합니다. 쓰기 명령이 끝나면 티켓의 현재 상태를 보여 주고, 담당자가 없거나 작업 중이 아닌 티켓에는 경고를 띄웁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25123,12 +25092,12 @@
           "use_cases": [
             "Jira 이슈 관리",
             "댓글 작성",
-            "상태 전환",
             "작업 시간 기록",
+            "상태 변경",
             "스프린트 관리"
           ]
         },
-        "use_when": "Jira 티켓을 담당자로 지정하고 상태를 바꾸면서 댓글과 작업 시간을 남겨야 할 때"
+        "use_when": "Jira 티켓 키나 URL을 받아 담당을 정하고 작업 상태와 댓글을 함께 관리해야 할 때"
       }
     },
     "lukapiskorec/craftbot:skills/draft-fabrication-plans/SKILL.md": {
@@ -28135,35 +28104,6 @@
         "use_when": "폴리마켓에서 검토를 마친 거래를 실제 자금으로 주문하거나 보유 포지션과 잔고를 확인해야 할 때"
       }
     },
-    "mk27mk/kulmine:skills/context-review/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b8ef9b48f5c97139d2ebaa631e4918377a126130",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "other",
-        "code_evidence": "!`python3 \"${CLAUDE_SKILL_DIR}/scripts/review.py\" comments --root \"${CLAUDE_PROJECT_DIR}\"`",
-        "network_evidence": "Open. When the user asks to review the context, run `python3 \"${CLAUDE_SKILL_DIR}/scripts/review.py\" open --no-open --root <repo>` and give the user the address it prints.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "kulmine 웹 앱의 Context 화면을 열어 프로젝트 마크다운 문서와 용어집을 섹션별로 승인하거나 비교하고 댓글을 달 수 있게 합니다. 사용자가 남긴 댓글을 읽고 해당 섹션을 고치거나 답변을 등록해 댓글을 처리합니다. 사용자가 끈 규칙은 파일에서 빼 두고, 다시 켜기는 화면에서 하도록 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "프로젝트 문서 검토",
-            "컨텍스트 댓글 반영",
-            "하네스 파일 승인"
-          ]
-        },
-        "use_when": "프로젝트 문서나 결정 사항의 검토 상태를 확인하고 Context 화면에 남긴 댓글을 반영해야 할 때"
-      }
-    },
     "mkosir/typescript-style-guide:skills/typescript-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28455,7 +28395,7 @@
     "more-io/claude-apple-bridges:skills/apple-bridges/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "be4ed325774f862d52d896f9982f9369171fb198",
+      "skill_md_hash": "2dd82bac8289cc64b27b63281dc24a1be93f9aec",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -28464,22 +28404,22 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "미리 알림, 캘린더, 연락처, 메모, 메일, 메시지, tmux 세션을 맥의 Claude Code에서 요청으로 조회하고 정리할 수 있게 합니다. 할 일 추가와 완료, 빈 시간대 찾기, 생일 확인, 하루 마감 요약처럼 여러 앱에 걸친 일상 업무를 한 흐름에서 처리합니다. 삭제는 먼저 대상만 보여 주고 확인 옵션을 줘야 실제로 지워집니다.",
+        "subcategory": "notes-calendar",
+        "summary_ko": "macOS의 미리 알림, 캘린더, 연락처, 메모, 메일, 메시지, 통화 기록과 tmux 세션을 Claude Code에서 직접 조회하고 편집하게 해 줍니다. 할 일 추가와 완료, 일정 확인과 빈 시간 찾기, 메일 읽기와 발송처럼 앱별 작업을 나눠 다룹니다. 삭제는 먼저 대상을 미리보기로 보여 준 뒤 --force를 붙여야 실제로 지워집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "미리 알림 관리",
-            "캘린더 일정 확인",
-            "연락처 검색",
-            "메모 작성",
-            "메일과 iMessage 확인"
+            "할 일 관리",
+            "일정 확인",
+            "메일 확인",
+            "메시지 발송",
+            "연락처 조회"
           ]
         },
-        "use_when": "맥에서 할 일, 일정, 연락처, 메일이나 iMessage를 Claude Code에서 한꺼번에 확인하거나 정리해야 할 때"
+        "use_when": "맥에서 할 일, 일정, 메일, 메시지를 Claude Code 안에서 한꺼번에 확인하고 정리해야 할 때"
       }
     },
     "motaghi/mimir-skills:skills/architecture-alternatives/SKILL.md": {
@@ -32601,30 +32541,30 @@
     "phuryn/product-engineering:agent-teams/skills/delegation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0c7d48c37d5148d4f38688e005e9281bd8e8ac1e",
+      "skill_md_hash": "93a1894f14b3d609a3a8505e99769ef5c84e31f3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Read the selected CLI's reference before writing the brief or making the first call.",
-        "network_evidence": "Its review shell can still write, so a release never rests on its round.",
+        "code_evidence": "Drive its CLI, and verify the handoff.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "목표와 제약을 담은 브리프로 Codex, Claude, Grok 같은 외부 에이전트에게 구현·검토·조사를 맡기는 방법을 정리합니다. 어떤 도구로 에이전트를 시작할지 고르고, 브리프를 쓰고, 결과물을 디스크와 테스트 로그로 확인하는 절차를 안내합니다. 결과 보고만 믿지 않고 실제 변경과 실행 증거를 점검하는 기준을 제공합니다.",
+        "summary_ko": "에이전트에게 작업을 맡길 때 목표와 제약, 함정, 검증 기준을 담은 브리프를 쓰는 방법을 안내합니다. 어떤 위임 대상(서브에이전트, Codex, Claude Code, Grok 등)을 고를지, 어떻게 실행하고 결과를 어떻게 검증할지 정리해 주며, 위임된 결과물을 그대로 믿지 않고 확인하는 절차를 함께 다룹니다. 실제 실행 명령은 이 스킬 본문이 아닌 참조 문서에서 제공합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "에이전트 위임",
             "브리프 작성",
-            "결과물 검증",
-            "코드 검토 위임"
+            "위임 결과 검증"
           ]
         },
-        "use_when": "Codex나 Claude 같은 다른 에이전트에게 기능 구현이나 코드 검토를 맡기기 전에 브리프를 써야 할 때"
+        "use_when": "Codex나 Claude 같은 다른 에이전트에게 빌드, 리뷰, 조사를 맡기기 전에 브리프를 써야 할 때"
       }
     },
     "phy041/claude-skill-citation-checker:SKILL.md": {
@@ -32833,7 +32773,7 @@
     "plur-ai/plur:skills/plur-create-engrams/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05537c00c194671466a1b805a6f0e1238d204667",
+      "skill_md_hash": "739d84c1288d24b2068572cf4f209ec95dd6d1fa",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -32843,7 +32783,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "PLUR 메모리에 저장할 엔그램(engram)을 대화, 문서, 결정 사항에서 뽑아 작성하거나 기존 기록을 고치는 방법을 안내합니다. 한 항목에는 하나의 주장만 담고, 진술문은 짧게 두며, 근거와 적용 상황은 별도 필드로 나눠 씁니다. 검색에 걸리도록 실제 작업에서 쓰일 단어로 상황을 적고, 저장 전에 비슷한 기존 기록이 있는지 확인하도록 돕습니다.",
+        "summary_ko": "대화, 문서, 결정, 명시적 선호에서 에이전트가 다음 작업에 쓸 메모리 항목을 뽑아 작성하고 검토하는 방법을 안내합니다. 진술은 짧게 쓰고, 근거와 출처는 별도 필드로 나누며, 나중에 검색되도록 상황을 드러내는 단어와 구조화된 본문을 붙입니다. 저장 전 기존 메모리와의 중복을 확인하고, 고정 여부는 소유자가 정하도록 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32851,11 +32791,12 @@
           ],
           "use_cases": [
             "에이전트 메모리 작성",
-            "메모리 기록 정리",
-            "기존 메모리 검토"
+            "메모리 추출",
+            "메모리 검토",
+            "메모리 검색성 개선"
           ]
         },
-        "use_when": "대화나 문서에서 나온 결정과 선호를 PLUR 메모리로 저장하기 전에 문장과 근거를 나눠 정리해야 할 때"
+        "use_when": "대화나 문서에서 얻은 규칙과 선호를 에이전트 메모리로 저장하기 전에 문장을 다듬고 검색되도록 정리해야 할 때"
       }
     },
     "pluviobyte/video-production-skills:black-white-text-opener/SKILL.md": {
@@ -34320,29 +34261,29 @@
     "repowise-dev/repowise:plugins/claude-code/skills/dead-code-cleanup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "275f2b1aed5b1efff837e217e828d6539a8c8522",
+      "skill_md_hash": "59da4edbce1ddbaa8ef7617e696e8e81182f4b4e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier.",
-        "network_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier.",
+        "code_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier. Useful parameters:",
+        "network_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier. Useful parameters:",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "프로젝트에서 아무도 쓰지 않는 파일, 함수, 공개 심볼을 신뢰도 등급별로 찾아 정리해 줍니다. 삭제 전에 의존 관계와 최근 변경 이력을 다시 확인하도록 안내하며, 확실한 항목만 삭제 대상으로 제시하고 나머지는 조사 후보로 나눠 보여 줍니다. 파일 단위 삭제부터 시작해 위험이 큰 공개 심볼은 마지막에 다루는 순서를 따릅니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "프로젝트에서 아무도 쓰지 않는 파일, 내보내기, 메서드, 패키지를 찾아 신뢰도 순으로 정리해 줍니다. 삭제해도 안전한 항목만 바로 제안하고, 확실하지 않은 항목은 조사 대상으로 나눠 보여 줍니다. 삭제 전에는 사용자 확인과 의존성 점검을 거치며, 내보내기부터 시작해 파일은 가장 마지막에 정리하는 순서를 따릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "데드 코드 정리",
-            "미사용 코드 찾기",
-            "코드 리팩터링"
+            "미사용 코드 정리",
+            "데드 코드 탐지",
+            "리팩터링"
           ]
         },
-        "use_when": "프로젝트에 쓰이지 않는 코드가 쌓여 릴리스 전에 안전하게 정리해야 할 때"
+        "use_when": "프로젝트에서 사용하지 않는 코드를 안전하게 지우고 싶을 때"
       }
     },
     "respira-press/agent-skills-wordpress:skills/activity-report-composer/SKILL.md": {
@@ -34407,7 +34348,7 @@
     "reticlehq/reticle:skills/debug-broken-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "38eca0e2b024e4a80ad5adf1456ec054bed4b9cc",
+      "skill_md_hash": "9ce4cc1a3ebb4d82c5bbb7c17d1ce6db1256336f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -34417,20 +34358,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "Reticle로 실행 중인 웹 앱에서 클릭, 요청, 상태 저장소, 콘솔을 함께 읽어 동작이 어긋나는 이유를 찾습니다. 버튼이 반응하지 않거나 폼이 제출되지 않을 때 먼저 문제를 재현하고, 어느 단계에서 실패했는지 좁혀 갑니다. 마지막에는 추측 대신 열어 볼 파일과 줄 번호를 알려 줍니다.",
+        "summary_ko": "Reticle 전용 스킬로, 코드는 맞아 보이는데 실행 중인 웹 앱의 버튼이나 폼, 데이터 로딩이 동작하지 않을 때 원인을 찾습니다. 클릭 한 번에 해당하는 요청, 상태 저장소, 콘솔 오류를 함께 살펴보고 확인할 파일과 줄 번호를 알려 줍니다. 추측보다 재현을 먼저 하는 순서로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "UI 버그 원인 찾기",
-            "버튼 클릭 무반응 디버깅",
-            "폼 제출 실패 분석",
-            "상태 불일치 확인"
+            "웹 앱 버튼 동작 오류 분석",
+            "폼 제출 실패 원인 찾기",
+            "화면과 상태 불일치 확인"
           ]
         },
-        "use_when": "콘솔은 비어 있고 코드 리뷰도 문제없다고 하는데 버튼이나 폼이 실제로 동작하지 않을 때"
+        "use_when": "코드 리뷰에서는 문제가 없는데 버튼을 눌러도 반응이 없거나 폼이 제출되지 않고 데이터가 로드되지 않을 때"
       }
     },
     "reymerekar7/rm-skills:skills/gmail-triage/SKILL.md": {
@@ -44035,17 +43975,17 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "056300c4ffdb158c98d605d4ee9377d00bb6afb8",
+      "skill_md_hash": "26dcca236133cf05d184cb645f50e9be5908a3a4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "pip install xberg",
-        "network_evidence": "npm install @xberg-io/xberg",
+        "network_evidence": "> If the `xberg` MCP server is registered in this session, prefer its tools over shelling out to the CLI — they expose the same extraction surface with structured arguments and results.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 학술 자료 등 여러 형식의 문서에서 텍스트, 표, 메타데이터, 이미지를 뽑아내는 방법을 안내합니다. Python, Node.js, Rust, CLI에서 쓰는 설치 방법과 동기·비동기 추출, OCR과 청크 분할 같은 설정, 여러 파일 일괄 처리, 오류 처리 방식을 코드 예제와 함께 설명합니다. 문서 내용을 프로그램에서 다루어야 하는 개발자에게 맞습니다.",
+        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 논문 등 여러 형식의 문서에서 텍스트, 표, 메타데이터, 이미지를 뽑아내는 방법을 안내합니다. Python, Node.js, Rust, CLI에서 추출 호출 코드를 작성할 때 설치, 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리를 다룹니다. 결과는 문서별 본문과 표, 메타데이터로 나뉘어 돌아옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -44059,7 +43999,7 @@
             "일괄 문서 처리"
           ]
         },
-        "use_when": "여러 PDF와 Word 파일에서 본문과 표를 뽑아 프로그램에서 처리하는 코드를 짜야 할 때"
+        "use_when": "여러 PDF와 Word 파일에서 본문과 표를 뽑아 데이터베이스나 분석 코드에 넣는 프로그램을 짜야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {
