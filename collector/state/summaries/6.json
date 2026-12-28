@@ -17887,7 +17887,7 @@
     "itpartypattaya/hermes-dreaming:skills/dreaming/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1f49b4f5ad93bcb113eecca3d5a3912cae5c6d8c",
+      "skill_md_hash": "d73c106f02be877b794caaada6317ea282df18e2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17897,21 +17897,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "매일 밤 에이전트 메모리를 점검해 사실 후보를 대화 기록과 대조하고, 유지할 만한 항목만 골라 메모리 추가 제안을 만듭니다. 오래된 기억이 아직 맞는지 사용자에게 묻고, 답변에 따라 메모리를 고치거나 제외 목록에 넣습니다. 메모리 파일이 가득 차면 먼저 정리하도록 알려 줍니다.",
+        "summary_ko": "Hermes 에이전트의 메모리를 밤마다 정리하는 스킬입니다. 사람이 실제로 한 말로 후보 사실을 검증해 저장할 만한 것만 제안하고, 오래된 기억이 아직 유효한지 물어보며, 메모리 파일이 가득 차기 전에 경고합니다. 답변은 사용자가 메모리에 쓰거나 거절하는 방식으로 마무리되며, 스킬 스크립트는 메모리를 직접 쓰지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
             "general"
           ],
           "use_cases": [
-            "에이전트 메모리 정리",
-            "사실 후보 검증",
-            "오래된 기억 확인",
-            "메모리 용량 관리"
+            "메모리 정리",
+            "사실 검증",
+            "메모리 관리 자동화"
           ]
         },
-        "use_when": "에이전트가 매일 밤 쌓은 기억을 정리하고, 낡은 사실이나 중복된 기억을 사용자와 함께 확인하고 싶을 때"
+        "use_when": "에이전트 메모리에 쌓인 오래된 사실과 중복 기억을 주기적으로 점검하고 정리하고 싶을 때"
       }
     },
     "itsmostafa/aws-agent-skills:skills/ec2/SKILL.md": {
@@ -33044,30 +33042,31 @@
     "remotion-dev/skills:skills/remotion-license/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d52ccc54f817a51c3863583a168a2c0d3eaa9d9",
+      "skill_md_hash": "8eaa2b2d95bcae167fa58546219ab1dca73ea4a7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Navigate to the [Remotion Dashboard](https://www.remotion.dev/dashboard) in a WebMCP-capable browser.",
+        "account_evidence": "Use the tools exposed by that tab.",
         "category": "other",
-        "code_evidence": null,
-        "network_evidence": "We expose a streaming HTTP Remotion MCP server: https://remotion.dev/mcp.",
+        "code_evidence": "Config.setPublicLicenseKey('rm_pub_...');",
+        "network_evidence": "If the Remotion MCP server is available, you can help the user buy a license through it.",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "business-ops",
-        "summary_ko": "Remotion 라이선스의 무료 사용 조건과 상용 라이선스 종류를 설명하고, 인원과 용도에 맞는 플랜을 골라 구매 절차를 안내합니다. 구매 후에는 팀원 초대와 권한 변경을 정리하고, 프로젝트 설정에 넣을 공개 라이선스 키를 확인하는 방법도 알려 줍니다.",
+        "summary_ko": "Remotion 라이선스의 무료 사용 조건과 관련 문서를 확인하고, 유료 라이선스가 필요하다고 판단되면 MCP 서버나 브라우저 대시보드를 통해 구매 절차를 단계별로 안내합니다. 구매 후에는 팀원 초대와 공개 라이선스 키 설정까지 이어서 도와줍니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "developer",
             "product"
           ],
           "use_cases": [
             "라이선스 확인",
-            "상용 라이선스 구매",
-            "팀 멤버 관리"
+            "라이선스 구매",
+            "팀원 관리",
+            "라이선스 키 설정"
           ]
         },
-        "use_when": "회사 인원이 3명을 넘어 Remotion을 상용으로 쓰려면 라이선스를 사야 할 때"
+        "use_when": "Remotion을 회사나 팀에서 쓰게 되어 유료 라이선스 구매가 필요한지 확인하고 결제까지 진행해야 할 때"
       }
     },
     "repowise-dev/repowise:plugins/codex/skills/pre-modification-check/SKILL.md": {
@@ -35271,17 +35270,17 @@
     "shibing624/agentica:agentica/skills/bundled/cron/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fbb38b5b29e34442b58a7ec6818cc3616cc76de8",
+      "skill_md_hash": "387ddfea019ce6b3a31636b74278235a233c9bd6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": null,
-        "network_evidence": "Check https://example.com/releases for a version newer than",
+        "code_evidence": "`action='run'` executes a job once now so you can show the result before",
+        "network_evidence": "Example prompt: \"Check https://example.com/releases for a version newer than",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "automation",
-        "summary_ko": "정해진 시각에 사람 없이 자동으로 실행될 반복 작업이나 일회성 알림을 만들고, 목록 확인과 일시 정지, 수정, 즉시 실행 테스트를 cronjob 도구로 처리합니다. 각 작업은 현재 대화와 분리된 새 세션에서 돌아가므로 목표와 제약, 막혔을 때 할 일을 프롬프트에 담아야 합니다. 빌드나 학습이 끝나기를 기다리는 용도는 이 스킬 대신 장시간 작업 감시 스킬을 씁니다.",
+        "summary_ko": "agentica의 cronjob 도구로 정해진 시각에 반복되거나 한 번만 실행되는 작업과 알림을 등록하고, 조회, 일시정지, 수정, 한 번 실행해 보기를 할 수 있게 돕습니다. 작업은 대화 내용을 모르는 상태에서 진행되므로 목표와 제약, 파일 위치, 막혔을 때 할 일을 담은 독립적인 프롬프트를 쓰도록 안내합니다. 변화가 없으면 정해진 표식만 답하게 하고, 실행 중인 빌드나 학습이 끝나기를 기다리는 경우에는 주기 작업 대신 감시 방식을 권합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35289,13 +35288,12 @@
             "general"
           ],
           "use_cases": [
-            "반복 작업 스케줄링",
-            "일회성 알림",
-            "자동 점검",
-            "예약 작업 관리"
+            "정기 작업 예약",
+            "알림 설정",
+            "반복 업무 자동화"
           ]
         },
-        "use_when": "매일 아침 특정 사이트의 새 글을 모아 요약받거나 주기적으로 점검할 작업을 자동으로 돌리고 싶을 때"
+        "use_when": "매일 아침 특정 사이트의 새 소식을 정리해 받거나 지정한 시각에 한 번만 알림을 보내야 할 때"
       }
     },
     "shigella520/mindtrain:plugins/mindtrain/skills/mindtrain/SKILL.md": {

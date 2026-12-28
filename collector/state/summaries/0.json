@@ -3931,29 +3931,30 @@
     "ar9av/obsidian-wiki:skills/cross-linker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "906553b2b9c5ad747b2d958aa46cb500293d9ccd",
+      "skill_md_hash": "8804127779734bf6f9635bf6511630919fadae93",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "obsidian-wiki memory sync CROSS_LINK \\",
-        "network_evidence": null,
+        "code_evidence": "git -C \"$OBSIDIAN_VAULT_PATH\" reset --hard \"$SNAPSHOT_SHA\"",
+        "network_evidence": "${QMD_CLI:-qmd} update",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "옵시디언 위키에서 페이지 사이에 빠진 위키링크를 찾아 본문이나 관련 항목에 넣어 줍니다. 페이지 이름, 제목, 별칭이 본문에 언급된 곳을 찾고, 태그나 같은 프로젝트 여부로 연결될 만한 쌍을 점수화해 확실한 링크부터 반영합니다. 추가한 링크와 아직 고립된 페이지를 정리한 보고서도 함께 만들어 줍니다.",
+        "summary_ko": "위키 페이지 사이에서 연결되지 않은 관련 페이지를 찾아 [[위키링크]]를 본문이나 Related 섹션에 추가합니다. 추가한 링크마다 확신도를 EXTRACTED와 INFERRED로 나누고, 관계 유형을 frontmatter의 relationships 블록에 기록합니다. 마지막으로 연결 수, 남은 고아 페이지, 프로젝트로 승격할 misc 페이지 후보를 보고서로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "researcher"
           ],
           "use_cases": [
-            "위키 페이지 연결",
-            "지식 그래프 정리",
-            "옵시디언 링크 관리"
+            "위키 링크 추가",
+            "페이지 간 연결 보강",
+            "고아 페이지 점검"
           ]
         },
-        "use_when": "옵시디언 위키에 새 자료를 여러 개 넣은 뒤 페이지들이 서로 연결되지 않은 상태일 때"
+        "use_when": "새 자료를 대량으로 가져온 뒤 위키 페이지들이 서로 떨어져 있어 링크를 보강해야 할 때"
       }
     },
     "ar9av/paperorchestra:skills/paper-autoraters/SKILL.md": {
@@ -17941,17 +17942,17 @@
     "img2threejs/img2threejs:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "88a5c04ca7ca191af99277bf99399d31d885ce2c",
+      "skill_md_hash": "07e69468f757b692bc1ae418c22f008e4807281e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "python3 forge/preflight.py",
-        "network_evidence": "- a Tripo MCP tool in the host (`mcp__tripo_make`) with an account and credits — paid, per generation;",
+        "account_evidence": "Textured requirements (fail closed, never a fake model):",
+        "category": "development",
+        "code_evidence": "Run `python3 forge/next.py --state .img2threejs/state.json [<spec>]` before checklist work,",
+        "network_evidence": "Use the host's image reader, browser MCP, project preview or supplied screenshot for visual checks.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "사진 한 장을 보고 편집 가능한 Three.js 절차적 3D 모델 소스를 만들어 줍니다. 형태를 부품 단위로 나누어 구성하고, 기준 이미지와 비교하며 고쳐 가면서 코드와 확인 화면, 추정하지 못한 부분 목록을 함께 전달합니다. 사진에서 보이지 않는 뒷면이나 정확한 치수는 추측하지 않고 불확실한 부분으로 표시합니다. 텍스처가 있는 GLB 생성 경로도 있으나 이 설명은 절차적 모델 작업을 중심으로 합니다.",
+        "subcategory": "frontend",
+        "summary_ko": "사진 한 장에서 편집 가능한 절차적 Three.js 3D 모델 소스를 재구성합니다. 이미지를 부품 단위로 나누어 형태, 접점, 재질을 정하고, 화면을 원본과 비교하며 단계별로 다듬습니다. 결과물은 소스 코드와 확인된 뷰, 추정하지 못한 부분 목록으로 전달됩니다. 텍스처가 입혀진 GLB 생성 경로는 별도 생성기와 계정이 필요합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -17960,11 +17961,11 @@
           ],
           "use_cases": [
             "Three.js 3D 모델링",
-            "사진 기반 3D 재구성",
-            "절차적 모델 코드 생성"
+            "절차적 3D 오브젝트 재구성",
+            "이미지 기반 3D 소스 코드"
           ]
         },
-        "use_when": "사진 한 장의 소품이나 게임 오브젝트를 수정 가능한 Three.js 코드로 재구성해야 할 때"
+        "use_when": "사진 한 장으로 바로 수정할 수 있는 Three.js 3D 오브젝트 코드를 만들어야 할 때"
       }
     },
     "imgoodbai/goodable:skills/meeting-insights-analyzer/SKILL.md": {
@@ -18260,7 +18261,7 @@
     "innei/artideck:skills/interface-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0fa9f70515e7690df4c669cecc687124a11a04f3",
+      "skill_md_hash": "a3f5b77b0cf40368b0ad671da010a6964e5a9765",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -18270,7 +18271,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "ui-ux",
-        "summary_ko": "제품 화면을 새로 만들거나 기존 화면을 점검할 때 사용자, 분위기, 재료, 강조 지점, 고유 장식의 다섯 가지 방향을 먼저 정하고, 그 방향에 맞춰 간격, 색, 아이콘, 문구, 글꼴, 배치 순서로 손볼 곳을 찾아 고치는 절차입니다. 결과로 무엇이 어긋났는지 위치와 함께 정리되고, 데스크톱과 좁은 화면에서 렌더링해 확인합니다. 기존 디자인 시스템과 확정된 결정이 있으면 그것을 우선합니다.",
+        "summary_ko": "제품 화면이나 랜딩 페이지를 새로 만들거나 기존 화면을 점검할 때, 제품의 사용자와 목적에서 방향을 먼저 잡고 간격, 색, 아이콘, 문구, 글자, 배치 순서로 단계별로 다듬습니다. 화면이 이미 잘 작동하면 그렇다고 알려 주고 필요한 수정만 제안합니다. 렌더링 결과를 점검 목록과 대조해 잘린 글자나 겹침, 대비 문제를 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18278,13 +18279,13 @@
             "developer"
           ],
           "use_cases": [
-            "UI 디자인 점검",
-            "화면 개선",
-            "랜딩 페이지 디자인",
+            "화면 디자인 점검",
+            "랜딩 페이지 시안",
+            "UI 개선",
             "디자인 방향 설정"
           ]
         },
-        "use_when": "기획 중 UI 목업이 너무 일반적으로 느껴지거나 기존 화면의 간격과 글자가 어긋나 점검과 개선이 필요할 때"
+        "use_when": "새 랜딩 페이지 시안이 밋밋하거나 화면 간격과 색이 들쑥날쑥해서 점검하고 고쳐야 할 때"
       }
     },
     "inspicado/skills:skills/inspicado/SKILL.md": {
@@ -21021,17 +21022,17 @@
     "kenryu42/cc-safety-net:.agents/skills/merge-pr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98b3432daf4f73f6f442ff4fe3c30edb86250fca",
+      "skill_md_hash": "3e322524100dff0ca05481059176df34cdc1bd86",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "devops",
+        "category": "development",
         "code_evidence": "gh workflow run prepare-release.yml -f bump=\"$ARGUMENTS\"",
         "network_evidence": "gh api -X PUT repos/kenryu42/cc-safety-net/pulls/<n>/merge -f merge_method=merge -f sha=<sha>",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "release",
-        "summary_ko": "kenryu42/cc-safety-net 저장소에서 준비된 PR 또는 PR 스택을 main에 병합한 뒤, 지정한 patch, minor, major 버전으로 릴리스를 진행하고 릴리스 노트, 랜딩 페이지, 문서 동기화 결과를 확인해 보고합니다. 각 단계의 실행 기록 링크와 결과를 표로 정리하며, 실패한 워크플로는 원인을 확인한 뒤 수정안을 제시하고 승인 후에만 적용합니다.",
+        "subcategory": "git",
+        "summary_ko": "열린 PR 체인을 main에 병합하고, main CI가 통과하면 patch, minor, major 중 지정한 버전으로 릴리스를 만듭니다. 이후 릴리스 노트, 랜딩 페이지, 문서 워크플로가 끝나면 각 결과가 실제 릴리스 내용과 맞는지 확인하고, 실행 기록 링크를 모아 최종 보고서를 작성합니다. 실패가 나면 원인을 보여 주고 수정안은 승인을 받은 뒤 적용합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -21041,10 +21042,10 @@
             "PR 병합",
             "버전 릴리스",
             "릴리스 노트 검증",
-            "문서 동기화 확인"
+            "CI 상태 확인"
           ]
         },
-        "use_when": "준비된 PR 스택을 main에 합치고 cc-safety-net의 새 버전을 배포하면서 릴리스 노트와 문서 반영까지 확인해야 할 때"
+        "use_when": "열려 있는 PR 묶음을 main에 합치고 새 버전을 릴리스한 뒤 배포 결과까지 확인해야 할 때"
       }
     },
     "kenryu42/cc-safety-net:.agents/skills/ship-stack/SKILL.md": {
@@ -28533,6 +28534,35 @@
         "use_when": "친구가 공유한 X 스레드 내용을 정리해서 알고 싶을 때"
       }
     },
+    "o2eg/prompt-and-agent-engineering:skills/project-knowledge/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "73a5f4f0a48da3dc0be31b93ba0f6d9e2b2df9e8",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Verify the rendered version.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "skill-authoring",
+        "summary_ko": "프로젝트에서 반복되는 리뷰 지적이나 검증된 엔지니어링 결정을 찾아 규칙으로 정리하고, 명세와 생성 문서를 맞추며, 문서에 적힌 명령이 실제로 동작하는지 확인하는 절차를 안내합니다. 규칙이 적용되는 범위와 근거를 밝히고, 예외 사례와 확인 결과를 함께 남깁니다. 명세와 예시가 충돌하면 결정이 필요한 지점을 보고하고 멈춥니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "프로젝트 규칙 정리",
+            "문서와 명세 동기화",
+            "문서 명령 검증",
+            "코드 리뷰 지침"
+          ]
+        },
+        "use_when": "같은 코드 리뷰 지적이 반복되거나 문서의 명령이 실제 구현과 맞지 않아 프로젝트 규칙을 정리해야 할 때"
+      }
+    },
     "oaustegard/claude-skills:asking-questions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32417,7 +32447,7 @@
     "rolecraft-sh/rolecraft:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d151a8eda81177a2643199663765d4d18107d6b7",
+      "skill_md_hash": "3ccc8e09f760560c662868ba140725ed8d8bedf4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -32427,19 +32457,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "rolecraft는 여러 AI 에이전트에 스킬을 한 명령으로 설치하고 관리하는 도구입니다. 로컬 폴더나 GitHub, GitLab, SSH git 주소에서 스킬을 가져와 여러 에이전트에 동시에 설치할 수 있고, 설치 목록 확인, 업데이트, 삭제, 무결성 검증을 지원합니다. 팀원이 같은 설정을 맞추거나 CI에서 잠금 파일 기준으로 다시 설치하는 데도 쓸 수 있습니다.",
+        "summary_ko": "여러 AI 에이전트에 스킬을 설치하고 관리하는 CLI 도구입니다. 로컬 폴더나 GitHub, GitLab, SSH 저장소의 스킬을 한 명령으로 여러 에이전트에 설치하고, 목록 확인, 업데이트, 제거, 무결성 검증을 할 수 있습니다. 설치 상태가 잘못됐을 때 진단하는 기능도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "스킬 설치",
-            "에이전트 설정 관리",
-            "CI 재설치"
+            "스킬 설치 관리",
+            "에이전트 설정 동기화",
+            "CI 스킬 재설치"
           ]
         },
-        "use_when": "여러 AI 에이전트에 같은 스킬을 한꺼번에 설치하고 버전을 관리해야 할 때"
+        "use_when": "여러 AI 코딩 에이전트에 같은 스킬을 한꺼번에 설치하고 관리해야 할 때"
       }
     },
     "romainsimon/paperasse:fiscaliste/SKILL.md": {
@@ -32564,30 +32595,31 @@
     "rorkai/app-store-connect-cli-skills:skills/asc-aso-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c08e6f5a25c6d7c8bbbffb67e3d9fea26bd40dc",
+      "skill_md_hash": "6dcbddbaed569ee1fad2f0296d7367b641e9e0e5",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "For Astro gap analysis: app tracked in Astro MCP (optional — offline checks run without it).",
+        "account_evidence": "For keyword gap analysis: a connected keyword research tool, such as an MCP server, that tracks the app (optional — offline checks run without it).",
         "category": "marketing",
-        "code_evidence": "asc app-tags list --app \"APP_ID\" --output json",
-        "network_evidence": "For Astro gap analysis: app tracked in Astro MCP (optional — offline checks run without it).",
+        "code_evidence": "asc metadata pull --app \"APP_ID\" --version \"1.2.3\" --dir \"./metadata\"",
+        "network_evidence": "Run an offline ASO audit on canonical App Store metadata under `./metadata` and surface keyword gaps with any connected keyword research tool.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "seo",
-        "summary_ko": "App Store 현지화 메타데이터를 로컬 파일 기준으로 점검해 키워드 낭비, 미사용 글자 수, 누락 필드, 구분자 오류, 로케일 간 키워드 중복을 찾아 줍니다. 설치된 Astro MCP가 있으면 경쟁 앱 키워드와 순위를 비교해 빠진 검색어를 인기도 순으로 정리합니다. 결과는 점검 보고서와 우선순위별 수정 제안으로 나옵니다.",
+        "summary_ko": "App Store Connect에서 내려받은 로컬 메타데이터의 부제, 키워드, 설명을 점검해 키워드 낭비, 미사용 글자 수, 누락 필드, 구분자 오류, 언어별 중복을 찾아 줍니다. 연결된 키워드 리서치 도구가 있으면 경쟁 앱과 추천 키워드를 비교해 빠진 검색어를 인기도 순으로 정리합니다. 결과는 수정 우선순위가 매겨진 감사 보고서로 나옵니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "developer"
+            "product"
           ],
           "use_cases": [
-            "ASO 점검",
-            "앱스토어 키워드 분석",
-            "앱스토어 메타데이터 최적화"
+            "ASO 감사",
+            "앱스토어 키워드 점검",
+            "검색 노출 개선",
+            "다국어 메타데이터 점검"
           ]
         },
-        "use_when": "앱스토어 메타데이터를 가져온 뒤 키워드 누락과 필드 활용도를 점검하고 수정 우선순위를 정해야 할 때"
+        "use_when": "앱스토어 메타데이터의 키워드 효율을 점검하고 빠진 검색어를 찾아 수정 목록을 만들어야 할 때"
       }
     },
     "rorkai/app-store-connect-cli-skills:skills/asc-in-app-events/SKILL.md": {
@@ -33904,30 +33936,31 @@
     "scenario-labs/skills:skills/scenario-ace-step/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "81c0615518f37651335bc7d845bb5588b1ba977d",
+      "skill_md_hash": "7bfc37886765e34e556975c42eaf311937c0baa7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Connection and the core loop: see the `scenario` skill in this repo",
-        "category": "design",
-        "code_evidence": "Use when creating or editing music with ACE-Step models on Scenario via MCP",
-        "network_evidence": "Use when creating or editing music with ACE-Step models on Scenario via MCP",
+        "account_evidence": "Connection and the core loop: see the `scenario` skill in this repo; model-agnostic audio work: the `scenario-audio` skill.",
+        "category": "audio",
+        "code_evidence": null,
+        "network_evidence": "Connection and the core loop: see the `scenario` skill in this repo; model-agnostic audio work: the `scenario-audio` skill.",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "video",
-        "summary_ko": "Scenario 플랫폼의 ACE-Step 1.5 모델로 음악을 만듭니다. 가사를 넣으면 노래를, 가사 없이 스타일만 주면 연주곡을 만들 수 있고, 기존 곡을 다른 장르로 바꾸거나 한 구간만 다시 생성하고, 가사를 고치고, 악기 트랙을 더하거나 스템을 분리하는 작업을 모드별 멤버로 나눠 진행합니다. 빠른 Turbo와 품질 중심의 Quality 중에서 고를 수 있습니다.",
+        "subcategory": "music",
+        "summary_ko": "ACE-Step 모델로 가사가 있는 노래나 연주곡을 텍스트에서 만들고, 기존 곡은 커버, 구간 재작곡, 악기 추가, 보컬 기반 편곡, 스템 분리로 고칠 수 있습니다. 여러 후보를 뽑아 듣고 고르는 방식으로 진행하며, 같은 입력이라도 결과가 매번 달라질 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
             "음악 생성",
-            "노래 가사 편집",
-            "곡 구간 재생성",
-            "스템 분리"
+            "노래 가사 수정",
+            "스템 분리",
+            "커버 곡 만들기"
           ]
         },
-        "use_when": "이미 만든 노래의 특정 소절 가사만 바꾸거나 후렴 구간을 다시 생성해야 할 때"
+        "use_when": "가사 시트로 보컬 곡을 만들거나 완성된 곡의 특정 구간 가사만 바꿔야 할 때"
       }
     },
     "scottnarmstrong/leanautoformalizationskills:skills/lean-elaboration-test/SKILL.md": {
@@ -43848,6 +43881,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "ad1afd9e7782fd913014850d8b4b0245c2b84f76"
+    },
+    "garrytan/gstack:captain/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "e13ca15a538af965bd771cbce5ea10ab427297b1"
     },
     "homeassistant-ai/skills:.claude/skills/contrib-pr-review/SKILL.md": {
       "prompt_version": "v6",

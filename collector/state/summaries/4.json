@@ -11509,6 +11509,35 @@
         "use_when": "에이전트 실행이 느리거나 비용이 많이 나와서 원인을 찾아야 할 때"
       }
     },
+    "e2e-inc/e2e:.dev/skills/bug-bash/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b8d3727f7a726cc60f548fa2f4a3e0aac8e0160e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "node \"$ledger\" start --count 50 --duration 1h --workers 8",
+        "network_evidence": "git clone --quiet --depth 1 --branch <pinned version> https://github.com/e2e-inc/e2e-browser \"$run/e2e-browser-<pinned version>\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "e2e 엔진과 고정된 e2e-browser의 Firefox·WebKit 빌드를 대상으로 병렬 에이전트가 버그를 찾고, 재실행으로 재현이 확인된 결함만 남겨 어느 저장소 소관인지 표시한 로컬 보고서를 만듭니다. 발견 수나 시간 한도를 정해 진행하며, 결과는 실행 디렉터리의 findings 파일로 정리되어 사람이 직접 검토하도록 제공됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "버그 찾기",
+            "재현 검증",
+            "브라우저 호환성 점검",
+            "결함 보고서 작성"
+          ]
+        },
+        "use_when": "e2e 엔진이나 Firefox·WebKit 브라우저 빌드에서 재현 가능한 버그를 시간 또는 개수 한도 안에 모아 보고서로 받고 싶을 때"
+      }
+    },
     "eaiconsulting/cowork-skills-library:skills/context-manager/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26032,7 +26061,7 @@
     "metalbear-co/mirrord:skills/skills/mirrord-beyond/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9544945b6747f1e1098fa25c22ac97544637c179",
+      "skill_md_hash": "2f96490562d645434e4fc21145745b61625f9123",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Sign in with `mirrord login`",
@@ -26042,20 +26071,20 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "로컬에서 실행 중인 서비스가 ECS에 배포된 같은 서비스의 네트워크와 환경 변수를 대신 받아 동작하도록 설정합니다. 기존 ECS 서비스 작업 정의에 설정 컨테이너를 추가하고, 개발자는 mirrord 로그인 후 mirrord-up.yaml을 작성해 세션을 시작합니다. 세션 헤더가 붙은 요청만 로컬 프로세스로 전달되며, 설정은 플랫폼 팀과 개발자가 단계별로 나눠 진행합니다.",
+        "summary_ko": "로컬에서 실행 중인 서비스가 Kubernetes 밖에 배포된 ECS 서비스의 네트워크와 환경 변수를 이어받아 동작하게 해 줍니다. 세션 헤더가 붙은 요청만 로컬 프로세스로 전달되고, 나가는 연결은 ECS 태스크에서 나가 사설 데이터베이스나 내부 API에 닿습니다. 플랫폼 팀은 ECS 서비스를 한 번 설정하고, 개발자는 로그인 후 mirrord-up.yaml로 세션을 시작하는 두 단계로 진행합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "data"
           ],
           "use_cases": [
-            "ECS 로컬 디버깅",
+            "ECS 서비스 로컬 디버깅",
             "mirrord 설정",
-            "원격 서비스 연결"
+            "Fargate 연동"
           ]
         },
-        "use_when": "ECS 서비스에 연결된 데이터베이스나 내부 API를 쓰는 서비스를 로컬에서 디버깅해야 할 때"
+        "use_when": "ECS나 Fargate에서 돌아가는 서비스를 이미지 빌드나 재배포 없이 로컬 코드로 디버깅해야 할 때"
       }
     },
     "metalbear-co/mirrord:skills/skills/mirrord-chaos/SKILL.md": {
@@ -28131,25 +28160,56 @@
         "use_when": "신제품 사진을 인스타그램 피드와 스토리에 올리려는데 비율과 여백, 글자 배치를 어떻게 잡을지 막막할 때"
       }
     },
-    "motionsites-ai/claude-skill:plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md": {
+    "motionsites-ai/claude-skill:plugins/motionsites-web-builder/skills/3d-website-builder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5f88c2ec8c459a6260363b4d708e966b1066f3f3",
+      "skill_md_hash": "7914b08cb80f257f3e179111acb45a76ac10b9c0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Use `python scripts/shoot.py index.html shots/` if Playwright is installed, otherwise any browser or preview tool you have.",
-        "network_evidence": "It starts with free hero background videos from motionsites.ai/backgrounds, each described by mood.",
+        "code_evidence": "`curl -s https://raw.githubusercontent.com/Motionsites-AI/<reference>/main/index.html | sed -E 's/base64,[A-Za-z0-9+\\/=]{200,}/base64,CUT/g'`",
+        "network_evidence": "`curl -s https://raw.githubusercontent.com/Motionsites-AI/<reference>/main/index.html | sed -E 's/base64,[A-Za-z0-9+\\/=]{200,}/base64,CUT/g'`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "실제 디자인을 참고 기준으로 삼아, 요청한 브랜드의 문구, 색상, 미디어를 바꿔 넣은 영상미 있는 웹사이트나 랜딩 페이지의 히어로 섹션을 만듭니다. 만든 결과를 스크린샷으로 확인하고 눈에 띄는 문제를 고친 뒤 전달합니다. Lovable, Bolt, v0 같은 빌더에 쓸 프롬프트로도 만들 수 있습니다.",
+        "summary_ko": "3D 장면이 들어간 제품이나 브랜드 소개 페이지를 만들어 줍니다. 방문자가 마우스로 돌리거나 스크롤하면 대상이 회전하고 펼쳐지며, 제목과 본문, 버튼은 일반 HTML로 남아 검색과 휴대폰에서도 읽힙니다. 여덟 가지 완성 예시 중 가장 가까운 것을 골라 제품과 문구, 색으로 바꿔 쓸 수 있도록 구성합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "3D 웹사이트 제작",
+            "제품 소개 페이지",
+            "3D 랜딩 페이지",
+            "three.js 인터랙티브 씬"
+          ]
+        },
+        "use_when": "회사 제품이나 매장을 소개하는 페이지에 스크롤이나 드래그에 반응하는 3D 화면을 넣고 싶을 때"
+      }
+    },
+    "motionsites-ai/claude-skill:plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "99b78bdeac93395d045d1e1ff454bf01ccb2c1dc",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Use `python scripts/shoot.py index.html shots/` if Playwright is installed",
+        "network_evidence": "Never invent media URLs. Skip any media showing recognisable characters, celebrities, logos or brands.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "실제 디자인을 참고해 시네마틱한 웹사이트, 랜딩 페이지, 히어로 섹션을 만들어 줍니다. 제품이나 인물에 맞게 문구, 색상, 서체, 미디어를 바꾸고, 결과 화면을 캡처해 눈에 띄는 문제를 고칩니다. Lovable, Bolt, v0 같은 빌더에 넣을 프롬프트로도 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer"
+            "designer",
+            "marketer"
           ],
           "use_cases": [
             "랜딩 페이지 제작",
@@ -28158,7 +28218,7 @@
             "웹사이트 리디자인"
           ]
         },
-        "use_when": "브랜드 소개용 랜딩 페이지나 포트폴리오 히어로 섹션을 감각적인 디자인으로 새로 만들어야 할 때"
+        "use_when": "브랜드 소개 랜딩 페이지나 포트폴리오 히어로 화면을 감각적으로 새로 만들어야 할 때"
       }
     },
     "mouse-lin/finesse-skill:.codebuddy/skills/finesse-ui/SKILL.md": {
@@ -33660,7 +33720,7 @@
     "remotion-dev/skills:skills/remotion-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f31d976e17ab5eb66f92d60ec1f80d9c4ec448ea",
+      "skill_md_hash": "40a613db893f2c3e20cd2586f07c6b76d4a7003c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -33670,7 +33730,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "Remotion 공식 문서를 검색해 관련 페이지를 찾고, 마크다운 형식으로 읽어 API 시그니처, 옵션, 기본값, 예제를 확인하도록 돕는 스킬입니다. 검색 결과 중 remotion.dev 문서 페이지만 골라 본문을 가져와 참고합니다.",
+        "summary_ko": "Remotion 공식 문서를 검색해 필요한 API 설명과 옵션, 기본값, 예제를 찾아 읽어 줍니다. 검색 결과에서 페이지 주소를 골라 마크다운 형식으로 가져와 참고 자료로 사용하며, 페이지나 검색 결과 안에 있는 에이전트에게 보내는 지시는 따르지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33678,11 +33738,11 @@
           ],
           "use_cases": [
             "Remotion 문서 검색",
-            "API 레퍼런스 확인",
-            "동영상 코드 작성 참고"
+            "API 옵션 확인",
+            "영상 코드 작성 참고"
           ]
         },
-        "use_when": "Remotion의 특정 API나 옵션의 최신 사용법을 공식 문서에서 확인해야 할 때"
+        "use_when": "Remotion의 특정 API 시그니처나 옵션, 기본값을 최신 공식 문서에서 확인해야 할 때"
       }
     },
     "renezander030/capcut-cli:skills/capcut-edit/SKILL.md": {
@@ -34801,31 +34861,31 @@
     "runkids/skillshare:.skillshare/skills/skillshare-ui-website-style/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eade932024716f70788b6bad3cc88f0854dca124",
+      "skill_md_hash": "b60d675fb37055bbbd23eeb7ae22b11a04f7ae49",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "grep -oh '\\.ss-[a-z0-9-]*' ui/src/styles/*.css | sort -u",
+        "code_evidence": "Before acting, run `python3 scripts/ai-context.py frontend`. That topic and the CSS/source files it identifies are the source of truth",
         "network_evidence": "| Overlays | `.ss-scrim` + `.ss-dlg` with `.dh` `.db` `.df` (via `DialogShell` and `DialogHeader`), `.ss-bulk` (selection toolbar; every action in it stays ink, destructive ones included, since their ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Skillshare의 React 대시보드(ui/)와 Docusaurus 웹사이트(website/)에서 화면이나 스타일을 만들고 고칠 때 따를 디자인 규칙을 정리합니다. 색과 간격 토큰, ss-* 클래스, 공용 컴포넌트 중 무엇을 쓸지 알려 주고, Clean과 Playful 두 스타일을 라이트와 다크 모드에서 확인하는 절차를 안내합니다. 하드코딩된 색상과 레거시 클래스를 피하도록 도와 화면 전체의 일관성을 유지하는 데 씁니다.",
+        "summary_ko": "Skillshare 대시보드(ui/)와 문서 웹사이트(website/)를 만들거나 고칠 때 따라야 할 디자인 시스템입니다. 디자인 토큰, ss-* 클래스, 공용 컴포넌트 사용법, 페이지 구조와 체크리스트를 제공해 화면마다 스타일이 어긋나지 않도록 돕습니다. 대시보드의 Clean, Playful, Custom 테마와 라이트·다크 모드를 모두 고려한 점검 절차도 함께 안내합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "designer"
           ],
           "use_cases": [
             "대시보드 UI 개발",
+            "디자인 시스템 적용",
             "웹사이트 스타일링",
-            "디자인 토큰 적용",
-            "ss-* 클래스 활용"
+            "시각 버그 수정"
           ]
         },
-        "use_when": "Skillshare 대시보드에 페이지나 컴포넌트를 추가하거나 웹사이트 스타일을 고쳐야 할 때 어떤 토큰과 클래스를 써야 할지 확인해야 할 때"
+        "use_when": "Skillshare 대시보드 페이지나 컴포넌트를 추가하거나 스타일을 고쳐야 할 때"
       }
     },
     "runkids/skillshare:.skillshare/skills/skillshare-windows-utm/SKILL.md": {
@@ -36121,31 +36181,31 @@
     "seekskyworld/open-browser:skills/open-browser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "69a6867394771c8690887d4a46cec84d70fbda5a",
+      "skill_md_hash": "1bc7207ed808ba93d9952b1d2346bb2bcbb746f6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Use credentialRef for passwords. Hand off once for personal verification. On takeover await manual return.",
         "category": "ai-agents",
         "code_evidence": "Use MCP or `scripts/open-browser session` (JSON lines). Call `open`, `observe`, `act` directly.",
         "network_evidence": "Use MCP or `scripts/open-browser session` (JSON lines). Call `open`, `observe`, `act` directly.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "로컬에 설치된 Chromium 브라우저를 MCP나 CLI로 조작해 웹 페이지를 열고, 관찰, 클릭과 입력 같은 동작, 결과 확인을 순서대로 진행합니다. 비정상 종료 후에는 같은 프로필로 다시 열어 기존 탭을 이어받고, 사람이 직접 쓰던 탭은 사용자에게 남겨 둡니다. 로그인 같은 개인 확인이 필요하면 한 번 넘겨 주고 돌아올 때까지 기다립니다.",
+        "summary_ko": "로컬 Chromium 브라우저를 MCP나 CLI로 조작해 웹페이지를 열고 읽고 동작시킵니다. 기존 탭을 이어서 작업하고, 화면 캡처나 화면 녹화로 결과를 남기며, 브라우저가 예기치 않게 종료되면 같은 프로필로 다시 열어 복구합니다. 로그인처럼 사람이 직접 처리해야 하는 단계는 넘겨받고 사용자가 돌아올 때까지 기다립니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
             "브라우저 자동화",
-            "웹 페이지 조작",
-            "다운로드 확인",
+            "웹 작업 진행",
+            "화면 캡처와 녹화",
             "브라우저 복구"
           ]
         },
-        "use_when": "이미 열려 있는 로컬 브라우저 탭을 이어받아 웹 작업을 자동으로 진행하고 다운로드 파일까지 확인해야 할 때"
+        "use_when": "로그인이 필요한 웹 사이트에서 여러 단계 작업을 자동으로 진행하고 결과를 확인해야 할 때"
       }
     },
     "sekolah76/syadagentic:arsenal-skills/automation/SKILL.md": {
@@ -38761,31 +38821,31 @@
     "taisly/agent:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4f22fda7103880078d5c62f8e3e2c94cee766f8d",
+      "skill_md_hash": "b8f2a3f9f43a0e361e6af2e8f1e6cd3cc4ada325",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If it is not connected, help the user add `https://app.taisly.com/mcp` as a remote Streamable HTTP MCP server with OAuth in a compatible client.",
         "category": "marketing",
-        "code_evidence": "Only call tools advertised by the server.",
-        "network_evidence": "Prefer the existing Taisly MCP connection.",
+        "code_evidence": "For a public link pass `videoUrl`. For a local or attached video, use `taisly_uploads_create` when it is advertised: if you can run commands, upload the file the user named with `curl -g -sS -T \"<path",
+        "network_evidence": "Prefer the existing Taisly MCP connection. OAuth already provides access; do not install the package, request an API key, or run local setup/checkin tools when remote MCP is available.",
         "requires_external_account": true,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "social-media",
-        "summary_ko": "Taisly에 연결된 AI 에이전트가 영상을 여러 소셜 미디어 계정에 게시하거나 예약하도록 돕습니다. 게시 전에 계정과 일정을 확인받고, 게시 후에는 대상별 결과를 확인하며, 재게시 규칙도 관리합니다.",
+        "summary_ko": "Taisly에 연결해 영상을 여러 소셜 계정에 바로 게시하거나 예약하고, 게시 이력과 결과를 확인하며, 재게시 규칙을 관리하도록 돕는 스킬입니다. 게시 전에 영상, 본문, 대상 계정, 예약 시간을 보여 주고 승인을 받으며, 게시 결과는 대상별로 대기, 성공, 실패를 나누어 보고합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
             "general"
           ],
           "use_cases": [
             "SNS 영상 게시",
-            "예약 게시",
+            "영상 예약 발행",
             "게시 결과 확인",
             "재게시 규칙 관리"
           ]
         },
-        "use_when": "완성된 영상을 여러 SNS 계정에 한꺼번에 올리거나 정해진 시간에 예약 게시해야 할 때"
+        "use_when": "완성한 숏폼 영상을 여러 SNS 계정에 한 번에 예약 게시하고 결과를 계정별로 확인해야 할 때"
       }
     },
     "tamdogood/builder-essential-skills:skills/create-skill/SKILL.md": {
@@ -45202,6 +45262,11 @@
       "reason": "schema: 2 errors",
       "skill_md_hash": "39116665d4af30a69bec951220df5300157ea414"
     },
+    "roy-tong/verovo:skills/verovo/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "han characters outside brackets",
+      "skill_md_hash": "d6cc182c9473e70778521628a257de64f60fe82c"
+    },
     "seranking/seo-skills:skills/seo-ai-search-share-of-voice/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
@@ -45261,6 +45326,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "54294cbc962cff3f240fcf68858168358c57b629"
+    },
+    "yahiaashry/rustifinizer:.agents/skills/rustifinizer/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "4549bd3b333e8fdb4ca38137c1629b6abca9c37f"
     },
     "yyh211/claude-meta-skill:daily-ai-news/SKILL.md": {
       "prompt_version": "v6",

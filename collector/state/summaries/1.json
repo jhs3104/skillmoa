@@ -1195,17 +1195,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6655a46bfe980019cc51c51c7caf42c246cdd8a7",
+      "skill_md_hash": "058025d1c45f94ff74581b62b7804e2288163153",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Configure DashScope/Qwen API key: \"ANTHROPIC_AUTH_TOKEN\": \"YOUR_API_KEY\"",
+        "account_evidence": "DashScope/Qwen 설정에는 별도의 API 키(ANTHROPIC_AUTH_TOKEN)가 필요합니다.",
         "category": "ai-agents",
         "code_evidence": "bash scripts/install-claude-code.sh",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 실행 환경을 맞춰 줍니다. 네이티브 설치를 먼저 시도하고, 실패하면 npm이나 nvm 경로로 이어서 설치합니다. 설치 후에는 DashScope(Qwen) 같은 사용자 지정 API 엔드포인트를 설정 파일에 연결하는 방법을 안내하고, 간단한 실행으로 동작을 확인합니다. 스크립트를 쓰면 필요한 패키지만 골라 설치하고, 설정 프로필도 선택할 수 있습니다.",
+        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 실행 환경을 맞춰 줍니다. 네이티브 설치를 먼저 시도하고, 실패하면 npm이나 nvm 경로로 넘어갑니다. 설치 후 DashScope(Qwen) 같은 사용자 지정 API 엔드포인트를 설정하는 방법과 자주 나는 오류의 해결 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1213,11 +1213,12 @@
           ],
           "use_cases": [
             "Claude Code 설치",
-            "리눅스 개발 환경 설정",
-            "DashScope API 연결"
+            "리눅스 CLI 설정",
+            "DashScope API 연결",
+            "npm 전역 설치 문제 해결"
           ]
         },
-        "use_when": "리눅스 서버나 개발 PC에 Claude Code를 새로 설치하고 Qwen 같은 외부 모델 API로 연결해야 할 때"
+        "use_when": "리눅스 서버나 개발 PC에 Claude Code를 설치하고 Qwen 같은 외부 API 키로 연결해야 할 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -2044,17 +2045,17 @@
     "aipoch/open-science:resources/skills/env-management/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "51ffac95cc32d4e7c38d531db222ca6090b2e44b",
+      "skill_md_hash": "82b6a5eb01232bed7ea735d94ae5a710004a4992",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "manage_packages(language=\"python\", packages=[\"numpy\", \"pandas\"])",
-        "network_evidence": "R packages install from conda-forge as `r-<name>` automatically; pass the plain CRAN name",
+        "network_evidence": "Installs happen in the trusted main process through a single tool, `manage_packages`, and always land in the currently bound runtime.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "노트북 실행 중 패키지가 없어 실패하거나 설치된 패키지 버전을 확인해야 할 때, Python과 R 패키지를 노트북 런타임에 설치하는 절차를 안내합니다. 누락된 패키지는 한 번의 설치 호출로 해결하도록 하고, 셀 안 설치나 시스템 패키지 설치는 피하도록 정리합니다. 시스템 수준 의존성이 필요하면 사용자에게 알리고 멈추도록 안내합니다.",
+        "summary_ko": "노트북 실행 중 패키지가 없어 실패할 때 누락된 Python 또는 R 패키지를 설치하고, 설치된 패키지 버전을 확인하는 방법을 안내합니다. 설치 후 커널 재시작이 필요한지 판단하고, 커널 점검으로 설치가 막히면 사용자에게 이유를 짧게 알려야 하는 경우도 정리합니다. 셀 안에서 직접 설치하는 방법과 OS 패키지 관리자 사용은 금지됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -2066,10 +2067,10 @@
             "패키지 설치",
             "Python 패키지 관리",
             "R 패키지 관리",
-            "노트북 환경 설정"
+            "노트북 런타임 설정"
           ]
         },
-        "use_when": "노트북 실행이 ModuleNotFoundError로 실패해서 Python이나 R 패키지를 런타임에 설치해야 할 때"
+        "use_when": "노트북 실행이 ModuleNotFoundError나 R의 there is no package called 오류로 멈춰 필요한 패키지를 설치해야 할 때"
       }
     },
     "aiwithhassan/lets-scroll:skills/lets-scroll/SKILL.md": {
@@ -18164,31 +18165,30 @@
     "institut-du-numerique-responsable/green-claude:skills/green-claude/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "faef310504f0bb5489db952afadfc6434ad51e50",
+      "skill_md_hash": "b3afea580258ccb4ca1f6eed2bb62321cf254e7e",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "bash \"$SKILL_DIR/scripts/eco-audit.sh\" --compact file1 file2 ...",
-        "network_evidence": null,
+        "network_evidence": "`bash \"$SKILL_DIR/scripts/eco-live.sh\" https://example.org/page/`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Claude가 코드를 쓰거나 고칠 때 토큰, 실행 시간, 전송량을 줄이는 방향으로 작업하도록 돕는 에코디자인 가이드입니다. 성능과 용량에 관련된 작업, 화면 접근성, AI 기능, 문서와 같은 비코드 산출물에도 적용하며, 요청 시 코드를 점검해 발견 사항을 확인됨, 검토 필요, 통과로 나누어 보고합니다. 언어별 규칙 파일을 필요한 만큼만 불러옵니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "코드를 쓰거나 고칠 때 토큰, CPU, 메모리, 전송량을 줄이는 방향으로 설계하도록 안내하고, 기존 코드나 결과물을 에코디자인 규칙에 따라 점검합니다. RGESN 2024 기준과 언어별 규칙을 따라 쿼리, 페이지네이션, 이미지, 의존성 같은 부분의 낭비 지점을 찾아 이유와 함께 알려 줍니다. 감사 결과는 확인됨, 검토 필요, 통과로 나누어 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "코드 에코디자인 점검",
+            "에코디자인 점검",
+            "코드 리뷰",
             "성능 최적화",
-            "RGESN 기준 준수",
-            "코드 리뷰"
+            "RGESN 점검"
           ]
         },
-        "use_when": "웹 페이지나 백엔드 코드의 응답 속도와 용량을 줄이면서 에코디자인 기준에 맞게 수정해야 할 때"
+        "use_when": "웹 서비스의 쿼리나 이미지 용량이 느려서 무게를 줄이고 싶은 코드를 점검해야 할 때"
       }
     },
     "instructa/agent-skills:skills/3d-gaming/unity-docs/SKILL.md": {
@@ -25451,6 +25451,35 @@
         "use_when": "여러 화면에 흩어진 색상과 간격 값을 하나의 재사용 가능한 디자인 시스템으로 정리해야 할 때"
       }
     },
+    "maxritter/qualitylayer:factory/skills/factory-authoring/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "de9423fa75ddcf34831154d058d7d2ebdd6d3b1b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "qualitylayer factory init <name> --template <blueprint> [--extends | --mode custom|eject] [--force]",
+        "network_evidence": "3. The fourteen built-in blueprints: `standard`, `delivery`, `bugfix`, `hotfix`, `security-hardening`, `migration-zero-downtime`, `data-logic-change`, `ci-flake-healer`, `version-upgrade`, `performanc",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "QualityLayer에서 공장(factory)과 구성 요소(component)를 만드는 방법을 안내하는 스킬입니다. 스키마를 확인한 뒤 공장 골격을 만들고, 기본 블루프린트를 상속해 일부 매개변수만 바꾸며, 검증과 미리보기를 거쳐 구성 요소를 연결합니다. 단계마다 사용자가 검토할 페이지의 목차와 게이트 문구도 정할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "공장 구성",
+            "구성 요소 작성",
+            "공장 검증",
+            "작업 흐름 설정"
+          ]
+        },
+        "use_when": "QualityLayer에서 나만의 작업 공장을 만들거나 기존 블루프린트의 기본값을 바꿔 쓰고 싶을 때"
+      }
+    },
     "mckruz/comfyui-expert:skills/comfyui-lora-training/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27431,6 +27460,35 @@
           ]
         },
         "use_when": "특정 기업이 집중 투자할 만큼 품질과 가치 상승 요인을 갖췄는지 판단해야 할 때"
+      }
+    },
+    "monkilabs/opencastle:plugins/opencastle/skills/opencastle/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ea8591a864a163472604a55be65886af8435b173",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "npx opencastle sync --yes",
+        "network_evidence": "npx -y opencastle@latest",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "OpenCastle 저장소의 .opencastle/ 폴더를 수정해 여러 AI 어시스턴트가 읽는 지침과 스킬, 에이전트, MCP 설정을 한꺼번에 맞춥니다. 원본을 고친 뒤 동기화하고 검사하는 순서를 안내하며, sync --check가 실패했을 때 어느 파일이 어긋났는지 찾아 고치는 방법도 설명합니다. 새 저장소에 설정을 처음 넣는 절차와 팀이 배운 내용을 교훈으로 남기는 방법도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "AI 어시스턴트 지침 동기화",
+            "sync --check 실패 해결",
+            "저장소 AI 설정 초기화",
+            "팀 교훈 기록"
+          ]
+        },
+        "use_when": "팀의 AI 어시스턴트 지침을 바꾸고 싶은데 컴파일된 파일을 직접 고쳐도 되는지 헷갈리거나 sync --check가 CI에서 실패할 때"
       }
     },
     "monu564100/ai-antigravity-video-skill:SKILL.md": {
@@ -33449,7 +33507,7 @@
     "remotion-dev/skills:skills/remotion-interactivity/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "413bffb49b9d86c17c77f3b72d0ddcaed0d510fd",
+      "skill_md_hash": "38d9217bba088168f15412239d5ff446358a6b05",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -33459,7 +33517,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Remotion Studio에서 영상의 텍스트, 도형, 이미지 같은 요소를 타임라인에서 선택하고 이동하고 자르고 스타일을 바꿀 수 있도록 React 컴포넌트 코드를 구조화하는 방법을 안내합니다. 고정 문구와 인라인 스타일, interpolate() 애니메이션, SVG 경로를 편집 가능한 형태로 작성하는 규칙과 예시를 제공합니다.",
+        "summary_ko": "Remotion Studio에서 영상 구성 요소를 타임라인 항목으로 선택, 이동, 자르기, 스타일 변경할 수 있도록 JSX 마크업을 구조화하는 방법을 안내합니다. 텍스트와 색상 같은 값은 각 요소에 인라인으로 두고, 애니메이션은 interpolate() 호출로 작성하는 방식을 정리합니다. 외부 데이터나 프레임마다 계산되는 부분은 편집 불가로 표시하도록 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33467,13 +33525,12 @@
             "designer"
           ],
           "use_cases": [
-            "Remotion Studio 편집",
-            "영상 컴포넌트 구조화",
-            "애니메이션 키프레임 편집",
-            "SVG 경로 편집"
+            "Remotion 영상 구성",
+            "타임라인 편집 구조화",
+            "인터랙티브 요소 설정"
           ]
         },
-        "use_when": "Remotion으로 만든 영상의 제목이나 도형을 Studio에서 직접 옮기고 색상과 크기를 조정하고 싶을 때"
+        "use_when": "Remotion으로 만든 영상의 텍스트나 도형을 Studio 타임라인에서 직접 고치고 싶을 때"
       }
     },
     "render-oss/skills:skills/render-blueprints/SKILL.md": {
@@ -35848,17 +35905,17 @@
     "shibing624/agentica:agentica/skills/bundled/long-running-jobs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "92b8b9e6607cf5dd3f7416fb8c09a754ae4bd97a",
+      "skill_md_hash": "258c06829f500d492a7b4c026033905632fcd69f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "execute(command=\"tmux new-session -d -s train 'python train.py > train.log 2>&1; echo $? > train.exit'\")",
-        "network_evidence": "execute(command=\"ssh gpu 'cd /w && setsid nohup sh -c \\\"python train.py > run.log 2>&1; echo \\\\$? > run.exit\\\" >/dev/null 2>&1 < /dev/null &'\")",
+        "network_evidence": "  --done 'ssh gpu \"test -f /w/run.exit && exit 0; exit 1\"' \\",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "학습, 평가, 벤치마크, 서버, 원격 클러스터 작업처럼 한 턴을 넘어 오래 도는 작업을 분리 실행하고 상태를 추적합니다. 작업이 끝나면 결과를 보고하고, 세션이나 게이트웨이가 재시작되어도 감시가 이어지도록 상태를 남깁니다. 여러 작업을 묶어 하나의 목표로 관리하는 방법도 안내합니다.",
+        "summary_ko": "agentica에서 학습이나 벤치마크처럼 오래 걸리는 작업을 백그라운드로 실행해 두고, 진행 상황과 완료 여부를 이어서 확인하게 해 줍니다. 세션이나 게이트웨이가 재시작되어도 감시가 이어지며, 진행이 멈춘 경우와 연결이 끊긴 경우를 구분해 알려 줍니다. 여러 단계로 이어지는 작업은 목표와 마일스톤을 상태로 기록해 중간에 맥락을 잃지 않도록 추적합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35866,12 +35923,12 @@
             "data"
           ],
           "use_cases": [
-            "장시간 작업 모니터링",
-            "원격 학습 작업 관리",
-            "백그라운드 작업 감시"
+            "장기 실행 작업 모니터링",
+            "모델 학습 추적",
+            "원격 GPU 작업 감시"
           ]
         },
-        "use_when": "몇 시간 걸리는 모델 학습이나 원격 GPU 작업을 띄워 두고 끝날 때까지 세션이 재시작되어도 상태를 추적해야 할 때"
+        "use_when": "몇 시간 걸리는 모델 학습이나 벤치마크를 돌려 두고 끝나면 결과를 받고 싶을 때"
       }
     },
     "shinpr/sub-agents-skills:plugins/runner/skills/sub-agents/SKILL.md": {

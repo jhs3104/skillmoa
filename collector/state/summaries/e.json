@@ -3573,31 +3573,29 @@
     "ar9av/obsidian-wiki:skills/claude-history-ingest/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e61b8de7154c9bcc4902864767cdc9c6f8ebc2be",
+      "skill_md_hash": "0c3d009602fa2558aa0369aa94c46932215f6c55",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "python3 \"$OBSIDIAN_WIKI_REPO/scripts/manifest.py\" delta \"$OBSIDIAN_VAULT_PATH\" \\",
+        "code_evidence": "python3 \"$OBSIDIAN_WIKI_REPO/scripts/extract-jsonl.py\" --skip tsg,autom8",
         "network_evidence": "**Audit log (`audit.jsonl`)** — Each line is a JSON record of one agent action: tool calls (Read, Write, Bash, Edit), file accesses, shell commands executed, MCP calls. Useful for understanding *what ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "Claude Code 세션 기록과 데스크톱 앱 에이전트 세션의 메모리 파일, 대화 기록, 감사 로그에서 반복되는 지식을 추려 옵시디언 위키의 주제별 페이지로 정리합니다. 프로젝트별 개념, 스킬, 엔티티 페이지를 만들고 매니페스트로 이미 처리한 파일을 건너뛰어 새로 생긴 대화만 이어서 반영할 수 있습니다.",
+        "summary_ko": "Claude Code의 과거 대화와 메모리 파일에서 반복되는 내용을 골라 Obsidian 위키의 주제별 페이지로 정리합니다. 프로젝트 개요, 개념, 작업 방식 페이지로 나누어 쓰고, 이미 반영한 파일은 기록해 두어 다음 실행에서는 새 대화와 수정된 내용만 이어서 반영합니다. 대화 내용을 그대로 옮기지 않고 얻은 지식 중심으로 씁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
             "developer"
           ],
           "use_cases": [
-            "Claude 대화 기록 정리",
-            "옵시디언 지식 위키 구축",
-            "세션 메모리 가져오기",
-            "작업 감사 로그 정리"
+            "대화 기록 정리",
+            "프로젝트 지식 위키화",
+            "Obsidian 노트 작성"
           ]
         },
-        "use_when": "지난 Claude 세션에서 쌓인 작업 내용을 옵시디언 위키에 정리해 다시 찾아 쓰고 싶을 때"
+        "use_when": "쌓인 Claude Code 대화 기록에서 프로젝트 지식을 뽑아 Obsidian 위키에 정리하고 싶을 때"
       }
     },
     "ar9av/obsidian-wiki:skills/copilot-history-ingest/SKILL.md": {
@@ -3632,7 +3630,7 @@
     "ar9av/obsidian-wiki:skills/llm-wiki/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "85c72311db7cd8027278472ff911758a62bad6d9",
+      "skill_md_hash": "ee27bf10c6fc41909c607167add134c2530b5eff",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -3642,7 +3640,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "notes-calendar",
-        "summary_ko": "여러 자료를 읽어 하나의 Obsidian 위키로 정리하고, 새 자료가 들어올 때마다 기존 페이지를 갱신해 지식이 쌓이도록 구성하는 방법을 설명합니다. 원본 자료, 위키 페이지, 설정 규칙의 3층 구조와 카테고리, 출처 표기, 신뢰도와 생명주기 같은 관리 규칙을 다룹니다. 위키 구조를 처음 설계하거나 분류와 운영 방식을 정할 때 참고하는 기준 문서이며, 실제 수집과 질의 작업은 별도 스킬이 맡습니다.",
+        "summary_ko": "여러 소스를 읽어 하나의 누적되는 Obsidian 위키를 만드는 방식과 구조를 설명합니다. 카테고리, 프로젝트별 분류, 출처 기록, 신뢰도와 생명주기 같은 위키 운영 규칙을 어떻게 잡을지 판단할 때 기준을 제공합니다. 실제 수집이나 질의 작업은 별도 스킬로 나뉘어 있어, 이 스킬은 설계와 방침을 정하는 데 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3650,12 +3648,12 @@
             "researcher"
           ],
           "use_cases": [
-            "Obsidian 위키 설계",
-            "지식 베이스 구조화",
-            "출처 관리"
+            "지식 베이스 설계",
+            "Obsidian 위키 구조",
+            "출처 관리 규칙"
           ]
         },
-        "use_when": "여러 문서를 모아 Obsidian 지식 베이스를 새로 만들거나 카테고리와 폴더 구조를 어떻게 잡을지 고민될 때"
+        "use_when": "개인 지식 위키를 Obsidian으로 새로 설계하면서 폴더 구조와 문서 규칙을 정해야 할 때"
       }
     },
     "ar9av/paperorchestra:skills/literature-review-agent/SKILL.md": {
@@ -7814,31 +7812,32 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc-documents/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d4ba9220d5740362c6da041020a372bbf9e2e032",
+      "skill_md_hash": "c09b83e746579b4a97a33d082610aaf9eb9f3e23",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.25` followed by the relevant arguments below.",
+        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.27` followed by the relevant arguments below.",
         "network_evidence": "Package installation requires network access.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "공문의 날짜와 금액 표기, 예산 표의 계산을 공개된 짧은 발췌문 기준으로 점검하고 고칠 부분을 줄 번호와 함께 알려 줍니다. 파일을 다루려면 Node.js 환경에서 KorDoc CLI로 HWP와 HWPX 문서를 읽고, 보고서로 만들고, 양식을 채우고, 두 문서를 비교하고, 구조를 검증하는 절차를 안내합니다. 파일 작업 결과는 저장된 사본을 다시 열어 확인하도록 되어 있습니다.",
+        "summary_ko": "한국 공문의 날짜·금액 표기와 예산 표현의 산술 오류를 공개된 짧은 발췌문에서 검사합니다. 같은 저장소의 KorDoc CLI로 HWP, HWPX, PDF, Office 파일을 텍스트로 추출하고, 보고서 생성, 양식 채우기, 두 문서 비교, 구조 검증을 수행할 수 있습니다. 파일 작업은 Node.js 20 이상과 npm을 쓸 수 있는 코드 환경이 필요합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "writer"
           ],
           "use_cases": [
-            "공문 표기 점검",
-            "예산 표 계산 확인",
-            "HWP 문서 읽기",
-            "HWPX 양식 채우기",
-            "문서 비교"
+            "HWP 문서 변환",
+            "공문 양식 채우기",
+            "문서 비교",
+            "예산 표 검산",
+            "공문 표기 점검"
           ]
         },
-        "use_when": "기관에 제출할 공문 초안의 날짜와 금액 표기를 공개된 발췌문으로 점검하거나, 한글 문서 양식을 채워야 할 때"
+        "use_when": "한글(HWP/HWPX) 공문이나 예산 표를 텍스트로 옮기거나 양식의 빈칸을 채워야 할 때"
       }
     },
     "christitustech/titstack:.agents/skills/photocraft/SKILL.md": {
@@ -9968,6 +9967,35 @@
         "use_when": "Dagster 질문을 dagster-expert에 던졌는데 플러그인 이전 안내만 나와서 새 플러그인으로 바꿔야 할 때"
       }
     },
+    "dailydotdev/daily:skills/daily-dev-growth-routine/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "15ac3ae69c1d04a3f9c3c03507339d9572e89e53",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Make sure the scheduled run can reach daily.dev: it needs the daily.dev MCP server or an API token, wherever it runs.",
+        "category": "marketing",
+        "code_evidence": "If the founder agrees to change the strategy, run the daily-dev-content-strategy skill to update it.",
+        "network_evidence": "Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "social-media",
+        "summary_ko": "daily.dev 회사 페이지의 게시물 노출과 반응을 매일 확인해, 어제 노출이 최근 평균과 비교해 어땠는지, 어떤 글이 잘 읽혔는지, 진행 중인 부스트가 있는지를 몇 줄로 정리해 줍니다. 정한 게시 주기에 맞춰 다음 글을 올릴 시점도 알려 주고, 주간이나 월간 단위로 게시물 전략을 돌아보는 리뷰도 함께 제공합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer"
+          ],
+          "use_cases": [
+            "daily.dev 게시물 관리",
+            "회사 페이지 성과 보고",
+            "부스트 점검",
+            "게시 주기 관리"
+          ]
+        },
+        "use_when": "daily.dev 회사 페이지에 정기적으로 글을 올리면서 매일 성과 보고와 게시 시점 알림을 받고 싶을 때"
+      }
+    },
     "dangooy/trade-pipeline-skill:.claude/skills/trade-pipeline-init/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11055,17 +11083,17 @@
     "di-sukharev/loop-code-review-skill:loop-code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "672b11e32bb9dc8472a09859b1e2522bc60bc3bf",
+      "skill_md_hash": "5ab15f75d57d0f10c4fb62a6d2e03d499abeaaa9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Verify claims against actual definitions, types, and callers in the codebase instead of guessing from the diff.",
+        "code_evidence": "Fresh reviewer sub-agents find and fix material problems in code changes through independent review rounds.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "새로 시작한 리뷰어 하위 에이전트들이 코드 변경 전체를 독립적으로 검토하고, 요구사항 미충족, 버그, 회귀, 위험을 찾아 수정하는 과정을 여러 라운드 반복합니다. 발견 사항은 우선순위별로 채택 또는 기각하며, 검사가 통과하고 깨끗한 라운드가 끝나면 결과를 보고합니다. 커밋 전 변경분의 최종 점검에 쓸 수 있습니다.",
+        "summary_ko": "변경 사항을 커밋하기 전에 새 리뷰어 하위 에이전트가 독립적인 라운드로 코드 변경을 검토하고, 요구사항 충족 여부와 실질적인 버그·회귀·위험을 찾아 수정하게 합니다. 각 라운드는 이전 대화 없이 시작되며, 우선순위가 높은 지적만 반영하고 근거 없는 지적은 기각합니다. 깨끗한 라운드가 나오거나 최대 라운드에 도달하면 수정 내역, 실행한 검사, 남은 위험을 정리해 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11073,11 +11101,11 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "버그 점검",
-            "커밋 전 검토"
+            "커밋 전 검토",
+            "버그 점검"
           ]
         },
-        "use_when": "커밋하기 전에 코드 변경에서 놓친 버그나 요구사항 누락을 독립적인 리뷰로 한 번 더 확인해야 할 때"
+        "use_when": "커밋 전에 여러 파일에 걸친 코드 변경이 요구사항을 충족하는지와 버그가 없는지 독립적으로 확인하고 싶을 때"
       }
     },
     "dianel555/dskills:skills/agent-wiki/SKILL.md": {
@@ -12423,30 +12451,31 @@
     "e2e-inc/e2e:skills/e2e/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bdb7792691e218846b8f31c6e71191c710b907c2",
+      "skill_md_hash": "66ea181c91331e1e1f4d97399cc3ca4c71aadf29",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "rerun only the failing test with `npx e2e run tests/<file>.e2e.ts:<line> --action-timeout 5000 --retries 0`",
-        "network_evidence": "Report e2e bugs with `npx e2e feedback --type bug`",
+        "network_evidence": "online at https://e2e.com/docs when e2e is not installed yet",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "e2e는 웹, 모바일, 데스크톱, Electron 앱의 UI와 API 테스트를 작성하고 고치는 스킬입니다. 에이전트에게 맡길 목표 단계와 정해진 locator 단언을 함께 써서 사용자 흐름을 검증하는 테스트를 만들고, 실패하면 추적 기록을 읽어 원인을 찾아 고칩니다. 기존 Playwright나 Cypress 테스트를 옮기는 작업과 버그를 찾는 탐색 점검도 다룹니다.",
+        "summary_ko": "e2e 도구로 웹, 모바일, 데스크톱, Electron 앱의 end-to-end 테스트를 작성하고 실행하며 실패 원인을 추적합니다. 에이전트 단계와 정확한 요소 검증을 섞어 화면 흐름을 검사하고, 기존 Playwright나 Cypress 테스트를 단계적으로 옮기는 일도 다룹니다. 실행 중인 앱을 MCP로 직접 조작하거나 탐색형 버그 점검을 진행할 수도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "E2E 테스트 작성",
-            "테스트 마이그레이션",
-            "앱 실시간 점검",
-            "버그 탐색 테스트"
+            "테스트 스위트 마이그레이션",
+            "탐색형 버그 점검",
+            "실패 테스트 디버깅"
           ]
         },
-        "use_when": "웹이나 모바일 앱의 end-to-end 테스트를 새로 작성하거나 기존 Playwright, Cypress 테스트를 e2e로 옮겨야 할 때"
+        "use_when": "기존 테스트 스위트를 e2e로 옮기거나 웹·모바일 화면의 주요 흐름을 자동 테스트로 만들어야 할 때"
       }
     },
     "eachlabs/skills:skills/eachlabs-face-swap/SKILL.md": {
@@ -23572,31 +23601,31 @@
     "lidge-jun/opencodex:skills/ocx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9b01d7b5f2ee2bd3d23413e0fd15278fbf55e27",
+      "skill_md_hash": "7bd00710c4483ed28aa7be18878c1de2f76d1423",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "ocx help models",
+        "category": "ai-agents",
+        "code_evidence": "ocx help                         # compact root",
         "network_evidence": "ocx capabilities --route '/api/providers/{provider}/model-costs' --json",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "실행 중인 opencodex 프록시를 ocx 명령으로 운영하는 방법을 안내합니다. 오프라인 도움말로 작업 위치를 찾고, 계정 풀, 공급자, 모델, 라우팅, 사용량 보고서, 관리 API 상태를 읽거나 바꿀 때 준비 상태와 버전을 먼저 확인하는 순서를 따릅니다. 별표 누르기, 액세스 키 생성, 유료 배치 제출처럼 사용자가 직접 해야 하는 단계는 에이전트가 맡지 않고 넘깁니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "opencodex 프록시의 계정 풀, 제공자, 모델, 라우팅, 사용량 보고서를 ocx CLI로 점검하고 관리하는 절차를 안내합니다. 도움말은 서버 없이 오프라인으로 찾고, 실제 관리 작업은 상태와 준비 상태를 먼저 확인한 뒤 진행합니다. 쓰기 작업의 결과는 설정을 다시 읽어 검증하도록 정리되어 있습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "프록시 운영",
             "계정 풀 관리",
-            "모델 및 공급자 설정",
-            "라우팅 점검",
-            "사용량 확인"
+            "제공자와 모델 설정",
+            "라우팅 점검"
           ]
         },
-        "use_when": "실행 중인 opencodex 프록시의 계정 풀이나 공급자 설정, 모델 목록을 확인하거나 고쳐야 할 때"
+        "use_when": "opencodex 프록시에서 계정 풀이나 제공자 설정을 바꾸기 전에 현재 상태를 확인해야 할 때"
       }
     },
     "lintendo/axhub-skills:skills/extract-page-data/SKILL.md": {
@@ -30019,6 +30048,35 @@
           ]
         },
         "use_when": "특정 주제의 선행연구 논문을 찾아 문헌 검색 보고서와 참고문헌 목록으로 정리해야 할 때"
+      }
+    },
+    "o2eg/prompt-and-agent-engineering:skills/release-verification/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2ed03c545ba2158e073a4d00d133ab49a8852be9",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "devops",
+        "code_evidence": "Trace the same representative input through the required environments.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "release",
+        "summary_ko": "릴리스 후보 빌드가 실제로 검증 시나리오를 처리했는지 로컬, CI, 스테이징 결과를 대조해 확인합니다. 요청이나 작업 ID를 실제 실행 프로세스까지 추적해 버전과 결과물을 확인하고, 필수 조건 충족 여부에 따라 진행이나 보류를 권고합니다. 카나리 배포와 롤백 시 트래픽과 스키마 호환성도 점검합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "릴리스 검증",
+            "배포 후보 점검",
+            "카나리 배포 판단",
+            "롤백 확인"
+          ]
+        },
+        "use_when": "여러 환경에서 나온 테스트 결과가 서로 달라 배포 후보가 다음 단계로 넘어가도 되는지 판단해야 할 때"
       }
     },
     "obie/skills:skills/ai-character-imaging/SKILL.md": {
@@ -44306,31 +44364,31 @@
     "yuan1z0825/nature-skills:skills/nature-downloader/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d9f01518185898ae671a4c97ec7370eb4702b613",
+      "skill_md_hash": "7ffcbeef44b289c99385d73b8115cf7f0707b763",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Elsevier, Springer Nature, IEEE 출판사 API 키가 있어야 해당 출판사 API 경로를 쓸 수 있습니다.",
-        "category": "documents",
+        "account_evidence": "Publisher API keys: Give the user the official registration link: Elsevier `https://dev.elsevier.com/`",
+        "category": "research",
         "code_evidence": "node scripts/batch_download.mjs --dois \"10.1007/s00122-021-03957-1,10.1111/pbi.14066\" --no-si --out \"<project>\"",
-        "network_evidence": "node scripts/batch_download.mjs --title \"Attention Is All You Need\" --open-access --no-si --out \"<project>\"",
+        "network_evidence": "Use `--pdf-url` when the user supplies a known legitimate OA PDF URL.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "pdf",
-        "summary_ko": "연구 논문의 전문(PDF)을 합법적인 경로로 찾아 내려받는 도구입니다. 공개 접근(OA) 저장소와 출판사 API를 먼저 확인하고, 중국어 문헌은 CNKI, 나머지는 사용자 기관의 도서관 로그인 상태를 재사용하는 방식으로 찾습니다. 여러 논문을 DOI나 제목 목록으로 받아 결과를 매니페스트에 정리하며, 보충자료(SI) 포함 여부는 실행 전에 확인합니다.",
+        "subcategory": "academic",
+        "summary_ko": "해외 학술 논문의 전문(PDF)을 합법적인 경로로 찾아 내려받는 스킬입니다. 중국어 논문은 CNKI에서, 영문 논문은 출판사 API나 공개 OA 저장소를 먼저 확인하고, 필요하면 사용자의 기관 인증 브라우저 세션을 통해 받습니다. 보충 자료(SI) 포함 여부를 먼저 묻고, 결과를 manifest.json에 경로와 상태별로 기록합니다. 기관 브라우저 경로는 논문 수와 시간당 요청량이 제한되며, 인증이나 차단 신호가 나오면 수동 다운로드 목록을 제시합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "writer"
+            "general"
           ],
           "use_cases": [
-            "논문 PDF 다운로드",
-            "학술 자료 수집",
-            "보충자료 확보",
-            "출판사 API 활용"
+            "학술 논문 PDF 다운로드",
+            "CNKI 논문 수집",
+            "보충 자료 수집",
+            "OA 논문 검색"
           ]
         },
-        "use_when": "DOI나 제목으로 정리한 논문 목록의 PDF를 기관 도서관 권한 안에서 한꺼번에 받아야 할 때"
+        "use_when": "연구 논문 DOI나 제목 목록을 주고 합법적으로 열람 가능한 PDF를 한꺼번에 모아야 할 때"
       }
     },
     "yunshiro/yunn-skills:skills/html-plan/SKILL.md": {
@@ -45370,10 +45428,10 @@
       "reason": "reassurance in prose",
       "skill_md_hash": "6c6940afd5fabc36ba145dd974c9f38efab444d9"
     },
-    "ar9av/obsidian-wiki:skills/claude-history-ingest/SKILL.md": {
+    "ar9av/obsidian-wiki:skills/copilot-history-ingest/SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "002f483ef148cd827be9f6ee91984d2968c74415"
+      "skill_md_hash": "c9c7604e57908b3c2edada4c870213c33ebaa021"
     },
     "arman-kudaibergenov/1c-ai-development-kit:.claude/skills/1c-test-runner/SKILL.md": {
       "prompt_version": "v6",

@@ -14022,29 +14022,30 @@
     "finom/vovk:skills/authorization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a4a684ab207f49a1ed889aa96efb9484cf1aad6b",
+      "skill_md_hash": "128d3bf370494bb299c679ef7a5d35d554cea7f7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "security",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "Vovk.ts 프로시저 앞에 authGuard 데코레이터를 붙여 누가 호출할 수 있는지 정하는 방법을 안내합니다. 로그인하지 않으면 401, 권한이 없으면 403을 돌려주도록 권한 검사 표를 만들고, 작성자만 수정하는 엔드포인트나 본인 목록 조회처럼 상황에 맞는 접근 제어를 구성하는 법을 보여 줍니다. 페이지에서 같은 프로시저를 호출할 때 검사를 반복하지 않는 방법도 다룹니다.",
+        "subcategory": "auth",
+        "summary_ko": "Vovk.ts 프로시저에 권한 검사를 붙이는 방법을 정리한 스킬입니다. 로그인하지 않은 요청에는 401, 권한이 없는 요청에는 403을 돌려주는 authGuard 데코레이터를 만들고, 작성자 본인 확인처럼 행 단위 권한은 한 번 조회한 데이터를 요청 메타에 담아 핸들러와 서비스에 넘기는 흐름을 보여 줍니다. 목록은 서비스 쿼리에서 사용자 기준으로 거르고, 페이지에서 .fn()으로 호출해도 같은 검사가 적용되도록 구성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "API 접근 제어",
-            "권한 검사",
-            "Vovk.ts 백엔드"
+            "API 접근 권한 설정",
+            "작성자 전용 수정 제한",
+            "관리자 전용 기능 보호",
+            "로그인 여부에 따른 401·403 응답"
           ]
         },
-        "use_when": "Vovk.ts API에서 작성자만 수정하거나 관리자만 삭제하도록 접근 권한을 나눠야 할 때"
+        "use_when": "작성자만 글을 수정하거나 관리자만 삭제할 수 있도록 API 엔드포인트를 보호해야 할 때"
       }
     },
     "finom/vovk:skills/config/SKILL.md": {
@@ -18517,6 +18518,36 @@
         "use_when": "순위가 밀린 기존 블로그 글을 경쟁 글과 비교해 다시 쓰고 싶을 때"
       }
     },
+    "imagine-art/skills:skills/ads-create/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8ea60aacc10a7d8a06ddab825a67fc2499c9df3e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": "Call `list_options` (kinds `format` and `hook`) to name the closest studio format and hook so the user can pick them in the card; show names only.",
+        "network_evidence": "Let the progress cards update themselves. Then list what was made, what is still to make, and say plainly",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "제품 정보와 고객 후기를 바탕으로 서로 다른 광고 컨셉을 나누고, 훅과 대본, 플랫폼별 광고 문구를 작성합니다. 확인된 근거만 사용하며, 승인을 받은 뒤 영상 광고 스튜디오와 정지 이미지 광고를 만들어 줍니다. 광고 플랫폼에 업로드하지는 않습니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "광고 컨셉 기획",
+            "광고 문구 작성",
+            "영상 광고 제작",
+            "정지 이미지 광고"
+          ]
+        },
+        "use_when": "신제품 광고를 여러 컨셉으로 만들어 메타나 구글에 올리기 전 문구와 시안이 필요할 때"
+      }
+    },
     "immamdouhaboammar/motion-graphics-skills:skills/assetseeker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -20087,31 +20118,30 @@
     "joe-bell/skills:skills/elron/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c83628cdc780efcea87408d02481a297bbf6909",
+      "skill_md_hash": "319773c129aee3d4cfebab526db9e111749bf596",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "health-lifestyle",
+        "category": "other",
         "code_evidence": "python3 scripts/elron.py stops [QUERY]",
-        "network_evidence": "come from the public Ridango API at `api.ridango.com`; live running data comes",
+        "network_evidence": "Timetables, fares and farecard balances come from the public Ridango API at `api.ridango.com`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "lifestyle",
-        "summary_ko": "엘론(Elron) 열차의 에스토니아 및 라트비아 국경 구간 시간표, 요금, 환승 경로를 찾아 주고, 운행 중인 열차의 지연 상태와 위치를 지도로 보여 줍니다. 자주 쓰는 출발역과 Ühiskaart 교통카드를 기억해 두고 다음 열차와 카드 잔액을 바로 알려 줍니다.",
+        "subcategory": "misc",
+        "summary_ko": "에스토니아 열차(Elron)의 출발 시간, 요금, 환승 경로를 조회하고, 운행 중인 열차의 지연 상황과 위치를 지도에서 확인하게 해 줍니다. 자주 가는 출발역과 Ühiskaart 교통카드를 저장해 두면 다음부터 역 이름 없이도 답을 받고 카드 잔액을 바로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "기차 시간표 조회",
-            "열차 요금 확인",
-            "엘론 실시간 운행 확인",
-            "교통카드 잔액 확인",
-            "환승 경로 찾기"
+            "열차 시간표 조회",
+            "요금 확인",
+            "운행 중 열차 지연 확인",
+            "교통카드 잔액 조회"
           ]
         },
-        "use_when": "탈린이나 타르투로 가는 다음 엘론 열차 시간과 지연 여부를 알고 싶을 때"
+        "use_when": "에스토니아에서 타르투행 다음 열차가 몇 시에 출발하는지, 또는 지금 탄 열차가 얼마나 늦었는지 알고 싶을 때"
       }
     },
     "jordan-gibbs/hyperresearch:skills/deep-research/SKILL.md": {
@@ -24251,29 +24281,30 @@
     "maxritter/qualitylayer:docs/site/skills/website-screenshots/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b50bc447afd34788993acfa4ec3b16debd405c32",
+      "skill_md_hash": "8db9ec592cb6f5cbfca1dbfbbc50aa18c8cff6af",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "design",
+        "category": "documents",
         "code_evidence": "From `docs/site/`, run `npm run screenshots`. It starts and closes its own",
-        "network_evidence": "This skill updates local assets. Commit, deploy and replace Claude Design",
+        "network_evidence": "task in acme/platform from request to merged pull request, the same content the",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "QualityLayer 웹사이트와 README에 실리는 스크린샷을 앱 UI가 바뀐 뒤 다시 찍어 갱신하는 스킬입니다. 하나의 결제 작업 이야기를 따라 라이트와 다크 테마, 데스크톱과 휴대폰 화면을 고해상도로 캡처하고, 이미지와 대체 텍스트가 같은 이야기를 전하는지 함께 확인하도록 안내합니다. 실패한 장면은 이전 이미지를 유지하며, 확인이 끝나면 로컬 이미지 파일을 갱신합니다.",
+        "subcategory": "presentation",
+        "summary_ko": "QualityLayer 웹사이트와 README에 들어가는 스크린샷을 앱 실제 화면에서 다시 캡처합니다. 청구 기능 하나를 요청부터 병합된 PR까지 따라가는 데모 시나리오를 여러 장면으로 나눠 라이트와 다크 테마, 데스크톱과 모바일 크기로 찍고, 결과 이미지와 캡처 목록을 함께 검토할 수 있게 정리합니다. 장면이 실패하면 마지막 정상 이미지가 그대로 남습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "스크린샷 갱신",
-            "웹사이트 이미지 관리",
-            "README 이미지"
+            "웹사이트 이미지 제작",
+            "README 이미지 관리"
           ]
         },
-        "use_when": "QualityLayer UI를 바꾼 뒤 웹사이트와 README의 스크린샷을 최신 화면으로 맞춰야 할 때"
+        "use_when": "QualityLayer 앱 UI가 바뀌어 웹사이트와 README의 스크린샷을 최신 화면으로 다시 찍어야 할 때"
       }
     },
     "maxvaega/skillkit:examples/skills/markdown-formatter/SKILL.md": {
@@ -32614,7 +32645,7 @@
     "remotion-dev/skills:skills/remotion-best-practices/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b25178cd42d83443721c247c84376b79014bbcd9",
+      "skill_md_hash": "3501ecd1f60d7b6da8accd2363f2b43805d41584",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -32624,7 +32655,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Remotion으로 영상을 만들 때 참고할 라우터 스킬입니다. 영상 생성, 프로젝트 설정, 요소 설치, 지도, 캡션, 렌더링, 라이선스 등 작업 종류에 맞는 하위 스킬 문서를 찾아 연결합니다. 사용자 파일을 함부로 덮어쓰지 않도록 변경 전 확인하는 원칙도 함께 안내합니다.",
+        "summary_ko": "Remotion으로 영상을 만들 때 참고할 라우터 스킬입니다. 새 영상 제작, 프로젝트 설정, 요소와 지도, 캡션, 인터랙티비티, Studio 미리보기, 렌더링, 문서 조회, 라이선스, 업그레이드 등 작업 종류에 맞는 하위 가이드를 찾아 불러옵니다. 사용자의 요청에 따라 필요한 가이드를 골라 진행하며, 렌더링은 사용자가 명시적으로 요청할 때만 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32632,14 +32663,12 @@
             "designer"
           ],
           "use_cases": [
-            "영상 제작",
-            "Remotion 프로젝트 설정",
-            "자막 작업",
-            "지도 애니메이션",
-            "Remotion 문서 찾기"
+            "Remotion 영상 제작",
+            "Remotion 가이드 찾기",
+            "영상 미리보기"
           ]
         },
-        "use_when": "Remotion으로 만든 영상 프로젝트에서 자막, 지도, 미리보기, 렌더링 등 세부 작업을 어떤 문서로 처리할지 정해야 할 때"
+        "use_when": "React 코드로 영상을 만들거나 고치는데 어떤 Remotion 가이드를 따라야 할지 정해야 할 때"
       }
     },
     "resciencelab/opc-skills:skills/logo-creator/SKILL.md": {
@@ -41524,35 +41553,6 @@
         "use_when": "커피나 차의 향 묘사를 공정 조건과 연결해 어떤 요인이 풍미 변화에 관여했는지 살펴봐야 할 때"
       }
     },
-    "yanauto/broco:skills/broco/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ddbe13a093400e575d87d71aae8ee56fe342a5ab",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "top-level `warnings` explains sign-in/install commands for allowed workers that are missing or signed out.",
-        "category": "ai-agents",
-        "code_evidence": "`{{launcher}} say research \"the task\" --worker WORKER --model MODEL --effort LEVEL --bg --json`",
-        "network_evidence": "Cross-vendor review: `{{launcher}} review NAME [--by OTHER_WORKER] [--model MODEL] [--bg] [--json]`",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 코딩 CLI를 broco로 불러 작업을 나눠 맡기는 스킬입니다. 내 모델의 사용량이 빠듯하거나 다른 벤더 모델의 눈으로 변경분을 검토받고 싶을 때, 이미지·오디오·PDF를 읽어야 할 때, 여러 파일을 조각내 일괄 처리할 때 다른 워커에게 일을 넘기고 결과를 받아 정리합니다. 워커 선택, 리뷰 요청, 완료 기록까지 순서대로 안내합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "교차 모델 코드 리뷰",
-            "병렬 코드 수정",
-            "모델 사용량 분산",
-            "대량 파일 일괄 처리"
-          ]
-        },
-        "use_when": "내 모델의 사용량이 빠듯할 때 무거운 코딩 작업을 다른 CLI에 넘기거나, 다른 벤더 모델의 교차 검토를 받아야 할 때"
-      }
-    },
     "yang0/handraw-style:skills/couple-photo-orchestrator/skills/kefu/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -43196,7 +43196,7 @@
     "deusyu/translate-book:SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "bf894ad519f02638f0466907c1986b72e6209fba"
+      "skill_md_hash": "54440c39cb124dfa87dae776e8b3754b2cc432b4"
     },
     "dminghao12-dotcom/bluewhite-ppt-skills:blue-report-ppt/SKILL.md": {
       "prompt_version": "v6",
@@ -43362,11 +43362,6 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "4c45c11f933ba4ec15dd056f8e5048eb2fd0fd0b"
-    },
-    "yanauto/broco:skills/broco/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "79246c710faaa7cc6ac9a08c1e3eba65e7fd2b31"
     },
     "yuan1z0825/nature-skills:skills/nature-paper-card/SKILL.md": {
       "prompt_version": "v6",

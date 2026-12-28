@@ -441,7 +441,7 @@
     "activeing123/mcptoon:claude-code-plugin/skills/mcptoon/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "582343c8e14609c8742ef60ed8f375d15807a59b",
+      "skill_md_hash": "0dd45cdf04318cefe937481d6a03d1765f3f315a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -451,7 +451,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mcp",
-        "summary_ko": "여러 MCP 서버의 도구 목록을 짧은 이름 색인으로 줄여 보여 주고, 작업에 맞는 도구 몇 개만 골라 주며, 필요한 도구의 스키마만 꺼내 호출하도록 돕습니다. 스킬 카탈로그와 문서 폴더도 같은 방식으로 필요한 항목만 찾아 주어 에이전트가 읽는 양을 줄입니다. 도구가 사라진 것처럼 보이거나 결과가 잘렸을 때 원인을 설명하고 설정을 되돌리는 방법도 안내합니다.",
+        "summary_ko": "여러 MCP 서버의 도구 목록을 짧은 이름 색인으로 압축해 보여 주고, 작업에 맞는 도구 몇 개만 골라 호출하도록 돕습니다. 도구 스키마 전체를 한꺼번에 읽지 않아 대화마다 쓰는 토큰을 줄이며, 필요한 도구의 상세 스키마만 따로 확인한 뒤 호출합니다. 스킬과 문서 폴더도 같은 방식으로 필요한 것만 찾아 여는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -460,12 +460,12 @@
           ],
           "use_cases": [
             "MCP 도구 목록 압축",
-            "도구 선택",
-            "스킬 카탈로그 관리",
-            "문서 폴더 탐색"
+            "도구 선택과 호출",
+            "토큰 절약",
+            "스킬 카탈로그 관리"
           ]
         },
-        "use_when": "MCP 도구가 너무 많아 에이전트가 컨텍스트를 낭비하거나 엉뚱한 도구를 고를 때"
+        "use_when": "도구가 많아 에이전트가 자꾸 잘못된 MCP 도구를 고르거나 컨텍스트 창이 도구 스키마로 가득 찰 때"
       }
     },
     "adaptyteam/paywall-expert:SKILL.md": {
@@ -2883,7 +2883,7 @@
     "archcore-ai/archcore:plugins/archcore-copilot/skills/document/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "73c03d6d5b0c78a3cd6974124f55d63598c0bdae",
+      "skill_md_hash": "0754ec5d77b035015ac5c19c6dcd93ed77658b0c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -2893,21 +2893,21 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "이미 내린 기술 결정, 기존 코드의 동작, 외부에서 받은 조사 자료를 .archcore 문서로 기록합니다. 결정이면 규칙, ADR, RFC 중 맞는 형식을 고르고, 코드라면 명세·가이드 등으로 현재 상태를 정리하며, 자료라면 조사 보고서나 근거 문서로 보관합니다. 기록 전에 기존 문서를 찾아 중복을 확인하고 관련 문서와의 연결도 설정합니다.",
+        "summary_ko": "이미 내린 기술 결정, 기존 코드의 동작, 외부에서 받은 조사 자료를 문서로 남깁니다. 결정은 규칙이나 ADR로, 코드는 명세나 가이드로 정리하고 자료는 그대로 보관하며, 문서 사이의 연결도 함께 기록합니다. 아직 정하지 않은 계획은 다루지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "기술 결정 기록",
-            "ADR 작성",
-            "기존 코드 문서화",
-            "조사 자료 정리"
+            "결정 기록",
+            "코드 문서화",
+            "조사 자료 보관",
+            "ADR 작성"
           ]
         },
-        "use_when": "팀이 PostgreSQL을 쓰기로 정한 결정과 그 이유를 ADR로 남겨야 할 때"
+        "use_when": "팀이 PostgreSQL을 쓰기로 정한 이유를 나중에 찾을 수 있도록 결정 기록을 남겨야 할 때"
       }
     },
     "archive228/loopkit:skills/broken-window-check/SKILL.md": {
@@ -16206,31 +16206,63 @@
     "innei/artideck:skills/artifacts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5e0e83738defbe33e29149e55906c749344d1f7f",
+      "skill_md_hash": "a8c75a1c6cbcf2ccba59440d71c9fbff146c47f1",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Signing in prints a code and an address: give both to your human partner, who confirms the code on any device signed in to Artideck Cloud, such as their phone;",
+        "account_evidence": "When they want a link that opens outside this machine, publish it to Artideck Cloud.",
         "category": "ai-agents",
-        "code_evidence": "adeck start --background --project-dir /path/to/project --artifact document/retry-policy --purpose design --discipline backend",
-        "network_evidence": "Run start again only immediately before sharing a link; add `--open` when your human partner asks to have the page opened.",
+        "code_evidence": "Run it before a new artifact's first file.",
+        "network_evidence": "Signing in prints a code and an address: give both to your human partner",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Artideck 앱에서 문서, 슬라이드, 화이트보드, HTML 페이지, 아트보드, 검증 보고서, 데이터 리포트, 표, 영상 스토리보드 같은 결과물을 로컬 파일로 만들고 브라우저에서 함께 보며 고칠 수 있게 합니다. 서버가 파일 변경을 실시간으로 반영하고, 댓글과 선택을 받아 반영한 뒤 검사합니다. 필요할 때만 Artideck Cloud에 공개 링크로 게시합니다.",
+        "summary_ko": "Artideck 앱에서 설계 문서, 기술 계획, 리뷰, 슬라이드, 화이트보드, 인터랙티브 HTML, 데이터 리포트, 검증 보고서, 영상 스토리보드 같은 시각적 결과물을 만들고 실시간으로 갱신하는 방법을 안내합니다. 결과물 유형을 고른 뒤 로컬 페이지를 열고 파일을 편집하며, 사용자의 댓글과 선택을 읽어 반영하고 필요할 때 Artideck Cloud에 공유 링크로 게시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "product",
+            "designer"
           ],
           "use_cases": [
             "설계 문서 작성",
-            "화면 목업 공유",
-            "댓글 반영",
-            "클라우드 게시"
+            "시각 결과물 공유",
+            "댓글 피드백 반영",
+            "Artideck Cloud 게시"
           ]
         },
-        "use_when": "설계 문서나 기술 제안을 파일 경로 없이 공유 가능한 페이지로 정리해 동료의 댓글을 받아야 할 때"
+        "use_when": "기술 설계나 조사 내용을 파일 경로 없이 문서로 정리해 달라고 요청받았을 때"
+      }
+    },
+    "innei/artideck:skills/product-structure/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "572d663e831e97008707bddd721c2c73d7249c5b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "제품이나 기능에 어떤 페이지가 있고, 각 페이지가 무엇을 담으며, 사용자가 빈 상태·실패·오프라인 같은 상태를 거쳐 페이지 사이를 어떻게 오가는지 화면을 그리기 전에 정리합니다. 핵심 작업 경로를 먼저 세우고 그에 따라 페이지, 상태, 흐름을 차례로 채워 나갑니다. 기존 앱을 점검할 때는 누락된 상태와 막힌 흐름을 찾아 근거와 함께 개선안을 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "product",
+            "developer"
+          ],
+          "use_cases": [
+            "페이지 구조 설계",
+            "화면 흐름 정리",
+            "앱 상태 누락 점검",
+            "기능 추가 설계"
+          ]
+        },
+        "use_when": "새 기능을 화면 디자인에 들어가기 전에 어떤 페이지와 흐름이 필요한지 정리해야 할 때"
       }
     },
     "innei/skill:skills/automation/profiling-electron-startup/SKILL.md": {
@@ -20893,7 +20925,7 @@
     "limczhh/miuix-skill:miuix-guidelines/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "77ebffa03cecb1c6cb716a58ff94fc27f3925f9d",
+      "skill_md_hash": "5c965140bbfee09bb63fef4cbb89e1de544cc770",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -20903,7 +20935,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "Miuix 라이브러리로 만드는 안드로이드 화면과 앱 셸의 구조를 잡아 주는 디자인 가이드입니다. 페이지의 스크롤 주체, 제목과 카드 간격, 상태 표시줄 영역 처리, 화면 크기별 내비게이션, 설정 화면의 의존 항목과 팝업 규칙을 정리해 줍니다. 기존 화면을 검토하거나 리팩터링할 때 어떤 규칙을 지켜야 하는지 항목별로 확인할 수 있습니다.",
+        "summary_ko": "Miuix 안드로이드 UI 라이브러리로 페이지와 앱 셸을 설계하고 검토할 때 화면 구조, 간격, 상태 표시줄 처리, 내비게이션, 설정 화면 규칙을 정리해 줍니다. 기존 화면을 감사할 때는 무엇을 유지하고 무엇을 바꿀지 구분해 점검 순서를 제시하며, 정확한 API 확인은 miuix-components 스킬에 맡깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20911,13 +20943,13 @@
             "designer"
           ],
           "use_cases": [
-            "Miuix 화면 설계",
-            "안드로이드 UI 검토",
-            "설정 페이지 구성",
-            "앱 셸 내비게이션"
+            "Miuix 페이지 설계",
+            "안드로이드 UI 점검",
+            "앱 셸 구성",
+            "설정 화면 구조화"
           ]
         },
-        "use_when": "Miuix로 만든 안드로이드 설정 페이지나 탭 구조 화면의 간격과 내비게이션을 점검하고 고쳐야 할 때"
+        "use_when": "Miuix로 만든 안드로이드 화면의 레이아웃이 어수선하거나 설정 페이지 구조를 새로 잡아야 할 때"
       }
     },
     "lingzhi227/agent-research-skills:skills/backward-traceability/SKILL.md": {
@@ -21423,19 +21455,19 @@
     "lother13501350/throughline:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fb88da2a336ee12d8147cf836a9ebbacc4ed9628",
+      "skill_md_hash": "c42386614acd5e96f70c14e6b4ec455aa286e824",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Before the first film on a computer ... `TL setup` installs it (Node 20.9+, Python 3.10+ and ffmpeg must be there)",
+        "code_evidence": "TL doctor says what is missing, TL setup installs it (Node 20.9+, Python 3.10+ and ffmpeg must be there)",
         "network_evidence": "Run `TL update` before anything else.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "제품 이름이나 URL만 주면 제품의 핵심 흐름과 실제 로고를 조사해 16:9 브랜드·제품 영상을 처음부터 끝까지 만듭니다. 한 가지 아이디어로 장면이 이어지고 마지막에 로고로 모이는 콘티를 짜고, 실사 영상 가공, 코드로 만든 모션, 음악과 효과음까지 작업합니다. 완성 전에 재생 가능한 HTML 미리보기로 승인을 받고, 승인 후 1080p60 최종본과 내레이션 믹스를 만듭니다.",
+        "summary_ko": "제품 이름이나 URL만 주면 제품의 핵심 흐름과 실제 로고를 조사해, 하나의 아이디어로 이어지는 브랜드·제품 영상을 처음부터 끝까지 만듭니다. 콘티를 로고에 맞춰 거꾸로 짜고, 실사 소재를 가공하고, 모션과 음악·효과음을 입힌 뒤, 먼저 브라우저에서 열어 볼 수 있는 미리보기를 보여 주고 승인을 받으면 1080p 최종본과 해설 음성 믹스까지 완성합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
             "marketer"
@@ -21444,10 +21476,10 @@
             "브랜드 영상 제작",
             "제품 소개 영상",
             "모션그래픽",
-            "런칭 영상"
+            "광고 영상"
           ]
         },
-        "use_when": "제품 소개 영상이나 런칭 영상을 처음부터 만들어야 하는데 콘티와 모션 작업을 맡기고 싶을 때"
+        "use_when": "제품 소개 영상이나 런칭 영상을 처음부터 만들어야 하는데 편집 기술이 없을 때"
       }
     },
     "louisedesadeleer/cut-video:SKILL.md": {
@@ -22796,32 +22828,31 @@
     "maxritter/qualitylayer:qualitylayer/src/skills/ql-artifact/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "910ff015e9fa9b45cb22f1e9a512eb6bef60acb4",
+      "skill_md_hash": "1f697b4ef5e448b4fc8a627a5fd5f9a75e813ce9",
       "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
+        "accesses_network": true,
+        "account_evidence": "Without a ShipStatic key the link ends after about three days and cannot be deleted; with one, `--days <n>` or `--no-end` sets its end",
         "category": "design",
-        "code_evidence": "The binary: `{{QUALITYLAYER_BIN}}`. Use this path for `qualitylayer` commands.",
-        "network_evidence": null,
+        "code_evidence": "qualitylayer artifact check <name> --render",
+        "network_evidence": "qualitylayer artifact share <name> [--project] [--password]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "QualityLayer 아티팩트를 만들고, 열고, 고치는 작업을 한곳에서 다룹니다. 태스크나 프로젝트의 초안과 장기 보관되는 라이브러리 아티팩트를 목록으로 확인하고, 이름 변경, 복사, 보관, 삭제를 할 수 있습니다. 완성한 디자인은 검토를 거쳐 나온 문제를 한 번에 고치고, 렌더링과 화면 캡처로 결과를 점검합니다.",
+        "summary_ko": "QualityLayer 프로젝트 안에서 화면 시안, 문서, 프로토타입 같은 아티팩트를 만들고 열고 고치는 작업을 돕습니다. 프로젝트의 기존 구성 요소와 규칙을 먼저 확인한 뒤 초안을 작성하고, 렌더링과 스크린샷으로 점검하며, 검토 결과를 반영합니다. 이름 변경, 복사, 보관, 삭제 같은 관리도 할 수 있습니다. 워크플로 전체를 시작하지는 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "아티팩트 관리",
-            "화면 시안 검토",
-            "디자인 피드백 반영",
-            "렌더링 확인"
+            "화면 시안 작성",
+            "프로토타입 제작",
+            "아티팩트 검토",
+            "디자인 산출물 관리"
           ]
         },
-        "use_when": "화면 시안을 검토 요청에 따라 여러 페이지에 걸쳐 고치고 최종 확인해야 할 때"
+        "use_when": "QualityLayer 프로젝트에서 화면 시안이나 문서 초안을 만들거나 기존 아티팩트에 피드백을 반영해야 할 때"
       }
     },
     "maxvaega/awesome-skills:app-analytics-strategist/SKILL.md": {
@@ -27040,6 +27071,93 @@
         "use_when": "제품 소개나 기능 시연용 프로모 영상을 Remotion으로 직접 만들어야 할 때"
       }
     },
+    "o2eg/prompt-and-agent-engineering:skills/architecture-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fd6d5bba80db62ccf2bd75d9949a5edf8e8b32ce",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Establish the base and candidate revisions, including relevant staged, unstaged and new files.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "변경 하나를 진입점부터 결정 주체와 원본 데이터까지 따라가며 중복 규칙, 상충하는 원천, 깨진 모듈 경계, 호환성 위험, 유지 비용만 키우는 추상화를 찾습니다. 각 발견 사항은 재현 가능한 실패나 정확히 특정된 추적과 연결하며, 수정 요청이 없으면 코드를 바꾸지 않는 읽기 전용으로 진행합니다. 호환 정책처럼 판단이 갈리는 부분은 질문으로 남깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "아키텍처 리뷰",
+            "중복 로직 점검",
+            "모듈 경계 점검",
+            "호환성 위험 검토"
+          ]
+        },
+        "use_when": "여러 모듈에 걸친 변경이나 새 저장소, 공용 추상화를 머지하기 전에 구조적 위험을 점검해야 할 때"
+      }
+    },
+    "o2eg/prompt-and-agent-engineering:skills/engineering-mentor/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f7b1aa36dfd2a9752c85d2c0385d66d76af3e385",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "learning",
+        "summary_ko": "엔지니어가 낯설거나 에이전트가 작성한 코드의 동작을 스스로 예측하고 검증하도록 돕는 멘토링 스킬입니다. 입력 하나를 실제 코드 경로로 추적하고, 서로 다른 두 설명이 다른 결과를 낳도록 작은 테스트를 설계합니다. 힌트, 단계별 설명, 설계 검토 중 원하는 수준의 도움을 골라 진행할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "코드 이해",
+            "디버깅 연습",
+            "설계 검토",
+            "학습 멘토링"
+          ]
+        },
+        "use_when": "낯선 코드의 상태 변화를 이해하지 못해 직접 예측하고 확인하는 연습이 필요할 때"
+      }
+    },
+    "o2eg/prompt-and-agent-engineering:skills/project-onboarding/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a73194771be35175fbd909b96a81a78be880cf66",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "If the task is a handoff, rerun the previous session's last relevant check when safe.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "낯선 저장소나 하위 시스템을 변경하기 전에 구조와 결정 지점을 파악하고, 프로젝트 지침 파일과 적용 범위를 정리합니다. 사용자 화면, CLI, API에서 시작해 결과가 확정되는 지점까지 따라가며, 기존 검사 중 가장 작은 것을 골라 같은 결과를 반복해서 확인할 수 있는 절차를 만들어 줍니다. 기준선, 확인하지 못한 부분, 다음으로 풀어야 할 질문을 보고서로 남겨 새 세션에서도 이어서 작업할 수 있게 합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "저장소 파악",
+            "프로젝트 지침 확인",
+            "동작 재현",
+            "작업 인수인계"
+          ]
+        },
+        "use_when": "낯선 저장소에서 기능을 고치기 전이나 다른 사람에게 작업을 넘겨받은 직후, 특정 사용자 동작을 재현할 방법을 찾아야 할 때"
+      }
+    },
     "obra/superpowers-skills:skills/collaboration/executing-plans/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28273,31 +28391,31 @@
     "orchestratorinc/agent-orchestrator:backend/internal/skillassets/using-ao/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e917e90ca446e392e0b9dd15878182df7d9e0867",
+      "skill_md_hash": "bc13ac10b325fe547f46152d458281c538e8cba8",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "GitHub",
         "category": "ai-agents",
-        "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project; exit `10` lists what a person must do in `next_actions`)",
-        "network_evidence": "Orchestrator Cloud",
+        "code_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project;",
+        "network_evidence": "`ao setup --json` (one command to ready: daemon, agent, GitHub, project;",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Orchestrator의 ao CLI로 워커 세션, 프로젝트, 메시지, 브라우저 미리보기, 데몬을 다루는 명령 안내입니다. 처음 설정할 때는 setup으로 데몬, 에이전트, GitHub, 프로젝트를 한 번에 준비하고, 작업은 task start로 프로젝트의 오케스트레이터에 넘긴 뒤 시작 여부와 결과를 확인하는 순서를 따릅니다. 기존 에이전트 대화를 가져오는 방법도 함께 다룹니다.",
+        "summary_ko": "Orchestrator의 ao CLI로 작업자 세션, 프로젝트, 메시지, 브라우저 미리보기, 데몬을 관리하는 방법을 안내합니다. 처음 설정할 때는 ao setup으로 데몬, 에이전트, GitHub, 프로젝트를 한 번에 준비하고, 사용자가 해야 할 일을 목록으로 알려 줍니다. 작업을 맡긴 뒤 완료를 기다리거나 상태를 확인하는 흐름도 함께 정리되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "Orchestrator 설정",
-            "워커 세션 관리",
-            "에이전트 작업 위임",
+            "Orchestrator 초기 설정",
+            "에이전트 세션 관리",
+            "작업 위임과 완료 대기",
             "기존 세션 가져오기"
           ]
         },
-        "use_when": "Orchestrator를 처음 설정하거나 작업을 넘기면서 ao 명령으로 세션과 프로젝트를 관리해야 할 때"
+        "use_when": "Orchestrator를 처음 설정하거나 작업을 넘겨 세션과 프로젝트를 관리해야 할 때"
       }
     },
     "ordinarychart/r08-composiohq-awesome-claude-skills-ecommerce:SKILL.md": {
@@ -33400,35 +33518,66 @@
         "use_when": "논문 초고를 학술지에 제출하기 전에 논리와 수치, 인용 누락을 한 번 점검하고 고칠 목록을 받고 싶을 때"
       }
     },
-    "scenario-labs/skills:skills/scenario-audio/SKILL.md": {
+    "scenario-labs/skills:skills/scenario-audio-studio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "830e60968887ba0cd30a940a877e147c711ed3cf",
+      "skill_md_hash": "af5dfb32bc06cd42eaffe20b274b5ad790822d3b",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Scenario MCP",
-        "category": "ai-agents",
-        "code_evidence": "| Save           | `asset_download`                                                                            | the file as produced (WAV, MP3, ...): `curl -L -o out.<ext> \"<url>\"`, `<ext>` from the ",
-        "network_evidence": "`asset_download` with no `format`, then save the returned URL with `curl -L` under the extension",
+        "category": "audio",
+        "code_evidence": "Strudel program comes back with the audio.",
+        "network_evidence": "Use when making or revising music and sound effects with Scenario Audio Studio via MCP",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Scenario 플랫폼에서 음악, 효과음, 음성 합성, 음성 변환, 영상 사운드트랙 생성을 도와주는 스킬입니다. 원하는 소리를 설명하면 적합한 모델을 찾고, 입력 형식을 확인한 뒤 오디오를 만들어 들어 보고 파일로 저장하는 과정을 안내합니다. 가사가 있는 노래는 스타일 설명과 가사를 나눠 다루고, 대화 음성은 화자별 턴 형식과 태그 문법에 맞춰 작성합니다.",
+        "subcategory": "music",
+        "summary_ko": "프롬프트나 이미지, 영상, 기존 녹음에 맞춰 음악이나 합성 효과음을 만들어 줍니다. 결과와 함께 Strudel 코드가 돌아와 그 코드를 다시 렌더링하거나 요청을 반영해 수정할 수 있습니다. 직접 준 샘플 소리를 곡에 넣을 수도 있으며, 보컬이나 대사는 만들지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "게임 배경음악 제작",
+            "효과음 합성",
+            "영상 배경음악",
+            "음악 코드 수정"
+          ]
+        },
+        "use_when": "게임 배경음악이나 효과음을 만들고, 이후 같은 코드를 기준으로 일부만 고쳐 가며 다듬어야 할 때"
+      }
+    },
+    "scenario-labs/skills:skills/scenario-audio/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6472f5125acdfefe3d0297a81b5d26cd76d52fc8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Connection and the core generation loop: see the `scenario` skill.",
+        "category": "ai-agents",
+        "code_evidence": "| Save           | `asset_download`                                                                            | the file as produced (WAV, MP3, ...): `curl -L -o out.<ext> \"<url>\"`, `<ext>` from the ",
+        "network_evidence": "Generate       | `model_run`",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "ai-engineering",
+        "summary_ko": "Scenario 플랫폼에서 음악, 효과음, 음성과 대사, 영상에 어울리는 사운드트랙을 만들고 내려받는 과정을 안내합니다. 원하는 장면을 설명하면 적합한 오디오 모델을 찾아 입력 항목을 확인한 뒤 생성하고, 결과를 재생하거나 파일로 저장합니다. 가사가 있는 노래, 여러 화자의 대사, 기존 곡을 늘리는 작업처럼 모델마다 입력 방식이 다른 경우의 주의점도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer",
             "designer",
-            "developer"
+            "general"
           ],
           "use_cases": [
             "효과음 생성",
-            "배경 음악 제작",
+            "배경음악 제작",
             "음성 합성",
             "영상 사운드트랙",
-            "오디오 파일 저장"
+            "오디오 파일 다운로드"
           ]
         },
-        "use_when": "게임에 넣을 효과음이나 영상에 맞출 배경 음악을 Scenario에서 만들어 MP3나 WAV로 저장해야 할 때"
+        "use_when": "게임에 넣을 효과음이나 영상에 깔 배경음악을 Scenario에서 만들어 MP3나 WAV 파일로 받아야 할 때"
       }
     },
     "scott-fryxell/brayness:skills/agent-browser/SKILL.md": {
@@ -34918,6 +35067,36 @@
           ]
         },
         "use_when": "여러 전문 에이전트를 LangGraph 그래프로 묶어야 하는데 감독자형과 라우터형 중 어떤 구조가 맞을지 정해야 할 때"
+      }
+    },
+    "social-media-skills/skills:skills/before-after-and-transformation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "14d371f99ddee585f7e224e06386b83861318ce1",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "social-media",
+        "summary_ko": "실제 전후 사진과 변화 과정을 정직하게 구성해 소개 글이나 영상의 뼈대를 잡아 줍니다. 시작 상태와 결과를 같은 조건에서 촬영하도록 안내하고, 중간 과정과 실제 기간, 사용한 도움 요소를 드러내도록 짚어 줍니다. 결과가 일반적이지 않다면 실제 전형적인 결과를 함께 밝히는 방식으로 문구를 정리합니다. 촬영과 편집은 사람이 맡고, 에이전트는 구성과 문구 설계를 담당합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "전후 비교 게시물",
+            "고객 변화 사례",
+            "변화 과정 스토리",
+            "SNS 콘텐츠 구성"
+          ]
+        },
+        "use_when": "고객의 실제 변화 사례를 전후 비교 게시물로 정리해 공유해야 할 때"
       }
     },
     "socialincome-san/public:.agents/skills/monthly-newsletter/SKILL.md": {
@@ -41777,32 +41956,32 @@
     "yushui2022/moltskin-browser:moltskin/_skills/moltskin-browser/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c6025b025a9285f00ac1d11349bbfa71a2e318b0",
+      "skill_md_hash": "e4fd22b1c44a02a3d0c8d8f8a8e3f396d37a1277",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "moltskin-browser run <<'EOF'",
-        "network_evidence": "moltskin-browser site youtube channel \"@JeffSu\" --limit 5 --format table",
+        "network_evidence": "moltskin-browser site youtube search \"AI agent\" --limit 5",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Moltskin 브라우저를 에이전트로 조작해 웹 페이지를 열고 읽고 클릭과 입력을 한 번에 묶어 처리합니다. 프로필을 지정하지 않으면 로그인된 개인 브라우저를 그대로 쓰고, 지정하면 계정별로 분리된 프로필과 프록시, 지정한 Chromium 버전 환경에서 작업합니다. 주요 11개 플랫폼은 전용 명령으로 크리에이터 정보나 검색 결과를 가져올 수 있습니다.",
+        "summary_ko": "Moltskin 앱이 관리하는 Chromium 브라우저를 에이전트가 조작해 페이지 열기, 양식 입력, 버튼 클릭, 스크린샷, 데이터 추출을 한 번의 스크립트로 처리합니다. 여러 계정을 분리한 프로필과 프록시 설정도 지원하며, 유튜브·X·아마존 등 11개 플랫폼의 게시물과 검색 결과를 구조화해 가져올 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
             "marketer",
-            "researcher"
+            "researcher",
+            "developer"
           ],
           "use_cases": [
             "브라우저 자동화",
-            "웹 화면 점검",
-            "다중 계정 관리",
-            "플랫폼 자료 수집"
+            "웹 데이터 추출",
+            "다계정 관리",
+            "SNS 콘텐츠 조사"
           ]
         },
-        "use_when": "여러 계정을 분리된 브라우저 프로필로 나눠 쇼핑몰이나 SNS를 운영하거나 웹 화면을 반복 점검해야 할 때"
+        "use_when": "여러 SNS 계정을 프로필별로 나눠 로그인 상태를 유지하며 같은 작업을 반복해야 할 때"
       }
     },
     "yuwen-cool/actions-speedup:SKILL.md": {
@@ -42893,7 +43072,7 @@
     "taxueseek/argo:SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "42fd57eba05f6e4db89b1cd6211691b44442e176"
+      "skill_md_hash": "3195c6ecd9bd17c9b5f234d3ba4330a0b30ff48a"
     },
     "technillogue/ptx-isa-markdown:cuda_skill/SKILL.md": {
       "prompt_version": "v6",

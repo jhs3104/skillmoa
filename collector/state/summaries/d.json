@@ -9299,30 +9299,30 @@
     "dailydotdev/daily:skills/daily-dev-company-page/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5658a5c1ac039a39b8ab8acd86c12bb35b2e6732",
+      "skill_md_hash": "db6410f81434ec7aa39a29b5679c42250ab9d851",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Connects or creates their daily.dev account with one link",
+        "account_evidence": null,
         "category": "marketing",
-        "code_evidence": "allowed-tools: Bash",
-        "network_evidence": "curl -s -X POST https://api.daily.dev/agents/v1/signup \\",
-        "requires_external_account": true,
+        "code_evidence": "curl -s -X POST https://api.daily.dev/agents/v1/signup \\",
+        "network_evidence": "curl -s -X POST https://api.daily.dev/public/v1/squads/company-pages \\",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "social-media",
-        "summary_ko": "daily.dev에 회사나 제품의 무료 회사 페이지를 만들어 주는 스킬입니다. 계정을 연결하거나 새로 만든 뒤, 저장소와 웹사이트 정보로 페이지 이름, 소개, 로고를 초안으로 잡고 승인을 받아 개설합니다. 이어서 이미 낸 결과물을 바탕으로 첫 글 주제 후보를 제안하고, 글 작성 화면을 열어 직접 올리도록 안내합니다. 마지막으로 첫 글에 무료 부스트가 시작되었는지 확인합니다. 글 본문은 직접 쓰지 않고 사용자가 작성합니다.",
+        "summary_ko": "daily.dev에 회사 페이지를 무료로 만들도록 도와줍니다. 저장소와 웹사이트에서 찾은 내용으로 회사 이름, 소개, 로고, 커버 이미지 초안을 보여 주고 승인을 받은 뒤 페이지를 만듭니다. 이어서 팀이 이미 낸 결과물을 바탕으로 첫 게시글 주제를 제안하고, 작성 창을 열어 사용자가 직접 글을 올리도록 안내합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
             "product"
           ],
           "use_cases": [
             "회사 페이지 개설",
-            "첫 글 주제 제안",
-            "개발자 커뮤니티 홍보"
+            "첫 게시글 주제 선정",
+            "게시글 부스트 확인"
           ]
         },
-        "use_when": "회사나 제품의 개발자 대상 소개 페이지를 daily.dev에 처음 만들고 첫 글까지 올리고 싶을 때"
+        "use_when": "회사 제품을 개발자에게 알리려고 daily.dev에 회사 페이지와 첫 게시글을 만들어야 할 때"
       }
     },
     "dailydotdev/daily:skills/daily-dev-content-review/SKILL.md": {
@@ -17881,17 +17881,17 @@
     "imbad0202/academic-research-skills:academic-paper-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "423ea025b444ffd6f5d968dabe521e3660ab630d",
+      "skill_md_hash": "623185e0b58f269da850f307633c2f26c63ed0be",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "Run `python3 scripts/check_acronyms.py --input <manuscript file> --lang <en|zh-TW>` on the reviewed manuscript",
-        "network_evidence": "Sends only the suggested titles and identifiers to bibliographic indexes via `python3 scripts/verify_panel_recommendations.py`",
+        "category": "writing",
+        "code_evidence": "python3 scripts/check_author_letter.py --letter <letter file> --package <package file> --manuscript <manuscript file>",
+        "network_evidence": "Reviewer claim check runs a subagent and scripts/verify_panel_recommendations.py looks up suggested works in bibliographic indexes; retraction check queries OpenAlex and Crossref.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "학술 논문 한 편을 분야를 자동으로 파악한 뒤, 저널 적합성 심사자, 방법론 심사자, 분야 심사자, 교차 학문 심사자, 반론 담당자 다섯 역할이 각자 관점에서 심사 보고서를 씁니다. 이후 편집 종합 단계에서 공통 지적과 이견을 정리해 게재 결정 서한과 수정 로드맵을 만듭니다. 전체 심사 외에도 재심사, 빠른 평가, 방법론 집중, 소크라테스식 안내 모드를 고를 수 있습니다.",
+        "subcategory": "editing",
+        "summary_ko": "학술 논문 원고를 저널 적합성, 방법론, 분야 전문성, 교차 학문 관점, 핵심 논지 반론을 맡은 다섯 명의 심사 역할로 나누어 검토하고, 이를 종합한 심사 결정 서한과 수정 로드맵을 만들어 줍니다. 전체 심사, 재심사, 빠른 평가, 방법론 집중, 단계별 안내 심사 모드를 고를 수 있습니다. 심사 역할은 서로 다른 관점을 맡은 것이며 독립된 오류 과정을 뜻하지 않는다는 점이 결과에 함께 표시됩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -17899,13 +17899,13 @@
             "writer"
           ],
           "use_cases": [
-            "논문 심사 시뮬레이션",
-            "방법론 점검",
+            "논문 심사",
+            "동료 심사 시뮬레이션",
             "수정 로드맵 작성",
-            "재심사 검증"
+            "방법론 점검"
           ]
         },
-        "use_when": "제출 전 논문을 저널 심사처럼 여러 각도에서 점검하고 수정 우선순위를 정해야 할 때"
+        "use_when": "투고 전 원고를 여러 관점에서 미리 점검하고 수정 우선순위를 정해야 할 때"
       }
     },
     "immamdouhaboammar/motion-graphics-skills:skills/beat-sheet-director/SKILL.md": {
@@ -23878,29 +23878,30 @@
     "maplibre/maplibre-agent-skills:skills/maplibre-native-gl-js-parity/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "559bf253856a04463e7b128757cfb50c7ff356d4",
+      "skill_md_hash": "664fe5615eb83990cae20aebe44cce47eec1ac33",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "val bytes = Vault.decryptTile(resourceUrl) // your code: the MVT bytes for this URL",
-        "network_evidence": "A `ModuleProvider` hands MapLibre the `HttpRequest` it uses for every resource (tiles, the style, sprites, glyphs), since android-v11.0.0.",
+        "code_evidence": "val vault = CustomVectorSource(",
+        "network_evidence": "MapLibre.setModuleProvider(object : ModuleProvider by stock {",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "mobile",
-        "summary_ko": "MapLibre GL JS에서는 되는 스타일과 기능이 Android·iOS 네이티브 앱에서 빠지거나 다르게 그려질 때, 어떤 기능이 네이티브에서 아직 안 되는지와 언제 지원됐는지를 정리해 줍니다. 커스텀 URL 스킴 타일, 지구본 투영, 3D 지형, interpolate-hcl·lab, color-relief, PMTiles 여섯 항목에 대해 대체 방법을 알려 주며, 필요하면 Kotlin과 Swift 코드 예시도 함께 제공합니다.",
+        "summary_ko": "MapLibre GL JS에서 잘 되던 스타일이 Android나 iOS 네이티브 앱에서는 일부만 그려지거나 아예 안 보일 때 원인을 찾아 줍니다. 커스텀 URL 스킴, 지구본 투영, 3D 지형, interpolate-hcl과 interpolate-lab, color-relief, PMTiles 여섯 가지 차이를 다루며, 각 항목이 어느 네이티브 릴리스에서 지원됐는지와 미지원일 때 대신 쓸 방법을 정리합니다. 웹 코드를 Kotlin이나 Swift로 옮길 때 어느 부분을 어떻게 바꿔야 하는지 확인하는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "MapLibre 네이티브 앱 개발",
-            "GL JS 코드 이식",
-            "지도 스타일 호환성 점검"
+            "MapLibre 네이티브 호환성 확인",
+            "웹 지도 코드의 모바일 이식",
+            "커스텀 타일 소스 연결",
+            "PMTiles 로딩"
           ]
         },
-        "use_when": "웹에서 잘 보이던 지도 스타일이 Android나 iOS 앱에서 일부 레이어만 사라지거나 지구본이 평면으로 보일 때"
+        "use_when": "웹에서 지도 스타일이 잘 보이는데 Android나 iOS 앱에서 특정 레이어가 그려지지 않거나 지구본과 지형 표현이 빠질 때"
       }
     },
     "marckohlbrugge/skills:skills/design-instant-feel/SKILL.md": {
@@ -24466,31 +24467,30 @@
     "maxritter/qualitylayer:qualitylayer/src/skills/ql-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "55151c3f1563e3d829cda8fd5f21b3f781fc431e",
+      "skill_md_hash": "3333b11b9cd74e8a03b32cf0e8bb7d6b024bfa0b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "QualityLayer is commercial software. These workflow instructions are covered by the QualityLayer licence.",
-        "category": "productivity",
-        "code_evidence": "qualitylayer task start --json \"<request>\" --title \"<short name>\"",
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "qualitylayer product context \"<request>\" --json",
         "network_evidence": "description: 'Plan, implement, verify, review (a pull request or branch), or continue a task with QualityLayer or QL in any language, handle feedback, or recover a stopped agent; offer once when asked",
-        "requires_external_account": true,
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "QualityLayer 워크플로로 작업을 계획, 구현, 검증, 리뷰하는 절차를 안내합니다. 계획을 먼저 읽기 쉬운 문서와 그림으로 정리해 승인받은 뒤 코드를 짜고, 결정적 검사와 별도 리뷰어 확인을 거쳐 최종 변경을 사람이 판단하게 합니다. 승인과 커밋은 사용자가 직접 결정하며, 중단된 작업을 이어받거나 피드백을 반영하는 방법도 함께 다룹니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "QualityLayer 워크플로로 작업을 계획, 구현, 검증까지 단계별로 진행합니다. 계획은 사람이 한 번 승인한 뒤에만 코드 작업에 들어가며, 검증 단계에서는 결정론적 검사와 별도 리뷰어가 현재 작업 트리의 변경을 함께 확인합니다. 커밋과 푸시는 사용자가 요청할 때만 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "작업 계획 수립",
-            "단계별 승인 워크플로",
-            "코드 변경 검증",
-            "PR 리뷰"
+            "기능 계획과 구현",
+            "코드 검증",
+            "PR 리뷰",
+            "작업 이어가기"
           ]
         },
-        "use_when": "여러 파일에 걸친 기능 구현을 계획부터 검증까지 단계별 승인과 함께 진행하고 싶을 때"
+        "use_when": "여러 파일에 걸친 기능 구현을 계획부터 검증까지 승인 단계를 거치며 진행해야 할 때"
       }
     },
     "maystudios/claude-skills:2d-pixel-asset/SKILL.md": {
@@ -27620,6 +27620,35 @@
         "use_when": "긴 작업 세션 후 에이전트가 실제로 무엇을 바꿨는지 파악하고 머지 전에 큰 변경을 검토해야 할 때"
       }
     },
+    "neeeophytee/last-1-year:skills/ai-conversation-archaeology/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b4aff97a54a37c006918cb1aabc94f43534bdf5b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 AI 대화에 흩어진 같은 주제나 프로젝트의 흐름을 날짜순으로 다시 엮어, 처음 질문에서 마지막으로 확인되는 결과까지 무엇이 바뀌었는지 보여 줍니다. 제안, 사용자가 내린 결정, 사용자가 보고한 실행, 산출물로 확인된 결과를 구분해 타임라인으로 정리하며, 각 결론에는 출처 표시를 붙입니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "대화 기록 정리",
+            "프로젝트 진행 추적",
+            "타임라인 작성"
+          ]
+        },
+        "use_when": "여러 달에 걸친 AI 대화 기록에서 한 프로젝트가 실제로 어디까지 진행됐는지 제안과 실행을 구분해 되짚어야 할 때"
+      }
+    },
     "nejib1/free-llm:skills/free-llm-apis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27970,30 +27999,30 @@
     "nexu-io/openmotion:.agents/skills/desktop-client-dev/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "759cba227cafa0588cc489653532b76df94a278b",
+      "skill_md_hash": "2f8cc44d670fc1fd2aff73d3eff1b2233a9966d8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "npm --prefix desktop run build",
-        "network_evidence": "Studio URL \"https://staging.open-design.ai\" 대상으로 Electron을 실행하는 명령과 desktop-release 워크플로가 설명되어 있습니다",
+        "network_evidence": "Each shell refreshes https://releases.open-design.ai/open-motion/desktop/config/{channel}.json on startup",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "OpenMotion 데스크톱 클라이언트(Electron 셸)를 개발·확장·테스트·릴리스할 때 따라야 할 구조와 절차를 정리한 저장소 내부 기여자용 가이드입니다. 셸 기능이나 IPC 계약을 바꾸는 방법, 보안 불변 조건, 로컬 디버깅 명령, 데스크톱 및 서명 설정 배포 워크플로, 검증 명령 순서를 다룹니다. 데스크톱 기능을 수정하는 기여자가 어느 계층을 고쳐야 셸 재배포를 피할 수 있는지 판단하는 데 쓰입니다.",
+        "summary_ko": "OpenMotion 데스크톱 클라이언트(Electron 셸)의 기능을 추가하거나 고칠 때 따라야 할 구조와 절차를 정리한 개발자용 가이드입니다. 네이티브 기능, preload와 IPC 계약, 환경 전환, 자동 업데이트, 서명된 설정, 데스크톱 CI와 릴리스 작업을 어느 계층에서 바꿔야 하는지 알려 주고, 보안 불변 조건과 배포 전 검증 명령을 함께 제공합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Electron 데스크톱 개발",
-            "IPC 계약 확장",
-            "데스크톱 릴리스 관리",
-            "서명 설정 배포"
+            "데스크톱 앱 개발",
+            "Electron 셸 수정",
+            "IPC 계약 변경",
+            "데스크톱 릴리스 배포"
           ]
         },
-        "use_when": "OpenMotion 데스크톱 셸에 네이티브 기능이나 IPC 메서드를 추가하거나 환경 전환, 자동 업데이트, 릴리스 워크플로를 바꿔야 할 때"
+        "use_when": "OpenMotion 데스크톱 셸에 네이티브 기능을 추가하거나 자동 업데이트, 릴리스 워크플로를 수정해야 할 때"
       }
     },
     "nexu-io/openmotion:skills/openmotion-media/SKILL.md": {
@@ -28963,6 +28992,36 @@
           ]
         },
         "use_when": "프로젝트의 CLAUDE.md나 docs 문서가 실제로 도움이 되는지, 줄여도 되는지 확인하고 싶을 때"
+      }
+    },
+    "o2eg/prompt-and-agent-engineering:skills/engineering-workflow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "530b202087c7aa3e39a8750b78e8894aec0bdb2f",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "| Review | Can we adopt this third-party skill or MCP update? | Inspect provenance, executable changes and access with `skill-update-safety`. |",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "작업이 막히거나 여러 단계에 걸칠 때 다음에 무엇을 할지 고르는 절차를 안내합니다. 프로젝트 지침과 기록을 먼저 확인하고, 불확실성을 가장 작게 해소하는 확인 작업을 골라 진행하며, 새 근거가 나오면 선택을 다시 검토합니다. 명확한 요청은 바로 처리하고, 결과는 판단 근거와 남은 위험과 함께 정리합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "작업 진행 방식 결정",
+            "인수인계 점검",
+            "무인 실행 계획",
+            "릴리스 검증"
+          ]
+        },
+        "use_when": "인수인계, 무인 실행, 느린 CI, 릴리스 검증처럼 다음 단계를 정해야 작업이 진행되는 상황에서"
       }
     },
     "obra/superpowers-lab:skills/windows-vm/SKILL.md": {
@@ -30745,30 +30804,31 @@
     "paulrberg/agent-skills:skills/agents-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a8a870a6cedbd52553118001cc3e73924c783c14",
+      "skill_md_hash": "e5762a2c1d0da975464fe645c4ba0573bf127ab3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run `fetch-doc.sh --refresh codex-config-schema`. Then",
-        "network_evidence": "Network access populates or refreshes fixed artifacts and fetches",
+        "category": "research",
+        "code_evidence": "Run `fetch-doc.sh --refresh codex-config-schema`. Then search only the relevant definition or path in the returned file.",
+        "network_evidence": "Network access populates or refreshes fixed artifacts and fetches uncached topic pages.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Codex와 Claude Code의 최신 공식 문서를 근거로 제품 동작, 설정, 권한, 도구, 훅 질문에 답해 주는 스킬입니다. 질문에 맞는 가장 좁은 공식 문서 페이지를 찾아 확인하고, 답변에 출처 URL을 붙입니다. 문서와 설치된 클라이언트의 동작이 다르면 그 차이를 함께 알려 줍니다.",
+        "subcategory": "web-research",
+        "summary_ko": "Codex와 Claude Code의 기능, 설정, 권한, 훅, 프롬프트 작성법에 대해 공식 문서를 찾아 근거와 함께 답해 주는 스킬입니다. 질문이 Codex인지 Claude Code인지 나눈 뒤 해당 제품의 공식 페이지를 좁게 찾아 읽고, 출처 URL을 붙여 정리합니다. 로컬 설치 버전과 문서가 다르면 차이를 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "Codex 설정 확인",
-            "Claude Code 문서 조회",
-            "훅 동작 확인",
-            "에이전트 권한 확인"
+            "Codex 공식 문서 확인",
+            "Claude Code 설정 확인",
+            "훅 동작 조회",
+            "에이전트 프롬프트 작성법"
           ]
         },
-        "use_when": "Codex나 Claude Code의 설정, 권한, 훅, 기능이 현재 어떻게 동작하는지 공식 문서로 확인해야 할 때"
+        "use_when": "Codex나 Claude Code의 설정 키, 권한, 훅 동작을 공식 문서 근거로 확인해야 할 때"
       }
     },
     "paulrberg/agent-skills:skills/ai-prune/SKILL.md": {
@@ -33143,6 +33203,36 @@
           ]
         },
         "use_when": "온라인이나 현장 강의와 워크숍에 쓸 슬라이드, 발표자 노트, 진행 순서를 한꺼번에 준비해야 할 때"
+      }
+    },
+    "riponcm/charai:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "7a4ee74b27ed22b957dc2a310898890e445fe57c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node tools/check.cjs examples/hello.char",
+        "network_evidence": "if the third fails on puppeteer, run `npm install` once.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "텍스트 대본(.char)으로 2D 만화 인물과 동물을 움직이는 엔진입니다. 걷기, 달리기, 손 흔들기, 포옹 같은 동작과 대사 립싱크를 시간 순서대로 적으면 장면을 만들고, MP4, 투명 WebM, PNG 프레임, 애니메이션 SVG로 내보낼 수 있습니다. 새 인물이나 동물은 데이터 파일 하나를 추가해 만듭니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "2D 캐릭터 애니메이션",
+            "짧은 만화 영상",
+            "립싱크 대사",
+            "MP4 내보내기"
+          ]
+        },
+        "use_when": "짧은 만화 영상에서 2D 캐릭터가 걸어 들어와 손을 흔들고 대사를 하는 장면을 만들어야 할 때"
       }
     },
     "rito-w/skills-manager:skills/auto-updater/SKILL.md": {
@@ -38522,29 +38612,30 @@
     "tencentedgeone/edgeone-makers-tools:skills/edgeone-makers-tools/references/makers-deploy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1380c02a34374a228857db170ac976070221a316",
+      "skill_md_hash": "0bd22009fac38f9ee8095c5226dcf4d79a2f2dc7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Makers 프로젝트를 계정에 연결하려면 EdgeOne Makers 계정 로그인이 필요합니다.",
+        "account_evidence": null,
         "category": "devops",
         "code_evidence": "makers deploy --platform <platform> --json",
-        "network_evidence": "makers deploy --platform <platform> --json",
-        "requires_external_account": true,
+        "network_evidence": "makers deploy --platform <platform> --anonymous --json",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "프론트엔드와 풀스택 프로젝트를 EdgeOne Makers에 배포해 접속 가능한 주소를 받을 수 있습니다. 계정으로 로그인해 프로젝트에 연결하거나, 로그인 없이 먼저 발행하고 나중에 프로젝트를 계정에 연결하는 방식을 고를 수 있습니다. 배포 결과의 전체 접속 주소와 관리 콘솔 링크를 정리해 전달합니다.",
+        "summary_ko": "프론트엔드와 풀스택 프로젝트를 EdgeOne Makers에 배포해 접속 가능한 주소를 받을 수 있게 합니다. 로그인한 계정으로 배포하거나, 로그인 없이 배포한 뒤 60분 안에 계정에 연결하는 방식을 고를 수 있습니다. 서버 기능이 있는 프로젝트는 로그인 없는 배포가 실패할 수 있다는 점을 먼저 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "웹사이트 배포",
+            "웹 앱 배포",
             "프리뷰 배포",
-            "EdgeOne 배포"
+            "로그인 없는 배포",
+            "프로젝트 연결"
           ]
         },
-        "use_when": "만든 웹사이트나 앱을 EdgeOne에 올려 실제 주소로 공개해야 할 때"
+        "use_when": "웹 사이트나 앱을 만들고 나서 EdgeOne Makers에 올려 공개 주소를 받아야 할 때"
       }
     },
     "tengda89757-edu/medical-meta-analysis-writing:SKILL.md": {
@@ -41789,7 +41880,7 @@
     "wenyuchiou/academic-writing-skills:skills/paper-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0173816d2aea0b6ba3483ee434274bd9ea53a4c5",
+      "skill_md_hash": "67874bebf0dbf0a061b577d4796ebf54ff0143fa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -41799,7 +41890,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "학술 논문 원고를 리뷰어 관점에서 검토해, 연구 질문과 방법, 결과 해석, 그림과 표, 글쓰기 전반에서 확인이 필요한 문제를 우선순위가 붙은 메모로 정리합니다. 수정 전 판정 한 줄과 반드시 고쳐야 할 항목, 저자가 결정할 사항을 먼저 보여 주고, 세부 의견과 이전 라운드 대조는 접어서 제공합니다. 원고는 수정하지 않고 검토만 합니다.",
+        "summary_ko": "학술 원고를 심사위원 관점에서 검토해 준비도 판정, 필수 수정 사항, 작성자가 직접 결정할 질문을 한 화면 분량의 메모로 정리합니다. 방법, 분야, 심사 라운드에 맞는 점검 모듈만 골라 적용하며, 원고를 직접 고치지 않고 근거가 확인되지 않은 지적은 확인 필요로 표시합니다. 이전 심사 의견이 있으면 해결 여부도 추적합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -41807,13 +41898,13 @@
             "writer"
           ],
           "use_cases": [
-            "논문 심사 검토",
+            "학술 논문 심사",
             "원고 비평",
-            "투고 전 점검",
-            "수정 라운드 평가"
+            "수정 우선순위 정리",
+            "이전 심사 의견 추적"
           ]
         },
-        "use_when": "투고 전이나 수정 라운드에서 논문의 설계, 결과 해석, 그림·표 일관성을 리뷰어처럼 점검받고 싶을 때"
+        "use_when": "투고 전 원고의 논리와 방법, 결과 해석을 심사위원처럼 점검받고 수정 우선순위를 정해야 할 때"
       }
     },
     "whawkinsiv/solo-founder-skills:skills/email/SKILL.md": {
@@ -43807,34 +43898,6 @@
           ]
         },
         "use_when": "기존 웹페이지나 UI를 깔끔한 격자 기반 타이포그래피 스타일로 바꾸고 싶을 때"
-      }
-    },
-    "zenbu-labs/terminal-browser:.claude/skills/verify/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "31c70d57132ed5ce5d8d000e14c5558ea4eb53af",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "d.pump(3.0)                                  # pump between actions so frames arrive",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "터미널 안에서 돌아가는 앱을 화면 없이 실행해 입력과 동작을 자동으로 검증하고, 전 과정을 영상으로 녹화합니다. 각 단계의 설명, 통과와 실패를 확인하는 체크 표, 주요 장면 스냅샷을 담은 요약 페이지를 만들어 열어 줍니다. 여러 검증을 같은 형식으로 기록해 결과를 한눈에 비교할 수 있습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "터미널 앱 검증",
-            "UI 동작 녹화",
-            "회귀 테스트 기록"
-          ]
-        },
-        "use_when": "터미널 UI 앱의 마우스 스크롤이나 드래그 동작이 실제로 맞게 그려지는지 영상과 체크 결과로 확인해야 할 때"
       }
     },
     "zeroclaw-labs/zeroclaw-skills:skills/code-reviewer/SKILL.md": {
