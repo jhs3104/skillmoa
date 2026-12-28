@@ -31,13 +31,15 @@ from collector.pipeline.content import SkillContentStore
 from collector.pipeline.metrics import RunMetrics
 from collector.sources.code_search import discover_by_size
 from collector.sources.curated import parse_marketplace, parse_repository_links
-from collector.sources.github import GitHubClient
+from collector.sources.github import GitHubClient, GitHubUnavailableError
 from collector.sources.repo_search import discover_by_stars
 
 logger = logging.getLogger(__name__)
 
 CHECKPOINT_EVERY_REPOSITORIES = 20
 HEAD_REF = "HEAD"
+# 재시도까지 끝난 뒤의 실패. 그 저장소나 파일만 건너뛰고 다음 실행이 다시 맡는다.
+SKIPPABLE_ERRORS = (httpx.HTTPError, GitHubUnavailableError)
 
 
 @dataclass
@@ -138,6 +140,15 @@ def _curated_repositories(context: CollectContext) -> set[str]:
     return repositories
 
 
+def _stop_at_deadline(context: CollectContext, step: str) -> bool:
+    """GitHub 장애로 저장소마다 재시도가 길어져도 단계 제한에 걸리기 전에 멈춘다 (ADR-0013)."""
+    if not context.out_of_time():
+        return False
+    context.metrics.stopped_by_time = True
+    logger.warning("실행 마감, 남은 %s은 다음 실행으로", step)
+    return True
+
+
 def register_repositories(context: CollectContext, found: dict[str, Discovered]) -> set[str]:
     """메타데이터가 없는 항목만 조회한다. 재개할 때는 이미 아는 저장소를 건너뛴다.
 
@@ -150,9 +161,11 @@ def register_repositories(context: CollectContext, found: dict[str, Discovered])
         if entry.repository is not None or known is None:
             fresh.add(key)
         if repository is None:
+            if _stop_at_deadline(context, "저장소 조회"):
+                break
             try:
                 repository = context.github.get_repository(entry.full_name)
-            except httpx.HTTPStatusError as error:
+            except SKIPPABLE_ERRORS as error:
                 logger.warning("저장소 조회 실패 %s: %s", entry.full_name, error)
                 context.metrics.failed_repositories += 1
                 continue
@@ -189,9 +202,11 @@ def refresh_known_repositories(context: CollectContext, skip: Set[str] = frozens
     for key, record in sorted(state.repositories.items()):
         if record.exclusion is not None or key in skip:
             continue
+        if _stop_at_deadline(context, "저장소 갱신"):
+            break
         try:
             repository = context.github.get_repository(record.full_name)
-        except httpx.HTTPStatusError as error:
+        except SKIPPABLE_ERRORS as error:
             logger.warning("저장소 갱신 실패 %s: %s", record.full_name, error)
             context.metrics.failed_repositories += 1
             continue
@@ -256,7 +271,7 @@ def scan_repositories(
             break
         try:
             _scan_repository(context, record)
-        except httpx.HTTPStatusError as error:
+        except SKIPPABLE_ERRORS as error:
             logger.warning("스캔 실패 %s: %s", record.full_name, error)
             context.metrics.failed_repositories += 1
             continue

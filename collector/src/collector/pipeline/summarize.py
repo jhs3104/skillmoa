@@ -8,7 +8,7 @@ from collector.domain.frontmatter import parse_skill_document
 from collector.domain.identity import repository_key
 from collector.domain.models import SkillRecord, SummaryFailure, SummaryRecord
 from collector.domain.summary_rules import needs_summary
-from collector.pipeline.collect import CollectContext
+from collector.pipeline.collect import SKIPPABLE_ERRORS, CollectContext
 from collector.pipeline.concurrency import run_concurrently
 from collector.summarize.base import (
     Summarizer,
@@ -94,7 +94,13 @@ def _prepare(context: CollectContext, key: str) -> SummaryRequest | None:
     """원문을 읽어 요청을 만든다. 보낼 수 없으면 None이다."""
     skill = context.state.skills[key]
     repository = context.state.repositories[repository_key(skill.repository)]
-    source = context.content.read(repository, skill.path, skill.skill_md_hash)
+    try:
+        source = context.content.read(repository, skill.path, skill.skill_md_hash)
+    except SKIPPABLE_ERRORS as error:
+        # 요약 실패로 기록하지 않는다. 입력 탓이 아니므로 다음 실행이 다시 읽는다.
+        logger.warning("원문을 받지 못해 건너뜁니다 %s: %s", key, error)
+        context.metrics.summary_source_unavailable += 1
+        return None
     if source is None:
         return None
     # 규칙보다 먼저 수집된 스킬은 해시가 그대로라 필터를 다시 거치지 않는다.

@@ -6,6 +6,7 @@ from datetime import date
 from typing import Any
 
 import anthropic
+import httpx
 import httpx2
 import pydantic
 import pytest
@@ -38,6 +39,7 @@ from collector.domain.summary_rules import (
 from collector.export.site import build_site_data
 from collector.pipeline.collect import CollectContext
 from collector.pipeline.summarize import summarize_skills
+from collector.sources.github import GitHubUnavailableError
 from collector.summarize.base import (
     SummarizerUnavailableError,
     SummaryRejectedError,
@@ -760,3 +762,27 @@ def test_export_keeps_skills_in_slug_order_and_rank_in_a_separate_list() -> None
     assert slugs == sorted(slugs)
     assert [slug.split("--")[0] for slug in data.ranking] == ["zeta", "mid", "alpha"]
     assert sorted(data.ranking) == slugs
+
+
+def test_unreadable_source_is_skipped_and_the_run_continues(
+    make_context: Callable[..., CollectContext], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """raw 서버가 파일 하나에 503을 계속 돌려줘도 나머지는 요약한다 (2026-12-28 장애)."""
+    context = stocked_context(make_context, 3)
+    read = context.content.read
+
+    def flaky(repository: Any, path: str, expected_hash: str) -> str | None:
+        if path == "0/SKILL.md":
+            raise GitHubUnavailableError("503")
+        if path == "1/SKILL.md":
+            raise httpx.ReadTimeout("timeout")
+        return read(repository, path, expected_hash)
+
+    monkeypatch.setattr(context.content, "read", flaky)
+
+    summarize_skills(context, ScriptedSummarizer(), list(context.state.skills))
+
+    assert set(context.state.summaries) == {"acme/kit:2/SKILL.md"}
+    assert context.state.summary_failures == {}
+    assert context.metrics.summary_source_unavailable == 2
+    assert context.state.usage.summary_calls == 1

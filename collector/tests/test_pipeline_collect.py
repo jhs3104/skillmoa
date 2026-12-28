@@ -721,3 +721,51 @@ def test_collection_refuses_to_save_after_losing_most_skills(
         run_collection(settings, make_client(handler), paths, RunOptions(None, None, TODAY))
 
     assert len(load_state(paths.state).skills) == 10
+
+
+@pytest.mark.parametrize("broken", ["/repos/acme/bad", "/repos/acme/bad/git/trees/main"])
+def test_one_unavailable_repository_does_not_stop_the_run(
+    tmp_path: Path, settings: Settings, broken: str
+) -> None:
+    paths = run_twice_paths(tmp_path)
+    state = CollectorState(bootstrapped_on=TODAY, last_full_scan_on=TODAY)
+    state.repositories["acme/bad"] = record("acme/bad", stars=10**6)
+    seed_state(paths, state)
+    base = fake_github([])
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == broken:
+            return httpx.Response(503)
+        if request.url.path == "/repos/acme/bad":
+            item = fixture_json("repo_anthropics_skills.json")
+            return httpx.Response(
+                200,
+                json=item
+                | {"id": 7, "name": "bad", "owner": {"login": "acme"}, "default_branch": "main"},
+            )
+        return base(request)
+
+    context, _ = run_collection(
+        settings, make_client(handler), paths, RunOptions(None, None, TODAY)
+    )
+
+    assert context.metrics.failed_repositories >= 1
+    assert "acme/bad" in context.state.repositories
+    assert context.state.repositories["anthropics/skills"].scanned_pushed_at is not None
+
+
+def test_refresh_stops_at_the_run_deadline(make_context: ContextFactory) -> None:
+    requests: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request.url.path)
+        return httpx.Response(503)
+
+    context = make_context(make_client(handler))
+    context.state.repositories["acme/kit"] = record()
+    context.deadline = 0.0
+
+    refresh_known_repositories(context)
+
+    assert requests == []
+    assert context.metrics.stopped_by_time
