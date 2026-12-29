@@ -6188,31 +6188,33 @@
     "blueocean223/grok-search:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4eae4e7ec4a0328dc7e661cd639a18a7dba2300a",
+      "skill_md_hash": "616752c66549188cc156dc69766198f906b059e5",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Only Grok reads the query, so write it as the question you want answered",
         "category": "research",
-        "code_evidence": "node {baseDir}/scripts/map.js https://docs.example.com --limit 20",
-        "network_evidence": "Run `npm install` once in `{baseDir}`, the directory of this SKILL.md.",
-        "requires_external_account": false,
+        "code_evidence": "Run `npm install` once in `{baseDir}`, the directory of this SKILL.md.",
+        "network_evidence": "node {baseDir}/scripts/search.js \"the question, with what to return\"",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "최신 정보나 현재 사실을 웹에서 찾아 답하고, 지정한 URL의 본문을 읽거나 특정 웹사이트의 하위 페이지 목록을 뽑아 줍니다. 원하는 답의 형태를 구체적으로 적은 질문으로 검색하고, 답에 쓰인 출처를 함께 확인하는 방식으로 진행합니다. X 게시글을 검색할 때는 작성자와 날짜를 함께 인용하도록 안내합니다.",
+        "summary_ko": "Grok 기반 검색 API로 웹 검색, 최신 정보 확인, 특정 URL 본문 가져오기, 웹사이트 페이지 목록 탐색을 수행하는 Node 스크립트 묶음입니다. 질문 하나에 필요한 명령만 골라 실행하고, 결과는 답변과 출처 카드 형태로 정리해 줍니다. X(트위터) 게시물을 대상으로 한 검색도 지원하며, 검색과 조회에 드는 비용과 호출 횟수를 함께 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
+            "developer",
             "general"
           ],
           "use_cases": [
             "웹 검색",
             "최신 정보 확인",
-            "URL 본문 가져오기",
-            "사이트 페이지 찾기"
+            "URL 본문 조회",
+            "사이트 페이지 탐색",
+            "X 게시물 검색"
           ]
         },
-        "use_when": "최신 정보나 현재 상태를 확인해야 하거나, 특정 URL의 본문이나 웹사이트의 페이지 목록이 필요할 때"
+        "use_when": "공식 문서나 최신 발표처럼 현재 시점의 사실을 웹에서 확인하거나 특정 URL 페이지 내용을 읽어야 할 때"
       }
     },
     "bofai/skills:sunswap/SKILL.md": {
@@ -7279,19 +7281,19 @@
     "cayden970207/nb3-pixel-craft:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "efe901f0b3f9033192dc1a7ece7f903d02309e2d",
+      "skill_md_hash": "4c48d42e2d662ccd01a3f53b213b7965333a384d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Mode A (Automatic — Agent has image generation tool / API)",
+        "account_evidence": "Agent invokes Nano Banana 3 directly (**`4:3`, `2K`** for single-shot `2×4` cards",
         "category": "design",
         "code_evidence": "uv run --with pillow --with numpy python3 <SKILL_DIR>/tools/extract_nb3_strip.py \\",
         "network_evidence": "Mode A (Automatic — Agent has image generation tool / API)",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "Nano Banana 3로 픽셀 2D 게임 캐릭터와 동물형 펫 스프라이트 시트를 만드는 방법을 안내합니다. 스타터 스타일을 골라 방향별 이미지를 생성하고, 추출과 조립을 거쳐 걷기 등 동작이 담긴 스프라이트 시트를 얻는 흐름입니다. 등각 8방향, 탑다운 4방향, 측면 스크롤 등 시점과 체형을 선택할 수 있고, 네발 동물은 몸 크기와 다리 길이를 조절해 맞출 수 있습니다.",
+        "summary_ko": "사람이나 네 발 달린 반려동물 캐릭터를 픽셀 2D 게임용 스프라이트 시트로 만들어 줍니다. 스타일 시작 이미지를 골라 캐릭터를 다시 그리고, 방향별 걷기 동작을 생성해 투명 배경의 걷기 시트로 조립하는 방식입니다. 등, 정면 등 방향별 프레임을 맞추어 게임 엔진에 넣을 수 있는 파일을 얻을 수 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
             "developer"
@@ -7299,11 +7301,10 @@
           "use_cases": [
             "픽셀 캐릭터 제작",
             "스프라이트 시트 생성",
-            "게임 캐릭터 디자인",
-            "동물형 펫 스프라이트"
+            "걷기 애니메이션"
           ]
         },
-        "use_when": "게임에 들어갈 픽셀 캐릭터나 고양이·강아지 같은 펫의 걷기 스프라이트 시트가 필요할 때"
+        "use_when": "픽셀 게임에 쓸 캐릭터나 고양이·강아지 같은 반려동물의 걷기와 달리기 스프라이트 시트가 필요할 때"
       }
     },
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/chief-revenue-officer/SKILL.md": {
@@ -9067,6 +9068,36 @@
         "use_when": "PDF 보고서나 논문을 검색과 요약이 쉬운 Markdown으로 바꿔 지식 베이스에 넣어야 할 때"
       }
     },
+    "compose-miuix-ui/miuix-skills:skills/miuix/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8fc1d107044df40acbca6e6bb9e2e3e0cfedffa5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 scripts/starter.py",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "Miuix(top.yukonga.miuix.kmp) 기반 Compose UI를 만들고, 기존 화면을 옮기고, 문제를 찾아 고치는 데 필요한 구성 요소와 설계 지침을 제공합니다. 설정 페이지 생성기와 여러 예제 코드를 함께 제공해 HyperOS 3/4 스타일의 설정, 탭, 다이얼로그, 검색 화면을 구현하도록 돕습니다. 상태 관리, 레이아웃, 블러와 반투명 효과, 팝업의 포커스와 뒤로 가기 동작을 점검하는 체크리스트도 포함합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "Compose UI 구현",
+            "설정 페이지 제작",
+            "UI 라이브러리 마이그레이션",
+            "UI 버그 점검"
+          ]
+        },
+        "use_when": "Miuix를 쓰는 Compose 프로젝트에서 HyperOS 스타일의 설정 페이지나 탭 화면을 새로 만들어야 할 때"
+      }
+    },
     "composio-community/awesome-claude-plugins:perf/skills/baseline/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9560,6 +9591,36 @@
           ]
         },
         "use_when": "n8n 워크플로에 도구를 쓰는 AI 에이전트나 챗봇을 만들어야 하는데 어떤 노드 구성이 맞는지 모를 때"
+      }
+    },
+    "d8dzmf5mfn/afterbloom-paper-diorama:skills/afterbloom-paper-diorama/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3d4c67a56fbb3beac5cc1f1c4972232c3acde099",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "python3 -B scripts/reproduce.py",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "visual-design",
+        "summary_ko": "Afterbloom 고전 2D 등각 종이 디오라마 양식을 재현하거나 확장하고 검토합니다. 96색 Aseprite 팔레트로 건물, 차량, 주민 애니메이션을 그리는 방법과 Godot 렌더러에서 장면을 재생하는 과정을 안내합니다. 포함된 예제 장면으로 결과를 먼저 확인한 뒤 같은 스타일의 새 요소를 추가할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "아이소메트릭 픽셀 아트",
+            "Aseprite 스프라이트 제작",
+            "Godot 장면 재현",
+            "스타일 비교 검토"
+          ]
+        },
+        "use_when": "옛 Afterbloom 96색 픽셀 스타일로 마을 장면이나 스프라이트를 새로 그리거나 기존 장면을 비교해 검토해야 할 때"
       }
     },
     "dacnay816y62-hub/photo-revival:SKILL.md": {
@@ -17609,17 +17670,17 @@
     "innei/artideck:skills/design-system/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2359785a1b59e3e92e9b45a877158e0c311725a0",
+      "skill_md_hash": "7c74cc6271b4688729d1931ecb0b719214295e98",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": null,
+        "code_evidence": "Before handing over a round, run Check, look at every board in a browser, and read [checks.md](checks.md).",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "프로젝트에 디자인 시스템이 없을 때 화면을 그리기 전에 방향, 토큰, 레이아웃, 컴포넌트 규칙을 아트보드에서 차례로 정하도록 돕습니다. 사용자가 방향을 고르면 그에 맞춘 색, 타이포그래피, 간격 토큰과 페이지 레이아웃을 확정하고, 마지막에 전체 페이지를 시스템에 맞춰 다시 그립니다. 이미 화면은 있으나 스타일 값이 흩어진 경우에는 기존 값을 모아 토큰으로 정리합니다.",
+        "summary_ko": "adeck의 design-system 스킬은 화면을 그리기 전에 디자인 시스템을 보드 위에서 먼저 정합니다. 방향 선택, 색과 타이포 같은 토큰, 레이아웃, 컴포넌트 사용 규칙을 한 단계씩 확정한 뒤, 정해진 규칙에 맞춰 전체 화면을 다시 그립니다. 이미 화면이 있고 스타일 값이 흩어진 프로젝트라면 새 방향을 제안하지 않고 현재 톤을 유지한 채 토큰과 규칙을 뽑아냅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17629,11 +17690,11 @@
           "use_cases": [
             "디자인 시스템 구축",
             "디자인 토큰 정리",
-            "화면 스타일 통일",
-            "UI 컴포넌트 규칙 정의"
+            "UI 컴포넌트 규칙",
+            "화면 레이아웃 설계"
           ]
         },
-        "use_when": "여러 화면을 새로 설계해야 하는데 프로젝트에 정해진 디자인 토큰이나 스타일 규칙이 없을 때"
+        "use_when": "화면은 있는데 색과 간격 값이 여기저기 흩어져 있어 토큰과 공통 규칙을 정리해야 할 때"
       }
     },
     "inngest/inngest-skills:skills/inngest-agent-evals/SKILL.md": {
@@ -21758,6 +21819,36 @@
         "use_when": "저장소의 README나 AGENTS.md를 새로 쓰거나 검토해야 하는데, 제품이나 저장소 이름을 바꾸면서 문서와 매니페스트도 함께 맞춰야 할 때"
       }
     },
+    "limczhh/miuix-skill:miuix-xiaomi-style/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2d4e575f890fe68a562f38071cdbd41691553a68",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "frontend",
+        "summary_ko": "샤오미 기본 앱 느낌의 Miuix 안드로이드 화면을 설계하거나 점검할 때 참고하는 스타일 지침입니다. 페이지 구성, 상단 바와 상태바 영역, 카드 간격, 하단·플로팅 내비게이션, 설정 항목과 팝업 배치 기준을 정리해 줍니다. 공식 Miuix 규정이 아니라 이 스킬이 정한 선택지이며, 정확한 API나 심볼 확인은 miuix-components 스킬에 맡깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "안드로이드 화면 설계",
+            "Miuix UI 구성",
+            "설정 페이지 디자인",
+            "UI 구조 점검"
+          ]
+        },
+        "use_when": "안드로이드 앱의 설정 페이지나 탭 화면을 샤오미 기본 앱 느낌으로 새로 만들거나 기존 화면 구조를 정리해야 할 때"
+      }
+    },
     "lingzhi227/agent-research-skills:skills/atomic-decomposition/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23297,30 +23388,30 @@
     "marker-inc-korea/autorag:plugins/dazzi/skills/search/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0cd33ad289b9249b7cbbb6efce6f309ae9076ee7",
+      "skill_md_hash": "f4bb487d23ec5a6aa407c732c29f104df27c9824",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Dazzi search connector connected to the user's computer",
-        "category": "research",
-        "code_evidence": "Tool names are written below as `autorag.search`. Your host may add a prefix or change the dots to underscores (for",
-        "network_evidence": "Dazzi indexes folders on the user's computer, and archives they chose, in place. Through this connector you reach the",
+        "account_evidence": "Tell them to open Dazzi on that computer",
+        "category": "productivity",
+        "code_evidence": "Tool names are written below as `autorag.search`.",
+        "network_evidence": "The connector is read-only: `autorag.refresh` and `autorag.convert` are not offered",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "web-research",
-        "summary_ko": "Dazzi 커넥터로 사용자 컴퓨터에 색인된 PDF, 워드, 엑셀, 한글, 마크다운, 저장된 메일과 채팅 기록에서 질문에 맞는 부분을 찾아 답을 정리합니다. 답은 찾아 온 본문에만 근거하며, 각 내용의 출처 파일이나 채널, 발신자와 날짜를 함께 밝힙니다. 관련 내용이 없으면 없다고 알려 줍니다.",
+        "subcategory": "notes-calendar",
+        "summary_ko": "Dazzi 앱이 설치된 사용자의 컴퓨터에 인덱싱된 PDF, 워드, 엑셀, 메일, 채팅 기록에서 원하는 내용을 찾아 답을 정리해 줍니다. 파일 이름, 정확한 문자열, 주제 검색 중 상황에 맞는 방법을 골라 결과를 읽고, 출처 파일이나 채널과 날짜를 밝혀 답합니다. 중복되거나 여러 버전인 파일도 가려냅니다. 원본 파일은 수정하거나 옮기지 않으며, 개인정보는 가려진 상태로 표시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "문서 검색",
-            "파일 요약",
-            "자료 비교",
-            "중복 파일 확인"
+            "로컬 문서 검색",
+            "파일 내용 요약",
+            "중복 파일 확인",
+            "메일 및 채팅 기록 검색"
           ]
         },
-        "use_when": "내 컴퓨터의 계약서나 보고서에서 특정 금액이나 조항이 어디에 적혀 있는지 찾아 확인해야 할 때"
+        "use_when": "회사 계약서 여러 버전 중 최신본이 어느 것인지 확인하고, 그 조항의 내용을 요약해야 할 때"
       }
     },
     "marker-inc-korea/autorag:plugins/hermes/skills/setup/SKILL.md": {
@@ -26256,31 +26347,31 @@
     "naive-kun/naive-video-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ed936594884149955e108cdb800027419f787642",
+      "skill_md_hash": "63e6118d5c28877f20d380ff8d38045554efd241",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Run `python3 tools/video_doctor.py --project <project_dir>` when state and files disagree.",
+        "code_evidence": "5. Run `python3 tools/video_doctor.py --project <project_dir>` when state and files disagree.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "말하기 영상의 원본은 건드리지 않고, 군더더기를 다듬은 작업본과 편집 가능한 자막, 화면 효과를 얹은 미리보기를 단계별로 만들어 줍니다. 미리보기를 확인하고 승인한 뒤에만 최종본을 내보내며, 가능하면 원본 소스를 기준으로 최종본을 만들고 검증합니다. 효과를 고르는 갤러리와 처음 쓰는 사람을 위한 설치 확인, 짧은 시험 영상 과정도 함께 제공합니다.",
+        "summary_ko": "말하는 사람이 나오는 영상(토킹헤드)의 촬영본을 바탕으로 승인된 작업용 컷과 수정 가능한 자막을 만들고, 모션 그래픽을 입힌 미리보기를 거쳐 검증된 최종 영상을 내보냅니다. 단계마다 확인을 받으며 진행하고, 이전 작업이 있으면 프로젝트 파일에서 이어서 작업합니다. 스크린샷 삽입, 손동작 연출, 자막 정렬 같은 연출도 함께 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "designer",
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
-            "말하기 영상 편집",
+            "토킹헤드 영상 편집",
             "자막 제작",
-            "모션 그래픽 적용",
+            "모션 그래픽 연출",
             "영상 최종 출력"
           ]
         },
-        "use_when": "말하기 영상 원본을 자막과 화면 효과가 들어간 승인용 미리보기와 최종본으로 바꿔야 할 때"
+        "use_when": "말하는 사람이 나오는 촬영본을 자막과 모션 그래픽이 들어간 최종 영상으로 다듬어야 할 때"
       }
     },
     "nakanosanku/ohmyskills:design-system-analyzer/SKILL.md": {
@@ -29524,7 +29615,7 @@
     "oscaner/skills:packages/kairos/skills/cdd-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1237c1f0e36b301218ea852a05d5cb10de0deab4",
+      "skill_md_hash": "b27200d15747ae9d53674e19d953baec0c05addc",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -29534,7 +29625,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "카이로스 CDD 설계 스킬로, 요청이 기존 프로그램의 범위에 속하는지 판단하고 그에 맞춰 설계 흐름을 진행합니다. 관련 맥락을 탐색한 뒤 대안을 먼저 제시하고 그릴링 세션으로 요구사항을 검토하며, 규모에 따라 단일 명세서나 헌장 문서로 정리해 명세 작성 스킬에 넘깁니다. 구현 작업은 시작하지 않고 설계 판단과 문서 산출에만 머무릅니다.",
+        "summary_ko": "사용자의 요청이 이미 등록된 프로그램의 범위에 속하는지 판단하고, 그 결과에 따라 설계 질문을 거쳐 스펙 문서나 차터 문서를 만들도록 흐름을 이끄는 스킬입니다. 등록되지 않은 단계라면 먼저 상위 차터에 등록한 뒤 진행하고, 요청 규모에 맞춰 단일 스펙 또는 여러 단계 차터 중 하나로 정리합니다. 구현 코드는 만들지 않고 설계 문서 작성까지만 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -29542,12 +29633,13 @@
             "product"
           ],
           "use_cases": [
-            "설계 명세 작성",
-            "프로그램 헌장 정리",
-            "요구사항 검토"
+            "설계 문서 작성",
+            "차터 관리",
+            "요구사항 정리",
+            "스펙 작성"
           ]
         },
-        "use_when": "기존 프로젝트에 새 기능이나 단계를 추가하기 전에 설계 명세서나 프로그램 헌장을 정리해야 할 때"
+        "use_when": "새 기능 요청을 구현에 들어가기 전에 설계 문서나 차터로 먼저 정리해야 할 때"
       }
     },
     "othmanadi/planning-with-files:.agents/skills/planning-with-files/SKILL.md": {
@@ -31812,31 +31904,30 @@
     "ray-amjad/skills:skills/idea-to-spec/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b1021556de9f94bad0e779a7bf193a2f1ee4b403",
+      "skill_md_hash": "754ed41bb392fdd46c52b5cff983e4bb0a9e545a",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Facts come from this session's probes, commands, or primary sources.",
-        "network_evidence": "- For permission changes, a table of who (humans, agents, MCP tools, cron jobs, workers, webhooks) can do what. List every process that holds a new credential; one that also handles untrusted input is",
+        "code_evidence": null,
+        "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "project-management",
-        "summary_ko": "기능 아이디어나 짧은 요청을 받아, 실제 환경에서 사실을 먼저 확인하고 별도 에이전트의 검토를 거쳐 구현 명세로 정리합니다. 질문은 한 번에 하나씩 던져 목표, 비목표, 제약, 검증 방법을 사용자가 정한 내용으로 채우고, 최종 확인을 받은 뒤 명세 문서를 씁니다. 결과물에는 각 목표와 불변 조건을 어떻게 확인할지까지 담깁니다.",
+        "summary_ko": "기능 수정이나 리팩터링을 시작하기 전에 떠오른 아이디어를 짧고 확정된 명세서로 정리해 줍니다. 코드에서 답을 찾을 수 있는 것은 직접 확인하고, 사용자만 알 수 있는 결정만 두세 번의 짧은 메시지로 물어봅니다. 놓치기 쉬운 예외 상황을 점검하고 기본값을 제안한 뒤 확인을 거쳐, 다른 에이전트가 바로 구현할 수 있는 문서를 만듭니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
-            "developer",
-            "product"
+            "product",
+            "developer"
           ],
           "use_cases": [
             "기능 명세 작성",
-            "구현 계획 정리",
-            "마이그레이션 계획",
-            "요구사항 검증"
+            "요구사항 정리",
+            "작업 범위 확정"
           ]
         },
-        "use_when": "기능, 리팩터링, 마이그레이션이나 시스템 변경을 구현 전에 검증 가능한 명세로 정리해야 할 때"
+        "use_when": "기능 추가나 버그 수정, 마이그레이션 전에 요구사항을 명확히 정리하고 싶을 때"
       }
     },
     "rbrown101010/codex-marketing-skills:plugin-workflows/hyperframes-cli/SKILL.md": {
@@ -32135,30 +32226,31 @@
     "reticlehq/reticle:skills/drive-desktop-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b1869b29a4b926ced55f230bd2fa5d9239398e1d",
+      "skill_md_hash": "8f4fe931f57351dd59d26572ef1c4f35b097f841",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "Full desktop reference: `curl https://docs.reticle.sh/desktop.md`.",
-        "network_evidence": "Full desktop reference: `curl https://docs.reticle.sh/desktop.md`.",
+        "category": "development",
+        "code_evidence": "Full desktop reference: `curl https://docs.reticle.sh/desktop.md`. Everything else: `curl https://docs.reticle.sh/llms.txt`.",
+        "network_evidence": "Full desktop reference: `curl https://docs.reticle.sh/desktop.md`. Everything else: `curl https://docs.reticle.sh/llms.txt`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "Reticle로 Electron이나 Tauri 데스크톱 앱을 직접 조작하고, 렌더러와 IPC 호출까지 확인해 동작을 검증합니다. 브라우저 도구로는 보이지 않는 메인 프로세스와 Rust IPC 호출이 실제로 일어났는지 증명할 수 있어, 웹에서는 되지만 패키지된 앱에서는 실패하는 기능을 찾는 데 도움이 됩니다. 화면 캡처, 시각 비교, CI용 헤드리스 실행도 다룹니다.",
+        "subcategory": "debugging",
+        "summary_ko": "Electron이나 Tauri로 만든 데스크톱 앱의 화면과 메인 프로세스·Rust IPC 호출을 앱 안쪽에서 관찰해 기능이 실제로 동작했는지 검증합니다. 브라우저 도구가 놓치는 백엔드 호출까지 확인할 수 있어, 웹에서는 되는데 패키지된 앱에서는 안 되는 문제를 찾는 데 도움이 됩니다. 설정 파일과 preload 한 줄을 추가한 뒤 액션과 조건을 함께 지정해 결과를 확인하며, 스크린샷과 비주얼 디프도 지원합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "데스크톱 앱 테스트",
             "IPC 호출 검증",
-            "시각 회귀 확인",
-            "CI 헤드리스 테스트"
+            "Electron 앱 검증",
+            "Tauri 앱 검증",
+            "데스크톱 화면 스크린샷"
           ]
         },
-        "use_when": "Electron이나 Tauri 앱에서 웹에서는 통과하지만 패키지된 데스크톱 앱에서 IPC 호출이 실패하는지 확인해야 할 때"
+        "use_when": "데스크톱 앱에서 IPC로 호출한 백엔드 동작이 실제로 성공했는지 증명해야 할 때"
       }
     },
     "revylai/revyl-cli:skills/cloud-android-emulator/SKILL.md": {
@@ -37596,6 +37688,65 @@
         "use_when": "랜딩 페이지나 대시보드를 밋밋하지 않고 개성 있는 디자인으로 구현해야 할 때"
       }
     },
+    "thinkrail/thinkrail:packages/pi-thinkrail-workflow/skills/choosing-a-workflow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd6c0d85d4f2b75bac8b190dccfcc6da28057554",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": null,
+        "network_evidence": "description: \"Use at the start of new project onboarding, PR lifecycle work including PR checks, reviewing a pull request you are not shipping, or any change to what the product does — a feature, a be",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "JetBrains ThinkRail 워크플로 패키지의 라우터 스킬로, 새로 들어온 작업이 프로젝트 초기 설정, PR 진행, 타인 PR 리뷰, 기능·동작 변경 중 어디에 해당하는지 판단해 맞는 워크플로 스킬을 골라 줍니다. 이미 워크플로에 배정된 작업은 기존 흐름을 이어가도록 안내합니다. 동작을 바꾸지 않는 질문이나 오타 수정 같은 작업에는 별도 워크플로를 붙이지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "워크플로 라우팅",
+            "PR 진행 판단",
+            "기능 변경 절차 선택"
+          ]
+        },
+        "use_when": "새 기능을 만들거나 버그를 고치기 전에 어떤 워크플로로 진행할지 정해야 할 때"
+      }
+    },
+    "thinkrail/thinkrail:packages/pi-thinkrail-workflow/skills/shipping-a-pr/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f4f2acbba0a60be680cae78f74cb9a352c1d0538",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "- **Verify at the point of action.** An irreversible step — push, `gh pr create`, `gh pr edit`,",
+        "network_evidence": "- **Fetch, don't remember.** Remote state is read fresh and completely at the moment it's needed:",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "git",
+        "summary_ko": "ThinkRail 워크스페이스에서 끝난 작업을 GitHub 풀 리퀘스트로 올리고, PR 생성과 동기화, 제목과 본문 수정, 스크린샷 첨부, 체크 상태 확인, 리뷰 코멘트 대응을 요청에 맞는 단계로 진행합니다. 한 번의 상태 확인이면 현재 체크와 병합 상태만 보고하고, CI 감시를 요청하면 모든 체크가 통과하고 병합 가능한 상태가 될 때까지 확인합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "풀 리퀘스트 생성",
+            "PR 본문 수정",
+            "CI 상태 확인",
+            "리뷰 코멘트 대응",
+            "베이스 브랜치 동기화"
+          ]
+        },
+        "use_when": "완성된 작업을 풀 리퀘스트로 올려야 하거나 열린 PR의 CI 실패나 리뷰 코멘트를 처리해야 할 때"
+      }
+    },
     "thomasmoreai/legal-skills-open:ae/arbitration/skills/kb-arbitration-difc-lcia-sboghossian/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -38644,30 +38795,30 @@
     "tw93/mole:.claude/skills/release-flow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "65e0f469dad20203010542e027368030bec1dbee",
+      "skill_md_hash": "5f2c6cd514eef3069a1834ea95ba2a5ee9c95e7f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "fetch `gh api repos/iina/iina/releases/latest` here",
+        "account_evidence": "fetch `gh api repos/iina/iina/releases/latest` here and serve that JSON through a stand-in `gh` on its `PATH`",
         "category": "devops",
-        "code_evidence": "./scripts/check.sh --format",
-        "network_evidence": "fetch `gh api repos/iina/iina/releases/latest` here",
+        "code_evidence": "Run the full suite with nothing heavy beside it",
+        "network_evidence": "Download all nine assets. Verify the eight payload checksums, attestations for all nine tied to the release tag",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Mole CLI의 새 버전을 배포할 때 채널 범위 확인, 사전 점검, 버전 태그 푸시, 바이너리와 체크섬 검증, 자동 업데이트 시험까지 순서대로 안내합니다. 배포 채널별로 무엇이 나가고 무엇을 손대지 않는지 먼저 정리해 빠뜨리는 단계가 없게 합니다.",
+        "summary_ko": "Mole CLI의 릴리스 절차를 정리한 문서입니다. 배포 채널별 범위 확인, 버전과 테스트 등 릴리스 전 점검 항목, 대문자 V 태그로 릴리스를 올리는 순서, 배포 후 자산과 설치 경로 검증, 릴리스 노트 적용 절차를 단계별로 안내합니다. 메인테이너가 릴리스 작업을 빠짐없이 진행하도록 돕습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "릴리스 배포",
-            "바이너리 검증",
-            "릴리스 사전 점검",
-            "자동 업데이트 시험"
+            "릴리스 절차 점검",
+            "태그 기반 배포",
+            "릴리스 자산 검증",
+            "Homebrew 배포 확인"
           ]
         },
-        "use_when": "Mole CLI 새 버전을 태그로 배포하거나 릴리스 가능 여부를 점검해야 할 때"
+        "use_when": "Mole CLI의 새 버전을 릴리스하거나 배포 가능 여부를 점검해야 할 때"
       }
     },
     "tyuts/xiaobai-skills:SKILL.md": {
@@ -38726,35 +38877,6 @@
           ]
         },
         "use_when": "Rust 코드 커밋 전에 unsafe 블록과 하드코딩된 비밀값이 없는지 확인해야 할 때"
-      }
-    },
-    "udecode/ustack:skills/pandora/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "d4bfc9e66e3b6a05f4ca273ceafe44943c1e8041",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run `t3 workflow start pandora --key <slug> --input '{\"goal\":\"...\",\"project\":\"<repo>\",\"mode\":\"auto\",\"preApproved\":true}'`.",
-        "network_evidence": "Scout -> Confess -> Founder -> Exec",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "목표를 정하면 여러 라운드에 걸쳐 코드베이스를 개선하는 장기 작업을 진행합니다. 먼저 제안서를 보여 주고 승인받은 뒤, 후보 아이디어를 조사하고 검증 명령으로 점수를 확인하며 라운드마다 결과를 비교합니다. 정체 구간에서는 방향을 바꾸고, 최종 단계에서 여러 모델과 독립 검토자가 결과를 검토한 뒤 변경을 반영합니다. 중간에 멈추는 지점과 사용자에게 묻는 항목도 정해 둘 수 있습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "장기 코드 개선",
-            "코드베이스 재설계",
-            "다중 모델 코드 검토",
-            "자율 개선 루프"
-          ]
-        },
-        "use_when": "기존 프로젝트를 여러 라운드에 걸쳐 크게 개선하거나 재설계하고, 라운드마다 점수 확인과 승인을 거치고 싶을 때"
       }
     },
     "uditakhourii/neuroarxiv:skills/neuroarxiv/SKILL.md": {
@@ -42301,32 +42423,31 @@
     "zhangxiaoyu66666/hoi4skill:hoi4-mod-maker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "830c5c9dbf5054529ece6ddfbe8e881e66e15f0e",
+      "skill_md_hash": "442f9c9f3e49f06e145eee14c22db12c044d1ee0",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "hoi4skill validate \"M:\\path\\mod\" --game-root \"C:\\path\\Hearts of Iron IV\" --request \"literal user request\"",
-        "network_evidence": "`parse-focus-excel` and `apply-focus-excel` read `.xlsx`, `.xls`, `.xlsm`, `.xlsb`, or `.ods` files where AI or a human drew a national focus tree as a worksheet grid. `parse-focus-excel` defaults to ",
+        "code_evidence": "hoi4skill focus apply-excel --input \"<tree.xlsx>\" --mod-root \"<mod>\" --tag <TAG> --prefix <prefix> --game-root \"<HOI4>\" --final-check",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "HOI4(헤이츠 오브 아이언 4) 모드 폴더에 국가 포커스, 국가 정신, 결정, 이벤트, 현지화 파일을 자연어 요청에 맞춰 만들고 고치는 도구 모음입니다. 기존 모드가 있으면 그 구조와 ID 규칙을 먼저 파악한 뒤 필요한 파일만 작성하고, 게임 설치본과 대조해 검증합니다. 생성 후에는 error.log 분석까지 이어서 실행 오류를 찾을 수 있습니다.",
+        "summary_ko": "Hearts of Iron IV 모드 파일을 자연어 요청, 엑셀 워크북, 구조화된 JSON 입력으로 만들고 고치고 검증합니다. 포커스 트리, 아이디어, 이벤트, 결정, 지역화 파일, 아이콘 등록까지 다루며, 실행 전에 HOI4 설치 경로와 국가 태그를 확인하는 절차를 거칩니다. 모드 작성 결과를 게임 안에서 오류 없이 돌아가도록 점검하는 데 쓰입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "general"
+            "designer"
           ],
           "use_cases": [
             "HOI4 모드 제작",
-            "국가 포커스 트리 작성",
+            "포커스 트리 변환",
             "이벤트 작성",
-            "현지화 번역",
-            "모드 오류 분석"
+            "모드 검증"
           ]
         },
-        "use_when": "HOI4 모드에 국가 포커스 트리나 이벤트를 추가하고 게임에서 오류 없이 돌아가는지 확인해야 할 때"
+        "use_when": "엑셀로 짠 포커스 트리를 HOI4 모드 파일로 옮겨 게임에서 바로 불러와야 할 때"
       }
     },
     "zhaoxuya520/reverse-skill:CTF-Sandbox-Orchestrator/competition-custom-protocol-replay/SKILL.md": {

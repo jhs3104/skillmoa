@@ -148,6 +148,36 @@
         "use_when": "공개 API의 버전 전략이나 페이지네이션, 오류 응답 형식을 새로 정해야 할 때"
       }
     },
+    "0xkaka/home-egress-skill:skills/home-egress/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "a1133c9f90d16e1485177a202ac8f26ba7feee11",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "urnetwork login --code-stdin --save",
+        "category": "research",
+        "code_evidence": "python3 \"$CLI\" check-ip --proxy http://127.0.0.1:7890 --expect-country JP --strict --json",
+        "network_evidence": "Metadata goes directly to IPQuery and the local resolver.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "web-research",
+        "summary_ko": "집 광대역 회선이나 URnetwork 프록시를 통해 나가는 IP가 얼마나 안정적인지, 지연 시간과 국가·ISP 정보가 무엇인지 확인해 줍니다. 세션 간 IP 변화는 비공개 기록장에 쌓아 두고 요약할 수 있으며, 받은 OpenVPN 설정 파일은 실행 전에 위험 구문을 점검합니다. 확인 결과는 관측 값과 누락된 근거로 나뉘어 보고됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "developer"
+          ],
+          "use_cases": [
+            "출구 IP 점검",
+            "프록시 검증",
+            "OpenVPN 설정 검토",
+            "URnetwork 프록시 관리"
+          ]
+        },
+        "use_when": "집 회선 프록시의 출구 IP가 국가별로 바뀌는지 며칠에 걸쳐 확인해야 할 때"
+      }
+    },
     "0xs4n4tg/papercut-explainer:skills/papercut-hook/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4574,31 +4604,31 @@
     "asaotomo/fofamap:agent-kit/plugins/fofamap/skills/fofamap/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f63fe78513a8eb16c5467035abc3aed69d82df94",
+      "skill_md_hash": "920dda6ebfdad204b6178c6088eea033ccdb9a48",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Call `fofa_account` and `fofa_fields` when membership-dependent capabilities matter",
-        "category": "security",
-        "code_evidence": "Use the FofaMap MCP server for evidence-based FOFA asset research.",
-        "network_evidence": "Use `fofa_search` for an exact query.",
+        "account_evidence": "Use FofaMap 2.0.3 MCP for evidence-based FOFA research with https://fofa.info/api grammar.",
+        "category": "research",
+        "code_evidence": "Use FofaMap 2.0.3 MCP for evidence-based FOFA research",
+        "network_evidence": "Use FofaMap 2.0.3 MCP for evidence-based FOFA research with https://fofa.info/api grammar.",
         "requires_external_account": true,
-        "runs_external_code": false,
-        "subcategory": "security-review",
-        "summary_ko": "FOFA 검색 문법을 먼저 검증한 뒤 인터넷에 노출된 자산을 조회하고, 결과를 정리해 보고서로 만들어 주는 스킬입니다. 제품명이나 취약점 키워드를 FOFA 규칙으로 바꾸고, 필요하면 자산 목록을 파일로 내보내며, 통계와 호스트 정보로 노출 현황을 살펴봅니다. 스캔은 사용자가 범위를 밝히고 승인한 경우에만 계획 단계로 넘어갑니다. 조회 결과는 노출된 후보 자산으로 다루며 소유권이나 취약점 확정으로 단정하지 않습니다.",
+        "runs_external_code": true,
+        "subcategory": "web-research",
+        "summary_ko": "FOFA 검색 문법으로 인터넷에 노출된 자산을 단계별로 조사하고, 찾은 호스트의 정보를 정리해 보여 줍니다. 조사 범위와 예산을 미리 정하고, 결과는 확인된 사실과 추정을 구분해 설명합니다. 공개된 자산 목록을 점검하거나 오프라인 HTML 보고서와 자산 관계도를 만들 때도 쓸 수 있으며, 스캔은 사용자가 승인한 범위에서만 진행합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "researcher",
+            "developer"
           ],
           "use_cases": [
-            "외부 노출 자산 점검",
-            "FOFA 검색 쿼리 작성",
-            "자산 목록 내보내기",
-            "노출 현황 보고서"
+            "외부 노출 자산 조사",
+            "FOFA 검색",
+            "자산 목록 점검",
+            "보고서 생성"
           ]
         },
-        "use_when": "우리 회사 도메인이나 제품이 외부에 어떤 서비스로 노출되어 있는지 자산 목록으로 확인해야 할 때"
+        "use_when": "우리 조직의 외부 노출 자산을 FOFA로 조사해 점검 목록을 만들어야 할 때"
       }
     },
     "ascend/agent-skills:skills/ascend-docker/SKILL.md": {
@@ -18999,7 +19029,7 @@
     "innei/artideck:skills/executing-specs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6fbeec2eff5a4f3298cea355ad469563ce316f1e",
+      "skill_md_hash": "19ab16704d132499aacc28c819d48bdbfa2f963d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -19009,49 +19039,48 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "작성된 스펙이나 설계 문서를 이 세션에서 작업 단위로 나눠 한 조각씩 구현하고, 각 조각마다 테스트로 검증하며 진행 기록을 남깁니다. 마지막에는 새 문맥의 리뷰어가 전체 브랜치를 한 번 검토하도록 해 결과를 정리합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "스펙 기반 구현",
-            "작업 분할",
-            "진행 기록 관리",
-            "최종 코드 리뷰"
-          ]
-        },
-        "use_when": "승인된 설계 문서를 바탕으로 여러 작업을 순서대로 구현하고 진행 상황을 기록해야 할 때"
-      }
-    },
-    "innei/artideck:skills/using-git-worktrees/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "e1d44dd95f41f2e4aae3e4aa680c7c55143a7717",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "git worktree add \"<dir>/<branch>\" -b \"<branch>\" [<base>]",
-        "network_evidence": "git pull --ff-only",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "작업 중인 저장소에서 다른 브랜치나 커밋을 기준으로 개발해야 할 때 git worktree를 만들고 정리하는 절차를 안내합니다. 다른 작업자의 변경을 건드리지 않도록 자기 변경만 골라 커밋하고, 필요하면 변경을 다른 브랜치로 옮기는 방법을 정합니다. 작업이 끝나면 이 세션에서 만든 worktree를 제거합니다.",
+        "summary_ko": "작성된 스펙이나 설계 문서를 이 세션에서 작업 단위로 나누어 구현하고, 각 작업마다 테스트와 검증을 거쳐 진행 기록을 남깁니다. 작업이 끝나면 전체 브랜치를 새 문맥의 리뷰어가 한 번 검토하고, 지적 사항을 반영한 뒤 반영 방법을 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "git worktree 관리",
-            "브랜치 분리 작업",
-            "부분 커밋",
-            "worktree 정리"
+            "스펙 구현",
+            "작업 단위 분할",
+            "구현 검토"
           ]
         },
-        "use_when": "같은 체크아웃에 다른 사람의 수정이 있어 내 변경을 별도 브랜치나 worktree로 옮겨야 할 때"
+        "use_when": "승인된 기능 스펙을 한 번에 끝까지 구현하고 최종 검토까지 받아야 할 때"
+      }
+    },
+    "innei/artideck:skills/using-git-worktrees/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "af989b218183f2f501610f70ea55b72ea57904a1",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "git worktree add \"<dir>/<branch>\" -b \"<branch>\" [<base>], then work",
+        "network_evidence": "git pull --ff-only",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "git",
+        "summary_ko": "Git 워크트리를 만들고 정리하는 절차를 안내합니다. 다른 작업자와 같은 체크아웃을 쓸 때 어느 위치에서 작업할지 정하고, 변경 사항을 다른 브랜치로 옮기거나 자기 변경분만 골라 커밋하는 방법을 알려 줍니다. 작업이 끝나면 만든 워크트리를 안전하게 제거하는 순서도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Git 워크트리",
+            "브랜치 분리",
+            "선택적 커밋",
+            "워크트리 정리"
+          ]
+        },
+        "use_when": "여러 사람이나 에이전트가 같은 저장소를 쓰는 중에 미커밋 변경을 다른 브랜치로 옮기거나 PR 브랜치에 따로 커밋해야 할 때"
       }
     },
     "insforge/insforge-skills:skills/insforge-debug/SKILL.md": {
@@ -21404,30 +21433,31 @@
     "kenryu42/cc-safety-net:skills/cc-safety-net/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a12f4fe474114592e1a816e32499c41e769e5a82",
+      "skill_md_hash": "f0aedfecfde089871a57babf55e0a65dfc1b10bf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "npx -y cc-safety-net --help",
-        "network_evidence": "npm view \"cc-safety-net@<version>\" gitHead",
+        "network_evidence": "Fetch one entry with `npx -y cc-safety-net logs --id <id>`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude Code 같은 코딩 에이전트에서 차단된 명령의 이유를 풀어 설명하고, 잘못 막힌 명령을 가려내며, 사용자 정의 규칙과 정책을 설정하는 방법을 안내합니다. 설치 상태와 보호 기능의 동작을 점검하는 절차도 함께 다룹니다. 규칙과 정책 파일은 제안 형태로 만들어 사용자가 직접 적용하는 방식으로 진행됩니다.",
+        "summary_ko": "Claude Code 같은 에이전트 CLI에 설치되어 위험한 명령과 비밀 파일 접근을 막는 CC Safety Net의 동작을 이해하고 관리하는 데 쓰는 가이드입니다. 차단된 명령의 이유를 설명받고, 잘못 막힌 경우 규칙을 점검하며, 사용자 정의 규칙과 정책 수준을 설정하고, 설치 상태를 진단하는 흐름을 안내합니다. 정책 파일은 에이전트가 직접 쓰지 않고 사용자가 적용하도록 제안하는 방식으로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "차단 명령 원인 분석",
-            "오탐 점검",
-            "보안 규칙 설정",
-            "에이전트 보호 설치 점검"
+            "차단 사유 확인",
+            "오탐 분류",
+            "사용자 정의 규칙 설정",
+            "보호 설치 진단"
           ]
         },
-        "use_when": "에이전트가 명령을 차단해서 이유를 알고 싶거나, 막힌 명령이 오탐인지 확인하고 규칙을 고쳐야 할 때"
+        "use_when": "에이전트 명령이 CC Safety Net에 차단되어 그 이유를 알고 싶거나, 잘못 막힌 것 같아 규칙을 조정해야 할 때"
       }
     },
     "kensaurus/skills:skills-cursor/statusline/SKILL.md": {
@@ -26844,7 +26874,7 @@
     "modular/skills:migrate-max-v2-to-v3/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fc4b5e7c4e1ff6e5f196c6d11ce7cbccc8c22285",
+      "skill_md_hash": "d00a6ae520e8340eff5fcbacbaf696cab17001ae",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -26854,21 +26884,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "기존 MAX 모델의 V2 그래프 API 코드를 ModuleV3(max.nn) 방식으로 옮기는 과정을 안내합니다. 임포트와 forward() 시그니처를 바꾸고, Graph 구성 대신 F.lazy()와 compile(weights=...)를 쓰도록 정리하며, 가중치 이름과 KV 캐시, 샤딩을 새 구조에 맞춥니다. 마지막으로 V2와 V3의 그리디 출력을 비교해 마이그레이션이 맞는지 확인하도록 돕습니다.",
+        "summary_ko": "MAX의 V2 그래프 API로 작성된 모델을 ModuleV3(max.nn) 구조로 옮기는 과정을 안내합니다. 임포트와 forward 시그니처를 고치고, 그래프 빌드 코드를 compile()로 바꾸며, 가중치 이름과 KV 캐시 처리, 샤딩을 정리한 뒤 greedy 출력이 V2와 같은지 확인하는 순서로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
-            "MAX 모델 마이그레이션",
-            "ModuleV3 전환",
-            "V2 그래프 API 변환",
-            "출력 일치 검증"
+            "ModuleV3 마이그레이션",
+            "V2 모델 포팅",
+            "가중치 매핑",
+            "텐서 병렬 샤딩"
           ]
         },
-        "use_when": "기존 MAX 모델이 max.nn.legacy와 TensorValue로 짜여 있어 ModuleV3 API로 옮겨야 할 때"
+        "use_when": "기존 max.nn.legacy 기반 모델을 ModuleV3 API로 전환하면서 V2와 같은 출력이 나오는지 검증해야 할 때"
       }
     },
     "modulate-ai/velma-skills:velma-detect-skill/SKILL.md": {
@@ -27872,6 +27901,35 @@
         "use_when": "실험 결과가 담긴 엑셀 파일을 논문 제출용 그래프와 캡션이 포함된 보고서로 정리해야 할 때"
       }
     },
+    "nameless0120/ai-skills-for-everyone:skills/weekly-status/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8d58ddbb33cd0fa0ac2ff61488de80ab92b401c5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "presentation",
+        "summary_ko": "흩어진 업무 메모, 작업 기록, 회의록, 커밋 목록을 바탕으로 상사에게 보고할 주간 보고서를 한국어가 아닌 중국어 Markdown으로 씁니다. 결론과 진행 상태를 앞에 두고, 리스크에는 영향과 처리 방안을 붙이며, 협조 요청은 누구에게 무엇을 확인받을지 적습니다. 짧은 리더용 요약과 자세한 주간 보고서 두 파일을 만듭니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general",
+            "product"
+          ],
+          "use_cases": [
+            "주간 보고서 작성",
+            "프로젝트 진행 요약",
+            "리더 보고"
+          ]
+        },
+        "use_when": "흩어진 업무 메모를 상사에게 올릴 중국어 주간 보고서나 프로젝트 진행 요약으로 정리해야 할 때"
+      }
+    },
     "nanako0129/sepia:skills/sepia-recreate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -28336,17 +28394,17 @@
     "niaka3dayo/agent-skills-vrc-udon:skills/unity-vrc-udon-sharp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7308c766982c4f18123b5bf47c25a44e74f1ceb0",
+      "skill_md_hash": "18bfbaff574de4bbf036c0766bc1aec041d05c99",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "The Claude Code plugin registers the Bash validator automatically; other installs must register one in the agent's hook",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "VRChat 월드용 UdonSharp 스크립트를 작성하거나 검토할 때 지켜야 할 제약과 동기화 규칙을 정리해 줍니다. 소유권 확인, 동기화 변수 갱신, 네트워크 이벤트 호출자 검증처럼 놓치기 쉬운 항목을 코드를 쓰기 전에 점검하도록 돕습니다. 대상은 SDK 3.10.7이며, 씬 설정과 업로드 작업은 이 스킬의 범위 밖입니다.",
+        "summary_ko": "VRChat 월드에서 UdonSharp 스크립트를 작성, 검토, 디버깅할 때 쓰는 규칙과 참조 자료 모음입니다. C#을 Udon 런타임 코드로 바꿀 때 막히는 기능, 동기화 상태와 소유권 처리, 네트워크 이벤트 송신자 확인, 저장과 웹 자료 불러오기 같은 항목을 정리해 알려 줍니다. 월드 씬 설정과 빌드 패널, 업로드 작업은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -28354,11 +28412,12 @@
           ],
           "use_cases": [
             "UdonSharp 스크립트 작성",
-            "VRChat 동기화 디버깅",
-            "네트워크 코드 리뷰"
+            "VRChat 네트워크 동기화",
+            "Udon 코드 디버깅",
+            "Udon 버전 마이그레이션"
           ]
         },
-        "use_when": "VRChat 월드에서 동기화되는 상태나 네트워크 이벤트가 들어간 UdonSharp 스크립트를 새로 만들거나 고쳐야 할 때"
+        "use_when": "VRChat 월드에 UdonSharp 스크립트를 처음 쓰거나 여러 플레이어 동기화 코드가 로컬에서만 동작해 원인을 찾아야 할 때"
       }
     },
     "niall-young/aitofigma:skills/ai-to-figma/SKILL.md": {
@@ -31745,7 +31804,7 @@
     "pqthangv/autointernshipclaude:internship-application/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "90efac8e8779af91a873a42c1d7454f4acaa72b6",
+      "skill_md_hash": "baa7a04f88766b6212b0619895100e564c7ce3ac",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -31755,20 +31814,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "SimplifyJobs, speedyapply, vanshb03 목록에서 인턴십 공고를 찾아 대기열에 모으고, 각 공고에 맞춘 한 페이지 이력서와 지원서 입력 내용을 정리합니다. 이력서 원본은 Overleaf 프로젝트나 Word 파일을 씁니다. 지원서 제출은 사용자가 직접 요청할 때만 진행하며, 기본값은 입력까지 하고 제출 전에 멈추는 방식입니다.",
+        "summary_ko": "SimplifyJobs, speedyapply, vanshb03 목록에서 인턴십 공고를 찾아 대기열에 쌓고, 공고마다 한 페이지짜리 맞춤 이력서를 만들고 지원서 양식을 채운 뒤 입력 내용을 기록하고 추적표에 한 줄을 남깁니다. 사용자가 요청하지 않으면 제출하지 않고 제출 직전에 멈춥니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "인턴십 공고 검색",
-            "이력서 맞춤 수정",
-            "지원서 입력",
-            "지원 기록 관리"
+            "인턴십 공고 찾기",
+            "맞춤 이력서 작성",
+            "지원서 양식 작성",
+            "지원 현황 기록"
           ]
         },
-        "use_when": "여름 인턴 공고를 여러 개 찾아 이력서를 맞춤 수정하고 지원서를 채워야 할 때"
+        "use_when": "여러 인턴십 공고에 맞춘 이력서와 지원서를 한꺼번에 준비하고 지원 현황을 한곳에서 관리해야 할 때"
       }
     },
     "prassanna-ravishankar/repowire:relay-native/src/mcp/skills/talk-to-agents/SKILL.md": {
@@ -37710,6 +37769,36 @@
         "use_when": "브랜드 스타일을 적용한 발표 자료, 랜딩 페이지, 대시보드를 만들어야 할 때"
       }
     },
+    "sujalmallick/pqc-migration-skill:pqc-migration/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9b010c83555103a43a934c809dd5612b65a5c0c2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python scripts/scan_repo.py <repo_path>            # markdown report",
+        "network_evidence": "python scripts/check_tls.py example.com            # or host:port",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Python 표준 라이브러리로 코드베이스와 배포 설정을 점검해 RSA, ECDSA, ECDH, DH, Ed25519처럼 양자 컴퓨터에 취약한 공개키 암호를 찾아 줍니다. 발견한 항목을 기밀성과 인증 위험으로 나누어 즉시 조치, 계획, 유연성 유지, 무시 등으로 분류하고, ML-KEM과 하이브리드 TLS 같은 후속 암호 전환 순서와 설정 예시를 담은 이행 계획을 만들어 줍니다. 실시간 TLS 점검은 로컬 OpenSSL 3.5 이상이 있어야 하며, 결과는 pqc-report-full.md 파일로 정리됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "양자내성암호 전환 점검",
+            "RSA·ECC 취약점 감사",
+            "하이브리드 TLS 설정",
+            "이행 계획 작성"
+          ]
+        },
+        "use_when": "우리 서비스의 TLS 설정, JWT, SSH 키, 코드 서명이 양자 컴퓨터에 안전한지 확인하고 PQC 전환 순서를 정해야 할 때"
+      }
+    },
     "sunnnybala/rstack:analyze-results/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -38183,7 +38272,7 @@
     "talkstream/ru-text:skills/ru-text/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bf11f43f55fa479d9034f91485fa924aa4d0e41f",
+      "skill_md_hash": "f1049d7a006cccfe310d195b5e6dc971ed1a009a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -38193,7 +38282,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "러시아어 텍스트를 맞춤법, 문장 부호, 타이포그래피, 문체 측면에서 점검하고 고쳐 줍니다. 교정본과 함께 어느 부분을 왜 바꿨는지 근거 규칙을 적은 변경 목록을 받을 수 있습니다. 기사, 인터페이스 문구, 비즈니스 서신, 관용적이고 어색한 AI 생성 문장 정리에 맞춰 기준을 나눠 적용합니다.",
+        "summary_ko": "러시아어 텍스트를 교정하고 다듬어 주는 스킬입니다. 맞춤법과 문장부호, 따옴표·대시·말줄임표 같은 타이포그래피를 표준에 맞게 고치고, 관공서식 투의 군더더기 표현과 AI가 쓴 듯한 어색한 문장을 찾아 자연스럽게 바꿉니다. 수정본과 함께 어떤 규칙에 따라 무엇을 고쳤는지 변경 목록을 제공합니다. 글의 뜻과 수치, 고유명사는 바꾸지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -38202,12 +38291,12 @@
           ],
           "use_cases": [
             "러시아어 교정",
+            "타이포그래피 점검",
             "문체 다듬기",
-            "문장 부호 점검",
-            "비즈니스 서신 검수"
+            "비즈니스 문서 윤문"
           ]
         },
-        "use_when": "러시아어로 쓴 메일이나 기사의 맞춤법과 문체를 검수하고 수정 이유를 함께 받아야 할 때"
+        "use_when": "러시아어로 쓴 기사나 비즈니스 메일을 보내기 전에 문장부호와 표현을 점검하고 싶을 때"
       }
     },
     "talsraviv/peoples-post-generator:SKILL.md": {
@@ -40539,7 +40628,7 @@
     "unitreerobotics/unitree_robotskills:skills/g1d-chess/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9ba3b77e843d6d425a17d3609c8542f02f188754",
+      "skill_md_hash": "cd19f51e3650929178244b3870021731fad00d81",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -40549,20 +40638,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "Unitree G1 로봇의 Dex1 그리퍼로 중국 장기를 두게 해 주는 스킬입니다. 환경과 장기판 설정을 확인하고, 카메라 이미지에서 교점을 표시한 뒤, 한 수마다 집기와 놓기, 기물 제거 순서를 계획하고 실행 중 체크포인트에서 이미지를 보며 위치를 보정합니다. 수를 끝낸 뒤에는 착지 위치를 영상으로 확인하고 오차를 기록합니다.",
+        "summary_ko": "Unitree G1 로봇의 내장 Dex1 그리퍼로 중국 장기를 두는 작업을 안내합니다. 장면과 기구 설정을 확인하고, 로봇 서비스와 허리 고정을 준비한 뒤, 보드 위 교점을 이미지에서 표시하고, 한 수마다 좌우 손 중 적합한 쪽으로 기물을 집고 놓는 계획을 세웁니다. 실행 중 체크포인트에서 이미지로 위치를 판단하고, 수가 끝난 뒤 놓인 위치를 시각적으로 확인합니다. 실제 기물 위치는 카메라 이미지로 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
             "general"
           ],
           "use_cases": [
             "로봇 장기 두기",
-            "장기판 좌표 표시",
-            "로봇 팔 집기와 놓기"
+            "로봇 기물 집기와 놓기",
+            "장기판 이미지 표시"
           ]
         },
-        "use_when": "Unitree G1 로봇으로 실제 장기판에서 한 수를 두거나 장기판 교점을 새로 표시해야 할 때"
+        "use_when": "Unitree G1 로봇으로 중국 장기 한 수를 실제 보드에서 집어 옮겨야 할 때"
       }
     },
     "uniuni2000/slideblocks-skill:skills/slideblocks/SKILL.md": {

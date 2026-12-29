@@ -3104,31 +3104,32 @@
     "aperivue/medsci-skills:skills/analyze-stats/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2e81325848815844a400d4eb16a90429d0c16f50",
+      "skill_md_hash": "696ee38a841b3243134620545ea74505de021714",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "python3 ${CLAUDE_SKILL_DIR}/scripts/check_generated_code.py {script.py} --strict",
-        "network_evidence": "- If an R package is unavailable, suggest `install.packages()` and wait for user confirmation.",
+        "code_evidence": "Generate reproducible code (Python preferred, R when necessary) for medical research analyses,",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "연구 데이터를 읽고 분석 계획을 먼저 확인한 뒤, 재현 가능한 Python 또는 R 코드로 Table 1, 진단 정확도, 일치도, 회귀, 생존분석, 성향점수, 가중 조사 분석 등을 수행합니다. 결과는 논문용 표, 그림, 결과 문단으로 정리되며 주요 학술지 양식에 맞춰 만들어집니다.",
+        "summary_ko": "의료 연구 데이터를 받아 Table 1, 진단 정확도, 일치도, 회귀, 생존분석, 성향점수, 반복측정 모델 등을 재현 가능한 Python 또는 R 코드로 실행하고, 그 출력으로 논문용 표와 결과 문단을 만들어 줍니다. 분석 계획을 먼저 제시해 승인을 받은 뒤 실행하며, 보고 수치는 모두 실행 결과에서 가져옵니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "data"
           ],
           "use_cases": [
             "의학 통계 분석",
-            "논문 표 작성",
+            "Table 1 작성",
             "진단 정확도 분석",
-            "생존분석"
+            "생존분석",
+            "논문용 표 작성"
           ]
         },
-        "use_when": "연구 데이터를 Table 1, ROC, 생존분석 등 논문에 넣을 통계 결과와 표로 정리해야 할 때"
+        "use_when": "환자 데이터 파일을 받아 논문 Results에 들어갈 통계 분석과 게재용 표를 만들어야 할 때"
       }
     },
     "apify/agent-skills:skills/apify-actor-runtime/SKILL.md": {
@@ -3605,17 +3606,17 @@
     "artokun/comfyui-mcp:plugin/skills/civitai/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9c921c211af7ea666cb99dce2a1184e14e045047",
+      "skill_md_hash": "416b561f91a47bfb2d80456b5772b02ee68b6878",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "download_model({ action: \"search_civitai\", query, types: [\"LORA\"], base_models: [\"Flux.1 D\"] })",
-        "network_evidence": "download_model({ action: \"search_civitai\", query, types: [\"LORA\"], base_models: [\"Flux.1 D\"] })",
+        "category": "design",
+        "code_evidence": "claude mcp add --transport http civitai https://mcp.civitai.com/mcp \\",
+        "network_evidence": "claude mcp add --transport http civitai https://mcp.civitai.com/mcp \\",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "mcp",
-        "summary_ko": "ComfyUI에서 Civitai의 체크포인트, LoRA, 임베딩 같은 모델을 검색해 로컬에 내려받고 바로 이미지 생성에 쓰도록 안내합니다. 기준 모델 계열을 맞춰 검색하고, 고른 버전의 트리거 워드를 프롬프트에 넣는 순서로 진행합니다. 검색에는 별도 API 키가 필요하지 않습니다.",
+        "subcategory": "image",
+        "summary_ko": "Civitai에서 체크포인트, LoRA, 임베딩 같은 모델을 검색하고, 고른 모델을 ComfyUI의 알맞은 폴더에 설치해 이미지 생성에 바로 쓸 수 있게 돕습니다. 검색할 때 기반 모델 종류로 거르면 호환되지 않는 모델을 줄일 수 있고, 설치 후에는 모델의 트리거 워드를 프롬프트에 넣는 방법을 안내합니다. 검색과 설치에는 API 키가 필요하지 않으며, 커뮤니티 기능이 필요하면 공식 Civitai MCP를 따로 연결하는 선택지도 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3628,7 +3629,7 @@
             "ComfyUI 이미지 생성"
           ]
         },
-        "use_when": "Civitai에서 특정 화풍의 LoRA를 찾아 Flux 체크포인트에 맞춰 설치하고 바로 이미지를 만들고 싶을 때"
+        "use_when": "Civitai에서 원하는 화풍의 LoRA를 찾아 ComfyUI에 설치하고 바로 이미지 생성에 쓰고 싶을 때"
       }
     },
     "asgard-ai-platform/skills:algo-ad-bidding/SKILL.md": {
@@ -8594,6 +8595,34 @@
         "use_when": "사내 데이터베이스나 외부 API를 에이전트가 호출할 수 있는 명령줄 도구로 감싸야 할 때"
       }
     },
+    "csdjk/gamedev-ai:skills/fog-of-war/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ed53d7383281e02e3e4f628fb38e29e993b1ebe8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "6. Run `npm test` (or `node scripts/test-visibility.mjs`) from this folder (Node 22.18+).",
+        "network_evidence": "1. Start the interactive preview with `npm install` and `npm run dev`, then open `examples/`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "game-dev",
+        "summary_ko": "벽이 시야를 막고 물길이 이동만 막는 격자 맵에서 현재 보이는 영역과 한 번 탐험한 영역을 나누어 관리하는 전쟁 안개를 만들 수 있습니다. 시야 밖의 적은 지형이 기억되어 있어도 화면에 나타나지 않도록 분리하고, 정찰병 경로는 미지의 땅 앞에서 멈추도록 표시합니다. Three.js 미리보기 예제와 시야 계산 테스트 코드가 함께 들어 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "전쟁 안개 구현",
+            "RTS 시야 처리",
+            "맵 탐험 시스템"
+          ]
+        },
+        "use_when": "RTS나 전술 게임에서 적이 시야 밖에 숨고 탐험한 지형만 기억하는 전쟁 안개를 구현해야 할 때"
+      }
+    },
     "ctskool/chase-animations:skills/animate-agent-fan-out/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -9352,36 +9381,6 @@
           ]
         },
         "use_when": "DataRobot 모델에서 예측을 움직이는 상위 피처를 찾아 이해관계자에게 설명해야 할 때"
-      }
-    },
-    "datawhalechina/ai-skills-for-everyone:skills/backend-api-brief/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b841a4f3db64a4ae0ffe01433c8ca836eb4d7608",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "비전문가가 정리한 업무 요구사항을 바탕으로 백엔드 기획 문서 두 개를 만들어 줍니다. 요청자가 읽을 쉬운 접근 설명서와 개발자에게 넘길 간결한 백엔드 인계 문서가 나오며, 권한이나 데이터 위험 지점도 함께 짚어 줍니다. 코드 작성이나 데이터베이스 변경 없이 기획 단계에서 필요한 확인 사항을 정리하는 데 쓰입니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "product",
-            "developer"
-          ],
-          "use_cases": [
-            "백엔드 기획",
-            "API 요구사항 정리",
-            "개발자 인계 문서",
-            "권한 위험 검토"
-          ]
-        },
-        "use_when": "모호한 기능 요구를 개발자에게 전달할 API 설계 문서로 바꿔야 할 때"
       }
     },
     "datawithbaraa/claude-code-data-engineering-skills:skills/data-product/SKILL.md": {
@@ -18436,6 +18435,37 @@
         "use_when": "기존 사업의 성장 방향을 정해야 하는데 판매 확대, 신제품, 신시장, 다각화 중 어디에 먼저 투자할지 판단이 필요할 때"
       }
     },
+    "itiscuthnotcup/bloodbag:skills/bloodbag/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3f877265aa42343c77dee3585f7fb264e68bec8e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "data",
+        "code_evidence": "python <this skill's folder>/scripts/bloodbag.py status      # below, `bloodbag` means this script",
+        "network_evidence": "bloodbag.py install --files FOLDER takes the release files from the user. The same checksums apply.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "data-analysis",
+        "summary_ko": "Blood 언어로 만든 오픈소스 도구를 설치하고 점검해, CSV 검사·그룹화·비교, PDF 표 추출, Office와 웹 문서 텍스트 읽기, 차트 그리기, JSON·다이어그램 처리를 빠르게 처리하게 해 줍니다. 각 작업에 어떤 도구가 가장 적합한지 표로 안내하고, 도구가 실패하거나 결과가 이상하면 일반 도구로 바꾸도록 알려 줍니다. 필요하면 Blood로 소규모 프로그램을 새로 만드는 틀도 제공합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "data",
+            "marketer"
+          ],
+          "use_cases": [
+            "CSV 데이터 검사",
+            "데이터 그룹화와 비교",
+            "PDF 표 추출",
+            "문서 텍스트 읽기",
+            "차트 그리기"
+          ]
+        },
+        "use_when": "받은 CSV나 엑셀 실적 데이터를 중복·빈칸 검사부터 하고 월별로 묶어 비교해야 할 때"
+      }
+    },
     "itiscuthnotcup/genealogy-agent-skills:adoptee-foundling-orphan-train-and-unknown-parentage-genealogy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -22402,31 +22432,30 @@
     "limczhh/miuix-skill:miuix-components/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a8c63ee44a80370ee24b2a3644f5450000ee00df",
+      "skill_md_hash": "0e96f2f9e5f3ff55e2167595666ba9f8f38f96e7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "1. Local checkout: `git show v0.9.5-rc07:<path>`",
-        "network_evidence": "GitHub Raw: `https://raw.githubusercontent.com/compose-miuix-ui/miuix/b461048b56b03983076a7c86d242410c8a1d3553/<path>`",
+        "network_evidence": "2. GitHub Raw: `https://raw.githubusercontent.com/compose-miuix-ui/miuix/b461048b56b03983076a7c86d242410c8a1d3553/<path>`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mobile",
-        "summary_ko": "Miuix 0.9.5-rc07 기준으로 Android Compose 화면에 쓸 컴포넌트를 고르고, 정확한 import 경로와 테마 색상, 텍스트 스타일을 찾아 줍니다. Material 3 코드를 Miuix로 옮길 때 파라미터가 달라지는 부분과 컴파일 오류의 원인을 짚고, 의존성과 Scaffold 설정도 함께 안내합니다.",
+        "summary_ko": "안드로이드 Compose 화면을 Miuix 0.9.5-rc07 컴포넌트로 구현할 때 필요한 의존성 설정, 정확한 패키지 import, 테마 색상과 텍스트 스타일을 정리해 줍니다. Material 3에서 옮길 때 파라미터가 어떻게 달라지는지 알려 주고, 컴포넌트별 샘플 파일을 찾을 수 있게 안내합니다. 사용하는 API는 고정된 버전의 소스를 확인해 근거를 남기도록 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Compose UI 컴포넌트 선택",
-            "Miuix API와 import 확인",
-            "Android 의존성 설정",
+            "Android Compose UI 구현",
+            "Miuix 컴포넌트 선택",
             "컴파일 오류 수정",
             "RC07 마이그레이션"
           ]
         },
-        "use_when": "Android Compose 앱에 Miuix 컴포넌트를 처음 붙이거나 Material 3 코드를 Miuix로 옮기다 컴파일 오류가 날 때"
+        "use_when": "Miuix 0.9.5-rc07 기반 안드로이드 Compose 화면을 만들거나 Material 3 코드를 Miuix로 옮기면서 컴파일 오류를 고쳐야 할 때"
       }
     },
     "limelights-amsterdam/mckinsey-strategy-team:SKILL.md": {
@@ -26292,17 +26321,17 @@
     "msg91/m91-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ecc14d4267c2debf3e3cdd1a2e521e5dad5ddf16",
+      "skill_md_hash": "9ed67520646fb03e4562f5513bbccc95fa0d4bff",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "- **Send link:** the token is in the URL, so the link is a credential. Never put it in",
+        "account_evidence": "accept the invitation and install M91 before anything reaches them. A key can create",
         "category": "devops",
-        "code_evidence": "curl -sS -X POST \"$M91_SEND_LINK\" -H 'Content-Type: application/json' -d '{",
-        "network_evidence": "curl -sS -X POST \"$M91_SEND_LINK\" -H 'Content-Type: application/json' -d '{",
+        "code_evidence": "curl -sS \"$M91_SEND_LINK/alerts/refund-4411\"     # data.decision is null until a SHARED answer",
+        "network_evidence": "Needs HTTPS to m91-api.msg91.com. Call it with plain HTTPS from any language, with",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "monitoring",
-        "summary_ko": "M91 알림으로 사람의 승인, 결정, 확인이 필요한 순간에 담당자의 휴대폰을 울리고, 사람이 고른 답을 코드가 다시 읽어 작업을 이어 가도록 만드는 스킬입니다. 알림이 필요한 지점을 찾아 응답 버튼과 알림을 닫는 조건을 정하고, 응답이 없을 때의 처리와 재발 시 재알림까지 함께 구현합니다. 구현 후에는 알림 발송과 응답 반영을 확인하고 결과를 보고합니다.",
+        "summary_ko": "M91 앱으로 사람의 판단, 승인, 응답이 필요한 순간을 찾아 담당자의 휴대폰을 울리고, 받은 응답을 코드가 읽어 작업을 이어 가도록 설계합니다. 각 알림마다 발송, 응답 처리, 조건이 해소됐을 때 알림을 닫는 과정까지 함께 구현하고, 사람이 필요한 지점을 목록으로 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26310,11 +26339,12 @@
           ],
           "use_cases": [
             "장애 알림",
+            "온콜 호출",
             "승인 요청",
-            "사람 응답 받기"
+            "에이전트 사람 개입"
           ]
         },
-        "use_when": "배포 장애나 고액 환불처럼 사람이 바로 보고 답해야 하는 상황을 휴대폰 알림으로 전달하고 답을 받아야 할 때"
+        "use_when": "배포나 AI 에이전트가 고액 환불처럼 사람의 승인을 받은 뒤에만 다음 단계로 넘어가야 할 때"
       }
     },
     "muend/geoai-skills:skills/geostatistics-interpolation/SKILL.md": {
@@ -27519,7 +27549,7 @@
     "nvidia/skillevaluator:src/skillevaluator/tier3/reference_skills/calculator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "36880d57d7ee6fd1af0d8c6880192940b71299df",
+      "skill_md_hash": "3719fdf40209921093c40686b49aaafece78696c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -27529,7 +27559,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "수식을 계산하고 길이, 무게, 온도 단위를 서로 환산해 결과를 한 줄로 알려 줍니다. 사칙연산, 거듭제곱, 백분율 계산을 지원하며 변수나 방정식은 다루지 않습니다. 지원하는 단위는 섭씨와 화씨, 마일과 킬로미터, 킬로그램과 파운드, 미터와 피트로 정해져 있습니다.",
+        "summary_ko": "사칙연산, 거듭제곱, 백분율 같은 수식을 계산하고 섭씨·화씨, 마일·킬로미터, 킬로그램·파운드, 미터·피트 단위를 바꿔 줍니다. 명령줄에서 식이나 변환 요청을 입력하면 계산 결과를 한 줄로 돌려줍니다. 변수나 방정식은 다루지 않습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -27537,11 +27567,11 @@
           ],
           "use_cases": [
             "사칙연산 계산",
-            "단위 환산",
-            "백분율 계산"
+            "백분율 계산",
+            "단위 변환"
           ]
         },
-        "use_when": "마일을 킬로미터로, 섭씨를 화씨로 바꿔야 하거나 백분율이 섞인 수식의 결과를 바로 확인해야 할 때"
+        "use_when": "여러 단위의 수치를 빠르게 바꾸거나 복잡한 계산식의 결과를 확인해야 할 때"
       }
     },
     "nvidia/skills:skills/ambient-healthcare-agent-with-nemotron-voice-agent/SKILL.md": {
@@ -28300,30 +28330,31 @@
     "opendcai/gamefactory-3a:agent_skills/asset_qa/cg_video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eed8920561a8d4087dd6e7aba4a130249c9d8fbe",
+      "skill_md_hash": "7e707df7490cefde410dcea0b328145e54502eb7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "ask the user to buy access and supply `ARK_API_KEY`, `DASHSCOPE_API_KEY`,",
         "category": "design",
-        "code_evidence": "python3 <REPO_PATH>/agent_skills/asset_qa/cg_video/game-cg-director/scripts/validate_output.py <envelope.json>",
-        "network_evidence": "Images are uploaded to loopling and kept there for 7 days after their last use.",
-        "requires_external_account": false,
+        "code_evidence": "python pipeline/assets_gen/gen_cg_video/run.py \\",
+        "network_evidence": "export ARK_API_KEY=\"your-api-key\"",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "게임 기획서에 정해진 장면 목적과 시각 스타일에 맞춰 CG 영상 클립을 만드는 스킬입니다. 텍스트 설명, 시작 프레임 이미지, 시작과 끝 프레임, 참조 이미지 중 상황에 맞는 입력 방식을 고르고, 장면별 연출 프롬프트를 검증한 작업 목록으로 정리해 클립을 하나씩 생성합니다. 생성된 영상은 프롬프트 반영, 장면 간 일관성, 캐릭터 정체성, 흔들림과 왜곡 여부를 기준으로 검수하도록 안내합니다.",
+        "summary_ko": "게임 기획에서 정한 연출 목적과 장면 조건을 바탕으로 텍스트, 첫 프레임, 첫·끝 프레임, 참조 이미지를 입력해 CG 영상(MP4)을 만들고, 결과를 게임 맥락에서 검수하는 절차를 안내합니다. 여러 클라우드 모델과 로컬 MiniMax H3를 상황에 맞게 고를 수 있고, 생성 결과와 메타데이터를 표준 경로에 남깁니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "designer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "게임 CG 영상",
-            "컷신 제작",
-            "영상 검수"
+            "CG 영상 생성",
+            "게임 컷신 제작",
+            "첫 프레임 기반 영상 생성",
+            "영상 품질 검수"
           ]
         },
-        "use_when": "게임 기획에 정해진 오프닝이나 컷신 장면을 실제 영상 클립으로 만들어야 할 때"
+        "use_when": "게임 기획서의 오프닝, 컷신, 필살기, 홍보 영상용 CG 클립을 영상 모델로 만들고 품질을 확인해야 할 때"
       }
     },
     "openfilm/openfilm:plugins/after-effects/skills/after-effects/SKILL.md": {
@@ -30427,30 +30458,30 @@
     "postzen-dev/instagram-agent-skill:skills/ig-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "150d7a28106deb9b8bcc37b0fc7b24ed41d566a3",
+      "skill_md_hash": "61fbc03b93dac1fcd5aa1df1b9c2818f7da7e63c",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "If the PostZen MCP tools are in this session, most of the numbers come from",
+        "account_evidence": "Pulling it yourself through PostZen",
         "category": "marketing",
-        "code_evidence": "getAnalytics({ platform: \"instagram\", accountId, source: \"all\", fromDate,",
-        "network_evidence": "getAnalytics({ platform: \"instagram\", accountId, source: \"all\", fromDate,",
-        "requires_external_account": true,
-        "runs_external_code": true,
+        "code_evidence": null,
+        "network_evidence": "If the PostZen plugin tools are in this session, most of the numbers come from there and the user only screenshots what the API does not carry.",
+        "requires_external_account": false,
+        "runs_external_code": false,
         "subcategory": "social-media",
-        "summary_ko": "인스타그램 계정에 이미 올린 게시물의 성과를 분석해, 어떤 릴스가 실제로 반응을 얻었고 왜 그랬는지, 앞으로 무엇을 늘리고 무엇을 멈춰야 하는지 정리해 줍니다. 조회수 대신 평소 조회수 대비 배율과 공유 비율로 게시물을 순위 매기고, 상위와 하위 게시물에서 공통 패턴을 찾아 근거와 확신 정도를 함께 보여 줍니다. 에이전트가 직접 게시물 데이터를 가져오거나 스크린샷을 받아 분석하며, 결론은 다음 주 기획과 후킹 공식 정리에 이어서 쓰입니다.",
+        "summary_ko": "이미 올린 인스타그램 게시물의 인사이트를 읽어, 어떤 릴스가 실제로 반응을 얻었고 왜 그랬는지 정리해 줍니다. 조회수 대비 중앙값 배율, 공유 수, 3초 시점 유지율 같은 지표로 상위와 하위 게시물을 비교하고, 더 할 것과 그만둘 것을 근거와 함께 제안합니다. 데이터가 적으면 패턴을 단정하지 않고 부족하다고 밝힙니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
             "writer"
           ],
           "use_cases": [
             "인스타그램 성과 분석",
-            "릴스 후킹 점검",
-            "콘텐츠 전략 수정"
+            "릴스 반응 분석",
+            "콘텐츠 전략 점검"
           ]
         },
-        "use_when": "인스타그램 릴스 성과가 들쭉날쭉해 어떤 게시물이 통했는지 근거를 가지고 판단해야 할 때"
+        "use_when": "지난 게시물의 인사이트를 붙여넣고 무엇이 통했고 무엇을 그만둬야 하는지 알고 싶을 때"
       }
     },
     "poteto/brainmaxxing:.agents/skills/reflect/SKILL.md": {
@@ -32116,32 +32147,30 @@
     "resend/resend-skills:skills/resend-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "62994c357faefa0bbd948b0391fc44da140ed5e0",
+      "skill_md_hash": "c2c783b16fc46e1a4f6b68252d00ac4e10ae13e4",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Authenticate via a `RESEND_API_KEY` already set in the environment.",
-        "category": "productivity",
-        "code_evidence": "resend emails send --from \"you@domain.com\" --to user@example.com --subject \"Hello\" --text \"Body\"",
-        "network_evidence": "resend emails send --from \"you@domain.com\" --to user@example.com --subject \"Hello\" --text \"Body\"",
+        "category": "devops",
+        "code_evidence": "Installation: npm install -g resend-cli",
+        "network_evidence": "Resend 계정의 도메인, 연락처, 이메일 등을 CLI로 조회하고 변경합니다.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "터미널에서 Resend 플랫폼을 조작하는 CLI 스킬입니다. 이메일 발송(React Email 템플릿 포함), 도메인 설정, 연락처와 세그먼트, 브로드캐스트, 웹훅, API 키, 로그, 자동화를 명령어로 처리할 수 있습니다. 대화형 입력 없이 필요한 플래그를 모두 넘기는 방식으로 셸 스크립트와 CI/CD 파이프라인에서 쓸 수 있도록 안내하며, 발송 전 드라이런으로 요청 내용을 미리 확인하는 흐름도 포함합니다.",
+        "subcategory": "deployment",
+        "summary_ko": "터미널에서 Resend 이메일 플랫폼을 조작하는 CLI 사용법을 정리한 스킬입니다. 이메일 발송과 React Email 템플릿 발송, 도메인·연락처·브로드캐스트·웹훅·API 키·로그 관리를 명령줄이나 스크립트에서 처리할 수 있도록 안내합니다. 명령이 조용히 실패하지 않도록 비대화형 플래그 규칙과 주의점도 함께 알려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "marketer"
+            "developer"
           ],
           "use_cases": [
             "이메일 발송",
             "도메인 설정",
-            "CI/CD 이메일 자동화",
             "웹훅 관리",
-            "브로드캐스트 발송"
+            "CI/CD 이메일 자동화"
           ]
         },
-        "use_when": "Resend로 보내는 메일을 스크립트나 CI/CD 파이프라인에 넣거나 터미널에서 도메인과 발송 설정을 관리해야 할 때"
+        "use_when": "Resend 이메일을 셸 스크립트나 CI/CD 파이프라인에서 자동으로 보내야 할 때"
       }
     },
     "revfactory/skills:agent-stat/SKILL.md": {
@@ -38933,29 +38962,29 @@
     "udecode/ustack:skills/loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "000db6c3036b8c0f311bf0552aef642e6b83e742",
+      "skill_md_hash": "8aaae4e5bcd3fb6e75577f075b55f54a049dc111",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "t3 workflow start loop --key <slug> --input '{\"goal\":\"...\",\"project\":\"<repo>\",\"baseRef\":\"origin/next\",\"goalCmd\":\"<verify cmd>\",\"maxIterations\":100}'",
-        "network_evidence": "Copy `workflows/loop.ts` to `~/.t3/workflows/loop.ts` if missing or newer.",
+        "network_evidence": "Optional fields: `branch`, `worktreePath`, `workerThreadId`, `runDir`, `maxChallenges` (default `2`, `0` to skip), `peers` (external repos for the finish-line challenge)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "목표를 적어 두면 한 작업 스레드가 목표 달성까지 여러 차례 반복 작업을 이어 가고, 매 턴마다 지정한 검증 명령으로 결과를 확인합니다. 검증을 통과하면 마지막으로 빠뜨린 부분이나 더 나은 해법이 있는지 새 관점으로 점검하고, 발견된 문제가 있으면 다음 턴에 반영합니다. 실행 중에도 반복 횟수 상한을 늘리거나 깔끔하게 멈추도록 조정할 수 있습니다.",
+        "summary_ko": "목표를 향해 AI 에이전트가 여러 차례 반복 작업하도록 돌리는 지속 루프입니다. 매 턴마다 지정한 검증 명령으로 결과를 확인하고, 실패하거나 점수가 정체되면 새 접근을 시도합니다. 목표 달성 후에도 빠진 부분이 없는지 한 번 더 점검하고, 찾은 문제는 다시 작업에 반영합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "목표 기반 반복 작업",
-            "자동 검증 루프",
-            "장기 작업 자동화"
+            "반복 작업 자동화",
+            "목표 달성 루프",
+            "점수 기반 개선"
           ]
         },
-        "use_when": "여러 단계로 나뉜 작업을 중간 확인 없이 검증 명령이 통과할 때까지 끝까지 밀어붙여야 할 때"
+        "use_when": "검증 명령이나 점수 기준이 있는 목표를 여러 턴에 걸쳐 자동으로 끝까지 밀고 가야 할 때"
       }
     },
     "uditakhourii/quicksilver:skills/quicksilver/SKILL.md": {
@@ -39106,29 +39135,31 @@
     "unitreerobotics/unitree_robotskills:skills/g1d-fold-cloth/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "dbe8f502e10747705261b074c7168979081d6ff5",
+      "skill_md_hash": "fb046a6c4498c2b701c095e50f7134941c22dcb0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "Call `bash g1d fold observe` and open the returned images.",
+        "code_evidence": "bash g1d check-env",
         "network_evidence": "Call `bash g1d fold observe` and open the returned images.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "Unitree G1-D 로봇의 Dex1 그리퍼로 평평하게 놓인 반팔 셔츠를 접는 작업을 돕습니다. 머리와 손목 카메라 이미지를 보고 잡을 위치와 내려놓을 위치를 고른 뒤, 동작을 하나씩 실행하고 결과를 확인하며 접기 단계를 진행합니다. 작업 전 환경 점검과 접기 진행 상태 확인도 함께 다룹니다.",
+        "summary_ko": "Unitree G1-D 로봇에 Dex1 그리퍼를 달아 평평하게 놓인 반팔 셔츠를 접는 작업을 돕습니다. 머리와 손목 카메라 영상으로 셔츠 상태를 확인하고, 사용자가 왼쪽 머리 영상에서 집을 지점과 놓을 지점을 고르면 접기 단계별로 동작을 하나씩 실행하며 진행 상황을 확인합니다. 실행 전 환경 점검과 접기 진행 상태 조회도 함께 제공합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
+            "developer",
             "general"
           ],
           "use_cases": [
             "셔츠 접기",
-            "로봇 조작",
-            "접기 진행 확인"
+            "로봇 팔 제어",
+            "접기 진행 확인",
+            "환경 점검"
           ]
         },
-        "use_when": "평평한 반팔 셔츠를 Unitree G1-D 로봇으로 접어야 하거나 접기 진행 상태를 점검해야 할 때"
+        "use_when": "평평한 반팔 셔츠를 Unitree G1-D 로봇으로 접어야 하고 접기 진행 상황을 단계별로 확인하려 할 때"
       }
     },
     "unity-technologies/skills:skills/build-live-game/SKILL.md": {
