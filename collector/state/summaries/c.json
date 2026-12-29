@@ -3755,7 +3755,7 @@
     "armelhbobdad/bmad-module-skill-forge:skills/skf-audit-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "57cb9d64c9df905982b978c8712ee34eb869d341",
+      "skill_md_hash": "2e49ee7e5d3d750aa1d0be9f131d3d40a3b1797f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -3765,7 +3765,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "BMAD Skill Forge(SKF) 모듈에서 만든 스킬을 현재 소스 코드와 대조해, 어긋난 부분을 심각도별로 나눈 드리프트 보고서를 작성합니다. 각 발견 사항은 소스의 파일과 줄 번호를 근거로 하며, 고칠 방향도 함께 제시합니다. 분석 깊이는 스킬의 forge 등급(Quick, Forge, Forge+, Deep)에 따라 달라집니다.",
+        "summary_ko": "Skill Forge(SKF)의 스킬 감사 도구로, 설치된 스킬이 현재 소스 코드와 어긋난 지점을 찾아냅니다. 소스를 다시 읽어 구조와 의미의 변화를 비교하고, 심각도별로 나눈 드리프트 보고서와 수정 제안을 작성합니다. 분석 깊이는 스킬의 forge 등급에 따라 달라집니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3773,10 +3773,11 @@
           ],
           "use_cases": [
             "스킬 드리프트 점검",
-            "스킬 감사 보고서"
+            "스킬 감사 보고서",
+            "스킬 수정 제안"
           ]
         },
-        "use_when": "스킬이 참조하는 소스 코드가 바뀌어 스킬 설명과 실제 동작이 어긋났는지 확인해야 할 때"
+        "use_when": "설치한 스킬이 원본 소스 코드가 바뀐 뒤에도 최신 상태인지 확인하고 싶을 때"
       }
     },
     "arnabbagxd/brand-building-skills:skills/brand-identity/SKILL.md": {
@@ -10418,17 +10419,17 @@
     "deathcats4/scientific-manuscript-editor:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "870e901c7b99f735bcf61add199baa44de12d28f",
+      "skill_md_hash": "50e2030dbaea5ec1f624303197ce9798ebbddd59",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": "python scripts/manuscript_lint.py",
-        "network_evidence": null,
+        "network_evidence": "Cut empty framing, unsupported connectors and stock significance claims.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "editing",
-        "summary_ko": "논문 초고와 문단을 다듬고 한영 번역, 심사의견 수정, 인용·도표 정합성 검토를 돕습니다. 과학적 사실과 저자의 결정을 유지한 채 문장을 자연스럽게 고치고, 근거에서 주장으로 이어지는 추론 요약을 함께 제시합니다. Markdown, Word, LaTeX 원고를 대상으로 하며 투고 전 형식과 이중 맹검 점검도 포함합니다.",
+        "subcategory": "drafting",
+        "summary_ko": "과학 논문의 초안, 수정, 검토를 돕는 스킬입니다. 본문과 앞뒤 맥락을 읽어 어떤 절인지 파악하고, 근거 범위를 벗어나지 않게 문장을 다듬거나 새로 씁니다. 중문 논문, 번역, 심사 회신, 투고 전 점검, 참고문헌 용어 확인까지 다루며 수정 범위와 저자의 결정은 그대로 유지합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -10436,13 +10437,14 @@
             "writer"
           ],
           "use_cases": [
-            "논문 교정·윤문",
-            "심사의견 답변",
-            "학술 번역",
-            "투고 전 점검"
+            "과학 논문 작성",
+            "심사 회신",
+            "논문 교정",
+            "투고 전 점검",
+            "용어 확인"
           ]
         },
-        "use_when": "심사의견에 답변하면서 수정 문단과 답변서를 함께 맞춰야 할 때"
+        "use_when": "심사의견에 답하는 회신문과 수정된 Discussion 문단을 근거 범위 안에서 함께 준비해야 할 때"
       }
     },
     "deepaleph/jevreel:skills/jevreel/SKILL.md": {
@@ -11735,17 +11737,17 @@
     "drpwchen/lecture-to-notes:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f4a291878a27877bd8e42f926843ce20d1f7d900",
+      "skill_md_hash": "54d189d8d295bed56556c85d5dcd52035f0a7ee7",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "`--engine groq` is an optional offload (HARD RULE 10) that needs `GROQ_API_KEY`",
+        "account_evidence": null,
         "category": "documents",
-        "code_evidence": "python <skill-dir>/scripts/transcribe_video.py \"<media>\" \\",
+        "code_evidence": "python <skill-dir>/scripts/route_inputs.py <material_dir> [--recursive] [--out-dir DIR] [--no-gpu] [--asr groq|cpu] [--json]",
         "network_evidence": "python <skill-dir>/scripts/asr_gemini_primary.py \"<media>\" -o \"$OUT_DIR\" --lang <zh|en|bilingual> \\",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "강의나 컨퍼런스 녹화 영상·음성을 로컬 GPU로 전사하고, 슬라이드 텍스트와 화면을 맞춰 구조화된 강의 노트를 만듭니다. 전사와 슬라이드 처리는 이 컴퓨터에서 진행되며, 최종 정리 단계에서 AI가 노트를 작성합니다. 언어를 먼저 묻고, 슬라이드 PDF가 있으면 함께 활용합니다.",
+        "subcategory": "pdf",
+        "summary_ko": "강연이나 학회 녹화 영상·음성 파일을 로컬에서 전사하고 슬라이드를 추출해, 시간 순서대로 정리된 구조화된 노트를 만들어 줍니다. 한국어 대상 요약을 포함해 노트 작성 결과를 Obsidian 볼트에 넣을 수 있고, 여러 강의를 일괄 처리하는 흐름도 지원합니다. 시작 전에 연사가 쓴 언어를 먼저 확인하는 단계가 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -11753,12 +11755,13 @@
             "general"
           ],
           "use_cases": [
-            "강의 노트 정리",
-            "녹화 영상 전사",
-            "슬라이드 요약"
+            "강의 녹화 노트 정리",
+            "슬라이드 추출",
+            "음성 전사",
+            "Obsidian 노트 작성"
           ]
         },
-        "use_when": "강의 녹화 파일과 발표 자료 PDF를 받아 볼트에 정리된 학습 노트로 만들어야 할 때"
+        "use_when": "강연 녹화 파일과 발표 자료 PDF를 받아 검색 가능한 강의 노트로 정리해야 할 때"
       }
     },
     "dsb-117/brainblast:.claude/skills/brainblast-scout/SKILL.md": {
@@ -14937,6 +14940,36 @@
           ]
         },
         "use_when": "기존 테스트가 통과해도 믿기 어려워 명세를 기준으로 테스트를 새로 작성해야 할 때"
+      }
+    },
+    "galaxy-dawn/claude-scholar:skills/claude-mem/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "38db6c4bd26b0d06e7e41102ee1a517da24cda1b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/claude-mem/scripts/claude_mem.py\" \\",
+        "network_evidence": "scripts/claude_mem.py search --project \"<project>\" --query \"<topic>\"",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "Claude-Mem에 쌓인 이전 세션의 연구 결정, 디버깅 기록, 실험 이력을 프로젝트 단위로 검색해 현재 작업에 가져옵니다. 검색으로 관련 항목을 찾고, 시간순 맥락을 확인한 뒤 필요한 관찰 기록만 전체 내용으로 읽는 순서로 진행합니다. 사용자가 요청한 경우에만 중요한 결정이나 수정 내용을 프로젝트 메모로 저장하며, 저장 전에 비밀값과 private 블록을 제거합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "researcher"
+          ],
+          "use_cases": [
+            "세션 간 기억 검색",
+            "이전 결정 확인",
+            "프로젝트 메모 저장",
+            "디버깅 기록 조회"
+          ]
+        },
+        "use_when": "지난 세션에서 내린 실험 설정 결정이나 디버깅 결론을 다시 확인해야 할 때"
       }
     },
     "galleonlabs/hypergrok-trading-desk:skills/desk-operating-model/SKILL.md": {
@@ -24598,7 +24631,7 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-effects-and-shaders/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3fba7f665b0e0ab5262f80e606f91fcf4313f0df",
+      "skill_md_hash": "3ded8ba73f6fba02619a24f8f03bb63564eac7e9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -24608,7 +24641,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "game-dev",
-        "summary_ko": "melonJS 게임 화면에 블룸, 비네트, 픽셀화, 색 보정 같은 후처리 효과를 스프라이트나 카메라에 붙이는 방법을 다룹니다. 내장 효과를 골라 쓰거나 GLSL과 WGSL을 함께 담은 커스텀 셰이더를 직접 만들 수 있고, 캔버스 대체 렌더러에서는 셰이더 효과가 적용되지 않는 점도 알려 줍니다. 블룸과 톤 매핑, HDR 설정을 함께 쓰는 법과 효과가 비활성화되거나 겹쳐 보이는 문제의 원인도 정리되어 있습니다.",
+        "summary_ko": "melonJS 게임에서 스프라이트나 카메라에 비네트, 글로, 블룸, 픽셀화 같은 후처리 효과를 붙이고 색을 바꾸는 방법을 정리한 가이드입니다. 기본 제공 효과를 쓰는 법과 GLSL·WGSL을 함께 쓰는 커스텀 셰이더 작성법을 다룹니다. 효과가 캔버스 대체 렌더러에서는 아무 동작도 하지 않는 이유와 효과를 끄고 켜는 방법도 함께 설명합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -24616,13 +24649,13 @@
             "designer"
           ],
           "use_cases": [
-            "후처리 효과",
-            "셰이더 작성",
+            "후처리 효과 적용",
+            "커스텀 셰이더 작성",
             "색 보정",
-            "HDR 렌더링"
+            "블렌드 모드 설정"
           ]
         },
-        "use_when": "melonJS 게임에 빛 번짐이나 화면 색감 보정을 넣으려는데 어떤 효과를 어디에 붙여야 할지 모를 때"
+        "use_when": "melonJS 캐릭터나 화면에 글로, 비네트 같은 후처리 효과를 붙이거나 직접 셰이더를 만들어야 할 때"
       }
     },
     "melonjs/melonjs:packages/melonjs/skills/melonjs-getting-started/SKILL.md": {
@@ -39821,30 +39854,30 @@
     "vercel-labs/skills:skills/find-skills/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "822c359b75f17f751fc127cc6117e0b64ccf9e37",
+      "skill_md_hash": "bfc18b32d5be944facea2156704c9cb5cf137741",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "npx skills find [query] [--owner <owner>]",
-        "network_evidence": "Browse skills at: https://skills.sh/",
+        "network_evidence": "**Browse skills at:** https://skills.sh/",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "사용자가 원하는 작업에 맞는 에이전트 스킬을 찾아 주는 도구입니다. 먼저 skills.sh 순위표에서 설치 수가 많은 스킬을 확인하고, 없으면 키워드로 검색합니다. 찾은 후보는 설치 수, 출처, 별점을 기준으로 검증해 이름과 설치 명령을 정리해 보여 주며, 사용자가 확인하기 전에는 설치하지 않습니다.",
+        "summary_ko": "설치 가능한 에이전트 스킬을 찾고 비교해 주는 도우미입니다. 인기 순위와 키워드 검색으로 원하는 작업에 맞는 스킬 후보를 모으고, 설치 수와 출처를 기준으로 신뢰도를 따져 추천합니다. 각 후보의 기능 요약, 설치 명령, 자세히 볼 링크를 정리해 어떤 스킬을 쓸지 고를 수 있게 합니다. 적합한 스킬이 없으면 일반 능력으로 직접 도울 방법을 제안합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "general"
           ],
           "use_cases": [
             "스킬 검색",
-            "스킬 설치 안내",
-            "스킬 후보 검증"
+            "스킬 설치 추천",
+            "에이전트 기능 확장"
           ]
         },
-        "use_when": "특정 작업에 쓸 수 있는 설치형 스킬이 있는지 찾아보고 싶을 때"
+        "use_when": "특정 작업에 쓸 수 있는 에이전트 스킬이 있는지 찾거나 설치하고 싶을 때"
       }
     },
     "vets-who-code/ai-era-job-kit:skills/github-scorer/SKILL.md": {
@@ -40204,17 +40237,17 @@
     "voygr-tech/placecall:copilot/skills/place-a-call/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d611aebc3629433d6a7f9fedce42c38db5e43248",
+      "skill_md_hash": "b8c258fd642974373aeaddc6d36ed73b57db2fbb",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If a tool answers that the server needs authentication, tell the user to sign in to the `placecall` MCP server in Copilot, then try again.",
         "category": "productivity",
-        "code_evidence": "Run `check_call` with the same arguments you plan to give `place_call`. Nothing is dialed.",
-        "network_evidence": "Keep calling `get_call_result` until its `result` is not null.",
+        "code_evidence": "Use `suggest_places` only when the user asks PlaceCall to choose the places.",
+        "network_evidence": "Run `check_call` with the same arguments you plan to give `place_call`. Nothing is dialed.",
         "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "PlaceCall MCP 도구로 한 업체에 AI 전화를 걸어 예약, 변경, 취소, 영업시간·가격·재고 확인, 견적 요청을 처리하고 결과와 통화 기록을 보고합니다. 전화 전에 번호와 요청 내용을 사용자에게 확인받으며, 통화 중 답이 필요한 질문은 사용자에게 물어봅니다.",
+        "runs_external_code": false,
+        "subcategory": "communication",
+        "summary_ko": "사용자가 준 번호나 웹에서 찾은 번호로 업체에 AI 전화를 걸어 예약, 변경, 취소나 영업시간, 가격, 재고, 견적을 확인합니다. 통화 전에 전화번호와 요청 내용을 보여 주고 승인을 받으며, 통화가 끝나면 결과와 요약, 항목별 답변, 통화 기록을 정리해 알려 줍니다. 통화 중 상대가 묻는 질문은 사용자에게 물어본 뒤 그 답을 전달합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -40223,27 +40256,27 @@
           "use_cases": [
             "업체 전화 예약",
             "영업시간 확인",
-            "견적 요청",
-            "전화 통화 자동화"
+            "가격 견적 문의",
+            "통화 결과 정리"
           ]
         },
-        "use_when": "식당이나 병원에 직접 전화해 예약을 잡거나 영업시간, 가격, 재고를 확인해야 할 때"
+        "use_when": "식당이나 병원에 직접 전화해 예약 가능 여부나 영업시간, 가격을 확인해야 할 때"
       }
     },
     "voygr-tech/placecall:skills/placecall/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3c7f47fabad5a35bd6229a1ac61f9ee54b545962",
+      "skill_md_hash": "5aea28662c4c573948c56aaec7fd57e98a5d8bb0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "PlaceCall API 키가 필요하며, MCP 도구를 쓰는 경우 브라우저 로그인으로 대신할 수 있습니다.",
+        "account_evidence": "PlaceCall API key for the curl path. Not needed when the PlaceCall MCP tools are connected (browser sign-in).",
         "category": "productivity",
         "code_evidence": "curl -s -X POST https://api.voygr.tech/calls \\",
         "network_evidence": "curl -s -X POST https://api.voygr.tech/calls \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "communication",
-        "summary_ko": "사용자 대신 전화를 걸어 예약을 잡거나 변경·취소하고, 영업시간, 가격, 재고, 견적 같은 정보를 확인해 줍니다. 전화 번호가 없으면 장소를 먼저 찾아 후보와 통화 요청 내용을 정리해 주며, 통화가 끝나면 결과와 전체 대화 기록을 돌려받습니다. 여러 업체에 동시에 전화할 수도 있습니다.",
+        "subcategory": "automation",
+        "summary_ko": "사용자를 대신해 식당, 병원, 상점 등에 AI가 전화를 걸어 예약, 문의, 견적, 주문 확인을 처리하고 결과와 통화 전문을 돌려줍니다. 전화 번호가 없으면 원하는 업체를 먼저 찾아 통화 브리프를 함께 만들 수 있습니다. 자동응답 메뉴와 대기 음악을 거쳐 실제 직원과 연결하며, 업체가 필요로 하면 사용자를 통화에 연결하기도 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40251,12 +40284,12 @@
           ],
           "use_cases": [
             "전화 예약",
-            "예약 변경·취소",
-            "전화 문의",
-            "견적 요청"
+            "업체 문의",
+            "견적 받기",
+            "주문 확인"
           ]
         },
-        "use_when": "미용실 예약을 바꾸거나 여러 가게에 견적을 받으려고 직접 전화를 걸어야 할 때"
+        "use_when": "식당 예약이나 병원 진료 일정을 전화로 잡거나 바꿔야 하는데 직접 통화할 시간이 없을 때"
       }
     },
     "vshulcz/deja-vu:claude-plugin/skills/deja-history/SKILL.md": {
@@ -41316,31 +41349,32 @@
     "xiaoguai23/cad-operations-skill:companion-skills/cad-2d-geometry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f787e26d123d47eb02b23a15db9cac2d08896be0",
+      "skill_md_hash": "982247e60e12b82a30bf805484217f3581776781",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Generate deterministic, collision-free 2D mechanical CAD drawings **from scratch** (`DrawingSpec` or composable `FeatureGraphSpec`)",
+        "category": "documents",
+        "code_evidence": "Generate deterministic, collision-free 2D mechanical CAD drawings **from scratch** (`DrawingSpec` or composable `FeatureGraphSpec`) across standard rotational/bracket parts",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "사양서 없이 평면 기계 도면을 처음부터 만들어 주는 스킬입니다. 플랜지, 축, 기어, 브래킷 같은 표준 부품과 판재·구멍 조합의 비표준 부품을 정해진 규칙으로 정투상 삼면도와 단면도, 치수·공차·표면거칠기·BOM 표와 함께 DXF 도면으로 그립니다. 기존 도면을 수정하는 작업은 다루지 않고, 치수가 빠진 사양 검토와 3D 모델링은 다른 스킬에 맡깁니다.",
+        "subcategory": "diagram",
+        "summary_ko": "기계 부품의 2D 도면을 사양 정의 파일로부터 처음부터 그려 주는 스킬입니다. 플랜지, 축, 기어, 베어링 캡, 브래킷 같은 표준형 부품과 판재·절삭 형상 조합, 정투상 3면도, 전단면·반단면도, 치수와 공차, 표면 거칠기, 부품 명세표를 포함한 DXF 도면을 만듭니다. 기존 도면을 수정하는 작업은 다루지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "기계 부품 2D 도면",
-            "정투상 삼면도",
-            "단면도 작성",
-            "DXF 도면 출력"
+            "기계 2D 도면 작성",
+            "정투상 3면도",
+            "단면도 생성",
+            "DXF 도면 출력",
+            "부품 명세표 작성"
           ]
         },
-        "use_when": "치수 정보가 정리된 기계 부품을 처음부터 2D 도면으로 그려 DXF 파일로 받아야 할 때"
+        "use_when": "기계 부품의 정투상 3면도와 단면도, 치수 공차가 들어간 DXF 도면을 처음부터 만들어야 할 때"
       }
     },
     "xiaou61/thesis-skills:SKILL.md": {
@@ -41758,17 +41792,17 @@
     "yang0/handraw-style:skills/handdraw-style-prompter/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "57a1be0e6f1164b66a1b21f0b3bb9cfcd7e0a0ab",
+      "skill_md_hash": "43af6cbaf1fae43023f66cfe8e9820c2d20faec1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "design",
         "code_evidence": "python scripts/prompt_style.py --style 18 --theme \"秋天的第一杯奶茶\"",
-        "network_evidence": "mcp__codex_app__open_in_codex in a browser tab with target.type=\"browser\" and that URL",
+        "network_evidence": "Opens https://handraw-style.com/?view=styles&utm_source=skill_session via mcp__codex_app__open_in_codex in a browser tab with target.type=\"browser\".",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "persona",
-        "summary_ko": "사용자가 고른 화풍, 레이아웃, 주제 색을 조합해 한국어와 영어 이미지 프롬프트를 만들어 줍니다. 주제가 없으면 자리표시자를 넣고, 풍격 번호가 없으면 주제에 맞는 조합을 추천합니다. 이미지 생성은 사용자가 요청할 때만 진행합니다.",
+        "subcategory": "visual-design",
+        "summary_ko": "이 스킬은 사용자가 고른 화풍, 레이아웃, 주제 색을 조합해 한국어와 영어 두 벌의 이미지 생성 프롬프트를 만들어 줍니다. 화풍 번호를 지정하지 않으면 주제에 맞는 화풍과 색을 추천하고, 포스터, 인포그래픽, 인스타그램 카드뉴스, 로고 등 여러 레이아웃을 지원합니다. 기본은 프롬프트 작성이며, 사용자가 요청할 때만 이미지를 생성합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -41776,13 +41810,13 @@
             "marketer"
           ],
           "use_cases": [
-            "이미지 프롬프트 작성",
-            "화풍 추천",
-            "카드뉴스 레이아웃",
-            "블로그 커버 제작"
+            "손그림 스타일 이미지 프롬프트",
+            "카드뉴스 제작",
+            "블로그 커버 디자인",
+            "포스터와 인포그래픽"
           ]
         },
-        "use_when": "웹 포스터, 인스타그램 카드뉴스, 블로그 커버처럼 원하는 화풍의 이미지를 AI로 만들기 전에 프롬프트를 정리해야 할 때"
+        "use_when": "여러 장의 카드뉴스나 블로그 커버를 같은 손그림 화풍으로 맞춰 제작하고 싶을 때"
       }
     },
     "yanniskiefer/dark-psychology-skills:skills/discovery-power/SKILL.md": {

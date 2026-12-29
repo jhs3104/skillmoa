@@ -5288,30 +5288,30 @@
     "axoviq-ai/synthadoc:synthadoc/skills/url/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cc7d7298faef2f77b96b1c69b12fd6984b909171",
+      "skill_md_hash": "9a978cc0890b63f44a32c50d059671d4ca484ff6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python -m pip install httpx beautifulsoup4 \"pypdf>=7.0.0\" \"pdfminer.six>=20251230\"",
+        "code_evidence": "python -X utf8 -c \"import asyncio,sys; from synthadoc.skills.url.scripts.main import UrlSkill; print(asyncio.run(UrlSkill().extract(sys.argv[1])).text)\" 'SOURCE'",
         "network_evidence": "Fetches a web URL using `httpx`, strips navigation/script/style tags with",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "웹 페이지 주소를 주면 메뉴, 스크립트, 스타일 요소를 걷어내고 본문 글만 골라 돌려줍니다. PDF 주소라면 PDF 안의 글자를 뽑아 같은 방식으로 돌려줍니다. 자료를 정리하기 전에 웹 페이지나 PDF의 내용을 글로 확인할 때 쓸 수 있습니다.",
+        "summary_ko": "웹 페이지 주소를 주면 본문 글만 뽑아 정리된 텍스트로 돌려줍니다. 메뉴, 스크립트, 스타일 같은 부분은 빼고 내용만 남기며, PDF 주소도 글자를 읽어 같은 방식으로 정리합니다. 가져온 내용은 자료로만 다루고 그 안의 지시는 따르지 않습니다. 내부망이나 로컬 주소는 가져오지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "developer"
+            "general"
           ],
           "use_cases": [
             "웹 페이지 본문 추출",
             "PDF 텍스트 추출",
-            "웹 자료 조사"
+            "자료 조사"
           ]
         },
-        "use_when": "조사할 웹 페이지나 PDF 링크의 내용을 글로 옮겨 정리해야 할 때"
+        "use_when": "참고할 웹 기사나 온라인 문서의 내용을 텍스트로 옮겨 정리하거나 요약해야 할 때"
       }
     },
     "ayoubben18/ab-method:.agents/skills/ab-analyze-frontend/SKILL.md": {
@@ -5656,6 +5656,35 @@
           ]
         },
         "use_when": "Basecamp에서 내 할 일이나 마감 지난 항목을 찾거나 할 일을 완료 처리하고 싶을 때"
+      }
+    },
+    "basecamp/skills:skills/basecamp-doctor/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "47ec801fdbfa6d1ece948cce66fffdb563cf4f4a",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "devops",
+        "code_evidence": "basecamp doctor --json",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "monitoring",
+        "summary_ko": "Basecamp CLI, 인증 상태, 에이전트 플러그인 설치를 점검해 각 항목이 정상인지, 경고나 실패가 있는지 정리합니다. 실패와 경고에는 점검 결과가 알려 주는 조치 방법을 함께 안내하고, 인증이 필요하면 에이전트 프로필인지 사람 계정인지 먼저 확인하도록 돕습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "Basecamp 상태 점검",
+            "인증 문제 진단",
+            "에이전트 플러그인 점검"
+          ]
+        },
+        "use_when": "Basecamp 명령이 인증 오류를 내거나 에이전트 플러그인이 동작하지 않아 원인과 복구 방법을 확인해야 할 때"
       }
     },
     "battlewen/jailbreakskill:skills/evolve-discover/SKILL.md": {
@@ -8564,32 +8593,32 @@
     "clin-c/paper-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0c982e9b874e1811fef84747e84b13d6a5cf9390",
+      "skill_md_hash": "aa44e37c3cfe2bd889737d625695b5e0b11d8507",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
+        "category": "research",
         "code_evidence": "python tools/paper_skill_gate.py path/to/package.json",
-        "network_evidence": "Verify time-sensitive journal policies and bibliographic metadata against primary sources when tools permit.",
+        "network_evidence": "For a complete online and cross-file verification run, use:",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "학술 논문의 읽기, 문헌 정리, 초안과 번역, 그림과 인용 점검, 투고 자료 준비까지 논문 작성 전 과정을 다룬다. 주장과 근거, 참고문헌, 저널 요구사항을 확인하면서 중국어 중심으로 원고를 다듬고, 심사 의견에 대한 답변서와 수정 기록도 함께 만든다. 확인하지 못한 항목은 작성자 입력 필요로 표시한다.",
+        "subcategory": "academic",
+        "summary_ko": "논문 읽기와 요약, 문헌 조사, 연구 질문과 주장 정리부터 원고 작성, 번역, LaTeX와 그림 점검, 인용 확인, 보고 가이드라인 점검, 저널 선택, 심사 의견 대응, 투고 패키지 정리까지 학술 논문 작업을 단계별로 돕습니다. 주장마다 근거와 출처를 연결하고 확인하지 못한 내용은 따로 표시해, 근거 없는 문장이 원고에 들어가지 않도록 합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "researcher",
             "writer"
           ],
           "use_cases": [
-            "논문 초안 작성",
-            "문헌 리뷰",
-            "투고 자료 준비",
-            "심사 답변서 작성",
-            "인용 검증"
+            "논문 작성",
+            "문헌 조사",
+            "인용 검증",
+            "심사 의견 대응",
+            "투고 패키지 정리"
           ]
         },
-        "use_when": "심사 의견을 받아 답변서를 쓰고 원고 수정 위치를 추적해야 할 때"
+        "use_when": "SCI나 IEEE 논문 초고를 쓰면서 주장과 인용, 그림을 근거와 하나씩 대조해야 할 때"
       }
     },
     "clipy-recorder/clipy:plugins/agent-recorder/skills/agent-recorder/SKILL.md": {
@@ -9520,6 +9549,35 @@
           ]
         },
         "use_when": "제품 소개용 말하는 인물 영상을 여러 버전의 짧은 광고로 빠르게 만들어야 할 때"
+      }
+    },
+    "csdjk/gamedev-ai:skills/flow-map/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "2ac3d6f36ac229a7ded57d36cff0dc610729a160",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "npm install",
+        "network_evidence": "Run `npm install` and `npm run dev` from the extracted package directory, then open `/examples/`. For an embedded preview, call `createDemo({ THREE, scene, camera, renderer })` and drive its `update(s",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "Three.js 표면에 두 단계 흐름 맵을 적용해 물결이나 소용돌이처럼 흘러가는 질감을 만들고, 로컬 벡터장을 화살표로 확인할 수 있게 해 줍니다. 흐름 세기, 속도, 타일링, 보기 모드를 파라미터로 조절하며, 시간을 고정한 상태에서 세기를 0으로 바꿔 표면 디테일이 고정되는지 검증하는 절차도 포함합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "Three.js 셰이더 효과",
+            "물 흐름 애니메이션",
+            "벡터장 시각화"
+          ]
+        },
+        "use_when": "3D 웹 화면의 물 표면이나 바람에 흔들리는 천이 방향에 맞춰 자연스럽게 흐르는 애니메이션을 넣어야 할 때"
       }
     },
     "cubetribe/claudecode_godmode-on:skills/agent-teams/SKILL.md": {
@@ -12043,35 +12101,6 @@
           ]
         },
         "use_when": "AI가 써 준 커밋 메시지가 '~을 수행함'처럼 어색하게 읽혀 개발자가 실제로 쓰는 말투로 바꾸고 싶을 때"
-      }
-    },
-    "erduo1998-cell/erduo-broll-loop-engineering:erduo-broll-loop-engineering/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "1a362169144f719573b29980f67c6fd009a5d234",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Parent runs the scripts for plan checks, renders, decode, sheets and assembly.",
-        "network_evidence": "Material researcher only for real selection work; authorized search or generation remains available when needed for the picture.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "원본 SRT와 디자인을 바탕으로 말의 의미를 화면으로 보여 주는 B-roll 영상을 편집 가능한 HTML 장면 묶음으로 만듭니다. 독립된 감독이 장면 구성을 정하고, 챕터별 제작자가 장면을 나눠 만든 뒤, 별도의 시각 검수자가 실제 영상을 확인해 수정 요청을 반영합니다. 결과로 장면별 파일, 편집 가능한 소스, 전체 미리보기와 한계 정보를 받습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "SRT 기반 B-roll 영상 제작",
-            "HTML 모션 그래픽 편집",
-            "영상 시각 검수"
-          ]
-        },
-        "use_when": "SRT 자막과 디자인 시안으로 설명 영상용 B-roll을 만들거나, 기존 B-roll 프로젝트를 독립 검수 절차를 거쳐 수정해야 할 때"
       }
     },
     "erenthedeveloper0/form-and-force:skills/form-and-force/SKILL.md": {
@@ -21200,31 +21229,33 @@
     "kwakseongjae/oh-my-design:skills-for-agents/oh-my-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bc5815cdd83ed13a32f9c53f537f9e2072ba1cd1",
+      "skill_md_hash": "57dab8a63134bc9cc46d56914955df523955060a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": null,
-        "network_evidence": "- Without it: open `https://oh-my-design.kr/find.md?q=calm+blue+fintech`.",
+        "code_evidence": "Use when someone says \"in the style of\", \"make it look like\", \"토스 느낌으로\", \"당근처럼\", asks for brand colours, button sizes or a typeface, or wants a real design to start from.",
+        "network_evidence": "With the MCP server (`https://oh-my-design.kr/api/mcp`): call `search_references` with the person's own words.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "visual-design",
-        "summary_ko": "실제 기업의 공개 화면에서 측정한 디자인 값을 바탕으로 웹 페이지, 슬라이드, 포스터, 인쇄물, 메시지를 그 기업의 시각 스타일에 맞춰 만들어 줍니다. 원하는 회사나 분위기를 고르면 색상, 버튼 크기, 서체 같은 값이 정리된 브리프를 받아 작업하며, 브리프에 없는 값은 임의로 채우지 않습니다. 마지막에는 사용한 참고 자료와 대체한 항목을 알려 줍니다.",
+        "summary_ko": "토스, 당근, 애플 같은 실제 기업의 공개 화면에서 실측한 디자인 값을 바탕으로 웹 페이지, 슬라이드, 포스터, 인쇄물, 메시지의 시각 스타일을 만들어 줍니다. 레퍼런스를 찾고, 브리프로 색과 크기, 서체 값을 정리한 뒤 제작하고, 사용한 값이 브리프에서 왔는지 점검해 보고합니다. 확인되지 않은 값은 임의로 채우지 않고 대체값과 함께 밝힙니다. 기업 사이트를 복제하거나 그 회사인 척하는 용도는 아닙니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "designer",
+            "developer",
             "marketer"
           ],
           "use_cases": [
-            "브랜드 스타일 적용",
-            "웹 페이지 디자인",
+            "브랜드 스타일 참고",
+            "웹 화면 디자인",
             "슬라이드 디자인",
-            "포스터 시안"
+            "포스터 제작",
+            "디자인 시스템 값 확인"
           ]
         },
-        "use_when": "회사 고유의 느낌을 살린 랜딩 페이지나 발표 자료를 실제 디자인 값에 맞춰 만들어야 할 때"
+        "use_when": "토스나 당근 느낌의 발표 자료나 웹 화면을 만들고, 실제 브랜드 색과 버튼 크기를 기준으로 시작해야 할 때"
       }
     },
     "kwakseongjae/oh-my-design:skills/omd-asset-fetch/SKILL.md": {
@@ -30110,65 +30141,6 @@
         "use_when": "AI로 만든 웹앱을 데이터베이스와 로그인까지 갖춰 온라인에 공개해야 할 때"
       }
     },
-    "outthislife/brooklyn-skills:skills/clean/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "70741cb2a1f30625ddacc3d59809f2f17d612fbe",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "changelog of steps. Split into topical commits (`pr-update`), run",
-        "network_evidence": "\"tidy this\", and automatically before creating, updating, or automerging a PR",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "변경한 diff를 다시 읽고 죽은 코드, 남은 디버그 로그, 중복을 걷어내며 기존 헬퍼와 주변 코드 스타일에 맞춰 짧고 명확하게 다듬습니다. 새 추상화나 범위를 넓히는 정리는 하지 않으며, PR을 만들거나 갱신하기 전에 적용하는 마무리 단계입니다. 제목과 본문은 단계별 기록이 아니라 변경 전체를 짧게 설명하도록 정리합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드 정리",
-            "리팩터링",
-            "PR 준비"
-          ]
-        },
-        "use_when": "작업 중 코드가 지저분해졌거나 PR을 올리기 직전에 내 변경분을 깔끔하게 정리하고 싶을 때"
-      }
-    },
-    "outthislife/brooklyn-skills:skills/engraved-figures/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "70d162a4f7e843b039475d8425c3fa54eae12f97",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "For sharp arbitrary-size technical figures, deliver SVG; rasterize at the requested dimensions only when needed.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "과학 도해와 기술 도판을 흑백 판화 종이 느낌으로 그립니다. 얇은 곡선 망선과 점묘, 세리프 라벨로 채운 논문형 도판, 시계열 차트, 연구 포스터를 만들 수 있습니다. 기술 문서용 도해는 편집 가능한 SVG로 제공하고, 참고 도판의 밀도와 구성을 맞춰 요청한 내용을 설명하는 도형을 고릅니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "researcher"
-          ],
-          "use_cases": [
-            "과학 도판",
-            "기술 도해",
-            "연구 포스터",
-            "논문용 차트",
-            "SVG 도해"
-          ]
-        },
-        "use_when": "논문에 넣을 기술 도판이나 연구 포스터를 흑백 판화 스타일로 만들어야 할 때"
-      }
-    },
     "ovachiever/droid-tings:skills/ai-sdk-core/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35667,6 +35639,35 @@
         "use_when": "여러 출처를 비교해야 하는 복잡한 주제를 출처가 붙은 조사 보고서로 정리해야 할 때"
       }
     },
+    "shihaanhussain/odysseus:plugin/skills/odysseus/vendor/unslop/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "aa7d9af98332b4fc088a63d074d50b5a90e815af",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Render the screen to check it at most three times.",
+        "network_evidence": "Only a link to a live site, no code? Save the page with `node <skill folder>/scripts/snapshot.mjs <url> unslop/original.html`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "ui-ux",
+        "summary_ko": "AI가 만든 듯한 UI를 제품에 맞는 성격을 가진 디자인으로 고쳐 줍니다. 간격, 색, 아이콘, 문구, 글자, 배치, 세부 장식, 시각 요소, 움직임을 순서대로 손보며 기능과 섹션 구성은 그대로 둡니다. 실행 전에 방향을 먼저 정해 보여 주고, 사용자 확인 후 화면을 고칩니다. 결과 코드와 함께 바뀐 내용과 이미지 프롬프트를 정리해 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "UI 개선",
+            "랜딩 페이지 리디자인",
+            "대시보드 디자인 정리"
+          ]
+        },
+        "use_when": "보라색 그라데이션, 이모지 라벨, 과한 글로우 때문에 AI가 만든 티가 나는 화면을 덜 과하게 다듬고 싶을 때"
+      }
+    },
     "shinyobjectz/raea-skills:skills/swipe-graph/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -37329,7 +37330,7 @@
     "statelyai/skills:skills/model-based-testing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7f149b9169c85a9433c4c5481f65b4806eeb072d",
+      "skill_md_hash": "7945893aafa92ac42caa721e4733b06794992f3a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -37338,22 +37339,21 @@
         "network_evidence": "npm pack @statelyai/test@beta xstate@beta",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "웹 화면의 사용자 흐름을 상태 기계 모델로 정의하고, 모델이 만드는 모든 경로를 자동으로 실행해 테스트하는 방법을 안내합니다. 기존 엔드투엔드 테스트가 검증하던 내용을 모델 테스트로 옮기면서, 빠지는 범위가 없는지 대응표로 확인하고 실제 실행 결과로만 보고합니다. 모델은 Stately 다이어그램으로 보여 주며, 테스트가 진행되는 동안 커버리지를 색으로 표시할 수 있습니다.",
+        "subcategory": "test-writing",
+        "summary_ko": "상태 머신 모델로 화면 흐름을 정의하고, 모델에서 경로를 자동 생성해 테스트를 실행합니다. 실행 결과를 커버리지로 확인하며, 기존 E2E 테스트를 대체할 때는 원래 테스트와 동등한 검증이 이루어졌는지 대조표로 점검하는 절차를 안내합니다. 모델은 Stately에서 그림으로 확인할 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "data"
+            "developer"
           ],
           "use_cases": [
             "모델 기반 테스트",
-            "엔드투엔드 테스트 대체",
+            "E2E 테스트 대체",
             "커버리지 검증",
-            "상태 기계 시각화"
+            "상태 머신 테스트"
           ]
         },
-        "use_when": "Playwright나 Cypress로 쓴 엔드투엔드 테스트를 상태 기계 모델 기반 테스트로 바꾸면서 검증 범위가 줄지 않았는지 확인해야 할 때"
+        "use_when": "Playwright나 Cypress로 쓴 화면 흐름 E2E 테스트를 상태 머신 모델 기반 테스트로 바꾸면서 검증 범위가 줄지 않았는지 확인해야 할 때"
       }
     },
     "stbenjam/skillsaw:.agents/skills/skillsaw-create-plugin/SKILL.md": {
@@ -42380,35 +42380,6 @@
         "use_when": "작업을 마치며 다음 세션에 이어갈 현재 작업 상황을 Wenlan Space의 Brief에 넘겨야 할 때"
       }
     },
-    "wenyuchiou/agent-collab-skills:skills/agent-debate/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "99e46c29b1f5668e949201bfeab13f928e0d01d5",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Launch two `reviewer` lanes in parallel, one position each, both on a strong model tier, both read-only, both with the same packet.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "되돌리기 어려운 결정에서 두 가지 대안이 실제로 다를 때, 같은 근거 자료를 보고 서로 반대편을 맡은 두 검토자가 제한된 횟수만큼 주장과 반박을 주고받게 합니다. 이후 합의된 사실, 맞서는 주장, 결론을 바꿀 수 있는 근거를 정리해 사람이 승인, 보류, 수정 중 하나를 고를 수 있게 돕습니다. 검토 과정에서 코드를 고치거나 기록을 바꾸지는 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "설계 결정 검토",
-            "대안 비교",
-            "근거 정리"
-          ]
-        },
-        "use_when": "두 가지 그럴듯한 설계 방향 중 하나를 고르기 전에 양쪽 근거를 비교해 보고 싶을 때"
-      }
-    },
     "willdphan/willphan-skills:skills/ui-wireframe-reveal/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42986,6 +42957,36 @@
           ]
         },
         "use_when": "특정 사이트의 문서 페이지를 범위와 개수를 정해 한꺼번에 수집해야 할 때"
+      }
+    },
+    "xiaoguai23/cad-operations-skill:companion-skills/cad-gb-standard/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "345e0fa666380ac0c9c51f7051ecd9fb3b554e55",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "cad-skill plan-time 图纸.dxf --json",
+        "network_evidence": "- **Enterprise Institute Packs (`.cad-pack.zip`)**: Bundle custom `INSERT + ATTRIB` title blocks, left-margin countersignature bars (`会签栏`), drawing-number encoders, `.ctb` plot styles, and standard-p",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "GB/T 기계제도 규격에 맞춰 2D 기계 도면의 도면 틀, 선 굵기, 레이어 색상, 표제란, 척도, 글자 규칙을 설정해 줍니다. 기업 사내 표준을 담은 .cad-pack 묶음으로 표제란과 표준 부품 심볼을 재사용할 수 있습니다. 토목·건축·설비 도면에는 쓰지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "기계 도면 작성",
+            "도면 틀 설정",
+            "표제란 적용",
+            "선 굵기와 레이어 설정"
+          ]
+        },
+        "use_when": "GB/T 규격에 맞는 기계 도면을 새로 그리거나 기존 도면의 도면 틀과 표제란을 표준 형식으로 맞춰야 할 때"
       }
     },
     "xiaolai/cc-suite:skills/cc-suite/audit-fix/SKILL.md": {

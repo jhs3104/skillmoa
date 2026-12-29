@@ -825,6 +825,35 @@
         "use_when": "수학이나 과학 개념을 3Blue1Brown 스타일 영상으로 만들려고 하는데 장면 구성이 아직 정해지지 않았을 때"
       }
     },
+    "adspower/adspower-browser:plugins/copilot/skills/adspower-rpa-triage/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9906de4f51233b05b585fb71112cc4976786564f",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 scripts/triage.py examples/outcomes.csv",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "AdsPower 브라우저의 RPA 실행 결과 CSV를 정리해, 실행과 프로필마다 최종 결과 하나를 기준으로 상태별 개수와 충돌 기록을 먼저 보여 줍니다. 같은 첫 실패 단계끼리 묶어 실패가 어디서 시작되는지 알려 주고, 오류 키워드별 원인 후보와 확인할 항목을 제시합니다. 테스트 방법과 예상 부작용도 함께 정리합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "RPA 실패 원인 분석",
+            "실행 기록 CSV 정리",
+            "중복 실행 기록 대조"
+          ]
+        },
+        "use_when": "AdsPower RPA 실행 기록을 CSV로 내보낸 뒤 어느 단계에서 실패가 몰렸는지와 중복·충돌 기록을 정리해야 할 때"
+      }
+    },
     "aeonfun/diel-cloud:skills/arc-studio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -1027,31 +1056,31 @@
     "agentera/agently-skills:skills/agently-agentic-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "46a4c15640e2dee3cef5d9592f6bfeff352f38a3",
+      "skill_md_hash": "09f84d17f9ff9a049d3358f8551e459fa7d4012e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run a read-only check of the skill-root .agently-skills-ui.json",
-        "network_evidence": "make at most one anonymous GET to https://api.github.com/repos/AgentEra/Agently-Skills/contents/skills?ref=main",
+        "code_evidence": null,
+        "network_evidence": "- AgentExecution plugins/final policies, Action, MCP, ExecutionResource, TaskWorkspace, RecordStore, service, or",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "사람과 AI 모델, 호스트 코드가 나누어 맡을 판단과 흐름을 설계, 점검, 튜닝하는 데 도움을 줍니다. 기존 흐름을 감사하면 모델 요청마다 입력과 출력이 어떻게 오가는지 다이어그램으로 재구성하고, 어느 지점에서 결과가 어긋났는지 짚어 줍니다. 요청 분할, 근거 전달, 재시도와 취소 같은 수명 주기 설계도 함께 다룹니다. 실제 구현은 각 기능을 맡은 다른 스킬로 넘기도록 안내합니다.",
+        "summary_ko": "사용자가 만든 모델 기반 워크플로의 각 모델 노드가 맡을 일, 입력과 출력이 빠짐없이 오가는지, 데이터 흐름에 중복이나 손실이 없는지 점검하고 설계를 정리합니다. 기존 흐름을 감사할 때는 실제 요청 내용과 응답을 단계별로 확인해 문제가 처음 어디서 어긋났는지 찾고, 모델 조정이나 구현 전에 확인할 항목을 제시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "에이전트 워크플로 설계",
-            "모델 호출 흐름 감사",
+            "모델 워크플로 설계",
+            "흐름 감사",
             "프롬프트 입출력 점검",
-            "재시도와 수명 주기 설계"
+            "데이터 흐름 검토"
           ]
         },
-        "use_when": "여러 모델 호출이 얽힌 워크플로에서 어느 단계가 무엇을 판단하고 어디서 데이터가 잘못 전달되는지 점검해야 할 때"
+        "use_when": "여러 모델 호출이 얽힌 워크플로에서 출력이 다음 단계에 제대로 전달되지 않거나 데이터가 중복·유실되어 원인을 찾아야 할 때"
       }
     },
     "agenticresourceregistry/agenticresourceregistry:observal_cli/skills/observal-advanced/SKILL.md": {
@@ -1144,31 +1173,31 @@
     "agents365-ai/drawio-skill:skills/drawio-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1b86a300e446a8fd859596af5ef36493c8cdf61b",
+      "skill_md_hash": "e74745230aea520bfa35e60f355dd4941a61686c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "python3 scripts/diagramctl.py doctor",
+        "category": "development",
+        "code_evidence": "python3 scripts/diagramctl.py build model.json --from ir -o architecture.drawio",
         "network_evidence": "| MCP host (Claude Desktop, Cursor, VS Code, Codex) should call these workflows | Register `scripts/diagramctl_mcp.py`; read `references/mcp.md` |",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "diagram",
-        "summary_ko": "코드나 설명으로부터 아키텍처, UML, ERD, 시퀀스, BPMN, 네트워크, 스윔레인 다이어그램을 수정 가능한 .drawio 파일로 만들어 줍니다. 기존 다이어그램의 동기화, 질의, 검토, 내보내기도 지원하며, 편집 가능한 원본과 PNG·SVG·PDF 같은 결과물을 함께 만듭니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "코드, 인프라 설정, SQL, API 스키마 같은 원본에서 구조도를 만들거나 기존 draw.io 다이어그램을 원본과 동기화해 수정할 수 있습니다. 결과물은 그림이 아닌 편집 가능한 .drawio 파일이며, 구조 검증과 PNG 미리보기 점검을 거쳐 최종 파일과 내보내기 파일 경로를 함께 제공합니다. 요청에 따라 아키텍처, UML, ERD, BPMN, 네트워크 다이어그램 등 여러 형식을 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer"
+            "data"
           ],
           "use_cases": [
-            "아키텍처 다이어그램",
-            "draw.io 다이어그램 작성",
-            "다이어그램 동기화",
-            "다이어그램 검토"
+            "아키텍처 다이어그램 작성",
+            "draw.io 다이어그램 편집",
+            "인프라 코드 시각화",
+            "UML·ERD 작성"
           ]
         },
-        "use_when": "배포 구성이나 서비스 구조를 draw.io에서 바로 고칠 수 있는 다이어그램으로 정리해야 할 때"
+        "use_when": "인프라 코드나 API 스키마에서 편집 가능한 아키텍처 다이어그램을 만들고 기존 수정본과 맞춰야 할 때"
       }
     },
     "agentscope-ai/skills:skills/QA_source_index-en/SKILL.md": {
@@ -2699,19 +2728,19 @@
     "alva-ai/skills:skills/alva/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e9a6519af3e553c659889a9557242d0d9b656f10",
+      "skill_md_hash": "cd74e3a681281452d459d934b1751e7ac730414e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Alva 계정과 로그인이 필요하며 샌드박스에서는 설정이 이미 되어 있다고 가정합니다.",
-        "category": "finance",
-        "code_evidence": "alva run --local-file <path>",
-        "network_evidence": "Run cloud JavaScript with `alva run --local-file <path>` or `--code`",
+        "account_evidence": "The `alva` CLI and authentication are already configured.",
+        "category": "research",
+        "code_evidence": "Run cloud JavaScript with `alva run --local-file <path>` or `--code`, following",
+        "network_evidence": "Alva is a personal investment Agent with 250+ financial data sources,",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "investing",
-        "summary_ko": "Alva 플랫폼으로 주식과 암호화폐 리서치, 재무 데이터 조회, 시장 분석을 진행하고 투자 아이디어를 Thesis로 정리해 추적합니다. 필요하면 모니터링 알림, 백테스트, 대시보드형 Playbook까지 이어서 만들 수 있습니다. 실행 전에 요청 범위와 필요한 확인을 먼저 정리합니다.",
+        "subcategory": "market-research",
+        "summary_ko": "Alva는 주식과 암호화폐 리서치, 재무 데이터 조회, 시장 분석을 돕는 투자 에이전트 스킬입니다. 질문에 필요한 근거 데이터를 가져와 출처와 기준 시점을 붙여 정리하고, 사용자가 세운 투자 가설은 정리하거나 추적하며 필요할 때 알림과 백테스트로 이어갑니다. 결과물은 답변, 차트, Thesis, 자동화, Playbook 등 목적에 맞는 형태로 고릅니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "researcher",
             "general"
@@ -2719,12 +2748,11 @@
           "use_cases": [
             "투자 리서치",
             "재무 데이터 조회",
-            "투자 가설 정리",
-            "시장 모니터링",
-            "백테스트"
+            "시장 분석",
+            "투자 가설 추적"
           ]
         },
-        "use_when": "특정 기업이나 코인의 최근 실적과 시장 반응을 출처와 함께 확인하고 내 투자 가설을 점검하고 싶을 때"
+        "use_when": "특정 종목의 최근 실적과 시장 반응을 출처와 함께 확인하고 내 투자 가설을 점검하고 싶을 때"
       }
     },
     "am-will/codex-skills:skills/gpt-5-6-prompt-builder/SKILL.md": {
@@ -9992,17 +10020,17 @@
     "daydayup-xq/cns-skills:skills/cns-figure-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d8b8ae3a34c811fa9e72d3d3567fd9a09bac39f8",
+      "skill_md_hash": "76437154109ef1ed0cd36193091e7076a45f40cb",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "python 실행 명령이 본문 코드 블록에 있음: import cns_figure_kit as cns   # Mode 2: exact-mm Matplotlib plots, shared palette, legends & handoff",
+        "code_evidence": "python 스크립트를 import 해서 cns_figure_kit과 cns_fig1_kit을 실행하도록 안내합니다: sys.path.insert(0, \"<skill_dir>/scripts\")",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "diagram",
-        "summary_ko": "Cell, Nature, Science 계열 학술지와 주요 학회 논문에 넣을 과학 그림을 만드는 스킬입니다. 개념도와 Fig. 1 계열 그림은 HTML/SVG로 구성해 PDF, SVG, PNG로 내보내고, 실험 데이터 그림은 Matplotlib으로 밀리미터 단위 크기를 맞춰 벡터 그림으로 그립니다. 그림마다 범례 초안과 설명 README도 함께 만들며, 원자료에 없는 수치는 그리지 않도록 확인합니다.",
+        "summary_ko": "Cell, Nature, Science 등 주요 학술지와 탑 컨퍼런스 논문에 쓸 과학 그림을 만드는 스킬입니다. 개념도나 Fig. 1은 HTML/SVG로 만들어 PDF, SVG, PNG로 내보내고 필요하면 편집 가능한 PPTX도 만듭니다. 정량 결과 그림은 CSV나 Source_Data를 바탕으로 학술지 규격 크기의 벡터 그림을 Matplotlib으로 그리며, 모든 그림에 같은 팔레트를 씁니다. 그림 설명문과 README 초안도 함께 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -10011,12 +10039,12 @@
           ],
           "use_cases": [
             "논문 그림 제작",
-            "연구 개요도",
-            "데이터 결과 그림",
-            "학술지 규격 그림"
+            "Fig. 1 개념도",
+            "정량 결과 그림",
+            "학술지 그림 규격"
           ]
         },
-        "use_when": "논문 Fig. 1용 연구 개요도나 실험 데이터 결과 그림을 학술지 규격에 맞춰 만들어야 할 때"
+        "use_when": "논문 Fig. 1 개념도를 학술지 규격에 맞는 벡터 그림으로 만들어야 할 때"
       }
     },
     "daymade/claude-code-skills:auto-repo-setup/SKILL.md": {
@@ -11922,36 +11950,6 @@
         "use_when": "학위논문이나 연구 보고서의 장 구조와 문헌 검토를 짜고, 인용과 학술 문체를 점검해야 할 때"
       }
     },
-    "erduo1998-cell/erduo-broll-loop-engineering:erduo-broll-loop-engineering/stages/broll-master-build/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "71aca5d09d26df955ef8dbe7ab47f754458140b6",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "Run only the exact standard command, open all three six-frame sheets and short",
-        "network_evidence": "search, generate, or mixed separately for",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "HyperFrames로 세 가지 대표 샘플과 공용 연출 부품을 만들거나, 5~8개 연속 장면으로 이루어진 한 챕터의 설계, 제작, 확인, 수정 과정을 맡아 진행합니다. 그래픽과 글자 중심, 실사 소재 결합, 정보 밀도 높은 인터페이스 세 방향의 샘플을 내고, 장면마다 레이아웃과 리듬이 겹치지 않게 조정합니다. 각 장면의 결과물이 읽히는지 여섯 프레임 시트로 확인해 수정하며, 원본 자막 시간과 원래 설계의 핵심 값은 바꾸지 않습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "브롤 영상 제작",
-            "HyperFrames 장면 연출",
-            "영상 샘플 설계",
-            "챕터 단위 영상 수정"
-          ]
-        },
-        "use_when": "자막에 맞춘 브롤(B-roll) 영상을 HyperFrames로 만들 때 대표 샘플 세 개를 먼저 정하거나 한 챕터 장면들의 연출을 일관되게 마무리해야 할 때"
-      }
-    },
     "ergrelet/windiff:skills/windiff-version-diff-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -13475,17 +13473,17 @@
     "fournarin/claymation:skills/claymation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aa67d377edba2185267105420c9c43dbc1816427",
+      "skill_md_hash": "0884b1d41c0489a850905a13d378cf86514f0e46",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "node scripts/render.mjs path/to/scene.js --still 1.5 --out out/name   # no display needed, also on Linux",
+        "code_evidence": "node scripts/render.mjs path/to/scene.js --sheet 6 --out out/name     # 6 poses across the loop",
         "network_evidence": "cd <skill folder> && npm install            # once: three 0.162.0, gl (headless WebGL), pngjs. Needs Node 22+",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "찰흙으로 빚은 듯한 3D 장면을 만들어 정지 화면, 반복 재생 애니메이션, 웹 페이지 히어로 영역, 간단한 게임으로 완성해 줍니다. 지문과 도구 자국이 남은 매트한 점토 질감, 두 프레임씩 끊어 움직이는 스톱모션 느낌, 얕은 접사 렌즈의 초점 흐림을 함께 살립니다. 장면 구상부터 모델링, 렌더 결과 확인과 수정까지 여러 차례 다듬어 결과물을 만듭니다.",
+        "summary_ko": "점토로 빚은 듯한 3D 장면을 만들어 줍니다. 손자국과 도구 자국이 남은 찰흙 모델, 두 프레임씩 끊어 움직이는 스톱모션 느낌, 부드러운 스튜디오 조명의 작은 세트를 갖춘 장면을 구성합니다. 결과물은 반복 재생되는 루프 애니메이션, 웹 페이지 히어로 영역, 간단한 게임으로 받을 수 있고, 정지 이미지나 동영상 파일로도 뽑을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13493,12 +13491,12 @@
             "developer"
           ],
           "use_cases": [
-            "클레이 애니메이션",
-            "3D 장면 제작",
+            "3D 점토 장면",
+            "스톱모션 루프 애니메이션",
             "랜딩 페이지 히어로"
           ]
         },
-        "use_when": "손으로 빚은 듯한 클레이 질감의 3D 루프 영상이나 랜딩 페이지 히어로 화면을 만들어야 할 때"
+        "use_when": "점토 질감이나 스톱모션 느낌의 3D 캐릭터, 루프 영상, 랜딩 페이지 히어로를 만들어야 할 때"
       }
     },
     "foyzulkarim/skills:dev-pipeline/skills/plan-architecture/SKILL.md": {
@@ -13592,7 +13590,7 @@
     "freanocank/wechat-data-export:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "61364d0a6bdce125a16ee65e0b9e299f9dbfc965",
+      "skill_md_hash": "3c070a4470dea378731df6d63b2b6f5182dfcd72",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -13602,20 +13600,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "communication",
-        "summary_ko": "macOS나 Windows의 WeChat 4.x에 저장된 사용자 본인의 대화 기록에서 채팅 목록 확인, 키워드 검색, 최근 활동 요약을 할 수 있습니다. 펑여우취안(朋友圈) 게시물을 정리하고, 받은 파일과 이미지를 확인하며, 음성 메시지를 텍스트로 옮길 수 있습니다. 대화 기록은 HTML이나 JSON 파일로 내보낼 수 있습니다. 접근 권한이 확인되지 않은 계정이나 기기는 다루지 않습니다.",
+        "summary_ko": "WeChat 4.x의 로컬 대화 기록에서 채팅 목록과 메시지를 읽고 키워드로 검색하며, 최근 대화를 요약하거나 지정한 기간의 기록을 파일로 내보냅니다. 사진과 음성 메시지 전사, 받은 파일 조회도 요청한 범위 안에서 처리합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
             "위챗 대화 검색",
-            "메시지 내보내기",
-            "음성 메시지 전사",
-            "펑여우취안 아카이브"
+            "채팅 기록 내보내기",
+            "대화 요약",
+            "음성 메시지 전사"
           ]
         },
-        "use_when": "PC에서 위챗 대화 내용을 검색하거나 특정 기간의 메시지를 정리해 보고서로 만들어야 할 때"
+        "use_when": "PC에 남은 위챗 대화에서 특정 기간이나 키워드의 기록을 찾아 정리하거나 파일로 옮겨야 할 때"
       }
     },
     "freedomintelligence/openclaw-medical-skills:skills/adhd-daily-planner/SKILL.md": {
@@ -14027,17 +14025,17 @@
     "garrytan/gstack:canary/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "72a6b213f6f340bcb9dd8171a11298b26fe88960",
+      "skill_md_hash": "18d08c1ad9c4519d89bda90f40aea3390f034dd5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "devops",
+        "category": "testing",
         "code_evidence": "~/.claude/skills/gstack/bin/gstack-aside-repl --out .gstack/canary-reports/screenshots '",
-        "network_evidence": "const pg = await openTab(\"<url>\");",
+        "network_evidence": "await pg.goto(\"<page-url>\", { waitUntil: \"commit\" });                 // Aside keeps raw CDP private: hook in at commit, then wait for load",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "gstack 캐나리 스킬은 배포 직후 운영 중인 웹사이트를 일정 시간 동안 주기적으로 확인해, 페이지 로드 실패와 새 콘솔 오류, 로딩 속도 저하, 깨진 링크를 찾아 알려 줍니다. 배포 전에 기준 스크린샷을 남겨 두면 그 기준과 비교하고, 확인이 끝나면 정상·주의·위험 여부를 담은 보고서를 저장합니다.",
+        "subcategory": "qa",
+        "summary_ko": "gstack의 canary는 배포 직후 운영 중인 웹사이트를 일정 시간 지켜보며 페이지 로딩 실패, 새 콘솔 오류, 로딩 속도 저하, 깨진 링크를 찾아 보고합니다. 배포 전 기준선 스크린샷과 텍스트를 저장해 두고 이후 점검에서 비교하며, 같은 문제가 두 번 이상 이어질 때만 경고합니다. 최종 결과는 정상, 주의, 장애 중 하나로 정리된 보고서로 남습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14046,12 +14044,12 @@
           ],
           "use_cases": [
             "배포 후 모니터링",
-            "운영 사이트 오류 감시",
-            "페이지 로드 성능 비교",
-            "깨진 링크 점검"
+            "콘솔 오류 감지",
+            "페이지 로딩 점검",
+            "깨진 링크 확인"
           ]
         },
-        "use_when": "배포를 마친 뒤 운영 사이트에 새 오류가 생기지 않았는지 10분 정도 지켜봐야 할 때"
+        "use_when": "배포 직후 프로덕션 페이지에 새 오류나 느려짐이 생겼는지 10분 안팎으로 확인해야 할 때"
       }
     },
     "gazmagik/iso-24495:skills/iso-24495-4/SKILL.md": {
@@ -14288,17 +14286,17 @@
     "get-bb/bb:plugins/bb-guide/skills/bb-plugin-authoring/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "930ca7a2d66f90a5922e5b48457a14d84babeec2",
+      "skill_md_hash": "bf301454084ec8af4a66dfd032abb5f985135b5f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "bb plugin build",
-        "network_evidence": "| bb's pull request badge or a thread's pull request, or replacing `experimental_useSidebarThreadPullRequest`                      | [references/frontend-pull-requests.md](references/frontend-pull-req",
+        "code_evidence": "4. Run focused tests and `bb plugin build`. Install or reload the plugin when",
+        "network_evidence": "2. Find where the app can be extended in the Plugin Guide, in bb or at",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "bb 앱에 기능을 더하는 플러그인을 만들고 고치는 방법을 안내합니다. 서버 동작, CLI 명령, 에이전트 도구, 제공자, 앱 화면을 어떤 API로 구현할지 고르고, 설계된 확장 지점에 맞춰 코드를 작성하고 빌드와 테스트까지 진행하도록 돕습니다. 설치된 bb 버전의 SDK 타입으로 이름을 확인하는 순서를 따릅니다.",
+        "summary_ko": "bb 앱에서 동작하는 플러그인을 만들고 고치고 다른 API로 옮기는 개발 작업을 돕습니다. 서버 기능, CLI 명령, 에이전트 도구, 공급자, 앱 화면을 다루며, 설치된 bb 버전의 SDK 타입으로 이름을 확인하는 순서로 진행합니다. 작업 후에는 테스트와 빌드를 실행하도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -14306,12 +14304,12 @@
           ],
           "use_cases": [
             "플러그인 개발",
-            "에이전트 도구 구현",
-            "bb 앱 UI 확장",
+            "에이전트 도구 추가",
+            "앱 UI 확장",
             "플러그인 API 마이그레이션"
           ]
         },
-        "use_when": "bb에서 쓸 플러그인의 서버 기능이나 에이전트 도구, 화면 요소를 새로 만들거나 기존 플러그인을 고치고 싶을 때"
+        "use_when": "bb에서 사용할 새 플러그인을 만들거나 기존 플러그인의 서버 코드, 도구, 화면을 고쳐야 할 때"
       }
     },
     "getaero-io/gtm-eng-skills:drafts/event-host-prep-dossiers/SKILL.md": {
@@ -16191,17 +16189,17 @@
     "hect0x7/jmcomic-ai:src/jmcomic_ai/skills/jmcomic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0ee07d16e4a3a9e82b8dd864fbb08fbcc36b2671",
+      "skill_md_hash": "40acdaffd50de30aba399e0327246e4408e21054",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "health-lifestyle",
-        "code_evidence": "Use `jmai download --ids 123,456 --json` for albums; add `--kind photo` for chapter IDs.",
-        "network_evidence": "- Download the latest Android APK published by `hect0x7/JMComic-APK`",
+        "code_evidence": "Run `jmai` commands for local tasks (pass `--json` for clean JSON on `stdout`; runtime logs stay in files).",
+        "network_evidence": "| Latest Android APK | `jmai apk /path/to/dir --json` (or `--check-only`) |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "lifestyle",
-        "summary_ko": "JMComic(18comic) 만화 사이트에서 앨범을 키워드나 날짜, 분류로 검색하고 일간·주간·월간 순위와 주간 추천을 살펴본 뒤, 원하는 앨범이나 화를 내려받는 스킬입니다. 내려받은 이미지는 ZIP, PDF, 긴 이미지로 묶거나 메타데이터를 채울 수 있고, 앨범 댓글과 즐겨찾기도 함께 다룰 수 있습니다.",
+        "summary_ko": "JMComic에서 키워드, 날짜, 카테고리로 만화를 찾고 주간 추천과 연재 목록을 살펴볼 수 있습니다. 고른 작품은 PDF나 ZIP으로 받아 저장하거나 이미 받은 이미지를 다시 묶어 내보낼 수 있습니다. 받은 만화는 로컬 웹 뷰어로 열어 볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -16209,12 +16207,12 @@
           ],
           "use_cases": [
             "만화 검색",
-            "앨범 다운로드",
+            "만화 다운로드",
             "PDF 변환",
-            "순위 조회"
+            "로컬 만화 뷰어"
           ]
         },
-        "use_when": "특정 만화 앨범을 찾아 PDF나 ZIP 파일로 묶어 보관하려고 할 때"
+        "use_when": "키워드나 주간 추천으로 찾은 만화를 PDF 파일로 모아 보관하고 싶을 때"
       }
     },
     "heliohq/ship:skills/design/SKILL.md": {
@@ -16333,6 +16331,36 @@
         "use_when": "논문이나 보고서 내용을 시각적으로 통일된 발표용 PPT로 만들어야 하고, 슬라이드 한 장을 통째로 이미지 페이지로 받아도 괜찮을 때"
       }
     },
+    "hermoso-ai/hermoso:skills/hermoso-ad-from-brand/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "96bcf4f4dfe962a0c551f39bdefb250a5a98e9d2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Sign in once: `npx -y hermoso@0.1.779 auth login` (opens a browser; nothing to paste).",
+        "category": "marketing",
+        "code_evidence": "npx -y hermoso@0.1.779 auth login",
+        "network_evidence": "Renders run on Hermoso's hosted API and come back as served URLs; `hermoso fetch <url> --out <file>` saves one to disk.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "advertising",
+        "summary_ko": "회사 웹사이트나 브랜드 설명을 바탕으로 브랜드 정보를 정리한 뒤, 광고 컨셉과 헤드라인·본문·CTA 문구를 잡고 이미지나 영상 광고 파일까지 한 번에 만들어 줍니다. 각 단계마다 대본, 사용할 이미지, 비용을 보여 주고 승인을 받은 뒤 진행하며, 완성된 광고 파일 주소를 알려 줍니다. 조사만 하거나 이미 준비된 프롬프트로만 렌더링할 때는 맞지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "designer"
+          ],
+          "use_cases": [
+            "광고 이미지 제작",
+            "광고 영상 제작",
+            "광고 카피 작성",
+            "브랜드 온보딩"
+          ]
+        },
+        "use_when": "회사 사이트 주소만 알려 주고 제품을 알리는 완성된 광고 이미지나 영상이 필요할 때"
+      }
+    },
     "heshamfs/materials-simulation-skills:skills/hpc-deployment/hpc-runtime-doctor/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16424,32 +16452,31 @@
     "heyixuan2/bambu-studio-ai:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c6c17c0fc4cbb42a4792953b485bb582fae359f9",
+      "skill_md_hash": "edbd9b3c1b47000e1f651c252dd7d99cc41fb525",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "development",
         "code_evidence": "python3 scripts/search.py \"phone stand\" --limit 5",
-        "network_evidence": "This searches MakerWorld and Printables in about a second.",
+        "network_evidence": "Search. MakerWorld and Printables, in about a second:",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "Bambu Lab 프린터로 출력할 모델을 찾거나 직접 만들어 출력 직전까지 준비해 주는 스킬입니다. MakerWorld와 Printables에서 기존 모델을 검색하고, AI로 3D 모델을 생성하거나 치수를 지정해 정확한 부품을 설계할 수 있습니다. 모델의 출력 가능성을 점검하고 수리한 뒤 미리보기 이미지를 보여 주고, Bambu Studio에서 열어 줍니다. 프린터 상태, AMS 필라멘트, 출력 진행률도 확인합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Bambu Lab 프린터로 처음부터 제대로 출력되는 3D 모델 파일을 만들어 줍니다. MakerWorld나 Printables에서 모델을 찾거나, 설명이나 사진, 360도 영상으로부터 코드로 모델을 만든 뒤 요청한 크기와 형태에 맞는지, 출력 가능한지, 서포트를 떼어낼 때 부품이 버티는지 확인합니다. 결과는 Bambu Studio에서 바로 출력할 수 있도록 슬라이스된 파일로 저장되며, 미리보기와 위험 점검 페이지도 함께 제공됩니다. 출력 시작은 사용자가 직접 누릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "product"
+            "developer",
+            "general"
           ],
           "use_cases": [
-            "3D 프린팅",
-            "모델 검색",
-            "AI 3D 모델 생성",
-            "출력 전 모델 점검",
-            "프린터 상태 확인"
+            "3D 프린트 모델링",
+            "Bambu Studio 슬라이싱",
+            "출력 전 설계 점검",
+            "서포트 위험 분석"
           ]
         },
-        "use_when": "집에 있는 Bambu Lab 프린터로 필요한 소품을 출력하고 싶은데 모델을 찾거나 직접 만들어야 할 때"
+        "use_when": "집에서 쓸 거치대나 나사 구멍이 맞아야 하는 브라켓을 Bambu 프린터로 출력해야 할 때"
       }
     },
     "heyvhuang/copybook-skills:plugins/copybook-zh/skills/copybook/SKILL.md": {
@@ -20798,17 +20825,17 @@
     "kurbaitaev/ghost-editor:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0b997c1024baa53d2c13229f1023fc7469b91eff",
+      "skill_md_hash": "7b25a7ded46b046bdd089287f5dad2e2306a63b1",
       "summary": {
         "accesses_network": true,
         "account_evidence": "The Gemini key is needed for the B-roll checks (the free tier is enough), and doctor proves it with",
         "category": "design",
-        "code_evidence": "node $S/scripts/build.mjs $P",
-        "network_evidence": "python3 $S/scripts/trends.py                 # what's new on imgflip / Know Your Meme, what we lack",
+        "code_evidence": "bash $S/scripts/prep.sh <IMG_xxxx.MOV> $P",
+        "network_evidence": "- `scripts/broll_fetch.py` stock B-roll originals (Pexels by link, Mixkit search) + manifest.json",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "휴대폰으로 찍은 말하기 영상을 세로형 1080x1920 릴스로 다듬어 줍니다. 문장마다 가장 나은 테이크를 고르고 멈춤 구간을 잘라내며, 얼굴을 가리지 않는 단어 단위 자막과 효과음, 장면 연출을 입힙니다. 스타일이나 프리셋을 고르면 같은 흐름으로 편집하고, 미리보기를 확인한 뒤 최종 렌더를 진행합니다.",
+        "summary_ko": "ghost-editor는 얼굴이 나오는 촬영본을 1080x1920 세로형 릴스로 바꿔 주는 편집 도구입니다. 문장마다 가장 나은 테이크를 고르고 쉼을 줄인 뒤, 얼굴을 가리지 않는 단어 단위 자막과 말에 맞춘 화면 전환을 넣습니다. 스타일 프리셋과 효과음, 보조 영상 삽입까지 맞춰 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -20817,12 +20844,13 @@
           ],
           "use_cases": [
             "릴스 편집",
-            "자막 생성",
+            "자막 추가",
             "테이크 선택",
+            "쉼 제거",
             "숏폼 영상 제작"
           ]
         },
-        "use_when": "휴대폰으로 찍은 말하기 영상을 인스타그램이나 쇼츠용 세로 릴스로 다듬어야 할 때"
+        "use_when": "얼굴이 나온 휴대폰 촬영본을 인스타그램, 틱톡, 쇼츠용 세로 릴스로 편집해야 할 때"
       }
     },
     "kurone-kito/idd-skill:.claude/skills/issue-authoring/SKILL.md": {
@@ -28147,7 +28175,7 @@
     "open-gsd/gsd-core:skills/gsd-capture/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "24590a3b311b15ec84ff97af1e0154ebccd894f4",
+      "skill_md_hash": "1f9271e790e34c270e00dcd464e9b436e145d6f6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -28157,7 +28185,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "project-management",
-        "summary_ko": "GSD 시스템 안에서 떠오른 생각을 용도에 맞는 곳에 기록해 줍니다. 기본은 나중에 처리할 할 일로 저장하고, 가벼운 메모, 백로그 항목, 트리거 조건이 붙은 씨앗으로 나눠 적을 수 있습니다. 저장된 할 일 목록을 보고 골라 작업을 시작하거나, 씨앗이 어떤 결과로 이어졌는지 닫아서 기록할 수도 있습니다.",
+        "summary_ko": "GSD 시스템 안에서 떠오른 아이디어, 작업, 메모, 씨앗(나중에 조건이 맞을 때 꺼낼 기능 제안)을 목적지에 맞게 저장합니다. 플래그에 따라 할 일 목록, 메모, 백로그, 씨앗 파일로 나뉘고, 씨앗은 결과를 닫거나 목록으로 점검할 수 있습니다. 같은 내용이 이미 있으면 중복을 확인하는 절차를 거칩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -28165,12 +28193,13 @@
             "product"
           ],
           "use_cases": [
-            "할 일 기록",
-            "아이디어 메모",
-            "백로그 관리"
+            "아이디어 기록",
+            "할 일 관리",
+            "백로그 정리",
+            "씨앗 관리"
           ]
         },
-        "use_when": "진행 중인 GSD 프로젝트에서 떠오른 기능 아이디어를 나중에 처리할 수 있도록 바로 적어 두어야 할 때"
+        "use_when": "개발 중 떠오른 기능 아이디어를 나중에 처리할 할 일이나 씨앗으로 남겨 두어야 할 때"
       }
     },
     "open-legal-products/mike-skills:assistant-workflows/bpo-agreement-review/SKILL.md": {
@@ -29197,29 +29226,29 @@
     "paradevai/paradev:.agents/skills/db-migrations/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e1180e084f7756dc07c662f63b3e7258fa722d41",
+      "skill_md_hash": "8b1690e2881adb26b6cc318ebb80d443b71dfcc1",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Neon branch",
+        "account_evidence": "`NEON_ORG_ID` and `NEON_PROJECT_ID` are in `.env`: load it into the shell first",
         "category": "development",
-        "code_evidence": "PGOPTIONS=\"-c lock_timeout=5s -c statement_timeout=60s\" bun drizzle-kit migrate",
-        "network_evidence": "Spin up a new Neon branch and point the root `.env` files at it.",
+        "code_evidence": "bunx drizzle-kit generate --name=\"<sample_name_snake_case>\" from `packages/db`.",
+        "network_evidence": "neonctl branches create --project-id \"$NEON_PROJECT_ID\" --name <name> --expires-at <RFC 3339 time>`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Drizzle로 데이터베이스 마이그레이션을 만들고, 운영 환경에 부하가 걸린 상태에서도 안전하게 실행되는지 점검하는 절차를 안내합니다. 테이블 크기와 잠금 순서를 확인하고, 필요하면 운영 복제본에서 부하를 주며 리허설하는 방법과 안전 체크리스트를 제공합니다. 스키마 변경 시 마이그레이션이 운영을 멈추지 않도록 검토할 때 도움이 됩니다.",
+        "summary_ko": "Drizzle로 데이터베이스 마이그레이션을 만들 때 쓰는 절차입니다. 임시 Neon 브랜치에서 스키마 변경과 마이그레이션 생성을 진행하고, 운영 DB의 테이블 크기와 잠금 순서, 긴 잠금 여부를 점검하는 체크리스트를 따릅니다. 큰 테이블을 다루거나 잠금이 걸리는 경우에는 운영 복제본에서 부하를 준 상태로 리허설하는 방법도 안내합니다. 마이그레이션 PR을 올리기 전에 위험 요소를 걸러내는 데 도움이 됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "DB 마이그레이션 작성",
-            "마이그레이션 안전성 점검",
-            "운영 DB 잠금 관리"
+            "데이터베이스 마이그레이션",
+            "Drizzle 스키마 변경",
+            "운영 DB 잠금 점검"
           ]
         },
-        "use_when": "packages/db 스키마를 바꾸거나 마이그레이션 파일을 검토해 운영 DB에 안전하게 적용해야 할 때"
+        "use_when": "packages/db 스키마를 바꾸고 운영 DB에 안전하게 적용될 마이그레이션을 만들거나 검토해야 할 때"
       }
     },
     "parcadei/continuous-claude-v3:.claude/skills/agentica-sdk/SKILL.md": {
@@ -29656,7 +29685,7 @@
     "phuryn/product-engineering:agent-harness/skills/guardrail-hooks/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "96496f6a5f7018d2f7a56bc3e51ea430aafc29c3",
+      "skill_md_hash": "77b76abe783e5810dfc2793b67c38bb9565e252e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -29666,20 +29695,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "에이전트가 반복해서 어기는 규칙을 기억이 아닌 코드로 강제하도록 돕습니다. 명령 접두사를 막는 권한 규칙, PreToolUse 훅, 커밋 전 훅 중 가장 작은 수단을 고르고, 오탐이 적은 가드를 쓰는 법과 공개 삭제·배포 같은 되돌릴 수 없는 작업을 묻거나 막는 예시 스크립트와 테스트 방법을 안내합니다. 훅을 설치한 뒤 카나리 명령으로 연결 여부를 확인하는 절차도 포함합니다.",
+        "summary_ko": "에이전트가 반복해서 어기는 규칙을 훅, 권한 규칙, 스크립트로 옮겨 코드가 강제하도록 만드는 방법을 안내합니다. 규칙에 맞는 가장 작은 실행 경로를 고르고, 소음 없이 동작하는 가드를 쓰며, 파이썬 예시 가드 두 개와 테스트 스크립트를 자신의 환경에 맞게 고쳐 설치하는 순서를 제공합니다. Claude Code 중심이며 Codex와 Cursor 설정도 다룹니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "에이전트 규칙 강제",
-            "훅 설정",
+            "훅 작성",
             "위험 명령 차단",
-            "커밋 작성자 검사"
+            "커밋 신원 검사"
           ]
         },
-        "use_when": "에이전트가 지시를 자꾸 어겨서 삭제나 배포 같은 명령을 코드 수준에서 막거나 확인받아야 할 때"
+        "use_when": "에이전트가 같은 금지 규칙을 계속 어겨서 삭제나 공개 발행 같은 되돌릴 수 없는 작업을 확인 절차로 막아야 할 때"
       }
     },
     "phuryn/product-engineering:ai-shipping/skills/derive-tests/SKILL.md": {
@@ -30759,6 +30788,36 @@
           ]
         },
         "use_when": "고객 리뷰와 지원 티켓이 쌓여 어떤 요청을 먼저 제품에 반영할지 정해야 할 때"
+      }
+    },
+    "remi-kailli/blender-procedural-animation-skill:skills/three-d-character-modeling/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8beeb2a295100e1cc8592429571f9b6dffa90a5b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "Copy into one folder `body_kit.py` and the scripts of the face skill (`face_kit.py`, `face_render.py`, `face_sheets.py`, `face_pass.py`, `sheet_profile.py`)",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "스타일화된 3D 캐릭터를 캐스팅부터 애니메이션 준비 상태까지 단계별로 만드는 절차를 안내합니다. 얼굴을 먼저 승인받은 뒤 공통 도구를 고정하고 몸체, 옷, 부속품을 차례로 모델링하며, 여러 캐릭터를 함께 맞추는 순서와 검수 기준을 함께 제공합니다. 여러 에이전트에 나눠 맡길 때 쓰는 작업 지시서와 인계 양식도 포함됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "3D 캐릭터 모델링",
+            "캐릭터 시트 검수",
+            "에이전트 분담 작업",
+            "몸체 모델링"
+          ]
+        },
+        "use_when": "스타일화된 3D 캐릭터를 여러 명 만들거나 아마추어 같다고 판단된 캐릭터를 다시 손봐야 할 때"
       }
     },
     "remotion-dev/claude-code-plugin:skills/remotion-captions/SKILL.md": {

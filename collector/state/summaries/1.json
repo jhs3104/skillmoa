@@ -4180,29 +4180,30 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f42e3b3e67ed7709b47160d9f656e51abcfee702",
+      "skill_md_hash": "0721c494bde7d2b331a09067ac5c362898c5a4a8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "1. Run `loki help skill`.",
-        "network_evidence": "Tell the user to upgrade with `npm install -g loki-mode@latest` (or `loki self-update`), then run step 1 again.",
+        "category": "ai-agents",
+        "code_evidence": "Run `loki help skill`.",
+        "network_evidence": "When the output is anything else, the installed version is older than this skill. Tell the user to upgrade with `npm install -g loki-mode@latest` (or `loki self-update`), then run step 1 again.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "Loki Mode는 이슈, 명세서, 작업 설명을 받아 소프트웨어를 만들거나 고치고 검증한 뒤, 풀 리퀘스트나 로컬 브랜치를 서명된 검수 기록과 함께 돌려주는 스킬입니다. 설치된 loki 프로그램이 제공하는 버전별 안내를 읽어 따라 실행을 시작하고 진행 상황을 확인합니다. 결과는 확인된 항목, 빠진 검사, 보류 사항을 구분해 보고하며, 미리보기, 머지된 커밋, 운영 배포는 각각 따로 알려 줍니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "이슈, 명세서, 작업 설명을 받아 소프트웨어를 자율적으로 만들고 검증한 뒤, 무엇을 점검했는지 적힌 서명된 영수증과 함께 풀 리퀘스트나 로컬 브랜치를 돌려주는 도구입니다. 설치된 loki 프로그램이 제공하는 최신 가이드를 읽어 그 절차대로 작업을 진행하고, 결과를 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "이슈 해결 자동화",
+            "자율 소프트웨어 개발",
+            "버그 수정",
             "풀 리퀘스트 생성",
-            "소프트웨어 빌드와 검증"
+            "검증 기록 확인"
           ]
         },
-        "use_when": "이슈나 명세를 주고 자율적으로 구현과 검증을 맡겨 검수 기록이 붙은 풀 리퀘스트를 받고 싶을 때"
+        "use_when": "이슈나 명세서를 주고 기능 구현이나 버그 수정을 맡기고, 검증 기록이 남은 풀 리퀘스트를 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -7980,17 +7981,17 @@
     "cheaper-inference/omniroute:skills/cli-eval/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e3b07ef2be5f0a133953eb365f8829e786e099c4",
+      "skill_md_hash": "e18663f5cbce4cf55312c60bb3c02e7811005e15",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "npm install -g omniroute   # or: npx omniroute",
-        "network_evidence": "Requires the `omniroute` CLI. See [CLI entry-point skill](https://raw.githubusercontent.com/cheaper-inference/OmniRoute/main/skills/cli-serve/SKILL.md) for install + global flags.",
+        "category": "research",
+        "code_evidence": "omniroute eval run <suiteId> --model claude-sonnet-4-6",
+        "network_evidence": "OMNIROUTE_HTTP_TIMEOUT_MS=240000 omniroute eval run <suiteId>",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "OmniRoute CLI에서 평가 스위트를 만들고 실행해 LLM 출력을 기대 답과 비교해 채점합니다. 실행 진행 상황을 실시간으로 볼 수 있고, 실행 결과를 샘플별 성적표로 확인하며, 여러 모델의 점수를 나란히 비교할 수 있습니다. 점수 기준을 넘지 못하면 CI를 실패시키는 식으로 자동 검사에도 연결할 수 있습니다.",
+        "subcategory": "academic",
+        "summary_ko": "OmniRoute 전용 CLI에서 평가 세트를 만들고 실행해, 모델 답변이 기대한 답과 맞는지 점수로 확인합니다. 실행 중 진행 상황을 볼 수 있고, 실행 결과를 점수표로 정리해 여러 모델의 정답률과 응답 지연 시간을 비교할 수 있습니다. 실패한 케이스만 골라 보거나, CI 작업에서 정답률이 기준 아래로 떨어지면 작업을 실패시키는 방식으로도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7998,12 +7999,12 @@
             "data"
           ],
           "use_cases": [
-            "LLM 출력 평가",
+            "LLM 평가",
             "모델 성능 비교",
-            "CI 품질 검사"
+            "CI 품질 점검"
           ]
         },
-        "use_when": "여러 LLM 모델 중 어떤 모델이 우리 질문에 더 정확히 답하는지 같은 기준으로 비교해야 할 때"
+        "use_when": "여러 LLM 모델의 답변 품질을 같은 질문 세트로 비교해 어떤 모델을 쓸지 정해야 할 때"
       }
     },
     "cheaper-inference/omniroute:skills/cli-keys/SKILL.md": {
@@ -25952,17 +25953,17 @@
     "meshy-dev/meshy-3d-agent:skills/meshy-3d-generation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4be7c18f87e2a353d04baaf7f5f6cc3a71eab05f",
+      "skill_md_hash": "14ba14ab644e2927797a6de4cf8b4e711fda3306",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Cloud work reuses a working login, and signs in only when and as `meshy-cli/references/auth.md` says.",
         "category": "design",
-        "code_evidence": "Before the first Meshy command, run `meshy --version` in the shell, without asking.",
-        "network_evidence": "Run API, upload, download and mesh operations through the CLI.",
+        "code_evidence": "Use the hosted tools first; the CLI is for what they do not do.",
+        "network_evidence": "Uses Meshy's hosted tools where the session lists them and the Meshy CLI for the rest.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "Meshy 기반으로 설명, 컨셉 아트, 스케치, 제품 사진, 장면 렌더 같은 입력을 3D 에셋으로 만들고, 게임·웹·영상 등 쓰일 곳에 맞는 실제 크기와 원점, 면 수, 텍스처, 파일 형식까지 맞춰 줍니다. 기존 모델의 리텍스처, 리메시, LOD, 크기 조정, 형식 변환도 처리하며, 리깅과 애니메이션을 이어서 붙이고 프록시나 블로킹용 모델도 참조와 비슷한 모양으로 만듭니다.",
+        "summary_ko": "텍스트 설명, 컨셉 아트, 스케치, 제품 사진 등을 Meshy로 3D 에셋으로 만들고, 사용처에 맞는 실제 크기와 원점, 면 수, 텍스처, GLB·FBX·OBJ·USDZ 등 요청한 형식으로 다듬어 전달합니다. 필요하면 리깅과 애니메이션도 적용하며, 결과 미리보기를 확인하거나 확인하지 못했다고 함께 보고합니다. 기존 모델의 리텍스처, 리메시, LOD, 크기 조정, 변환에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25971,12 +25972,12 @@
           ],
           "use_cases": [
             "3D 모델 생성",
-            "게임 에셋 제작",
-            "3D 모델 리깅과 애니메이션",
-            "3D 파일 형식 변환"
+            "텍스처 작업",
+            "GLB 변환",
+            "리깅과 애니메이션"
           ]
         },
-        "use_when": "게임이나 웹 AR 페이지에 넣을 캐릭터, 소품, 가구 모델을 참고 이미지와 비슷하게 만들고 실제 크기와 면 수에 맞춰야 할 때"
+        "use_when": "게임 엔진이나 웹 페이지에 넣을 캐릭터나 소품을 사진이나 컨셉 아트에서 바로 3D 파일로 만들어야 할 때"
       }
     },
     "meta-quest/agentic-tools:skills/hz-new-project-creation/SKILL.md": {
@@ -30272,17 +30273,17 @@
     "open-gsd/gsd-core:skills/gsd-autonomous/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4fdccb00c7449e9534cdba88cd844cc155429585",
+      "skill_md_hash": "a68663f7febcf5f55046f6e098841785149bf2ab",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Skill() flat invocations for each phase command",
+        "code_evidence": "Run all remaining phases autonomously — discuss→plan→execute per phase",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "GSD 프로젝트의 ROADMAP에 남은 단계를 순서대로 읽어, 각 단계마다 논의, 계획, 실행을 자동으로 이어서 진행합니다. 결정이 필요한 지점이나 막힌 부분에서만 멈춰 묻고, 모든 단계가 끝나면 마일스톤 점검, 완료 처리, 정리까지 마칩니다. 특정 단계부터 시작하거나 한 단계만 실행하거나 지정한 단계에서 멈추는 옵션도 있습니다.",
+        "summary_ko": "ROADMAP.md에 남은 마일스톤 단계를 순서대로 찾아, 단계마다 논의, 계획, 실행을 자동으로 이어서 진행합니다. 사용자 결정이 필요한 회색 지대, 막힘, 검증 요청이 있을 때만 멈추며, 모든 단계가 끝나면 마일스톤 감사와 완료 정리까지 마칩니다. --from, --to, --only로 시작과 끝 단계를 정할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30291,11 +30292,11 @@
           ],
           "use_cases": [
             "마일스톤 자동 진행",
-            "로드맵 단계 실행",
-            "계획 수립과 실행 자동화"
+            "단계별 계획과 실행",
+            "마일스톤 완료 정리"
           ]
         },
-        "use_when": "GSD 로드맵에 남은 단계를 사람이 하나씩 지시하지 않고 마일스톤 끝까지 자동으로 진행시키고 싶을 때"
+        "use_when": "여러 단계로 나뉜 마일스톤을 단계별로 일일이 지시하지 않고 끝까지 자동으로 진행시키고 싶을 때"
       }
     },
     "openartifactsai/open-artifacts:artifact-types/slides/SKILL.md": {
@@ -31904,17 +31905,17 @@
     "phuryn/product-engineering:agent-harness/skills/flight-deck/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "33935b9014fd8ba2064503ff1ef97a039814831b",
+      "skill_md_hash": "a832f60a201a7b455d8fd6195d5109a98428faf2",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": "Use `assets/owner-page.html`, following `references/owner-page.md`; use `OWNER.md` only when the tool does not exist.",
-        "network_evidence": "When the Artifact tool exists, build the initiative its own page in the first pass, as an artifact with a database (`capabilities: {db: {}}`), and send its link before the first builder starts.",
+        "category": "ai-agents",
+        "code_evidence": "npx",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "project-management",
-        "summary_ko": "긴 작업이나 여러 단계의 빌드처럼 대화가 압축되어도 진행 상황이 유지되어야 할 때, STATUS.md와 LOG.md로 현재 상태와 결정 과정을 따로 기록하고 소유자가 답할 수 있는 페이지를 만들어 줍니다. 압축 뒤에도 무엇이 실행 중이고 무엇이 막혀 있는지 한눈에 다시 파악할 수 있게 하며, 진행 보고는 이 파일들을 기준으로 작성합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "장시간 작업이나 위임한 빌드를 진행할 때 현재 상태를 STATUS.md와 LOG.md에 기록하고, 대화 밖에서 답할 수 있는 소유자 페이지를 만들어 결정 사항과 진행 상황을 정리합니다. 컨텍스트가 압축된 뒤에도 실행 중인 작업, 대기 중인 항목, 막힌 이유를 파일에서 다시 확인해 재실행이나 잘못된 보고를 줄입니다. 짧은 단일 작업에는 맞지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31922,13 +31923,12 @@
             "product"
           ],
           "use_cases": [
-            "장기 작업 상태 관리",
-            "진행 보고서 작성",
-            "소유자 결정 요청 페이지",
-            "작업 로그 기록"
+            "장시간 작업 상태 관리",
+            "진행 상황 보고",
+            "에이전트 컨텍스트 복구"
           ]
         },
-        "use_when": "백그라운드 작업이나 여러 시간 걸리는 빌드를 맡겨 두고 대화가 압축된 뒤에도 진행 상황과 소유자 결정 대기 항목을 정확히 이어 가야 할 때"
+        "use_when": "여러 단계로 나뉜 빌드나 몇 시간 걸리는 작업을 맡기고 컨텍스트가 압축된 뒤에도 진행 상태를 정확히 이어 가야 할 때"
       }
     },
     "phuryn/work-humanizer:skills/work-humanizer/SKILL.md": {
@@ -33738,6 +33738,35 @@
         "use_when": "Oxygen 6 사이트에서 빈 페이지나 HTML 블록 하나로만 채워진 페이지를 네이티브 요소로 다시 만들어야 할 때"
       }
     },
+    "ressmatthew/ustc-resume-latex-template:skills/ustc-resume/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d900eda83cf927599faeaebe45c98590eee86999",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "python3 \"$SKILL/scripts/tailor_resume.py\" private/profile.json --variant backend --jd private/job.txt",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "pdf",
+        "summary_ko": "USTC LaTeX 템플릿으로 한국어, 영어 또는 이중 언어 이력서를 만들고 수정합니다. 지원하려는 직무 설명에 맞춰 경력과 프로젝트를 골라 배치하고, 기본 한 페이지 분량에 맞게 내용을 정리합니다. 작업이 끝나면 XeLaTeX로 컴파일해 페이지 수와 레이아웃을 확인하고, 편집 가능한 소스와 PDF를 함께 제공합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "이력서 작성",
+            "LaTeX 이력서 편집",
+            "직무별 이력서 맞춤화",
+            "PDF 이력서 생성"
+          ]
+        },
+        "use_when": "직무 설명에 맞춰 중국 과학기술대 스타일의 LaTeX 이력서를 새로 만들거나 고쳐야 할 때"
+      }
+    },
     "reticlehq/reticle:skills/replay-user-flows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35253,6 +35282,36 @@
           ]
         },
         "use_when": "지원하려는 공고에 맞춰 기존 이력서를 바꾸고 Word 파일로 받아야 할 때"
+      }
+    },
+    "sanskarprajapati/claude-2d-animation:skills/2d-animation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fe52dfe733eb253351aa0e597933dd20df2e8e88",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Pick the image tool.  Use whatever the user already has: an MCP server or connector, an API key, or a website where they paste prompts and save the pictures.",
+        "category": "design",
+        "code_evidence": "python shot.py",
+        "network_evidence": "Any image tool that accepts a reference picture makes the drawings",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "이미지 도구로 만든 몇 장의 핵심 그림을 파이썬 코드로 움직여, 음성과 립싱크, 효과음이 들어간 5~20초짜리 손그림 풍 2D 만화 클립을 만들어 줍니다. 캐릭터 시트를 먼저 고정하고 장면마다 그림을 수정해 이어 붙이는 방식으로 진행하며, 완성 후 프레임을 검토하는 단계까지 포함합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "2D 애니메이션 제작",
+            "만화 클립 제작",
+            "립싱크 영상",
+            "캐릭터 애니메이션"
+          ]
+        },
+        "use_when": "짧은 스토리타임 애니메이션이나 만화 클립을 만들어야 하는데 직접 원화를 그릴 수 없을 때"
       }
     },
     "scarletkc/agents:skills/worktree-pr/SKILL.md": {
@@ -38653,31 +38712,30 @@
     "tencentcloudbase/cloudbase-ai-toolkit:skills/git-workflows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8a0f0ab1c25151deb6dfc9d7b69face299c525de",
+      "skill_md_hash": "f50b916ad36c9ab7261e7a64b81e12bf57aad943",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "\"  - \" 대신 명령 근거: git worktree add -b <new-branch> .worktrees/<dir> origin/main",
-        "network_evidence": "git fetch origin then git worktree add -b <new-branch> .worktrees/<dir> origin/main",
+        "code_evidence": "Run the repo's gates in the new worktree, not the original one — the new tree is the only one being pushed.",
+        "network_evidence": "`gh pr view <n> --json commits` *truncates* headlines — read messages from git instead",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "이 저장소의 로컬 슬래시 명령 템플릿을 바탕으로 커밋, 푸시와 PR 생성, 릴리스 노트 작성, 실패한 GitHub Actions 원인 분석과 격리된 워크트리에서의 수정, 공유 작업공간에서 내 변경만 분리하는 절차를 정리한 git 작업 흐름입니다. 각 단계는 원본 명령 문서를 따라 진행되며, 푸시나 PR 같은 외부 작업 전에는 확인을 받습니다. 이미 푸시된 PR의 커밋 메시지나 본문을 고치는 방법, 스택 PR의 base가 스쿼시 머지된 뒤 리베이스하는 방법도 포함합니다.",
+        "summary_ko": "CloudBase-MCP 저장소의 로컬 명령 템플릿을 바탕으로 커밋 작성, 푸시와 PR 생성, 릴리스 노트 작성, 실패한 GitHub Actions 분석과 격리된 워크트리에서의 수정, 공유 작업 공간에서 내 변경만 분리하는 절차를 정리한 스킬입니다. 원본 명령 절차를 따라 단계별로 진행하며, 푸시나 PR 같은 외부 작업 전에는 확인을 받습니다. 병합 후 생기는 충돌과 PR 메타데이터의 내부 정보 정리 같은 저장소 고유 문제도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "커밋과 PR 작성",
+            "Git 커밋과 PR 작성",
             "릴리스 노트 작성",
             "GitHub Actions 실패 분석",
-            "스택 PR 리베이스",
-            "작업공간 변경 분리"
+            "변경 분리와 브랜치 정리"
           ]
         },
-        "use_when": "여러 사람의 미커밋 변경이 섞인 작업공간에서 내 파일만 깨끗한 브랜치로 옮겨 PR을 올려야 할 때"
+        "use_when": "여러 사람의 미커밋 변경이 섞인 작업 공간에서 내 파일만 새 브랜치로 옮겨 PR을 올려야 할 때"
       }
     },
     "tencentcloudbase/skills:skills/auth-tool-cloudbase/SKILL.md": {

@@ -3778,17 +3778,17 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "47bdaadc2110ae43bd84a653c667e3c3a7abc2a7",
+      "skill_md_hash": "c37dc929dc6c053aac474371261bebf12bb9e46d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "RELEASE_PROVISIONING_PROFILE=<Developer ID profile> scripts/release.sh <version>",
-        "category": "devops",
-        "code_evidence": "scripts/release/preflight.mjs <version>    # --mode dry-run as the CI dry run checks it",
-        "network_evidence": "gh run download <id> -R ardia-browser/ardia -n release -D dist/<version>-rc",
+        "account_evidence": "Only sign-package and intel-sign-package receive Developer ID and notary credentials.",
+        "category": "ai-agents",
+        "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
+        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "release",
-        "summary_ko": "Ardia 브라우저의 정식판과 나이틀리 빌드를 배포하는 전 과정을 안내합니다. git 기록으로 한국어 릴리스 노트를 쓰고, 버전 번호를 올린 뒤 빌드와 서명을 거쳐 임시 인스턴스에서 스모크 테스트를 돌리고, GitHub 릴리스와 자동 업데이트 피드를 게시한 다음 홈페이지의 다운로드 링크와 릴리스 노트를 갱신합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Ardia 브라우저의 새 버전을 한 번에 출시합니다. git 기록으로 한국어 릴리스 노트를 쓰고, 버전을 올린 뒤 빌드와 서명, 패키징을 거쳐 실행 점검까지 마친 다음, 깃허브 릴리스와 Sparkle 업데이트 피드를 게시하고 공식 사이트의 다운로드 링크와 릴리스 노트를 갱신합니다. 안정판과 나이틀리 두 채널을 모두 다루며, 각 단계에서 성능 검사 결과를 확인합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3797,11 +3797,10 @@
           "use_cases": [
             "릴리스 배포",
             "릴리스 노트 작성",
-            "업데이트 피드 게시",
-            "사이트 배포"
+            "버전 업데이트 배포"
           ]
         },
-        "use_when": "Ardia에 쌓인 수정 사항을 나이틀리나 정식 버전으로 내보내야 할 때"
+        "use_when": "Ardia 브라우저에 여러 수정이 쌓여 새 버전을 배포하거나 나이틀리 빌드를 내보내야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -6908,17 +6907,17 @@
     "bytebase/dbhub:.claude/skills/testing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7c0bbf29cff7ec9d6ce61c29032e8c9d93fe4c56",
+      "skill_md_hash": "c6c0e75b9c555286e5bf14f0293a43f453e4d313",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "pnpm test              # Run all tests (unit + integration)",
-        "network_evidence": "Network access to pull Docker images",
+        "network_evidence": "Need Docker (Testcontainers):",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "test-writing",
-        "summary_ko": "DBHub 프로젝트의 단위 테스트, Testcontainers 기반 통합 테스트, 데이터베이스별 테스트를 실행하고 실패 원인을 찾아 고치는 절차를 안내합니다. Docker 컨테이너 문제, CI 테스트 실패, 새 테스트 추가 방법도 다룹니다. 테스트 명령과 파일 구조, 공통 테스트 기반 클래스를 참고해 작업할 수 있습니다.",
+        "subcategory": "qa",
+        "summary_ko": "DBHub 프로젝트의 단위 테스트, Testcontainers 기반 통합 테스트, 데이터베이스별 테스트를 실행하고 실패 원인을 찾아 고치는 절차를 안내합니다. 테스트 명령 선택, Docker 컨테이너 기동 문제 점검, CI에서 실패한 잡 확인, 새 테스트 파일 추가 방법을 함께 다룹니다. DBHub 저장소 안에서 작업할 때 쓰는 스킬입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6927,12 +6926,11 @@
           "use_cases": [
             "테스트 실행",
             "테스트 실패 분석",
-            "통합 테스트 디버깅",
-            "Docker 컨테이너 문제 해결",
-            "CI 테스트 실패 조사"
+            "Docker 테스트 환경 점검",
+            "CI 실패 조사"
           ]
         },
-        "use_when": "DBHub에서 테스트가 깨져 원인을 찾거나 새 데이터베이스 커넥터 테스트를 추가해야 할 때"
+        "use_when": "DBHub에서 테스트가 실패해 원인을 찾거나 통합 테스트용 Docker 컨테이너가 뜨지 않을 때"
       }
     },
     "bytefer/geo-seo-codex:skills/geo-crawlers/SKILL.md": {
@@ -9157,6 +9155,34 @@
           ]
         },
         "use_when": "기존 JavaScript 코드를 최신 표준 API로 정리하거나 새 코드를 작성할 때 오래된 날짜 라이브러리나 수동 반복문을 대체하고 싶을 때"
+      }
+    },
+    "ctasca/spechatch:.agents/skills/spechatch-ask/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cb01cbdf76757c2896fdb1cc58ac18b3aa43b818",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run `spechatch ask \"<question>\" --locale en-US --json` (or pass the user's requested locale such as `it-IT`, `es-ES`, `fr-FR`; optional `--limit N`, `--offline`, `--no-cache`).",
+        "network_evidence": "Run `spechatch ask \"<question>\" --locale en-US --json` (or pass the user's requested locale such as `it-IT`, `es-ES`, `fr-FR`; optional `--limit N`, `--offline`, `--no-cache`).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "spechatch CLI의 명령어, 설정 파일, 워크플로, Incubator 서버 관련 질문에 공식 가이드 검색 결과를 바탕으로 답합니다. 질문을 spechatch ask로 조회해 나온 명령어와 설정 키만 사용해 한국어로 정리하고, 근거가 된 공식 가이드 링크를 함께 제시합니다. 검색 결과가 없으면 짧은 키워드로 다시 찾거나 명령 도움말을 확인하라고 안내합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "CLI 명령어 확인",
+            "설정 파일 작성",
+            "공식 가이드 검색"
+          ]
+        },
+        "use_when": "spechatch 설정 파일이나 명령어 옵션이 정확히 어떻게 동작하는지 공식 가이드로 확인하고 싶을 때"
       }
     },
     "ctfysh/craft-of-research:skills/SKILL.md": {
@@ -16506,30 +16532,30 @@
     "horace-maxwell/horosa-skill:skills/horosa-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0c72175a80ffdaecdebb6a1e9965ebbb8f5669dc",
+      "skill_md_hash": "288f94eb0c12a06a4a07950c7fae1f014336753d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "health-lifestyle",
-        "code_evidence": "horosa_cn_bazi_birth {\"date\": \"1990-05-03\", \"time\": \"08:00\", \"place\": \"上海\"",
-        "network_evidence": "Call Horosa (星阙) local metaphysics tools correctly over MCP or CLI — 122 real techniques: Western",
+        "category": "other",
+        "code_evidence": "horosa_dispatch {\"query\": \"起一卦，这个项目能不能成\"",
+        "network_evidence": "uvx --from \"https://github.com/Horace-Maxwell/horosa-skill/releases/download/v0.59.0/horosa_skill-0.59.0-py3-none-any.whl\" horosa-skill setup --client cursor",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "lifestyle",
-        "summary_ko": "호로사(星阙) 로컬 명리·점성 도구를 MCP나 CLI로 호출해 사주, 자미두수, 서양 점성 차트, 기문둔갑, 육효 등 여러 기법의 명반이나 풀이를 얻습니다. 생년월일과 장소처럼 빠진 정보는 먼저 물어보고, 결과 텍스트에 근거해 해설을 정리합니다. 필요하면 차트, 기록, 보고서 파일도 만들 수 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "Horosa(星阙) 로컬 명리·점성 도구를 MCP나 CLI로 호출해 사주, 자미두수, 서양 점성술 차트, 기문둔갑, 육효 같은 여러 기법의 결과를 받아 설명하도록 돕는 클라이언트 가이드입니다. 생년월일과 시간, 장소를 확인한 뒤 도구가 계산한 결과 텍스트만 바탕으로 해석을 전달하고, 누락된 정보는 사용자에게 되묻습니다. 결과는 보고서 파일로도 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "명리 풀이",
-            "사주 명반",
-            "점성 차트",
-            "택일 검색"
+            "사주 풀이",
+            "점성술 차트",
+            "택일",
+            "운세 해석"
           ]
         },
-        "use_when": "생년월일시와 출생지로 사주나 자미두수 명반을 뽑아 해석을 받고 싶을 때"
+        "use_when": "생년월일시와 장소를 가지고 사주나 자미두수 차트를 뽑아 해석을 받고 싶을 때"
       }
     },
     "houseofmvps/ultraship:skills/architecture/SKILL.md": {
@@ -20741,30 +20767,30 @@
     "kevin-2023-code/job-agent:skills/job-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b8aebceb3d6442ff87855fa9df597745a0b766b0",
+      "skill_md_hash": "bf95d61c5bec1e24ac7f15bfa60d501e0098bd56",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "TrueInterview 계정으로 로그인해야 연결 모드를 쓸 수 있습니다.",
-        "category": "productivity",
-        "code_evidence": "node <root>/bin/job-agent.mjs <command>",
-        "network_evidence": "npx -y github:kevin-2023-code/job-agent <command>",
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "If you can't find it, `npx -y github:kevin-2023-code/job-agent <command>` works anywhere with Node 18+.",
+        "network_evidence": "If you can't find it, `npx -y github:kevin-2023-code/job-agent <command>` works anywhere with Node 18+.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "구직 과정 전반을 돕는 에이전트 안내서로, TrueInterview 연결 모드와 로컬 모드에서 각 작업에 어떤 자료를 쓸지 정하고 이력서, 지원서, 추적 기록을 관리하는 규칙을 담고 있습니다. 채용 공고 조회, 지원 양식 작성, 지원 현황 기록 같은 작업을 시작하기 전에 읽어 두면 됩니다. 지원서는 후보자가 제출 방식을 정한 대로 처리되며, 이메일이나 메시지는 직접 보내지 않고 초안으로만 작성합니다.",
+        "subcategory": "business-ops",
+        "summary_ko": "Job Agent 구직 스킬들이 공통으로 따르는 작업 흐름과 기본 규칙을 정리한 안내서입니다. 채용 공고 찾기, 적합도 판단, 이력서와 지원서 작성, 지원 현황 기록, 면접 준비 등 구직 전 과정에서 어떤 자료를 먼저 확인할지, 누가 지원서를 제출할지, 후보자의 정보를 어떻게 다룰지를 알려 줍니다. 기록에서 답을 먼저 찾고 추측으로 빈칸을 채우지 않도록 안내합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
             "구직 활동 관리",
             "지원서 작성",
-            "지원 현황 추적",
-            "면접 준비"
+            "면접 준비",
+            "지원 현황 추적"
           ]
         },
-        "use_when": "채용 공고 검색, 지원서 작성, 면접 준비 등 구직 작업을 처음 시작할 때"
+        "use_when": "여러 채용 공고를 비교하며 지원서를 쓰고 면접을 준비하는 구직 작업을 시작할 때"
       }
     },
     "kevinbadi/ai-os-skills:apify-google-maps/SKILL.md": {
@@ -23458,17 +23484,17 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b2095e1facdfc2ebfdd423cbb870416c85cee549",
+      "skill_md_hash": "1430de61c0d8db25a8b1dc350cf2903c947f3290",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires uv (runs the scripts on Python 3.11 or later), git, gh CLI; yq for .spec-cleanup.yml.",
+        "account_evidence": null,
         "category": "development",
         "code_evidence": "./scripts/pr-status.sh [[-R owner/repo | -R host/group/project] PR | owner/repo#N | PR URL | MR URL] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "network_evidence": "./scripts/pr-status.sh [[-R owner/repo | -R host/group/project] PR | owner/repo#N | PR URL | MR URL] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "GitHub와 GitLab 병합 요청의 상태를 확인하고, 리뷰 스레드 해결, CI 통과, 서명·DCO 확인을 거친 뒤 병합까지 안내하는 Git 작업 절차 스킬입니다. 브랜치 전략, Conventional Commits 작성, 의존 PR 점검, 병합 충돌 처리, 훅 설정도 다룹니다. 병합 게이트가 닫혀 있으면 병합을 거부하고 다음 행동을 알려 줍니다.",
+        "summary_ko": "GitHub와 GitLab 병합 요청의 게이트 상태를 확인하고, 스레드가 해결되고 CI가 통과하며 서명과 DCO가 갖춰졌는지 점검한 뒤 PR을 병합하도록 돕습니다. 브랜치 전략, Conventional Commits 작성, 충돌 해결, 서명된 rebase, 훅 설치 점검 등 Git 작업 절차를 안내합니다. 병합 전에는 에이전트가 해당 PR을 직접 검토하도록 요구하며, 병합 명령은 게이트가 열린 경우에만 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23476,13 +23502,13 @@
           ],
           "use_cases": [
             "PR 병합",
-            "커밋 작성 규칙",
-            "브랜치 전략",
+            "Conventional Commits 작성",
+            "브랜치 관리",
             "병합 충돌 해결",
             "Git 훅 설정"
           ]
         },
-        "use_when": "여러 PR을 순서대로 병합해야 하는데 각 PR의 리뷰와 CI 상태를 하나씩 확인해야 할 때"
+        "use_when": "PR을 병합하기 전에 리뷰 스레드, CI 상태, 서명 여부를 한꺼번에 확인해야 할 때"
       }
     },
     "lunarxuan/video-prompt-reverse:SKILL.md": {
@@ -23926,17 +23952,17 @@
     "magebyte-zero/spec-superflow:skills/code-reviewer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ccd1e0a56c07dcc907c834bf150c44128f51dd0c",
+      "skill_md_hash": "3e0371556473400214f906b6ac4b81ba6aab8d76",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "SSF execution review <change-dir> --wave <wave-id> --base <base-sha> --head <head-sha> --report .superpowers/sdd/reviews/<wave-id>.md --verdict <pass|fail>",
-        "network_evidence": null,
+        "code_evidence": null,
+        "network_evidence": "description: Use within an explicitly requested spec-superflow task when asked to review a PR, design or implementation, or when risk calls for formal review.",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "code-quality",
-        "summary_ko": "Spec Superflow 워크플로에서 구현 배치가 끝난 뒤 기록된 Git 범위를 검토해 명세 준수와 코드 품질을 확인합니다. 검토 결과를 Critical, Important, Minor로 나누고 수정이 필요한 항목을 정리하며, 리뷰어 피드백도 코드베이스에 맞는지 검증한 뒤 반영하거나 근거를 들어 반박합니다.",
+        "summary_ko": "spec-superflow 작업 안에서 PR, 설계, 구현을 검토할 때 쓰는 스킬입니다. 요청된 범위의 변경 파일과 미커밋·신규 파일을 살펴 도달 가능한 결함을 위치, 영향, 재현 방법과 함께 정리하고, 검토 결과와 처리 내역을 기록합니다. 검토만 요청된 경우에는 수정하지 않으며, 범위나 기준선을 알 수 없으면 빈 구간으로 명시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -23944,11 +23970,12 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "리뷰 피드백 반영",
-            "병합 전 점검"
+            "PR 검토",
+            "설계 검토",
+            "구현 검토"
           ]
         },
-        "use_when": "여러 커밋으로 구현한 작업을 병합하기 전에 명세와 코드 품질을 점검하고 수정할 항목을 정해야 할 때"
+        "use_when": "여러 파일을 바꾼 PR을 머지 전에 결함과 영향 범위를 정식으로 검토받아야 할 때"
       }
     },
     "magentajaguar/r13-danielrosehill-claude-slash-commands-ecommerce:SKILL.md": {
@@ -30450,6 +30477,35 @@
         "use_when": "경쟁사와 맞붙는 영업 건을 앞두고 상대 제품과 비교해 대응 논리를 정리해야 할 때"
       }
     },
+    "outthislife/brooklyn-skills:skills/ship/cpr/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "94edb564ee60ab8a5d6fdb76c7047474c6705dad",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "`clean` then `pr-update`, in that order, without asking between them.",
+        "network_evidence": "Run the two skills for real — this file is the sequence, not a replacement for",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "git",
+        "summary_ko": "작업이 끝난 변경 사항을 먼저 정리한 뒤 같은 흐름에서 PR이나 MR을 만들거나 갱신합니다. 커밋을 주제별로 나누고 제목과 본문을 전체 변경을 설명하는 형태로 맞추며, 끝에 PR 번호와 전체 URL을 링크로 보여 줍니다. 변경이 크면 읽기 전용 리뷰 에이전트가 확인한 실제 버그와 회귀만 반영합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "PR 생성",
+            "커밋 정리",
+            "코드 정리",
+            "PR 갱신"
+          ]
+        },
+        "use_when": "작업을 마친 브랜치를 다른 사람이 읽을 수 있는 PR로 한 번에 올려야 할 때"
+      }
+    },
     "owl-listener/ai-design-skills:skills/ai-alignment-reasoning/consent-and-agency/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33014,17 +33070,17 @@
     "remi-kailli/blender-procedural-animation-skill:skills/procedural-blender-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f5543bd9e3e0d75ec4b21fe2cb05b85cf1b29695",
+      "skill_md_hash": "d3a96b4beab8ad2d26869cdad8fd50503871e0a3",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "python scripts/gpu_lock.py run --lock gpu.lock --role ROLE --wait 1500 --timeout 600 -- blender -b shot.blend --python-exit-code 3 --python scripts/render_frames.py -- film.json frames",
-        "network_evidence": "Then launch them in one dispatch: one owner per hero component; ask for image generation from a sub-agent to test reference images",
+        "category": "design",
+        "code_evidence": "Then run `scripts/preflight.py`. It performs a small render, an encode and a mini GPU simulation.",
+        "network_evidence": "2. visual references; without any, generate a board and have it approved.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "3D 애니메이션 제작 전 과정을 단계별 게이트로 나눠 진행하는 절차서입니다. 브리프 작성, 구성 요소별 제작 방식 선택, 주요 장면의 시험 렌더 검증, 샷 조립과 최종 인코딩까지 순서대로 안내합니다. 각 단계의 통과 기준과 점검 스크립트를 함께 제공해, 결과물이 기준에 맞는지 확인하며 작업을 이어 갈 수 있습니다.",
+        "subcategory": "video",
+        "summary_ko": "Blender로 3D 영상이나 애니메이션 샷을 만들 때, 장면 요소를 나누고 기준 이미지와 비교하며 단계별 승인을 거쳐 최종 렌더까지 이어지도록 작업 순서를 안내합니다. 핵심 장면을 먼저 최종 품질로 검증한 뒤 나머지 샷을 확장하고, 렌더 후에는 인코딩된 영상을 프레임 수와 재생으로 확인하도록 정리합니다. 확인하지 못한 결함과 한계는 결과물에 분명히 적도록 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -33033,12 +33089,11 @@
           ],
           "use_cases": [
             "3D 애니메이션 제작",
-            "Blender 렌더링",
-            "영상 인코딩",
-            "품질 검증"
+            "Blender 영상 렌더링",
+            "3D 장면 검수"
           ]
         },
-        "use_when": "Blender로 짧은 3D 애니메이션이나 영상을 여러 장면에 걸쳐 제작해야 하고, 단계마다 품질을 확인하고 싶을 때"
+        "use_when": "Blender로 여러 샷짜리 3D 애니메이션을 기준 이미지에 맞춰 최종 렌더까지 완성해야 할 때"
       }
     },
     "remotion-dev/claude-code-plugin:skills/remotion-create/SKILL.md": {
@@ -41616,35 +41671,6 @@
           ]
         },
         "use_when": "시장 규모나 경쟁 구도를 분석하거나 전략을 세워야 하는데 어떤 분석 방법을 써야 할지 모를 때"
-      }
-    },
-    "wenyuchiou/agent-collab-skills:skills/agent-shared-memory/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "92ac70cc999c29181568b8b36091f5e5e6b20d0e",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "이 스킬은 예전 이름인 agent-shared-memory를 가리키는 리다이렉트 안내입니다. 공유 메모리 기능은 agent-context-budget의 Durable decisions 섹션으로 옮겨졌고, 이벤트와 제안 스키마는 별도 참조 문서에 정리되어 있습니다. 메모리 출력은 제안으로만 남고 사람이 명시적으로 승인해야 적용되며, 적용 시 기존 기록을 고치지 않고 새 이벤트를 추가합니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "스킬 이전 안내",
-            "공유 메모리 제안 승인",
-            "에이전트 메모리 운영"
-          ]
-        },
-        "use_when": "기획서나 프롬프트, 문서에 agent-shared-memory 이름이 남아 있어 현재 위치를 찾아야 할 때"
       }
     },
     "wenyuchiou/awesome-agentic-ai-zh:examples/stage-5/tool-calling-tutor/SKILL.md": {
