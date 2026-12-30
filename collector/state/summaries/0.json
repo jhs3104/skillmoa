@@ -3696,17 +3696,17 @@
     "apify/mcpc:skills/mcpc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8131b4099448861967c1ede64d7f748c300e3766",
+      "skill_md_hash": "a99651310d18155a4764fc0eff8d7ba34cc9af3b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "allowed-tools: Bash(mcpc:*), Bash(npx @apify/mcpc:*), Read, Grep",
-        "network_evidence": "mcpc connect mcp.apify.com @apify",
+        "code_evidence": "Bash(mcpc:*), Bash(npx @apify/mcpc:*)",
+        "network_evidence": "mcpc connect mcp.apify.com @apify        # remote server, explicit session name",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mcp",
-        "summary_ko": "연결된 MCP 서버에 명령줄에서 접속해 도구를 목록으로 보고 호출하며, 리소스 읽기와 프롬프트 조회, 오래 걸리는 작업의 상태 확인까지 할 수 있습니다. 한 번 연결하면 이름 붙은 세션이 유지되어 이후 명령을 같은 서버에 이어서 보낼 수 있고, --json 옵션으로 결과를 받아 jq나 셸 파이프라인에서 처리할 수 있습니다.",
+        "summary_ko": "MCP 서버에 한 번 연결해 세션을 유지한 뒤, 셸 명령으로 도구 목록 확인과 도구 호출, 리소스 읽기, 프롬프트 조회, 비동기 작업 관리를 할 수 있게 해 줍니다. --json 옵션으로 결과를 받아 스크립트나 jq 파이프라인에 연결할 수 있습니다. 필요한 도구만 검색해 스키마를 확인하는 방식이라 불필요한 도구 정의를 한꺼번에 불러오지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -3716,11 +3716,11 @@
           "use_cases": [
             "MCP 서버 연결",
             "MCP 도구 호출",
-            "리소스 읽기",
+            "MCP 리소스 조회",
             "셸 스크립트 자동화"
           ]
         },
-        "use_when": "MCP 서버의 도구를 셸 스크립트나 자동화에서 반복 호출하거나 리소스를 파일로 받아야 할 때"
+        "use_when": "MCP 서버의 도구를 셸에서 직접 호출하거나 리소스를 스크립트로 가져와야 할 때"
       }
     },
     "app-incubator-xyz/skill-vetter:SKILL.md": {
@@ -15245,6 +15245,37 @@
         "use_when": "Google Ads API를 처음 연동하면서 캠페인 조회 스크립트를 만들거나 USER_PERMISSION_DENIED 같은 오류를 해결해야 할 때"
       }
     },
+    "googlecloudplatform/genmedia-creative-studio:experiments/mcp-genmedia/skills/genmedia-voice-director/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f075c6cc0f7f2ebc8f32ffa06558254d8684fd13",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Use `gemini_audio_tts` and `list_gemini_voices` from the `gemini-multimodal` MCP server.",
+        "category": "audio",
+        "code_evidence": "Use `gemini_audio_tts` and `list_gemini_voices` from the `gemini-multimodal` MCP server.",
+        "network_evidence": "Use `gemini_audio_tts` and `list_gemini_voices` from the `gemini-multimodal` MCP server.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "speech",
+        "summary_ko": "Gemini TTS로 음성 배우처럼 목소리를 고르고 연기 방향을 잡아 감정 있는 음성을 만들어 줍니다. 같은 대사를 감정과 속도만 바꾼 여러 테이크로 생성하거나, 두 명이 대화하는 음성 대본도 만들 수 있습니다. 모델 세대에 따라 작성 방식이 달라 먼저 모델을 정한 뒤 지시문과 대사를 나눠 씁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "음성 내레이션 생성",
+            "음성 배우 캐스팅",
+            "두 명 대화 음성",
+            "여러 테이크 녹음"
+          ]
+        },
+        "use_when": "같은 대사를 감정만 다르게 한 여러 테이크의 내레이션을 뽑아 비교해야 할 때"
+      }
+    },
     "googlemaps/agent-skills:skills/google-maps-platform/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16010,7 +16041,7 @@
     "haowjy/creative-writing-skills:skills/draft-separately/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0a35d2994c07c03865e1a54b2387cbb22aa2e65c",
+      "skill_md_hash": "244dc1544f63a61e3b691bfe46b2b0c84a033cf2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -16020,19 +16051,20 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "작가의 원고를 쓰거나 고칠 때 어떤 변경을 별도 초안에 담고 어떤 변경을 원본에 바로 반영할지 정하는 기준을 제공합니다. 초안을 만들고, 공유하고, 작가가 승인한 내용만 원본에 옮기는 절차를 Meridian Flow, 파일, 채팅 세 환경별로 안내합니다. 초안에는 바뀌는 페이지만 담기며, 나머지는 원본을 그대로 참조합니다.",
+        "summary_ko": "소설 챕터나 글, 문서를 고치거나 반복 루프를 돌릴 때 어떤 변경을 별도 초안에 담고 어떤 변경은 원본에 바로 반영할지 정해 주는 참고 가이드입니다. Meridian Flow, 파일, 채팅 세 환경에서 초안을 시작하고 공유하며 작가가 승인하면 반영하는 방법을 안내합니다. 원본은 작가가 승인하기 전까지 그대로 유지됩니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "원고 초안 관리",
-            "대안 버전 비교",
-            "원고 수정 승인 절차"
+            "소설 초안 작성",
+            "원고 수정 관리",
+            "초안 승인과 반영",
+            "창작 루프 운영"
           ]
         },
-        "use_when": "소설이나 논픽션 원고에서 새 장을 쓰거나 대안 버전을 비교해 작가가 원본 반영 여부를 고르게 해야 할 때"
+        "use_when": "소설 챕터를 새로 쓰거나 여러 버전의 결말을 비교하려고 원고를 별도 초안으로 나눠 작업해야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/ai-video-generation/SKILL.md": {
@@ -19640,6 +19672,35 @@
         "use_when": "중요 인프라 기관에서 한정된 예산으로 먼저 해야 할 IT·OT 보안 기본 과제를 정하고 경영진에게 설명해야 할 때"
       }
     },
+    "jha0313/svdev-skills:chief-of-staff-lite/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "c1712df3d8f532803e38fe2e9e612fe504e09d88",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "python3 scripts/cos_lite.py …",
+        "network_evidence": "Herdr 탭이나 수동 터미널로 시작한다",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 AI 코딩 세션에 일을 나눠 맡길 때 쓰는 작업 관리 도구입니다. 처음 설정에서 난이도별 공급자와 모델, 실행 방식, 작업 폴더를 사용자가 고르면, 메인 세션이 리드를 두고 리드가 작업자를 시작해 진행 상황과 보고를 로컬 트래커에 한 번씩 기록합니다. 사용자 질문과 답, 작업 중지와 복구도 같은 흐름에서 처리합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "멀티 세션 작업 분배",
+            "작업 진행 추적",
+            "에이전트 보고 관리"
+          ]
+        },
+        "use_when": "한 작업을 여러 AI 코딩 세션에 나눠 맡기고 진행 보고를 받고 싶을 때"
+      }
+    },
     "jianshuo/claude-skills:wjs-auditing-project/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -22039,17 +22100,17 @@
     "leahycc/claude-skills:skills/api-security/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fbcdcdd82b275cdc7475e45f228d35c10904aa35",
+      "skill_md_hash": "6e3342df8deb62dbb6aff764d1313eefb88c460e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "code_evidence": null,
         "network_evidence": "| [AI Tools](resources/ai-tools.md) | API1, API5 | A01 | Tool calls, session identity, signed approval, MCP |",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "security-review",
-        "summary_ko": "Next.js App Router 앱의 API를 OWASP API Security Top 10(2023) 기준으로 점검하고 고칠 때 쓰는 보안 지침입니다. 접근 제어, 인증과 MFA, 입력 검증, 속도 제한, 보안 헤더, 데이터 노출, 공급망, SSRF, 파일 업로드, API에 연결된 AI 도구 항목별로 취약한 코드와 안전한 코드를 나란히 보여 줍니다. 서버 액션과 라우트 핸들러를 리뷰할 때 확인할 체크리스트와 심각도별 감사 보고서 형식도 제공합니다.",
+        "summary_ko": "Next.js App Router 앱의 API 보안을 OWASP API Security Top 10(2023) 기준으로 점검하고 고치는 방법을 정리한 스킬입니다. 접근 제어, 인증과 MFA, 입력 검증, 요청 제한, 보안 헤더와 CSRF, 데이터 노출, SSRF, 파일 업로드, AI 도구 호출을 항목별로 잘못된 코드와 고친 코드를 함께 보여 줍니다. 리뷰 체크리스트와 원인별 감사 보고서 형식을 따라 발견 사항을 정리할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22057,12 +22118,12 @@
           ],
           "use_cases": [
             "API 보안 점검",
-            "서버 액션 인증 검토",
-            "Next.js 보안 설정",
-            "OWASP API 취약점 점검"
+            "Next.js 서버 액션 점검",
+            "인증 흐름 점검",
+            "보안 감사 보고서 작성"
           ]
         },
-        "use_when": "Next.js 라우트 핸들러나 서버 액션, 로그인 흐름, 파일 업로드 코드를 보안 관점에서 검토해야 할 때"
+        "use_when": "Next.js 라우트 핸들러, 서버 액션, 로그인이나 비밀번호 재설정 흐름, 파일 업로드 코드를 새로 쓰거나 리뷰하며 보안 문제를 찾아야 할 때"
       }
     },
     "learnprompt/ai-news-radar:skills/ai-news-radar/SKILL.md": {
@@ -37668,17 +37729,17 @@
     "themattberman/scrollclaw:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "994d97557fe7a12ca1b946201e2fa0d0aa539015",
+      "skill_md_hash": "33cb7e69ab1a5b128b6352f7db9ec352f73e8775",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "| `FAL_KEY` | Yes | Kling A-roll and B-roll (fal.ai) |",
+        "account_evidence": "| `FAL_KEY` | Yes | Muse A-roll and B-roll (fal.ai) |",
         "category": "marketing",
         "code_evidence": "bash \"$SKILL_DIR/scripts/check-deps.sh\"",
-        "network_evidence": "| `FAL_KEY` | Yes | Kling A-roll and B-roll (fal.ai) |",
+        "network_evidence": "| `FAL_KEY` | Yes | Muse A-roll and B-roll (fal.ai) |",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "advertising",
-        "summary_ko": "AI 크리에이터가 휴대폰으로 직접 찍은 듯한 UGC 광고 영상을 만드는 전 단계를 한 흐름으로 묶어 줍니다. 브랜드 조사와 크리에이터 페르소나 설정, 대본 승인, 얼굴 이미지, 말하는 장면, 제품 컷을 차례로 진행하고, 마지막에 자막과 후반 작업을 거쳐 게시 전 점수로 확인합니다. 각 단계의 결과물을 작업 폴더에 남겨 중간에 멈췄다가 이어서 작업할 수 있습니다.",
+        "summary_ko": "브랜드 조사부터 AI 크리에이터 얼굴, 말하는 장면, B롤, 자막 조립, 바이럴 점수 확인까지 단계별로 진행해 직접 말하는 듯한 제품 리뷰형 UGC 영상을 만듭니다. 같은 크리에이터 얼굴을 유지한 채 여러 장면을 이어 붙여 한 편의 영상을 완성하는 흐름입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -37686,12 +37747,12 @@
             "designer"
           ],
           "use_cases": [
-            "UGC 광고 영상 제작",
-            "AI 크리에이터 영상",
-            "제품 리뷰 영상"
+            "UGC 광고 영상",
+            "제품 리뷰 영상",
+            "AI 크리에이터 영상"
           ]
         },
-        "use_when": "브랜드 제품을 실제 사용자가 리뷰하는 것처럼 보이는 숏폼 광고 영상을 만들어야 할 때"
+        "use_when": "제품 리뷰처럼 말하는 AI 크리에이터 영상을 여러 장면으로 만들어 광고 캠페인에 올려야 할 때"
       }
     },
     "theneoai/awesome-skills:benchmarks/wdavidturner/opportunity-solution-trees/SKILL.md": {
@@ -38534,6 +38595,36 @@
           ]
         },
         "use_when": "논문이나 보고서 PDF를 발표용 슬라이드 덱으로 바꿔야 할 때"
+      }
+    },
+    "tracecathq/tracecat:.agents/skills/docs-authoring/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3895274c43a7960c4c5c266e7c9b01a23a88d6c9",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "writing",
+        "code_evidence": "mint dev",
+        "network_evidence": "gh pr edit <number> --body-file /tmp/docs-pr-body.md",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "drafting",
+        "summary_ko": "기존 문서 사이트에 새 문서 페이지를 추가하거나 고칠 때 쓰는 작업 절차입니다. 주변 페이지의 말투와 구조를 맞추고, 내비게이션과 관련 링크를 갱신하며, 필요한 화면 캡처와 Mint 미리보기 점검, PR 설명용 전체 높이 스크린샷 준비까지 안내합니다. 문서 기능 검증과 PR 라벨 설정 절차도 포함합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "writer",
+            "developer"
+          ],
+          "use_cases": [
+            "문서 페이지 작성",
+            "문서 내비게이션 수정",
+            "문서 스크린샷 캡처",
+            "PR 문서 작성"
+          ]
+        },
+        "use_when": "기존 문서 사이트에 새 가이드 페이지를 추가하고 내비게이션과 스크린샷이 포함된 PR을 올려야 할 때"
       }
     },
     "tradermonty/claude-trading-skills:skills/backtest-expert/SKILL.md": {
@@ -41686,7 +41777,7 @@
     "xberg-io/xberg:skills/xberg-extracting-with-ocr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "57e24ab3d0da67482a058b7a3c73969032487f30",
+      "skill_md_hash": "2061e5497b916bef0a26ff805dffdabf9e505d70",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -41696,7 +41787,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "사진이나 스캔으로 만든 PDF처럼 텍스트 층이 없는 문서에서 글자를 뽑아냅니다. 기본 엔진인 Tesseract로 먼저 인식하고, 텍스트가 깨지거나 비어 있으면 모든 페이지를 강제로 다시 인식하는 방법을 안내합니다. 여러 언어가 섞인 문서는 언어 팩을 지정해 정확도를 높이고, 큰 배치는 병렬로 처리하는 설정도 함께 다룹니다.",
+        "summary_ko": "텍스트 층이 없는 스캔 PDF, 사진으로 찍은 페이지, 글자가 든 이미지에서 문자를 인식해 내용을 추출하는 방법을 안내합니다. 기본 엔진인 Tesseract와 언어 팩 설정, 텍스트 층이 깨진 PDF를 전 페이지 다시 인식하는 강제 OCR, 회전된 페이지 보정 같은 옵션을 상황에 맞게 고를 수 있습니다. 여러 파일을 한꺼번에 처리하거나 캐시와 해상도 설정으로 속도를 조정하는 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41706,10 +41797,11 @@
           "use_cases": [
             "스캔 PDF 텍스트 추출",
             "이미지 문자 인식",
-            "다국어 OCR"
+            "다국어 OCR",
+            "OCR 속도 조정"
           ]
         },
-        "use_when": "스캔한 계약서 PDF에서 내용을 복사할 수 없어 텍스트로 바꿔야 할 때"
+        "use_when": "스캔한 PDF나 휴대폰으로 찍은 계약서 사진에서 글자가 추출되지 않아 텍스트를 뽑아야 할 때"
       }
     },
     "xhtoken/spark-ace-harness:resources/skills/edge-files/SKILL.md": {
@@ -43916,7 +44008,7 @@
     "ilyautov/humanizer-ru:skills/humanizer-ru/SKILL.md": {
       "prompt_version": "v6",
       "reason": "reassurance in prose",
-      "skill_md_hash": "f5da685723a422362dca391a63e2c7fbeb8a2b23"
+      "skill_md_hash": "ff55e2306028ccc3ff8fa4f09828232b244ce875"
     },
     "insertkoinio/koin-skills:plugin/skills/di-migration/SKILL.md": {
       "prompt_version": "v6",

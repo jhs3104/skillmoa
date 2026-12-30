@@ -3807,29 +3807,30 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c37dc929dc6c053aac474371261bebf12bb9e46d",
+      "skill_md_hash": "c2811173a57c0a6a46f4f5aa6103c04e368516a1",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Only sign-package and intel-sign-package receive Developer ID and notary credentials.",
-        "category": "ai-agents",
-        "code_evidence": "scripts/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
-        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
+        "account_evidence": "RELEASE_PROVISIONING_PROFILE=<Developer ID profile> scripts/release/release.sh <version>",
+        "category": "devops",
+        "code_evidence": "scripts/release/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
+        "network_evidence": "gh release view v<version> -R ardia-browser/ardia --json body -q .body > /tmp/body.md",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Ardia 브라우저의 새 버전을 한 번에 출시합니다. git 기록으로 한국어 릴리스 노트를 쓰고, 버전을 올린 뒤 빌드와 서명, 패키징을 거쳐 실행 점검까지 마친 다음, 깃허브 릴리스와 Sparkle 업데이트 피드를 게시하고 공식 사이트의 다운로드 링크와 릴리스 노트를 갱신합니다. 안정판과 나이틀리 두 채널을 모두 다루며, 각 단계에서 성능 검사 결과를 확인합니다.",
+        "subcategory": "release",
+        "summary_ko": "Ardia 앱을 안정판이나 나이틀리 빌드로 출시하는 전 과정을 안내합니다. git 로그를 바탕으로 한국어 릴리스 노트를 쓰고, 버전을 올린 뒤 빌드, 서명, 패키징을 거쳐 숨김 인스턴스에서 스모크 테스트를 합니다. 이후 GitHub 릴리스와 업데이트 피드를 게시하고, 홈페이지의 다운로드 링크와 릴리스 노트를 최신 상태로 갱신합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "릴리스 배포",
+            "앱 릴리스 배포",
             "릴리스 노트 작성",
-            "버전 업데이트 배포"
+            "자동 업데이트 피드 게시",
+            "홈페이지 배포"
           ]
         },
-        "use_when": "Ardia 브라우저에 여러 수정이 쌓여 새 버전을 배포하거나 나이틀리 빌드를 내보내야 할 때"
+        "use_when": "Ardia 새 버전을 안정판이나 나이틀리로 배포해 달라는 요청을 받고, 여러 수정 사항을 사용자에게 전달해야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -12899,17 +12900,17 @@
     "frankchu91/elemental-agent-skills:skills/design-principles/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "de8e2b5044cd075a81ec4c34e245a0dcb38bbecf",
+      "skill_md_hash": "744ec9b3fabc3aec4c13dd2da216bbe7c3e0edc1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
+        "category": "productivity",
+        "code_evidence": "python3 <this skill's directory>/scripts/elemental.py check <project dir>",
         "network_evidence": "1. **Read the project first.** README, recent commits/PRs, issues, existing",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "프로젝트의 설계 원칙을 짧은 목록으로 만들고 관리하며, 트레이드오프가 생길 때 에이전트가 사용자에게 매번 묻지 않고 판단하도록 돕습니다. 프로젝트 자료를 읽고 사용자와 질문을 주고받아 원칙 초안을 정한 뒤, 결정할 때마다 관련 원칙을 골라 근거로 씁니다. 원칙을 바꿀 때는 사용자 승인을 거치도록 안내합니다.",
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "프로젝트의 설계 원칙을 한 파일로 정리하고, 트레이드오프가 생길 때 그 원칙으로 어느 쪽을 고를지 판단하게 돕습니다. 원칙은 사람과 함께 확인한 뒤 저장하며, 에이전트는 바뀐 내용을 제안만 하고 임의로 반영하지 않습니다. 결정에 쓴 원칙은 ID로 남기고 체크 스크립트로 인용을 검사합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12920,10 +12921,10 @@
             "설계 원칙 정리",
             "아키텍처 결정 기준",
             "트레이드오프 판단",
-            "리팩터링 전 점검"
+            "대규모 리팩터링 점검"
           ]
         },
-        "use_when": "프로젝트 초기에 속도와 정확성 중 무엇을 우선할지 기준이 필요할 때"
+        "use_when": "같은 종류의 결정을 반복해서 묻게 되거나 두 가지 합리적인 선택지가 충돌해 기준이 필요할 때"
       }
     },
     "franklee16/academic-research-skills:brainstorm-presearch/good-question-main/SKILL.md": {
@@ -18778,31 +18779,31 @@
     "jamditis/claude-skills-journalism:pdf-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "99c9936e90d79d9fc3de536d79f94a5e7faeb380",
+      "skill_md_hash": "da7b62e2b1f2d5313b34f5b139d20cf0e9c9e49c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "\"$BROWSER_BIN\" --headless=new --disable-gpu \\",
-        "network_evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap\" rel=\"stylesheet\">",
+        "code_evidence": "PROJECT_DIR=\"$PWD\"",
+        "network_evidence": "<link href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:wght@300;400;600&display=swap\" rel=\"stylesheet\">",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "HTML로 보고서나 제안서 PDF를 디자인하고, 화면을 미리 보며 반복해서 고치는 작업을 돕습니다. 템플릿을 바탕으로 표지, 본문, 예산 표를 구성하고 CCM 브랜드 색상과 글꼴을 적용합니다. 최종 PDF는 로컬에서 만들며, 업로드는 사용자가 목적지를 고르고 확인한 뒤에만 진행합니다.",
+        "summary_ko": "Center for Cooperative Media와 Democracy Day 양식에 맞춰 보고서, 예산표, 지원 제안서를 PDF로 만들어 줍니다. HTML 문서를 PDF로 변환하고 페이지를 미리 보며 수정을 반복할 수 있으며, 최종 파일은 사용자가 고른 위치에 올릴 수 있습니다. 다른 기관의 브랜딩이나 슬라이드, 전단지, 뉴스레터가 필요하면 다른 스킬을 쓰라고 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
-            "researcher"
+            "designer",
+            "product"
           ],
           "use_cases": [
             "PDF 보고서 제작",
-            "보조금 제안서 작성",
-            "예산 표 디자인",
-            "브랜드 적용 문서"
+            "지원 제안서 작성",
+            "예산표 디자인",
+            "HTML을 PDF로 변환"
           ]
         },
-        "use_when": "보조금 제안서나 사업 결과 보고서를 예산 표가 포함된 인쇄용 PDF로 만들어야 할 때"
+        "use_when": "CCM이나 Democracy Day 양식으로 지원 제안서나 예산 요약을 PDF로 만들어야 할 때"
       }
     },
     "jame581/godotprompter:skills/addon-development/SKILL.md": {
@@ -19357,35 +19358,6 @@
           ]
         },
         "use_when": "디지털 엔지니어링 프로젝트의 목표와 용어를 팀에 설명하고 방향을 정해야 할 때"
-      }
-    },
-    "jha0313/skills_repo:improve-token-efficiency/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5786536cf750376ce94c0b27ec818ffcb68cb055",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "python3 ~/.claude/skills/improve-token-efficiency/scripts/analyze_sessions.py \\",
-        "network_evidence": "Chart.js CDN 의존: 오프라인 환경이면 `--inline-chartjs` 옵션으로 로컬 복사본 사용 가능",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Claude Code 세션 로그를 모아 레포 단위의 토큰 사용량, 캐시 적중률, 비용을 집계하고 세션별 효율 점수와 등급을 매긴 HTML 대시보드를 만들어 줍니다. 비용이 큰 세션과 중복 파일 읽기 같은 낭비 지점을 보여 주고, 줄일 수 있는 방향별 예상 절감액을 함께 제시합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "토큰 사용량 분석",
-            "비용 절감",
-            "세션 효율 측정",
-            "Claude Code 사용 리포트"
-          ]
-        },
-        "use_when": "Claude Code 사용 비용이 늘어 레포 전체 세션을 돌아보고 어디서 토큰을 줄일지 찾아야 할 때"
       }
     },
     "jiangnangenius/floe-agent:skill-hub/sources/floe-network/SKILL.md": {
@@ -34797,7 +34769,7 @@
     "scottstts/threejs-awesome-graphics-agent-skills:skills/threejs-parallax-occlusion-mapping/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ebac30b52f04cc60a057b7912f8837ae50d2083d",
+      "skill_md_hash": "be797cfd17c9cef1ed356f3eea5a42a36a60f3a9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -34807,7 +34779,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "Three.js WebGPU와 TSL에서 높이 맵 기반 시차 오클루전 매핑을 만드는 방법을 안내합니다. 평평하거나 곡면인 실루엣 경계, 부풀린 셸, 자기 그림자, 높이에서 계산한 노멀을 함께 맞춰 벽이나 기둥의 입체 표면을 구현할 수 있습니다. 광선 행진과 경계 정제 예제, 파이프와 벽을 포함한 완성 장면 예제를 참고 자료로 제공합니다.",
+        "summary_ko": "Three.js WebGPU와 TSL에서 높이 맵 기반 시차 가림(parallax occlusion) 입체감을 구현하도록 안내합니다. 시선 광선 추적과 교차점 보정, 실루엣 가장자리 처리, 높이에서 계산한 법선, 릴리프 그림자까지 함께 맞추는 방법을 다룹니다. 벽과 바닥, 기둥, 배관 같은 예시 조립 장면을 참고 자료로 제공합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -34815,18 +34787,19 @@
             "designer"
           ],
           "use_cases": [
-            "Three.js 시차 오클루전 매핑",
-            "높이 맵 기반 입체 표면",
-            "자기 그림자 구현"
+            "Three.js 시차 가림 매핑",
+            "높이 맵 입체 표현",
+            "WebGPU 셰이더 구현",
+            "릴리프 그림자 처리"
           ]
         },
-        "use_when": "벽이나 기둥 표면에 높이 맵 기반 입체감과 그림자를 Three.js 장면에 넣어야 할 때"
+        "use_when": "웹 3D 장면의 벽이나 바닥에 얕은 요철을 실제 기하 없이 입체감 있게 표현하고 그림자까지 맞춰야 할 때"
       }
     },
     "scottstts/threejs-awesome-graphics-agent-skills:skills/threejs-procedural-architecture/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ae8d9c6b50448948075486c102274679b97e5dc5",
+      "skill_md_hash": "61cb1a26c641d4830fded1bd4c5e81f5fe94c318",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -34836,7 +34809,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "Three.js에서 건물의 매스 구성, 벽 두께와 개구부, 기둥과 아치, 돔, 지붕, 계단 같은 건축 요소를 절차적으로 만들 때 쓰는 가이드입니다. 설계 계획을 먼저 세운 뒤 재료별로 묶인 메시를 생성하며, 장식과 부조도 줄기와 축을 따라 이어지는 형태로 구성합니다. 결과물은 재현 가능한 변형과 삼각형 수 같은 점검 정보를 함께 제공합니다.",
+        "summary_ko": "Three.js로 건물 평면과 입면을 규칙에 따라 생성해 주는 스킬입니다. 매스 문법으로 건물 덩어리를 짜고, 벽 두께와 관통 개구부, 기둥과 아치, 돔, 지붕, 계단 같은 건축 요소의 접합부를 정리한 뒤 장식과 부조를 붙여 메시를 만듭니다. 결과는 재질 슬롯별로 묶여 그려지며, 시드를 바꿔도 창과 베이가 어긋나지 않도록 구성됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -34844,13 +34817,13 @@
             "designer"
           ],
           "use_cases": [
-            "절차적 건축물 생성",
-            "Three.js 건축 에셋",
-            "건축 장식과 부조",
-            "도시 에셋 생성"
+            "절차적 건물 생성",
+            "건축 장식 부조",
+            "Three.js 도시 에셋",
+            "건물 메시 최적화"
           ]
         },
-        "use_when": "Three.js 화면에 여러 층짜리 건물이나 도시 건축 에셋을 시드 값에 따라 자동으로 여러 개 만들어야 할 때"
+        "use_when": "절차적으로 생성되는 중세 성이나 도시 건물을 Three.js 장면에 넣으면서 문과 창, 아치, 장식이 실제 벽 두께에 맞게 붙어야 할 때"
       }
     },
     "scriptedalchemy/pstack-codex:plugins/pstack/skills/architect/SKILL.md": {
@@ -39446,7 +39419,7 @@
     "tirth8205/code-review-graph:code_review_graph/assets/code-review-graph/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ca58b31a1042eea564ab22c9ea5344a7fa364344",
+      "skill_md_hash": "ca234d5f48269592d78fe926564c08e545e8b686",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -39456,7 +39429,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "code-review-graph 저장소의 로컬 구조 그래프로 코드 탐색, 구조 질문, 리뷰, 디버깅, 영향 범위 분석을 좁혀 줍니다. 그래프가 준비되어 있으면 먼저 관련 심볼과 호출 관계를 찾고, 실제 소스와 테스트로 결론을 확인합니다. 그래프 생성이나 갱신은 사용자가 명시적으로 요청할 때만 진행합니다.",
+        "summary_ko": "로컬에 있는 코드 지식 그래프로 저장소의 구조, 호출 관계, 영향 범위를 먼저 좁혀 보여 줍니다. 그래프가 준비되어 있으면 아키텍처 질문, 코드 리뷰, 디버깅, 리팩터링 전 영향 확인에 필요한 파일만 골라 읽도록 돕고, 최종 판단은 실제 소스와 테스트로 검증합니다. 그래프가 없거나 오래됐으면 한 번만 알리고 일반적인 소스 탐색으로 넘어갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -39464,13 +39437,13 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "영향 범위 분석",
             "디버깅",
-            "구조 탐색",
-            "리팩터링 안전 점검"
+            "영향 분석",
+            "아키텍처 파악",
+            "리팩터링 점검"
           ]
         },
-        "use_when": "기존 저장소에서 호출 관계와 변경 영향 범위를 빠르게 좁혀 코드 리뷰나 디버깅을 해야 할 때"
+        "use_when": "큰 저장소에서 특정 함수의 호출자와 영향 범위를 파악한 뒤 변경 파일을 리뷰해야 할 때"
       }
     },
     "tirth8205/code-review-graph:skills/review-delta/SKILL.md": {

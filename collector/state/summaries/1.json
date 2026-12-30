@@ -501,17 +501,17 @@
     "abedegno/exhume:skills/fingerprint-toolchain/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6e7a4f62a8e486f36dd17bc48a662f0d4cfba50a",
+      "skill_md_hash": "4cdb060cdeef24b7fed3c6260b638ea9c89d076d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run `python3 tools/fingerprint.py GAME.EXE`. Note the MZ facts",
+        "code_evidence": "python3 tools/fingerprint.py GAME.EXE",
         "network_evidence": "Get the toolchain from the user's own disk images and unpack it with the profile's setup scripts",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "debugging",
-        "summary_ko": "DOS 실행 파일, Arm Cortex-M 펌웨어, TI C2000 DSP 이미지를 바이트 단위로 똑같이 재컴파일하는 작업을 시작할 때 쓰는 절차입니다. 원본을 만든 컴파일러 버전, 어셈블러, 링커, 메모리 모델, 옵션을 찾아내고, 함수 하나를 원본과 같은 바이트로 컴파일해 그 판단을 증명하게 합니다. Go, Turbo Pascal, Flash AVM1, 클래식 JVM 등 여러 프로필의 확인 방법도 함께 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "DOS 실행 파일, Arm Cortex-M 펌웨어, TI C2000 DSP 이미지를 바이트 단위로 재현하는 디컴파일 작업의 첫 단계로, 원본을 만든 컴파일러, 어셈블러, 링커, 메모리 모델, 스위치를 특정합니다. 함수 하나를 원본과 같은 바이트로 컴파일해 식별 결과를 증명하며, 이 증명이 끝나야 이후 매칭 작업을 진행합니다. 여러 릴리스를 비교해 버전과 옵션을 좁히는 절차도 함께 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -519,13 +519,13 @@
             "researcher"
           ],
           "use_cases": [
-            "역컴파일 도구체인 식별",
-            "바이트 일치 컴파일 검증",
-            "DOS 실행 파일 분석",
-            "펌웨어 컴파일러 식별"
+            "바이너리 디컴파일",
+            "컴파일러 버전 식별",
+            "바이트 단위 매칭",
+            "펌웨어 분석"
           ]
         },
-        "use_when": "오래된 DOS 게임이나 펌웨어 바이너리를 바이트 일치 방식으로 역컴파일하기 전에 정확한 컴파일러 버전과 옵션을 먼저 알아내야 할 때"
+        "use_when": "DOS 실행 파일이나 펌웨어를 바이트 단위로 복원하려는데 어떤 컴파일러 버전과 옵션으로 빌드됐는지 먼저 알아내야 할 때"
       }
     },
     "abhinavbwj/claude-skills-for-computational-designers:skills/algorithmic-patterns/SKILL.md": {
@@ -1307,6 +1307,36 @@
           ]
         },
         "use_when": "노트가 쌓여 무엇부터 정리해야 할지 막막하고 지금 손댈 작업 하나를 정하고 싶을 때"
+      }
+    },
+    "agentii-ai/agentii-investment-intelligence:plugins/agentii-plugin/skills/audit-xls/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d70bdc3c64f58b9c16742774af834410cee6e4ca",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "| API key invalid | Direct user to agentii.ai/api-keys |",
+        "category": "documents",
+        "code_evidence": null,
+        "network_evidence": "- `get_company_financials` — consolidated IS/BS/CF highlights",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "office",
+        "summary_ko": "agentii 플러그인의 audit-xls는 엑셀 재무 모델을 열어 수식 오류, 값이 직접 입력된 하드코딩 셀, 시트 간 참조 끊김을 찾아 보고서로 정리합니다. 워크북의 계산 합계는 XBRL 계산 구조와 대조해 차이가 1% 이상인 항목을 표시합니다. 하드코딩이나 끊어진 참조가 발견되면 전달을 보류하고 위치 목록을 제시합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "data",
+            "researcher"
+          ],
+          "use_cases": [
+            "엑셀 모델 감사",
+            "수식 오류 점검",
+            "하드코딩 셀 탐지",
+            "시트 간 참조 검증"
+          ]
+        },
+        "use_when": "회사 재무 모델 엑셀 파일에서 수식 오류나 직접 입력된 숫자를 찾아 투자 보고서 전에 검토해야 할 때"
       }
     },
     "agentlas-ai/agentlas-os:runtime-support/skills/agentlas-packaging/SKILL.md": {
@@ -2400,31 +2430,31 @@
     "alexiseverage/aesthetic-frontend-skills:skills/aesthetic-application/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "013503479dbb97207c40cc56805b6ac1acd31f53",
+      "skill_md_hash": "e03110eee23e9bab9f6309bbbf0790ddb2bea78c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Check the diff and exercise the affected behavior.",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "ui-ux",
-        "summary_ko": "지정한 디자인 미학을 특정 화면에 적용하기 위한 구체적인 결정을 정리합니다. 색상, 타이포그래피, 질감, 모서리, 모션, 간격을 구현 가능한 값으로 정하고, 토큰 표, 문화적 신호, 컴포넌트별 노트, 확인이 필요한 항목을 개발자에게 넘길 형태로 제공합니다. 기존 페이지를 수정할 때는 선택한 발견 사항만 반영하고, 변경 내역과 점검 결과를 보고합니다.",
+        "runs_external_code": false,
+        "subcategory": "visual-design",
+        "summary_ko": "기존 웹 화면에 선택한 미학 방향을 적용해 색, 서체, 모서리, 간격, 움직임 같은 값을 정해 줍니다. 프로젝트 파일이 있으면 해당 화면과 컴포넌트에 변경을 적용하고 기존 동작을 확인하며, 파일 없이 요청하면 토큰 표와 컴포넌트 메모 형태의 개발자 인계 문서를 만듭니다. 대비가 부족한 색 조합은 비율과 함께 대안을 제시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
             "디자인 토큰 작성",
             "CSS 변수 정의",
             "화면 스타일 변경",
-            "컴포넌트 스펙 정리"
+            "개발자 디자인 명세"
           ]
         },
-        "use_when": "기존 웹 페이지를 Y2K 같은 특정 미학 느낌으로 바꾸거나, 디자인 토큰과 CSS 변수가 담긴 개발자 전달 스펙이 필요할 때"
+        "use_when": "기존 페이지의 분위기를 특정 디자인 방향으로 바꾸거나 개발자에게 디자인 토큰과 CSS 변수가 담긴 명세를 넘겨야 할 때"
       }
     },
     "alexknowshtml/claude-skills:pause/SKILL.md": {
@@ -4210,30 +4240,29 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0721c494bde7d2b331a09067ac5c362898c5a4a8",
+      "skill_md_hash": "6d3fcee45aec714544109331e7e5a564ea608b4c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Run `loki help skill`.",
-        "network_evidence": "When the output is anything else, the installed version is older than this skill. Tell the user to upgrade with `npm install -g loki-mode@latest` (or `loki self-update`), then run step 1 again.",
+        "code_evidence": "1. Run `loki help skill`.",
+        "network_evidence": "3. When the shell cannot find `loki`, tell the user that Loki is not installed, and that `npm install -g loki-mode` installs it. Ask before installing.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "이슈, 명세서, 작업 설명을 받아 소프트웨어를 자율적으로 만들고 검증한 뒤, 무엇을 점검했는지 적힌 서명된 영수증과 함께 풀 리퀘스트나 로컬 브랜치를 돌려주는 도구입니다. 설치된 loki 프로그램이 제공하는 최신 가이드를 읽어 그 절차대로 작업을 진행하고, 결과를 보고합니다.",
+        "summary_ko": "이슈, 명세서, 작업 설명을 받아 소프트웨어를 자율적으로 만들고 검증한 뒤, 무엇을 확인했는지 담은 서명된 영수증과 함께 풀 리퀘스트나 로컬 브랜치를 만들어 주는 도구입니다. 실행 방법은 설치된 loki 프로그램이 제공하는 가이드를 따르며, 결과는 미리보기, 병합, 배포를 구분해 보고합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자율 소프트웨어 개발",
-            "버그 수정",
+            "자율 코딩",
             "풀 리퀘스트 생성",
-            "검증 기록 확인"
+            "소프트웨어 검증"
           ]
         },
-        "use_when": "이슈나 명세서를 주고 기능 구현이나 버그 수정을 맡기고, 검증 기록이 남은 풀 리퀘스트를 받고 싶을 때"
+        "use_when": "이슈나 명세서를 주고 코드 작성, 수정, 검증을 한 번에 맡겨 풀 리퀘스트를 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -15305,6 +15334,66 @@
         "use_when": "콜센터 상담 데이터로 KPI 탭이 여러 개인 대시보드를 만들어 GCP 프로젝트에 반영해야 할 때"
       }
     },
+    "googlecloudplatform/genmedia-creative-studio:experiments/mcp-genmedia/skills/install-mcp-genmedia/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "29aa7fe1c5a4ec3551debd850bb86fbb144fc26e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Ensure Google Cloud Application Default Credentials (ADC) are active (`gcloud auth application-default login`), or set `GOOGLE_APPLICATION_CREDENTIALS` for a service account.",
+        "category": "ai-agents",
+        "code_evidence": "curl -sL https://raw.githubusercontent.com/GoogleCloudPlatform/genmedia-creative-studio/main/experiments/mcp-genmedia/mcp-genmedia-go/install-online.sh | bash",
+        "network_evidence": "curl -sL https://raw.githubusercontent.com/GoogleCloudPlatform/genmedia-creative-studio/main/experiments/mcp-genmedia/mcp-genmedia-go/install-online.sh | bash",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "Google Cloud의 GenMedia MCP 서버들(이미지, 영상, 음악, 음성, 오디오 변환 등)을 설치하고 에이전트 클라이언트에 등록해 주는 스킬입니다. 미리 빌드된 바이너리 또는 Docker 이미지 중 하나를 고를 수 있고, 클라이언트별 설정 파일이나 CLI 등록 명령을 만들어 줍니다. 등록 후 세션을 다시 불러와 도구가 활성화됐는지 확인하는 방법도 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "MCP 서버 설치",
+            "미디어 생성 도구 연동",
+            "클라이언트 설정 생성"
+          ]
+        },
+        "use_when": "이미지나 영상 생성 도구가 현재 에이전트 도구 목록에 없어서 GenMedia MCP 서버를 새로 등록해야 할 때"
+      }
+    },
+    "googlecloudplatform/genmedia-creative-studio:experiments/mcp-genmedia/skills/story-generator/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "be354c1d6883a279d495f1a65f43d83352efc7c4",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Keep the voice prompt to a short delivery style such as \"soothing, gentle\"; the voice itself carries gender and accent).",
+        "category": "other",
+        "code_evidence": "python3 story-generator/scripts/generate_scene.py \\",
+        "network_evidence": "Video is generated with Gemini Omni 1.2 by default, using `mcp-omni-go` (or `mcp-gemini-go`, which exposes the same tool, when `mcp-omni-go` is not on `PATH`).",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "사용자와 스토리 설정을 함께 정한 뒤, 장면별 나레이션과 배경음악, 이미지, 영상을 만들어 하나의 멀티미디어 동화 영상으로 이어 붙입니다. 나레이션 길이에 맞춰 영상 길이를 고르고 말 빠르기를 조절하며, 완성 후 품질 점검 보고서와 파이프라인 도식이 담긴 HTML 리포트를 만듭니다. Gemini 계열 이미지·영상·음성·음악 모델과 FFmpeg를 사용합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "marketer",
+            "writer",
+            "general"
+          ],
+          "use_cases": [
+            "동화 영상 제작",
+            "장면별 나레이션 생성",
+            "배경음악 합성",
+            "영상 품질 점검"
+          ]
+        },
+        "use_when": "아이 동화나 짧은 설명 영상을 여러 장면으로 나눠 음성과 음악이 맞는 영상으로 만들어야 할 때"
+      }
+    },
     "googleworkspace/cli:skills/gws-admin-reports/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -19684,17 +19773,17 @@
     "jezweb/claude-skills:plugins/dev-tools/skills/codex-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e7c86fa5787b8587de9630d54838be208866ba5f",
+      "skill_md_hash": "2b384dbf8ccf50fa8c1ec27da428912b0cdf7b52",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Preflight: the first `codex review` call will fail clearly if not logged in. If that happens, instruct the user to run `codex login` and stop.",
         "category": "development",
-        "code_evidence": "cat \"${SKILL_DIR}/prompt.md\" | codex review --uncommitted - 2>&1 | tee \"$OUT\"",
-        "network_evidence": "Codex CLI는 OpenAI 모델을 호출해 리뷰를 받으므로 외부 서비스에 코드를 보냅니다.",
+        "code_evidence": "cat \"${SKILL_DIR}/prompt.md\" | codex review - 2>&1 | tee \"$OUT\"",
+        "network_evidence": "Codex CLI가 OpenAI 모델을 호출해 코드를 검토하므로 외부 서비스에 접속합니다.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "OpenAI Codex CLI를 헤드리스 모드로 실행해 최근 변경, PR, 커밋, 또는 앱 전체에 대한 독립적인 코드 리뷰를 받습니다. 버그, 회귀, 보안, 데이터 일관성, 성능 위험, 테스트 누락을 심각도 순으로 정리한 보고서를 .jez/reviews/ 폴더에 저장하고, 주요 지적 사항을 채팅에 보여 줍니다. 리뷰만 하고 코드는 자동으로 고치지 않으며, 수정은 사용자 승인 후에 진행합니다.",
+        "summary_ko": "OpenAI Codex CLI를 헤드리스 모드로 실행해 최근 변경, 브랜치, 특정 커밋 또는 앱 전체를 독립적으로 검토하고, 버그와 보안, 성능, 테스트 누락 등을 심각도 순으로 정리한 보고서를 받아 볼 수 있습니다. 보고서는 .jez/reviews/ 폴더에 저장되며, 주요 지적 사항을 채팅에 보여 주고 수정은 사용자 승인 후에만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19702,12 +19791,12 @@
           ],
           "use_cases": [
             "코드 리뷰",
+            "버그 점검",
             "보안 점검",
-            "PR 사전 검토",
-            "회귀 버그 찾기"
+            "PR 사전 검토"
           ]
         },
-        "use_when": "Claude가 작성한 변경을 커밋이나 PR 전에 다른 모델의 시각으로 한 번 더 검토받고 싶을 때"
+        "use_when": "작성한 코드를 커밋하거나 PR을 열기 전에 다른 모델의 시각으로 한 번 더 점검하고 싶을 때"
       }
     },
     "jggomez/expert-ai-developer-skills:skills/adversarial-challenger/SKILL.md": {
@@ -19738,6 +19827,64 @@
           ]
         },
         "use_when": "결제나 인증 코드를 바꿨는데 동시 요청과 비정상 입력에서 깨지지 않는지 출시 전에 확인해야 할 때"
+      }
+    },
+    "jha0313/svdev-skills:disk-cleanup-analyzer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "91d100e052f613d53c3c00debf7d8a85d9629895",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "python3 -I S/scan.py를 백그라운드로 돌린다.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "misc",
+        "summary_ko": "macOS에서 용량을 많이 차지하는 폴더와 파일을 찾아 정리 계획을 만들어 줍니다. AI 코딩 세션 작업 폴더는 스크립트로 열린 상태인지 판정해 진행 중인 파일이 지워지지 않도록 구분합니다. 항목별 승인을 받은 뒤에만 삭제하며, 지우기 전후의 여유 용량을 비교해 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "디스크 정리",
+            "용량 분석",
+            "캐시 삭제",
+            "세션 폴더 관리"
+          ]
+        },
+        "use_when": "맥북 용량이 부족해서 어떤 폴더가 공간을 차지하는지 찾고 안전하게 정리하고 싶을 때"
+      }
+    },
+    "jha0313/svdev-skills:eval-writer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9cd09dd3e04ddb401de644f6515e543135180e7b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "uv run <evaluator>/scripts/evaluate.py prepare <target-read-path> [--source <target-source-path>] [--basic|--deep] [--binary]",
+        "network_evidence": "의존성이 없으면 새 디렉터리에 `git clone https://github.com/jha0313/skills_repo.git` 후 eval-writer·skill-evaluator 전체 폴더를 함께 설치하도록 안내하고 멈춘다.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "설치된 에이전트 스킬이 어떤 계약을 지켜야 하는지 찾아, 서로 다른 평가 사례와 루브릭으로 바꿔 주는 도구입니다. 대상 스킬의 지침을 읽고 트리거, 산출물, 도구 요구를 대조해 평가 기준 파일을 만들고, 기존 백업과 검토 표를 남깁니다. 평가 기준을 만드는 데서 멈추며 대상 스킬을 실행하거나 채점하지는 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "스킬 평가 기준 작성",
+            "eval 사례 설계",
+            "루브릭 작성"
+          ]
+        },
+        "use_when": "설치한 스킬을 바꾸기 전에 어떤 상황에서 동작해야 하는지 재현 가능한 테스트 기준을 만들어야 할 때"
       }
     },
     "jikssha/openclaw-dae-skills:grok-search/SKILL.md": {
@@ -21702,6 +21849,37 @@
         "use_when": "완성된 영상 렌더를 장면별 메모로 검토하고 수정 내역을 회차마다 받아야 할 때"
       }
     },
+    "kkmookhey/outpace:skills/dfir-investigation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "53552947618d920373ecba108118f418fb332407",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "python3 -I",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "보안 사고나 침해 시도가 의심되는 상황에서 EDR, WAF, 웹 서버, 애플리케이션, 데이터베이스, 인증 로그를 분석해 공격 경로와 각 시도의 결과를 시간순으로 재구성합니다. 확인된 사실과 추정, 확인되지 않은 범위를 구분해 기록하고, 영향 범위, 보고서, 복구 조건을 정리하는 절차를 안내합니다. 고객이나 규제기관에 보내기 전 수치와 주장을 원자료로 다시 검증하도록 돕습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "보안 사고 분석",
+            "침해 경로 재구성",
+            "사고 보고서 작성",
+            "로그 분석",
+            "복구 조건 점검"
+          ]
+        },
+        "use_when": "의심되는 침해 사고의 로그와 익스포트를 받아 공격 경로와 영향 범위를 확인하고 보고서를 준비해야 할 때"
+      }
+    },
     "knowifylab/understand-anything:understand-anything-plugin/skills/understand-dashboard/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -22104,6 +22282,35 @@
           ]
         },
         "use_when": "KubeSphere 클러스터의 워크로드와 노드 상태를 주기적으로 점검하고 보고서로 받아 봐야 할 때"
+      }
+    },
+    "kuldeeep18/fullstack-audit-skill:fullstack-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "43c832454895e557a15c3deb420946602cdc7450",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "testing",
+        "code_evidence": "Run the bundled recon script first. It saves many manual searches:",
+        "network_evidence": "node <skill-dir>/scripts/browser_check.mjs http://localhost:3000 --routes /,/login,/dashboard --out <workdir>/browser",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "qa",
+        "summary_ko": "웹 앱의 프런트엔드와 백엔드를 훑어 근거가 확인되는 보안 취약점과 화면 버그를 찾아내고, 각 항목에 증거, 심각도, 구체적인 수정 방향을 붙인 점검 보고서를 만듭니다. 본인이 소유하거나 테스트 권한이 있는 프로젝트에 대해 정적 분석과 로컬 또는 스테이징 환경에서의 동적 검증을 함께 진행하며, 발견 사항이 없는 영역은 없다고 명시합니다. 요청에 따라 확인된 문제를 수정하고 재검증까지 할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "보안 취약점 점검",
+            "웹 앱 QA",
+            "모바일 화면 점검",
+            "코드 리뷰"
+          ]
+        },
+        "use_when": "배포 전 내 웹 앱의 인증, 권한, 입력 처리와 모바일 화면 문제를 한꺼번에 점검하고 싶을 때"
       }
     },
     "kv0906/pm-kit:.claude/skills/daily/SKILL.md": {
@@ -25540,30 +25747,29 @@
     "maxritter/qualitylayer:factory/skills/factory-authoring/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3c635ec706ced410ef2b13846955c5d84ad60ce2",
+      "skill_md_hash": "c1df4c3ee3b983bf7428611038f0f4e258510dd5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "1. Inspect the pinned schemas via `qualitylayer component schema` before authoring YAML or JSON.",
-        "network_evidence": "3. The fourteen built-in blueprints: `standard`, `delivery`, `bugfix`, `hotfix`, `security-hardening`, `migration-zero-downtime`, `data-logic-change`, `ci-flake-healer`, `version-upgrade`, `performanc",
+        "network_evidence": "3. The sixteen built-in blueprints: `standard`, `delivery`, `bugfix`, `hotfix`, `security-hardening`, `migration-zero-downtime`, `data-logic-change`, `ci-flake-healer`, `version-upgrade`, `performance",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "QualityLayer 공장(factory)과 컴포넌트를 새로 만들고 검증하는 절차를 안내합니다. 기존 블루프린트를 얇게 확장해 필요한 매개변수만 바꾸거나, 단계와 검토 페이지를 직접 설계하고, 적용 전에 검증과 미리보기로 오류를 확인하도록 돕습니다. QualityLayer 전용 설정 파일을 다루는 작업입니다.",
+        "summary_ko": "QualityLayer에서 공장(factory)과 컴포넌트를 새로 만들고 검증하는 절차를 안내합니다. 스키마를 확인한 뒤 블루프린트를 골라 공장 폴더를 만들고, 단계별 게이트와 페이지 설정을 채우며, 미리보기와 검증을 거쳐 컴포넌트를 연결하도록 돕습니다. 반복 실행용 백그라운드 공장 구성도 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "공장 설정 작성",
-            "QualityLayer 컴포넌트 만들기",
-            "워크플로 검증",
-            "승인 단계 설계"
+            "공장 구성",
+            "컴포넌트 연결",
+            "QualityLayer 설정"
           ]
         },
-        "use_when": "QualityLayer에서 나만의 작업 공장을 만들거나 기존 공장의 승인 단계와 검토 페이지를 바꾸고 싶을 때"
+        "use_when": "QualityLayer에서 나만의 작업 공장을 만들거나 기본 블루프린트를 수정해 검증하고 연결해야 할 때"
       }
     },
     "mckruz/comfyui-expert:skills/comfyui-lora-training/SKILL.md": {
@@ -33858,30 +34064,29 @@
     "reticlehq/reticle:skills/replay-user-flows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0892daaa614b8bb9a5da6e3f4a71a1e40daa7dcb",
+      "skill_md_hash": "5c47856d97e0599cc5332a399d815cfb8eead58f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "reticle_verify({ sessionId, action: \"change\", files: [\"src/tasks/TaskList.tsx\"] })",
-        "network_evidence": "Full flow reference, one page: `curl https://docs.reticle.sh/flows.md`. Index of everything: `curl https://docs.reticle.sh/llms.txt`.",
+        "code_evidence": "Full flow reference, one page: `curl https://docs.reticle.sh/flows.md`.",
+        "network_evidence": "Full flow reference, one page: `curl https://docs.reticle.sh/flows.md`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "사용자가 직접 따라 한 앱 사용 흐름을 저장해 두었다가, 코드가 바뀔 때마다 같은 순서로 다시 실행해 결과가 깨지지 않았는지 확인해 줍니다. 흐름마다 업무 성과를 표시해 두면 단순히 클릭이 되는지뿐 아니라 목적이 달성됐는지도 검사합니다. 변경된 파일과 연결된 흐름만 골라 재실행할 수 있고, 실패하면 소스 위치와 다음 조치를 함께 알려 줍니다.",
+        "subcategory": "browser-testing",
+        "summary_ko": "Reticle에서 방금 직접 따라 한 사용자 흐름을 저장해 두고, 이후 모델 없이 같은 순서로 다시 실행해 회귀 여부를 확인합니다. 테스트 코드를 따로 쓰지 않아도 되며, 코드를 고친 뒤에는 저장된 흐름 전체를 한 번에 재실행해 깨진 흐름과 소스 위치를 알려 줍니다. 깨진 흐름은 의도한 이름 변경인지 실제 결함인지 구분해 처리할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "회귀 테스트",
             "사용자 흐름 검증",
-            "리팩터링 검증"
+            "E2E 테스트"
           ]
         },
-        "use_when": "같은 화면 흐름을 두 번 이상 직접 조작했고, 리팩터링 뒤에도 주요 사용자 여정이 유지되는지 반복해서 확인해야 할 때"
+        "use_when": "방금 손으로 거친 주요 사용자 흐름을 리팩터링이나 수정 뒤에도 같은 방식으로 반복 검증해야 할 때"
       }
     },
     "rich627/whatsapp-claude-plugin:skills/doctor/SKILL.md": {
@@ -35492,17 +35697,17 @@
     "scottstts/threejs-awesome-graphics-agent-skills:skills/threejs-precipitation-surfaces/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e43872851603afa30839d942a4f8c239c6bc1bbc",
+      "skill_md_hash": "b35433941892641c345500724173ba5177cd9e79",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "design",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "Three.js에서 눈이나 비 같은 강수와 그 영향을 받는 지면·물체 표면을 함께 만드는 방법을 안내합니다. 눈 쌓임과 모델 위 눈 덮개, 젖은 아스팔트 웅덩이와 물결 노멀, 빗줄기와 튀는 물방울을 강수 진행도와 바람 값에 맞춰 연동합니다. 예제 코드와 텍스처를 참고해 밀도, 바람, 젖음 경계, 디버그 출력을 조절하는 방식으로 진행합니다.",
+        "subcategory": "video",
+        "summary_ko": "Three.js로 눈이나 비가 내리는 장면을 만들고, 같은 날씨 흐름에 맞춰 바닥과 물체 표면이 쌓인 눈, 젖은 웅덩이, 빗방울 파문으로 바뀌게 합니다. 강설량, 바람, 젖음 정도를 조절하며 입자와 표면이 어긋나지 않는지 확인하는 방법을 안내합니다. 눈 쌓임과 젖은 아스팔트 예제 코드를 참고해 장면에 맞게 옮길 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -35510,13 +35715,13 @@
             "designer"
           ],
           "use_cases": [
-            "눈 쌓임 연출",
-            "젖은 노면 웅덩이",
-            "빗방울 파티클",
-            "Three.js 날씨 효과"
+            "Three.js 날씨 효과",
+            "눈 쌓임 표현",
+            "빗물 웅덩이 표현",
+            "빗방울 파문 효과"
           ]
         },
-        "use_when": "Three.js 장면에서 눈이 쌓이는 지면이나 젖은 도로 웅덩이를 빗방울과 함께 자연스럽게 연출해야 할 때"
+        "use_when": "Three.js 3D 장면에 눈이 쌓이거나 비 온 뒤 아스팔트에 물웅덩이와 빗방울 파문을 함께 표현해야 할 때"
       }
     },
     "scrapecreators/social-media-research-skills:skills/competitor-social-research/SKILL.md": {
@@ -40109,6 +40314,35 @@
         "use_when": "토스 앱 안에서 돌아갈 미니앱을 빈 프로젝트에서 시작하고, 브라우저로 먼저 확인하며 개발하려고 할 때"
       }
     },
+    "tracecathq/tracecat:examples/001-distributed-alerting/skills/aws-cloud-incident-response-core/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "5b9e830b5ec81335bdb90a1dff21d0c7bcd82469",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "The configured credential lands in your organisation's security audit account through `<your-read-only-audit-role>`",
+        "category": "security",
+        "code_evidence": "tools.aws_boto3.call_api",
+        "network_evidence": "`guardduty` `get_findings`, `list_findings` and `list_detectors`, and `ec2` `describe_regions`.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "AWS GuardDuty 탐지 결과를 조사하는 에이전트가 따라야 할 운영 규칙입니다. 읽기 전용으로 GuardDuty 결과를 조회하고, SIEM에서 가설별로 검증한 뒤 판정과 근거를 정리합니다. 외부 지표는 평판 조회로 확인하고, 행위자는 SSO와 디렉터리 로그로 연결을 시도합니다. 보고서를 쓰기 전에 조사 기록을 채워 근거와 판정이 추적되도록 합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "AWS GuardDuty 탐지 조사",
+            "클라우드 보안 사고 대응",
+            "보안 케이스 판정 보고"
+          ]
+        },
+        "use_when": "AWS GuardDuty 탐지 케이스를 처음 조사하거나 케이스 스레드에서 질문에 답해야 할 때"
+      }
+    },
     "trailofbits/skills:plugins/building-secure-contracts/skills/algorand-vulnerability-scanner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -42739,7 +42973,7 @@
     "xberg-io/xberg:skills/xberg-chunking/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "68a19c867c57f601f9e94fc24c25dd393473c934",
+      "skill_md_hash": "59d52ad566b687c0dbb1420664cbeaa3a8a19765",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -42748,8 +42982,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "machine-learning",
-        "summary_ko": "문서에서 추출한 텍스트를 LLM 컨텍스트나 벡터 저장소에 넣기 좋은 조각으로 나눠 줍니다. 추출 과정에 함께 나누거나, 이미 가진 텍스트를 별도 명령으로 나눌 수 있습니다. 글자 수 기준이 기본이며, 토크나이저 모델을 지정하면 토큰 수 기준으로 크기를 맞춥니다. 마크다운, YAML, 주제 경계 기반 분할 방식 중에서 고를 수 있습니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "추출한 텍스트나 이미 가지고 있는 글을 LLM 컨텍스트나 벡터 저장소에 넣기 좋은 조각으로 나눕니다. 추출 과정에서 바로 청크를 만들거나, 텍스트를 따로 넣어 청크를 얻을 수 있습니다. 조각 크기와 겹침을 문자 수 또는 토큰 수 기준으로 정하고, 마크다운·YAML 구조를 보존하거나 주제 경계에서 나누는 방식을 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42757,12 +42991,13 @@
             "data"
           ],
           "use_cases": [
-            "텍스트 청크 분할",
-            "RAG 데이터 준비",
-            "토큰 기준 크기 조절"
+            "텍스트 청킹",
+            "RAG 문서 분할",
+            "LLM 컨텍스트 준비",
+            "토큰 기준 분할"
           ]
         },
-        "use_when": "긴 보고서를 RAG 검색용 벡터 저장소에 넣기 위해 일정 크기의 조각으로 나눠야 할 때"
+        "use_when": "RAG 인덱싱을 위해 긴 문서를 일정 크기의 조각으로 나눠야 할 때"
       }
     },
     "xcl2005/academic-paper-writing-skill:SKILL.md": {

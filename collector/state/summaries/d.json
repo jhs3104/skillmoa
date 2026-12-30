@@ -1062,34 +1062,34 @@
         "use_when": "지난주 Codex 대화를 다른 프로젝트나 다른 앱으로 이어서 옮겨야 할 때"
       }
     },
-    "agentii-ai/agentii-investment-intelligence:marketplace-beachhead/plugins/bio-pharm/skills/agentii/market-share-tracking/SKILL.md": {
+    "agentii-ai/agentii-investment-intelligence:plugins/agentii-plugin/skills/3-statement/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "de7f617c8836a6f0342cf958bfa623324c8b92a2",
+      "skill_md_hash": "5f7a3dfa06f21729ff883ac84501ee23c437e2ca",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "finance",
-        "code_evidence": null,
-        "network_evidence": "1. `search_commercial_track` — weekly track rows with stored previous values.",
+        "code_evidence": "Bash: python scripts/office_cli.py build-xlsx --spec {ticker}/spec.json --out {ticker}/{YYYY-MM-DD_HHMM}_{kind}_{affix}.xlsx",
+        "network_evidence": "allowed_tools:",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "finance",
-        "summary_ko": "신약, 바이오의약품, 의료기기, 백신의 주간 처방(TRx·NRx)과 점유율을 집계해 같은 계열 제품 두 가지 이상 및 컨센서스가 가정한 성장 경로와 비교합니다. 최근 1·4·12주 점유율과 전년 대비 변화, 특허 만료 후 바이오시밀러 잠식 추이, 총매출 차감(GTN)에 따른 순가격 스트레스 구간을 함께 보여 줍니다. 각 수치에는 데이터 한계 주석이 붙고, 자료가 없는 항목은 공백으로 표시합니다.",
+        "runs_external_code": true,
+        "subcategory": "financial-analysis",
+        "summary_ko": "사용자가 지정한 기업의 손익계산서, 재무상태표, 현금흐름표를 과거 3년 실적과 연결해 3-statement 재무 모델로 정리합니다. 과거 데이터를 바탕으로 5년 예측을 세우고, 세 재무제표가 서로 맞물리는지 교차 검증해 어긋나는 항목을 감사 발견 사항으로 보고합니다. 결과는 엑셀 워크북과 마크다운 요약 보고서로 제공됩니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "data"
           ],
           "use_cases": [
-            "제약 처방 추적",
-            "컨센서스 대비 실적 점검",
-            "바이오시밀러 잠식 분석",
-            "순가격 스트레스 테스트"
+            "재무 모델링",
+            "재무제표 예측",
+            "현금흐름 분석",
+            "투자 검토"
           ]
         },
-        "use_when": "신약이나 의료기기 출시 후 주간 처방 점유율이 컨센서스와 같은 계열 제품 대비 어느 수준인지 확인해야 할 때"
+        "use_when": "상장 기업의 5년 실적 예측이 필요한데 세 재무제표가 연결된 모델을 직접 만들어야 할 때"
       }
     },
     "agentivestack/skills:architect/SKILL.md": {
@@ -3396,6 +3396,37 @@
           ]
         },
         "use_when": "이미 소스가 있는 프로젝트에 처음 AI 에이전트 작업 환경을 연결하면서 기존 코드 구조와 규칙을 프로젝트 컨텍스트로 옮겨야 할 때"
+      }
+    },
+    "ardia-browser/ardia:plugins/cli/ts/assets/skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "101933d8364cd7bd52e324f3ebf22199e6968251",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "ardia browse script --close <<'EOF'",
+        "network_evidence": "return await withTabs(urls, pages => Promise.all(pages.map(async p => ({",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "automation",
+        "summary_ko": "사용자가 열어 둔 Ardia 브라우저의 탭과 로그인 상태를 그대로 이용해 여러 페이지의 제목과 제목 목록을 한 번에 읽어 줍니다. 여러 탭을 병렬로 열고 필요한 결과만 정리해 보여 주며, 작업이 끝나면 쓰지 않은 탭은 닫습니다. 폼 입력, 클릭, 데이터 추출, 스크린샷도 같은 브라우저에서 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general",
+            "researcher"
+          ],
+          "use_cases": [
+            "웹 페이지 읽기",
+            "폼 입력",
+            "데이터 추출",
+            "스크린샷",
+            "탭 관리"
+          ]
+        },
+        "use_when": "로그인된 사이트 여러 곳에서 제목이나 표 데이터를 모아 한 번에 비교해야 할 때"
       }
     },
     "arjitj2/open-pstack:.agents/skills/verify-open-pstack/SKILL.md": {
@@ -19285,6 +19316,34 @@
         "use_when": "국방 조달 프로그램에서 설계안이 실제로 양산 가능한지 단계별로 점검해야 할 때"
       }
     },
+    "jha0313/svdev-skills:codex-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "91ee610ad8345d9a49c1daa7a08251497cee4f02",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "compatibility: \"macOS·Linux, Python 3.11+, 로그인된 Codex CLI(0.167.2에서 확인, 2026-11-24)\"",
+        "category": "development",
+        "code_evidence": "python3 -I <skill>/scripts/codex_review.py --prompt auth-r1.md --cd <리뷰할 폴더> --dry-run",
+        "network_evidence": "python3 -I <skill>/scripts/codex_review.py --prompt auth-r1.md --cd <리뷰할 폴더>",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "Codex CLI에게 코드, 계획, 문서를 리뷰받고 돌아온 지적을 하나씩 확인한 뒤 맞는 것만 고치도록 돕습니다. 지적이 가리키는 파일과 줄을 직접 열어 보고 실행할 수 있으면 재현해서 확인됨, 틀림, 확인 못 함 중 하나로 판정합니다. 반영하지 않은 지적은 이유를 남기고, 새 지적이 없거나 같은 내용만 되풀이되면 여러 라운드 중 멈춥니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "코드 리뷰",
+            "계획 검토",
+            "문서 검토"
+          ]
+        },
+        "use_when": "다른 모델의 눈으로 확인받고 싶은 코드 변경이나 설계 계획이 있을 때"
+      }
+    },
     "jiayaoqijia/cryptoskill:skills/ai-crypto/agent8/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24409,30 +24468,31 @@
     "maxritter/qualitylayer:qualitylayer/src/skills/ql-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "edda49580097ecfacf09cbff4aef3527e0df0301",
+      "skill_md_hash": "565447fdd3931945982f2cf53f03fd7920f37060",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "qualitylayer task start --json \"<request>\" --title \"<short name>\"",
-        "network_evidence": "qualitylayer product context \"<request>\" --json",
-        "requires_external_account": false,
+        "account_evidence": "QualityLayer is commercial software. These workflow instructions are covered by the QualityLayer licence.",
+        "category": "productivity",
+        "code_evidence": "qualitylayer next --json",
+        "network_evidence": "description: 'Plan, implement, verify, review (a pull request or branch), or continue a task with QualityLayer or QL in any language, handle feedback, or recover a stopped agent; offer once when asked",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "QualityLayer 워크플로로 작업을 계획, 구현, 검증하는 절차를 안내합니다. 계획 페이지를 보고 승인한 뒤 코드를 작성하고, 변경된 코드를 별도 리뷰어가 검토한 다음 사용자가 최종 확인해 출하하는 흐름입니다. 피드백 처리나 멈춘 에이전트 복구, PR이나 브랜치 리뷰에도 쓰입니다. 일반 요청이나 산출물 작업에는 시작되지 않습니다.",
+        "subcategory": "project-management",
+        "summary_ko": "QualityLayer 워크플로로 작업을 계획, 구현, 검증, 리뷰까지 단계별로 진행합니다. 먼저 코드를 읽고 사용자가 결정할 사항만 물어본 뒤, 계획 페이지를 보여 주고 승인받은 다음에 구현합니다. 구현은 커밋 없이 작업 트리에서 이루어지며, 검증과 리뷰는 변경 사항을 별도 검토자가 확인한 결과를 사용자에게 전달합니다. 커밋, 푸시, 배포, 병합은 사용자가 요청할 때만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "기능 계획과 구현",
-            "PR 리뷰",
             "버그 수정 워크플로",
-            "검증 및 출하"
+            "PR 및 브랜치 리뷰",
+            "작업 승인 관리"
           ]
         },
-        "use_when": "QualityLayer로 기능 구현이나 버그 수정을 계획부터 검증까지 단계별 승인과 함께 진행하고 싶을 때"
+        "use_when": "QualityLayer나 QL로 기능 구현이나 버그 수정을 계획부터 검증까지 단계별로 맡기고 싶을 때"
       }
     },
     "maystudios/claude-skills:2d-pixel-asset/SKILL.md": {
@@ -26154,6 +26214,33 @@
         "use_when": "KMP 앱에서 저장소와 데이터 소스 경계가 흐릿해 원천 데이터를 어디서 관리할지 정해야 할 때"
       }
     },
+    "modelplan/modelplan:codex/skills/setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d6e7f9c7abdfb62b4d80f15f305f11c578613ab5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run `sh \"<plugin root>/hooks/setup-status.sh\"` and report the plugin, CLI, hook and hints briefly",
+        "network_evidence": "`UserPromptSubmit` runs `sh \"$PLUGIN_ROOT/hooks/modelplan-quota-hints.sh\" --fetch-pinned-cli`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "ModelPlan 설치나 업그레이드 뒤에 플러그인, CLI, 훅, 힌트 상태를 점검하고 결과를 짧게 알려 줍니다. 한도 힌트나 작업 요약이 보이지 않는 이유를 찾아 다음 단계 하나를 안내하며, 사용자가 요청할 때만 자동 힌트를 켜거나 끕니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "ModelPlan 설정 점검",
+            "한도 힌트 설정"
+          ]
+        },
+        "use_when": "ModelPlan을 설치하거나 업그레이드한 뒤 한도 힌트가 보이지 않아 설정 상태를 확인해야 할 때"
+      }
+    },
     "modem-dev/ossrules:public/files/astro/.agents/skills/writing-comments/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26443,6 +26530,35 @@
           ]
         },
         "use_when": "Moi 개요 화면에 매출이나 작업 현황을 보여주는 위젯을 추가하고 싶을 때"
+      }
+    },
+    "mojomast/open-higgsfield-skills:skills/comfyui-connect/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3be45f9d0b008e1bd5f263541a985d6e80b91bac",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Set `COMFY_API_KEY` to send a Bearer token.",
+        "category": "ai-agents",
+        "code_evidence": "`comfy_client.py run wf.api.json --set 6.text=\"a red fox\" --set 14.noise_seed=7 --out out/`",
+        "network_evidence": "`comfy_client.py submit wf.api.json` prints `{\"prompt_id\": ...}`",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "mcp",
+        "summary_ko": "ComfyUI API 형식 워크플로를 로컬이나 Colab 터널, 호스팅 서버에 보내 실행하고, 완료될 때까지 기다린 뒤 결과 파일을 내려받습니다. 입력 이미지 업로드와 진행 중인 작업 취소도 할 수 있습니다. 다른 스킬이 ComfyUI 그래프를 실행해야 할 때 이 도구를 씁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "ComfyUI 워크플로 실행",
+            "생성 결과 다운로드",
+            "이미지 입력 업로드"
+          ]
+        },
+        "use_when": "ComfyUI에서 만든 워크플로로 이미지나 영상을 생성하고 결과 파일을 받아야 할 때"
       }
     },
     "molly554/replycueai_public:skills/kol-roi-report/SKILL.md": {
@@ -28882,17 +28998,17 @@
     "nyldn/claude-octopus:codex-skills/flow-spec/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a88b60fb85e26fa83ca34c11826d08e26fbb42c9",
+      "skill_md_hash": "070d45c900e0e65c330a28de97366f70971fe20e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "bash \"$OCTO_ROOT/scripts/orchestrate.sh\" probe \"specification research for: <project description>. Key areas: actors (<actors>), constraints (<constraints>), complexity (<complexity class>)\"",
-        "network_evidence": "Multi-AI research powered by Claude Octopus",
+        "network_evidence": "Use the Antigravity or Codex providers via orchestrate.sh probe for multi-AI research",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "사용자가 말한 시스템이나 기능의 목적, 행위자, 제약 조건을 바탕으로 여러 AI의 조사 결과를 모아 테스트 가능한 명세서(NLSpec)를 작성합니다. 초안은 별도 모델이 빈틈을 점검하고, 완성도 점수와 열린 결정 목록을 함께 보여 줍니다. 명세의 목적, 행위자, 동작, 제약, 수락 기준 섹션을 채워 구현자가 모호함 없이 시작할 수 있게 돕습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "claude-octopus 플러그인의 여러 AI 리서치 결과를 모아 검증 가능한 인수 조건이 담긴 구조화된 명세서(NLSpec)를 작성합니다. 실행 전 액터, 제약 조건, 복잡도를 먼저 묻고, 리서치 합성 결과를 명세 형식으로 정리한 뒤 완전성을 점검합니다. 완성된 명세는 구현 단계의 기준 문서로 쓰일 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -28901,11 +29017,11 @@
           ],
           "use_cases": [
             "명세서 작성",
-            "수락 기준 정의",
-            "기능 요구사항 정리"
+            "인수 조건 정의",
+            "요구사항 정리"
           ]
         },
-        "use_when": "새 기능을 구현하기 전에 행위자, 동작, 수락 조건이 정리된 명세서가 필요할 때"
+        "use_when": "기능이나 시스템을 구현하기 전에 액터, 동작, 제약을 검증 가능한 명세로 정리해야 할 때"
       }
     },
     "nyldn/claude-octopus:codex-skills/octopus-security-audit/SKILL.md": {
@@ -32975,30 +33091,30 @@
     "reticlehq/reticle:skills/agentic-tdd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6e10170c8e1d654884b7a569f789067fc4ade1a8",
+      "skill_md_hash": "232058d5ed9d08879121ac3188b7ed98508cf18c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Predicate reference: `curl https://docs.reticle.sh/predicates.md`.",
-        "network_evidence": "Predicate reference: `curl https://docs.reticle.sh/predicates.md`.",
+        "code_evidence": "reticle_run({ tool: \"reticle_record\", sessionId, args: { action: \"start\", name: \"deploy\" } })",
+        "network_evidence": "curl https://docs.reticle.sh/predicates.md",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "Reticle로 실행 중인 실제 앱을 대상으로 테스트를 먼저 쓰는 방식입니다. 버튼 클릭 뒤 요청이 나가고 상태가 바뀌고 배너가 보이는지를 구현 전에 기대 결과로 적고, 실패하는 것을 확인한 뒤 구현합니다. 같은 검사를 바꾸지 않고 다시 실행해 통과시키며, 통과한 흐름은 플로우로 저장해 이후 변경마다 회귀 검사로 재실행할 수 있습니다.",
+        "summary_ko": "실행 중인 앱을 대상으로 기능을 먼저 검증하는 테스트 주도 개발 절차입니다. 클릭 후 요청이 가고 상태와 화면이 바뀌는지를 코드를 짜기 전에 기대값으로 정하고, 실패를 확인한 뒤 구현해 같은 검사가 통과하는지 봅니다. 테스트 항목을 고치지 않고 반복하도록 안내하며, 통과한 흐름은 다시 실행할 수 있는 회귀 테스트로 저장합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "UI 기능 개발",
-            "E2E 테스트",
-            "회귀 테스트",
-            "TDD"
+            "UI 기능 테스트 주도 개발",
+            "E2E 회귀 테스트",
+            "브라우저 흐름 검증"
           ]
         },
-        "use_when": "단위 테스트로는 확인할 수 없는 UI나 풀스택 기능의 동작을 실제 앱 기준으로 테스트 먼저 작성하며 구현하고 싶을 때"
+        "use_when": "사용자 화면과 상태, 서버 요청이 함께 움직이는 기능을 단위 테스트 없이 실제 앱에서 빨강-초록 루프로 만들어야 할 때"
       }
     },
     "retrocenterspark24/r11-qdhenry-claude-command-suite-seo:SKILL.md": {
@@ -43292,7 +43408,7 @@
     "yeachan-heo/oh-my-claudecode:skills/ai-slop-cleaner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "45e6133b43bd7df677999a2d7e805bb275eb43f7",
+      "skill_md_hash": "002b04b3e2e5e2d4431c2df4647220860f85ae10",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -43302,7 +43418,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "AI가 만든 코드에서 중복, 죽은 코드, 불필요한 래퍼를 찾아 동작을 바꾸지 않고 줄이는 정리 작업을 돕습니다. 먼저 회귀 테스트로 현재 동작을 고정하고, 삭제를 우선하는 작은 단위의 변경을 거쳐 린트와 테스트로 확인한 뒤 변경 파일, 단순화 내용, 남은 위험을 보고합니다. 분기 변경분이나 지정한 파일 목록 안에서만 작업하며, 별도 옵션으로 주석이나 에이전트 지침 문서를 점검하거나 쓰기 없이 검토만 할 수도 있습니다.",
+        "summary_ko": "AI가 만든 코드에서 중복, 죽은 코드, 불필요한 래퍼를 찾아 동작을 유지한 채 작은 단위로 정리합니다. 먼저 회귀 테스트로 현재 동작을 고정하고, 삭제를 우선하는 정리 계획을 세운 뒤 한 번에 한 종류씩 고칩니다. 마지막에 변경 파일, 단순화 내용, 검증 결과, 남은 위험을 보고하며, 에러를 가리는 폴백 코드는 따로 목록으로 정리합니다. 리뷰 전용 모드도 있어 파일을 고치지 않고 정리 결과를 검토할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43310,12 +43426,12 @@
           ],
           "use_cases": [
             "코드 정리",
-            "리팩터링",
-            "중복 제거",
+            "중복 코드 제거",
+            "죽은 코드 삭제",
             "코드 리뷰"
           ]
         },
-        "use_when": "AI 도움으로 만든 코드가 동작은 하지만 중복과 래퍼가 많아 브랜치를 정리해야 할 때"
+        "use_when": "AI로 만든 기능 구현 후 중복 로직과 쓰이지 않는 코드가 남아 브랜치 변경분을 정리해야 할 때"
       }
     },
     "yetone/kill-ai-slop:skill/SKILL.md": {
@@ -45014,6 +45130,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "00aaaeed5c5f216b593781b9905c97b83bef3695"
+    },
+    "jha0313/svdev-skills:codex-review/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "reassurance in prose",
+      "skill_md_hash": "d45215074af3783af82d2435bbadde49cf433195"
     },
     "langchain-ai/skills-benchmarks:skills/benchmarks/framework-selection/SKILL.md": {
       "prompt_version": "v6",

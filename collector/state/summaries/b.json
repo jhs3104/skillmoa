@@ -1316,20 +1316,20 @@
         "use_when": "지난주 Antigravity 작업을 Codex에서 이어서 계속해야 할 때"
       }
     },
-    "agentii-ai/agentii-investment-intelligence:marketplace-beachhead/plugins/bio-pharm/skills/agentii/fda-catalyst-medicines/SKILL.md": {
+    "agentii-ai/agentii-investment-intelligence:plugins/agentii-plugin/skills/catalyst-scan/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2335e1af0fde3d9feb3419ec88bf8ef6abe6151c",
+      "skill_md_hash": "f600f99b52243caa14683628cf0aa70f44ae7b26",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "finance",
+        "category": "research",
         "code_evidence": null,
-        "network_evidence": "2. Pull active PDUFA events (`get_upcoming_pdufa`, horizon_days=default); layer AdCom meetings and earnings dates.",
+        "network_evidence": "allowed_tools: search_catalyst_calendar, get_upcoming_pdufa, get_pdufa_decision, get_device_decision, search_adcom_meetings, search_acip_events, search_clinical_trials",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "finance",
-        "summary_ko": "agentii 플러그인에서 바이오·제약 종목의 향후 4분기(최대 8분기) 주요 일정을 정리하는 스킬입니다. PDUFA 목표일, 자문위원회 표결, 적응증 확대 허가, 바이오시밀러 상호교환성과 180일 독점권, 허가 후 보완 요구(CRL) 일정을 이벤트별로 찾아 날짜순 달력으로 묶고, 종목별로 과거 결정 이력과 비교 사례를 함께 보여 줍니다. 확인되지 않은 날짜나 결과는 만들지 않고 공백으로 표시합니다.",
+        "subcategory": "market-research",
+        "summary_ko": "지정한 관심 종목이나 커버리지 내 의약품·의료기기 기업의 향후 2분기(최대 8분기) 안에 예정된 허가 결정, 자문위원회, 임상 결과, 기기 결정, ACIP 투표를 한 표로 모아 줍니다. 각 일정에 날짜의 정밀도와 확인 상태, 임상 기준 시계, 현금 소진 기간을 붙이고, 사건 결과가 갈리는 두 경우를 나란히 정리합니다. 정렬은 날짜와 사건의 영향 크기 순이며 주가 흐름은 쓰지 않습니다. 날짜가 없거나 출처가 없는 항목은 공백으로 따로 표시합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1337,13 +1337,13 @@
             "general"
           ],
           "use_cases": [
-            "FDA 승인 일정 추적",
-            "바이오 종목 촉매 분석",
-            "바이오시밀러 독점권 점검",
-            "자문위원회 일정 확인"
+            "바이오 촉매 일정 점검",
+            "FDA 허가 결정 추적",
+            "임상 결과 발표 일정 확인",
+            "현금 소진 기간 비교"
           ]
         },
-        "use_when": "여러 바이오 종목의 PDUFA 날짜와 자문위원회 일정을 한 달력에서 비교해 투자 판단 자료를 만들어야 할 때"
+        "use_when": "관심 기업이 다음 분기에 허가 결정이나 임상 결과를 앞두고 있어 일정과 현금 여력을 함께 확인해야 할 때"
       }
     },
     "agile-v/agile_v_skills:skills/agile-v-aibom/SKILL.md": {
@@ -2201,17 +2201,17 @@
     "aldegad/sprite-gen:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2f870f778fd03edffc75abbed3a1aef98bb6ac3e",
+      "skill_md_hash": "66290510566d23e6d19337f4d37f6a1e41eb0488",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Image generation with no login available (server, container, SaaS) | `gen --provider openai` — server/SaaS route on `OPENAI_API_KEY`, **billed per call**, never the hard default",
+        "account_evidence": "gen --provider codex (image_gen via ChatGPT OAuth)",
         "category": "development",
-        "code_evidence": "Use existing automatic pipeline stages for background removal, extraction, alignment and export.",
-        "network_evidence": "Image on Higgsfield (GPT Image 2.6 and the other models of the `higgsfield` CLI)",
+        "code_evidence": "python 스크립트들이 함께 실행되는 파이프라인이며 sprite-gen 명령으로 ffmpeg, RIFE 등을 호출합니다",
+        "network_evidence": "gen --provider codex (image_gen via ChatGPT OAuth)",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "스프라이트 시트, 일반 이미지, 로고, 타이틀 글자, 영상 클립을 GPT, Grok, Higgsfield, 안티그래비티 등 여러 제공자로 만들고 정리하는 도구 모음입니다. 게임용 캐릭터 스프라이트는 배경 제거와 프레임 추출을 거쳐 아틀라스나 엔진용 파일로 내보내며, 결과는 사용자가 큐레이션 화면에서 골라 확정합니다. 제공자 선택과 기본 설정도 사용자가 정할 수 있습니다.",
+        "subcategory": "game-dev",
+        "summary_ko": "스프라이트 시트, 일반 이미지, 타이포그래피 로고, 이미지 기반 짧은 영상을 여러 제공자로 만들고, 배경 제거와 프레임 정리, 큐레이션까지 이어 주는 도구 모음입니다. 게임용 캐릭터 동작은 준비된 파일로 Idle이나 Run 같은 상태별 프레임과 엔진용 내보내기 파일로 정리됩니다. 제공자 선택과 기본값은 사용자가 정하고, 실행 전에 확인을 거칩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -2220,13 +2220,13 @@
           ],
           "use_cases": [
             "스프라이트 생성",
-            "게임 애니메이션 제작",
-            "이미지 생성",
+            "게임 애니메이션",
             "배경 제거",
-            "스프라이트 아틀라스 내보내기"
+            "이미지 생성",
+            "엔진 내보내기"
           ]
         },
-        "use_when": "게임 캐릭터의 걷기·공격 애니메이션 스프라이트 시트를 만들어 엔진에 넣어야 할 때"
+        "use_when": "게임에 넣을 캐릭터 걷기나 공격 동작을 스프라이트 프레임으로 만들어야 할 때"
       }
     },
     "alejandrobailo/no-use-effect:SKILL.md": {
@@ -3081,7 +3081,7 @@
     "amelnagdy/review-skills:skills/debate-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6b789da9e2e9a250cc250bd0dd1b6e5d101aeff7",
+      "skill_md_hash": "05549737b8f6a93de1e89b0335cc962b3dee9a5e",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Azure DevOps needs `az` logged in (`az login`) with access to the project.",
@@ -3091,7 +3091,7 @@
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "두 개의 AI 모델이 코드 변경 사항을 두고 토론하듯 검토한 뒤, 주 검토자가 최종 판단한 결과를 PR이나 MR에 인라인 댓글로 남깁니다. 원격 PR뿐 아니라 아직 PR을 만들기 전인 로컬 작업 트리도 검토할 수 있습니다. 결과는 승인이나 변경 요청 없이 댓글 형태로만 게시되며, 미리보기로 출력만 할 수도 있습니다.",
+        "summary_ko": "두 개의 AI 모델이 코드 변경을 찬반으로 검토한 뒤, 메인 리뷰어가 최종 판단한 결과를 PR이나 MR에 인라인 코멘트로 남겨 줍니다. GitHub, GitLab, Azure DevOps의 PR을 대상으로 하며, 아직 PR이 없는 로컬 작업 트리도 검토할 수 있습니다. 리뷰는 승인이나 변경 요청 없이 일반 코멘트로만 게시됩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3099,12 +3099,11 @@
           ],
           "use_cases": [
             "코드 리뷰",
-            "PR 검토",
-            "로컬 변경 점검",
-            "인라인 댓글 작성"
+            "PR 리뷰",
+            "로컬 변경 검토"
           ]
         },
-        "use_when": "PR이 올라가기 전에 로컬 변경 사항을 두 모델의 교차 검토로 먼저 점검하고 싶을 때"
+        "use_when": "PR을 올리기 전에 로컬 변경 사항을 두 모델로 교차 검토받아 놓쳤을 문제를 미리 찾고 싶을 때"
       }
     },
     "amirkiarafiei/subagent-cli-skills:_skill_template/SKILL.md": {
@@ -11490,7 +11489,7 @@
     "doodledood/manifest-dev:.claude/skills/bump-surfaces-version/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c5700c28968f264a585314a76088658d69d11843",
+      "skill_md_hash": "ee4f792d81f78a7a523481d05cd595d6747a2d3a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -11500,20 +11499,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "setup-project가 프로젝트에 복사하거나 생성하는 ADR, NORTH_STAR, 시작용 원칙 파일, 검증 하네스 같은 파일을 수정할 때 따라야 할 버전 관리 절차를 정리한 저장소 내부 문서입니다. 새 버전 번호, 변경 항목, 업그레이드 안내, 오래된 가이드 정리와 검증 스크립트 동기화 순서를 안내합니다. 설치된 프로젝트가 자기 버전 이후의 변경만 받도록 맞추는 데 쓰입니다.",
+        "summary_ko": "setup-project가 프로젝트에 복사하거나 생성하는 파일을 수정할 때 쓰는 maintainer용 절차입니다. 바뀐 파일에 새 surfaces 버전을 붙이고, 변경 항목과 평가 케이스 이동, 업그레이드 가이드 정리를 한 번에 맞춰 설치된 프로젝트가 새 변경을 빠짐없이 받도록 합니다. 저장소 내부 도구 사본 동기화와 타입 검사 방법도 함께 정리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스킬 저장소 유지보수",
-            "버전 관리",
-            "업그레이드 가이드 작성",
-            "검증 스크립트 동기화"
+            "스킬 버전 관리",
+            "설치 파일 변경 배포",
+            "업그레이드 가이드 정리",
+            "검증 도구 동기화"
           ]
         },
-        "use_when": "setup-project가 프로젝트에 설치하는 파일을 고치고 새 표면 버전과 업그레이드 안내를 추가해야 할 때"
+        "use_when": "setup-project가 설치하는 ADR, 북스타 양식, 원칙 스킬, 검증 하네스 파일 중 하나를 고쳐 새 버전을 내야 할 때"
       }
     },
     "doodledood/manifest-dev:.claude/skills/design-principles/SKILL.md": {
@@ -15601,6 +15600,36 @@
         "use_when": "BigQuery 테이블의 시계열 데이터로 다음 달 매출을 예측하거나 이상치를 찾는 SQL을 써야 할 때"
       }
     },
+    "googlecloudplatform/genmedia-creative-studio:experiments/mcp-genmedia/skills/genmedia-audio-engineer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d77a9b6df7dada80bb17e65a4061df769cb80e4a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Gemini TTS, Lyria, Chirp 같은 외부 생성 서비스를 호출하므로 해당 서비스 접근 권한이 필요합니다.",
+        "category": "audio",
+        "code_evidence": "allowed-tools: mcp_avtool_ffmpeg_layer_audio_files mcp_avtool_ffmpeg_adjust_volume mcp_avtool_ffmpeg_convert_audio_wav_to_mp3 mcp_avtool_ffmpeg_concatenate_media_files",
+        "network_evidence": "allowed-tools: mcp_chirp3-hd_chirp_tts mcp_lyria_lyria_generate_music mcp_gemini-multimodal_gemini_audio_tts",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "audio",
+        "summary_ko": "Gemini TTS와 Lyria를 활용해 팟캐스트 음성, 배경 음악, 배경 음악과 음성을 겹친 다중 트랙 오디오를 만드는 방법을 안내합니다. 음성 목소리 선택, 긴 대본의 구간 합성과 이어 붙이기, WAV를 MP3로 변환하는 과정을 다룹니다. 음성과 음악의 볼륨을 조절해 섞고, 시작과 끝의 잡음을 줄이는 팁도 제공합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "팟캐스트 제작",
+            "배경 음악 생성",
+            "음성 합성",
+            "오디오 믹싱"
+          ]
+        },
+        "use_when": "팟캐스트 대본을 두 명의 진행자 음성으로 만들고 배경 음악을 깔아 완성본을 만들어야 할 때"
+      }
+    },
     "gordensun/math2ggb:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16402,31 +16431,31 @@
     "haowjy/creative-writing-skills:skills/iceberg-theory/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d7c778cf0e42e01f7c6b77a39e3d2ad4cffd5bd0",
+      "skill_md_hash": "ef7d585d4e635b48443bb8c48abdca0b7d27e6b1",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "python3 <skill-folder>/resources/clean_read.py ch01.md -o <review-dir>/ch01.md",
+        "code_evidence": "python3 <skill-folder>/resources/clean_read.py ch01.md -o <review-dir>/ch01.md          # prose (default)",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "소설이나 논픽션 원고를 기획하고 쓰고 고칠 때, 작가가 알고 있지만 본문에 드러내지 않는 배경을 인라인 주석과 링크, .context 메모에 나눠 기록하도록 돕습니다. 본문에는 독자가 읽을 내용만 남기고, 비밀과 복선은 따로 보관하며, 주석으로 수정 시 지켜야 할 부분을 표시합니다. 검토용 사본에서는 주석과 내부 링크를 걷어낸 원고로 읽고, 여백 메모로 열린 쟁점을 추적하는 방법도 안내합니다.",
+        "summary_ko": "원고나 문서를 쓰고 고칠 때 본문에는 독자가 읽을 내용만 남기고, 장면의 의도, 복선, 조사 근거 같은 배경은 인라인 주석과 .context 메모에 나눠 적는 방법을 안내합니다. 블라인드 리뷰어에게 보낼 주석 없는 사본을 만드는 절차와 여백 댓글로 수정 요청을 남기고 해결하는 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer"
+            "writer",
+            "developer"
           ],
           "use_cases": [
-            "소설 구상",
-            "초안 작성",
-            "원고 수정",
-            "챕터 주석 관리",
-            "논픽션 근거 기록"
+            "소설 초안 작성",
+            "원고 구성 메모 관리",
+            "블라인드 리뷰용 정리",
+            "README 공개 전 정리"
           ]
         },
-        "use_when": "장면의 숨은 의도와 복선을 원고 안에 남기면서 초안과 수정본을 함께 관리해야 할 때"
+        "use_when": "블라인드 리뷰어에게 보낼 원고에서 작성 의도와 복선을 숨기면서도 수정 메모는 남겨야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/3d-web-experience/SKILL.md": {
@@ -18997,30 +19026,30 @@
     "jamditis/claude-skills-journalism:dev-toolkit/skills/claude-md-updater/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "109455dffcb6c6891cecfafb7bf93b326d7bf949",
+      "skill_md_hash": "11ac219aa6e0e4ce077b5b55e2221ac0fa0c7e9d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": null,
+        "code_evidence": "Propose a one-line `CLAUDE.md` that contains `@AGENTS.md` only if someone on the project uses an older version",
+        "network_evidence": "[reads `AGENTS.md`](https://code.claude.com/docs/en/memory#agents-md) when there is no `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` in the working directory or above it.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "대화 내용을 훑어 프로젝트에 오래 남길 만한 교훈, 인프라 정보, 작업 절차를 골라냅니다. 프로젝트 지침 파일(AGENTS.md 또는 CLAUDE.md)에 넣을 수정안을 diff 형태로 보여 주고, 승인하기 전에는 아무 파일도 쓰지 않습니다. 일회성 세션 메모는 제외하도록 안내합니다.",
+        "summary_ko": "세션에서 얻은 교훈과 바뀐 인프라, 새 작업 절차를 골라 프로젝트의 AGENTS.md나 CLAUDE.md에 반영할 수정안을 만듭니다. 수정안은 diff 형태로 먼저 보여 주고, 승인 전에는 아무 파일도 쓰지 않습니다. 세션 요약이나 자주 바뀌는 정보, 개인 취향은 지침 파일에서 제외합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "프로젝트 지침 업데이트",
+            "프로젝트 지침 파일 갱신",
             "AGENTS.md 관리",
             "CLAUDE.md 관리",
             "세션 교훈 기록"
           ]
         },
-        "use_when": "디버깅으로 얻은 교훈이나 새 배포 정보를 팀 공유 프로젝트 지침 파일에 반영하고 싶을 때"
+        "use_when": "디버깅으로 알아낸 원인을 프로젝트 지침 파일에 남겨 다음 세션에서도 쓰고 싶을 때"
       }
     },
     "jame581/godotprompter:skills/camera-system/SKILL.md": {
@@ -24630,17 +24659,17 @@
     "maxritter/qualitylayer:qualitylayer/src/skills/ql-manage/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b453ccb6e78950074927ab15d3675a3a9b5bb546",
+      "skill_md_hash": "d1d38887f6e28c622c6858712d5c412b7c181774",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Read settings with `qualitylayer settings get [<key>]`; change the named",
+        "code_evidence": "When asked to oversee a named task, run `qualitylayer status --json --task <task>`",
         "network_evidence": "An automation sends a task's events to a URL as signed JSON, or runs a command",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "QualityLayer에서 작업 흐름을 시작하지 않고도 작업 목록, 공장 설정, 보드, 에이전트 세션, 예약 빌드, 사용량, 프로젝트, 저장된 교훈, 설정을 확인하고 바꿀 수 있습니다. 질문에는 상태를 살펴 설명하고, 변경을 요청받으면 지정한 작업이나 설정만 다룹니다. 삭제나 게시처럼 되돌리기 어려운 일은 사용자가 직접 한 말을 확인한 뒤에 진행합니다.",
+        "summary_ko": "QualityLayer에서 워크플로를 시작하지 않고 작업, 공장, 보드, 에이전트 세션, 예약 빌드, 사용량, 프로젝트, 저장된 교훈, 설정, 업데이트, 진단을 확인하고 조작합니다. 질문에는 살펴보고 설명하며, 변경 요청은 지정한 프로젝트나 작업에만 적용합니다. 산출물 작업은 ql-artifact가 맡습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24648,13 +24677,14 @@
             "product"
           ],
           "use_cases": [
-            "작업 관리",
             "에이전트 세션 관리",
-            "빌드 예약",
-            "QualityLayer 설정"
+            "예약 빌드 설정",
+            "작업 상태 점검",
+            "교훈 저장과 검색",
+            "설정 변경"
           ]
         },
-        "use_when": "진행 중인 QualityLayer 작업의 상태를 확인하거나 설정, 예약 빌드, 에이전트 세션을 바꿔야 할 때"
+        "use_when": "QualityLayer에서 진행 중인 작업의 상태를 확인하거나 예약 빌드, 저장된 교훈, 설정을 정리해야 할 때"
       }
     },
     "maxwellccc/autonomous-qa-loop:autonomous-qa-loop/SKILL.md": {
@@ -26934,30 +26964,31 @@
     "mvschwarz/openrig:skills/_canonical/core/messaging-the-human/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5e87fd0a0d05f6678f66514c74314cf284f2ee80",
+      "skill_md_hash": "529cac83f101e178b7c97b478823c6c2425efaaf",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Slack",
-        "category": "productivity",
+        "account_evidence": "Check readiness: configured, enabled, active, ready, reason, and next action.",
+        "category": "ai-agents",
         "code_evidence": "rig queue create --destination <entityId>@external \\",
         "network_evidence": "rig queue create --destination <entityId>@external \\",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "communication",
-        "summary_ko": "사람에게 결정이나 승인을 요청하거나 진행 상황을 알릴 때, 요청 내용을 짧은 제목과 본문으로 정리해 등록된 사람에게 보내고 답변이 작업을 이어 가도록 연결합니다. 답변이 오면 해당 요청을 닫고 작업을 재개하며, 같은 요청을 중복으로 보내지 않도록 전송 상태를 확인합니다. OpenRig 환경에서 쓰는 스킬입니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "사람에게 질문, 선택, 승인을 요청하거나 진행 상황을 알릴 때 쓰는 메시지 전달 절차입니다. 등록된 담당자를 찾고 준비 상태를 확인한 뒤, 요약과 권장안을 담은 브리프를 만들어 결정 요청이나 업데이트로 보냅니다. 응답이 돌아오면 어느 요청에 대한 답인지 기록하고, 응답을 승인으로 해석하지 않도록 구분합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "general"
+            "developer",
+            "product"
           ],
           "use_cases": [
             "사람에게 결정 요청",
             "승인 요청 전달",
-            "진행 상황 알림",
-            "답변에 따른 작업 재개"
+            "진행 상황 업데이트",
+            "응답 기록과 재개"
           ]
         },
-        "use_when": "에이전트가 사람에게 결정이나 승인을 구해야 하는데 터미널 밖에서 답을 받아야 할 때"
+        "use_when": "에이전트가 사람에게 결정이나 승인을 받아야 하는데 터미널 질문 대신 등록된 담당자에게 요청을 보내야 할 때"
       }
     },
     "n1arko/redaktura-skills:design/SKILL.md": {
@@ -34023,31 +34054,31 @@
     "scottstts/threejs-awesome-graphics-agent-skills:skills/threejs-procedural-animation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "09cbfeee54cfddbbe29f5f8ebea2170bbb749ba5",
+      "skill_md_hash": "85f527f61b7474aacf586c1f4ed6e681a4ac9261",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "For a speed-limited actuator use [strokePlan](scripts/stroke-plan.mjs).",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "frontend",
-        "summary_ko": "Three.js 장면에서 발사 궤적, 단계 전환, 도킹, 파편 분리 같은 물체 움직임을 시간과 좌표계 기준으로 설계하고 구현하는 방법을 안내합니다. 단계별 상태를 먼저 정하고 위치와 방향을 좌표계에서 계산하며, 스프링 수렴 뒤에는 정확한 최종 자세로 맞춥니다. 재생 시 상태 초기화와 프레임 속도와 무관한 움직임 처리도 다룹니다.",
+        "summary_ko": "Three.js에서 단계별 상태와 좌표계를 먼저 정한 뒤 발놀림, 관절 기구, 발사 궤적, 도킹, 잔해 움직임 같은 절차형 애니메이션을 만드는 방법을 안내합니다. 경과 시간 기준으로 움직임을 계산하고, 회전과 이동을 분리하며, 조건에 맞는 접촉과 속도 제한 계획을 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
             "Three.js 애니메이션",
-            "발사 궤적 연출",
-            "도킹 동작 구현",
-            "파편 분리 효과"
+            "절차형 모션",
+            "캐릭터 발놀림",
+            "도킹 궤적",
+            "쿼터니언 회전"
           ]
         },
-        "use_when": "우주선 발사나 도킹처럼 여러 단계로 이어지는 3D 물체 움직임을 프레임 속도와 상관없이 재현 가능하게 만들어야 할 때"
+        "use_when": "Three.js 장면에서 캐릭터 발놀림이나 기계 부품 움직임을 프레임 수가 아닌 시간 기준으로 자연스럽게 만들어야 할 때"
       }
     },
     "seanj1ang/design-judge-skills:skills/design-judge-shared/SKILL.md": {
@@ -37580,30 +37611,31 @@
     "themattberman/scrollclaw:animate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "035784e65233c785b4ef2e57e55950190b91399f",
+      "skill_md_hash": "65188345e906c3b6d9d32af34e79cdd5965923dd",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "fal-ai/kling-video/v3/pro/image-to-video",
-        "category": "design",
+        "account_evidence": "Shows a cost estimate and waits for approval before spending.",
+        "category": "marketing",
         "code_evidence": "bash \"$SKILL_DIR/scripts/generate-clip.sh\" \\",
-        "network_evidence": "Kling 3 Pro by default, Kling 4.0 with --tier premium",
+        "network_evidence": "bash \"$SKILL_DIR/scripts/generate-clip.sh\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "승인된 첫 프레임 이미지를 바탕으로 대본의 대사에 맞춰 입 모양과 음성이 함께 나오는 말하는 인물 영상 클립을 만듭니다. 생성 전에 예상 비용을 먼저 보여 주고 승인을 받은 뒤 실행하며, 클립마다 생성 기록을 남깁니다.",
+        "subcategory": "social-media",
+        "summary_ko": "승인된 첫 프레임 이미지를 바탕으로 대사에 맞춰 입 모양과 음성이 함께 나오는 인물 말하기 클립을 만듭니다. 생성 전에 예상 비용을 먼저 보여 주고 사용자의 승인을 받은 뒤에만 실행합니다. 대사 한 덩이는 한 번의 촬영 컷으로 만들고, 제품 시연 장면은 별도 모드로 생성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "marketer"
+            "marketer",
+            "designer"
           ],
           "use_cases": [
-            "A-roll 영상 생성",
-            "말하는 인물 클립",
-            "숏폼 영상 제작"
+            "인물 말하기 영상",
+            "A-roll 클립 생성",
+            "숏폼 영상 제작",
+            "립싱크 영상"
           ]
         },
-        "use_when": "승인된 첫 프레임으로 대본 대사가 들어간 A-roll 말하기 영상을 만들어야 할 때"
+        "use_when": "승인된 첫 프레임과 A-ROLL 대본이 준비되어 크리에이터가 대사를 말하는 영상 클립을 만들어야 할 때"
       }
     },
     "themattberman/seo-kit:skills/seo-agent/SKILL.md": {
@@ -38247,6 +38279,94 @@
           ]
         },
         "use_when": "위키 페이지가 늘어나 태그가 흩어지고 스키마와 인덱스가 어긋나서 전체 위키를 한 번에 점검해야 할 때"
+      }
+    },
+    "tracecathq/tracecat:examples/001-distributed-alerting/skills/detection-event-case-lifecycle/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "eebc4a79f03bbb09df082c069c4772f318e65f78",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "The configured credential already lands in your organisation's security audit account through `<your-read-only-audit-role>`",
+        "category": "security",
+        "code_evidence": "Load when the prompt starts with \"Detection event <alert_id>\" followed by the alert as JSON.",
+        "network_evidence": "With the SIEM MCP, read the source records the rule matched",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "security-review",
+        "summary_ko": "SIEM에서 들어온 탐지 이벤트 하나를 읽고 중복 여부를 확인한 뒤, 기존 케이스에 붙이거나 새 케이스를 만듭니다. 연관된 이벤트를 SIEM에서 조사해 판단을 정리하고, 케이스 설명과 Slack 카드, 요약, 증거 표, 담당자 확인 요청을 작성합니다. 이미 게시되었거나 담당자가 결정한 케이스는 건드리지 않고 멈춥니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "탐지 경보 분류",
+            "보안 케이스 작성",
+            "Slack 알림 게시",
+            "AWS 이벤트 조사"
+          ]
+        },
+        "use_when": "SIEM 탐지 경보가 반복해서 들어와 같은 케이스로 묶고 Slack에 공유할 조사 결과가 필요할 때"
+      }
+    },
+    "tracecathq/tracecat:examples/001-distributed-alerting/skills/guardduty-case-lifecycle/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f879d422becc6129b8cacac016cb07517f02289a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "The configured credential already lands in your organisation's security audit account through `<your-read-only-audit-role>`, so leave `role_arn` empty.",
+        "category": "security",
+        "code_evidence": "Load when the prompt hands you a GuardDuty finding to triage",
+        "network_evidence": "Call `guardduty` `get_findings` in that region with `{\"DetectorId\": <detector_id>, \"FindingIds\": [<finding_id>]}`.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "GuardDuty 탐지 결과 하나를 받아 AWS에서 세부 내용을 조회하고, 유형에 맞는 가설로 조사해 Tracecat 케이스를 만들거나 기존 케이스에 붙입니다. 이미 사람이 판단한 케이스는 건드리지 않고, 새 탐지만 기록합니다. 결과는 Slack 알림 카드, 요약, 증거 표, 담당자 확인 요청으로 정리해 게시하며 AWS 자원은 읽기 전용으로만 확인합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "GuardDuty 탐지 분류",
+            "보안 케이스 관리",
+            "Slack 보안 알림",
+            "AWS 침해 사고 조사"
+          ]
+        },
+        "use_when": "GuardDuty 탐지 결과가 들어와 케이스로 정리하고 Slack에 공유해야 할 때"
+      }
+    },
+    "tracecathq/tracecat:examples/001-distributed-alerting/skills/hypothesis-driven-triage/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "35d611c5a7c001d9b1c7cc3424a9320d98ade4d9",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "Fetch the raw finding JSON with boto3 as guardduty-case-lifecycle stage 1 describes",
+        "network_evidence": "Enrich every external indicator, whether or not it came up in a SIEM query.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "Tracecat 케이스에 묶인 AWS GuardDuty 탐지 항목들을 가설 질문 중심으로 분류합니다. 탐지 유형에 맞는 판단 질문을 세우고 SIEM과 이전 케이스로 답한 뒤, 근거에 따라 열림, 정상, 에스컬레이션 중 하나의 판정을 남깁니다. 답하지 못한 항목은 누가 확인해야 하는지와 함께 기록합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "GuardDuty 탐지 분류",
+            "보안 사고 triage",
+            "클라우드 위협 판단"
+          ]
+        },
+        "use_when": "Tracecat에 들어온 GuardDuty 탐지 케이스를 처음 열어 정상인지 위협인지 판단해야 할 때"
       }
     },
     "trailhq/trail-code:plugin/skills/join/SKILL.md": {
@@ -40939,30 +41059,30 @@
     "whawkinsiv/solo-founder-skills:skills/domain-name/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1b64becad2c12ede6fb0e18394c75c589b2eb0a9",
+      "skill_md_hash": "68744f0f397cb5895488ac9388193306811f3a05",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
-        "code_evidence": "python3 scripts/check-availability.py foothold.dev traction.com momentum.app",
-        "network_evidence": "The script checks DNS first (a nameserver record proves a domain is taken, fast and free), then the registry's RDAP record",
+        "category": "marketing",
+        "code_evidence": "Read `references/availability.md` and follow it.",
+        "network_evidence": "Tell the founder that the check sends the candidate names to public DNS and to rdap.org.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "제품이나 회사 이름을 정해야 할 때, 제품이 하는 여러 일과 고객이 얻는 결과를 바탕으로 이름 후보를 20~30개 만들고 10가지 기준으로 점수를 매겨 줍니다. 이후 상위 후보의 도메인이 쓸 수 있는지 DNS와 RDAP로 확인하고, 최종 후보마다 장단점과 판단 질문을 정리해 창업자가 직접 고르도록 돕습니다. 이름 자체의 완성도를 먼저 보고 도메인은 나중에 확인하는 순서로 진행합니다.",
+        "subcategory": "advertising",
+        "summary_ko": "제품이나 회사 이름 후보를 열 가지 기준으로 점수 매겨 순위표로 정리하고, 살아남은 이름마다 도메인을 쓸 수 있는지 확인해 줍니다. 개념이 먼저 좋고 이름이 그다음이며 도메인은 마지막이라는 순서를 지키도록 후보를 만들고 줄입니다. 최종 선택은 창업자가 하도록 후보별 장단점과 가르는 질문을 정리합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "general",
+            "product",
             "marketer"
           ],
           "use_cases": [
-            "제품 네이밍",
+            "제품 이름 짓기",
             "도메인 가용성 확인",
-            "브랜드 이름 후보 평가"
+            "회사 이름 후보 평가"
           ]
         },
-        "use_when": "제품 이름을 정해야 하는데 원하는 .com 도메인이 쓸 수 있는지 확인하고 싶을 때"
+        "use_when": "제품이나 회사 이름을 정해야 하는데 쓸 수 있는 .com 도메인을 찾아야 할 때"
       }
     },
     "whitetowerai/cut-as-code:skills/video-add-b-roll/SKILL.md": {
@@ -43193,6 +43313,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "b9f90686d876bb939f286e922b0aaa738fe4d012"
+    },
+    "jha0313/svdev-skills:chief-recap/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "copied from source",
+      "skill_md_hash": "7544756a9216142c383c1d45da192d9e736f46e4"
     },
     "jtydhr88/japanese-composition-skills:plugins/japanese-composition/skills/jp-arrangement/SKILL.md": {
       "prompt_version": "v6",

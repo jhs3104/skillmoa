@@ -874,34 +874,34 @@
         "use_when": "읽어 둔 글이나 자료 한 편을 기존 노트 체계에 주장 단위로 나눠 연결까지 한 번에 넣어야 할 때"
       }
     },
-    "agentii-ai/agentii-investment-intelligence:marketplace-beachhead/plugins/bio-pharm/skills/agentii/fda-catalyst-vaccines/SKILL.md": {
+    "agentii-ai/agentii-investment-intelligence:plugins/agentii-plugin/skills/business-model/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b4a39d71a306caf511f4e08d26215052d50d5a37",
+      "skill_md_hash": "14bced513bccc552f45b2d43a0827504c97d3284",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "agentii 데이터 플랫폼 MCP 연결이 필요합니다.",
         "category": "finance",
-        "code_evidence": null,
-        "network_evidence": "Retrieval Scope unstructured_document_search",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "investing",
-        "summary_ko": "백신 신약의 FDA 허가와 ACIP 권고라는 두 단계 일정을 한눈에 정리합니다. 제품별 FDA 날짜와 ACIP 투표 상태를 짝지어 캘린더로 보여 주고, 허가만 나고 권고가 빠진 경우를 상업 출시 공백으로 표시합니다. 조달 계약과 출고 검정 같은 이정표도 함께 정리하며, 확인되지 않은 날짜나 금액은 기록하지 않고 공백으로 남깁니다.",
+        "code_evidence": "python3 \"$KIT/scripts/validation_gate.py\" --artifact <draft-path> --json",
+        "network_evidence": "search_sec_filings",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "financial-analysis",
+        "summary_ko": "기업이 무엇을 팔고 어떻게 돈을 버는지 공시 자료를 바탕으로 정리합니다. 사업 모델 유형을 분류하고, 제품과 유통 채널, 고객 구분, 매출 구성과 집중도를 살펴보며, 시장 규모와 경쟁 위치, 주요 임원의 경력과 변동도 함께 다룹니다. 최근 4개 분기의 연간 보고서와 분기 보고서를 기준으로 구조를 파악해 보고서 형태로 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "백신 촉매 일정",
-            "ACIP 권고 추적",
-            "FDA 허가 검토",
-            "백신 조달 이정표"
+            "사업 모델 분석",
+            "매출 구성 파악",
+            "유통 채널 분석",
+            "경쟁 포지션 분석"
           ]
         },
-        "use_when": "백신 종목의 FDA 허가 이후 ACIP 권고 일정과 출시 가능 시점을 함께 확인해야 할 때"
+        "use_when": "특정 상장사의 수익 구조와 판매 채널을 공시 자료로 빠르게 파악해야 할 때"
       }
     },
     "agentlas-ai/agentlas-os:.agents/skills/agentlas-cloud/SKILL.md": {
@@ -3088,7 +3088,7 @@
     "armelhbobdad/bmad-module-skill-forge:skills/skf-analyze-source/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fc83bf40341176a7242f0b5d4c5653308d455229",
+      "skill_md_hash": "7c96212dfef85c7f4926a5a927a43a4dccc21746",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -3098,7 +3098,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "큰 저장소나 여러 서비스로 이루어진 프로젝트에서 스킬로 만들 만한 독립 단위를 찾아 줍니다. 각 단위의 외부 노출 함수와 연동 지점을 매핑한 뒤, 추천 순위와 함께 스킬 브리프 파일을 만들어 기존 프로젝트를 스킬 체계에 편입하는 출발점을 제공합니다. 대화형으로 단계마다 확인하며 진행하고, 자동 모드에서는 단일 스킬이나 모노레포 분할 등 조건에 따라 경로를 고릅니다.",
+        "summary_ko": "큰 저장소나 여러 서비스로 이루어진 프로젝트에서 스킬로 만들 만한 독립 단위를 찾아내고, 각 단위의 내보내기와 연동 지점을 정리합니다. 결과로 단위별 추천 스킬 브리프 파일을 만들어 기존 프로젝트를 스킬 체계에 편입하는 출발점으로 쓸 수 있습니다. 실행 전 설정을 확인하고, 자동 모드에서는 범위를 좁혀 처리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3106,11 +3106,11 @@
           ],
           "use_cases": [
             "스킬 후보 발굴",
-            "코드베이스 분석",
+            "프로젝트 구조 분석",
             "스킬 브리프 생성"
           ]
         },
-        "use_when": "기존 대형 저장소를 여러 AI 에이전트 스킬로 나눌 후보를 찾고 싶을 때"
+        "use_when": "여러 서비스로 나뉜 기존 저장소에서 어떤 부분을 스킬로 만들면 좋을지 정하고 싶을 때"
       }
     },
     "arnabbagxd/brand-building-skills:skills/brand-measurement/SKILL.md": {
@@ -17061,32 +17061,31 @@
     "jamditis/claude-skills-journalism:okf-wiki/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1304d14f0d372083399230ac1e3f196097d9af3a",
+      "skill_md_hash": "0eec5906e32c3bd1b6008a9c8b834e93053db552",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "GitHub wiki 게시를 쓰려면 Playwright로 연 브라우저에서 로그인한 GitHub 웹 세션 파일이 필요합니다.",
+        "account_evidence": null,
         "category": "other",
         "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/scaffold.py\" ./my-knowledge-base \\",
-        "network_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/gh-wiki-bootstrap.py\" owner/repo --state /path/to/gh_state.json",
+        "network_evidence": "- **Playwright with Chromium installed:** `pip install playwright && playwright install chromium`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "markdown 파일과 YAML 메타데이터로 기존 문서, 메모, 저장소 내용을 한 개념당 한 파일 구조의 지식 베이스로 정리해 줍니다. 제목과 섹션을 정한 뒤 프로젝트 골격을 만들고, 자료에서 개념을 나눠 작성하며, 검증 도구가 통과할 때까지 점검을 반복합니다. 내부용이나 공개용 등 공개 범위에 맞춰 설정을 안내합니다.",
+        "summary_ko": "회사나 팀의 문서, 메모, 저장소 내용을 한 주제당 한 파일의 마크다운 지식 베이스로 정리해 줍니다. 각 항목에는 출처와 확인 날짜가 붙고, 디렉터리마다 목차 파일이 만들어지며, 검증 도구가 형식을 통과하는지 확인합니다. 시작할 때 대상과 섹션을 물어본 뒤 뼈대를 만들고, 원하면 기존 자료를 바탕으로 항목을 작성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "researcher",
-            "product"
+            "general",
+            "researcher"
           ],
           "use_cases": [
             "지식 베이스 구축",
-            "위키 구조화",
-            "문서 정리",
-            "의사결정 기록"
+            "사내 위키 정리",
+            "출처 관리",
+            "문서 구조화"
           ]
         },
-        "use_when": "흩어진 팀 문서나 메모를 출처가 붙은 개념 단위 위키로 정리하고 싶을 때"
+        "use_when": "팀 문서나 회의 메모를 출처가 붙은 주제별 파일로 나눠 사내 위키로 정리해야 할 때"
       }
     },
     "jamesdimachkie/make-the-film:skills/make-the-film/SKILL.md": {
@@ -17522,34 +17521,6 @@
           ]
         },
         "use_when": "폰에 있는 앱에서 확인하거나 조작해야 하는데 컴퓨터에서 직접 할 수 없을 때"
-      }
-    },
-    "jha0313/skills_repo:eval-writer/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "9cd09dd3e04ddb401de644f6515e543135180e7b",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "uv run <evaluator>/scripts/evaluate.py prepare <target-read-path> [--source <target-source-path>] [--basic|--deep] [--binary]",
-        "network_evidence": "의존성이 없으면 새 디렉터리에 `git clone https://github.com/jha0313/skills_repo.git` 후 eval-writer·skill-evaluator 전체 폴더를 함께 설치하도록 안내하고 멈춘다.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "설치된 에이전트 스킬이 어떤 계약을 지켜야 하는지 찾아, 서로 다른 평가 사례와 루브릭으로 바꿔 주는 도구입니다. 대상 스킬의 지침을 읽고 트리거, 산출물, 도구 요구를 대조해 평가 기준 파일을 만들고, 기존 백업과 검토 표를 남깁니다. 평가 기준을 만드는 데서 멈추며 대상 스킬을 실행하거나 채점하지는 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "스킬 평가 기준 작성",
-            "eval 사례 설계",
-            "루브릭 작성"
-          ]
-        },
-        "use_when": "설치한 스킬을 바꾸기 전에 어떤 상황에서 동작해야 하는지 재현 가능한 테스트 기준을 만들어야 할 때"
       }
     },
     "jiahao-shao1/sjh-skills:skills/bibtex-fetch/SKILL.md": {
@@ -20165,17 +20136,17 @@
     "lambdatest/kane-cli:.agents/skills/kane-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2909d784550b67b1f294be3887336c76058d1242",
+      "skill_md_hash": "5b1b3fc2421be589d53506368337edba4ef0c9a2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Kane CLI 사용을 위해 kane-cli login으로 로그인해야 합니다",
+        "account_evidence": "kane-cli login --oauth",
         "category": "testing",
-        "code_evidence": "KANE_CLI_USER_AGENT=<your-runtime> kane-cli run \"<objective>\" --agent <other-flags>",
-        "network_evidence": "Go to https://app.example.com and verify login page loads",
+        "code_evidence": "sh \"<skill dir>/scripts/preflight.sh\"",
+        "network_evidence": "kane-cli login --oauth",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "웹 화면이나 모바일 앱을 실제 브라우저·기기에서 자연어 목표대로 실행해 기능 동작을 확인하고, 실행 결과를 요약해 보여 줍니다. 요구사항 문서로부터 검증 시나리오와 실행 가능한 테스트 파일을 만들고, 실행마다 증거 묶음을 남겨 어떤 기준이 검증됐는지 추적할 수 있습니다. 팀 공유 프로젝트와 Test Manager 연동도 지원합니다.",
+        "summary_ko": "Kane CLI로 웹과 모바일 앱의 사용자 흐름을 자연어 목표대로 실행해 기능이 제대로 동작하는지 확인합니다. PRD나 명세 문서를 바탕으로 요구사항별 테스트 케이스를 설계하고 실행 결과의 증거 묶음과 커버리지를 함께 남길 수 있습니다. 실행 결과는 통과·실패와 실패 단계, 캡처된 스크린샷으로 정리해 보여줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20186,10 +20157,10 @@
             "E2E 테스트",
             "회귀 테스트",
             "배포 후 점검",
-            "요구사항 기반 테스트 생성"
+            "테스트 케이스 생성"
           ]
         },
-        "use_when": "배포 후 로그인이나 결제 같은 핵심 화면 흐름이 실제 브라우저에서 동작하는지 확인해야 할 때"
+        "use_when": "기능을 바꾼 뒤 실제 브라우저에서 로그인이나 결제 같은 흐름이 끝까지 되는지 확인해야 할 때"
       }
     },
     "langfuse/langfuse:.agents/skills/analyze-cloud-costs/SKILL.md": {
@@ -22915,17 +22886,17 @@
     "maxritter/qualitylayer:qualitylayer/src/skills/ql-artifact/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1f697b4ef5e448b4fc8a627a5fd5f9a75e813ce9",
+      "skill_md_hash": "a397bbacd5c77b26745929443b44db94eb09f20b",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Without a ShipStatic key the link ends after about three days and cannot be deleted; with one, `--days <n>` or `--no-end` sets its end",
+        "account_evidence": "Without a ShipStatic key the link ends after about three days and cannot be deleted; with one, `--days <n>` or `--no-end` sets its end,",
         "category": "design",
-        "code_evidence": "qualitylayer artifact check <name> --render",
-        "network_evidence": "qualitylayer artifact share <name> [--project] [--password]",
+        "code_evidence": "qualitylayer design inspect <name>",
+        "network_evidence": "`qualitylayer artifact share <name> [--project] [--password]` (for a task's pages `plan share` or `verify share`) puts the page online with its source and open comments.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "QualityLayer 프로젝트 안에서 화면 시안, 문서, 프로토타입 같은 아티팩트를 만들고 열고 고치는 작업을 돕습니다. 프로젝트의 기존 구성 요소와 규칙을 먼저 확인한 뒤 초안을 작성하고, 렌더링과 스크린샷으로 점검하며, 검토 결과를 반영합니다. 이름 변경, 복사, 보관, 삭제 같은 관리도 할 수 있습니다. 워크플로 전체를 시작하지는 않습니다.",
+        "summary_ko": "QualityLayer에서 디자인 시안, 화면 프로토타입, 문서형 산출물을 만들고 열고 수정하는 작업을 돕습니다. 산출물을 검토해 문제점을 정리하고, 화면 캡처와 토큰 점검으로 결과를 확인하며, 이름 변경·복사·보관·삭제 같은 관리 작업도 처리합니다. 공유는 사용자가 요청할 때만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -22933,13 +22904,13 @@
             "developer"
           ],
           "use_cases": [
-            "화면 시안 작성",
-            "프로토타입 제작",
-            "아티팩트 검토",
-            "디자인 산출물 관리"
+            "디자인 시안 작성",
+            "화면 프로토타입 검토",
+            "산출물 관리",
+            "피드백 반영"
           ]
         },
-        "use_when": "QualityLayer 프로젝트에서 화면 시안이나 문서 초안을 만들거나 기존 아티팩트에 피드백을 반영해야 할 때"
+        "use_when": "QualityLayer에서 만든 화면 시안을 여러 상태별로 캡처해 확인하고 피드백을 반영해야 할 때"
       }
     },
     "maxvaega/awesome-skills:app-analytics-strategist/SKILL.md": {
@@ -31610,31 +31581,30 @@
     "reticlehq/reticle:skills/audit-my-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6c52c1e9113be00cf8b17b55b7db0034df7118ba",
+      "skill_md_hash": "c3b896f5bc2156e039f9bba24bfe9cca8daa71ee",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`.",
-        "network_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`.",
+        "code_evidence": "reticle_run({ tool: \"reticle_capabilities\", args: { sessionId } })",
+        "network_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`. Everything else: `curl https://docs.reticle.sh/llms.txt`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "Reticle로 실행 중인 웹 앱의 도달 가능한 컨트롤을 차례로 눌러, 반응 없는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면이 어긋난 곳을 찾아 줍니다. 한 번도 건드리지 않은 컨트롤과 검증이 없는 저장된 흐름도 함께 보여 줘서 점검이 어디까지 닿았고 어디가 비었는지 알 수 있습니다. 결과는 실제 문제, 미확인 항목, 원래부터 있던 오류로 나누어 정리합니다.",
+        "summary_ko": "Reticle로 실행 중인 웹 앱의 화면 컨트롤을 차례로 눌러, 반응하지 않는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면이 어긋난 곳을 하나의 보고서로 정리합니다. 아직 누르지 않은 컨트롤과 검증 단계가 없는 플로우도 함께 알려 주어 점검이 어디까지 끝났는지 확인할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "웹 앱 스모크 테스트",
+            "스모크 테스트",
             "배포 전 점검",
-            "버튼 동작 확인",
-            "API와 화면 비교"
+            "죽은 버튼 찾기",
+            "API와 화면 불일치 점검"
           ]
         },
-        "use_when": "배포 전이나 큰 병합 뒤에 코드를 몰라도 웹 앱 전체가 여전히 동작하는지 한 번에 점검해야 할 때"
+        "use_when": "배포 전이나 큰 병합 뒤에 코드 구조를 몰라도 실행 중인 웹 앱 전체가 정상인지 한 번에 확인해야 할 때"
       }
     },
     "rfxlamia/skillkit:skills/skillkit-help/SKILL.md": {
@@ -34954,17 +34924,17 @@
     "sliday/genealogy-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5388f1f4516421ad335fdd694ca65f7f03b6012d",
+      "skill_md_hash": "36787ddc47f3fcdfae2df78076166815fd6fffa4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Leave login, payments and restricted downloads to the user.",
         "category": "research",
         "code_evidence": "Run `python3 scripts/NAME.py --help` for options.",
-        "network_evidence": "Stop site automation across workers on a block or rate limit.",
+        "network_evidence": "Prefer permitted [APIs and exports](references/source-access-catalog.md) or [archive viewers and IIIF](references/iiif-views.md).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "가계 조사를 하는 사람이 교회 기록, 호적, 인구조사, 군적 같은 자료를 찾고 읽도록 돕습니다. 필사본과 스캔을 판독하고 인용과 근거 등급을 정리하며, 원본 확인 필요 여부와 기록 간 충돌을 표시합니다. 필요하면 GEDCOM 수정안과 가계 보고서 초안을 만듭니다. 질문이 간단하면 채팅으로 바로 답하고, 조사 사건은 추적표에 나눠 기록합니다.",
+        "summary_ko": "이민, 전쟁, 강제 이주 등으로 국경을 넘나든 조상의 기록을 여러 언어와 나라의 자료에서 찾아 정리하는 스킬입니다. 손글씨 교회 기록, 호적, 인구조사, 군적 같은 원본 스캔을 읽어 옮기고, 근거 등급과 출처 위치를 붙여 가계를 정리합니다. 사용자의 질문 범위에 맞춰 짧은 답변부터 사례 파일과 최종 보고서까지 단계를 나눠 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34972,14 +34942,13 @@
             "general"
           ],
           "use_cases": [
-            "가계 조사",
+            "족보 조사",
             "고문서 판독",
-            "기록 인용",
-            "GEDCOM 검증",
-            "가계 보고서"
+            "가계도 정리",
+            "기록 출처 인용"
           ]
         },
-        "use_when": "교회 기록의 필사본을 읽고 조상의 출생 날짜와 부모 이름을 확인해야 할 때"
+        "use_when": "여러 나라에 흩어진 조상의 교회 기록이나 호적 스캔을 판독하고 근거와 함께 가계도를 정리해야 할 때"
       }
     },
     "smartworldarafath/rea_skill:skills/awesome-hacking-resources/SKILL.md": {
@@ -37848,6 +37817,36 @@
         "use_when": "Python에서 cognee를 처음 설치하고 remember와 recall이 동작하는 최소 예제를 직접 실행해 보고 싶을 때"
       }
     },
+    "tracecathq/tracecat:examples/001-distributed-alerting/skills/case-output/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "16d7e312fe55fd1880548392484ba67e5a25c439",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Slack and Tracecat case access is required through the environment, and the case tool posts to Slack.",
+        "category": "security",
+        "code_evidence": "Assemble the description in exactly this order, with a blank line between parts.",
+        "network_evidence": "A mention of the bot in a Slack thread reaches you through slack-case-threads, which reads the thread from Slack and finds the case.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "security-review",
+        "summary_ko": "GuardDuty 알림이 발생했을 때 보안팀이 1분 안에 판단할 수 있도록 케이스 설명, Slack 카드, 브리프, 증거 표를 정해진 형식으로 작성하는 스킬입니다. 조사 결과가 무엇을 확인했고 무엇이 남았는지, 누가 관련됐는지 불명확한지, 케이스를 닫으려면 무엇이 필요한지를 자기 말로 정리합니다. Tracecat 케이스 스레드의 답글도 같은 기준으로 작성합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "GuardDuty 케이스 보고서",
+            "Slack 알림 작성",
+            "보안 사건 조사 요약",
+            "증거 표 정리"
+          ]
+        },
+        "use_when": "GuardDuty 알림 케이스의 설명과 Slack 알림 카드를 보안팀이 바로 판단할 수 있는 형식으로 정리해야 할 때"
+      }
+    },
     "tradermonty/claude-trading-skills:skills/breakout-breadth-analyzer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -38491,6 +38490,36 @@
           ]
         },
         "use_when": "회의 녹음과 메모, 화이트보드 사진이 흩어져 있어 회의록과 액션 아이템을 한 문서로 정리해야 할 때"
+      }
+    },
+    "una/unslop-ui:skills/unslop-ui/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d50ef0d24f6a2c02ce0477d1b6f0d4c10b086406",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Measure, don't eyeball. Read element positions from the page (`getBoundingClientRect`) and list left edges, right edges and the gaps between neighbours.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "화면에서 AI가 만든 듯 보이게 하는 장식, 모호한 문구, 과한 버튼과 배지, 어긋난 정렬과 간격, 불필요한 알림과 애니메이션 같은 습관 50가지를 찾아 고치는 방법을 안내합니다. 화면을 실제 너비와 상태별로 확인하고, 위치와 간격을 수치로 재어 불일치를 줄인 뒤, 쓸모없는 요소를 덜어내는 순서로 진행합니다. 마지막에는 화면별로 바뀐 점과 일부러 남긴 부분을 정리해 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "UI 정리",
+            "화면 리뷰",
+            "정렬과 간격 개선",
+            "문구 다듬기"
+          ]
+        },
+        "use_when": "만든 화면이 템플릿처럼 보이거나 정렬과 간격이 들쭉날쭉해서 정리가 필요할 때"
       }
     },
     "unbrowse-ai/unbrowse:skills/unbrowse-map/SKILL.md": {
@@ -41283,7 +41312,7 @@
     "yeachan-heo/oh-my-claudecode:skills/agent-doc-discipline/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "47e9c272c94d76fa7af0095f717495c98a226250",
+      "skill_md_hash": "8e1e70983ad758c0f3a4e02440a22085f0a5f771",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -41293,7 +41322,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "에이전트가 읽고 바로 행동할 수 있도록 스펙, 티켓, 규칙 문서 같은 에이전트용 문서를 쓰거나 고칠 때 지켜야 할 작성 원칙을 정리해 줍니다. 각 규칙은 확인 가능한 조건과 이유를 함께 담고, 실행 순서는 앞에, 참고 내용은 뒤에 두도록 안내합니다. 문서를 마치기 전 점검 항목도 제시합니다.",
+        "summary_ko": "에이전트가 읽고 바로 행동할 수 있도록 CLAUDE.md, 명세, 티켓, 스킬 파일 같은 문서를 작성하거나 고칠 때 지켜야 할 기준을 정리합니다. 독자가 이전 대화를 모른 채 문서만 읽어도 판단할 수 있게 규칙, 이유, 완료 조건, 다음 행동을 명확히 쓰도록 안내합니다. 작성한 문서가 기준을 충족하는지 확인하는 점검 목록도 함께 제공합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41302,12 +41331,12 @@
           ],
           "use_cases": [
             "에이전트 문서 작성",
-            "CLAUDE.md 관리",
-            "스펙 작성",
-            "스킬 파일 작성"
+            "스킬 파일 편집",
+            "CLAUDE.md 정리",
+            "문서 품질 점검"
           ]
         },
-        "use_when": "에이전트가 읽고 실행할 CLAUDE.md나 스펙, 티켓 문서를 새로 쓰거나 고쳐서 새 세션이 설명만 보고 작업할 수 있어야 할 때"
+        "use_when": "에이전트가 읽고 실행할 CLAUDE.md나 스킬 파일을 새로 쓰거나 고쳐서 새 세션이 대화 없이도 따를 수 있어야 할 때"
       }
     },
     "yellow-hammer/skills-onescript:skills/autumn-cli/SKILL.md": {
@@ -42078,29 +42107,30 @@
     "yuwen-cool/actions-speedup:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "88bf27f5b568031a8870337bb3bbd0fd4fe7a708",
+      "skill_md_hash": "6c1acc7161b07043c1499a4e1d45aeb102bccb9f",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "They need an authenticated `gh` and Python 3.9+, standard library only.",
+        "account_evidence": null,
         "category": "devops",
-        "code_evidence": "python3 <skill>/scripts/ci_diagnose.py --repo owner/name --root <local checkout> --limit 60",
-        "network_evidence": "python3 <skill>/scripts/ci_diagnose.py --repo owner/name --root <local checkout> --limit 60",
-        "requires_external_account": true,
+        "code_evidence": "Use standard-library Python 3.9+ under this skill's `scripts/` directory.",
+        "network_evidence": "- **GitHub Actions** — when Actions is actually in scope, also follow [references/github-actions.md](references/github-actions.md) for its run history, workflow scan, checklist and required checks. Re",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "deployment",
-        "summary_ko": "GitHub Actions CI가 왜 느린지 실행 기록과 로그로 찾아내고, 가장 오래 걸리는 단계의 원인을 따라가 대기 시간을 줄여 줍니다. 변경 전후를 비교해 테스트 수나 검사 범위를 줄이지 않고 속도를 올렸는지 확인하는 방식으로 진행됩니다. 체크리스트 점검과 깊이 있는 원인 분석을 함께 하며, 각 항목에 대한 판정과 근거를 보고서로 정리합니다.",
+        "subcategory": "monitoring",
+        "summary_ko": "로컬이나 CI에서 빌드, 테스트, 타입 검사가 느린 이유를 찾아 줍니다. 대기 시간, 반복 실행, 불필요한 검사, 캐시 재사용 여부를 단계별로 측정하고, 가장 효과가 큰 변경을 하나씩 실험해 개선 효과를 비교합니다. 필수 검사는 유지하며 결과를 근거와 함께 짧은 결정으로 정리합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "GitHub Actions 속도 개선",
-            "CI 대기 시간 단축",
-            "CI 실행 시간 분석"
+            "빌드 속도 개선",
+            "테스트 시간 단축",
+            "CI 대기 시간 분석",
+            "캐시 재사용 점검"
           ]
         },
-        "use_when": "PR 검사 대기가 길어 CI 실행 시간을 줄이고 싶은데 원인을 모를 때"
+        "use_when": "테스트와 빌드가 매번 오래 걸려 개발 피드백이 느려졌을 때 원인을 측정하고 개선안을 찾아야 할 때"
       }
     },
     "zaferayan/app-store-screenshot-skill:skills/app-store-screenshot/SKILL.md": {

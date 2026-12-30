@@ -773,30 +773,29 @@
     "accesslint/skills:plugins/accesslint/skills/accessibility-fix/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "70edad233e0e7d175d102f2e592e6df18635be4a",
+      "skill_md_hash": "46ac53f45348f33e51c7fbcb98059ce33f55238d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "For an authenticated session, have the user start a headed debuggable Chrome (`npx @accesslint/chrome ensure --headed`)",
-        "network_evidence": "- A target (URL, config target name, files, or a directory): audit it first for the baseline, then fix.",
+        "code_evidence": "- For a URL, named target or HTML file, run `npx -y @accesslint/cli@latest scan \"$TARGET\" --format json`.",
+        "network_evidence": "- For a URL, named target or HTML file, run `npx -y @accesslint/cli@latest scan \"$TARGET\" --format json`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "accessibility",
-        "summary_ko": "웹 페이지나 HTML 파일에서 WCAG 2.2 기준 접근성 위반을 찾아 고칩니다. 수정 전에 현재 상태를 기록하고, 기계적으로 고칠 수 있는 항목은 바로 반영하며, 시각이나 문맥 판단이 필요한 항목은 TODO로 남깁니다. 수정 후 같은 점검을 다시 돌려 대상 위반이 사라졌는지, 새 위반이 생기지 않았는지 확인합니다. 점검 결과 목록을 받아 수정하는 데 쓰이며, 문제를 새로 찾는 기능은 없습니다.",
+        "summary_ko": "AccessLint 플러그인의 접근성 수정 스킬로, 웹 페이지의 WCAG 2.2 접근성 위반을 고칩니다. 점검 결과 목록을 받거나 대상 URL과 파일을 먼저 검사해 기준선을 잡은 뒤, 기계적으로 고칠 수 있는 항목은 수정하고 시각이나 문맥 판단이 필요한 항목은 TODO로 남깁니다. 수정 후 같은 검사를 다시 실행해 위반이 사라졌고 새 위반이 없는지 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "developer"
           ],
           "use_cases": [
-            "웹 접근성 위반 수정",
-            "대체 텍스트·라벨 추가",
-            "WCAG 2.2 대응"
+            "웹 접근성 수정",
+            "WCAG 2.2 위반 개선",
+            "대체 텍스트 추가"
           ]
         },
-        "use_when": "접근성 점검 결과 목록을 받아 누락된 대체 텍스트와 라벨을 채워야 할 때"
+        "use_when": "웹 페이지나 HTML 파일에 누락된 대체 텍스트와 레이블 같은 접근성 위반이 많아 한꺼번에 고쳐야 할 때"
       }
     },
     "ace-music/ace-step-skills:skills/acestep-lyrics-transcription/SKILL.md": {
@@ -3880,60 +3879,60 @@
     "ardia-browser/ardia:.agents/skills/optimize-ci/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2679ec0243a3b57a80e483a6be2aacad58dea6ab",
+      "skill_md_hash": "b5518ea5298b92fc6c381c8ffbf90f63e819e584",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "devops",
-        "code_evidence": "python3 .agents/skills/optimize-ci/scripts/audit.py",
-        "network_evidence": "Measure Ardia's GitHub Actions latency, cache health, and Blacksmith spend from live run data",
+        "code_evidence": "python3 scripts/ci/audit.py",
+        "network_evidence": "Run the audit script before reading or editing workflows:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "infrastructure",
-        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 기준으로 CI 지연 시간, 캐시 상태, Blacksmith 러너 비용을 측정하고, 비용과 대기 시간을 가장 많이 줄일 수 있는 항목부터 정리해 줍니다. 제시된 개선안을 적용한 뒤 로컬 검증과 실행 시간 재측정으로 효과를 확인하는 절차를 안내하며, 보안 게이트와 캐시 신뢰 규칙을 깨지 않도록 점검 항목을 함께 제공합니다.",
+        "summary_ko": "Ardia 저장소의 GitHub Actions 실행 기록을 조회해 워크플로별 소요 시간, 캐시 적중률, Blacksmith 러너 비용을 측정하고, 비용과 대기 시간을 가장 많이 줄일 수 있는 부분을 찾아 줍니다. 보안 게이트와 캐시 신뢰 규칙, 테스트 범위를 유지한 채 CI 변경을 적용하고 검증하는 절차까지 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 최적화",
-            "Blacksmith 비용 절감",
-            "GitHub Actions 지연 시간 분석",
-            "캐시 정리"
+            "CI 속도 개선",
+            "CI 비용 분석",
+            "GitHub Actions 캐시 점검",
+            "러너 크기 조정"
           ]
         },
-        "use_when": "CI가 느려졌거나 Blacksmith 러너 청구액을 줄여야 하는데 어느 워크플로부터 손봐야 할지 모를 때"
+        "use_when": "CI가 느려졌거나 Blacksmith 청구 비용을 줄여야 하고, 어떤 워크플로와 단계를 고칠지 근거를 찾아야 할 때"
       }
     },
     "ardia-browser/ardia:.agents/skills/stats/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e17494600673b12a4ecf6b992c8fdb2966558d2c",
+      "skill_md_hash": "77da97f9419bff3b14fa6f0443c8c7f5ed539d8f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If `~/.config/ardia/telemetry.env` is missing, the report says so; ask the owner for it.",
-        "category": "other",
-        "code_evidence": "node scripts/stats.mjs                      # last 24 h",
-        "network_evidence": "It takes about a second and prints the finished report: users and installs (daily, weekly and monthly active",
+        "category": "productivity",
+        "code_evidence": "node scripts/dev/stats.mjs                      # last 24 h",
+        "network_evidence": "node scripts/dev/telemetry-sql.mjs \"<query>; <query>\"",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "business-ops",
-        "summary_ko": "Ardia 앱의 사용자 수, 설치 수, 사이트 방문과 다운로드, 아이폰 Send to my Mac 패널, GitHub 지표, 새로 생긴 오류를 한 번의 명령으로 모아 짧은 보고서로 정리합니다. 기간은 기본 24시간이며 시간이나 날짜 범위를 지정할 수 있고, 지난 실행 이후 바뀐 내용도 함께 보여 줍니다. 차트를 원하면 보고서의 수치로 SVG 그래프를 그려 보여 줍니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Ardia 앱의 사용자 수와 설치 수, 사이트 방문과 다운로드, 휴대폰 Send to my Mac 패널, GitHub 지표, 새로 발생한 오류를 한 번의 실행으로 모아 짧은 보고서로 정리합니다. 지난 실행 이후 변화도 함께 보여 주며, 질문한 항목만 골라 답할 수 있습니다. 도표를 원하면 보고서 수치로 SVG 차트를 만들어 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "product",
-            "marketer"
+            "data"
           ],
           "use_cases": [
             "사용자 지표 확인",
-            "다운로드 현황 점검",
-            "GitHub 지표 확인",
-            "오류 모니터링"
+            "설치 및 다운로드 추이",
+            "오류 모니터링",
+            "성장 점검"
           ]
         },
-        "use_when": "Ardia의 사용자 수나 다운로드가 어떤지 궁금해서 최근 성장 현황을 한눈에 확인하고 싶을 때"
+        "use_when": "Ardia의 사용자 수, 설치 수, 다운로드, 사이트 방문 추이를 오너에게 빠르게 보고해야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/automate-me/SKILL.md": {
@@ -15568,29 +15567,29 @@
     "googlemaps/agent-skills:skills/google-maps-platform-utils/migrating-to-navigation-sdk-play-services-android/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d22dfc941a2945da819a42088c35e1e51caa1bbf",
+      "skill_md_hash": "9df3ba44941a6f8b5a3d703a06920980d6ab50e4",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "(`gradle/libs.versions.toml`), change the library entry there. Keep your",
         "category": "development",
-        "code_evidence": "implementation(\"com.google.android.gms:play-services-navigation:<version>\")",
-        "network_evidence": "implementation(\"com.google.android.gms:play-services-navigation:<version>\")",
-        "requires_external_account": false,
+        "code_evidence": "Run `./gradlew :app:dependencies` and confirm `play-services-maps` no longer",
+        "network_evidence": "Set `<version>` to the latest release. If the project uses a version catalog",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "mobile",
-        "summary_ko": "기존 Android 앱의 Navigation SDK를 독립형 AAR에서 Google Play 서비스 기반 Navigation SDK로 옮기는 절차를 안내합니다. 의존성과 import 패키지 변경, NavigationSdkInitializer 초기화 순서, RouteStatus 타입 변환, 오디오 안내 설정 전환, 제거된 API 정리와 Maps SDK 중복 라이브러리 제거까지 단계별 체크리스트로 따라갈 수 있습니다.",
+        "summary_ko": "Google Play services 버전의 Navigation SDK로 독립형 Navigation SDK 앱을 옮길 때 필요한 단계를 정리합니다. Gradle 의존성과 패키지 import, 레이아웃 XML의 클래스명을 바꾸고, NavigationSdkInitializer 초기화를 Navigator나 뷰를 쓰기 전에 두도록 순서를 잡습니다. RouteStatus, 오디오 안내 설정, 제거된 API, 지도 라이브러리 충돌을 점검할 항목으로 짚어 줍니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Navigation SDK 마이그레이션",
-            "Android 앱 내비게이션 전환",
-            "Play 서비스 의존성 변경"
+            "Android 앱 마이그레이션",
+            "Navigation SDK 전환",
+            "Gradle 의존성 변경"
           ]
         },
-        "use_when": "기존 Java나 Kotlin Android 앱이 독립형 Navigation SDK AAR을 쓰고 있어 Play 서비스 기반 Navigation SDK로 옮겨야 할 때"
+        "use_when": "기존 Android 앱의 독립형 Navigation SDK를 Google Play services 버전으로 옮겨야 할 때"
       }
     },
     "gooseworks-ai/goose-skills:docs/skill-template/SKILL.md": {
@@ -19217,30 +19216,31 @@
     "jamditis/claude-skills-journalism:dev-toolkit/skills/context-engineering-fundamentals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d65aa83ada323dc7617cbb82d34d0b8e820d5a8a",
+      "skill_md_hash": "8b2f273d4ecc9daf13a09f3efc9d554fce7d009e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Before starting, read that file back to restore context",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "긴 작업 중에 지시사항과 근거, 진행 상태가 흐려지지 않도록 컨텍스트를 관리하는 방법을 정리합니다. 중간에 묻힌 정보가 잘 안 떠오르는 문제, 잘못된 중간 결과가 쌓이는 문제, 서로 충돌하는 지시를 구분해 원인별 대응을 안내합니다. 필요한 상태는 사용자가 합의한 파일에 기록하고 다시 읽어 복원하는 방식을 제시합니다. 요약은 측정 결과나 에이전트 동작에 문제가 보일 때만 하고, 정확한 제약과 결정, 출처 링크는 남기도록 합니다.",
+        "summary_ko": "긴 에이전트 작업에서 지시문, 근거 자료, 작업 상태가 흐려지지 않도록 관리하는 방법을 정리합니다. 진행 상태를 파일에 기록해 두고, 필요한 자료만 골라 읽거나 긴 출력을 줄이고, 하위 에이전트에 넓은 검색을 맡겨 결론만 돌려받는 식으로 진행합니다. 요약할 때 지켜야 할 제약과 번호, 파일 경로, 미해결 질문을 빠뜨리지 않도록 정하는 기준도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "긴 세션 컨텍스트 관리",
-            "에이전트 지시 유지",
-            "멀티 에이전트 구성"
+            "긴 세션 관리",
+            "컨텍스트 관리",
+            "하위 에이전트 구성",
+            "작업 상태 기록"
           ]
         },
-        "use_when": "여러 단계로 이어지는 긴 에이전트 작업에서 앞서 준 지시가 무시되거나 근거가 빠지기 시작했을 때"
+        "use_when": "에이전트가 긴 세션 중 앞서 받은 규칙을 잊거나 제공한 근거를 놓치기 시작해서 작업 상태를 파일로 정리하고 싶을 때"
       }
     },
     "jamditis/claude-skills-journalism:dev-toolkit/skills/director/SKILL.md": {
@@ -27871,29 +27871,29 @@
     "modulestf/modulestf:.agents/skills/terraform-module-pr-merge/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f60c05e8dad8e7b8faedb492eb3d0b15cd48f039",
+      "skill_md_hash": "d009ad0a2cb9fff3ef30f4b3c10154685e019b23",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "| 2 | pr-review render-only on the live head with `--out $RUN/review` |",
-        "network_evidence": "| 2 | pr-review render-only on the live head with `--out $RUN/review` |",
+        "category": "devops",
+        "code_evidence": "bash <this skill>/references/merge-run.sh <command>",
+        "network_evidence": "Review the pull request on GitHub and merge it with a PUT request via the GitHub API.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "git",
-        "summary_ko": "테라폼 모듈 저장소의 GitHub 풀 리퀘스트를 지금의 헤드 기준으로 새로 검토하고, 병합 조건을 하나씩 다시 확인한 뒤 결과를 보여 줍니다. 사용자가 풀 리퀘스트 번호와 전체 헤드 SHA를 다시 확인해 주면 스쿼시 병합으로 반영합니다. 조건이 맞지 않으면 병합하지 않고 멈춥니다.",
+        "subcategory": "release",
+        "summary_ko": "Terraform 모듈 저장소의 GitHub 풀 리퀘스트를 처음부터 다시 검토한 뒤, 사용자가 PR 번호와 전체 head SHA를 확인해 주면 스쿼시 머지까지 진행합니다. 머지 전에 계획 검토와 라이브 상태 점검 결과를 보여 주며, 머지 외에는 제목이나 설명을 고치거나 푸시하지 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 병합",
-            "코드 리뷰",
-            "테라폼 모듈 검토"
+            "풀 리퀘스트 머지",
+            "Terraform 모듈 검토",
+            "스쿼시 머지"
           ]
         },
-        "use_when": "테라폼 모듈 저장소의 풀 리퀘스트를 검토한 뒤 문제가 없으면 바로 병합하려고 PR 주소나 번호를 받았을 때"
+        "use_when": "Terraform 모듈 저장소의 풀 리퀘스트를 검토 후 머지하라는 요청을 받았을 때"
       }
     },
     "mohcen56/ytb-research-skills:.claude/skills/channel-analysis/SKILL.md": {
@@ -34041,17 +34041,17 @@
     "reticlehq/reticle:skills/design-system-compliance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c0da4b81407efc4ca1cd65c0a89db6cdf7cc6abd",
+      "skill_md_hash": "79b621361fe3635ec709f16553eb03775cf785b1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "reticle_run({ tool: \"reticle_animations\", args: { sessionId } })",
-        "network_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`.",
+        "code_evidence": "reticle_look({ action: \"page\", sessionId, mode: \"interactive\" })",
+        "network_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`. Design token check missing something you needed? `reticle_session { action: \"feedback\" }` with `kind: \"gap\"`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "Reticle로 실제 렌더링된 화면의 계산된 스타일을 읽어 프로젝트 디자인 토큰과 비교합니다. 하드코딩된 색상, 팔레트에 없는 배경색, 가려져서 누를 수 없는 컨트롤, 실행되지 않았거나 지속 시간이 토큰과 다른 애니메이션을 찾아 파일과 줄 번호와 함께 보고합니다. 디자인 토큰이 하나도 선언되지 않은 앱이면 준수 여부를 판단하지 않고 그 사실을 알려 줍니다.",
+        "summary_ko": "실행 중인 앱에서 실제로 적용된 색상과 스타일을 읽어, 프로젝트의 디자인 토큰과 맞는지 점검합니다. 토큰에 없는 하드코딩 색상, 보이지 않거나 클릭할 수 없는 컨트롤, 실행되지 않은 애니메이션을 위치와 함께 찾아 줍니다. 먼저 토큰 개수를 확인해 팔레트가 없는 경우를 걸러내고, 색상 위반은 파일과 줄 번호에 맞춰 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34060,41 +34060,42 @@
           ],
           "use_cases": [
             "디자인 시스템 준수 점검",
+            "UI 스타일 검토",
             "하드코딩 색상 찾기",
-            "UI 스타일 검수"
+            "애니메이션 동작 확인"
           ]
         },
-        "use_when": "컴포넌트를 새로 만들거나 스타일을 바꾼 뒤 화면이 디자인 시스템을 따르는지 확인해야 할 때"
+        "use_when": "컴포넌트를 만들거나 스타일을 바꾼 뒤 디자인 시스템을 지켰는지 실제 화면에서 확인해야 할 때"
       }
     },
     "reticlehq/reticle:skills/false-green-tests/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4ef0e057a7b48344fbac6c3eacdf8fdf368e7eed",
+      "skill_md_hash": "a734fec545023546ddcc63ad1dcdc232ab73cebc",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "reticle_run({ tool: \"reticle_verify\", sessionId, args: { action: \"crawl\" } })      // click sweep, returns anomalies",
+        "code_evidence": "reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
         "network_evidence": "reticle_observe({ action: \"network\", sessionId, since })",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "Reticle로 실행 중인 앱을 직접 관찰해, 테스트는 통과하는데 실제로는 동작하지 않는 거짓 통과(false green)를 찾아냅니다. 클릭이 아무 요청도 만들지 않는 경우, 테스트가 모킹한 API와 앱이 실제 호출하는 API의 차이, 화면과 상태 저장소가 서로 다른 값을 보이는 경우, 응답을 읽지 않은 요청, 한 번도 실행되지 않은 화면을 확인합니다. 확인된 거짓 통과마다 테스트의 단언을 결과가 있어야 한다는 방향으로 고치는 방법도 안내합니다.",
+        "summary_ko": "Reticle로 실행 중인 앱을 직접 관찰해, 테스트가 통과했는데도 실제 기능이 깨진 경우를 찾아냅니다. 클릭해도 아무 요청이 나가지 않는 버튼, 테스트만 쓰고 실제로 호출되지 않는 API 목(mock), 화면과 상태 저장소가 서로 다른 값을 보이는 문제를 확인합니다. 거짓 통과가 확인되면 테스트의 검사 문장을 앱이 만들어야 할 결과 기준으로 고치는 방법까지 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "designer"
           ],
           "use_cases": [
-            "거짓 통과 탐지",
-            "테스트 단언 점검",
-            "E2E 동작 검증",
-            "테스트 커버리지 점검"
+            "거짓 통과 테스트 찾기",
+            "테스트 검사 강화",
+            "E2E 기능 검증",
+            "상태 불일치 점검"
           ]
         },
-        "use_when": "테스트 스위트는 전부 통과하는데 사용자가 기능이 망가졌다고 말할 때"
+        "use_when": "테스트 모음은 모두 초록인데 사용자는 기능이 깨졌다고 말하거나, 테스트가 한 번도 실패하지 않아 믿기 어려울 때"
       }
     },
     "revylai/revyl-cli:examples/omnara/SKILL.md": {
@@ -43045,7 +43046,7 @@
     "xberg-io/xberg:skills/xberg-batch-extraction/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2bbf5dee38ea1ba78a926dbb947d8962d76aa798",
+      "skill_md_hash": "ebb3e0ca97aa5fc20a3e771e16533bd035c65f6e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -43055,21 +43056,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "여러 문서를 한 번에 같은 설정으로 추출하되, 파일마다 다른 설정을 줄 수 있고 일부 파일이 실패해도 나머지는 계속 처리합니다. 동시 처리 개수를 제한해 메모리 부담을 조절하고, 결과는 JSON 형식으로 받아 스크립트에서 이어서 다룰 수 있습니다.",
+        "summary_ko": "여러 문서를 한 번에 같은 추출 설정으로 처리하고, 파일별로 다른 설정을 덧씌울 수 있습니다. 동시에 처리할 파일 수를 제한할 수 있고, 일부 파일이 실패해도 나머지 결과는 JSON 묶음으로 받아볼 수 있습니다. 실패한 파일은 errors 항목에 따로 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
+            "general",
             "data"
           ],
           "use_cases": [
-            "문서 일괄 추출",
+            "문서 일괄 변환",
             "PDF 텍스트 추출",
-            "OCR 일괄 처리",
-            "배치 변환"
+            "마크다운 변환",
+            "OCR 일괄 처리"
           ]
         },
-        "use_when": "보고서나 스캔 문서 수십 개를 한 번에 텍스트로 바꾸고, 일부 파일만 OCR 같은 다른 옵션을 적용해야 할 때"
+        "use_when": "수십 개의 PDF나 Word 파일을 같은 옵션으로 한꺼번에 텍스트나 마크다운으로 변환해야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/dired/SKILL.md": {
