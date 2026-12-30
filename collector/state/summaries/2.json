@@ -856,17 +856,17 @@
     "addyosmani/agent-skills:skills/debugging-and-error-recovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cd94378e451f46a1a51469c82047b8e72d232247",
+      "skill_md_hash": "cd106b8f1e226990967a1a65f927de1e615dcd3d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "git bisect run npm test -- --grep \"failing test\"  # substitute the repository's focused-test command",
+        "code_evidence": "git bisect run sh -c 'npm run build || exit 125; npm test -- path/to/repro.test.js'",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "테스트 실패, 빌드 오류, 예상과 다른 동작을 만났을 때 원인을 체계적으로 찾는 절차를 안내합니다. 증상을 재현하고 발생 계층을 좁힌 뒤, 증상이 아닌 근본 원인을 고치고 같은 문제를 막을 회귀 테스트까지 작성하도록 돕습니다. 수정 후에는 테스트와 빌드로 전체 흐름을 다시 확인하는 방법을 제시합니다.",
+        "summary_ko": "테스트 실패, 빌드 오류, 예상과 다른 동작이 생겼을 때 증상이 아닌 근본 원인을 찾도록 단계별로 안내합니다. 재현, 위치 좁히기, 최소 사례 만들기, 원인 수정, 회귀 테스트 작성, 종단 간 검증 순서로 진행하며, 오류 메시지에 적힌 지시는 그대로 따르지 않고 사용자에게 확인을 받도록 합니다. 원인을 짚고 최소한의 수정안과 확인 방법을 함께 정리하는 데 도움을 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -874,12 +874,12 @@
           ],
           "use_cases": [
             "버그 원인 분석",
-            "테스트 실패 해결",
-            "빌드 오류 수정",
-            "회귀 테스트 작성"
+            "테스트 실패 진단",
+            "빌드 오류 해결",
+            "회귀 버그 추적"
           ]
         },
-        "use_when": "테스트가 갑자기 실패해서 어느 변경 때문인지 찾아야 할 때"
+        "use_when": "테스트가 갑자기 실패하거나 어제까지 되던 빌드가 깨져서 어디서 무엇이 잘못됐는지 찾아야 할 때"
       }
     },
     "addyosmani/web-quality-skills:skills/core-web-vitals/SKILL.md": {
@@ -2820,31 +2820,30 @@
     "alexiseverage/aesthetic-frontend-skills:skills/aesthetic-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b68c8fb0069a42850e6565b41dee0cb95f823909",
+      "skill_md_hash": "ed9f913e475eb0667159b27322dd7705181a1150",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "design",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "Look up the requested name in the installed `aesthetic-literacy/references/aesthetic-index.md`.",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "ui-ux",
-        "summary_ko": "기존 화면이나 컴포넌트, 스크린샷, 프로젝트 소스가 지정한 미학을 얼마나 충실히 표현하는지 점검합니다. 잘 표현된 부분과 우선순위가 매겨진 번호별 개선 항목을 짧은 보고서로 정리해 줍니다. 이전 수정 이후 재점검하면 원래 번호를 유지하며 항목별 해결 여부를 표시합니다. 구현은 하지 않고 보고서만 작성합니다.",
+        "subcategory": "visual-design",
+        "summary_ko": "기존 화면이나 프로젝트 소스가 지정한 미학(aesthetic)을 얼마나 충실히 구현했는지 점검해 줍니다. 성공적으로 표현된 단서를 먼저 짚고, 인식과 사용성에 영향이 큰 차이부터 번호를 매긴 짧은 보고서를 채팅으로 돌려줍니다. 구현은 건드리지 않으며, 재점검 시에는 이전 번호를 유지하며 항목별 해결 여부를 표시합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "beginner",
           "roles": [
             "designer",
             "developer"
           ],
           "use_cases": [
             "디자인 충실도 점검",
-            "UI 리뷰",
-            "디자인 시스템 검토",
-            "재점검"
+            "미학 스타일 검토",
+            "UI 개선 우선순위"
           ]
         },
-        "use_when": "만든 웹 페이지가 원하는 디자인 방향을 제대로 따르는지 번호 붙은 점검 목록으로 확인하고 싶을 때"
+        "use_when": "기존 웹페이지나 컴포넌트가 원하는 디자인 방향을 제대로 살리고 있는지 스크린샷이나 소스로 확인하고 싶을 때"
       }
     },
     "alexsmedile/hormozi-skills:skills/audit-offer/SKILL.md": {
@@ -4331,36 +4330,6 @@
         "use_when": "직접 작성한 코드나 PR 디프를 머지 전에 버그와 보안 문제가 없는지 점검받고 싶을 때"
       }
     },
-    "apache/doris-skills:skills/doris-architecture-advisor/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "4c058b79e853c15df76758ffbe84964bbbf34f1a",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "data",
-        "code_evidence": null,
-        "network_evidence": "- `references/example-gaming.md` — Gaming: retention/funnel analysis, player profiling BITMAP, NL2SQL Agentic analytics via MCP, anti-cheat anomaly detection, lakehouse for offline data",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "database",
-        "summary_ko": "Apache Doris로 데이터 아키텍처를 설계할 때 업무 특성을 먼저 분류하고, 필요한 vCPU와 캐시 용량을 산정한 뒤 데이터 모델, 파티션, 버킷 수, 인덱스를 정하는 설계안을 만들어 줍니다. 설계안에는 데이터 흐름도, 테이블별 CREATE TABLE 문, 각 결정의 근거가 되는 규칙 목록이 담깁니다. 로그, 센서, CDC 동기화처럼 여러 성격의 데이터가 섞인 워크로드는 하위 테이블 단위로 나누어 다룹니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "data"
-          ],
-          "use_cases": [
-            "데이터 아키텍처 설계",
-            "테이블 모델 선택",
-            "클러스터 용량 산정",
-            "CREATE TABLE 설계"
-          ]
-        },
-        "use_when": "IoT 센서 수만 대가 주기적으로 보내는 데이터를 Apache Doris에 저장하려고 테이블 구조와 클러스터 크기를 정해야 할 때"
-      }
-    },
     "apeironics/prompt-refine-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -4832,7 +4801,7 @@
     "ardia-browser/ardia:.agents/skills/design-system/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7b75cd8e1dac6b84853e19548fe394f84873b64f",
+      "skill_md_hash": "6ace8e1b15f4d48a25d243ae52733f95127bd6c8",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -4841,8 +4810,8 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "Ardia 데스크톱 앱의 UI를 만들거나 고칠 때 버튼, 팝오버, 시트, 사이드바 같은 요소를 공용 컴포넌트와 디자인 토큰으로 맞추는 기준을 제공합니다. 어떤 면에 Liquid Glass를 쓸지, 비전시 Glass Off 상태를 어떻게 처리할지, 색과 크기 값을 어디서 가져올지 결정하는 순서로 작업을 진행합니다. 기존의 흩어진 스타일을 공용 컴포넌트로 옮기는 방법도 함께 다룹니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "Ardia 데스크톱 앱의 UI 컴포넌트를 만들거나 고칠 때 따를 기준을 정리합니다. 버튼, 팝오버, 시트 같은 요소를 공용 프리미티브로 구성하고, 색과 크기는 테마 토큰으로 통일하며, Liquid Glass를 플로팅 내비게이션 계층에만 쓰도록 판단 순서를 안내합니다. 글래스를 끈 상태도 완성된 디자인으로 보이도록 확인 항목을 제시합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -4856,7 +4825,7 @@
             "UI 리팩터링"
           ]
         },
-        "use_when": "Ardia 앱에서 팝오버, 시트, 툴바 같은 UI를 새로 만들거나 기존 화면의 스타일을 정리해야 할 때"
+        "use_when": "Ardia 화면에 새 버튼, 팝오버, 시트를 추가하거나 기존 UI를 공용 컴포넌트로 옮겨야 할 때"
       }
     },
     "arize-ai/arize-skills:skills/arize-annotation/SKILL.md": {
@@ -16753,29 +16722,29 @@
     "godot-fun/gai:.agents/skills/ai-text-to-music/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a244c95555e98abcbb6333f19f62c1f0d6355bf2",
+      "skill_md_hash": "2a8838243b2cdd298d4f7e30230fe5f64bfc703b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "\"command\": \"python .agents/skills/ai-text-to-music/scripts/run_song.py generate\"",
+        "code_evidence": "Run `run_song.py` at `.agents/skills/ai-text-to-music/scripts/run_song.py` through the **default `python`** manifest entry",
         "network_evidence": "curl -L -o .dependency/yue2-studio/studio.zip https://github.com/timoncool/YuE2-Studio/releases/download/v6.0.0/YuE2-Studio-6.0.0-portable-windows-x64.zip",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "persona",
-        "summary_ko": "스타일 태그와 섹션 태그가 붙은 가사를 넣으면 보컬이 들어간 완성된 노래를 48kHz 스테레오 WAV로 만들어 줍니다. 같은 가사와 스타일로 여러 버전이나 여러 곡을 만들 수 있고, 각 곡의 악보(ABC)와 사용한 시드도 함께 저장됩니다. 실행 전에 YuE2 Studio 엔진과 가중치 파일을 내려받아 설치하는 절차가 필요합니다.",
+        "summary_ko": "스타일 태그와 섹션 표시가 붙은 가사를 넣으면 보컬이 들어간 완성곡을 만들어 줍니다. 결과는 48kHz 스테레오 MP3 또는 WAV이며, 곡의 악보(ABC)도 함께 저장됩니다. 같은 스타일과 가사로 여러 곡이나 다른 연주 버전을 만들 수 있고, 각 테이크는 별도 폴더에 보관되어 이전 결과를 덮어쓰지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "노래 생성",
-            "가사 작곡",
-            "보컬 트랙 제작"
+            "AI 음악 생성",
+            "보컬곡 제작",
+            "가사 작곡"
           ]
         },
-        "use_when": "가사와 장르 태그를 가지고 보컬이 있는 노래 한 곡을 직접 만들어 보고 싶을 때"
+        "use_when": "가사를 붙인 보컬 곡을 스타일 태그만으로 만들어 보고 싶을 때"
       }
     },
     "gokapso/agent-skills:skills/automate-whatsapp/SKILL.md": {
@@ -17169,30 +17138,29 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/ast-grep/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a5a356d139817f0d6a9200c151403069e2767657",
+      "skill_md_hash": "750c6f9fafb78db2e6ab03747d747dc97d5cb9aa",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python3 scripts/ast_grep_helper.py validate '<pattern>' --lang <L>",
-        "network_evidence": null,
+        "network_evidence": "(if `ast-grep` binary is missing, install it first—`replace` exits `2` without it).",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "코드의 문법 구조를 기준으로 특정 함수 호출, 클래스, import 형태를 찾아내고 일괄 변환하는 ast-grep 기반 스킬입니다. 패턴이 올바른지 먼저 확인한 뒤 검색하고, 변환은 미리보기 diff를 검토한 다음에만 적용하도록 안내합니다. 정규식으로 다루기 어려운 코드 형태 검색, 린트 규칙 작성과 점검, 구조 변경을 단계적으로 나눠 진행하는 마이그레이션에 활용할 수 있습니다.",
+        "summary_ko": "ast-grep으로 코드를 문법 트리 단위로 검색하고, 같은 구조의 호출이나 선언을 일괄 치환하는 방법을 안내합니다. 패턴이 올바른지 먼저 검증한 뒤 변경 대상 파일 수를 미리 확인하고, 기존 형태가 남지 않도록 한 번에 전환하는 순서로 진행합니다. 여러 규칙을 묶은 린트 설정도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 구조 검색",
-            "코드 일괄 변환",
-            "린트 규칙 작성",
-            "코드 마이그레이션"
+            "구조 기반 코드 검색",
+            "일괄 리팩터링",
+            "코드 린트 규칙"
           ]
         },
-        "use_when": "정규식으로는 깨지기 쉬운 특정 함수 호출이나 import 형태를 코드 전체에서 찾아 일괄 바꿔야 할 때"
+        "use_when": "정규식으로는 깨지기 쉬운 함수 호출이나 선언 형태를 코드 전체에서 찾아 한꺼번에 바꿔야 할 때"
       }
     },
     "gotempsh/temps:skills/deploy-to-temps/SKILL.md": {
@@ -17849,17 +17817,17 @@
     "haowjy/creative-writing-skills:skills/character-sim/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ec912c7514f5f705a7935d442b48f67f386937bc",
+      "skill_md_hash": "16385d2393cda257564cdbb58a97828c27ac43b6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "- **Where `character-sim` can be spawned:** spawn `character-sim` with only",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "editing",
-        "summary_ko": "소설 속 인물이 지금 이 순간 알고 있는 정보만으로 대사를 하고 판단하도록 시뮬레이션합니다. 캐릭터 시트, 말투 시트, 이전 기억 파일을 모아 시점에 맞지 않는 줄거리나 미래 정보는 빼고 대화를 진행하며, 초고 장면의 목소리와 행동이 인물답게 나왔는지도 점검할 수 있습니다.",
+        "runs_external_code": true,
+        "subcategory": "persona",
+        "summary_ko": "캐릭터가 지금 이 순간까지 알고 있는 정보만으로 말하고 판단하도록 대화를 진행합니다. 인물 시트, 말투 시트, 이전 기억 파일을 바탕으로 캐릭터와 대화하며 말투와 인물 관계를 시험하거나, 초안 장면에서 그 인물의 말과 선택이 자연스러운지 점검할 수 있습니다. 앞으로의 전개나 작가만 아는 계획은 빠진 상태로 진행됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -17867,17 +17835,17 @@
           ],
           "use_cases": [
             "캐릭터 말투 점검",
-            "인물 대화 테스트",
-            "초고 장면 검토"
+            "인물 관계 테스트",
+            "초고 장면 점검"
           ]
         },
-        "use_when": "소설 초고 장면에서 주인공의 말투와 선택이 이 인물답게 보이는지 확인하고 싶을 때"
+        "use_when": "초고 장면에서 주인공의 말과 선택이 앞으로의 전개를 미리 아는 듯 새어 나가는지 확인하고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/critic/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1ea76df6b77211b4c779ad14ed3922d9e4bd23bc",
+      "skill_md_hash": "6eaba6ada6d48a153742a9a1cafd3062bf53e1dc",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17887,20 +17855,20 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "editing",
-        "summary_ko": "초고, 줄거리, 개요, 비트 시트를 구조, 인물, 문체, 문장, 일관성, 사실 관점에서 진단해 주는 스킬입니다. 작가 의도와 설정 노트, 자료 폴더를 함께 넘겨 평가하며, 메모와 여백 코멘트를 남기지만 원고 자체는 고치지 않습니다. 하위 에이전트를 쓸 수 없는 환경에서는 이 대화에서 쓴 원고인지에 따라 직접 검토하거나 새 대화에서 쓸 브리프를 준비합니다.",
+        "summary_ko": "초고, 설정, 개요, 비트 시트를 구조, 인물, 문체, 문장, 설정 일관성, 사실 관계 측면에서 진단해 주는 스킬입니다. 작가의 의도와 스토리 메모, 리서치 폴더를 함께 전달해 검토 메모와 여백 코멘트를 받을 수 있으며, 원고 자체는 수정하지 않습니다. 특정 주제나 편집 단계만 좁혀서 검토할 수도 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "소설 초고 검토",
+            "초고 검토",
             "플롯 점검",
             "인물 일관성 확인",
-            "창작 피드백"
+            "설정 사실 확인"
           ]
         },
-        "use_when": "완성 전인 초고나 개요를 구조와 인물 흐름 측면에서 객관적으로 점검받고 싶을 때"
+        "use_when": "완성한 초고나 개요를 구조와 인물 측면에서 객관적으로 점검받고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/project-setup/SKILL.md": {
@@ -18904,7 +18872,7 @@
     "hyperfx-ai/marketing-skills:skills/amazon-ads/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e81d59311f4994e08850b40200e8d466779e1ed4",
+      "skill_md_hash": "eca31ec46ae9914724ceabc3a1a7a914ca67ff37",
       "summary": {
         "accesses_network": true,
         "account_evidence": "- **Amazon Ads integration connected** at [https://app.hyperfx.ai/apps](https://app.hyperfx.ai/apps).",
@@ -18914,7 +18882,7 @@
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "advertising",
-        "summary_ko": "Amazon Sponsored Products 캠페인을 조사부터 생성, 키워드와 ASIN 타깃팅, 부정 키워드, 예산 규칙, ACoS와 ROAS 분석까지 단계별로 계획하고 실행하도록 돕습니다. 캠페인은 일시정지 상태로 만들어 사용자가 검토하고 승인한 뒤에만 게재를 시작하며, 입찰 제안도 목표 ACoS에 맞춰 정리합니다. 상품과 키워드는 사용자가 확인한 것만 추가합니다.",
+        "summary_ko": "Amazon Sponsored Products 캠페인의 기획부터 생성까지 Hyper MCP로 진행합니다. 상품과 키워드를 조사해 자동형과 수동형 중 전략을 정하고, 키워드·ASIN 타겟팅과 부정 키워드, 예산 규칙을 설정합니다. 캠페인은 일시중지 상태로 만들어 사용자가 검토한 뒤 활성화하도록 하며, ACoS와 ROAS를 기준으로 입찰가 조정과 성과 보고서 확인을 돕습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18923,12 +18891,12 @@
           ],
           "use_cases": [
             "아마존 광고 캠페인 생성",
-            "키워드 입찰 관리",
+            "키워드 타겟팅",
             "ACoS 분석",
             "예산 자동화"
           ]
         },
-        "use_when": "신제품을 아마존에 처음 광고로 올리면서 키워드와 입찰, 예산 설정을 한 번에 잡아야 할 때"
+        "use_when": "아마존 상품의 광고 캠페인을 새로 열고 키워드와 ASIN 타겟팅을 설정해야 할 때"
       }
     },
     "hypnguyen1209/offensive-claude:skills/crypto-analysis/SKILL.md": {
@@ -25369,6 +25337,35 @@
         "use_when": "모델이 바뀐 뒤 기존 스킬의 결과가 나빠져서 새 모델에 맞게 고쳐야 할 때"
       }
     },
+    "lusor-ai/lusor:kits/whatsapp-business-crm/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ca854615e24580bf950586c8a0722f0770f7033d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "LUSOR_API_KEY=\"lusor_...\" MAX_CHATS=5 REPLY_TONE=\"concise_helpful\" npm start",
+        "category": "marketing",
+        "code_evidence": "npm install",
+        "network_evidence": "LUSOR_API_KEY=\"lusor_...\" MAX_CHATS=5 REPLY_TONE=\"concise_helpful\" npm start",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "social-media",
+        "summary_ko": "WhatsApp Business에서 답장하지 않은 고객 대화를 확인해 문의 의도와 우선순위를 나누고, 사람이 검토할 후속 답장 초안을 구조화된 형태로 정리합니다. 메시지는 사람이 승인하기 전까지 보내지 않으며, 로그인되어 있지 않거나 앱이 없으면 그 상태를 그대로 보고합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "general"
+          ],
+          "use_cases": [
+            "고객 문의 분류",
+            "WhatsApp 답장 초안",
+            "고객 응대 관리"
+          ]
+        },
+        "use_when": "WhatsApp Business에 밀린 고객 문의를 한꺼번에 분류하고 답장 초안을 검토용으로 받고 싶을 때"
+      }
+    },
     "lusor-ai/lusor:skills/doordash/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -26564,19 +26561,19 @@
     "maxoperf/mcp:agent-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "233af1e7785e54623bd5b13e727fd50d48d65387",
+      "skill_md_hash": "dd1fb81cf8ad393b80e19b8d642078238b0f11fa",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Ask if the user already has a MaxoPerf API key.",
+        "account_evidence": "If the MCP client isn't configured, or a tool call fails with an authentication error:",
         "category": "testing",
-        "code_evidence": "Write the actual script file (e.g. a `.k6.js` or Playwright `.ts`) into the user's repo",
-        "network_evidence": "Upload the main script; repeat with `role: \"test_asset\"` for any supporting files.",
+        "code_evidence": "Write the actual script file (e.g. a `.k6.js` or Playwright `.ts`) into the user's repo, using:",
+        "network_evidence": "Drive the MCP tools in this exact sequence (see `reference/mcp-tools.md` for full arg shapes):",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "MaxoPerf 플랫폼에서 부하 테스트나 브라우저 테스트를 실제로 업로드하고 실행하도록 안내합니다. 대상과 목표 부하, 합격 기준을 한 번에 하나씩 확인한 뒤 테스트 스크립트를 만들고, 실행 결과를 합격 여부와 주요 수치로 정리하며 콘솔에서 자세히 볼 수 있는 링크를 함께 제공합니다.",
+        "summary_ko": "MaxoPerf 플랫폼에서 API나 브라우저 흐름을 부하·성능 테스트로 만들고 실행하는 과정을 안내합니다. 대상과 부하 수준, 합격 기준을 한 질문씩 확인한 뒤 테스트 스크립트를 작성해 업로드하고 실행합니다. 결과는 판정과 주요 수치로 정리하며, 실패 시 원인 분석과 이상 징후 점검을 제안합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "data"
@@ -26588,7 +26585,7 @@
             "테스트 결과 분석"
           ]
         },
-        "use_when": "웹 앱의 API 응답 속도와 동시 접속 한계를 확인하고 싶어 배포 전에 부하 테스트를 돌려야 할 때"
+        "use_when": "웹 API나 로그인 같은 사용자 흐름이 동시 접속 부하에서 견디는지 MaxoPerf로 테스트하고 싶을 때"
       }
     },
     "maxrave-dev/kotlin-footguns:skills/compose-screens-footguns/SKILL.md": {
@@ -37506,61 +37503,31 @@
     "shinyobjectz/raea:skills/raea/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9c1947655ce5f6792c172762792310752a9de427",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "raea render piece.tsx --at 0,45,89 -o frames/",
-        "network_evidence": "curl -fsSL https://raea.io/install | sh",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "raea 렌더 엔진으로 TypeScript와 React 구성을 작성해 영상, 모션그래픽, 3D 장면, 게임을 만드는 스킬입니다. 프레임 번호에 따라 화면을 그리는 구성을 GPU로 렌더링하고, 한 프레임씩 확인한 뒤 전체 영상을 내보내는 과정을 안내합니다. 프로젝트 폴더, 작업 계획, 피드 공유와 메모 반영까지 작업 흐름 전체를 다룹니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "designer"
-          ],
-          "use_cases": [
-            "모션그래픽 영상 제작",
-            "3D 장면 렌더링",
-            "코드 기반 영상 편집",
-            "게임 제작"
-          ]
-        },
-        "use_when": "유튜브 쇼츠나 광고용 모션그래픽 영상을 코드로 만들어 프레임 단위로 확인하고 최종 파일로 뽑아야 할 때"
-      }
-    },
-    "shinyobjectz/raea:skills/threejs/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "aa7bea698bf197d8356cd1b58fe7598daf8ccce6",
+      "skill_md_hash": "3c96a04b93a64b574868a25513e5893916761a16",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
+        "category": "design",
+        "code_evidence": "raea add clips/*.mp4 starts a space, whose footage all its projects share, and hears what's said and who says it.",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "순수 three.js(r187)로 웹 3D 장면을 만들 때 렌더러, 카메라, 애니메이션 루프, 화면 크기 대응, 조작 컨트롤을 설정하는 방법을 안내합니다. glTF와 GLB 모델을 불러와 애니메이션을 재생하고, 재질, 조명, 그림자, 톤 매핑을 다룹니다. 검은 메시, 흐린 색, 그림자 깨짐처럼 증상별 해결 목록을 제공하며, raea 구성 안의 three.js는 raea 스킬을 따르도록 안내합니다.",
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "자막이 달린 영상 편집을 명령줄에서 단어 단위로 자르고, 그 위에 Solid와 Three.js로 짠 장면을 얹어 영상, 모션 그래픽, 게임 화면을 만듭니다. 말한 단어에 맞춰 컷을 다듬고, 여러 버전과 크기로 한 번에 렌더링합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "marketer"
           ],
           "use_cases": [
-            "three.js 장면 구성",
-            "glTF 모델 로딩",
-            "재질과 조명 설정",
-            "그림자 문제 해결"
+            "영상 편집",
+            "자막 추가",
+            "모션 그래픽",
+            "세로형 숏폼 제작"
           ]
         },
-        "use_when": "브라우저에서 동작하는 three.js 3D 페이지를 새로 만들거나 검은 메시와 그림자 깨짐 같은 렌더링 문제를 고쳐야 할 때"
+        "use_when": "인터뷰 촬영본에서 군더더기 말과 침묵을 걸러내고 자막과 그래픽을 얹은 짧은 광고 영상을 여러 비율로 뽑아야 할 때"
       }
     },
     "shopify/agent-skills:shopify-customer/SKILL.md": {
@@ -43286,30 +43253,30 @@
     "weiyangzen/b3ehive:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "27d77254633e44fda16f8ea25cc0e0aeee725c0f",
+      "skill_md_hash": "9612f4b18d0fd024a8d9924ffa897d2839cb6a32",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "misc",
-        "summary_ko": "b3ehive 3.3에 묶인 코어 스웜 스킬 다섯 개와 Lean 4 형식 수학 보조 스킬 두 개를 한데 모은 색인입니다. 목적에 맞는 스킬을 고르는 기준을 안내하며, 가설 검증이나 최적화 같은 작업을 어떤 스킬로 시작할지 정하는 데 씁니다. 이 파일 자체는 실행 절차를 담지 않고 각 스킬의 사용처를 정리합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "b3ehive 3.5에 포함된 다섯 개의 핵심 스웜 스킬(경쟁, 실행, 학습, 최적화, 루프)을 묶어 소개하는 색인 스킬입니다. 목표에 맞는 스킬을 고르는 기준과 공통 실행 규약을 안내하며, Lean 4 형식 증명을 다루는 보조 스킬 두 개도 함께 제공합니다. 사용자는 어떤 스킬을 언제 쓸지 먼저 정한 뒤 해당 스킬로 작업을 이어갈 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "researcher"
+            "general"
           ],
           "use_cases": [
-            "스킬 선택",
-            "Lean 4 형식 증명",
-            "에이전트 워크플로 구성"
+            "에이전트 스킬 선택",
+            "스웜 작업 구성",
+            "Lean 4 형식 증명"
           ]
         },
-        "use_when": "여러 b3ehive 스킬 중 어떤 것으로 작업을 시작해야 할지 정해야 할 때"
+        "use_when": "여러 b3ehive 스킬 중 어떤 것을 골라야 할지 정하고 싶을 때"
       }
     },
     "wells1137/media-skills:skills/kling-studio/SKILL.md": {
@@ -44101,7 +44068,7 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "788a6873f127d58d17e81b4962150f9c42afac39",
+      "skill_md_hash": "05b9e7453e2a4043aae4e1329f2592d6e5ce1cf9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -44111,7 +44078,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 학술 자료 등 여러 형식의 문서에서 텍스트, 표, 메타데이터, 이미지를 뽑아내는 방법을 안내합니다. Python, Node.js, Rust, CLI에서 추출 호출 코드를 작성할 때 설치, 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리를 다룹니다. 결과는 Markdown 본문과 함께 표, 메타데이터 등 문서별 항목으로 받습니다.",
+        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일 등 여러 형식의 문서에서 텍스트, 표, 메타데이터, 이미지를 꺼내 줍니다. Python, Node.js, Rust, CLI에서 호출하는 코드를 작성할 때 설치, 설정, 배치 처리, 오류 처리 방법을 안내합니다. 스캔 문서는 OCR로 글자를 읽고, 청크 분할과 출력 형식도 설정할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -44121,11 +44088,11 @@
           "use_cases": [
             "문서 텍스트 추출",
             "표 추출",
-            "OCR 설정",
-            "일괄 문서 처리"
+            "스캔 문서 OCR",
+            "배치 문서 처리"
           ]
         },
-        "use_when": "여러 형식의 문서에서 본문과 표를 뽑아 자기 프로그램에 넣는 추출 코드를 작성해야 할 때"
+        "use_when": "여러 형식의 문서를 읽어 텍스트와 표를 뽑아내는 파이썬 또는 Node.js 코드를 작성해야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {

@@ -742,7 +742,7 @@
     "addyosmani/agent-skills:skills/code-simplification/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c4f794aa3fc63ea041989b30be7a3887c79c53ed",
+      "skill_md_hash": "1ddd9d0529c375bfa6b9132477d417ebd26ba4b1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -752,7 +752,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "code-quality",
-        "summary_ko": "이미 동작하는 코드의 입출력과 오류 처리는 그대로 두고, 중첩된 분기와 긴 함수, 모호한 이름을 읽기 쉬운 형태로 정리해 줍니다. 바꾸기 전에 코드의 역할과 만들어진 이유를 먼저 살피고, 프로젝트의 기존 코딩 스타일에 맞춰 변경 범위를 해당 코드로 좁힙니다. 결과물은 한 번에 큰 덩어리가 아니라 검토하기 쉬운 작은 변경 단위로 나뉩니다.",
+        "summary_ko": "동작은 그대로 두고 깊은 중첩, 모호한 이름, 중복 로직, 불필요한 추상화를 정리해 읽고 유지보수하기 쉬운 코드로 바꿔 줍니다. 변경은 한 가지씩 나누어 진행하며, 바꿀 때마다 기존 동작과 테스트가 유지되는지 확인하는 순서를 따릅니다. 이해하기 전에는 고치지 않도록 의도와 변경 이력을 먼저 살핍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -760,11 +760,11 @@
           ],
           "use_cases": [
             "코드 리팩터링",
-            "중첩 구조 정리",
-            "코드 가독성 개선"
+            "가독성 개선",
+            "중복 코드 정리"
           ]
         },
-        "use_when": "동작은 그대로 두고 중첩이 깊어 읽기 어려운 함수나 모듈을 정리해야 할 때"
+        "use_when": "이미 동작하지만 중첩이 깊고 읽기 어려운 함수나 모듈을 동작을 바꾸지 않고 정리해야 할 때"
       }
     },
     "addyosmani/web-quality-skills:skills/performance/SKILL.md": {
@@ -13451,35 +13451,6 @@
         "use_when": "온라인 강의나 디지털 상품을 판매하려고 홈택스에서 개인 사업자등록을 처음 신청해야 할 때"
       }
     },
-    "flaqai/backlink_skills:.agents/skills/spd-skill/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "36d5f13092122fd759f9e5aa5e6d097671c5a76d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "marketing",
-        "code_evidence": "4. Run `uv run python apps/marketing/spd harness check` after every edit.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "seo",
-        "summary_ko": "SPD v2 백링크 자동화 앱의 브랜드, 배치, 세션, 내보내기, 확장 기능을 조회하고 생성, 수정, 삭제하는 작업을 안내하는 게이트웨이 스킬입니다. 작업 종류에 맞는 참조 문서를 골라 읽도록 안내하고, 수정 후에는 점검 절차를 거치도록 정리되어 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "marketer",
-            "developer"
-          ],
-          "use_cases": [
-            "백링크 자동화 관리",
-            "브랜드·배치 관리",
-            "확장 기능 추가"
-          ]
-        },
-        "use_when": "SPD 앱의 브랜드, 배치, 백링크 세션을 조회하거나 수정해야 할 때"
-      }
-    },
     "flaqai/backlink_skills:submit-product-directories-v2-quality/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16402,17 +16373,17 @@
     "haowjy/creative-writing-skills:skills/creative-research/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c23bdd637dca52dea4bc0ebc1ae1692f9f9d458",
+      "skill_md_hash": "19285dbf6b82ea42f06a2c5aa055ab368f57dfe0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": null,
-        "network_evidence": "Research directly with your web tools, pulling whatever primary or concrete material you can get your hands on.",
+        "category": "research",
+        "code_evidence": "Only if the research folder has a path: write only your findings and their `sources/`",
+        "network_evidence": "research directly with your web tools",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "이야기의 인물, 장면, 배경에 쓰이는 실제 역사, 전승, 직업 관행과 사실 세부를 찾아 정리합니다. 다른 작품들이 같은 소재를 어떻게 다뤘고 독자들이 어떻게 반응했는지도 함께 살펴보고, 이야기에 쓸 만한 장치와 피해야 할 진부한 전개를 골라 줍니다. 찾은 자료는 출처와 함께 조사 노트로 저장하며, 그 내용은 작가가 채택하기 전까지 설정으로 보지 않습니다.",
+        "subcategory": "web-research",
+        "summary_ko": "소설, 시나리오, 캐릭터나 장면에서 막연히 추측하게 되는 세부 묘사를 실제 역사, 전승, 직업 관행, 비슷한 작품 사례로 채울 때 쓰는 리서치 스킬입니다. 기존 리서치 자료를 먼저 확인한 뒤 1차 기록과 실무자 증언, 다른 작품과 독자 반응을 나누어 조사하고, 쓸 만한 장치와 피해야 할 요소, 사실 관계의 충돌을 정리합니다. 결과는 작가의 설정이 아닌 외부 참고 자료로 분리해 저장합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -16422,11 +16393,11 @@
           "use_cases": [
             "창작 자료 조사",
             "역사 고증",
-            "장면 세부 확인",
+            "장면 디테일 보강",
             "유사 작품 분석"
           ]
         },
-        "use_when": "소설 속 장면에 쓸 과거 직업 기술이나 생활 세부를 추측하지 않고 확인해야 할 때"
+        "use_when": "이야기 속 직업 묘사나 역사적 배경이 사실에 맞는지 확인하고 더 구체적인 자료가 필요할 때"
       }
     },
     "harness/harness-skills:skills/access-control/manage-roles/SKILL.md": {
@@ -16690,32 +16661,31 @@
     "heygen-com/hyperframes:skills/hyperframes/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bcc66d0529b5247e78399c28d427bf8af8f52895",
+      "skill_md_hash": "0e74ba8a74d2fb323cdfd5b5bc07f3150ea33fbf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
-        "code_evidence": "npx hyperframes init <dir> --skip-skills --skill=hyperframes",
-        "network_evidence": "npx hyperframes capture <url> --json",
+        "category": "design",
+        "code_evidence": "After your last edit: `npx hyperframes check --json`; fix every error, weigh every warning.",
+        "network_evidence": "A website as the subject: `npx hyperframes capture <url> --json`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "HTML로 짠 장면을 프레임 단위로 렌더링해 영상으로 만드는 HyperFrames 작업 절차입니다. 런칭 영상, 설명 영상, 뮤직비디오, 차트, 자막, 제목 카드처럼 영상 종류에 따라 필요한 구성과 렌더 규칙을 안내하며, 미리보기에서 확인한 뒤 최종 파일로 내보내는 흐름을 따릅니다. 기존 프로젝트를 고치거나 새로 만들 때 참고하는 기준 문서입니다.",
+        "subcategory": "video",
+        "summary_ko": "HyperFrames로 HTML 장면을 1920×1080, 30fps 영상으로 만드는 작업을 안내합니다. 런치 영상, 설명 영상, 차트, 세로형 클립, 자막과 타이틀 카드처럼 영상 종류마다 필요한 구성을 정리하고, 같은 입력이면 같은 결과가 나오도록 타임라인과 파일 구조를 잡아 줍니다. 완성 후에도 미리보기에서 같은 파일을 바로 고쳐 다시 만들 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
             "marketer",
-            "developer"
+            "designer"
           ],
           "use_cases": [
             "영상 제작",
-            "HTML 영상 렌더링",
-            "자막 제작",
-            "데이터 차트 영상"
+            "런치 영상",
+            "차트 애니메이션",
+            "자막 오버레이"
           ]
         },
-        "use_when": "HTML 장면으로 제품 소개 영상이나 데이터 차트 영상을 만들어 최종 파일로 렌더링해야 할 때"
+        "use_when": "엑셀로 받은 월별 매출을 막대 차트가 들어간 30초 설명 영상으로 바꿔야 할 때"
       }
     },
     "heymegabyte/agent-skills:04-preference-and-memory/SKILL.md": {
@@ -21151,17 +21121,17 @@
     "kylonai/self-driving-seo:skills/install-seo/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7246a857c6411193dde9f09858ba40fab96e5ea0",
+      "skill_md_hash": "6d00f3cce2daef86eb4c0dc4798b959168ddbac0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Start self-driving",
+        "account_evidence": "Start self-driving turns on four Automations; paid data is capped at $2 a run.",
         "category": "marketing",
-        "code_evidence": "POST /api/import-scan { \"scanId\": \"<id>\" }",
-        "network_evidence": "Read the live page's HTML yourself.",
-        "requires_external_account": false,
+        "code_evidence": "Run `POST /api/import-scan { \"scanId\": \"<id>\" }` (`app api post <app_id> /api/import-scan`).",
+        "network_evidence": "Run a free audit at https://kylon.io/use-cases/seo-geo-audit, then import its id and go on.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "seo",
-        "summary_ko": "무료 kylon.io 진단 결과를 가져와 사이트의 첫 수정 문구를 바로 받아볼 수 있게 하고, 목표와 브랜드명, 경쟁 제품, 발행 방식을 한 장의 카드에서 확인한 뒤 SEO 자동화 네 가지를 켜 주는 설치 스킬입니다. 시작 후에는 월요일 계획을 한 번 실행해 승인할 변경안을 준비합니다.",
+        "summary_ko": "kylon.io 무료 SEO 진단 결과를 가져와 사이트의 첫 번째 수정안을 바로 붙여넣을 수 있는 문구로 준비하고, 목표와 경쟁 제품, 배포 방식을 한 장의 카드에서 확인한 뒤 자동화 실행을 시작하는 설치 절차입니다. 수정안은 실제 페이지를 읽어 확인한 뒤에만 제시됩니다. 설치된 Self-driving SEO 앱의 초기 설정을 마무리하는 데 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -21169,13 +21139,12 @@
             "developer"
           ],
           "use_cases": [
-            "SEO 설정",
-            "무료 진단 가져오기",
-            "AI 검색 노출 개선",
-            "SEO 자동화 시작"
+            "SEO 진단 가져오기",
+            "검색 노출 개선",
+            "SEO 자동화 설정"
           ]
         },
-        "use_when": "셀프 드라이빙 SEO 앱을 설치했거나 무료 진단의 'Fix all in Kylon' 링크로 들어와 SEO 자동화를 시작하려 할 때"
+        "use_when": "Self-driving SEO 앱을 설치한 뒤 무료 SEO 진단 결과로 사이트 개선을 시작하고 싶을 때"
       }
     },
     "l-gevity/l-gevity-skills:.agents/skills/architecture-as-code/SKILL.md": {
@@ -22091,29 +22060,30 @@
     "lidge-jun/codexclaw:plugins/codexclaw/skills/ast-grep/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c0de39ab634597a49d02dd4f34a51fdb395fa237",
+      "skill_md_hash": "eeb43f9b6cf925df69f470310875b03f415ba1db",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "python3 \"$H\" replace 'console.log($$$ARGS)' 'logger.info($$$ARGS)' src/ --lang ts --apply   # writes",
-        "network_evidence": "python3 \"$H\" install ... It needs npm and network access, and changes nothing if ast-grep is already there.",
+        "network_evidence": "If `doctor` finds no binary, `python3 \"$H\" install` puts a pinned copy in `~/.codexclaw/runtime`. It needs npm and network access, and changes nothing if ast-grep is already there.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "코드의 문법 구조를 기준으로 특정 함수 호출, 빈 catch 블록, await 누락 같은 패턴을 찾고 여러 파일에 걸쳐 일괄 치환하는 방법을 안내합니다. 치환 전에 변경 예정 부분을 먼저 보여 주며, 적용한 뒤에는 diff를 확인하고 남은 대상을 다시 검색해 점검합니다. 텍스트 검색으로는 어려운 구조 단위의 코드 변경 작업에 맞춥니다.",
+        "summary_ko": "코드의 문법 구조를 기준으로 특정 함수 호출, 빈 catch 블록, 누락된 await 같은 패턴을 찾아 줍니다. 찾은 결과를 먼저 미리보기로 확인한 뒤 여러 파일에 일괄 치환을 적용하고, 적용 후에는 변경분을 검토하도록 안내합니다. 텍스트 검색이 아니라 코드 구조 단위로 찾고 바꾸는 작업에 맞습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 검색",
-            "코드 일괄 변경",
-            "코드 패턴 검사"
+            "코드 일괄 치환",
+            "구문 기반 코드 검색",
+            "빈 catch 블록 찾기",
+            "리팩터링 사전 점검"
           ]
         },
-        "use_when": "여러 파일에 흩어진 console.log 호출을 logger 호출로 일괄 바꿔야 할 때"
+        "use_when": "여러 파일에 흩어진 console.log 호출을 logger 호출로 한꺼번에 바꿔야 할 때"
       }
     },
     "lidge-jun/codexclaw:plugins/codexclaw/skills/dev-code-reviewer/SKILL.md": {
@@ -27958,6 +27928,35 @@
         "use_when": "병원이나 고층 건물 공사에 맞는 미국 구조 또는 설비 엔지니어링 회사를 찾아 후보를 좁혀야 할 때"
       }
     },
+    "notque/vexjoy-agent:.agents/skills/project-goals/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "f9902edfab43c9d15bda0c690f327847a3d12772",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "misc",
+        "summary_ko": "이 저장소에서 작업의 우선순위와 완료 기준을 정하는 스킬입니다. 목표가 서로 충돌할 때 어느 쪽을 택할지 판단하고, 작업 규모별로 완료로 볼 수 있는 확인 기준을 안내합니다. 또한 끝난 일과 확인하지 않은 일을 구분해 보고하는 방식을 제시합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "작업 우선순위 정하기",
+            "완료 기준 확인",
+            "작업 결과 보고"
+          ]
+        },
+        "use_when": "여러 작업 중 순서를 정하거나 목표끼리 충돌할 때, 또는 어떤 작업을 완료로 봐도 되는지 판단해야 할 때"
+      }
+    },
     "notque/vexjoy-agent:skills/content/video-editing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -32340,6 +32339,37 @@
         "use_when": "고객에게 환불이나 이메일을 보내는 AI 기능에서 모델이 잘못된 도구를 호출하지 않도록 막아야 할 때"
       }
     },
+    "rajaskajanuardani/motion-craft:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "02045d1cf6629ed36b94aa0808011f45135bf1ec",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "node \"<skill>/scripts/plan-motion.mjs\" --brief-file resolved-brief.json --out research",
+        "network_evidence": "`fetch-brand-logo.mjs --brands \"<slug>\" --project-dir . --out public/brands` membantu mencari aset.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Remotion으로 모션 그래픽, 애니메이션 설명 영상, 제품 데모를 만드는 스킬입니다. 먼저 브리프를 정리하고 어울리는 스타일과 스토리보드를 고른 뒤, 장면별 구성과 카메라, 자막을 계획해 렌더링하고 결과를 점검하는 순서로 진행합니다. 원본 영상이나 UI를 재현할 때는 레이아웃과 타이밍을 맞추고 차이를 보고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "marketer",
+            "developer"
+          ],
+          "use_cases": [
+            "모션 그래픽 제작",
+            "제품 데모 영상",
+            "애니메이션 설명 영상",
+            "Remotion 렌더링"
+          ]
+        },
+        "use_when": "제품 사용법을 애니메이션 데모 영상으로 만들고 Remotion으로 렌더링해야 할 때"
+      }
+    },
     "ralfstrobel/agentic-brownfield-coding:claude-plugins/abc-init/skills/standalone/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -35525,35 +35555,6 @@
           ]
         },
         "use_when": "예전에 설치한 swipe-graph 스킬이나 설치 명령을 찾다가 브랜드 취향 정리를 fingerprint 스킬로 옮겨야 할 때"
-      }
-    },
-    "shinyobjectz/raea:skills/bevy/pack/bevy-animation/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "bfe53132c7f89233f99a71e471bdb76945e617fe",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "cargo check clean in `bevy-skills-tester/examples/bevy_animation.rs`",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "game-dev",
-        "summary_ko": "Bevy 0.20에서 glTF 애니메이션 클립을 불러와 캐릭터를 재생하고, 대기·걷기·달리기 같은 상태 전환을 부드럽게 섞는 방법을 정리합니다. 블렌드 그래프와 신체 부위 마스크, 애니메이션 이벤트로 발자국이나 판정 시점에 게임 로직을 연결하는 절차를 다룹니다. 또한 이징과 커브로 절차적 움직임을 만들고, 애니메이션 12원칙을 Bevy 구조에 적용하는 참고 자료를 제공합니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Bevy 캐릭터 애니메이션",
-            "glTF 클립 재생",
-            "애니메이션 블렌딩",
-            "애니메이션 이벤트 연결"
-          ]
-        },
-        "use_when": "Blender에서 만든 캐릭터의 걷기와 달리기 애니메이션을 Bevy에서 상태에 맞춰 부드럽게 전환해야 할 때"
       }
     },
     "shubhamsaboo/awesome-llm-apps:agent_skills/first-reader/SKILL.md": {
@@ -42733,17 +42734,17 @@
     "xberg-io/xberg:skills/xberg-picking-a-format/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "77b5791b9bf53983c7db0bda4868560d3e629404",
+      "skill_md_hash": "e3861ed79b2de01b871f029dec8e19f4a2e8d4b7",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "development",
+        "category": "documents",
         "code_evidence": "xberg extract paper.pdf --content-format markdown",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "PDF나 문서에서 뽑은 내용을 LLM 입력, RAG 색인, 사람의 검토, 웹 표시 등 용도에 맞는 출력 형식으로 고르는 방법을 안내합니다. 출력 방식과 본문 표현 형식을 나눠 설정하고, 토큰 줄이기 옵션을 함께 조정하는 기준을 제시합니다.",
+        "subcategory": "pdf",
+        "summary_ko": "문서에서 뽑은 내용을 LLM 프롬프트, 검색용 인덱스, 사람이 읽는 보관본 등 쓰임에 맞는 형식으로 내보내는 방법을 정리합니다. 출력 방식과 본문 표현 형식이라는 두 설정을 사용처에 맞춰 고르는 표를 제공하고, 대상별 명령 예시와 토큰 줄이기 옵션을 함께 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42752,11 +42753,12 @@
           ],
           "use_cases": [
             "문서 추출 형식 선택",
-            "RAG 색인 준비",
-            "LLM 입력 최적화"
+            "RAG 인덱싱",
+            "LLM 입력 준비",
+            "토큰 줄이기"
           ]
         },
-        "use_when": "추출한 문서를 LLM 프롬프트나 벡터 저장소에 넣기 전에 어떤 출력 형식과 본문 형식을 지정할지 정해야 할 때"
+        "use_when": "PDF에서 뽑은 내용을 RAG 인덱스나 LLM 프롬프트에 넣기 전에 어떤 출력 형식으로 저장할지 정해야 할 때"
       }
     },
     "xbtlin/ai-berkshire:codex-skills/deep-company-series/SKILL.md": {

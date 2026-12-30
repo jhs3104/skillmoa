@@ -3543,32 +3543,33 @@
     "appautomaton/document-skills:pptx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "065786e8cd0f9242d9ecbb11d032024fc17efe89",
+      "skill_md_hash": "a55711938e70d4ef54208d74ed933b6bfd09392a",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "uv run <skill>/scripts/thumbnail.py template.pptx grid",
-        "network_evidence": "uv run --with 'markitdown[pptx]' python -m markitdown deck.pptx",
+        "code_evidence": "uv run <skill>/scripts/thumbnail.py deck.pptx",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "PowerPoint 파일(.pptx)을 새로 만들거나 기존 템플릿을 채우고, 슬라이드 순서를 바꾸거나 텍스트와 발표자 노트를 읽고 고치는 작업을 돕습니다. HTML로 쓴 슬라이드를 편집 가능한 PowerPoint 개체로 변환하고, 완성 후에는 파일이 유효한지와 슬라이드가 제대로 보이는지 확인합니다. 템플릿을 쓸 때는 레이아웃을 목록으로 정리한 뒤 내용 개수에 맞는 레이아웃을 골라 텍스트를 채웁니다.",
+        "summary_ko": "PowerPoint 파일(.pptx)을 새로 만들거나 기존 템플릿을 채우고, 슬라이드를 복제·재정렬하며, 슬라이드 XML과 발표자 노트를 읽고 고칠 수 있습니다. HTML로 슬라이드를 만든 뒤 편집 가능한 차트와 표를 넣는 방법도 안내하며, 완성 후에는 검증과 미리보기 렌더링으로 결과를 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general",
-            "designer",
-            "marketer"
+            "marketer",
+            "researcher"
           ],
           "use_cases": [
-            "PPT 발표 자료 제작",
-            "템플릿 기반 슬라이드 작성",
+            "슬라이드 제작",
+            "PPT 템플릿 채우기",
             "발표자 노트 편집",
-            "슬라이드 순서 변경"
+            "슬라이드 재정렬",
+            "PPT 텍스트 추출"
           ]
         },
-        "use_when": "발표 자료 초안을 PowerPoint 파일로 만들어야 하거나 회사 템플릿에 내용을 채워 넣어야 할 때"
+        "use_when": "기존 발표 자료의 몇 개 텍스트 상자만 바꾸거나 회사 템플릿에 새 내용을 채워 PPT 파일을 만들어야 할 때"
       }
     },
     "appautomaton/latex-arxiv-skill:.codex/skills/arxiv-paper-writer/SKILL.md": {
@@ -3807,17 +3808,17 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c2811173a57c0a6a46f4f5aa6103c04e368516a1",
+      "skill_md_hash": "a7ea07e3c0fc8fa33cd6cfbb8a9387811d72721d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "RELEASE_PROVISIONING_PROFILE=<Developer ID profile> scripts/release/release.sh <version>",
+        "account_evidence": "Notarization runs with the ardia notarytool profile; ardia.dev deploy and GitHub releases need the maintainer's access",
         "category": "devops",
         "code_evidence": "scripts/release/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
-        "network_evidence": "gh release view v<version> -R ardia-browser/ardia --json body -q .body > /tmp/body.md",
+        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Ardia 앱을 안정판이나 나이틀리 빌드로 출시하는 전 과정을 안내합니다. git 로그를 바탕으로 한국어 릴리스 노트를 쓰고, 버전을 올린 뒤 빌드, 서명, 패키징을 거쳐 숨김 인스턴스에서 스모크 테스트를 합니다. 이후 GitHub 릴리스와 업데이트 피드를 게시하고, 홈페이지의 다운로드 링크와 릴리스 노트를 최신 상태로 갱신합니다.",
+        "summary_ko": "Ardia 브라우저의 새 버전을 만들어 배포하는 전 과정을 안내합니다. git 기록으로 릴리스 노트를 쓰고, 버전을 올리고, 빌드와 서명, 패키징을 거쳐, 숨은 인스턴스에서 스모크 테스트를 한 뒤 GitHub 릴리스와 업데이트 피드를 게시합니다. 이어서 ardia.dev의 릴리스 노트, 다운로드 링크, 랜딩 페이지 내용과 스크린샷까지 새 버전에 맞게 갱신합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3826,11 +3827,11 @@
           "use_cases": [
             "앱 릴리스 배포",
             "릴리스 노트 작성",
-            "자동 업데이트 피드 게시",
-            "홈페이지 배포"
+            "업데이트 피드 게시",
+            "사이트 다운로드 갱신"
           ]
         },
-        "use_when": "Ardia 새 버전을 안정판이나 나이틀리로 배포해 달라는 요청을 받고, 여러 수정 사항을 사용자에게 전달해야 할 때"
+        "use_when": "Ardia에 고친 내용을 모아 나이틀리나 정식 버전으로 배포하고 사이트에 새 릴리스 노트를 올려야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -14772,17 +14773,17 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-dart/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "33597bd5f17c7c7d170778f23af0d49f62fe35a9",
+      "skill_md_hash": "e867fadf6dd3948be431e560fa6620bc5e8cc053",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "timeout 300 dart analyze",
-        "network_evidence": "On an untrusted checkout, such as a contributor pull request, read the build, test, and task scripts first. Run them only with the user's consent or in a credential-free sandbox: they run project code",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Dart 3.10~3.14에서 바뀐 문법과 API를 반영해 Dart 코드를 작성, 리뷰, 리팩터링할 때 분석기를 한 번에 통과하도록 돕습니다. 생성자 선언 방식, 비동기 처리, JS 상호운용의 최신 형태를 안내하고, 분석 옵션과 패키지 선택 기준도 제시합니다. 작업 후에는 dart analyze, dart format, dart test를 시간 제한을 두고 실행해 결과를 확인합니다.",
+        "summary_ko": "Dart로 CLI, 서버, 패키지를 작성하거나 리뷰하고 SDK 버전을 올릴 때 참고하는 스킬입니다. 프로젝트에 고정된 SDK와 의존성 버전을 지키며, 외부에서 들어온 입력은 경계에서 검사하고 내부 불변식은 빠르게 실패하도록 확인합니다. 새 코드에 권장되는 린터, 테스트 패키지, HTTP 클라이언트를 제시하고, 최신 문법으로 바꿀 때 필요한 변경 목록을 함께 알려 줍니다. 분석, 포맷, 테스트 명령으로 결과를 점검하는 절차도 포함합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14791,11 +14792,11 @@
           "use_cases": [
             "Dart 코드 작성",
             "Dart 코드 리뷰",
-            "SDK 업그레이드",
+            "SDK 버전 업그레이드",
             "Dart 리팩터링"
           ]
         },
-        "use_when": "서버나 CLI, 패키지를 Dart 3.14 기준으로 새로 작성하거나 기존 코드를 SDK 업그레이드에 맞게 고쳐야 할 때"
+        "use_when": "기존 Dart CLI나 서버 코드를 최신 SDK 문법에 맞춰 리팩터링하거나 SDK 제약을 올려야 할 때"
       }
     },
     "gotalab/goal-setter-skill:plugins/goal-setter/skills/goal-setter/SKILL.md": {
@@ -22810,6 +22811,34 @@
         "use_when": "외부 고객사 문의를 받아 도입 적합도를 가려내고 데모 일정 잡기나 영업 담당자 연결을 결정해야 할 때"
       }
     },
+    "lidge-jun/codexclaw:plugins/codexclaw/skills/correct/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e131e165c31fc26d2da03e094107bb2f69c4e840",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "cxc lint --files <path...>   # Check comments, wrappers, shims, test slop & size caps",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "같은 실수가 두 번 생기면 그 실수를 구조, 타입, 린트, 픽스처 기반 검사로 올려 다시 나지 않게 만드는 절차를 안내합니다. 최근 커밋과 리뷰를 모아 실수 유형을 묶고, 가능한 가장 강한 방법부터 적용한 뒤 잘못된 예시와 올바른 예시로 검증합니다. 이미 기계적으로 막힌 규칙은 문서에서 지우는 정리 방법도 함께 다룹니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "반복 실수 재발 방지",
+            "린트 규칙 추가",
+            "회귀 테스트 픽스처 작성"
+          ]
+        },
+        "use_when": "같은 버그나 실수가 두 번째 반복되어 문서 경고 대신 린트나 테스트로 막아야 할 때"
+      }
+    },
     "lidge-jun/codexclaw:plugins/codexclaw/skills/dev-architecture/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25189,7 +25218,7 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e0cf0e270198d0b7cdea14ba19db843b97f7f7a7",
+      "skill_md_hash": "de202075aae20f795a9ce36e630bf4eed595a510",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -25198,22 +25227,21 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "game-dev",
-        "summary_ko": "melonJS 2D 게임에서 카메라가 대상을 따라가고 흔들리고 페이드되도록 설정하는 방법과, draw() 안에서 도형과 선, 그라디언트를 직접 그리는 방법을 정리합니다. 월드 좌표와 화면 좌표를 서로 바꾸는 법, 클리핑과 마스크, 렌더 타깃에 한 번 그려 재사용하는 법, 픽셀을 다시 읽는 법도 다룹니다. 카메라마다 보이는 레이어를 나눠 미니맵이나 분할 화면을 만들 때 참고할 수 있습니다.",
+        "subcategory": "frontend",
+        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가고 흔들리고 페이드되는 연출을 설정하고, 미니맵이나 분할 화면용 보조 카메라가 무엇을 그릴지 나눌 수 있게 해 줍니다. 또한 draw() 안에서 도형, 선, 그라데이션을 직접 그리고 월드와 화면 좌표를 바꾸는 방법을 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "카메라 추적",
-            "화면 흔들림과 페이드",
-            "미니맵 구성",
-            "draw() 도형 그리기",
+            "카메라 제어",
+            "게임 화면 연출",
+            "도형 직접 그리기",
             "좌표 변환"
           ]
         },
-        "use_when": "2D 게임에서 플레이어를 따라가는 카메라나 미니맵을 만들고, 직접 그리는 도형이 제대로 보이게 해야 할 때"
+        "use_when": "게임 화면에서 플레이어를 따라가는 카메라와 흔들림, 페이드 효과를 만들어야 할 때"
       }
     },
     "melvynx/video-agent-skills:skills/codex-images/SKILL.md": {
@@ -30422,17 +30450,17 @@
     "orwa-mahmoud/nightshift:plugins/nightshift/skills/features/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ccdde3a2e5ee33e1ecbd027635e9f5ab1f9575fa",
+      "skill_md_hash": "a783fdd7b4a90d144c02f01a1cddecd4a0d5e54a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "- `ns X --help` is `\"$NIGHTSHIFT_PLUGIN_ROOT/runtime/ns\" X --help`; on native Windows,",
-        "network_evidence": "- `docs X` is a page at `https://github.com/orwa-mahmoud/nightshift/blob/main/docs/X`. Use it when the network",
+        "code_evidence": "`ns X --help` is `\"$NIGHTSHIFT_PLUGIN_ROOT/runtime/ns\" X --help`; on native Windows,",
+        "network_evidence": "`docs X` is a page at `https://github.com/orwa-mahmoud/nightshift/blob/main/docs/X`. Use it when the network",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Nightshift에서 할 수 있는 기능을 항목별로 정리한 목록입니다. 질문과 관련된 기능을 고른 뒤 상세 문서와 명령을 확인해 사용 방법과 제약을 알려 주고, 기능이 없으면 가장 가까운 기능을 먼저 안내합니다. 기능 실행이나 변경은 사용자가 요청할 때만 합니다.",
+        "summary_ko": "Nightshift가 할 수 있는 기능을 한눈에 정리한 목록을 읽고, 질문과 관련된 기능의 세부 설명만 찾아 확인한 뒤 무엇을 하면 되는지와 하지 않는 일을 사용자 말에 맞춰 답합니다. 해당 기능이 없으면 가장 가까운 기능을 알려 주고, 그다음에 만드는 방안을 이야기합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30440,11 +30468,11 @@
           ],
           "use_cases": [
             "Nightshift 기능 확인",
-            "기능 사용법 안내",
-            "에이전트 작업 관리"
+            "에이전트 작업 설정 문의",
+            "작업 자동화 계획"
           ]
         },
-        "use_when": "Nightshift가 특정 작업을 할 수 있는지, 어떻게 쓰는지 묻거나 새 기능을 만들기 전에 기존 기능을 확인해야 할 때"
+        "use_when": "Nightshift로 특정 작업을 할 수 있는지, 또는 어떤 설정이나 명령으로 하는지 물을 때"
       }
     },
     "othmanadi/planning-with-files:skills/i18n/planning-with-files-de/SKILL.md": {
@@ -35617,67 +35645,6 @@
           ]
         },
         "use_when": "애니메이션 캐릭터 일러스트를 실제 코스프레 사진처럼 보이게 바꾸고 싶을 때"
-      }
-    },
-    "shinyobjectz/raea:skills/swipe-graph/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "214ad060f9090c6109f490ff77d3088136905d7e",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": "The posts, numbers and transcripts come from raea (api.raea.io), charged to the plan's monthly allowance",
-        "category": "research",
-        "code_evidence": "Commands are `node SKILL_FOLDER/tools/swipe.mjs ...` (Node 18 or newer, nothing to install). Below, `swipe` means",
-        "network_evidence": "`swipe pull petfood.json --name \"Pet food on TikTok\" tiktok:@kibblecrest=competitor tiktok:@pawlarder=competitor tiktok:@biscuitbarrow=leader tiktok:@corgicouchdiary=creator`",
-        "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "market-research",
-        "summary_ko": "틱톡, 인스타그램 릴스, 유튜브 쇼츠, 메타 광고 계정의 게시물을 모아 각 계정의 평균 게시물과 비교해 어떤 형식과 스타일이 우연 이상으로 잘 먹히는지 정리하고, 참고할 게시물을 골라 줍니다. 직접 만든 콘셉트나 발견한 게시물도 의미 기준으로 지도에 함께 놓아 경쟁 콘텐츠와 위치를 비교할 수 있게 합니다. 결과는 지도 형태의 React 결과물로 만들어집니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "marketer",
-            "researcher"
-          ],
-          "use_cases": [
-            "경쟁사 숏폼 분석",
-            "레퍼런스 수집",
-            "광고 리서치",
-            "콘텐츠 형식 비교"
-          ]
-        },
-        "use_when": "경쟁사나 특정 니치의 숏폼 게시물에서 어떤 형식이 통하는지 알고 브리프용 레퍼런스를 모을 때"
-      }
-    },
-    "shinyobjectz/raea:skills/video-decompiler/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "c5e6a4a55f27d023c8db6f437d5e96b5255bf587",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": "python SKILL_FOLDER/tools/vd.py ...",
-        "network_evidence": "Gather the real material the board names",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "제품이나 아이디어를 소개하는 짧은 영상(런칭 영상, 데모, 브랜드 필름)을 raea 코드로 만들어 줍니다. 좋은 영상을 분해해 구조를 파악한 뒤 자신만의 보드를 짜고, 음악과 맞춘 장면을 코드로 그려 완성합니다. 완성된 영상은 여러 차례 검토를 거쳐 다듬어지며, 실제 화면과 사진을 배치해 제품의 실제 모습을 큰 화면으로 보여 줍니다. 녹화된 인터뷰나 강의 영상 편집은 다루지 않습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "designer",
-            "marketer",
-            "developer"
-          ],
-          "use_cases": [
-            "제품 소개 영상",
-            "런칭 영상 제작",
-            "브랜드 필름",
-            "모션 그래픽"
-          ]
-        },
-        "use_when": "제품 소개용 30~40초짜리 런칭 영상이나 데모 영상을 코드로 만들어야 할 때"
       }
     },
     "shipshitdev/skills:skills/board/SKILL.md": {
@@ -44363,6 +44330,11 @@
     }
   },
   "summary_failures": {
+    "agentcapsule/agent-capsule:skills/agent-capsule/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "reassurance in prose",
+      "skill_md_hash": "485f83a06ac871c9f3bbb7c10327a6cc6c83177a"
+    },
     "agiprolabs/claude-trading-skills:skills/crypto-tax-export/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",

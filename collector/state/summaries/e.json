@@ -364,31 +364,29 @@
     "57blocks/ai-security-audit:src/skills/sec-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "041737e4df077a5e3fb397a390c312355c2367c1",
+      "skill_md_hash": "15832a32632c127ef9d6c7e52712f56b5b69a402",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py) (`python3 <path> <project root> --out security-audit/raw/deps-manifest.json`) in every audit",
-        "network_evidence": "- AI: determine the application type (chat/RAG app, agent or low-code workflow platform, MCP server, MCP client/host/proxy, coding agent or IDE extension, model serving/ML platform; may be several), t",
+        "code_evidence": "Run per `run` in tools.yaml, writing results to `security-audit/raw/`.",
+        "network_evidence": "Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py) (`python3 <path> <project root> --out security-audit/raw/deps-manifest.json`) in every audit",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "프로젝트 전체를 배포 전에 보안 점검하는 스킬입니다. 필요한 스캐너를 실행하고, 여러 관점의 검토와 반증 검증을 거쳐 취약점 목록(findings.json)과 우선순위별 보고서를 만듭니다. P0·P1은 자세히, P2는 요약, P3는 한 줄씩 보여 주며 각 항목에 수정 방향을 붙입니다. 비즈니스 코드는 수정하지 않습니다.",
+        "summary_ko": "프로젝트 전체를 대상으로 배포 전 보안 감사를 진행합니다. 필요한 스캐너를 실행하고, 여러 관점에서 코드를 검토한 뒤 발견 사항을 검증해 심각도별 보고서와 기계가 읽을 수 있는 findings.json으로 정리합니다. 보고서에는 P0·P1은 전체 내용, P2는 요약, P3은 한 줄씩 수정 방향이 담기며, 기존 코드는 수정하지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "researcher"
+            "developer"
           ],
           "use_cases": [
-            "보안 감사",
-            "취약점 점검",
-            "배포 전 보안 점검",
+            "배포 전 보안 감사",
+            "보안 취약점 점검",
             "보안 보고서 작성"
           ]
         },
-        "use_when": "배포 전에 프로젝트 전체의 보안 감사 보고서와 우선순위별 취약점 목록이 필요할 때"
+        "use_when": "배포를 앞둔 프로젝트 전체의 보안 상태를 점검하고 수정 우선순위가 정리된 보고서가 필요할 때"
       }
     },
     "6eanut/llm-wiki:llm-wiki/SKILL.md": {
@@ -1061,29 +1059,30 @@
     "adsorgcn/workbuddy:experts/ilang-dsh/skills/mem-forever/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "404ed4a557290f0f533e4edb043db3568a3f34f1",
+      "skill_md_hash": "1b6663e0649618e043acfb8d8d884cbfaf5810e1",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "git add soul/ memory/ handoff/ log.md",
+        "category": "productivity",
+        "code_evidence": "python -X utf8 tools/brain.py handoff review <candidate.md>",
         "network_evidence": "git push",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "세션이 끝나도 AI가 사용자의 작업 방식과 이전 기억, 중단된 지점을 이어받게 해 줍니다. 프로필과 기억을 항목별 파일로 나눠 정리하고, 마일스톤마다 무엇을 했고 다음에 무엇이 남았는지 인계 노트를 갱신합니다. 다른 모델이 작성해 돌려준 인계 노트는 기존 기록과 대조해 검토한 뒤에만 반영합니다.",
+        "subcategory": "notes-calendar",
+        "summary_ko": "이 스킬은 하나의 Git 저장소를 AI 에이전트의 기억 공간으로 만들어, 작업 방식과 선호를 담은 프로필, 기억을 파일 하나씩 나눠 적은 메모, 어디까지 했는지 적은 인계 노트를 함께 관리합니다. 새 세션을 시작할 때 이 기억을 불러와 이어서 작업하고, 중요한 진행이 생길 때마다 저장하며, 다른 모델이 작성해 돌려준 인계 노트는 기존 내용과 비교해 검토한 뒤에만 반영합니다. 파일을 읽을 수 있는 도구라면 어디서든 같은 기억을 이어 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "developer"
           ],
           "use_cases": [
-            "AI 작업 기억",
-            "세션 인계",
-            "작업 이어하기"
+            "AI 에이전트 기억 관리",
+            "세션 간 인계",
+            "작업 진행 기록"
           ]
         },
-        "use_when": "여러 날에 걸친 작업을 여러 AI 도구에서 이어 가야 하는데, 다른 모델이 써 준 인계 노트를 기존 기록에 합치기 전일 때"
+        "use_when": "여러 세션이나 여러 AI 도구에 걸쳐 같은 프로젝트를 이어가면서 진행 상황과 결정 사항을 잃지 않아야 할 때"
       }
     },
     "adversa-ai/secureclaw:secureclaw/SKILL.md": {
@@ -3277,6 +3276,36 @@
         "use_when": "분기별 매출 데이터를 수치 주석이 달린 해석 보고서 형태로 정리해야 할 때"
       }
     },
+    "apache/doris-skills:skills/cluster/doris-architecture-advisor/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4c058b79e853c15df76758ffbe84964bbbf34f1a",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": "- `references/example-gaming.md` — Gaming: retention/funnel analysis, player profiling BITMAP, NL2SQL Agentic analytics via MCP, anti-cheat anomaly detection, lakehouse for offline data",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "Apache Doris로 데이터 아키텍처를 설계할 때 워크로드 유형을 먼저 나누고, 클러스터 규모를 산정한 뒤 테이블 모델, 파티션, 버킷, 인덱스, 적재 방식을 정하는 절차를 안내합니다. 결과로 워크로드 요약, 규모 추정, 데이터 흐름 구성, 테이블별 CREATE TABLE 초안과 적용한 규칙 목록을 받을 수 있습니다. 이미 작성된 DDL 검토나 느린 쿼리 최적화는 다루지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "데이터 아키텍처 설계",
+            "클러스터 규모 산정",
+            "테이블 모델 선택",
+            "CREATE TABLE 설계"
+          ]
+        },
+        "use_when": "IoT 센서나 로그 데이터를 실시간 분석용 테이블로 설계해야 할 때"
+      }
+    },
     "apify/awesome-skills:skills/apify-ai-search-visibility-tracker/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -3397,62 +3426,63 @@
     "appautomaton/document-skills:pdf/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "08ff675d89dfa725295f9fd28484d0bb26a60194",
+      "skill_md_hash": "ea8f729193fa6bbd5eab9dfb799d92bad2a49a41",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "uv run <skill>/scripts/convert_pdf_to_images.py report.pdf pages",
-        "network_evidence": "Run Python you write with its dependencies declared, either `uv run --with pypdf script.py` or a PEP 723 header.",
+        "network_evidence": "The bundled scripts declare their Python dependencies.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "PDF 텍스트와 표를 추출하고, 스캔본은 OCR로 읽고, 작성 양식을 채우고, 페이지를 병합·분할·회전·암호화하는 작업을 돕습니다. 양식 채우기 스크립트는 입력값을 검사한 뒤 처리하고, 페이지를 이미지로 렌더링해 결과를 눈으로 확인할 수 있게 합니다. 좌표계 차이나 회전된 페이지처럼 결과가 조용히 어긋나는 문제를 피하는 방법도 함께 안내합니다.",
+        "summary_ko": "PDF 파일을 읽어 텍스트와 표를 추출하고, 스캔한 페이지는 OCR로 글자를 얻습니다. 입력 가능한 양식과 평면 양식을 구분해 값을 채우고, 새 PDF를 만들거나 병합, 분할, 회전, 도장 찍기, 암호화도 처리합니다. 결과물은 페이지를 이미지로 렌더링해 글자와 위치를 직접 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general",
-            "researcher"
+            "data"
           ],
           "use_cases": [
-            "PDF 양식 채우기",
-            "PDF 텍스트·표 추출",
-            "스캔 PDF OCR",
-            "PDF 병합·분할",
+            "PDF 양식 작성",
+            "PDF 텍스트 추출",
+            "PDF 병합과 분할",
+            "스캔 문서 OCR",
             "PDF 암호화"
           ]
         },
-        "use_when": "작성 양식 PDF의 빈칸을 채우거나 여러 PDF를 하나로 합쳐 제출 파일을 만들어야 할 때"
+        "use_when": "받은 PDF 양식에 정보를 채워 다시 PDF로 돌려줘야 하거나 여러 PDF를 하나로 합쳐야 할 때"
       }
     },
     "appautomaton/document-skills:xlsx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c369c66749cb38000f58771c48d01d48b5bfb924",
+      "skill_md_hash": "bab913e729c7972e3a0a243e77b92294929ce496",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "uv run <skill>/scripts/recalc.py model.xlsx",
-        "network_evidence": "Run Python you write with its dependencies declared, either `uv run --with openpyxl script.py` or a PEP 723 header.",
+        "code_evidence": "uv run <skill>/scripts/recalc.py model.xlsx --check-only",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "Excel 워크북(.xlsx, .xlsm)을 새로 만들거나 기존 파일을 고칠 때, 값 대신 수식으로 계산 구조를 채우고 서식과 차트를 파일에 맞춰 줍니다. 저장한 뒤에는 수식 오류, 순환 참조, 계산되지 않은 셀을 점검해 알려 주므로 파일을 넘기기 전에 문제를 찾을 수 있습니다. 기존 파일의 글꼴, 서식, 열 너비를 먼저 살펴 그대로 맞춥니다.",
+        "summary_ko": "엑셀 통합 문서(.xlsx, .xlsm)를 만들거나 고치면서 수식이 살아 있도록 유지하고, 계산 결과와 서식, 차트를 함께 다룹니다. 작업 후에는 LibreOffice로 수식을 다시 계산해 오류와 오래된 결과를 찾아 보고하며, 필요하면 레이아웃을 미리보기 이미지로 확인하도록 안내합니다. CSV나 TSV 데이터를 워크북으로 바꾸는 작업에도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "엑셀 워크북 생성",
-            "수식과 차트 작성",
+            "엑셀 파일 작성",
+            "수식 재계산 점검",
+            "차트 만들기",
             "CSV를 엑셀로 변환",
-            "기존 엑셀 파일 수정"
+            "재무 모델 작성"
           ]
         },
-        "use_when": "월별 매출이 담긴 엑셀 파일을 수식과 차트가 들어간 보고서 워크북으로 바꿔야 할 때"
+        "use_when": "월별 매출 CSV를 수식과 차트가 들어간 엑셀 보고서로 바꿔야 할 때"
       }
     },
     "appeeky/ua-skills:skills/ad-creative-to-meta/SKILL.md": {
@@ -5761,17 +5791,17 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3a29bd14e7448293bc222cf3e1927ec0fd0342ad",
+      "skill_md_hash": "b68af54bd849135271a1ddfc1007e27a7ced7b24",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "openbrowser-ai --version 2>/dev/null || true",
-        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh | sh",
+        "code_evidence": "openbrowser-ai install",
+        "network_evidence": "curl -fsSL https://raw.githubusercontent.com/billy-enrizky/openbrowser-ai/main/install.sh -o /tmp/openbrowser-install.sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 고치고, 실제 브라우저가 페이지를 여는지 확인하는 절차를 안내합니다. 설치 상태와 설정 파일을 점검한 뒤 Chromium, MCP 연결, 브라우저 프로필을 차례로 맞추고, 임시 프로필로 검증한 결과를 짧은 보고서로 정리합니다. 에이전트 실행용 AI 키는 선택 사항이며, 키가 설정되었는지 여부만 보고합니다.",
+        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 고치고, 실제 브라우저가 페이지를 여는지 확인하는 절차를 안내합니다. 설치 상태와 설정 파일을 점검한 뒤 Chromium을 준비하고, 에이전트별 MCP 설정 예시와 프로필 위치를 정리합니다. 마지막에 임시 프로필로 검증하고 설정 결과 보고서를 만들어 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5785,7 +5815,7 @@
             "설치 복구"
           ]
         },
-        "use_when": "OpenBrowser를 처음 설치하거나 MCP 서버 연결이 깨져서 브라우저가 동작하는지 확인해야 할 때"
+        "use_when": "OpenBrowser를 처음 설치하거나 깨진 설치를 복구하고 브라우저 동작을 확인해야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -7547,17 +7577,17 @@
     "cheaper-inference/reduce-ai-costs:skills/reduce-ai-costs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "57bb86ae5eac08bddfbd42137c194e69be3d8378",
+      "skill_md_hash": "551797b0bbec561428394cb670e6071381b252c9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": "node \"<skill-dir>/scripts/audit.mjs\" --root \"<application>\" --json",
         "network_evidence": "The default audit reads local files and makes one anonymous GET for the full [public catalog](https://api.cheaperinference.com/public/models).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "애플리케이션 소스 코드와 토큰 사용 기록을 읽어 AI 추론 비용을 점검하고, 같은 모델을 Cheaper Inference 공개 가격과 비교해 줍니다. 낭비되는 호출 패턴과 개선 방법을 찾아 정리하며, 기존 SDK와 호환되는지 확인해 절감 효과를 예상 월 비용과 연간 차이로 보여 줍니다. 필요하면 로컬 재현 비교나 되돌릴 수 있는 전환 미리보기도 진행합니다.",
+        "subcategory": "backend",
+        "summary_ko": "AI 추론 비용을 코드, 토큰 로그, 청구서 또는 허용된 범위의 사용량 보고서로 점검해 과다 지출 지점을 찾아 줍니다. 같은 모델의 공개 가격을 비교하고 SDK 호환성과 절감 가능 경로를 정리하며, 원하면 시범 적용과 되돌릴 수 있는 전환 계획까지 안내합니다. 기본 작업은 읽기 전용 점검이며, 결과는 절감 가능성과 요청 축소 방안으로 나뉩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7565,13 +7595,13 @@
             "product"
           ],
           "use_cases": [
-            "AI 추론 비용 절감",
-            "LLM 청구서 분석",
-            "모델 가격 비교",
-            "제공자 전환 검토"
+            "LLM 비용 절감",
+            "AI 추론 비용 점검",
+            "제공자 전환 검토",
+            "토큰 사용량 분석"
           ]
         },
-        "use_when": "LLM 청구서가 늘어 어느 모델 호출에서 비용이 새는지 찾고, 다른 제공자로 옮기면 얼마나 줄지 알고 싶을 때"
+        "use_when": "월 LLM 청구액을 줄이고 싶거나 AI 추론 비용이 갑자기 늘어난 원인을 찾고 싶을 때"
       }
     },
     "checkout-page/ecommerce-skills:skills/post-purchase/SKILL.md": {
@@ -7783,17 +7813,17 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc-documents/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7fc86024bcf715deba96fd58ba700c84858dd177",
+      "skill_md_hash": "0aaf07146c054cd04053ec4e24cc7544975ae277",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.30` followed by the relevant arguments below.",
+        "code_evidence": "npx -y kordoc@4.26.31",
         "network_evidence": "Package installation requires network access.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "한국 공문의 날짜와 금액 표기, 예산 표현의 산술을 공개된 짧은 발췌문으로 점검해 줍니다. 파일 작업에서는 KorDoc CLI로 HWP, HWPX, PDF, Office 문서를 텍스트로 읽고, 보고서 생성, 양식 채우기, 두 문서 비교, 구조 검증을 진행합니다. 원본은 보존하고 결과 파일을 따로 저장하며, 필드 매칭이 안 된 항목은 따로 알려 줍니다.",
+        "summary_ko": "한국 공문의 날짜·금액 표기와 예산 표현의 산술을 짧은 공개 발췌문 단위로 점검해 줍니다. 아울러 KorDoc CLI로 HWP·HWPX 파일을 Markdown으로 추출하고, 보고서 생성, 양식 채우기, 두 파일 비교, 구조 검증을 진행할 수 있습니다. 파일 작업은 Node.js 20 이상이 있는 코드 환경에서 고정 버전 CLI로 수행하며, 채우기 전에는 미리보기로 대상 필드를 확인하고 결과 파일을 다시 읽어 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -7801,14 +7831,13 @@
             "writer"
           ],
           "use_cases": [
-            "HWP 문서 읽기",
+            "HWP 문서 변환",
             "HWPX 양식 채우기",
             "공문 날짜 점검",
-            "예산 계산 검증",
-            "문서 비교"
+            "예산표 산술 검증"
           ]
         },
-        "use_when": "한글(HWP/HWPX) 양식에 값을 채우거나 공문 문서를 검증하고 원본과 수정본을 비교해야 할 때"
+        "use_when": "기관에 제출할 HWPX 양식의 빈칸을 채우기 전에 대상 필드를 확인하고 저장본을 다시 검증해야 할 때"
       }
     },
     "christitustech/titstack:.agents/skills/photocraft/SKILL.md": {
@@ -13739,32 +13768,32 @@
     "farrashaykar/not-just-x:skills/not-just-x/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "23c9f89c01362c9a87a39380bf4f7ebbcd7109bd",
+      "skill_md_hash": "09cc8a6ffba4e29a1b2a9fa2374f388d88cbc098",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "node \"${CLAUDE_SKILL_DIR}/scripts/check.mjs\" --start draft.md --mode content     before you edit",
+        "code_evidence": "node \"${CLAUDE_SKILL_DIR}/scripts/check.mjs\" --start draft.md --mode content",
         "network_evidence": "- `code` (comments, commits, pull requests, README, errors, logs): `comments` (inline comments, docstrings, TODOs), `commits-pr` (commit messages, pull requests, reviews, issues), `readme-docs` (repo ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "editing",
-        "summary_ko": "AI 티가 나는 글을 자연스러운 사람의 문장으로 고쳐 주는 스킬입니다. 영어, 인도네시아어, 중국어 글을 대상으로 하며, 기존 글의 기계적 표현을 찾아 이유와 함께 알려 주거나 원래 말투를 살린 채 다시 써 줍니다. 수치, 날짜, 인용, 단서 표현이 고쳐진 뒤에도 그대로 남았는지도 함께 확인합니다.",
+        "summary_ko": "AI가 쓴 듯 밋밋하거나 번역투로 들리는 영어, 인도네시아어, 중국어 글을 사람이 쓴 것처럼 다듬어 주는 편집 도구입니다. 어떤 부분이 기계적으로 들리는지 이유와 함께 짚고, 원래 말투와 사실, 숫자, 날짜, 인용, 단서 표현을 지키며 문장을 다시 씁니다. 수정 후에는 사실이 바뀌지 않았는지 스크립트로 대조합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer",
             "marketer",
-            "general"
+            "researcher"
           ],
           "use_cases": [
-            "글 교정",
-            "문체 다듬기",
-            "AI 티 제거",
-            "말투 맞추기"
+            "문장 다듬기",
+            "AI 문체 제거",
+            "글 말투 맞추기",
+            "교정과 윤문"
           ]
         },
-        "use_when": "AI가 쓴 것 같은 딱딱한 소개 글을 내 말투에 맞게 다듬어야 할 때"
+        "use_when": "SNS 게시글이나 이메일 초안이 AI가 쓴 것처럼 딱딱하게 들려 내 말투로 고쳐야 할 때"
       }
     },
     "fathurwithyou/indonesia-eyd-writing-skill:skills/indonesia-eyd-audit/SKILL.md": {
@@ -14266,30 +14295,30 @@
     "flowful-ai/cad-skill:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6c11ab5a3bf07fb92cf5d3dec11dc59a8a7e29fd",
+      "skill_md_hash": "8f7a006a190d0381431fb96c0c652334b2cf8147",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
         "code_evidence": "python3 run_cadquery_model.py model.py --preview --strict --bed a1",
-        "network_evidence": "1. Search for \"[product] dimensions mm\" or \"[component] datasheet\"",
+        "network_evidence": "pip install cadquery --find-links https://github.com/CadQuery/CadQuery/releases",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "misc",
-        "summary_ko": "휴대폰 충전기 거치대, 아두이노 케이스, 케이블 정리함처럼 실제로 출력해 쓸 물건을 치수 매개변수로 설계합니다. 기본 형태, 구멍과 장착부, 세부 기능 순으로 단계마다 미리보기를 보여 주고 피드백을 반영합니다. 마지막에는 STL 파일과 슬라이서 설정 권장값을 정리해 줍니다.",
+        "summary_ko": "CadQuery(Python)로 치수를 매개변수화한 3D 모델을 만들어 출력용 STL 파일과 미리보기 이미지를 제공합니다. 기본 형태, 구멍과 장착부 같은 기능, 마무리 순으로 단계마다 중간 결과를 보여 주며 피드백을 반영합니다. 최종본에는 벽 두께와 출력 방향을 점검한 뒤 프린터 설정 권장값을 정리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "designer"
           ],
           "use_cases": [
-            "3D 프린팅용 부품 설계",
-            "케이스·브래킷 제작",
-            "맞춤형 거치대 설계"
+            "3D 프린팅 모델 설계",
+            "케이스 설계",
+            "브래킷 설계",
+            "STL 내보내기"
           ]
         },
-        "use_when": "3D 프린터로 출력할 케이스, 브래킷, 거치대 같은 실제 물건을 치수에 맞게 새로 설계해야 할 때"
+        "use_when": "3D 프린터로 뽑을 케이스, 브래킷, 거치대처럼 실제 물건의 치수에 맞춘 부품을 설계해야 할 때"
       }
     },
     "flowith-ai/canvas-cowork:SKILL.md": {
@@ -15989,6 +16018,35 @@
         "use_when": "휴대폰에서 arXiv 논문을 검색해 제목과 초록만 빠르게 확인해야 할 때"
       }
     },
+    "ghostayame/data-broker-opt-out-skill:data-broker-opt-out/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "eb567a7abc423c665a6dab5eb2d9426291c4a844",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "other",
+        "code_evidence": "Check now whether Chrome is connected.",
+        "network_evidence": "Search the open web for the user, and check the major people-search sites in Chrome.",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "misc",
+        "summary_ko": "사용자의 이름과 거주 도시·주를 바탕으로 사람 검색과 데이터 브로커 사이트에서 개인 정보가 실제로 노출된 곳을 찾아 보고서로 정리합니다. 찾은 사이트마다 삭제 또는 opt-out 요청문을 작성하고, 크롬과 이메일을 통해 사용자의 승인 아래 순서대로 제출하며, 진행 상황을 추적표에 기록합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "개인정보 노출 점검",
+            "데이터 브로커 삭제 요청",
+            "사람 검색 사이트 opt-out",
+            "삭제 요청 추적"
+          ]
+        },
+        "use_when": "인터넷에 내 개인 정보가 어디에 노출되어 있는지 확인하고 사람 검색 사이트에서 삭제 요청을 해야 할 때"
+      }
+    },
     "ghostsecurity/skills:plugins/ghost/skills/report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -16693,58 +16751,59 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-axum/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ebb5a03cf74777eafd65446386f7819f6d6bb2e5",
+      "skill_md_hash": "801813847ce4f165d362b6d05dae4ddbc1bcf409",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run the `practice-rust` checks, each under its timeout: `forge fmt --check`, `forge clippy --workspace --all-targets --locked -- -D warnings`, `forge nextest run`, and `forge test --doc`.",
-        "network_evidence": "On an untrusted checkout, such as a contributor pull request, read the build, test, and task scripts first. Run them only with the user's consent or in a credential-free sandbox: they run project code",
+        "code_evidence": "forge clippy --workspace --all-targets --locked -- -D warnings",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Axum 웹 서비스의 라우팅, 추출기, 상태, 오류 응답, 미들웨어, 서버 종료 처리를 Axum 0.8 기준으로 작성하고 검토하도록 돕습니다. 기존 프로젝트의 버전 고정을 존중하며, 오래된 0.7 문법이나 잘못된 패턴을 현재 형태로 고쳐 줍니다. 작업 후에는 프로젝트의 Rust 검사 명령으로 결과를 확인합니다.",
+        "summary_ko": "Rust 웹 서비스 프레임워크 Axum으로 라우팅, 추출기, 상태, 오류 응답, 미들웨어, 서버 구성을 작성하거나 검토할 때 따를 실무 기준을 정리합니다. 프로젝트에 고정된 버전을 유지하면서 Axum 0.7에서 0.8로 바뀐 경로 문법과 제거된 API를 찾아 고치는 방법을 안내하고, 상태 공유와 오류 타입 설계, 미들웨어 순서 같은 자주 틀리는 지점을 짚어 줍니다. 작업 후에는 Rust 검사 명령으로 결과를 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Axum 서버 작성",
+            "Axum 서비스 작성",
             "Axum 코드 리뷰",
-            "Axum 0.8 마이그레이션"
+            "라우팅과 미들웨어 설정",
+            "Axum 버전 마이그레이션"
           ]
         },
-        "use_when": "Rust로 만든 Axum 서버의 라우터나 핸들러를 새로 쓰거나 리팩터링하면서 0.8 문법에 맞춰야 할 때"
+        "use_when": "Rust 백엔드를 Axum으로 만들거나 기존 Axum 서비스의 라우터와 핸들러를 고치면서 0.7 문법이 섞였는지 확인해야 할 때"
       }
     },
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-c/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b94eed3f41522ad445b8630042bf5b8f328aeec",
+      "skill_md_hash": "6363ce7fbda8654505521c4d89850c8f669e49d5",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "timeout 300 clang-tidy -p build --warnings-as-errors='*' src/*.c",
-        "network_evidence": "open the release pages in references/versions-and-sources.md, correct the facts, and update the date.",
+        "code_evidence": "timeout 600 cmake --build --preset dev && timeout 600 cmake --build --preset dev",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "C23 사용자 공간 코드나 리눅스 커널 C 코드를 작성, 검토, 리팩터링할 때 메모리 할당, 경계 검사, 오류 경로, 빌드 설정, 테스트를 점검하는 기준을 제공합니다. GCC 15와 glibc 등 최신 도구의 기본값 변화를 반영해 표준 지정과 함수 선택을 바로잡고, 프로젝트 빌드와 정적 분석, 테스트, 새스니타이저 실행 절차를 안내합니다. 작업 대상 파일만 수정하며 기존 프로젝트의 표준과 경고 설정은 임의로 올리지 않습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "C23 사용자 공간 코드나 리눅스 커널 C 코드를 작성, 검토, 리팩터링할 때 프로젝트 설정과 기존 도구를 따르도록 돕는 스킬입니다. 입력 경계에서 값을 검사하고, 내부 불변식은 빠르게 실패하도록 단언하며, 메모리 할당과 오류 경로를 점검합니다. 빌드 설정에 표준을 명시하고, clang-format, clang-tidy, ctest, ASan 같은 검사 명령을 제한 시간과 함께 실행해 결과를 확인합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "C 코드 리뷰",
-            "C23 빌드 설정",
+            "C 리팩터링",
             "메모리 안전성 점검",
-            "리눅스 커널 C 작업"
+            "C 빌드 설정"
           ]
         },
-        "use_when": "C 코드의 메모리 해제나 오류 처리 경로를 점검하고 빌드 표준을 C23로 명시해야 할 때"
+        "use_when": "기존 C 프로젝트에 메모리 해제나 오류 처리 경로를 고치면서 빌드와 테스트 결과를 확인해야 할 때"
       }
     },
     "gotempsh/temps:skills/add-session-recording/SKILL.md": {
@@ -17311,7 +17370,7 @@
     "haowjy/creative-writing-skills:skills/arc-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "33db1e951f9a8661085e60492968e8a2424d395d",
+      "skill_md_hash": "dc27ca9c4b2be83924cd48277b85cacc37bd02c9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17321,19 +17380,19 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "다단원 장편의 전체 줄거리를 먼저 설계한 뒤, 1장 문체를 작가가 확인하고 나머지 장을 빠르게 초고로 이어 씁니다. 완성 후에는 전체 흐름과 설정 충돌을 한 번에 점검하고, 작가가 판단할 결정 목록을 정리해 줍니다. 장별 수정 대신 전체 구조를 먼저 드러내는 방식입니다.",
+        "summary_ko": "작가가 세계관과 결말을 먼저 합의한 뒤, 1장 문체를 확인받고 나머지 장을 빠르게 초고로 이어 쓰는 장편 소설 집필 절차입니다. 전체 줄거리 설계서와 장별 기록장을 만들고, 완성된 초고를 한 번에 점검해 작가가 고칠 항목을 정리해 줍니다. 중간에는 설정 변경이 생기면 앞 장을 다시 쓰지 않고 기록해 두고 진행합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "writer"
           ],
           "use_cases": [
-            "장편 초고 작성",
-            "연재 구조 설계",
-            "플롯 일관성 점검"
+            "장편 소설 초고",
+            "스토리 아크 설계",
+            "장편 연재 기획"
           ]
         },
-        "use_when": "장편 한 권이나 여러 장짜리 이야기의 전체 구조를 잡고 초고를 한 번에 끝까지 쓰고 싶을 때"
+        "use_when": "여러 장으로 이루어진 장편의 전체 구조를 한 번에 초고까지 빠르게 뽑아 보고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/creative-writing-craft/SKILL.md": {
@@ -35255,17 +35314,17 @@
     "runkids/skillshare:skills/skillshare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "daaad14d0ea35ae415c906f6a26c0c3197b41f51",
+      "skill_md_hash": "afcabc0acb711eed56dbb8e8c36a3b264ed9408f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "skillshare status --json",
-        "network_evidence": "skillshare install owner/repo --track --name team -g",
+        "network_evidence": "skillshare hub add https://example.com/hub.json          # Save a hub source",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 도구에 흩어진 스킬, 에이전트, 공유 메모, MCP 연결 설정을 하나의 원본에서 관리하고 각 도구에 배포하도록 돕는 CLI 스킬입니다. 설치와 동기화, 백업 복구, 프로젝트 폴더별 설정, 메모 인계와 기억 정리까지 명령 단위로 안내합니다. 실행 전 미리보기와 삭제 전 확인을 우선하도록 짜여 있습니다.",
+        "summary_ko": "skillshare CLI로 스킬, 에이전트, 추가 파일, 훅, 플러그인, MCP 연결 설정을 한 곳에서 관리하고 여러 AI 도구에 맞춰 동기화하는 방법을 안내합니다. 설치와 동기화, 프로젝트별 설정, 공유 메모 관리, 백업 복구, 감사 점검 절차를 명령 예시와 함께 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35273,14 +35332,13 @@
             "general"
           ],
           "use_cases": [
-            "스킬 동기화",
+            "AI 도구 설정 동기화",
             "MCP 설정 관리",
-            "공유 메모 관리",
-            "백업 복구",
-            "프로젝트 설정"
+            "스킬 설치와 감사",
+            "백업과 복구"
           ]
         },
-        "use_when": "여러 AI 도구에 같은 스킬과 설정을 맞춰 배포하고 싶거나 동기화 문제를 진단해야 할 때"
+        "use_when": "여러 AI 도구에 쓰는 스킬과 MCP 설정을 한 번에 동기화하거나 프로젝트별로 나눠 관리해야 할 때"
       }
     },
     "ruslanlap/cavemenko:skills/cavemenko-commit/SKILL.md": {
@@ -43225,47 +43283,17 @@
     "xberg-io/xberg:skills/xberg-extracting-keywords/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e108ab5104a6752f84626e3a84a2dca12343a753",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "research",
-        "code_evidence": "xberg extract paper.pdf --format json \\",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "PDF 등 문서에서 YAKE나 RAKE 방식으로 핵심 키워드를 뽑고, 설정에 따라 문서 언어를 감지하거나 텍스트를 벡터로 바꾸는 방법을 정리한 스킬입니다. 키워드는 설정 블록으로 켜며 결과의 추출 키워드 항목에 담기고, 언어 감지는 전용 플래그로 실행합니다. 임베딩은 별도의 embed 명령으로 만들며 검색이나 RAG 구축에 쓸 수 있습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "researcher",
-            "data"
-          ],
-          "use_cases": [
-            "키워드 추출",
-            "언어 감지",
-            "문서 임베딩",
-            "RAG 구축"
-          ]
-        },
-        "use_when": "논문 PDF에서 주요 키워드를 자동으로 뽑아 색인이나 태그를 만들어야 할 때"
-      }
-    },
-    "xberg-io/xberg:skills/xberg-extracting-tables/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "afd317c0c81c8c1c64216f56aa2bf288793f8385",
+      "skill_md_hash": "2f2b9c08f61771da751818c04a7d6aef64df47d9",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "xberg extract report.pdf --layout --content-format markdown",
+        "code_evidence": "xberg extract paper.pdf --format json \\",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "PDF, 스프레드시트, 이미지에서 표 데이터를 찾아 셀 구조대로 꺼내는 방법을 안내합니다. 결과를 마크다운 표로 받거나 셀 단위 JSON으로 받을 수 있고, 표 복원 모델과 신뢰도 기준을 상황에 맞게 바꿔 정확도와 속도를 조절할 수 있습니다. 병합 셀, 회전된 표, 여러 페이지에 걸친 표처럼 자주 생기는 문제의 처리 방식도 함께 설명합니다.",
+        "summary_ko": "문서에서 핵심 키워드를 통계 기반(YAKE)이나 구문 기반(RAKE) 알고리즘으로 뽑고, 문서의 언어를 감지하며, 텍스트를 벡터 임베딩으로 바꿔 검색이나 RAG에 쓸 수 있게 해 줍니다. 키워드는 설정 블록으로 켜고 결과의 extracted_keywords 항목에 담기며, 임베딩은 별도 embed 명령으로 만듭니다. 키워드 기능은 해당 기능으로 빌드된 CLI에서만 동작합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43273,13 +43301,43 @@
             "researcher"
           ],
           "use_cases": [
-            "표 데이터 추출",
-            "PDF 표 변환",
-            "스프레드시트 파싱",
-            "재무 데이터 정리"
+            "키워드 추출",
+            "언어 감지",
+            "문서 임베딩",
+            "RAG 준비"
           ]
         },
-        "use_when": "은행 거래내역이나 재무제표 PDF에서 표 데이터를 셀 단위로 뽑아 분석 가능한 형태로 바꿔야 할 때"
+        "use_when": "논문이나 보고서에서 주요 키워드를 뽑아 색인이나 태그를 만들어야 할 때"
+      }
+    },
+    "xberg-io/xberg:skills/xberg-extracting-tables/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "79832da04de662b010740808f59ab99f89074323",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "documents",
+        "code_evidence": "xberg extract report.pdf --layout --content-format markdown",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "pdf",
+        "summary_ko": "PDF, 스프레드시트, 이미지에 담긴 표를 찾아 셀 구조대로 꺼내 줍니다. 결과는 마크다운 표로 받거나 행과 열이 그대로 남은 JSON 배열로 받을 수 있고, 표 인식 모델을 골라 정확도와 속도를 조절할 수 있습니다. 병합 셀과 중첩 표는 원본과 완전히 같지 않을 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "data",
+            "general"
+          ],
+          "use_cases": [
+            "PDF 표 추출",
+            "스프레드시트 변환",
+            "표 데이터 정리",
+            "마크다운 표 생성"
+          ]
+        },
+        "use_when": "재무제표나 송장 PDF에서 표 데이터를 행과 열 단위로 뽑아 엑셀이나 분석 코드에 넘겨야 할 때"
       }
     },
     "xiangruiai/xiangruiai-toolkit:skills/知识管理/knowledge-system-maintainer/SKILL.md": {
