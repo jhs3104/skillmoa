@@ -1197,58 +1197,59 @@
     "agentic-os-org/anolisa:benchmark/claweval-runner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f0e5722cc57da3b2c022bbdd52d6ef3df94c1107",
+      "skill_md_hash": "eb9acaa81b946b94a3d481b69c1296656f0978f5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": "# ce-runner MCP server names",
+        "code_evidence": "`False` if Docker fails to stop it. `scripts/prompt_task.py`, sandbox teardown,",
+        "network_evidence": "Validation happens before any trial report is written or any gateway request is made.",
         "requires_external_account": false,
-        "runs_external_code": false,
+        "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "ClawEval 벤치마크 실행 과정에서 쓰이는 내부 부품 스킬로, 작업별 MCP 서버 키를 안정적으로 만들고 세션 기록 파일을 정확히 찾아 채점 대상으로 고르는 규칙을 담고 있습니다. 보고서 생성 시 작업 메타데이터를 문자열로 정리해 분석 결과가 깨지지 않도록 합니다. 사람이 직접 호출하기보다 ce-runner 시스템 안에서 동작합니다.",
+        "summary_ko": "ClawEval 벤치마크 러너의 내부 구성 요소로, 태스크별 MCP 서버 이름을 안정적으로 만들고 세션 ID에 맞는 전사본을 골라냅니다. 이름이 길거나 특수 문자가 있어도 도구 연결과 오프라인 추적 재생이 어긋나지 않게 하며, 태스크 파일의 잘못된 형식은 보고서를 쓰기 전에 진단 메시지로 알려 줍니다. 결과 보고서에는 태스크 이름과 채점 기준이 문자열로 정리되어 남습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "researcher"
           ],
           "use_cases": [
-            "벤치마크 실행",
-            "세션 기록 검증",
+            "에이전트 벤치마크 실행",
+            "실행 기록 분석",
             "평가 보고서 생성"
           ]
         },
-        "use_when": "ClawEval 벤치마크 시험 결과가 세션 기록을 찾지 못하거나 보고서 메타데이터가 잘못 나올 때"
+        "use_when": "ClawEval로 에이전트를 채점하는데 실행 기록과 세션 전사본이 맞지 않거나 태스크 파일 오류로 결과가 끊길 때"
       }
     },
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "058025d1c45f94ff74581b62b7804e2288163153",
+      "skill_md_hash": "7e6c7a63c4b0e8682c16e0be71c5b0ec4adf98e9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "DashScope/Qwen 설정에는 별도의 API 키(ANTHROPIC_AUTH_TOKEN)가 필요합니다.",
-        "category": "ai-agents",
+        "account_evidence": "Method B: npm Global Install (Fallback)",
+        "category": "other",
         "code_evidence": "bash scripts/install-claude-code.sh",
         "network_evidence": "curl -fsSL https://claude.ai/install.sh | bash",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Debian, Ubuntu, RPM 계열 리눅스에 Claude Code CLI를 설치하고 실행 환경을 맞춰 줍니다. 네이티브 설치를 먼저 시도하고, 실패하면 npm이나 nvm 경로로 넘어갑니다. 설치 후 DashScope(Qwen) 같은 사용자 지정 API 엔드포인트를 설정하는 방법과 자주 나는 오류의 해결 방법도 안내합니다.",
+        "subcategory": "misc",
+        "summary_ko": "Claude Code CLI를 Debian, Ubuntu, RPM 계열 Linux에 설치하고 실행 가능한 상태까지 맞춰 줍니다. 네이티브 설치를 먼저 시도하고 실패하면 npm, nvm 순서로 넘어가며, DashScope(Qwen) 같은 사용자 지정 API 엔드포인트 설정도 안내합니다. 설치 후에는 버전 확인과 간단한 실행 테스트로 동작을 점검합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "Claude Code 설치",
-            "리눅스 CLI 설정",
-            "DashScope API 연결",
-            "npm 전역 설치 문제 해결"
+            "Linux 환경 설정",
+            "API 엔드포인트 연결"
           ]
         },
-        "use_when": "리눅스 서버나 개발 PC에 Claude Code를 설치하고 Qwen 같은 외부 API 키로 연결해야 할 때"
+        "use_when": "Linux 서버나 개발 PC에 Claude Code를 설치하고 Qwen 같은 외부 API로 연결해야 할 때"
       }
     },
     "agenticnotetaking/arscontexta:skill-sources/graph/SKILL.md": {
@@ -3736,29 +3737,29 @@
     "aqua-123/pstack-for-codex:skills/architect/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a45c274db99c8695ff4c9fe57c9768d27ce862ee",
+      "skill_md_hash": "86afbee43e59ea433893a2d91ccad2f731f6e9da",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run the **arena** skill with the design-sketch task and the Phase A grounding artifacts.",
+        "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "pstack-for-codex의 architect 스킬은 코드를 짜기 전에 타입, 함수 시그니처, 모듈 경계를 구현 없이 스케치해 설계를 먼저 잡아 줍니다. 구조가 서로 다른 설계안을 두 개 이상 만든 뒤 하나로 종합하고, 그 스케치를 기준으로 구현을 채워 나갑니다. 구현 중 스케치가 틀렸다고 드러나면 설계를 버리고 다시 짜는 흐름까지 안내합니다.",
+        "summary_ko": "코드를 쓰기 전에 변경이 닿는 시스템을 추적하고, 호출하는 쪽의 사용 방식과 타입, 시그니처, 모듈 경계를 담은 설계안 두 가지를 그려 비교합니다. 상태마다 소유자가 하나뿐이고 호출자가 이해해야 할 계약이 가장 작은 안을 고르며, 구현이 진행되는 동안 그 설계안을 기준으로 방향을 유지합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 설계",
-            "타입과 모듈 구조 설계",
-            "구현 전 설계 검토"
+            "설계 검토",
+            "타입 및 모듈 구조 설계",
+            "코드 구현 전 계획"
           ]
         },
-        "use_when": "기존 구조를 바꾸거나 새 모듈을 추가하기 전에 타입과 인터페이스 방향을 먼저 정해야 할 때"
+        "use_when": "기존 소유 구조나 계층을 바꾸는 기능을 구현하기 전에 설계를 먼저 정해야 할 때"
       }
     },
     "ar9av/paperorchestra:skills/section-writing-agent/SKILL.md": {
@@ -4269,30 +4270,29 @@
     "asklokesh/loki-mode:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "825cc094a96a7d9eee70419a3f34ae0c4a34bfef",
+      "skill_md_hash": "379a3cf7594105563a6295b97bd1d878b681837b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "1. Run `loki help skill`.",
-        "network_evidence": "3. When the shell cannot find `loki`, tell the user that Loki is not installed, and that `npm install -g loki-mode` installs it. Ask before installing.",
+        "network_evidence": "Tell the user to upgrade with `npm install -g loki-mode@latest` (or `loki self-update`), then run step 1 again.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Loki 도구로 이슈나 명세, 작업 설명을 받아 소프트웨어를 만들고 검증한 뒤 풀 리퀘스트나 로컬 브랜치로 돌려줍니다. 어떤 검사를 했는지 적힌 서명된 영수증이 함께 나오며, 생략하거나 대신 처리한 검사와 확인하지 못한 항목도 보고합니다. 미리보기, 병합, 배포는 각각 다른 결과로 구분해 알려 줍니다.",
+        "summary_ko": "이슈, 명세서, 작업 설명을 주면 소프트웨어를 만들고 검증해서 풀 리퀘스트나 로컬 브랜치로 돌려줍니다. 결과에는 무엇을 확인했는지 적힌 서명된 영수증이 함께 붙습니다. 미리보기, 병합된 커밋, 운영 배포는 각각 별도의 결과로 구분해 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "이슈 구현",
-            "풀 리퀘스트 작성",
-            "코드 검증",
-            "자율 개발"
+            "이슈 기반 코드 수정",
+            "풀 리퀘스트 생성",
+            "소프트웨어 자동 검증"
           ]
         },
-        "use_when": "이슈나 명세가 있는데 구현과 검증을 맡기고 검토 가능한 풀 리퀘스트로 받고 싶을 때"
+        "use_when": "버그를 고치거나 새 기능을 만든 뒤 검증 기록이 붙은 풀 리퀘스트를 받고 싶을 때"
       }
     },
     "aspi6246/claude-code-skills-for-academics:beamer-slides-teaching/SKILL.md": {
@@ -5816,17 +5816,17 @@
     "bitwize-music-studio/claude-ai-music-skills:skills/album-conceptualizer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6a85bad24db49e291ab6151e3bcc0715591c71d5",
+      "skill_md_hash": "b9a2ebb1b9be7b926fb0e3e880a0948a170db0f2",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
+        "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "Call `load_override(\"album-planning-guide.md\")` — returns override content if found (auto-resolves path from config).",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "앨범의 개념, 트랙리스트 구성, 주제 흐름을 7단계로 나누어 함께 정리해 주는 스킬입니다. 장르와 앨범 유형, 분량을 먼저 묻고, 트랙별 역할과 순서, 에너지 흐름을 설계한 뒤 앨범 README에 계획을 문서로 남깁니다. 사용자가 모든 단계의 답을 확정하기 전에는 곡 작성으로 넘어가지 않습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "앨범의 주제와 유형, 장르, 곡 수를 정하고 7단계 질문을 거쳐 앨범 컨셉과 트랙리스트를 설계합니다. 각 곡의 역할, 에너지 흐름, 오프닝과 클로징, 가사에 반복될 모티프까지 정리해 앨범 README에 기록할 수 있습니다. 기존 앨범의 컨셉과 트랙리스트를 읽고 분석이나 개선안을 받을 수도 있습니다. 곡 작업은 사용자가 계획을 확인한 뒤에 시작합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -5834,12 +5834,12 @@
             "general"
           ],
           "use_cases": [
-            "앨범 기획",
+            "앨범 컨셉 설계",
             "트랙리스트 구성",
-            "음악 콘셉트 설계"
+            "음악 기획"
           ]
         },
-        "use_when": "새 앨범의 콘셉트와 곡 순서를 정리해야 하거나 기존 앨범 기획을 다시 짜야 할 때"
+        "use_when": "새 앨범의 주제와 곡 순서를 처음부터 짜야 하거나, 이미 만든 앨범의 컨셉을 다시 잡아야 할 때"
       }
     },
     "bklit/bklit-ui:.agents/skills/bklit-changelog/SKILL.md": {
@@ -7077,6 +7077,36 @@
           ]
         },
         "use_when": "시장이나 브랜드 분석을 컨설팅 보고서 형식으로 정리하려고 분석 틀과 데이터 요구 항목을 먼저 짜야 할 때"
+      }
+    },
+    "bytepioneer-ai/codex-host:.agents/skills/openspec-explore/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "51089da25a1236b847a3ca5994a691b6667a85f5",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "Bash(openspec:*)",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "project-management",
+        "summary_ko": "OpenSpec 프로젝트에서 아이디어를 함께 검토하고 문제를 파고드는 탐색 모드로 들어갑니다. 코드베이스와 기존 스펙, 변경 기록을 읽어 현재 상태를 짚은 뒤, 질문과 ASCII 다이어그램으로 요구사항과 선택지를 정리하는 것을 도와줍니다. 탐색 중에는 구현하지 않으며, 대화에서 나온 결정을 변경 문서에 옮길지는 사용자가 확인한 뒤에 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "요구사항 정리",
+            "설계 탐색",
+            "변경 제안 준비",
+            "코드베이스 분석"
+          ]
+        },
+        "use_when": "OpenSpec 변경을 만들기 전에 요구사항이나 설계 방향을 코드와 함께 정리하고 싶을 때"
       }
     },
     "ca1nlee/persona-cloner-skill:SKILL.md": {
@@ -11143,17 +11173,17 @@
     "doorlessai/stickman-video-director:skills/directing-stickman-videos/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "064b64736c1a82f677a4a31d69425aebcf75444a",
+      "skill_md_hash": "28f7c1190a97d410f6afe211818d8954867398a8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "other",
+        "category": "design",
         "code_evidence": "node scripts/autopilot.mjs style-check --style B2 --ratio 16:9",
-        "network_evidence": "B accepts topics, briefs, articles and scripts; default English unless overridden. B10 defaults to an action/caption timeline with music, SFX and ambience. Follow [selected-provider execution](referen",
+        "network_evidence": "Use [sample captions and simulated users]; setup via [setup](references/b-setup.md) with `--install`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "misc",
-        "summary_ko": "주제, 메모, 기사, 대본을 바탕으로 화이트보드와 막대 인형 스타일의 애니메이션 MP4 영상을 만드는 스킬입니다. 스토리보드를 짠 뒤 모델용 프롬프트와 클립을 준비하거나, 코드로 음성, 자막, 효과음을 합성해 로컬에서 영상을 완성하는 두 가지 방식을 제공합니다. 스타일과 화면 비율을 고른 뒤 실제 인코딩 결과를 확인하는 절차를 거칩니다.",
+        "subcategory": "video",
+        "summary_ko": "스토리나 원고를 2D 막대인간 백보드 애니메이션 MP4로 만들어 주는 스킬입니다. 모델 엔진은 장면별 스토리보드와 영상 모델용 프롬프트를, 코드 엔진은 나레이션과 자막, 효과음을 입힌 영상을 로컬 FFmpeg로 렌더링하는 흐름을 안내합니다. 스타일과 화면 비율을 고른 뒤 단계별 확인을 거쳐 결과물을 완성합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11162,13 +11192,13 @@
             "general"
           ],
           "use_cases": [
-            "막대 인형 영상 제작",
-            "화이트보드 애니메이션",
-            "유튜브 쇼츠 제작",
-            "설명 영상 제작"
+            "막대인간 애니메이션",
+            "설명 영상 제작",
+            "쇼츠 영상 제작",
+            "백보드 애니메이션"
           ]
         },
-        "use_when": "설명 영상이나 쇼츠용 막대 인형 애니메이션을 원고에서 완성 파일까지 만들어야 할 때"
+        "use_when": "대본이나 기사를 유튜브 쇼츠용 세로 막대인간 설명 영상으로 바꿔야 할 때"
       }
     },
     "dotnet/skills:.agents/skills/improve-skill-quality/SKILL.md": {
@@ -11756,31 +11786,31 @@
     "e2e-inc/e2e:.dev/skills/authoring-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "046e2cf9f621df90a8ece98a17ddee9841ac1214",
+      "skill_md_hash": "7774b669d5362ffabf5ac6afea1053d99002c81b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
-        "code_evidence": "Run `pnpm plugins:sync` after any edit under `skills/` so `plugins/e2e/skills/` stays in sync.",
+        "code_evidence": "pnpm docs:check",
         "network_evidence": "description: Use when writing, editing, rewriting, or shortening any page on the docs site (docs/**/*.mdx), including reference pages, vendor integrations, and docs updates in fix or feature PRs, or w",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "e2e 저장소의 docs 사이트 페이지를 새로 쓰거나 줄일 때 따를 문서 규칙을 모은 내부 스킬입니다. 사용자 입장에서 쓰고 구현 세부는 빼며, 내용을 가이드, 레퍼런스, 스킬 중 어디에 둘지 정하는 기준을 제시합니다. 페이지 구성과 MDX 컴포넌트 사용법, 번역과 배포 전 확인할 사항도 함께 다룹니다.",
+        "subcategory": "editing",
+        "summary_ko": "e2e 문서 사이트의 페이지를 쓰거나 고칠 때 따를 기준을 정리한 내부 편집 가이드입니다. 사용자 입장에서 필요한 내용만 문서에 두고, 구현 세부 사항은 테스트와 PR 본문으로 옮기는 방법을 안내합니다. 가이드, 레퍼런스, 스킬 중 어디에 무엇을 넣을지 판단하는 기준과 문서 구조 및 MDX 컴포넌트 사용법도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
-            "developer"
+            "developer",
+            "writer"
           ],
           "use_cases": [
-            "문서 페이지 작성",
-            "문서 수정과 축약",
-            "MDX 컴포넌트 사용",
-            "스킬 문서 관리"
+            "문서 작성 기준",
+            "가이드 축약",
+            "MDX 문서 구조",
+            "스킬 편집 판단"
           ]
         },
-        "use_when": "e2e 문서 페이지를 새로 쓰거나 고치면서 어떤 내용을 가이드와 레퍼런스 중 어디에 넣을지 판단해야 할 때"
+        "use_when": "e2e 문서 페이지를 새로 쓰거나 길어진 가이드를 줄이면서 내용을 레퍼런스로 옮겨야 할 때"
       }
     },
     "earlyaidopters/claudeclaw:skills/google-calendar/SKILL.md": {
@@ -11934,7 +11964,7 @@
     "educlopez/ui-craft:.agents/skills/animate/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8a31d807a0ee7a12a4b61aa15d0b9e0d4781aba7",
+      "skill_md_hash": "81c7a708081a99a46268580ab5f1387b8bcbc7b3",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -11944,7 +11974,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "ui-ux",
-        "summary_ko": "UI 화면의 움직임을 점검해서 목적이 분명한 애니메이션은 추가하고, 산만하거나 어색한 전환은 줄이거나 제거합니다. 프로젝트의 모션 강도 설정과 사용 중인 애니메이션 도구에 맞춰 CSS 전환이나 키프레임을 손봅니다. 요소 종류별 지속 시간과 퇴장 속도 기준을 적용하고, 여러 단계 시퀀스는 짧은 시차를 두어 정리합니다. 수정한 파일마다 검토 표를 출력하고, 제거한 애니메이션과 그 이유를 함께 알려 줍니다.",
+        "summary_ko": "UI의 애니메이션을 점검해서 목적이 분명한 움직임은 추가하고, 과하거나 산만한 움직임은 제거하거나 줄여 줍니다. 프로젝트가 이미 쓰는 애니메이션 도구를 우선 따르고, 요소 종류에 맞는 지속 시간과 완화 곡선을 적용합니다. 모션 강도 설정에 따라 호버, 진입, 스크롤 연동 효과의 범위를 조절합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11957,7 +11987,7 @@
             "과한 모션 제거"
           ]
         },
-        "use_when": "웹 화면의 전환이 뚝뚝 끊기거나 움직임이 너무 많아 산만할 때 애니메이션을 정리하고 싶을 때"
+        "use_when": "웹 화면의 전환이 뚝뚝 끊기거나 움직임이 산만해서 애니메이션을 다듬어야 할 때"
       }
     },
     "educlopez/ui-craft:.agents/skills/bolder/SKILL.md": {
@@ -12112,31 +12142,31 @@
     "el4cteo/blender-skills:skills/blender-core/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "64477fda1fc506f693c0a8e67c3f541b7184839d",
+      "skill_md_hash": "d570003c8c72dc251ad97a6391c3fc8db5ea37e4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "python skills/blender-core/scripts/run_in_blender.py --blend input.blend --tool env_report -- --limit 20",
+        "code_evidence": "python skills/blender-core/scripts/run_in_blender.py --list",
         "network_evidence": "description: Run bpy in Blender 5.2 LTS or 5.3 via MCP or headless CLI. Inspect a .blend, find tools, resolve API errors or plan a complete project from blockout or generated mesh to a game-ready char",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "열려 있는 Blender 장면이나 .blend 파일을 에이전트가 bpy 코드와 헤드리스 도구로 점검하고 수정하는 방법을 안내합니다. 파일 검사, 도구 찾기, API 오류 해결을 돕고, 블록아웃에서 게임용 캐릭터나 최종 샷까지 여러 단계의 작업을 전문 스킬로 나누어 진행합니다. 각 단계의 결과는 JSON과 QA 점검으로 확인합니다.",
+        "summary_ko": "Blender 5.2 LTS 또는 5.3에서 bpy 작업을 헤드리스 명령이나 MCP 연결로 실행하도록 돕습니다. .blend 파일의 장면과 객체를 점검하고, 적합한 도구를 찾아 API 오류를 해결하며, 블록아웃이나 생성된 메시에서 게임용 캐릭터, LOD가 있는 베이크된 소품, 완성된 샷까지 단계별 작업 흐름을 계획합니다. 각 단계마다 JSON 결과와 품질 점검을 확인하며 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "Blender 파일 점검",
-            "bpy 스크립트 작성",
-            "API 오류 해결",
-            "3D 에셋 파이프라인"
+            "Blender 3D 작업 자동화",
+            "장면 및 메시 점검",
+            "게임용 에셋 제작",
+            "bpy 스크립트 실행"
           ]
         },
-        "use_when": "Blender 파일의 상태를 확인하거나 bpy 스크립트 오류를 고쳐야 하거나, 모델링부터 게임용 에셋 내보내기까지 여러 단계를 이어서 진행해야 할 때"
+        "use_when": "Blender 파일의 메시와 장면을 점검하고 게임용 에셋이나 완성 샷까지 여러 단계 작업을 나눠 진행해야 할 때"
       }
     },
     "elementalsouls/claude-agenthunter:skills/ai-agent-methodology/SKILL.md": {
@@ -14484,6 +14514,36 @@
           ]
         },
         "use_when": "길고 복잡한 보고서나 기술 문서를 독자가 목차와 제목으로 원하는 부분을 빨리 찾을 수 있게 다시 짜야 할 때"
+      }
+    },
+    "gcerretani/antenati:skills/genealogy-research/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "25229de4e92a3e05eb7d8c6f09fe3df7b6e63e8d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "Download one register at a time, and stop at a 403 or 429.",
+        "network_evidence": "Download one register at a time, and stop at a 403 or 429.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "이탈리아 민사·교구 등록부에서 사람의 부모, 형제, 배우자를 추적해 답을 정리합니다. 각 진술을 등록부 원본 이미지와 대조하고, 확인되지 않은 내용은 가설로 표시합니다. 찾은 결과는 증거 수준, 쪽 번호, 링크와 함께 보고서로 정리하며, 조사 기록은 사용자 폴더의 research.md에 남깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "general"
+          ],
+          "use_cases": [
+            "가계 조사",
+            "이탈리아 등록부 검색",
+            "족보 작성",
+            "출처 확인"
+          ]
+        },
+        "use_when": "이탈리아 조상의 부모나 형제를 찾고 출생·혼인·사망 등록부로 가계를 증명해야 할 때"
       }
     },
     "gdarko/laravel-vue-starter:.claude/skills/vue-component-development/SKILL.md": {
@@ -21910,17 +21970,17 @@
     "kkmookhey/outpace:skills/dfir-investigation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "53552947618d920373ecba108118f418fb332407",
+      "skill_md_hash": "1a417ac76ce7b45e3f56a7d8a03e9613d6e53ac2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "python3 -I",
-        "network_evidence": null,
+        "code_evidence": "Use from the first look at the evidence, and again before anything goes to a customer, a regulator or management.",
+        "network_evidence": "Expand from each affected asset to every credible contacted system",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "vulnerability",
-        "summary_ko": "보안 사고나 침해 시도가 의심되는 상황에서 EDR, WAF, 웹 서버, 애플리케이션, 데이터베이스, 인증 로그를 분석해 공격 경로와 각 시도의 결과를 시간순으로 재구성합니다. 확인된 사실과 추정, 확인되지 않은 범위를 구분해 기록하고, 영향 범위, 보고서, 복구 조건을 정리하는 절차를 안내합니다. 고객이나 규제기관에 보내기 전 수치와 주장을 원자료로 다시 검증하도록 돕습니다.",
+        "summary_ko": "보안 사고 조사에서 EDR, WAF, 웹서버, 데이터베이스, 클라우드와 신원 확인 로그를 시간순으로 재구성해 공격이 어디까지 닿았고 어떤 시도가 성공했는지 근거와 함께 정리하도록 돕습니다. 증거 목록과 로그 공백을 밝히고, 확인되지 않은 부분은 미확인으로 남기며, 고객 대상 보고서와 복구 게이트를 단계별로 작성하는 절차를 안내합니다. 조사는 기본적으로 읽기 전용으로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -21928,14 +21988,14 @@
             "general"
           ],
           "use_cases": [
-            "보안 사고 분석",
-            "침해 경로 재구성",
-            "사고 보고서 작성",
+            "보안 사고 조사",
+            "공격 경로 재구성",
             "로그 분석",
-            "복구 조건 점검"
+            "사고 보고서 작성",
+            "복구 계획 수립"
           ]
         },
-        "use_when": "의심되는 침해 사고의 로그와 익스포트를 받아 공격 경로와 영향 범위를 확인하고 보고서를 준비해야 할 때"
+        "use_when": "의심되는 보안 사고가 발생해 로그와 증거를 분석하고, 고객이나 경영진에게 보낼 사고 보고서를 작성해야 할 때"
       }
     },
     "knowifylab/understand-anything:understand-anything-plugin/skills/understand-dashboard/SKILL.md": {
@@ -25836,7 +25896,7 @@
     "maxritter/qualitylayer:factory/skills/factory-authoring/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c1df4c3ee3b983bf7428611038f0f4e258510dd5",
+      "skill_md_hash": "f63a5bb71829dd75e18bfa14e0b86bceb870404e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -25845,20 +25905,20 @@
         "network_evidence": "3. The sixteen built-in blueprints: `standard`, `delivery`, `bugfix`, `hotfix`, `security-hardening`, `migration-zero-downtime`, `data-logic-change`, `ci-flake-healer`, `version-upgrade`, `performance",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "QualityLayer에서 공장(factory)과 컴포넌트를 새로 만들고 검증하는 절차를 안내합니다. 스키마를 확인한 뒤 블루프린트를 골라 공장 폴더를 만들고, 단계별 게이트와 페이지 설정을 채우며, 미리보기와 검증을 거쳐 컴포넌트를 연결하도록 돕습니다. 반복 실행용 백그라운드 공장 구성도 다룹니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "QualityLayer에서 작업 흐름을 이루는 팩토리와 컴포넌트를 새로 만들고 고칩니다. 내장 블루프린트 중 하나로 팩토리 폴더를 만든 뒤 단계, 게이트, 검토 페이지 설정을 조정하고, 검증과 미리보기로 오류를 확인한 다음 프로젝트에 연결하는 순서로 진행합니다. 자동 머지나 자격 증명 같은 민감한 설정은 공유 파일에 넣지 않도록 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "공장 구성",
-            "컴포넌트 연결",
-            "QualityLayer 설정"
+            "팩토리 작성",
+            "컴포넌트 검증",
+            "워크플로 설정"
           ]
         },
-        "use_when": "QualityLayer에서 나만의 작업 공장을 만들거나 기본 블루프린트를 수정해 검증하고 연결해야 할 때"
+        "use_when": "QualityLayer 팩토리를 새로 만들거나 기존 단계와 게이트 설정을 바꿔야 할 때"
       }
     },
     "mckruz/comfyui-expert:skills/comfyui-lora-training/SKILL.md": {
@@ -26307,31 +26367,32 @@
     "meshy-dev/meshy-3d-agent:skills/meshy-3d-generation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "14ba14ab644e2927797a6de4cf8b4e711fda3306",
+      "skill_md_hash": "bb6e65ee650cca82457e4ea9b7562716a443c641",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloud work reuses a working login, and signs in only when and as `meshy-cli/references/auth.md` says.",
-        "category": "design",
-        "code_evidence": "Use the hosted tools first; the CLI is for what they do not do.",
-        "network_evidence": "Uses Meshy's hosted tools where the session lists them and the Meshy CLI for the rest.",
+        "account_evidence": "Hosted tools: a host connected to Meshy's MCP server, nothing to install.",
+        "category": "other",
+        "code_evidence": "npm install -g meshy-cli@1",
+        "network_evidence": "Hosted tools: a host connected to Meshy's MCP server, nothing to install.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "visual-design",
-        "summary_ko": "텍스트 설명, 컨셉 아트, 스케치, 제품 사진 등을 Meshy로 3D 에셋으로 만들고, 사용처에 맞는 실제 크기와 원점, 면 수, 텍스처, GLB·FBX·OBJ·USDZ 등 요청한 형식으로 다듬어 전달합니다. 필요하면 리깅과 애니메이션도 적용하며, 결과 미리보기를 확인하거나 확인하지 못했다고 함께 보고합니다. 기존 모델의 리텍스처, 리메시, LOD, 크기 조정, 변환에도 쓸 수 있습니다.",
+        "subcategory": "misc",
+        "summary_ko": "텍스트, 컨셉 아트, 스케치, 제품 사진 등을 Meshy로 3D 에셋으로 만들고, 쓰일 곳에 맞게 실제 크기와 원점, 면 수, 텍스처, GLB·FBX·OBJ·USDZ 같은 형식을 맞춰 전달합니다. 필요하면 리깅과 애니메이션도 붙이고, 기존 모델의 리텍스처나 리메시, 크기 조정, 형식 변환도 처리합니다. Meshy 호스팅 도구를 먼저 쓰고, 도구가 없는 단계는 Meshy CLI로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
             "3D 모델 생성",
-            "텍스처 작업",
-            "GLB 변환",
-            "리깅과 애니메이션"
+            "텍스처 생성",
+            "리깅 및 애니메이션",
+            "모델 형식 변환",
+            "에셋 크기 조정"
           ]
         },
-        "use_when": "게임 엔진이나 웹 페이지에 넣을 캐릭터나 소품을 사진이나 컨셉 아트에서 바로 3D 파일로 만들어야 할 때"
+        "use_when": "게임이나 웹 페이지에 넣을 캐릭터나 소품 3D 모델을 참고 이미지 기반으로 만들어 정해진 크기와 형식으로 받아야 할 때"
       }
     },
     "meta-quest/agentic-tools:skills/hz-new-project-creation/SKILL.md": {
@@ -28906,37 +28967,6 @@
         "use_when": "혼자 또는 친구들과 D&D 5e 캠페인을 여러 날에 걸쳐 이어서 진행하고 싶을 때"
       }
     },
-    "neuron-one/godmode:skills/ai-training/ml-training/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "01dd54b6d394f98527463c43c2f98ecdaff50030",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
-        "network_evidence": "Task: WebFetch 도구 허용 목록에 포함되어 있습니다.",
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "ai-engineering",
-        "summary_ko": "HuggingFace를 활용해 나만의 언어 모델을 학습시키는 과정을 단계별로 안내합니다. 과제 정의와 평가 지표 설정부터 학습 데이터 준비, 기본 모델 선택, GPU 선정과 비용 추정, SFT·DPO·GRPO 중 학습 방식 설정, 학습 모니터링, 테스트셋 평가, 배포까지 전 과정을 다룹니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer",
-            "data"
-          ],
-          "use_cases": [
-            "LLM 파인튜닝",
-            "모델 학습 파이프라인",
-            "데이터셋 구축",
-            "GPU 선택",
-            "학습 결과 평가"
-          ]
-        },
-        "use_when": "사내 문서나 고객 응대 데이터로 분류나 생성에 맞춘 모델을 직접 파인튜닝해야 할 때"
-      }
-    },
     "neversight/learn-skills.dev:data/skills-md/01000001-01001110/agent-jira-skills/jira-issues/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -30450,6 +30480,37 @@
           ]
         },
         "use_when": "서로 다른 프레임워크로 만든 에이전트끼리 작업을 주고받게 하려고 A2A 에이전트 카드와 작업 흐름을 구현해야 할 때"
+      }
+    },
+    "omnieditxstudio-it/antigravity-animation-skill:skills/brief2mp4/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "8125142075b2a91718a0a3ca358f29a2c88f6267",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Run the doctor once per machine. It checks every tool and prints the install command for this OS:",
+        "network_evidence": "Run the doctor once per machine. It checks every tool and prints the install command for this OS:",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "글이나 요구 사항을 넣으면 화면 문구, 색과 글꼴, 장면 순서를 정리한 뒤 HyperFrames, Three.js, Blender 등으로 영상을 만들고 ffmpeg로 MP4 파일로 마무리합니다. 완성 후에는 길이, 해상도, 소리 크기를 측정하고 프레임을 직접 확인해 요구 사항과 맞는지 점검한 결과를 REPORT.md로 남깁니다. 미술 양식과 장면 구성은 필요할 때 참고 자료를 골라 씁니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer",
+            "general"
+          ],
+          "use_cases": [
+            "모션 그래픽 제작",
+            "영상 렌더링",
+            "영상 검수",
+            "애니메이션 제작"
+          ]
+        },
+        "use_when": "주어진 브리프대로 길이와 화면 문구가 정확히 맞는 모션 그래픽 MP4를 만들어야 할 때"
       }
     },
     "onmax/nuxt-skills:skills/eve/SKILL.md": {
@@ -34211,7 +34272,7 @@
     "reticlehq/reticle:skills/replay-user-flows/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5c47856d97e0599cc5332a399d815cfb8eead58f",
+      "skill_md_hash": "8b19dcf8ac52bb9e272067adef3b169dcb0e23d9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -34220,8 +34281,8 @@
         "network_evidence": "Full flow reference, one page: `curl https://docs.reticle.sh/flows.md`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "browser-testing",
-        "summary_ko": "Reticle에서 방금 직접 따라 한 사용자 흐름을 저장해 두고, 이후 모델 없이 같은 순서로 다시 실행해 회귀 여부를 확인합니다. 테스트 코드를 따로 쓰지 않아도 되며, 코드를 고친 뒤에는 저장된 흐름 전체를 한 번에 재실행해 깨진 흐름과 소스 위치를 알려 줍니다. 깨진 흐름은 의도한 이름 변경인지 실제 결함인지 구분해 처리할 수 있습니다.",
+        "subcategory": "qa",
+        "summary_ko": "Reticle에서 직접 진행한 사용자 여정을 플로우로 저장해, 모델이나 테스트 코드 없이 같은 순서로 다시 확인하게 해 줍니다. 파일을 수정한 뒤에는 관련된 플로우만 골라 재실행하거나 저장된 전체 플로우를 한 번에 점검하며, 실패하면 어느 소스 위치의 앵커가 어긋났는지 알려 줍니다. 이름 변경이 의도한 것이면 플로우를 갱신하고, 아니면 발견 사항으로 보고합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34229,11 +34290,11 @@
           ],
           "use_cases": [
             "회귀 테스트",
-            "사용자 흐름 검증",
-            "E2E 테스트"
+            "사용자 여정 검증",
+            "리팩터링 검증"
           ]
         },
-        "use_when": "방금 손으로 거친 주요 사용자 흐름을 리팩터링이나 수정 뒤에도 같은 방식으로 반복 검증해야 할 때"
+        "use_when": "리팩터링 후 기존 사용자 여정이 여전히 동작하는지 매번 손으로 다시 확인해야 할 때"
       }
     },
     "rich627/whatsapp-claude-plugin:skills/doctor/SKILL.md": {
@@ -41051,30 +41112,31 @@
     "uditgoenka/autoresearch:.agents/skills/autoresearch/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "61bddc303d96aba42a36ba75d599d43fd3d95b3b",
+      "skill_md_hash": "1c2606a5c064b64902ff283f102d97d8d622c1bb",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "scripts/orchestrate.sh next-hop orchestrator-state.json",
+        "code_evidence": "scripts/orchestrate.sh classify \"<goal>\"",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "목표를 자연어로 적으면 에이전트가 성공 조건을 정하고, 수정과 검증을 반복하며 결과가 나아진 변경만 남기는 자율 반복 루프입니다. 측정 지표가 있으면 그 지표 기준으로 개선을 시도하고, 진행이 멈추면 새 방향으로 분기해 다시 시도합니다. 실행 기록은 autoresearch 폴더에 남으며, 배포나 푸시는 사용자 승인 없이 하지 않습니다.",
+        "summary_ko": "목표를 자연어로 적으면 에이전트가 수정, 검증, 유지 또는 폐기를 반복하며 지표를 개선하는 자율 루프를 돌립니다. 지표 루프, 버그 탐색, 오류 수정, 보안 감사, 시나리오 생성, 요구사항 검토 등 여러 하위 명령을 골라 순서대로 실행하고, 각 단계 결과를 기록 폴더에 남깁니다. 배포와 푸시는 사용자 승인 없이 진행하지 않습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "자동 반복 개선",
-            "성능 최적화",
-            "오류 수정 루프",
-            "목표 기반 자동화"
+            "자율 반복 개선",
+            "지표 최적화",
+            "버그 탐색",
+            "오류 일괄 수정",
+            "보안 감사"
           ]
         },
-        "use_when": "테스트 통과율이나 응답 속도처럼 수치로 확인되는 목표를 여러 번 시도해 개선하고 싶을 때"
+        "use_when": "성능이나 테스트 통과율처럼 측정 가능한 목표를 여러 번 시도하며 자동으로 개선하고 싶을 때"
       }
     },
     "uditgoenka/ubench:skills/ubench-bug-hunter/SKILL.md": {
@@ -45266,6 +45328,11 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "d67240e57d333a8a73f52b38b5f84e5661117779"
+    },
+    "sanskarprajapati/claude-2d-animation:skills/2d-animation/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "995cabd450073c4737b3a225e9441c1ae6b59f4f"
     },
     "sarveshtalele/claude-architect-exam-guide:foundations/ccar-f-examprep-coach/SKILL.md": {
       "prompt_version": "v6",

@@ -3779,17 +3779,17 @@
     "apache/magpie:plugins/magpie-contributor-growth/skills/candidate-screen/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "70fcda3b4e58ad277f988826280676fc48b68a09",
+      "skill_md_hash": "3600e348a0aa72eb460b3c3077ef9b9e2e1c4617",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Read the repository's visibility (`contract:source-control` → `repository_metadata(<report_repo>)`",
-        "category": "ai-agents",
-        "code_evidence": "Run the checker with this skill's own frontmatter `name:` and",
-        "network_evidence": "Read the repository's visibility (`contract:source-control` → `repository_metadata(<report_repo>)`",
+        "account_evidence": "Run the privacy check and the collaborator listing from Step 0 again",
+        "category": "productivity",
+        "code_evidence": "    magpie-python -P -m setup_preflight --skill <name> --hash <surface_hash> [--requires <file>]...",
+        "network_evidence": "Show everyone who can read the repository (`contract:people` → `list_collaborators(<report_repo>)`) and ask",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "프로젝트의 여러 저장소에서 최근 활동한 기여자 가운데 최소 활동 기준을 넘긴 사람들의 활동 데이터를 알파벳 순으로 정리해 비공개 저장소의 보고서로 만듭니다. 점수나 순위, 준비 여부 판단은 담지 않고, 커미터나 거버넌스 기구의 논의에 쓸 자료를 제공합니다. 보고서를 쓰기 전에 저장소가 비공개인지, 열람 대상자를 확인하는 절차를 거칩니다.",
+        "subcategory": "project-management",
+        "summary_ko": "Apache Magpie 기여자 성장 워크플로의 내부 단계입니다. 최근 기여자 중 사전 필터를 통과한 사람들의 활동 데이터를 알파벳순 보고서로 정리해, 커미터나 운영 위원회 논의의 자료로 씁니다. 점수나 순위, 준비 여부 판정은 하지 않으며, 보고서는 비공개 저장소에만 올라갑니다. 보고서 작성 전에 관리자의 확인을 거칩니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -3797,11 +3797,11 @@
           ],
           "use_cases": [
             "기여자 활동 조사",
-            "커미터 후보 검토",
-            "활동 데이터 보고서"
+            "커미터 후보 검토 자료",
+            "보고서 작성"
           ]
         },
-        "use_when": "커미터 후보로 누구를 검토할지 정하려고 최근 기여자들의 활동 데이터를 한 번에 모아야 할 때"
+        "use_when": "프로젝트에서 커미터 후보로 검토할 만한 최근 기여자들의 활동 자료를 한 번에 모아야 할 때"
       }
     },
     "apache/magpie:plugins/magpie-contributor-growth/skills/committer-onboarding/SKILL.md": {
@@ -8206,30 +8206,31 @@
     "cheaper-inference/omniroute:skills/cli-backup-sync/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "55afb672ba010c75329d06a94a24e5a50cde90fc",
+      "skill_md_hash": "a9f3bc7db87b3b554f0e94fe65841f12f5c1f1ce",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "omniroute backup",
-        "network_evidence": "omniroute cloud auth",
+        "category": "other",
+        "code_evidence": "npm install -g omniroute   # or: npx omniroute",
+        "network_evidence": "npm install -g omniroute   # or: npx omniroute",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "infrastructure",
-        "summary_ko": "OmniRoute의 데이터를 명령줄에서 백업하고 복원하는 스킬입니다. 증분 스냅샷을 만들고, 백업을 클라우드 저장소와 동기화하며, 자동 백업 일정을 켜고 끄거나 확인할 수 있습니다. 보관 파일에서 특정 백업을 골라 복원하는 흐름도 다룹니다.",
+        "subcategory": "misc",
+        "summary_ko": "OmniRoute의 데이터를 명령줄에서 백업하고 복원하는 도구입니다. 증분 스냅샷을 만들고, 백업 일정을 켜거나 끄며, 보관 파일에서 데이터를 되돌릴 수 있습니다. 클라우드 동기화와 기기 간 동기화 토큰 관리 명령도 포함되어 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "데이터 백업",
             "백업 복원",
-            "백업 자동화",
-            "클라우드 동기화"
+            "클라우드 동기화",
+            "백업 일정 관리"
           ]
         },
-        "use_when": "OmniRoute 설정과 데이터를 정기적으로 백업하거나 장애 후 보관 파일로 되돌려야 할 때"
+        "use_when": "OmniRoute 설정과 데이터를 정기적으로 백업하거나 다른 환경으로 옮기기 전에 보관 파일을 만들어야 할 때"
       }
     },
     "chenzixin1/watchless:SKILL.md": {
@@ -8492,6 +8493,36 @@
           ]
         },
         "use_when": "게임 NPC 대사가 너무 일반적이거나 말이 길고 캐릭터에서 벗어나 답답할 때, 새 캐릭터의 페르소나를 추가해야 할 때"
+      }
+    },
+    "chrixtia/open-mograph:skills/animate/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b7a7ec85b8d6e96ac1e59127b12e44e62e456098",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Use [named curves] or explicit speed handles.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "video",
+        "summary_ko": "승인된 정지 이미지를 바탕으로 Remotion 또는 Three.js로 모션 트랙을 만드는 스킬입니다. 움직임의 지속성과 정지 구간을 정하고, 카메라, 글꼴, 색을 주제에 맞게 조정해 가독성을 확인합니다. 결과물은 후속 사운드 작업이나 초안 단계로 넘길 수 있게 정리됩니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "모션 그래픽 제작",
+            "영상 애니메이션",
+            "Remotion 작업",
+            "Three.js 3D 장면"
+          ]
+        },
+        "use_when": "승인된 포스터 이미지를 움직이는 영상 장면으로 바꿔야 할 때"
       }
     },
     "chrono-meta/forge-harness:plugins/fh-commons/skills/convergence-loop/SKILL.md": {
@@ -8934,17 +8965,17 @@
     "coddy-project/coddy-agent:internal/skills/bundled/configure-coddy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05838821c9674942928c39fe621ce89021a3abfe",
+      "skill_md_hash": "1bb31f09bdb1a065587a8aa8da0a0c974a83d7b3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Use `run_command` only after verifying the source and obtaining permission.",
-        "network_evidence": "A remote server has \"type\": \"http\" (or \"sse\") and a `url`, with `headers` as an object.",
+        "code_evidence": "npx skills find and npx skills add <owner/repo@skill> workflow is also supported",
+        "network_evidence": "Remote marketplaces are not in config.yaml: they are declared in ${CODDY_HOME}/marketplaces.json",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 주는 스킬입니다. 모델, 제공자, 권한, 로그 같은 항목을 먼저 임시로 준비해 보여 주고, 사용자가 저장에 동의하면 config.yaml에 반영해 실행 중인 세션에 바로 적용합니다. MCP 서버와 스킬을 찾아 설치, 수정, 삭제하는 절차와 설정을 이전 상태로 되돌리는 방법도 함께 안내합니다.",
+        "summary_ko": "Coddy 자체의 설정을 대화로 바꿔 줍니다. 모델, 공급자, 권한, 로그 수준 같은 config.yaml 항목을 먼저 임시로 준비해 보여 주고, 사용자가 저장에 동의한 뒤에만 적용합니다. 또한 MCP 서버와 스킬을 찾아 설치, 갱신, 삭제하는 절차를 안내하며, 문제가 생기면 이전 설정으로 되돌릴 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8952,13 +8983,13 @@
             "general"
           ],
           "use_cases": [
-            "에이전트 설정 변경",
+            "Coddy 설정 변경",
             "MCP 서버 설치",
             "스킬 설치",
-            "설정 되돌리기"
+            "설정 롤백"
           ]
         },
-        "use_when": "Coddy의 모델이나 제공자를 바꾸거나 MCP 서버, 스킬을 추가하고 싶은데 설정 파일을 직접 고치기 어려울 때"
+        "use_when": "Coddy의 모델을 바꾸거나 MCP 서버, 스킬을 추가하거나 제거하고 싶을 때"
       }
     },
     "code-yeongyu/lazycodex:plugins/omo/skills/browser/SKILL.md": {
@@ -12779,30 +12810,30 @@
     "educlopez/ui-craft:.agents/skills/audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "95a75acbcd5eb2880303d36bd7aa5451907ec1a6",
+      "skill_md_hash": "3ad55598344c4119aaff5257f8aec3d44b362064",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": null,
-        "network_evidence": "1. **Playwright MCP** — if `playwright` MCP server is available, use it.",
+        "code_evidence": "Playwright MCP — if `playwright` MCP server is available, use it. Capture full-page screenshots at three viewports",
+        "network_evidence": "Playwright MCP — if `playwright` MCP server is available, use it. Capture full-page screenshots at three viewports",
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "ui-ux",
-        "summary_ko": "화면을 데스크톱, 태블릿, 모바일 너비에서 실제로 띄워 접근성, 성능, 반응형 문제를 점검하고, 우선순위별로 정리한 Before/After 표를 만들어 줍니다. 코드는 바로 고치지 않고 발견 사항을 먼저 보여 주므로 승인한 항목만 골라 수정할 수 있습니다. 마지막에는 점검 범위, 통과한 항목, 가장 먼저 손볼 우선순위를 담은 보고서가 붙습니다.",
+        "runs_external_code": true,
+        "subcategory": "accessibility",
+        "summary_ko": "웹 UI를 접근성, 성능, 반응형 세 기준으로 점검해 우선순위가 매겨진 문제 목록을 만듭니다. 화면을 여러 뷰포트에서 캡처해 확인하고, 각 문제를 전후 비교 표로 정리합니다. 점검만 하고 코드는 고치지 않으며, 승인을 받은 뒤 수정으로 넘어갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "UI 접근성 점검",
-            "반응형 레이아웃 점검",
-            "프론트엔드 성능 점검"
+            "접근성 점검",
+            "반응형 점검",
+            "UI 성능 점검"
           ]
         },
-        "use_when": "배포 전 UI의 키보드 접근, 모바일 레이아웃, 애니메이션 성능을 점검하고 수정 우선순위를 정해야 할 때"
+        "use_when": "만든 웹 화면의 키보드 접근, 모바일 터치 영역, 애니메이션 성능 문제를 수정 전에 한눈에 파악하고 싶을 때"
       }
     },
     "efficientstreet/hindsight:SKILL.md": {
@@ -16738,31 +16769,30 @@
     "gosuda/the-dalcom-skills:plugins/dstack-code/skills/practice-csharp/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "bae4c17a729b5f00575d9824f721e76a7e593e54",
+      "skill_md_hash": "7487234c682d7b06a8592b6e37199661c6951dc3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "timeout 600s dotnet build -warnaserror",
+        "code_evidence": "timeout 300s dotnet format --verify-no-changes && timeout 600s dotnet build -warnaserror",
         "network_evidence": "timeout 300s dotnet package list --vulnerable --include-transitive",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "C# 및 .NET 프로젝트의 코드, 프로젝트 파일, 테스트, NuGet 의존성을 작성·검토·리팩터링할 때 따라야 할 기준을 제시합니다. 프로젝트에 고정된 SDK와 도구 버전을 먼저 확인하고, 새 코드에 적용할 권장 설정과 최신 문법 변화를 정리해 줍니다. 빌드 경고를 오류로 다루는 검사 명령과 취약점 점검 절차도 함께 안내합니다.",
+        "summary_ko": "C#과 .NET 코드를 작성, 리뷰, 리팩터링할 때 프로젝트 설정과 테스트, NuGet 의존성까지 최신 권장 방식에 맞춰 점검하고 고쳐 줍니다. 먼저 global.json, csproj, 빌드 속성 파일 등 프로젝트 설정을 읽어 현재 버전을 확인한 뒤, 새 코드는 .NET 10 LTS와 C# 14 기준으로 작성합니다. 오래된 문법이나 분석기 경고를 바꾸는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "C# 코드 작성",
-            "코드 리뷰",
-            "리팩터링",
-            "NuGet 의존성 점검",
-            "테스트 작성"
+            "C# 코드 리뷰",
+            "닷넷 리팩터링",
+            "NuGet 의존성 관리",
+            "xUnit 테스트 설정"
           ]
         },
-        "use_when": "C# 프로젝트에 새 기능을 추가하거나 기존 .NET 코드를 리팩터링하면서 최신 문법과 권장 설정을 맞춰야 할 때"
+        "use_when": "기존 C# 프로젝트를 .NET 10으로 올리거나 테스트 러너를 MTP로 바꾸려고 할 때"
       }
     },
     "greensock/gsap-skills:skills/gsap-plugins/SKILL.md": {
@@ -21751,31 +21781,31 @@
     "kiselas/every-frame-is-code:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b9b00ed5f757e5ef0344c724903d960d5296d2a3",
+      "skill_md_hash": "ed6e546d4a81e4fd859630e4c41d646df9996aaa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "design",
-        "code_evidence": "- a reference video to learn from: `node render/analyze.mjs ref.mp4 out/`, then read its report and sheets.",
+        "category": "development",
+        "code_evidence": "Build or export a scene only when the task calls for it.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "HTML과 JavaScript로 애니메이션, 모션 그래픽, 인포그래픽, 세로 숏폼 영상을 설계하고 만들어 MP4 파일로 렌더링하도록 돕습니다. 먼저 스타일과 장면, 타이밍을 데이터로 정리한 뒤 코드를 쓰고, 초안 렌더링으로 확인하면서 다듬습니다. 완성된 영상은 컨택트 시트와 정지 화면으로 점검해 문제가 생긴 시점을 바로잡습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "HTML과 JavaScript로 애니메이션, 짧은 영상, 인터랙티브 장면을 만들고 MP4로 렌더링하는 작업을 도와줍니다. 스토리보드와 타이밍 계획을 먼저 세운 뒤 코드를 작성하고, 렌더링 후 콘택트 시트로 장면별 문제를 확인합니다. 세로 쇼츠, 설명 영상, 캐릭터 대사, 음악, 음성 해설처럼 여러 형식의 영상을 다룹니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "모션 그래픽 제작",
-            "세로형 숏폼 영상",
-            "인포그래픽 애니메이션",
-            "영상 렌더링"
+            "애니메이션 제작",
+            "영상 렌더링",
+            "세로 쇼츠 제작",
+            "모션 그래픽"
           ]
         },
-        "use_when": "직접 만든 HTML 장면이나 정해진 음악에 맞춘 짧은 모션 영상을 MP4로 뽑아야 할 때"
+        "use_when": "직접 그린 애니메이션이나 짧은 영상을 HTML로 만들어 MP4 파일로 내보내야 할 때"
       }
     },
     "kitchen-engineer42/pdf2skills:skills_samples/Steve McConnell Code Complete A Practical Handbook of Software Construction_output/class-organization-and-layout/SKILL.md": {
@@ -26933,7 +26963,7 @@
     "modular/skills:migrate-max-v2-to-v3/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d00a6ae520e8340eff5fcbacbaf696cab17001ae",
+      "skill_md_hash": "a866bd273e81e2a44bccd8078ecd1ec232d4f0d0",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -26943,20 +26973,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "MAX의 V2 그래프 API로 작성된 모델을 ModuleV3(max.nn) 구조로 옮기는 과정을 안내합니다. 임포트와 forward 시그니처를 고치고, 그래프 빌드 코드를 compile()로 바꾸며, 가중치 이름과 KV 캐시 처리, 샤딩을 정리한 뒤 greedy 출력이 V2와 같은지 확인하는 순서로 진행합니다.",
+        "summary_ko": "기존 MAX V2 그래프 API로 작성된 모델을 ModuleV3 방식으로 옮기는 과정을 안내합니다. 임포트와 forward 시그니처를 고치고, 그래프 빌드 대신 compile(weights=...)로 가중치를 연결하며, 가중치 이름과 KV 캐시 처리, 샤딩을 새 구조에 맞춥니다. 마지막으로 greedy 출력이 V2와 같은지 비교해 확인하는 단계까지 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "data"
           ],
           "use_cases": [
-            "ModuleV3 마이그레이션",
-            "V2 모델 포팅",
-            "가중치 매핑",
-            "텐서 병렬 샤딩"
+            "모델 마이그레이션",
+            "ModuleV3 포팅",
+            "V2 대 V3 출력 검증"
           ]
         },
-        "use_when": "기존 max.nn.legacy 기반 모델을 ModuleV3 API로 전환하면서 V2와 같은 출력이 나오는지 검증해야 할 때"
+        "use_when": "기존 max.nn.legacy 기반 모델을 ModuleV3(max.nn)로 옮기고 V2와 출력이 같은지 확인해야 할 때"
       }
     },
     "modulate-ai/velma-skills:velma-detect-skill/SKILL.md": {
@@ -30168,17 +30198,17 @@
     "openclips/skills:plugins/openclips/skills/ad-variants/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "58fb2969cdee06a5318a8f2eade53196fd93d0bc",
+      "skill_md_hash": "30635ae22ab8e238a885d19a6e9cf09732a44675",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A key spends top-up credits only. The hosted route needs no key, and also spends plan and sign-up credits.",
+        "account_evidence": "A key spends top-up credits only.",
         "category": "marketing",
         "code_evidence": "openclips ad-variants --input bakery.mp4 --until 3.5 --sound new --shots",
-        "network_evidence": "Which way - the hosted server at `https://mcp.openclips.ai`. It also spends plan and sign-up credits.",
-        "requires_external_account": false,
+        "network_evidence": "Use the hosted server at `https://mcp.openclips.ai`.",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "advertising",
-        "summary_ko": "완성된 영상 광고 하나를 받아, 처음 몇 초만 새로 만든 오프닝 최대 5개 버전을 돌려줍니다. 오프닝 뒤의 장면과 소리는 원래 그대로 유지되어, 여러 도입부를 같은 조건에서 비교해 볼 수 있습니다. 먼저 광고만으로 기존 오프닝이 끝나는 지점을 확인하고, 새 오프닝의 장면과 약속을 정한 뒤 생성합니다. 각 파일을 확인하고 제품이 광고와 맞는지 본 뒤 게시하면 됩니다.",
+        "summary_ko": "완성된 영상 광고 하나에서 앞부분 몇 초만 새로 만든 오프닝 최대 5개를 만들어 줍니다. 오프닝 뒤의 장면과 소리는 원래 그대로 유지되어, 앞부분만 다른 버전끼리 비교 테스트할 수 있습니다. 생성 전에 예상 비용을 보여 주고 승인을 받으며, 첫 프레임을 확인한 뒤 진행합니다. 완성된 파일마다 원본과 대조 확인하는 과정을 거쳐 테스트 계획과 함께 전달합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30186,12 +30216,12 @@
             "designer"
           ],
           "use_cases": [
-            "광고 영상 오프닝 테스트",
-            "영상 광고 도입부 변형",
-            "광고 A/B 테스트"
+            "광고 영상 오프닝 변형",
+            "A/B 테스트",
+            "광고 후킹 개선"
           ]
         },
-        "use_when": "광고 반응이 떨어져 뒷부분은 괜찮은데 처음 몇 초를 여러 안으로 바꿔 테스트하고 싶을 때"
+        "use_when": "광고 반응이 떨어져 앞 몇 초만 바꿔 여러 오프닝을 비교 테스트하고 싶을 때"
       }
     },
     "openfilm/openfilm:plugins/canvas/skills/canvas/SKILL.md": {
@@ -44888,11 +44918,6 @@
       "reason": "reassurance in prose",
       "skill_md_hash": "5f277c9ea86f95a7c646794032a7cc92ebab7903"
     },
-    "apache/magpie:plugins/magpie-contributor-growth/skills/candidate-screen/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "8cf1c775dbe577683847820d9f02cb4aae97ebdd"
-    },
     "atelier-fashion/adlc-toolkit:adversary/SKILL.md": {
       "prompt_version": "v6",
       "reason": "stop_reason: max_tokens",
@@ -44936,7 +44961,7 @@
     "fujibee/agmsg:SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "fa1e3e46b9645094d15824f55b040b96153af69b"
+      "skill_md_hash": "d6994b45df39fddc3ed8c650d194b0faf94760a9"
     },
     "google/elephant-goldfish-model:skills/egm-review/SKILL.md": {
       "prompt_version": "v6",
