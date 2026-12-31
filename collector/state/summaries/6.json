@@ -5064,30 +5064,31 @@
     "axoviq-ai/synthadoc:synthadoc/skills/youtube/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "56d1b62fd62b361704be8883f81da13c6c39cd1e",
+      "skill_md_hash": "e6a40c5214f1f4157f8c98ca848f6678d381b645",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python -m pip install youtube-transcript-api",
-        "network_evidence": "python -m pip install youtube-transcript-api",
+        "code_evidence": "python -X utf8 -c \"import asyncio,sys; from synthadoc.skills.youtube.scripts.main import YoutubeSkill; print(asyncio.run(YoutubeSkill().extract(sys.argv[1])).text)\" 'SOURCE'",
+        "network_evidence": "Needs network access to youtube.com, for the transcript and for the video title.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "synthadoc의 유튜브 스킬은 영상의 자막을 가져와 시간 표시가 붙은 전문으로 정리합니다. 언어 모델을 연결해 두면 전문 앞에 개요, 주요 주제, 핵심 정리를 덧붙여 영상 내용을 빠르게 파악할 수 있습니다. 자막이 없는 영상은 가져올 수 없습니다.",
+        "summary_ko": "유튜브 영상의 자막을 가져와 타임스탬프가 붙은 전체 스크립트로 정리해 줍니다. 영상 주소만 주면 자막 내용을 읽을 수 있고, 모델 제공자를 연결하면 개요, 주요 주제, 핵심 정리를 담은 요약을 스크립트 앞에 붙여 줍니다. 자막이 없는 영상에서는 오류를 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "researcher",
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
             "유튜브 자막 추출",
             "영상 내용 요약",
-            "강의 노트 작성"
+            "영상 스크립트 정리"
           ]
         },
-        "use_when": "긴 강의나 인터뷰 영상의 내용을 글로 옮겨 노트나 자료로 정리해야 할 때"
+        "use_when": "강의나 인터뷰 유튜브 영상을 글로 읽고 자료로 정리해야 할 때"
       }
     },
     "ayoubben18/ab-method:.agents/skills/ab-create-roadmap/SKILL.md": {
@@ -12901,7 +12902,7 @@
     "frankchu91/elemental-agent-skills:skills/design-principles/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "744ec9b3fabc3aec4c13dd2da216bbe7c3e0edc1",
+      "skill_md_hash": "5253d0e52e23701dbcb2eb0962fd55f35e226ad0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -12911,7 +12912,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "프로젝트의 설계 원칙을 한 파일로 정리하고, 트레이드오프가 생길 때 그 원칙으로 어느 쪽을 고를지 판단하게 돕습니다. 원칙은 사람과 함께 확인한 뒤 저장하며, 에이전트는 바뀐 내용을 제안만 하고 임의로 반영하지 않습니다. 결정에 쓴 원칙은 ID로 남기고 체크 스크립트로 인용을 검사합니다.",
+        "summary_ko": "프로젝트의 설계 원칙을 한 파일에 정리하고, 상충하는 선택지를 만날 때 그 원칙으로 판단하도록 돕습니다. 원칙은 질문 없이 트레이드오프를 해결하는 짧은 결정 규칙 5~9개로 만들며, 사람의 승인을 받은 뒤 확정합니다. 큰 리팩터링이나 구조 변경 전에도 변경안이 원칙에 맞는지 점검하는 데 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -12920,12 +12921,12 @@
           ],
           "use_cases": [
             "설계 원칙 정리",
-            "아키텍처 결정 기준",
+            "아키텍처 결정",
             "트레이드오프 판단",
             "대규모 리팩터링 점검"
           ]
         },
-        "use_when": "같은 종류의 결정을 반복해서 묻게 되거나 두 가지 합리적인 선택지가 충돌해 기준이 필요할 때"
+        "use_when": "같은 종류의 설계 결정이 반복되거나 두 합리적인 선택지가 충돌해서 에이전트가 매번 되묻지 않도록 기준을 세워야 할 때"
       }
     },
     "franklee16/academic-research-skills:brainstorm-presearch/good-question-main/SKILL.md": {
@@ -14974,17 +14975,17 @@
     "graphed-inc/marketing-skills:skills/ad-spy/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98d4e2196598c315985a7ebedc45c03583592b48",
+      "skill_md_hash": "58df5b2d27656bad1286da9dec8d3e353a741796",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Deploying to Graphed needs a Graphed account and the graphed CLI with graphed login.",
+        "account_evidence": "Every vendor call is a Graphed Tool or the Graphed OpenRouter proxy, billed to the project's Graphed credits. There are no vendor keys.",
         "category": "marketing",
-        "code_evidence": "npm install and npm test are run by scripts/deploy.sh; the agent runs: bash <skill-dir>/scripts/deploy.sh --account <account_id>",
-        "network_evidence": "Every vendor call is a Graphed Tool or the Graphed OpenRouter proxy, billed to the project's Graphed credits.",
+        "code_evidence": "npm install and npm test then graphed deploy: 'runs npm install and npm test, and deploys' — bash <skill-dir>/scripts/deploy.sh --account <account_id>",
+        "network_evidence": "scrapecreators:v1/facebook/adLibrary/company/ads",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "advertising",
-        "summary_ko": "경쟁사의 Meta, Google, LinkedIn 광고를 매일 수집해 소재별 훅, 메시지, 랜딩 페이지 점수를 정리하는 웹 앱을 사용자 Graphed 프로젝트에 배포합니다. 고객이 커뮤니티와 리뷰 사이트에서 말하는 문제를 광고와 대조해, 경쟁 광고가 다루지 않는 빈틈과 그에 맞는 광고 아이디어를 보여 줍니다.",
+        "summary_ko": "경쟁사의 Meta, Google, LinkedIn 광고를 매일 자동으로 수집해 크리에이티브별 훅, 메시지, 오퍼, 대본을 정리하고, 광고가 연결하는 랜딩 페이지를 캡처해 점수를 매기는 앱을 배포합니다. 고객이 커뮤니티와 리뷰 사이트에서 말하는 문제와 경쟁 광고 메시지를 비교해, 아무도 다루지 않는 메시지 공백과 그에 맞는 광고 컨셉을 보여 줍니다. 웹사이트와 경쟁사 2~4곳을 알려 주면 터미널에서 설정을 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -14994,11 +14995,11 @@
           "use_cases": [
             "경쟁사 광고 추적",
             "광고 소재 분석",
-            "랜딩 페이지 분석",
-            "포지셔닝 빈틈 발견"
+            "메시지 공백 발견",
+            "랜딩 페이지 분석"
           ]
         },
-        "use_when": "경쟁사가 어떤 광고를 돌리는지 추적하고, 우리 메시지에서 비어 있는 포지셔닝 빈틈을 찾아야 할 때"
+        "use_when": "경쟁사가 어떤 광고와 훅을 돌리는지 추적하고, 우리 메시지에서 비어 있는 공백을 찾아야 할 때"
       }
     },
     "graphed-inc/marketing-skills:skills/enrichment-tables/SKILL.md": {
@@ -27527,17 +27528,17 @@
     "neondatabase/agent-skills:plugins/antigravity/skills/neon-auth/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "300b7a73ede4f5e9334a908ea2f49e4f01891fff",
+      "skill_md_hash": "f6cc190c011dcc7606c92ab2e43fb781d0ccd9dc",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Before enabling Managed Auth, confirm the project is on AWS and does not use IP Allow or Private Networking.",
-        "category": "security",
-        "code_evidence": "neon neon-auth status",
+        "category": "development",
+        "code_evidence": "neon deploy",
         "network_evidence": "If the `neon` skill is not installed, fetch it from https://neon.com/docs/ai/skills/neon/SKILL.md",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "auth",
-        "summary_ko": "Neon의 관리형 Better Auth로 앱에 이메일·소셜 로그인, 이메일 OTP, 비밀번호 재설정 같은 인증 기능을 붙이는 방법을 안내합니다. 사용자와 세션은 Neon Postgres의 neon_auth 스키마에 저장되어 SQL로 조회할 수 있고, 기존에 쓰던 인증 서버가 있으면 그대로 유지하는 것을 기본으로 판단합니다. 지원되지 않는 플러그인이 꼭 필요하면 자체 관리형 Better Auth로 옮기는 경로를 따로 안내합니다.",
+        "subcategory": "backend",
+        "summary_ko": "Neon의 관리형 Better Auth로 새 앱에 회원가입, 로그인, 로그아웃, 비밀번호 재설정, 이메일 OTP, 소셜 로그인을 붙이는 절차를 안내합니다. 사용자 정보와 세션은 Neon 데이터베이스의 neon_auth 스키마에 저장되어 SQL로 조회할 수 있고, 브랜치별로 인증 상태가 분리됩니다. 기존 인증 서버가 있으면 그대로 유지하고, 관리형에서 지원하지 않는 기능은 별도 구성 경로를 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -27545,9 +27546,9 @@
           ],
           "use_cases": [
             "로그인 구현",
+            "회원가입 및 세션 관리",
             "소셜 로그인 연동",
-            "Supabase Auth 마이그레이션",
-            "OAuth 서버 구성"
+            "Supabase Auth 마이그레이션"
           ]
         },
         "use_when": "새 앱에 로그인 기능을 붙이거나 Supabase Auth에서 Neon 인증으로 옮겨야 할 때"
@@ -30424,7 +30425,7 @@
     "orwa-mahmoud/nightshift:plugins/nightshift/skills/features/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c069b5b8a32dfc558d3a5bb737aba87a9d7e94b8",
+      "skill_md_hash": "3cb45310bbf29aa0c934eeed8cacb9cb052a20f0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -30434,20 +30435,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Nightshift의 모든 기능을 한 항목씩 정리한 목록을 바탕으로, 이 도구로 무엇을 할 수 있는지 답합니다. 질문과 관련된 기능의 세부 설명만 골라 확인한 뒤, 앱이나 에이전트 요청으로 어떻게 하면 되는지와 하지 않는 일을 알려 줍니다. 목록을 읽고 답하는 것만으로는 아무것도 바뀌지 않으며, 없는 기능이면 가장 가까운 기능을 짚고 필요할 때만 만드는 방법을 이야기합니다.",
+        "summary_ko": "Nightshift로 할 수 있는 기능을 항목별로 정리한 색인입니다. 질문이나 원하는 결과에 맞는 기능을 찾아 앱 화면이나 명령으로 어떻게 하는지, 어떤 한계가 있는지 알려 주는 데 쓰입니다. 새 기능을 만들기 전에 이미 있는 기능인지 확인하는 용도로도 쓰입니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
             "기능 확인",
-            "Nightshift 사용법",
-            "기능 가능 여부 판단"
+            "에이전트 운영"
           ]
         },
-        "use_when": "Nightshift로 어떤 일을 할 수 있는지, 또는 새로 만들기 전에 이미 있는 기능인지 확인하고 싶을 때"
+        "use_when": "Nightshift에 특정 기능이 있는지, 어떻게 쓰는지 물어보는 질문에 답하기 전이나 기능을 새로 만들자고 제안하기 전"
       }
     },
     "othmanadi/planning-with-files:skills/i18n/planning-with-files-de/SKILL.md": {
@@ -33189,31 +33189,30 @@
     "remotion-dev/skills:skills/remotion-license/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8eaa2b2d95bcae167fa58546219ab1dca73ea4a7",
+      "skill_md_hash": "7ac08f66d987709d5327ff3551c61e33b5db1f1d",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Use the tools exposed by that tab.",
+        "account_evidence": "If redirected to sign in, call `request_email_sign_in` with the user's `email`. This also works for new accounts.",
         "category": "other",
-        "code_evidence": "Config.setPublicLicenseKey('rm_pub_...');",
-        "network_evidence": "If the Remotion MCP server is available, you can help the user buy a license through it.",
+        "code_evidence": null,
+        "network_evidence": "We expose a streaming HTTP Remotion MCP server: https://remotion.dev/mcp.",
         "requires_external_account": true,
         "runs_external_code": false,
         "subcategory": "business-ops",
-        "summary_ko": "Remotion 라이선스의 무료 사용 조건과 관련 문서를 확인하고, 유료 라이선스가 필요하다고 판단되면 MCP 서버나 브라우저 대시보드를 통해 구매 절차를 단계별로 안내합니다. 구매 후에는 팀원 초대와 공개 라이선스 키 설정까지 이어서 도와줍니다.",
+        "summary_ko": "Remotion 라이선스 조건을 설명하고, 인원이 3명을 넘는 조직이 회사 라이선스를 구매하는 절차를 안내합니다. 구매 후에는 팀원 초대와 역할 변경을 관리하고, 공개 라이선스 키를 프로젝트 설정에 넣는 방법도 알려 줍니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "라이선스 확인",
-            "라이선스 구매",
+            "회사 라이선스 구매",
             "팀원 관리",
-            "라이선스 키 설정"
+            "공개 라이선스 키 설정"
           ]
         },
-        "use_when": "Remotion을 회사나 팀에서 쓰게 되어 유료 라이선스 구매가 필요한지 확인하고 결제까지 진행해야 할 때"
+        "use_when": "팀 인원이 3명을 넘어 Remotion 회사 라이선스가 필요한지 확인하고 구매할 때"
       }
     },
     "repowise-dev/repowise:plugins/codex/skills/pre-modification-check/SKILL.md": {

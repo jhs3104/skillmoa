@@ -4509,45 +4509,46 @@
     "axoviq-ai/synthadoc:synthadoc/skills/pptx/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "58a55a1c0a8730d954bdbc1bf5e1062350864886",
+      "skill_md_hash": "8c1411ed23355bb11b0114ed48e5734a5334f61c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "python -X utf8 -c \"import asyncio,sys; from synthadoc.skills.pptx.scripts.main import PptxSkill; print(asyncio.run(PptxSkill().extract(sys.argv[1])).text)\" 'SOURCE'",
-        "network_evidence": "python -m pip install python-pptx",
+        "network_evidence": "python -m pip install --no-deps synthadoc",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "PowerPoint 프레젠테이션(.pptx) 파일에서 슬라이드별 제목과 본문 텍스트를 추출하고, 발표자 노트가 있으면 함께 정리해 줍니다. 파일 안의 내용을 텍스트로 확인하거나 다른 작업에 활용할 수 있도록 준비합니다.",
+        "summary_ko": "PowerPoint 프레젠테이션(.pptx)을 열어 슬라이드별 제목과 본문 텍스트를 추출하고, 발표자 노트가 있으면 함께 붙여 줍니다. 슬라이드 내용을 텍스트로 확인하거나 다른 작업에 넘길 때 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general"
+            "general",
+            "writer"
           ],
           "use_cases": [
             "PPTX 텍스트 추출",
-            "발표 자료 내용 확인",
-            "발표자 노트 정리"
+            "발표 자료 요약",
+            "슬라이드 내용 확인"
           ]
         },
-        "use_when": "받은 발표 자료(.pptx)의 슬라이드 내용을 글로 옮겨 검토하거나 요약해야 할 때"
+        "use_when": "받은 발표 자료 pptx 파일의 슬라이드 내용을 글로 옮겨 검토하거나 요약해야 할 때"
       }
     },
     "axoviq-ai/synthadoc:synthadoc/skills/web_search/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d80a618374882b689c1d0172ad9545531ff2e2cb",
+      "skill_md_hash": "fb370c362816ff46111afaeb115761f1b6659536",
       "summary": {
         "accesses_network": true,
         "account_evidence": "It needs the `TAVILY_API_KEY` environment variable. It prints links, not page text:",
         "category": "research",
-        "code_evidence": "python -m pip install tavily-python",
+        "code_evidence": "Run this first, on its own, replacing `SOURCE` with your query, as `search for: your topic`:",
         "network_evidence": "Accepts a natural language query, calls the Tavily AI search API, and",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "synthadoc 위키에 넣을 자료를 찾는 단계입니다. 자연어 검색어를 주면 웹 검색 결과에서 상위 링크 목록을 뽑아 주고, 유튜브 검색 접두어를 쓰면 유튜브 영상 링크를 찾습니다. 링크의 본문은 이 스킬이 가져오지 않으므로 url이나 youtube 스킬로 이어서 수집합니다. 자동 접근을 막는 일부 커뮤니티와 학술 사이트는 결과에서 제외합니다.",
+        "summary_ko": "Synthadoc의 검색 단계를 맡는 스킬입니다. 입력한 질문이나 주제로 웹을 검색해 가장 관련 있는 상위 링크 목록을 돌려줍니다. 페이지 본문은 가져오지 않고 주소만 반환하므로, 이후 url이나 youtube 스킬로 내용을 이어서 읽는 흐름에 맞춰 쓰입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -4555,11 +4556,10 @@
           ],
           "use_cases": [
             "웹 자료 조사",
-            "관련 링크 수집",
-            "유튜브 영상 찾기"
+            "참고 링크 수집"
           ]
         },
-        "use_when": "여러 웹 자료를 위키에 모으기 전에 주제와 관련된 페이지 후보를 찾아야 할 때"
+        "use_when": "조사할 주제의 참고 웹 페이지 주소를 먼저 모아 두고 싶을 때"
       }
     },
     "ayangabryl/asciify-engine:skills/asciify-engine/SKILL.md": {
@@ -14975,31 +14975,31 @@
     "github/awesome-copilot:skills/3d-printing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7963f430cb3660018ea0b54bef77d08b8ac76c21",
+      "skill_md_hash": "f36a141ba49cbb08cdcdb1ebdf9f975add7f55df",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "python scripts/check-gcode.py plate.gcode --bed 220x220 --max-z 250 --nozzle 190-220 --bed-temp 50-70 --parts 2 --firmware marlin",
-        "network_evidence": "Upload with the host's HTTP API through an SSH tunnel or over HTTPS that checks the host's certificate",
+        "category": "other",
+        "code_evidence": "6. **Check the mesh** with `scripts/check-stl.py`: closed (every edge shared by exactly two faces), normals outward",
+        "network_evidence": "- Reading status is safe (OctoPrint `GET /api/job`, Moonraker `GET /printer/objects/query?print_stats`).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "3D 프린팅용 부품과 조립품을 설계하고 사용하는 CAD 프로그램에서 모델링하는 방법을 안내합니다. 끼움 틈새, 나사 구멍, 열 삽입 인서트, 너트 포켓, 스냅핏 같은 치수를 정하고, STL로 내보낸 뒤 메시를 검사합니다. 지정한 프린터의 슬라이서 프로파일로 G-code를 만들고 체크 스크립트로 확인합니다. 사출 성형, 금속, 세라믹 생산으로 넘어갈 때의 기준도 함께 다룹니다.",
+        "subcategory": "misc",
+        "summary_ko": "3D 프린팅용 부품과 조립체를 설계하고 FreeCAD, Blender, SOLIDWORKS 같은 CAD 프로그램에서 모델링하는 방법을 안내합니다. 끼움 여유, 나사 구멍, 열 삽입물 보스, 너트 포켓 등의 치수를 정하고 STL이나 3MF로 내보낸 뒤 메시가 닫혀 있는지 점검합니다. 마지막으로 슬라이서로 G-code를 만들어 프린터 기준 항목을 확인하는 흐름을 따릅니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "designer"
           ],
           "use_cases": [
             "3D 프린팅 부품 설계",
-            "나사 구멍 치수 계산",
-            "STL 메시 검사",
-            "G-code 생성과 확인"
+            "나사 구멍 설계",
+            "STL 내보내기 및 메시 점검",
+            "슬라이서 G-code 생성"
           ]
         },
-        "use_when": "집에서 쓸 나사 결합 부품을 3D 프린터로 출력하기 전에 틈새와 나사 구멍 크기를 정해야 할 때"
+        "use_when": "나사로 조립되거나 움직이는 부품을 FDM 프린터로 출력하기 전에 끼움 여유와 나사 구멍 치수를 정해야 할 때"
       }
     },
     "github/awesome-copilot:skills/ad-campaign-analyzer/SKILL.md": {
@@ -15380,6 +15380,35 @@
           ]
         },
         "use_when": "게임 효과음이나 배경음악의 볼륨이 들쭉날쭉해서 같은 LUFS 수준으로 맞춰야 할 때"
+      }
+    },
+    "gokapso/agent-skills:skills/start-kapso/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d7b38fc78bd2880029edd575c3ff789320a29ee2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "If disconnected, have the user open the host's Kapso connection, sign in or create an account, complete any email verification and choose their project in the browser.",
+        "category": "devops",
+        "code_evidence": "call `status` with no arguments",
+        "network_evidence": "If Kapso Project MCP is available, call `status` with no arguments.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "deployment",
+        "summary_ko": "카프소(Kapso) WhatsApp 샌드박스로 첫 메시지 주고받기를 안내합니다. 프로젝트 MCP 연결 상태를 확인하고, 테스트할 번호를 샌드박스 세션으로 등록하거나 활성화한 뒤 본인 휴대폰으로 테스트 메시지를 보내 도달 여부를 확인하는 순서로 진행합니다. 공유 채팅에서는 상태 확인까지만 하고, 세션 조회나 발송은 개인 대화에서 하도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "WhatsApp 메시지 테스트",
+            "샌드박스 세션 설정",
+            "Kapso MCP 연결"
+          ]
+        },
+        "use_when": "사업자 번호 없이 카프소로 WhatsApp 메시지 송수신을 처음 시험해 보려 할 때"
       }
     },
     "goodnight000/cstack:skills/animated-video/SKILL.md": {
@@ -18458,6 +18487,34 @@
           ]
         },
         "use_when": "Ghidra가 있는 환경에서 특정 주소의 함수를 C 코드로 읽어야 하거나, 분석된 프로젝트의 교차 참조를 반복해서 조회해야 할 때"
+      }
+    },
+    "itbesky/ecu:skills/add-asset-type/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "ea66e4f5aa8ee3ab7640be684a86f9c5b8f4ddba",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "1. Read the \"Custom asset type\" section of `${ECU_ROOT}/skills/unreal-standards/references/editor-extensions.md`, and `asset-naming.md` in the same folder.",
+        "network_evidence": "8. Check through the Unreal MCP (`${ECU_ROOT}/skills/unreal-mcp/SKILL.md`):",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "언리얼 플러그인에 새 에셋 타입을 추가하는 절차를 안내합니다. 에셋 클래스, 콘텐츠 브라우저 추가 메뉴용 팩토리, 이름 접두사를 나눠 만들고, 테스트를 먼저 작성한 뒤 빌드와 에디터 확인까지 진행합니다. 에셋이 저장 데이터가 되는 점도 함께 짚어 줍니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "언리얼 에셋 타입 추가",
+            "콘텐츠 브라우저 팩토리",
+            "에디터 플러그인 개발"
+          ]
+        },
+        "use_when": "언리얼 프로젝트에서 콘텐츠 브라우저의 추가 메뉴에 나타날 커스텀 에셋 타입을 만들어야 할 때"
       }
     },
     "itsfromgaurav/grand-slam-offer-skill:grand-slam-offer/SKILL.md": {
@@ -26614,6 +26671,62 @@
         "use_when": "Moi 개요 화면에 매출이나 작업 현황을 보여주는 위젯을 추가하고 싶을 때"
       }
     },
+    "moizibnyousaf/ai-agent-skills:skills/ask/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "54264d0c54e4c94a890388b84f1a52d3f7e707f2",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "sh <this skill's folder>/scripts/list.sh <this skill's folder>/..",
+        "network_evidence": "npx ai-agent-skills search <one or two words> --format json --fields name,description --limit 8",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "설치된 스킬과 전체 스킬 목록을 살펴서 지금 작업에 맞는 스킬 하나를 골라 줍니다. 가장 적합한 스킬을 한 줄로 이유와 함께 알려 주거나, 그 스킬을 읽고 바로 작업을 시작합니다. 여러 스킬이 맞고 결정할 단서가 없으면 짧은 질문을 하나 던집니다. 맞는 스킬이 없으면 그 사실을 알리고 스킬 없이 작업을 진행합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "스킬 선택",
+            "스킬 검색",
+            "작업 라우팅"
+          ]
+        },
+        "use_when": "여러 스킬 중 어떤 것을 써야 할지 모를 때, 또는 지금 하려는 일에 맞는 스킬을 찾아야 할 때"
+      }
+    },
+    "moizibnyousaf/ai-agent-skills:skills/blast-radius/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "db56649a541ea261440faa3e334ee0729db659cb",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "Prove the one fact. Write a script or test that runs the real code, run it, and paste what happened.",
+        "network_evidence": "Pull the PR and its commits.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "코드 변경이 diff 밖의 어디를 깨뜨릴 수 있는지 찾아, 배포 전에 위험과 안전하다고 볼 근거를 정리해 줍니다. 안전의 근거가 되는 핵심 사실 하나를 골라 실제 코드를 실행하는 스크립트나 테스트로 입증하며, 입증하지 못한 부분은 미확인으로 표시합니다. 단순히 호출부를 나열하는 대신 검색으로 보이지 않는 파괴 지점을 찾는 데 초점을 둡니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "변경 영향 분석",
+            "코드 리뷰",
+            "병합 전 검증"
+          ]
+        },
+        "use_when": "신뢰하기 어려운 작은 diff를 병합하기 전에 이 변경이 다른 곳에서 무엇을 깨뜨릴지 확인해야 할 때"
+      }
+    },
     "mojomast/open-higgsfield-skills:skills/comfyui-connect/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -33233,17 +33346,17 @@
     "reticlehq/reticle:skills/agentic-tdd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e16c603ad094184a50b4306053f0925411225cf4",
+      "skill_md_hash": "cd25fe62d8df8c0e63f6232a0fae843e8ab2b73a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
-        "network_evidence": "Predicate reference: `curl https://docs.reticle.sh/predicates.md`. Everything else: `curl https://docs.reticle.sh/llms.txt`.",
+        "network_evidence": "  { kind: \"net\",     method: \"POST\", urlContains: \"/api/deploy\", status: 200 },",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "실행 중인 실제 앱을 기준으로 기대 동작을 먼저 정하고, 실패를 확인한 뒤 구현해 같은 검사가 통과하도록 만드는 테스트 주도 개발 방식을 안내합니다. 단위 테스트로 닿지 않는 클릭 후 요청, 상태 변화, 배너 노출 같은 결과를 검증하고, 통과한 흐름은 반복 실행용 회귀 테스트로 저장할 수 있습니다. 목표는 검증 기준을 나중에 고쳐 초록불을 얻는 일을 막는 것입니다.",
+        "summary_ko": "실행 중인 앱을 대상으로 먼저 기대 결과를 정하고, 실패를 확인한 뒤 구현해서 통과시키는 테스트 주도 개발 방식을 안내합니다. 버튼 클릭 후 요청, 상태, 화면 요소가 어떻게 바뀌어야 하는지 검증 조건으로 적고, 같은 조건으로 다시 확인하며 리팩터링 중에도 동작이 유지되는지 살핍니다. 검증된 흐름은 저장해 반복 실행용 회귀 테스트로 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -33251,12 +33364,12 @@
             "designer"
           ],
           "use_cases": [
-            "기능 개발 테스트 주도 개발",
+            "UI 기능 테스트 주도 개발",
             "E2E 회귀 테스트",
-            "UI 동작 검증"
+            "실제 앱 검증"
           ]
         },
-        "use_when": "사용자 화면 기능을 만들면서 클릭 후 API 호출과 상태 변화를 함께 확인하고 싶을 때"
+        "use_when": "사용자 화면 기능을 만들면서 클릭 후 요청과 상태 변화를 단위 테스트 없이 실제 앱에서 먼저 검증하고 싶을 때"
       }
     },
     "retrocenterspark24/r11-qdhenry-claude-command-suite-seo:SKILL.md": {
@@ -45285,11 +45398,6 @@
       "prompt_version": "v6",
       "reason": "copied from source",
       "skill_md_hash": "e12a5a8c30f6d47e259cb31c09ebfc2996cfa687"
-    },
-    "axoviq-ai/synthadoc:synthadoc/skills/web_search/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "schema: 1 errors",
-      "skill_md_hash": "b522dd2d2f62cd7746ef6de3fad7400df8b90b03"
     },
     "benaios/benai-skills:shared-skills/ads-competitor/SKILL.md": {
       "prompt_version": "v6",

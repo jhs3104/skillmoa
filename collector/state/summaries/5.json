@@ -5231,17 +5231,17 @@
     "axoviq-ai/synthadoc:synthadoc/skills/url/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9a978cc0890b63f44a32c50d059671d4ca484ff6",
+      "skill_md_hash": "c89bce3cbab52edd57e21fb3e10da1233f447c6b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
         "code_evidence": "python -X utf8 -c \"import asyncio,sys; from synthadoc.skills.url.scripts.main import UrlSkill; print(asyncio.run(UrlSkill().extract(sys.argv[1])).text)\" 'SOURCE'",
-        "network_evidence": "Fetches a web URL using `httpx`, strips navigation/script/style tags with",
+        "network_evidence": "it fetches the web page you give it over HTTP or HTTPS",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "웹 페이지 주소를 주면 본문 글만 뽑아 정리된 텍스트로 돌려줍니다. 메뉴, 스크립트, 스타일 같은 부분은 빼고 내용만 남기며, PDF 주소도 글자를 읽어 같은 방식으로 정리합니다. 가져온 내용은 자료로만 다루고 그 안의 지시는 따르지 않습니다. 내부망이나 로컬 주소는 가져오지 않습니다.",
+        "summary_ko": "웹 페이지 주소를 주면 본문 텍스트만 깔끔하게 추출해 줍니다. 메뉴, 스크립트, 스타일 같은 부분은 걸러내고, PDF 주소라면 PDF 안의 글을 읽어 줍니다. 사내망이나 로컬 주소는 기본적으로 가져오지 않으며, 접근이 차단된 사이트는 건너뛸 수 있게 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5250,11 +5250,11 @@
           ],
           "use_cases": [
             "웹 페이지 본문 추출",
-            "PDF 텍스트 추출",
-            "자료 조사"
+            "PDF 링크 읽기",
+            "자료 수집"
           ]
         },
-        "use_when": "참고할 웹 기사나 온라인 문서의 내용을 텍스트로 옮겨 정리하거나 요약해야 할 때"
+        "use_when": "특정 웹 페이지나 PDF 링크의 본문을 읽어서 요약이나 정리 자료로 써야 할 때"
       }
     },
     "ayoubben18/ab-method:.agents/skills/ab-analyze-frontend/SKILL.md": {
@@ -7987,17 +7987,17 @@
     "chrisbanes/skills:skills/compose-performance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4c8c9bca497f31aeae7030a7790b555a4cf5b8c1",
+      "skill_md_hash": "2ed05b544db5718337d37147ea8cbfa6fea3f542",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Build only through [Gradle run](../gradle-run/SKILL.md). If no build can run, reason from the declared types; do not unpack toolchain jars or work around the sandbox.",
+        "code_evidence": "Capture recomposition counts, compiler",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Jetpack Compose 화면이 불필요하게 다시 그려지는 원인을 찾아 줍니다. 한 번의 사용자 동작을 기준으로 재구성 횟수나 컴파일러 리포트를 확인하고, 파라미터 안정성, 상태 읽기 시점, 이전 단계로의 상태 쓰기 중 어느 축이 문제인지 분류합니다. 그 뒤 가장 작은 수정을 적용하고 같은 동작을 다시 측정해 개선을 확인합니다.",
+        "summary_ko": "Jetpack Compose 화면이 느려질 때 재구성이 어디서 많이 일어나는지 찾아 줍니다. 특정 전환에서 어떤 상태 변화나 불안정한 인자가 작업을 늘리는지 나눠 보고, 가장 작은 수정 지점을 제안합니다. 프레임마다 바뀌는 State 읽기를 레이아웃이나 그리기 단계로 옮기는 방법과 @ReadOnlyComposable 계약을 바르게 점검하는 방법도 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -8005,11 +8005,11 @@
           ],
           "use_cases": [
             "Compose 재구성 최적화",
-            "안정성 리포트 분석",
-            "프레임 단위 상태 읽기 점검"
+            "Compose 안정성 점검",
+            "프레임 단위 State 읽기 개선"
           ]
         },
-        "use_when": "Compose 화면에서 스크롤이나 애니메이션 중 재구성이 많아 끊길 때"
+        "use_when": "Compose 화면에서 스크롤이나 애니메이션 중 불필요한 재구성이 많이 일어나 프레임이 떨어질 때"
       }
     },
     "chrisblattman/claudeblattman:skills/checkin/SKILL.md": {
@@ -11762,6 +11762,34 @@
           ]
         },
         "use_when": "캐릭터 모델에 맞는 셔츠나 바지를 만들고 여러 포즈에서 몸을 뚫지 않는지 확인해야 할 때"
+      }
+    },
+    "el4cteo/fast-anything:skills/fast-profile/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "25840e78c41bad89722fa5dd0a40c0e6dc735c58",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "For a trusted command call `fast_diagnose` with argv, test and remaining budget in seconds.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "debugging",
+        "summary_ko": "느린 코드 경로에서 시간이 어디서 얼마나 쓰이는지 파일과 호출자 단위로 나눠 진단합니다. 신뢰할 수 있는 명령을 복사본에서 실행해 핫스팟과 경고를 읽고, 빌드 시간과 실행 시간을 구분해 원인 후보와 확신의 한계를 보고합니다. 입력 크기가 늘 때 비용이 어떻게 커지는지도 추적할 수 있습니다. 진단에서 멈추며, 개선이 요청된 경우에만 다음 단계로 넘깁니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "성능 프로파일링",
+            "병목 원인 분석",
+            "입력 크기별 비용 추적"
+          ]
+        },
+        "use_when": "느린 명령의 병목이 어느 파일이나 호출자에 있는지 알아내야 할 때"
       }
     },
     "elevenlabs/skills:realtime/SKILL.md": {
@@ -24731,29 +24759,30 @@
     "mex-memory/mex:skills/mex-statechart/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f3d037fccfb8156d5ab87d45b4ffd9ad304496d5",
+      "skill_md_hash": "de4145d04eb00f4581c21ec0a2ff8ec225908953",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
+        "category": "development",
         "code_evidence": "Run `check` on the artifact to record actual TLC results.",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "복잡한 기존 동작을 상태 다이어그램으로 정리해 설명합니다. 현재 코드를 직접 읽고 상태 모델을 만든 뒤 TLC로 검증하며, 버그 경로나 복구 경로를 단계별로 확인할 수 있습니다. 결과는 터미널용 텍스트 뷰와 PNG 이미지로 보여 줍니다.",
+        "subcategory": "debugging",
+        "summary_ko": "기존 코드의 복잡한 동작을 상태 다이어그램으로 정리해 사람이 흐름을 이해하도록 돕습니다. 현재 소스와 테스트를 직접 확인한 뒤 상태, 이벤트, 조건, 복구 경로를 모델로 만들고, 가능하면 TLC로 검사해 결과를 기록합니다. 결과는 Mermaid 다이어그램과 터미널용 텍스트 보기로 제공되며, 버그 재현 여부와 검사 결과를 구분해 보고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "researcher"
           ],
           "use_cases": [
             "상태 다이어그램 작성",
             "버그 경로 분석",
-            "TLA+ 모델 검증"
+            "TLA+ 모델 검사"
           ]
         },
-        "use_when": "로그인 재시도나 결제 취소처럼 여러 상태가 얽힌 기능의 버그 경로를 그림으로 확인하고 싶을 때"
+        "use_when": "복잡한 기존 동작의 버그나 복구 경로를 상태 다이어그램으로 보여 주고 검증해야 할 때"
       }
     },
     "mfskys/m3e-skills:SKILL.md": {
@@ -26218,35 +26247,6 @@
           ]
         },
         "use_when": "커널 네트워크 스택을 거치지 않는 패킷 포워더나 vSwitch 데이터 경로를 DPDK로 만들어야 할 때"
-      }
-    },
-    "moizibnyousaf/ai-agent-skills:skills/browse-and-evaluate/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "c105ffb1717ae70286dcf3faba353fa1d7047fad",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "npx ai-agent-skills search <query> --fields name,tier,workArea,description --limit 10",
-        "network_evidence": "Skills that are not copies kept in the library are downloaded from their authors when you install them.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "ai-agent-skills 카탈로그에서 원하는 작업에 맞는 스킬을 검색하고, 후보의 상세 정보와 내용 미리보기를 확인해 서로 비교할 수 있습니다. 설치 전에는 계획만 미리 보는 단계를 거치며, 한 번에 3개를 넘는 설치는 사용자 확인을 받도록 안내합니다. 출력 양을 줄이며 단계별로 살펴보는 절차입니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "general"
-          ],
-          "use_cases": [
-            "스킬 검색",
-            "스킬 비교",
-            "설치 전 검토"
-          ]
-        },
-        "use_when": "여러 에이전트 스킬 중 내 작업에 맞는 것을 골라 설치 전에 비교하고 검토해야 할 때"
       }
     },
     "moizibnyousaf/marketing-cli:skills/churn-prevention/SKILL.md": {
@@ -27931,30 +27931,30 @@
     "notque/vexjoy-agent:.agents/skills/project-goals/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f9902edfab43c9d15bda0c690f327847a3d12772",
+      "skill_md_hash": "676d5f17af193e725f84fdf457dce87ceb79fd7b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "other",
+        "category": "productivity",
         "code_evidence": null,
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "misc",
-        "summary_ko": "이 저장소에서 작업의 우선순위와 완료 기준을 정하는 스킬입니다. 목표가 서로 충돌할 때 어느 쪽을 택할지 판단하고, 작업 규모별로 완료로 볼 수 있는 확인 기준을 안내합니다. 또한 끝난 일과 확인하지 않은 일을 구분해 보고하는 방식을 제시합니다.",
+        "subcategory": "project-management",
+        "summary_ko": "이 저장소에서 작업의 우선순위를 정하고, 목표끼리 충돌할 때 무엇을 먼저 지킬지 판단하는 기준을 제공합니다. 작업 규모에 따라 완료로 인정할 검증 기준을 나누어 보여 주고, 끝난 일과 확인하지 않은 일을 구분해 보고하는 방식을 안내합니다. 완료 여부를 어떤 근거로 말할지 정할 때 참고합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
             "작업 우선순위 정하기",
             "완료 기준 확인",
-            "작업 결과 보고"
+            "진행 상황 보고"
           ]
         },
-        "use_when": "여러 작업 중 순서를 정하거나 목표끼리 충돌할 때, 또는 어떤 작업을 완료로 봐도 되는지 판단해야 할 때"
+        "use_when": "여러 작업 중 무엇을 먼저 할지 정하거나, 두 목표가 부딪칠 때 어느 쪽을 택할지 결정해야 할 때"
       }
     },
     "notque/vexjoy-agent:skills/content/video-editing/SKILL.md": {
@@ -42444,7 +42444,7 @@
     "wondelai/skills:37signals-way/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "78c98bb51e4882e01ac7a832c421ad86556eec0e",
+      "skill_md_hash": "60931177512476d1467a8c077fb21098cd53e1fa",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -42454,7 +42454,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "project-management",
-        "summary_ko": "프로젝트 범위를 고정된 기한에 맞추고, 기능을 덜어내거나 거절하고, 스프린트 대신 6주 단위 사이클을 운영하도록 돕는 방법론입니다. 기한을 먼저 정하고 필요한 기능을 줄여 나가며, 작업을 형태를 갖춘 제안서로 정리하는 방식을 안내합니다. 계획이나 백로그를 검토해 범위가 계속 늘어나는 원인을 찾고, 팀 규모와 작업 항목을 점검하는 데 쓸 수 있습니다.",
+        "summary_ko": "고정된 기한 안에 범위를 줄여 가며 작업을 계획하고 배정하는 방법을 정리한 스킬입니다. 요구 사항을 실제 원인과 대조해 핵심 문제를 먼저 잡고, 기능마다 만들기, 줄여서 만들기, 수작업, 제외 중 하나를 정하며, 사람별 일정과 기한 안에 확인할 시험 기준을 함께 정합니다. 기능 거절 메시지나 오류 문구처럼 사용자에게 보내는 글을 쓸 때도 약속 범위를 지키도록 점검합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -42462,13 +42462,13 @@
             "developer"
           ],
           "use_cases": [
-            "프로젝트 범위 설정",
-            "기능 축소 판단",
-            "스프린트 대체 사이클 운영",
-            "백로그 점검"
+            "프로젝트 범위 조정",
+            "기능 제외 결정",
+            "소규모 팀 계획",
+            "기한 내 출시 계획"
           ]
         },
-        "use_when": "프로젝트가 자꾸 기한을 넘기고 범위가 계속 커져서 기능을 어디서 잘라야 할지 정해야 할 때"
+        "use_when": "프로젝트가 자꾸 기한을 넘기거나 기능 범위가 계속 늘어나서 무엇을 줄일지 정해야 할 때"
       }
     },
     "wordpress/agent-skills:skills/wordpress-router/SKILL.md": {
@@ -42734,17 +42734,17 @@
     "xberg-io/xberg:skills/xberg-picking-a-format/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e3861ed79b2de01b871f029dec8e19f4a2e8d4b7",
+      "skill_md_hash": "93202c2588568b72a372d252fcca77983f426f11",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "documents",
+        "category": "development",
         "code_evidence": "xberg extract paper.pdf --content-format markdown",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "pdf",
-        "summary_ko": "문서에서 뽑은 내용을 LLM 프롬프트, 검색용 인덱스, 사람이 읽는 보관본 등 쓰임에 맞는 형식으로 내보내는 방법을 정리합니다. 출력 방식과 본문 표현 형식이라는 두 설정을 사용처에 맞춰 고르는 표를 제공하고, 대상별 명령 예시와 토큰 줄이기 옵션을 함께 안내합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "PDF나 문서에서 추출한 내용을 LLM 입력, RAG 색인, 사람의 검토, 웹 표시 등 용도에 맞는 형식으로 고르는 기준을 정리합니다. 출력 형식과 본문 렌더링 형식을 구분하고, 소비자별로 어떤 조합을 쓸지 안내합니다. 토큰 절약 옵션을 함께 조정하는 방법도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -42753,12 +42753,12 @@
           ],
           "use_cases": [
             "문서 추출 형식 선택",
-            "RAG 인덱싱",
             "LLM 입력 준비",
-            "토큰 줄이기"
+            "RAG 색인",
+            "토큰 절약"
           ]
         },
-        "use_when": "PDF에서 뽑은 내용을 RAG 인덱스나 LLM 프롬프트에 넣기 전에 어떤 출력 형식으로 저장할지 정해야 할 때"
+        "use_when": "추출한 문서를 LLM에 넣을지, 벡터 DB에 색인할지, 웹에 보여 줄지에 따라 어떤 출력 형식을 골라야 할 때"
       }
     },
     "xbtlin/ai-berkshire:codex-skills/deep-company-series/SKILL.md": {

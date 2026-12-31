@@ -1117,29 +1117,29 @@
     "aeonfun/diel-cloud:skills/aeon-update/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7dce4b21791d3097436d781db23d18881a709dc6",
+      "skill_md_hash": "b867cecade0a8680579201c1ce73ec8a04c22a04",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 scripts/diel_cloud_update.py plan --upstream \"<UPSTREAM>\" --baseline \"<BASELINE>\" --head \"<HEAD_SHA>\"",
-        "network_evidence": "gh api \"repos/<UPSTREAM>/commits/<UP_DEFAULT>\" --jq '.sha'          # -> HEAD_SHA (HEAD7 = first 7 chars)",
+        "network_evidence": "gh api \"repos/<UPSTREAM>\" --jq '.default_branch'",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "upstream 원본 저장소의 프레임워크 변경을 이 인스턴스에 3-way 병합으로 가져와 검토용 PR로 올려 줍니다. 운영자가 직접 설정한 파일은 자동으로 덮어쓰지 않고 PR 본문에 수동 검토 항목으로 정리합니다. 변경이 없으면 알림 없이 넘어갑니다.",
+        "summary_ko": "aeonfun/diel-cloud 업스트림의 새 커밋을 이 인스턴스에 3-way 병합으로 가져와 검토용 PR로 올려 줍니다. 운영자가 직접 손본 설정과 기록 파일은 덮어쓰지 않고 PR 본문에 수동 검토 항목으로만 남기며, 같은 줄이 양쪽에서 바뀐 충돌만 사람이 확인하도록 표시합니다. 이미 최신이면 아무것도 하지 않고, 실제 변경 전에 보고만 받는 모드도 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "프레임워크 동기화",
-            "PR 기반 업데이트",
-            "업스트림 변경 검토"
+            "업스트림 동기화",
+            "포크 업데이트",
+            "PR 기반 변경 검토"
           ]
         },
-        "use_when": "원본 저장소의 새 스킬이나 수정 사항을 내 인스턴스에 반영하고 싶은데 설정 파일을 잃지 않아야 할 때"
+        "use_when": "포크해 둔 Diel Cloud 인스턴스가 원본 저장소의 새 스킬이나 수정 사항을 놓치고 있어 주기적으로 따라잡아야 할 때"
       }
     },
     "affaan-m/ecc:skills/agent-payment-x402/SKILL.md": {
@@ -7234,6 +7234,34 @@
         "use_when": "여러 서비스가 어떻게 연결되는지 로고가 들어간 구조도로 정리해 팀에 공유해야 할 때"
       }
     },
+    "cathrynlavery/diagram-design:.agents/skills/security-report-validation/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3ebd9f14884fecde9598d4395c3f9f98b55004f5",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "Before validating, check issues, PRs, commits, and available advisories.",
+        "network_evidence": "Before validating, check issues, PRs, commits, and available advisories.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "vulnerability",
+        "summary_ko": "Diagram Design 저장소에서 보안 취약점으로 의심되는 제보를 실제로 재현할 수 있는지 검증하고 보고서로 정리합니다. 이미 등록된 이슈나 PR인지 먼저 확인하고, 현재 main 브랜치에서 공격 입력, 전제 조건, 넘어서는 경계, 실제 영향을 보여 줍니다. 검증 결과는 간결한 보고서로 남기며, 근거가 부족하면 확정이 아니라 추가 근거가 필요하다고 표시합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "보안 취약점 검증",
+            "취약점 재현",
+            "보안 보고서 작성"
+          ]
+        },
+        "use_when": "Diagram Design에 보안 취약점 제보가 들어와 패치 전에 실제로 재현되는지 확인해야 할 때"
+      }
+    },
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/chief-content-officer/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -11303,7 +11331,7 @@
     "digitalsamba/agent-video-toolkit:.claude/skills/ffmpeg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3da6d58225c3a2b337521efecb4795240036ea15",
+      "skill_md_hash": "69535f68bd611743882e2c16c3caea82b1edacfd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -11313,7 +11341,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "FFmpeg로 영상과 오디오를 변환, 크기 조정, 압축, 자르기, 속도 조절, 페이드 처리하는 명령을 안내합니다. Remotion 프로젝트에 넣을 GIF 변환이나 데모 녹화 전처리, 플랫폼별 배포용 파일 최적화에 맞춘 명령 예시를 제공합니다. 명령 예시와 함께 흔한 오류 해결법도 정리되어 있습니다.",
+        "summary_ko": "FFmpeg 명령으로 영상과 음성을 변환, 크기 조정, 압축, 자르기, 속도 조절, 이어 붙이기를 할 수 있도록 명령 예시와 설정 기준을 정리합니다. Remotion 영상 프로젝트에 쓸 에셋을 준비하는 방법과 플랫폼별 출력 설정, 자주 나는 오류 해결법도 함께 다룹니다. 명령은 그대로 복사해 쓸 수 있는 형태로 제시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -11324,11 +11352,11 @@
             "영상 변환",
             "영상 압축",
             "오디오 추출",
-            "Remotion 에셋 준비",
-            "플랫폼별 영상 최적화"
+            "영상 속도 조절",
+            "Remotion 에셋 준비"
           ]
         },
-        "use_when": "녹화한 데모 영상을 Remotion 프로젝트에 넣기 전에 해상도와 프레임레이트를 맞춰야 할 때"
+        "use_when": "GIF나 영상을 MP4로 바꾸거나 Remotion에 넣을 데모 영상의 크기와 속도를 맞춰야 할 때"
       }
     },
     "digitalsamba/agent-video-toolkit:.claude/skills/parody-short/SKILL.md": {
@@ -16514,7 +16542,7 @@
     "haowjy/creative-writing-skills:skills/iceberg-theory/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e0cc2d3750b01d11a8c9cc57199fb4a0ec68f15f",
+      "skill_md_hash": "28f02532129ce77cd66ea211ad317ab0e979b28d",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -16524,21 +16552,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "drafting",
-        "summary_ko": "소설, 에세이, 문서의 초고와 개요를 쓸 때 장면 아래에 있는 작가의 의도와 일부러 생략한 내용을 HTML 주석으로 남기고, 주석을 떼어낸 읽기용 사본을 만들어 주는 방법을 안내합니다. 수정 후에도 주석이 해당 장면 옆에 남아 서로 어긋나지 않도록 관리하며, 주석에 달린 열린 질문은 여백 댓글로 추적합니다.",
+        "summary_ko": "소설, 에세이, 문서를 쓰는 동안 작가가 알고 있지만 일부러 빼 둔 설정과 의도를 HTML 주석과 .context/ 메모로 원고 안에 남겨, 다음 작업에서도 그 맥락이 유지되도록 돕습니다. 블라인드 리뷰용 사본에서는 주석을 걷어내고, 수정이 필요한 대목에는 여백 주석으로 질문을 남길 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
-            "general"
+            "writer"
           ],
           "use_cases": [
-            "소설 초고 관리",
-            "장면 주석 작성",
-            "블라인드 리뷰용 원고",
-            "여백 댓글 관리"
+            "원고 초안 관리",
+            "블라인드 리뷰용 사본",
+            "작가 의도 기록",
+            "여백 주석 관리"
           ]
         },
-        "use_when": "소설 장면을 고치면서 생략한 배경과 복선을 잃지 않으려고 하고, 편집자나 블라인드 독자에게 보낼 깨끗한 원고를 만들어야 할 때"
+        "use_when": "블라인드 리뷰어에게 보낼 원고를 준비하면서 일부러 생략한 설정과 의도를 다음 수정 때도 지켜야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/3d-web-experience/SKILL.md": {
@@ -26522,33 +26549,61 @@
         "use_when": "epoll 기반 서버의 연결 처리량을 높이려고 io_uring 도입을 검토하며 멀티샷 accept나 제로카피 전송을 구현해야 할 때"
       }
     },
-    "moizibnyousaf/ai-agent-skills:skills/changelog-generator/SKILL.md": {
+    "moizibnyousaf/ai-agent-skills:skills/code-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7eda638aa9c2d62cc3bf18641e386c7f58782f4c",
+      "skill_md_hash": "cc745f2a67ad2f48a782bf92e97a7a53238a69da",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
-        "category": "devops",
-        "code_evidence": "1. **Scans Git History**: Analyzes commits from a specific time period or between versions",
-        "network_evidence": null,
+        "category": "development",
+        "code_evidence": "Review a branch, PR or work-in-progress changes since a fixed point (commit, tag, merge-base) on two axes",
+        "network_evidence": "Use the project's actual tracker and `gh` for GitHub.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "release",
-        "summary_ko": "git 커밋 이력을 읽어 지정한 기간이나 버전 사이의 변경을 모읍니다. 개발자용 커밋 메시지를 고객이 이해할 수 있는 말로 바꾸고, 새 기능, 개선, 버그 수정, 호환성 변경으로 나눈 릴리스 노트 초안을 만듭니다. 리팩터링과 테스트 같은 내부 커밋은 제외하며, 결과는 검토한 뒤 CHANGELOG.md 등에 옮기는 데 씁니다.",
+        "subcategory": "code-quality",
+        "summary_ko": "지정한 기준점 이후의 브랜치나 PR 변경을 저장소의 코딩 표준과 원본 이슈·명세 두 축으로 나누어 검토합니다. 표준 위반과 명세 누락, 명세에 없는 추가 동작을 각각 따로 정리해 보여 줍니다. 일반적인 버그 찾기는 하지 않으며, 그 용도라면 호스트에 내장된 리뷰 기능을 쓰라고 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
-            "릴리스 노트 작성",
-            "변경 기록 정리",
-            "사용자 업데이트 공지"
+            "코드 리뷰",
+            "명세 대조",
+            "코딩 표준 점검",
+            "PR 검토"
           ]
         },
-        "use_when": "한 달 동안 쌓인 커밋을 고객에게 보낼 업데이트 안내문으로 정리해야 할 때"
+        "use_when": "PR을 올리기 전에 내 변경이 저장소 코딩 규칙과 이슈 요구사항을 각각 만족하는지 나눠서 확인하고 싶을 때"
+      }
+    },
+    "moizibnyousaf/ai-agent-skills:skills/create-verification-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "695a658a5176f4aedccf405d979b98b59171e534",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run its own instructions end to end once: launch, doctor, drive ONE mapped feature",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "skill-authoring",
+        "summary_ko": "프로젝트 안에서 앱을 실행하고 사용자가 하듯 기능을 조작해 동작을 증명하는 verify-<앱> 스킬을 만들어 줍니다. 저장소의 실행 명령, 기존 테스트 하네스, 주요 화면과 명령을 먼저 살펴본 뒤 실행, 상태 점검, 조작 절차, 증거 저장, 정리 단계를 실제 값으로 채웁니다. 생성한 스킬은 기능 하나를 끝까지 실행해 증거가 남는지 확인한 뒤 전달합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "앱 동작 검증",
+            "E2E 검증 스킬 생성",
+            "기능 증거 수집"
+          ]
+        },
+        "use_when": "프로젝트에 앱을 사용자처럼 실행해 기능을 증명하는 스크립트가 없어서 검증 스킬을 새로 만들어야 할 때"
       }
     },
     "mongodb/agent-skills:plugins/mongodb-atlas/skills/mongodb-connection/SKILL.md": {
@@ -38046,30 +38101,31 @@
     "tingaicompass/ai-compass:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e8995fddd7a34bc98ad27041edd5a9524d5f26c7",
+      "skill_md_hash": "a40a53cd2fdb16807d6c8d4954ecc3a79c7bf7d7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "Use `rg -n` to locate an unfamiliar term after choosing the most likely subtree.",
-        "network_evidence": "When weekly-highlight topic routing uses an OpenAI-compatible endpoint, set `AI_COMPASS_ROUTER_HOST` explicitly",
+        "code_evidence": "`python3 tools/query_compass.py --status active --query \"<keyword>\"`",
+        "network_evidence": "set `AI_COMPASS_ROUTER_HOST` explicitly and run `tools/sync_weekly_highlight_safe.sh`",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "AI-Compass 저장소의 로컬 지식 베이스에서 AI 모델, 도구, 에이전트, RAG, 평가, 학습 경로에 관한 질문에 답합니다. 최신 주간 소식과 장기적으로 정리된 주제 지식을 구분해, 필요한 문서만 골라 읽고 저장소 안의 경로를 함께 제시합니다.",
+        "summary_ko": "AI-Compass 저장소에 정리된 AI 지식 자료에서 모델, 도구, 에이전트, RAG, 평가, 학습 경로에 대한 답을 찾아 줍니다. 최신 주간 소식과 장기 주제 문서를 구분해 필요한 자료만 열어 보고, 답변에 저장소 내 파일 경로를 함께 적습니다. 프로젝트나 도구를 추천할 때는 활성 상태로 표시된 항목을 우선합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "researcher",
             "developer"
           ],
           "use_cases": [
-            "AI 지식 검색",
-            "AI 주간 소식 정리",
-            "AI 학습 경로 찾기"
+            "AI 최신 동향 확인",
+            "AI 기술 개념 학습",
+            "AI 도구·모델 비교",
+            "AI 학습 경로 설계"
           ]
         },
-        "use_when": "최근 AI 모델이나 도구의 변화를 저장소 기록에서 찾아 과거 흐름과 비교해야 할 때"
+        "use_when": "최근 AI 동향이나 모델·도구 선택 기준, RAG나 에이전트 같은 기술 개념을 AI-Compass 자료로 확인하고 싶을 때"
       }
     },
     "tinyfish-io/tinyfish-cookbook:12_Days_Of_Agents/review-alerts/SKILL.md": {

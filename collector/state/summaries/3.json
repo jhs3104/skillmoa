@@ -6516,7 +6516,7 @@
     "chrisbanes/skills:skills/delegation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6b76ec60297aa2e0b236dc30da63da96cb6ebb96",
+      "skill_md_hash": "08ac07a2099f0c0cfbc28e92d17269cb9fb90c80",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -6526,7 +6526,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "작업을 나눌 때 각 하위 작업에 필요한 능력과 판단력에 맞는 에이전트를 고르고, 맡길 일의 범위와 제약을 담은 지시문을 작성하도록 돕는 위임 절차서입니다. 설계 결정, 통합, 최종 승인은 리드가 맡고, 독립 작업은 병렬로 나누며 변경 후에는 읽기 전용 검토를 거칩니다. 검토 라운드는 최대 3회로 제한합니다.",
+        "summary_ko": "작업을 여러 에이전트에 나눠 맡길지, 현재 세션에서 직접 처리할지 판단하고 맡길 때의 절차를 안내합니다. 작은 작업이나 서로 얽힌 작업은 직접 처리하도록 하고, 독립적인 작업은 범위가 명확한 브리프로 나눠 병렬로 진행합니다. 결과는 리더가 diff와 검증 근거를 직접 확인한 뒤에만 수락하며, 독립 리뷰는 최대 3회로 제한합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6536,17 +6536,17 @@
           "use_cases": [
             "에이전트 작업 위임",
             "서브에이전트 구성",
-            "작업 분배 계획",
-            "변경 검토 절차"
+            "작업 분배 판단",
+            "독립 리뷰 운영"
           ]
         },
-        "use_when": "여러 파일에 걸친 기능 구현을 여러 에이전트에 나눠 맡기기 전에 어떤 작업을 누구에게 맡길지 정해야 할 때"
+        "use_when": "여러 에이전트에 작업을 나눠 맡길지 판단하고, 위임 브리프를 작성해야 할 때"
       }
     },
     "chrisbanes/skills:skills/gradle-run/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4b7bd24fd1b9b1111f6ae6a0c912d7c7f89596b1",
+      "skill_md_hash": "a8e458adba3de4b2b9b10a7581a00b3c82cc9835",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -6556,7 +6556,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Gradle 빌드, 테스트, 린트 실행 결과를 전체 로그 대신 요약된 결과로 받아 실패 원인과 다음 실행 명령을 정리해 주는 스킬입니다. 실행마다 질문을 붙여 어떤 작업으로 무엇을 확인했는지 남기고, 같은 실패가 반복되면 소스 줄을 먼저 확인하도록 안내합니다. 중단된 작업이나 잠긴 워크플로도 상태를 확인해 이어서 다룹니다.",
+        "summary_ko": "Gradle 빌드, 테스트, 린트, 경고를 실행하고 실패 원인을 찾는 작업을 도와줍니다. 전체 로그 대신 요약된 결과만 보여 주며, 실패 지문별로 소스 위치와 다음 실행 명령을 정리합니다. 실패하거나 중단된 실행은 워크플로 ID로 이어서 추적할 수 있고, 작업이 끝나면 정리 명령으로 래퍼가 만든 로그를 지웁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -6565,11 +6565,11 @@
           "use_cases": [
             "Gradle 빌드 실행",
             "테스트 실패 진단",
-            "빌드 경고 분석",
-            "빌드 결과 요약"
+            "경고 분석",
+            "빌드 로그 요약"
           ]
         },
-        "use_when": "Gradle 테스트가 실패해 어느 모듈과 소스 줄이 원인인지 요약으로 확인해야 할 때"
+        "use_when": "Gradle 테스트가 실패해 원인을 좁히고 수정 후 필요한 검증만 다시 돌려야 할 때"
       }
     },
     "chrisblattman/claudeblattman:skills/goals-review/SKILL.md": {
@@ -8901,6 +8901,35 @@
         "use_when": "판정자가 출시 가능하다고 할 때까지 100x 프로젝트의 리뷰 라운드를 계속 돌려야 할 때"
       }
     },
+    "deadinternetstudios/wet-pixels:skills/pixel/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "49db9628c7171561b624154c070f19ff93841bee",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "wet_pixels_cli doctor",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "image",
+        "summary_ko": "Wet Pixels로 픽셀 아트를 다듬고 애니메이션으로 만들어 스프라이트 시트와 프레임 정보로 내보냅니다. 기존 그림의 비율, 타이밍, 발 위치를 유지한 채 확인용 이미지를 만들어 결과를 눈으로 검토할 수 있습니다. 필요하면 비와 바람에 흔들리는 천, 빛과 그림자가 적용된 무대 장면까지 구성합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "픽셀 아트 애니메이션",
+            "스프라이트 시트 내보내기",
+            "게임 무대 조명 연출"
+          ]
+        },
+        "use_when": "기존 픽셀 아트를 게임 엔진에서 쓸 스프라이트 시트와 애니메이션 파일로 내보내야 할 때"
+      }
+    },
     "deanpeters/product-manager-skills:skills/activation-design/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -10434,30 +10463,30 @@
     "el4cteo/fast-anything:skills/fast-resources/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8c8f8047bab5102ee7f9820c9236a571d9621eb4",
+      "skill_md_hash": "d8fc11b32436e14ed2fd0b15adbfb28ff1bce7ae",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Run only trusted commands.",
-        "network_evidence": "Workloads in a copy can still reach external systems.",
+        "code_evidence": "Run trusted commands on disposable data.",
+        "network_evidence": "| User symptom | MCP route |",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Fast Anything 도구로 프로그램의 메모리, CPU, GPU, 입출력 사용량을 측정하고, 제한을 넘는지 확인하거나 변경 전후를 비교합니다. 메모리 누수 여부, 빌드 파일 크기, 로컬 서비스 응답과 지연 시간을 살펴볼 수 있습니다. 측정값과 범위, 한계를 함께 보고하며, 개선 작업은 같은 조건에서 전후 수치를 비교해 확인합니다.",
+        "summary_ko": "Fast Anything으로 프로그램이나 서비스가 쓰는 CPU, 메모리, GPU, VRAM, I/O를 측정하고 메모리 증가 여부와 응답 지연을 확인합니다. 측정 결과는 작업 조건, 단위, 실행 횟수와 함께 정리되며, 절감 효과는 같은 작업의 전후 비교로만 확인합니다. 빌드 결과물의 크기와 전달 예산도 점검할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "메모리 사용량 측정",
-            "CPU 성능 비교",
+            "성능 측정",
+            "메모리 누수 점검",
             "빌드 크기 점검",
-            "로컬 서비스 지연 측정"
+            "응답 지연 확인"
           ]
         },
-        "use_when": "반복 호출할 때 메모리가 계속 늘어나는지, 또는 빌드 결과물 크기를 줄여야 할 때"
+        "use_when": "배포 전 빌드 결과물 크기가 예산을 넘는지 확인하거나, 스크립트의 메모리 사용이 시간에 따라 늘어나는지 알아봐야 할 때"
       }
     },
     "elementalsouls/claude-osint:skills/cloud-saas-exposure/SKILL.md": {
@@ -13514,30 +13543,30 @@
     "gokapso/agent-skills:skills/integrate-whatsapp-calling/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cbe8ca0c3205d2f735d8581da069da0bc5ab5d40",
+      "skill_md_hash": "16d6b045b6f9e5a72a4d68556682a7cf0f7c4f67",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A key from another project cannot access the number.",
-        "category": "development",
+        "account_evidence": "Use Kapso Project MCP first. Confirm the project with `status`, resolve the intended number and use `inspect_whatsapp_calling` when available.",
+        "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": "Inspect Meta's current eligibility response rather than hardcoding rollout thresholds.",
+        "network_evidence": "Check [current eligibility and setup](https://docs.kapso.ai/docs/whatsapp/calling/overview). Calling requires an eligible dedicated Cloud API number.",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "Kapso를 거쳐 WhatsApp 음성 통화를 Pipecat, ElevenLabs Agents 같은 음성 에이전트에 연결하는 방법을 정리합니다. 서명된 통화 웹훅을 검증하고 들어온 통화를 받아 응답하는 흐름, 권한을 확인한 뒤 고객에게 발신하는 흐름, 통화 상태를 통화 ID 기준으로 추적하는 방식을 단계별로 다룹니다. 녹음과 전사 완료 알림을 저장하는 방법과 실제 통화에서 벨 울림과 양방향 음성을 확인하는 검증 기준도 함께 제시합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "WhatsApp 음성 통화를 Kapso로 연결하고 문제를 점검하도록 돕습니다. 수신 통화 응답 경로와 발신 통화 동의 절차를 정하고, 통화 종료 후 세션을 정리하는 방법을 안내합니다. 통화 기록과 녹음은 명시적 동의와 비공개 저장을 전제로 따로 다룹니다. 신호는 정상인데 소리가 나지 않을 때 연결 상태와 음성 방향을 확인하는 순서도 포함합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "WhatsApp 통화 연동",
-            "음성 에이전트 연결",
-            "수신 통화 응답",
-            "발신 통화 구현"
+            "WhatsApp 음성 통화 연결",
+            "수신 통화 응답 설정",
+            "발신 통화 동의 확인",
+            "통화 음성 문제 점검"
           ]
         },
-        "use_when": "WhatsApp으로 걸려 온 전화를 음성 에이전트가 받게 하거나, 고객의 통화 허락을 받은 뒤 음성 에이전트가 먼저 전화를 걸어야 할 때"
+        "use_when": "WhatsApp 번호로 걸려 오는 통화를 음성 에이전트가 받도록 설정하거나 발신 통화 문제를 해결해야 할 때"
       }
     },
     "gongyijie85/mattpocock-skills-dsh:skills/ask-matt/SKILL.md": {
@@ -24919,63 +24948,6 @@
         "use_when": "영상 아이디어가 너무 넓은지 확인하고 채널의 주간 주제 배분을 정해야 할 때"
       }
     },
-    "moizibnyousaf/ai-agent-skills:skills/ask-questions-if-underspecified/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ef2511ffe00c0c0209d62536f77655f719ac9ef5",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "productivity",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "project-management",
-        "summary_ko": "구현에 들어가기 전에 요구사항에서 빠진 부분을 찾아 꼭 필요한 질문 1~5개를 객관식으로 정리해 줍니다. 답을 받은 뒤 요구사항을 1~3문장으로 다시 확인하고 작업을 시작하는 흐름입니다. 사용자가 명시적으로 요청할 때만 동작하며, 답이 올 때까지는 명령 실행이나 파일 수정을 하지 않습니다.",
-        "tags": {
-          "difficulty": "beginner",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "요구사항 명확화",
-            "작업 전 질문 정리",
-            "구현 범위 확정"
-          ]
-        },
-        "use_when": "요구사항이 모호한 기능 구현을 맡기기 전에 잘못된 방향의 작업을 막고 싶을 때"
-      }
-    },
-    "moizibnyousaf/ai-agent-skills:skills/install-from-remote-library/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "b8fdfdaaf6dcee0dc08f4709ba6b19a7c55ab8c8",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "npx ai-agent-skills install <owner>/<repo> --list",
-        "network_evidence": "npx ai-agent-skills install <owner>/<repo> --list",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "공유 스킬 라이브러리 저장소에서 필요한 스킬만 골라 설치하는 절차를 안내합니다. 먼저 라이브러리 목록을 확인하고, 스타터 묶음이나 특정 컬렉션이 맞으면 그것을 고르며, 실제 설치 전에 미리보기로 설치 계획을 점검하도록 돕습니다. 목록이 비었거나 불분명하면 추측하지 않고 멈추며, 설치가 실패하면 안내된 힌트를 따른 뒤 다시 시도합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "스킬 설치",
-            "스킬 라이브러리 탐색",
-            "설치 미리보기"
-          ]
-        },
-        "use_when": "여러 스킬이 모인 공유 라이브러리에서 필요한 스킬 몇 개만 골라 설치해야 할 때"
-      }
-    },
     "moizibnyousaf/marketing-cli:skills/brand-kit-playground/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25814,19 +25786,19 @@
     "naheel0/dev-skills:skills/dev-comment/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98c13c08e5fd38fb921520d680c75135ba78adb9",
+      "skill_md_hash": "a9f6ddc307e0278c46efe0f42d5525a967d580e6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "writing",
-        "code_evidence": "python3 ~/.agents/skills/dev-learn/dev-learn.py log-event --kind comment \\",
-        "network_evidence": "`GET /api/comments?a_id=`, `GET /api/comments/{id}`). There is no",
+        "category": "marketing",
+        "code_evidence": "npx naheel0/dev-skills log-event --kind comment \\",
+        "network_evidence": "they paste, then check `GET /api/comments/{id}` (it shows `not_disclosed`",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "drafting",
-        "summary_ko": "dev.to에 있는 다른 사람의 글을 읽고 실제로 도움이 되는 댓글 초안을 만들어 줍니다. 정정, 작동하는 코드 조각, 후속 질문, 개인 경험 중 세 가지 접근을 제안하고, 그중 가장 강한 방향으로 전체 댓글을 씁니다. 완성된 댓글은 복사해서 붙여넣을 수 있는 형태로 보여 주며, 게시는 사용자가 직접 합니다.",
+        "subcategory": "social-media",
+        "summary_ko": "dev.to에서 읽은 글에 실질적인 도움이 되는 댓글을 남기고 싶을 때, 정정, 짧은 코드, 질문, 개인 경험 중 세 가지 방향을 먼저 제안합니다. 그중 가장 강한 방향으로 댓글 전문을 쓰고, 200단어 안팎의 따뜻하고 간결한 어조로 다듬어 붙여넣기만 하면 되도록 복사용 블록으로 정리합니다. 사용자의 글쓰기 톤 파일을 반영해 결과를 보여 줍니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "writer"
@@ -25834,10 +25806,10 @@
           "use_cases": [
             "dev.to 댓글 작성",
             "기술 글 피드백",
-            "코드 조각 공유"
+            "커뮤니티 참여"
           ]
         },
-        "use_when": "dev.to 글에 의미 있는 댓글을 남기고 싶은데 어떤 방향으로 쓸지 정하지 못했을 때"
+        "use_when": "dev.to에서 남의 글에 의미 있는 댓글을 남기고 싶은데 무엇을 쓸지 막막할 때"
       }
     },
     "nanako0129/sepia:skills/sepia-write/SKILL.md": {
@@ -28034,32 +28006,32 @@
     "openartifactsai/open-artifacts:artifact-types/docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "71c7b2e2f93987cc06a0967234741bcb4fe84284",
+      "skill_md_hash": "bb6f1a22bac5dbb98b7b5a02a499468f4dd8f5d5",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
         "code_evidence": "open-artifacts create <root> <birth>",
-        "network_evidence": "Artifact {action: \"open\", url, panel: \"share\"}",
+        "network_evidence": "open-artifacts upload <root> <file>…",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "문서를 작성하고 고치는 스킬로, 제목과 여러 탭, 표·차트·다이어그램을 갖춘 문서를 만들고 블록 단위로 편집하거나 수정 제안으로 남길 수 있습니다. 로컬 페이지에서 사람들이 댓글을 달고 버전을 되돌아볼 수 있으며, Markdown·Word·PDF·HTML로 내보내고 Word나 PDF 파일을 문서로 가져올 수 있습니다.",
+        "summary_ko": "문서 제목, 여러 탭, 드롭다운 목록을 갖춘 공유 문서를 로컬 폴더에 만들고 고칩니다. 마크다운, Word, PDF 파일을 새 문서나 새 탭으로 가져올 수 있고, 제목·표·차트·다이어그램을 블록 단위로 편집하거나 수정 제안 형태로 남길 수 있습니다. 완성된 문서는 마크다운, 텍스트, Word, PDF, HTML로 내보내며, 로컬 페이지에서 댓글과 버전 기록을 함께 볼 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "writer",
+            "general",
             "product",
-            "general"
+            "writer"
           ],
           "use_cases": [
             "문서 작성",
-            "문서 편집",
-            "댓글 협업",
-            "Word·PDF 내보내기"
+            "협업 문서 편집",
+            "Word·PDF 내보내기",
+            "수정 제안 검토"
           ]
         },
-        "use_when": "보고서, 기획안, 회의록을 여럿이 함께 보고 댓글을 달며 고쳐 나가야 할 때"
+        "use_when": "팀과 함께 계속 고쳐 볼 기획서나 회의록을 만들고, 구성원이 댓글과 제안으로 검토하도록 해야 할 때"
       }
     },
     "openbotx/openbotx:openbotx/skills/http-client/SKILL.md": {
@@ -31727,31 +31699,31 @@
     "reticlehq/reticle:skills/audit-my-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6001a1f96c6650612c394d889481e884f1ad53a3",
+      "skill_md_hash": "9cba23d863c7b55268f52a0caca6d2010d25da61",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "reticle_run({ tool: \"reticle_verify\", sessionId, args: { action: \"crawl\", maxSteps: 25 } })",
-        "network_evidence": "Clicks **everything**, so point it at a dev environment.",
+        "network_evidence": "reticle_run({ tool: \"reticle_reconcile\", sessionId })",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "실행 중인 웹 앱의 화면 요소를 자동으로 모두 눌러 보고, 동작하지 않는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면 표시가 어긋난 곳을 찾아 정리합니다. 발견 항목은 깨진 것, 확인되지 않은 것, 이전부터 있던 것으로 나누어 보고하며, 탐색이 중간에 멈추면 어디까지 못 봤는지도 함께 알려 줍니다. 클릭이 모든 요소에 가므로 개발 환경에서 실행하는 것이 전제입니다.",
+        "summary_ko": "Reticle을 사용해 실행 중인 웹 앱의 조작 가능한 버튼과 컨트롤을 모두 눌러 보고, 동작하지 않는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면 표시가 어긋나는 지점을 찾아 정리합니다. 코드 구조를 몰라도 앱이 제공하는 테스트 가능 기능 목록부터 확인하며 진행합니다. 결과는 실제 문제, 검증되지 않은 항목, 이번 변경 이전부터 있던 오류로 나누어 보고하고, 중간에 멈춘 점검은 그 사실을 밝힙니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "data"
+            "product"
           ],
           "use_cases": [
             "웹 앱 전체 점검",
-            "배포 전 스모크 테스트",
-            "API와 화면 불일치 찾기",
-            "죽은 버튼 찾기"
+            "스모크 테스트",
+            "배포 전 QA",
+            "API와 화면 불일치 확인"
           ]
         },
-        "use_when": "배포 전이나 큰 병합 뒤에 처음 보는 웹 앱이 전반적으로 멀쩡한지 한 번에 점검해야 할 때"
+        "use_when": "배포 전이나 큰 병합 후에 익숙하지 않은 웹 앱 전체가 정상 작동하는지 한꺼번에 점검해야 할 때"
       }
     },
     "rfxlamia/skillkit:skills/skillkit-help/SKILL.md": {
@@ -35213,6 +35185,36 @@
           ]
         },
         "use_when": "여러 전문 에이전트를 LangGraph 그래프로 묶어야 하는데 감독자형과 라우터형 중 어떤 구조가 맞을지 정해야 할 때"
+      }
+    },
+    "social-media-skills/instagram-carousel-skill:skills/instagram-carousel-skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "85b5bf00a1e59c5a6b78ee53838a56f3eac0b6fe",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Check the connection with `social_accounts_list`. If WoopSocial isn't connected, give the",
+        "category": "marketing",
+        "code_evidence": "python3 scripts/render_carousel.py carousel.json --out carousel/",
+        "network_evidence": "social_accounts_list",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "social-media",
+        "summary_ko": "주제를 저장하고 공유하고 싶은 인스타그램 카루셀로 바꿔 줍니다. 형식을 고르고 표지와 2번 슬라이드를 쓴 뒤 1080x1350 JPEG 슬라이드, 대체 텍스트, 검색어 중심 캡션을 만듭니다. 최종 게시 전에 슬라이드와 캡션, 계정을 보여 주고 승인을 받으며, 게시 후에는 저장과 공유 같은 지표를 확인해 다음 방향을 정하도록 돕습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "writer"
+          ],
+          "use_cases": [
+            "인스타그램 카루셀 제작",
+            "SNS 콘텐츠 작성",
+            "게시물 예약 발행",
+            "게시 성과 확인"
+          ]
+        },
+        "use_when": "강의나 앱 사용법을 여러 장의 카루셀로 정리해 인스타그램에 올려야 할 때"
       }
     },
     "social-media-skills/skills:skills/before-after-and-transformation/SKILL.md": {
