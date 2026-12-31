@@ -7875,31 +7875,30 @@
     "cayden970207/nb3-pixel-craft:skills/nb3-pixel-scene-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1c9fc9578e735c97993a34594db9c7370ef847b9",
+      "skill_md_hash": "dedd036990f0528589a8f36bbeba91e3c00af423",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Pictures are ordered from an image model (Nano Banana 3) with an API key, needed only for the picture roads.",
-        "category": "design",
-        "code_evidence": "python3 -m unittest discover -s SKILL/tests",
+        "account_evidence": "Roads 2 and 3 need an image model that takes pictures (Nano Banana 3), and scripts/toapis_nb3.py uses a ToAPIs key",
+        "category": "development",
+        "code_evidence": "./make.sh solo:stall=Stall",
         "network_evidence": "scripts/toapis_nb3.py with a ToAPIs key",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "image",
-        "summary_ko": "3D 모델을 코드로 만들어 아침, 노을, 밤의 세 가지 빛으로 다시 그린 2:1 등각 픽셀아트 장면을 만들어 줍니다. 물결, 연기, 새, 등불, 바람에 흔들리는 식물이 움직이고, 사람이 걸을 수 있는 바닥과 뒤로 숨는 사물도 설정합니다. 시작용 예제 장면을 먼저 실행해 본 뒤 자신의 장면으로 바꾸는 순서로 진행합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "3D 모델을 코드로 만들어 아침, 노을, 밤 조명을 각각 실제로 다시 그린 2:1 아이소메트릭 픽셀 아트 장면을 만듭니다. 물결, 연기, 바람에 흔들리는 식물, 새와 등불이 움직이고, 걸을 수 있는 바닥과 뒤에 가려지는 사물, 앉을 자리도 함께 만들어집니다. 시작용 예제 장면을 먼저 실행해 본 뒤 자신의 장소로 바꿔 나가는 방식입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "픽셀아트 장면 제작",
-            "게임 배경 제작",
-            "낮과 밤 조명 변환",
-            "3D 모델 픽셀화"
+            "픽셀 아트 배경 제작",
+            "게임 맵 제작",
+            "시간대별 조명 장면"
           ]
         },
-        "use_when": "게임에 들어갈 마을, 항구, 정원 같은 장면을 빛과 움직임이 있는 픽셀아트로 만들어야 할 때"
+        "use_when": "게임에 들어갈 새 마을, 광장, 항구 같은 배경을 아침과 밤 조명이 살아 있는 장면으로 만들어야 할 때"
       }
     },
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/activation/SKILL.md": {
@@ -11106,19 +11105,19 @@
     "databricks/databricks-agent-skills:skills/databricks-ai-runtime/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "861adab921d67592f09d0848542f2a37f68b7c77",
+      "skill_md_hash": "c16db4d99cafa54cf976ce321de191003fc90801",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Pass `-p <profile>` on every command. Add `-o json` for scripted/programmatic",
+        "account_evidence": "databricks auth login --host <workspace-url>",
         "category": "data",
-        "code_evidence": "databricks air run --file workload.yaml --dry-run -o json -p <profile>",
+        "code_evidence": "databricks air run --file workload.yaml --dry-run",
         "network_evidence": "git clone https://github.com/databricks-solutions/ai-runtime-cookbook.git",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "machine-learning",
-        "summary_ko": "Databricks AI Runtime으로 GPU 학습 작업을 설정해 서버리스 컴퓨팅에 제출하고, 실행 상태와 로그를 확인하는 방법을 정리합니다. 가속기 종류와 Python 환경을 고르고, Unity Catalog 테이블을 학습 데이터로 읽히고, 하이퍼파라미터와 시크릿을 넘기는 과정을 다룹니다. 실행이 실패하면 로그에서 원인을 찾는 순서도 안내합니다.",
+        "summary_ko": "Databricks 서버리스 컴퓨팅에서 GPU 학습 작업을 `databricks air` CLI로 제출하고 관리하는 방법을 안내합니다. 작업 YAML 작성, 가속기와 Python 환경 선택, Unity Catalog 테이블을 학습 데이터로 읽는 설정, 하이퍼파라미터와 시크릿 전달, 실행 상태 확인과 로그 스트리밍, 실패 원인 분석까지 다룹니다. 학습 중 지표는 MLflow 실행 기록에 남기는 방법도 함께 설명합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "data",
             "developer"
@@ -11126,11 +11125,11 @@
           "use_cases": [
             "GPU 모델 학습",
             "Databricks 작업 제출",
-            "학습 실행 모니터링",
-            "학습 실패 원인 분석"
+            "UC 테이블 학습 데이터 로드",
+            "MLflow 실험 기록"
           ]
         },
-        "use_when": "Unity Catalog 테이블의 데이터로 GPU 모델을 학습시키고 Databricks에서 진행 상황을 지켜봐야 할 때"
+        "use_when": "Databricks에서 GPU 학습 스크립트를 서버리스 컴퓨팅에 올려 돌리고 실행 상태와 로그를 확인해야 할 때"
       }
     },
     "datadog-labs/agent-skills:dd-agent-install-windows/SKILL.md": {
@@ -13934,35 +13933,6 @@
         "use_when": "회사 이름만 받았는데 도메인, 계열사, 등록된 IP 대역을 빠짐없이 파악해야 할 때"
       }
     },
-    "eliasoulkadi/shokunin:.pack/skills/api-forge/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "83c9c6c881b8f8e1063419aff3f51cf15fe86bdf",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "backend",
-        "summary_ko": "REST이나 GraphQL API를 설계할 때 리소스 이름, HTTP 메서드, 응답 형식, 커서 기반 페이지네이션, 에러 코드를 정리하고 OpenAPI 3.1 명세 초안을 만들어 줍니다. 속도 제한, 웹훅 서명 검증, 멱등성 키 같은 운영 규칙도 함께 점검할 수 있습니다. 기존 라우트 코드에서 명세를 뽑거나 API를 감사하는 작업도 지원합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "API 설계",
-            "OpenAPI 명세 작성",
-            "엔드포인트 설계",
-            "웹훅 설계"
-          ]
-        },
-        "use_when": "새 백엔드 서비스의 엔드포인트 목록과 OpenAPI 명세를 팀이 검토할 수 있는 형태로 먼저 정리해야 할 때"
-      }
-    },
     "eliot5566/paper-radar:skills/paper-radar/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14380,30 +14350,30 @@
     "erkamyaman/rust-anything:directory/skills/rust-anything/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "23c0da58a7420f538289bbb8166d47024119c013",
+      "skill_md_hash": "bac2443923724aa9d2cbcc3f31d4e31329768a72",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "rust-anything profile <repo> -- node bench.mjs",
-        "network_evidence": "cargo install rust-anything",
+        "code_evidence": "rust-anything profile <repo> -- node bench.mjs      # or: python3 bench.py, ruby bench.rb,",
+        "network_evidence": "If `rust-anything` is not",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "TypeScript, Python, C, Go 등 여러 언어로 된 함수나 앱을 Rust로 옮기는 과정을 단계별로 안내합니다. 핫 함수 하나부터 앱 전체까지 원본 동작을 기록해 두고, 한 단위씩 포팅한 뒤 결과가 같은지 비교하며 진행합니다. 새 명령줄 도구를 Rust로 만들 때도 사용자가 승인한 케이스를 기준으로 명세부터 쓰고 검증합니다.",
+        "summary_ko": "TypeScript, Python, C, Go 등 여러 언어로 된 코드를 Rust로 옮기는 과정을 단위별로 진행합니다. 먼저 느린 부분을 찾아 측정하고, 원본의 동작을 기록한 뒤 Rust 포트를 작성해 결과가 같은지 비교합니다. 새 명령줄 도구를 Rust로 만들 때도 사용자가 승인한 사례를 기준으로 사양부터 정합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "언어 간 코드 포팅",
+            "언어 마이그레이션",
+            "Rust 포팅",
             "성능 개선",
-            "Rust 마이그레이션",
             "명령줄 도구 개발"
           ]
         },
-        "use_when": "Python이나 TypeScript로 짠 느린 함수를 Rust로 바꿔 성능을 높이거나, 기존 앱 전체를 Rust로 옮겨야 할 때"
+        "use_when": "기존 Python이나 TypeScript 코드의 느린 함수를 Rust로 바꾸거나 앱 전체를 Rust로 옮겨야 할 때"
       }
     },
     "erp-mafia/accounted-skills:.claude/skills/swedish-daily-bookkeeping/SKILL.md": {
@@ -20218,17 +20188,17 @@
     "jaakla/openmapstack-skills:skills/geospatial-data-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ff38e4a132df2854e0b445e7c2bf71be79d83f53",
+      "skill_md_hash": "3c7c8974a5c6ac676404c76e0d8f005bc5c594c2",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "data",
-        "code_evidence": "Find and assess authoritative geospatial datasets or catalogs against known requirements",
-        "network_evidence": "Before presenting current availability, coverage or licensing as verified, open the provider's actual metadata/download/license",
+        "category": "research",
+        "code_evidence": "Read `references/data-sources.md` for public sources and STAC/Portolan",
+        "network_evidence": "Before presenting current availability, coverage or",
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "data-analysis",
-        "summary_ko": "요청한 지역과 시점, 속성 의미에 맞는 공공 또는 사용자 보유 지리공간 데이터 출처를 찾아 적합성을 평가합니다. 권위 있는 제공자 링크, 공간 범위와 기준 시점, 확인 가능한 필드와 완전성 근거, 재현 가능한 고정 버전과 라이선스 조건을 정리해 줍니다. 여러 단계의 분석 프로젝트가 아니라 출처 평가 답변에 머뭅니다.",
+        "subcategory": "web-research",
+        "summary_ko": "지리공간 데이터를 찾을 때 필요한 조건(지역, 시점, 속성 의미, 완전성)을 기준으로 공식 제공처와 카탈로그를 점검하고, 커버리지, 필드 의미, 접근 방법, 라이선스, 재현 가능한 버전 고정 방안을 정리한 간결한 출처 평가를 만들어 줍니다. 제공처 메타데이터는 작업 중에 직접 확인하고, 확인하지 못한 항목은 미검증으로 표시합니다. 데이터 전체를 내려받지 않고 존재와 적합성을 먼저 판단합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20236,13 +20206,13 @@
             "researcher"
           ],
           "use_cases": [
-            "지리공간 데이터 출처 탐색",
-            "데이터 적합성 평가",
-            "데이터 버전 고정",
-            "라이선스 확인"
+            "지리공간 데이터 탐색",
+            "데이터 출처 평가",
+            "라이선스 확인",
+            "버전 고정"
           ]
         },
-        "use_when": "여러 지자체 공개 데이터 중 행정구역 경계에 맞는 원천을 골라 재현 가능하게 고정해야 할 때"
+        "use_when": "공공 지리 데이터 중 어떤 것이 우리 분석 목적에 맞는지 확인하고, 라이선스와 버전 고정 방법까지 정리해야 할 때"
       }
     },
     "jabrena/plinth:skills/022-root-cause-analysis/SKILL.md": {
@@ -23955,6 +23925,36 @@
         "use_when": "정책이나 캠페인이 매출이나 이용률에 실제로 영향을 줬는지 시점 전후 데이터로 판단해야 할 때"
       }
     },
+    "learning-bayesian-statistics/baygent-skills:hssm-workflow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "828b0edf99d810196cd00b08e0d164019d4eeb5c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "Set `model=\"ddm\", loglik_kind=\"analytical\"`",
+        "network_evidence": "Requires **bayesian-workflow** directly for convergence assessments",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "응답 선택과 반응시간을 함께 설명하는 드리프트-확산 모델(DDM)을 HSSM으로 적합하고 점검합니다. 반응 부호와 시간 단위를 확인하고, 비결정 시간의 사전분포 범위를 검증한 뒤 사전·사후 예측을 비교해 보고서로 정리하는 절차를 안내합니다. 수렴 진단과 공통 보고는 bayesian-workflow에 맡깁니다. 현재는 평평한 분석적 DDM만 다루며 회귀나 계층 모델은 범위 밖입니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "드리프트-확산 모델 적합",
+            "반응시간 분석",
+            "선택-반응시간 예측 점검",
+            "베이지안 인지 모델링"
+          ]
+        },
+        "use_when": "선택 과제의 반응시간 자료에 드리프트-확산 모델을 맞추고 드리프트율과 경계 간격 등 DDM 매개변수를 추정해야 할 때"
+      }
+    },
     "learnprompt/andrej-karpathy-skills:karpathy-idea-files/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -24605,6 +24605,35 @@
         "use_when": "여러 페이지나 반복 실행이 필요한 웹 데이터를 자동으로 수집해야 하는데 페이지가 빈 화면이나 403으로 막힐 때"
       }
     },
+    "lili-luo/aicoding-cookbook:harnesses/codex/skills/taskmaster/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "6931b5c62028d59608baec6f863a6698e1c99808",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Run verification",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 단계로 이어지는 코딩이나 파일 작업을 맡기면, 작업을 단일 과제, 에픽, 배치 중 알맞은 형태로 나누고 진행 상태를 CSV와 Markdown 파일에 기록합니다. 각 단계는 검증을 통과해야 완료로 표시되며, 실패한 항목은 숨기지 않고 남겨 두어 세션이 끊겨도 파일만으로 이어서 진행할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "작업 추적",
+            "진행 상황 관리",
+            "장기 코딩 작업",
+            "배치 작업 관리"
+          ]
+        },
+        "use_when": "기능 구현이나 리팩터링처럼 파일을 여러 번 고치는 긴 작업을 중간에 끊기지 않고 단계별로 추적하며 끝내야 할 때"
+      }
+    },
     "lingyichen-ai/openskills:examples/infographic-skills/infographic-structure-creator/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25104,17 +25133,17 @@
     "lufox-digital/jira-skill:skills/jira-communication/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "678c6bf2956225ce3ff40b654296f27946966373",
+      "skill_md_hash": "fe586523ff69843e333c9b79f23a8b7b41ad5240",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
+        "account_evidence": "Jira Server/DC: JIRA_URL + JIRA_PERSONAL_TOKEN. Cloud: JIRA_URL + JIRA_USERNAME + JIRA_API_TOKEN",
         "category": "productivity",
         "code_evidence": "uv run --python \"$PY\" \"${CLAUDE_SKILL_DIR}/scripts/core/jira-issue.py\" get PROJ-123",
-        "network_evidence": "Jira Server/DC or Cloud instance with API access.",
+        "network_evidence": "jira-issue.py get PROJ-123 와 같은 명령으로 Jira 인스턴스에서 이슈 정보를 조회합니다",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Jira 이슈를 이어서 다루는 작업을 돕습니다. 이슈 조회, 담당자와 상태 변경, 댓글과 작업 시간 기록, 첨부 파일, 스프린트와 링크 관리를 명령줄 스크립트로 처리하며, 게시 전에 Jira 위키 마크업의 취소선 오류와 문법을 점검합니다. 이슈 키나 Jira 주소를 주면 작업 목적에 맞는 명령을 골라 진행합니다.",
+        "summary_ko": "Jira 이슈를 이어서 작업할 때 필요한 조회, 상태 변경, 댓글과 작업 시간 기록, 첨부, 링크, 스프린트 관리를 CLI 스크립트로 처리하도록 돕습니다. 이슈 키나 URL이 나오면 작업, QA, 결함 후속처럼 의도에 맞는 명령을 고르고, 쓰기 작업 뒤에는 티켓의 현재 상태와 주의할 점을 함께 보여 줍니다. Jira 위키 마크업으로 올리는 댓글과 설명은 게시 전에 취소선 오인, 문법 오류, 렌더링 결과를 점검합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25123,12 +25152,12 @@
           ],
           "use_cases": [
             "Jira 이슈 관리",
-            "댓글 작성",
-            "작업 시간 기록",
-            "스프린트 관리"
+            "댓글과 작업 시간 기록",
+            "상태 전환",
+            "QA 검수 진행"
           ]
         },
-        "use_when": "Jira 이슈 키를 받아 담당을 정하고 진행 상태를 바꾸며 댓글과 작업 시간을 남겨야 할 때"
+        "use_when": "Jira 이슈 키나 링크를 받아 담당자 지정, 상태 변경, 댓글 게시, 작업 시간 기록을 한 번에 처리해야 할 때"
       }
     },
     "lukapiskorec/craftbot:skills/draft-fabrication-plans/SKILL.md": {
@@ -31264,31 +31293,31 @@
     "opencmc/skills-for-ai-agents-by-coinmarketcap:skills/cmc-api-dex/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "14618a6217bf99c02797233e180b72b57ea5206e",
+      "skill_md_hash": "289bd1daac8fbae9e9c64f16eb0b8a8cd7cbe641",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "-H \"X-CMC_PRO_API_KEY: your-api-key\"",
-        "category": "research",
+        "account_evidence": "Get your API key at: https://pro.coinmarketcap.com/login",
+        "category": "data",
         "code_evidence": "curl -X GET \"https://pro-api.coinmarketcap.com/v1/dex/platform/list\" \\",
         "network_evidence": "curl -X GET \"https://pro-api.coinmarketcap.com/v1/dex/platform/list\" \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "CoinMarketCap의 DEX API로 이더리움, 솔라나, BSC 같은 체인의 탈중앙 거래소 토큰 정보를 조회하는 방법을 정리한 참조 문서입니다. 컨트랙트 주소로 토큰 가격과 유동성 풀을 확인하고, 트렌딩 토큰과 신규 상장, 보안 위험 신호를 살펴볼 때 어떤 엔드포인트를 쓸지 안내합니다. 스크립트나 앱을 만들 때는 공식 SDK 사용법도 함께 제시합니다.",
+        "subcategory": "database",
+        "summary_ko": "CoinMarketCap DEX API를 호출하는 방법을 정리한 레퍼런스입니다. 컨트랙트 주소로 토큰 정보와 DEX 가격을 찾고, 유동성 풀과 최근 거래 내역, 트렌딩 토큰, 신규 상장 토큰을 조회할 수 있습니다. 토큰의 보안 위험 신호도 확인할 수 있으며, 스크립트나 앱을 만들 때는 공식 SDK 사용법을 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "researcher"
+            "data",
+            "developer"
           ],
           "use_cases": [
             "DEX 토큰 조회",
             "유동성 풀 분석",
             "토큰 보안 점검",
-            "DEX 시세 연동"
+            "트렌딩 토큰 탐색"
           ]
         },
-        "use_when": "DEX에 상장된 토큰의 컨트랙트 주소로 가격이나 유동성을 확인하고 러그풀 위험을 점검해야 할 때"
+        "use_when": "온체인 토큰의 컨트랙트 주소로 DEX 가격과 유동성을 확인하는 조회 스크립트를 만들어야 할 때"
       }
     },
     "opencoworkai/open-cowork:.claude/skills/docx/SKILL.md": {
@@ -32427,32 +32456,30 @@
     "pexoai/pexo-skills:skills/ai-video-generation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d7bc0b65bed219b4f841cee892dee1d06ae00dea",
+      "skill_md_hash": "d075b69be49dc9199df754ae3d4f1abb1fa51438",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "~/.pexo/config에 PEXO_API_KEY가 필요하며, 이는 Pexo에서 발급받는 별도 API 키입니다.",
-        "category": "design",
-        "code_evidence": "pexo-project-create.sh \"AI video app intro\"",
-        "network_evidence": "Pexo agent에 요청을 전달하고 결과 영상 URL을 받아옵니다. 원격 서버 조회를 포함합니다.",
+        "account_evidence": "Pexo API 키가 필요하며 https://pexo.ai 계정에서 발급받습니다.",
+        "category": "ai-agents",
+        "code_evidence": "pexo-chat.sh \"$pid\" \"Generate a 20-second AI video introducing our productivity app.\"",
+        "network_evidence": "Pexo 호스팅 에이전트에 프로젝트를 만들고 요청을 전달하며 결과 자산을 내려받습니다.",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "텍스트, 이미지, 대본 중 무엇을 주든 AI 영상을 처음부터 끝까지 만들어 줍니다. 장면마다 여러 영상 모델 중 적합한 것을 골라 프롬프트를 쓰고 장면을 생성한 뒤, 음악과 자막이 들어간 완성본을 받아볼 수 있습니다. 완성된 영상에 수정 요청을 하면 같은 프로젝트에서 이어서 반영합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "텍스트, 이미지, 대본 중 무엇을 주더라도 Pexo가 장면마다 적합한 AI 영상 모델을 골라 프롬프트를 쓰고 전체 장면을 생성해, 음악과 자막이 들어간 완성 영상을 받을 수 있습니다. 요청 문장은 그대로 전달되며, 결과가 나오면 에이전트가 진행 상태를 확인해 영상 링크를 전달합니다. 완성 후 수정 요청은 같은 프로젝트에서 이어서 처리합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "designer",
             "general"
           ],
           "use_cases": [
             "AI 영상 생성",
-            "제품 소개 영상",
-            "짧은 광고 영상",
-            "자막과 음악 포함 영상"
+            "홍보 영상 제작",
+            "자막과 음악이 포함된 영상"
           ]
         },
-        "use_when": "제품 소개 영상이나 짧은 광고처럼 텍스트나 이미지로 AI 영상 한 편을 통째로 만들어야 할 때"
+        "use_when": "짧은 홍보 영상이나 소개 영상을 텍스트 요청만으로 AI가 만들어 완성본으로 받고 싶을 때"
       }
     },
     "phamcuong21478/rtl-skills:skills/varch/SKILL.md": {
@@ -34411,7 +34438,7 @@
     "reticlehq/reticle:skills/debug-broken-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b89cd18f053848ca8b2f097c5d1611bf5f4c79ac",
+      "skill_md_hash": "94949a9d27c93da22c8bc724c8b4de0ea1ac17bf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -34421,19 +34448,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "Reticle로 동작 중인 웹 앱의 문제를 직접 재현해, 클릭 한 번이 만든 요청, 상태 변화, 콘솔 오류를 함께 읽고 고쳐야 할 파일과 줄 위치를 찾아 줍니다. 코드를 다시 읽는 대신 화면 뒤에서 실제로 일어난 일을 근거로 삼아, 코드상으로는 정상처럼 보이는 원인을 좁힙니다. 수정 후에는 같은 재현을 판정 방식으로 다시 확인하도록 안내합니다.",
+        "summary_ko": "Reticle로 실행 중인 웹 앱에서 버튼 클릭이나 폼 제출 한 번의 결과를 재현해, 요청, 콘솔, 상태 저장소, 화면 요소의 변화를 함께 살펴보고 원인이 있을 만한 파일과 줄 번호를 찾아 줍니다. 콘솔에 오류가 없고 코드도 맞아 보일 때 어디를 열어 봐야 하는지 알려 주는 것이 목적이며, 수정 후에는 같은 조건으로 다시 검증하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "웹 앱 동작 오류 진단",
-            "UI 상태 불일치 분석",
-            "버그 위치 찾기"
+            "웹 앱 버그 원인 찾기",
+            "버튼 무반응 진단",
+            "상태 불일치 확인"
           ]
         },
-        "use_when": "버튼을 눌러도 반응이 없고 콘솔에 오류는 없는데 코드 리뷰에서는 문제가 없다고 나올 때"
+        "use_when": "콘솔에는 오류가 없는데 버튼이 반응하지 않거나 데이터가 로드되지 않아 코드 리뷰로는 원인을 찾지 못할 때"
       }
     },
     "reymerekar7/rm-skills:skills/gmail-triage/SKILL.md": {
@@ -37530,7 +37557,7 @@
     "shinyobjectz/raea:skills/raea/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2832889d11a6f1e4aa972c9786575b0eb3342719",
+      "skill_md_hash": "92a7cb357b51bdca3b25c846d8ac300d4912f908",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -37540,21 +37567,23 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "raea는 TSX 파일 하나로 쓴 장면을 영상, 그림, 게임으로 만들어 주는 도구입니다. 글자와 도형, 3D 장면, 음향을 코드로 배치하고, 원하는 시점의 프레임을 이미지로 확인하며 다듬은 뒤 최종 파일로 내보냅니다. 촬영 영상은 말을 기준으로 잘라 자막과 그래픽을 맞출 수 있습니다.",
+        "summary_ko": "코드로 장면을 써서 동영상, 모션 그래픽, 애니메이션 이야기, 3D 영상, 이미지, 게임을 만들어 줍니다. 장면 하나는 TSX 파일 하나이며, 화면은 프레임 번호에 따라 그려집니다. 찍어 둔 영상은 그 안의 말을 기준으로 잘라 편집하고, 자막과 그래픽을 맞춰 붙일 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
+            "marketer",
             "developer"
           ],
           "use_cases": [
             "모션 그래픽",
-            "애니메이션 영상 제작",
+            "3D 영상",
+            "애니메이션 제작",
             "영상 편집",
-            "3D 장면 제작"
+            "자막 입히기"
           ]
         },
-        "use_when": "짧은 소개 영상이나 모션 그래픽을 코드로 만들어 mp4로 뽑아야 할 때"
+        "use_when": "코드로 짠 모션 그래픽이나 3D 장면을 영상과 이미지로 뽑아야 할 때"
       }
     },
     "shopify/agent-skills:shopify-customer/SKILL.md": {
@@ -39532,6 +39561,35 @@
         "use_when": "추출과 정리가 끝난 연속 프레임을 NeRF나 Gaussian Splatting 학습 입력으로 쓰기 전에 프레임을 골라야 할 때"
       }
     },
+    "takeworks/takeworks:skills/board/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "66b3e1968bcfd09edcfbd7e47ef6bc306eaa534c",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "video",
+        "summary_ko": "둥근 모서리 정사각형 화면을 따뜻한 주황 배경 위에 두고, 위쪽이나 넓은 화면에서는 옆에 검은 타일의 분할 플랩 출발 안내판을 세웁니다. 영상 제목은 안내판에 크림색 글자로 뒤집혀 들어가고, 말하는 핵심 단어는 같은 안내판에 호박색으로 하나씩 뒤집혀 나타납니다. 화면 아래의 어두운 알약 모양 자막은 짧은 문구를 담고, 단어가 말해지는 순서대로 회색에서 호박색, 다시 크림색으로 바뀝니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "숏폼 영상 레이아웃",
+            "제목 연출",
+            "자막 연출"
+          ]
+        },
+        "use_when": "세로 숏폼 영상에서 제목과 핵심 단어를 공항 출발 안내판처럼 보여 주고 싶을 때"
+      }
+    },
     "tammo1007/alyn:skills/find-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40316,30 +40374,30 @@
     "thedotmack/claude-mem:claude-mem-cursor/skills/agent-cost-report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d27f92210bc4b0dde9a0721143eb9faad30cd190",
+      "skill_md_hash": "acad72fb914e6434c8d9f73b18867be65870e22e",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "ai-agents",
         "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/acr.py\" …",
-        "network_evidence": "Prices are OpenRouter public list prices per million tokens, fetched at run time",
+        "network_evidence": "python3 scripts/acr.py prices --out $OUT",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "project-management",
-        "summary_ko": "Claude Code 대화 기록을 바탕으로 최근 7일(오늘 제외) 동안 에이전트가 완료한 작업별 비용을 계산해 보고서로 정리합니다. 토큰 사용량을 OpenRouter 공개 단가로 환산한 추정 달러를 보여 주고, 낭비된 비용과 완료된 작업을 같은 시간축에서 비교합니다. 결과는 HTML과 JSON, CSV, 근거 목록으로 만들어지며 실측 비용은 확인 가능한 출처가 있을 때만 표시합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "Claude Code 대화 기록의 토큰 사용량을 OpenRouter 공개 단가로 환산해, 기본적으로 오늘을 제외한 최근 7일 동안 에이전트 작업의 예상 비용을 보고서로 만듭니다. 작업 항목별 비용과 낭비된 비용, 완료된 결과를 정리하고 HTML과 JSON, CSV 파일을 함께 만들며, 비용은 추정치로 표시됩니다. 작업 제목과 실패 유형은 검토 단계에서 확인하고 고칩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "product",
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "에이전트 비용 보고",
-            "작업별 비용 분석",
-            "낭비 원인 점검"
+            "에이전트 비용 보고서",
+            "작업 결과당 비용 분석",
+            "실패 및 낭비 분석"
           ]
         },
-        "use_when": "이번 주 에이전트 작업이 완료된 성과에 비해 얼마나 비용이 들었는지 관리자에게 보고해야 할 때"
+        "use_when": "팀 에이전트 작업에 비용이 얼마나 들었고 결과물 하나당 얼마였는지 관리자에게 보고해야 할 때"
       }
     },
     "thedotmack/claude-mem:claude-mem-cursor/skills/install/SKILL.md": {
@@ -44150,17 +44208,17 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1d7659a8ed3ff115bad5d5f2df9d9f9d8afa8131",
+      "skill_md_hash": "6335bacf91bb4321d3266c87553ae6e59ddfb240",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "pip install xberg",
+        "code_evidence": "npm install @xberg-io/xberg",
         "network_evidence": "npm install @xberg-io/xberg",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 논문 등 여러 형식의 문서에서 텍스트, 표, 메타데이터, 이미지를 뽑아 주는 Xberg 라이브러리를 Python, Node.js, Rust, CLI에서 쓰는 코드를 작성하는 방법을 안내합니다. 설치, 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리를 다룹니다. 결과는 본문 텍스트와 표, 메타데이터 같은 필드로 나뉘어 돌아옵니다.",
+        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 논문 등 여러 형식의 문서에서 본문 텍스트, 표, 메타데이터, 이미지를 뽑아내는 코드를 Python, Node.js, Rust, CLI로 작성하도록 도와줍니다. 설치 방법, 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리 방식을 각 언어 예시와 함께 안내합니다. 결과는 ExtractionResult 구조로 받는다는 점과 언어별 설정 이름 차이도 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -44170,11 +44228,11 @@
           "use_cases": [
             "문서 텍스트 추출",
             "표 추출",
-            "OCR",
+            "OCR 설정",
             "일괄 문서 처리"
           ]
         },
-        "use_when": "여러 형식의 문서에서 표와 텍스트를 뽑아 Python이나 Node.js 프로그램에 넣어야 할 때"
+        "use_when": "여러 형식의 문서에서 텍스트와 표를 뽑아 Python이나 Node.js 프로그램에 넣어야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {
@@ -45297,6 +45355,63 @@
           ]
         },
         "use_when": "웹 앱에 로그인 기능을 새로 붙이거나 기존 인증 흐름의 보안 문제를 점검해야 할 때"
+      }
+    },
+    "zeeekh35k/firecrawl:skills/firecrawl-build-scrape/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "49aa12142f2b866553ca1118eedaf20f79001ccd",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Firecrawl API key for hosted Firecrawl requests.",
+        "category": "development",
+        "code_evidence": "Integrate Firecrawl `/scrape` into product code for single-page extraction.",
+        "network_evidence": "Integrate Firecrawl `/scrape` into product code for single-page extraction.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "앱이 이미 알고 있는 URL 한 페이지에서 본문을 뽑아 마크다운, HTML, 링크, 스크린샷, 메타데이터 등으로 받아오는 코드를 제품에 넣는 방법을 안내합니다. 기본 형식은 마크다운이며, 본문만 추려 노이즈를 줄이고, 최근 캐시를 재사용할지 신선도를 우선할지 maxAge로 정합니다. 결과의 캐시 상태와 캐시 시점도 확인할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "웹 페이지 본문 추출",
+            "단일 페이지 스크래핑",
+            "LLM 입력 데이터 준비"
+          ]
+        },
+        "use_when": "이미 가진 상품 페이지 URL에서 설명 문구를 뽑아 LLM 요약이나 검색 색인에 넣어야 할 때"
+      }
+    },
+    "zeeekh35k/firecrawl:skills/firecrawl-build/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "578c9e507159d97e7d591031c352e24223fb5769",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Firecrawl API key for cloud usage. Store it in `.env` or the runtime environment before making Firecrawl API calls.",
+        "category": "development",
+        "code_evidence": "npx -y firecrawl-cli@latest init --all --browser",
+        "network_evidence": "8. Run a smoke test that proves a real Firecrawl request succeeds.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "Firecrawl을 앱 코드에 연결해 웹 검색 결과, 페이지 본문, 구조화된 데이터, 클릭과 입력이 필요한 페이지의 정보를 제품 기능으로 구현하도록 돕습니다. 기존 프로젝트라면 저장소의 코딩 관례를 먼저 살펴본 뒤 알맞은 엔드포인트를 고르고, 연동 코드가 실제 요청에 성공하는지 확인하는 과정까지 안내합니다. 터미널에서 일회성으로 웹 작업을 하는 경우에는 이 스킬이 아닌 CLI 스킬을 쓰도록 구분합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "웹 데이터 연동",
+            "웹 검색 기능 구현",
+            "페이지 스크래핑",
+            "에이전트 웹 도구 연결"
+          ]
+        },
+        "use_when": "제품이나 에이전트 코드에 웹 검색, 페이지 수집, 웹 상호작용 기능을 넣어야 할 때"
       }
     },
     "zekainie/universal-examprep-skill:full/skills/exam-cheatsheet/SKILL.md": {

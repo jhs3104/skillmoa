@@ -3808,30 +3808,30 @@
     "ardia-browser/ardia:.agents/skills/release/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "76b40b12b1d7bd7f5799b0667aa90a6a1f9992e4",
+      "skill_md_hash": "108e73f44b0eeda44750015df0d938007f767ab2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Only `sign-package` and `intel-sign-package` receive Developer ID and notary credentials.",
+        "account_evidence": "It notarizes the app and the DMG with the `ardia` notarytool profile (an App Store Connect API key in the login keychain, set up 2026-09-26) and",
         "category": "devops",
         "code_evidence": "scripts/release/release.sh <version>     # ~15–25 min with notarization; run it in the background and wait",
-        "network_evidence": "gh release view v<version> -R ardia-browser/ardia --json body -q .body > /tmp/body.md",
+        "network_evidence": "gh workflow run release.yml -R ardia-browser/ardia --ref main -f version=<version> -f dry_run=false -f windows=true -f linux=true -f from_run=<dry-run id>",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "release",
-        "summary_ko": "Ardia 브라우저의 새 버전을 처음부터 끝까지 출시합니다. git 로그로 릴리스 노트를 쓰고 버전을 올린 뒤 빌드, 서명, 패키징을 거쳐 숨김 인스턴스에서 스모크 테스트를 합니다. 이후 GitHub 릴리스와 자동 업데이트 피드를 게시하고, 홈페이지의 다운로드 링크, 릴리스 노트, 기능 설명과 스크린샷을 새 버전에 맞게 갱신합니다. 안정판과 나이틀리 채널을 나누어 진행하며 채널별로 확인 범위가 달라집니다.",
+        "summary_ko": "Ardia 브라우저의 새 버전을 릴리스 노트 작성부터 빌드, 서명, 스모크 테스트, GitHub 릴리스와 업데이트 피드 발행, 공식 사이트 배포까지 한 번에 진행합니다. 안정판과 나이틀리 채널을 모두 다루며, git 기록에서 노트 초안을 만들고 사이트의 다운로드 링크와 소개 페이지 내용을 새 버전에 맞춥니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "앱 버전 배포",
+            "앱 릴리스",
             "릴리스 노트 작성",
-            "자동 업데이트 피드 게시",
-            "홈페이지 갱신"
+            "업데이트 피드 발행",
+            "사이트 배포"
           ]
         },
-        "use_when": "여러 수정 사항이 쌓인 뒤 Ardia 나이틀리나 안정판 새 버전을 사용자에게 배포해야 할 때"
+        "use_when": "Ardia 수정 사항을 모아 나이틀리나 안정판 새 버전을 사용자에게 내보내야 할 때"
       }
     },
     "arjitj2/open-pstack:plugins/pstack/skills/babysit/SKILL.md": {
@@ -8146,17 +8146,17 @@
     "clickhouse/loom:skills/loom-status/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "72a6819e627347e589ca8374dd9af7eb50434f8b",
+      "skill_md_hash": "7d03a15daa160b6afdc02d63b56e846ef4e391aa",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "An `unauthenticated` answer, or HTTP 401 or 403, means the server rejects the token or it expired: the user gets a new one from Settings → Tokens in the dashboard and puts it in the client's entry.",
+        "account_evidence": "the user gets a new one from Settings → Tokens",
         "category": "ai-agents",
-        "code_evidence": "Where the user has the `loom` CLI, running `loom doctor --client` in the checkout says whether the client's reads",
-        "network_evidence": "A network error means nothing answers at the server's URL: the user checks the URL in the client's entry.",
+        "code_evidence": "Run `loom doctor --client` in the checkout says whether the client's reads",
+        "network_evidence": "over HTTP, `GET /v1/health` answers it without a token",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Loom이 응답하지 않거나 저장한 기억이 보이지 않을 때 원인을 순서대로 점검합니다. 연결과 토큰, 권한, 서버 버전, 기억 조회, 코드 색인 상태를 차례로 확인해 처음 실패한 단계 하나를 알려 주고, 그 단계에서 할 조치 하나를 안내합니다. 점검 중에는 Loom에 아무것도 쓰지 않고, 사용자가 동의한 수정 하나만 제안합니다.",
+        "summary_ko": "Loom 연결이 끊기거나 저장한 내용이 보이지 않을 때 원인을 한 단계씩 확인해 주는 진단 스킬입니다. 연결과 토큰, 권한, 서버 버전, 메모리 조회, 코드 인덱스 상태를 순서대로 점검해 처음 실패한 단계 하나를 찾고, 그 단계에서 할 조치 하나를 알려 줍니다. 진단 중에는 Loom에 아무것도 쓰지 않으며, 사용자가 동의한 수정 하나만 적용합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8164,13 +8164,13 @@
             "general"
           ],
           "use_cases": [
-            "Loom 연결 점검",
-            "토큰 인증 오류 확인",
-            "기억 검색 문제 진단",
+            "Loom 연결 진단",
+            "토큰과 권한 확인",
+            "메모리 조회 문제 해결",
             "스킬 버전 확인"
           ]
         },
-        "use_when": "Loom 도구가 인증 오류를 내거나 저장했다고 생각한 기억이 검색되지 않을 때"
+        "use_when": "Loom 도구가 인증 오류를 내거나 저장했다고 생각한 메모리가 검색되지 않을 때"
       }
     },
     "cloudai-x/claude-workflow-v2:skills/devops-infrastructure/SKILL.md": {
@@ -11530,36 +11530,6 @@
           ]
         },
         "use_when": "사내 마크다운 문서 폴더에서 특정 표의 수치나 항목을 찾아 문서 초안에 옮겨야 할 때"
-      }
-    },
-    "eliasoulkadi/shokunin:.pack/skills/aesthetic-web/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "77883843da200529514c769884485ac7d42a045b",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "design",
-        "code_evidence": null,
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "visual-design",
-        "summary_ko": "웹 화면을 만들거나 꾸밀 때 타이포그래피, 색상 체계, 배경, 여백, 움직임을 전문가 수준의 디자인 기준에 맞춰 정리해 줍니다. 랜딩 페이지와 제품 화면을 구분해 대담한 시각 방향이나 절제된 방향 중 하나를 고르고, 대표 글꼴 조합과 OKLCH 색상 값, 스크롤 효과 예시를 제시합니다. 마지막에는 배포 전 점검 목록으로 누락된 상태와 접근성 항목을 확인하게 합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "designer",
-            "developer"
-          ],
-          "use_cases": [
-            "웹 디자인",
-            "타이포그래피 설정",
-            "색상 팔레트",
-            "랜딩 페이지 스타일링"
-          ]
-        },
-        "use_when": "기존 웹 화면이 밋밋해 보여서 랜딩 페이지나 대시보드의 시각 완성도를 높여야 할 때"
       }
     },
     "elijahmuraoka/skills:skills/sessions/SKILL.md": {
@@ -21929,6 +21899,36 @@
         "use_when": "에이전트가 이전 대화에서 확정된 사용자 선호를 기억해 답해야 하거나, 잘못 기록된 정보를 고쳐야 할 때"
       }
     },
+    "learning-bayesian-statistics/baygent-skills:bambi-workflow/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bc7ae936c60ee854d5b7cfc45014f5f79f827935",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "python \"$BAYESIAN_SKILL_DIR/scripts/diagnose_model.py\" \\",
+        "network_evidence": "Requires **bayesian-workflow** for shared diagnostics, calibration, prior",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "academic",
+        "summary_ko": "Bambi로 수식 형태의 베이지안 회귀 모델(가우시안 회귀와 랜덤 절편이 있는 베르누이 회귀)을 적합하고 해석하는 과정을 안내합니다. 사전분포를 확인하고 사전 예측 점검을 거친 뒤, 관측된 집단이나 평균 집단에 대한 예측과 차이를 원하는 척도에서 보고할 수 있도록 정리합니다. 공통 진단과 보고서 작성은 bayesian-workflow 스킬에 맡기며, 이 스킬이 먼저 필요합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "베이지안 회귀 분석",
+            "혼합효과 모델",
+            "사전분포 점검",
+            "예측 확률 해석"
+          ]
+        },
+        "use_when": "그룹별로 절편이 다른 로지스틱 회귀 모델을 Bambi 수식으로 적합하고 특정 그룹의 예측 확률을 보고해야 할 때"
+      }
+    },
     "learningmatter-mit/atomisticskills:skills/chem-bond-dissociation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -23546,31 +23546,30 @@
     "lufox-digital/git-workflow-skill:skills/git-workflow/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e0e952fbe94c73089ff23e765aa3d511fc82120b",
+      "skill_md_hash": "8cfe9e04151a920839cb4926e9be4c4cb9250fa0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Requires GitHub CLI gh login; Forgejo/Gitea merges need FORGEJO_TOKEN",
         "category": "development",
         "code_evidence": "./scripts/pr-status.sh [[-R owner/repo | -R host/group/project] PR | owner/repo#N | PR URL | MR URL] [--json] [--watch] [--stuck-after MIN] [--threads]",
         "network_evidence": "./scripts/pr-status.sh [[-R owner/repo | -R host/group/project] PR | owner/repo#N | PR URL | MR URL] [--json] [--watch] [--stuck-after MIN] [--threads]",
-        "requires_external_account": false,
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "git",
-        "summary_ko": "GitHub와 GitLab 병합 요청의 상태를 확인하고 게이트가 열렸을 때만 병합하도록 돕는 Git 워크플로 스킬입니다. 브랜치 전략, Conventional Commits, 서명과 DCO 확인, 충돌 해결, 리뷰 스레드 정리, 의존 PR 점검 절차를 안내합니다. 병합 전에는 리뷰와 CI 통과 여부를 확인하라고 요구하며, 릴리스 생성과 BLOCKED PR 진단은 다른 스킬이 맡습니다.",
+        "summary_ko": "GitHub와 GitLab의 PR·MR을 다룰 때 브랜치 전략, Conventional Commits 커밋, 리뷰, 충돌 해결, 머지 게이트 확인, 서명된 머지까지 순서대로 안내합니다. 머지 전 스레드 해결, CI 통과, 서명과 DCO 확인을 점검하고, 상태 확인과 머지 스크립트를 통해 다음 행동을 알려 줍니다. 릴리스 생성과 BLOCKED PR 진단은 다루지 않습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PR 병합",
-            "Git 브랜치 관리",
+            "PR 머지",
             "커밋 규칙 적용",
             "충돌 해결",
-            "병합 게이트 확인"
+            "Git 브랜치 관리"
           ]
         },
-        "use_when": "여러 PR을 쌓아 올린 브랜치를 정리하고 서명과 리뷰 스레드를 확인한 뒤 안전하게 병합해야 할 때"
+        "use_when": "여러 PR이 쌓인 브랜치를 서명된 커밋으로 정리해 머지 게이트를 통과시켜야 할 때"
       }
     },
     "lunarxuan/video-prompt-reverse:SKILL.md": {
@@ -27211,7 +27210,7 @@
     "mvschwarz/openrig:skills/rigs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0ef641553cf6b2f978064b762acab8ed988994b5",
+      "skill_md_hash": "24772da618ce240d7b3ede93610eb23f81f0b4a7",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27221,7 +27220,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenRig를 설치하고 실행한 뒤, 사용자의 목표를 OpenRig의 운영 에이전트에게 넘겨 프로젝트에 맞는 코딩 에이전트 팀이 작업하도록 안내합니다. 팀의 질문과 결과를 이 대화로 가져와 사용자가 답하고 확인할 수 있게 돕습니다.",
+        "summary_ko": "OpenRig를 설치하고 내 컴퓨터에서 여러 코딩 에이전트 팀을 계속 돌아가게 설정해 줍니다. 원하는 작업을 팀의 운영 에이전트에게 넘기고, 팀의 질문과 결과를 이 대화에서 받아 진행 상황을 전해 줍니다. 팀의 권한 확인 요청은 사용자가 직접 답하도록 보여 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -27229,12 +27228,12 @@
           ],
           "use_cases": [
             "OpenRig 설치",
-            "코딩 에이전트 팀 구성",
-            "에이전트 작업 추적",
-            "팀 질문 응답"
+            "코딩 에이전트 팀 운영",
+            "작업 진행 추적",
+            "에이전트 권한 응답"
           ]
         },
-        "use_when": "Claude Code나 Codex에서 여러 코딩 에이전트 팀을 프로젝트에 붙여 작업을 맡기고 싶을 때"
+        "use_when": "여러 코딩 에이전트 팀에 프로젝트 작업을 맡기고 결과를 이 대화에서 받아 보고 싶을 때"
       }
     },
     "mxyhi/ok-skills:agent-browser/SKILL.md": {
@@ -27933,6 +27932,34 @@
           ]
         },
         "use_when": "반복되는 작업을 Skill로 추천받는 기능을 잠시 멈추거나 추천 빈도를 바꾸고 싶을 때"
+      }
+    },
+    "niki914/zafiro:.agents/skills/meat-proxy/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "4174eacd0ab271d40a8e026fba4711995d307ff9",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "Read <absolute_path> and execute it.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "agent-operations",
+        "summary_ko": "여러 모듈로 나뉘는 중간~대형 개발 작업을 사용자 대신 관리하는 스킬입니다. 요구 사항을 정리해 작업 문서를 만들고, 여러 에이전트에게 나눠 맡긴 뒤 보고를 받아 수정 여부를 판단하고 최종 결과를 통합합니다. 작업 명세는 임시 디렉터리에 저장해 긴 세션에서도 지시가 유지되도록 합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "작업 분배 관리",
+            "에이전트 위임",
+            "개발 작업 통합"
+          ]
+        },
+        "use_when": "여러 모듈에 걸친 기능 구현을 에이전트에게 나눠 맡기고 최종 통합까지 관리해야 할 때"
       }
     },
     "nikolai-iakubovskii/app-paywall-pilot:SKILL.md": {
@@ -31249,31 +31276,32 @@
     "pexoai/pexo-skills:skills/pexo-agent/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "236012228921b76101c90f67253727e9a9b0e422",
+      "skill_md_hash": "c95360f1d2e4d66179f891f4bf3217e041e2692a",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires PEXO_API_KEY",
-        "category": "design",
-        "code_evidence": "bash \"$SKILL_ROOT/scripts/pexo-chat.sh\" \"$pid\" \"Make a video about our coffee subscription.\"",
-        "network_evidence": "Authenticated requests use https://pexo.ai or the explicitly configured https://test2.pexo.ai.",
+        "account_evidence": "Users obtain their setup message or API key from **Settings → Agents & API** (`https://pexo.ai/home?account=agents`).",
+        "category": "development",
+        "code_evidence": "bash \"$SKILL_ROOT/scripts/pexo-doctor.sh\" --json",
+        "network_evidence": "Runs bundled Bash scripts (curl, jq, file) over HTTPS against https://pexo.ai to upload user-selected files",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "video",
-        "summary_ko": "Pexo 외부 API를 통해 텍스트, 문서, 이미지, URL, 스크립트, 오디오를 바탕으로 5~120초 길이의 완성형 AI 영상을 만들어 줍니다. 장면별로 적합한 모델을 자동 선택하고, 음악, 자막, 립싱크, 여러 장면의 연결까지 포함한 결과물을 받을 수 있습니다. 진행 중에는 프로젝트 상태를 확인하고 생성 전에 비용 확인을 요청하며, 사용자가 승인한 내용과 파일만 전송합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "프롬프트, 공개 URL, PDF·PPT·문서·스프레드시트·이미지 같은 자료를 넣으면 짧은 클립부터 여러 분 길이의 영상까지 완성본으로 만들어 줍니다. 대본과 콘티, 음성, 자막, 음악 등을 포함해 진행하며, 진행 중 사용자의 확인과 승인을 받은 뒤 완성된 영상을 전달합니다. 영상의 화면 비율은 16:9, 9:16, 1:1 중에서 고를 수 있습니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "designer"
+            "designer",
+            "general"
           ],
           "use_cases": [
             "AI 영상 제작",
-            "제품 광고 영상",
-            "SNS 숏폼 영상",
-            "이미지 기반 영상 생성"
+            "제품 소개 영상",
+            "PDF·PPT 영상 변환",
+            "숏폼 영상"
           ]
         },
-        "use_when": "제품 사진으로 쇼핑몰이나 SNS에 올릴 짧은 광고 영상을 만들어야 할 때"
+        "use_when": "제품 소개 자료를 쇼츠나 릴스용 세로 영상으로 바꿔야 할 때"
       }
     },
     "phantom-con-artist/unparalleled-skillset:.agents/skills/unparalleled/SKILL.md": {
@@ -35007,30 +35035,31 @@
     "sepiablue-ai/anima-cpu:skills/anima-cpu/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "cdb95c72e626f75035661a717ef7c0b825ad9b59",
+      "skill_md_hash": "ec30e7dc1e2261e871138d7bc29315041aca61a4",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "bin-lowmem/sd-cli --diffusion-model anima-q4.gguf --llm qwen3-q4.gguf \\",
+        "category": "design",
+        "code_evidence": "bash /home/hatch/anima-cpu/install.sh",
         "network_evidence": "git clone -q --depth 1 https://github.com/sepiablue-ai/anima-cpu /home/hatch/anima-cpu; fi",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "persona",
-        "summary_ko": "CPU만으로 Anima 일러스트를 생성하는 스킬입니다. 프롬프트로 그림을 그리고, 캐릭터 LoRA를 변환해 적용하고, 참고 그림의 캐릭터를 LoRA 없이 새 장면에 옮길 수 있습니다. GPU가 없고 여유 메모리가 적은 리눅스 환경을 전제로 설치부터 생성까지 단계별로 안내합니다.",
+        "subcategory": "image",
+        "summary_ko": "CPU만으로 Anima 일러스트를 생성하는 스킬입니다. 프롬프트로 이미지를 그리고, sd-scripts나 ComfyUI 형식의 캐릭터 LoRA를 변환해 적용하며, 참고 그림 한 장만으로 그 캐릭터를 새 장면에 그리는 방법도 안내합니다. 실행 전 설치와 시간 안내를 먼저 하고, 결과 이미지와 경로를 알려 줍니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
             "일러스트 생성",
             "캐릭터 LoRA 적용",
-            "참고 이미지 캐릭터 재현",
+            "참고 그림 기반 캐릭터 생성",
             "CPU 이미지 생성"
           ]
         },
-        "use_when": "GPU 없는 리눅스 서버에서 Anima로 일러스트를 만들거나, 가진 캐릭터 LoRA나 참고 그림의 캐릭터를 새 장면에 그리고 싶을 때"
+        "use_when": "GPU 없는 리눅스 서버에서 Anima로 일러스트를 만들거나, 가지고 있는 캐릭터 그림을 새 장면에 등장시키고 싶을 때"
       }
     },
     "sequenzia/agent-alchemy:claude/core-tools/skills/interview-me/SKILL.md": {
@@ -35093,30 +35122,30 @@
     "serejaris/telegram-skills:skills/tg-bot-ops/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e3b3af5e82f47ffad662ac3c291101c71e893ef1",
+      "skill_md_hash": "ee02325ebf99f3281c1431b0d7b9a2eb066013e9",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "No scenario here was run against a live bot; [scripts/retry_policy.py](scripts/retry_policy.py) has unit tests on simulated responses.",
+        "account_evidence": "Turn it off with `setMySettings` (`can_read_all_group_messages: true`) or in @BotFather.",
         "category": "devops",
-        "code_evidence": "    decision = rp.send(make_request, transport, gate, f'chat:{chat_id}')",
-        "network_evidence": "Use when running a Telegram bot in production: webhook or long polling",
+        "code_evidence": null,
+        "network_evidence": "Monitor `getWebhookInfo`: `pending_update_count`, `last_error_message`, `last_error_date`, `allowed_updates`.",
         "requires_external_account": true,
-        "runs_external_code": true,
-        "subcategory": "monitoring",
-        "summary_ko": "Telegram 봇을 운영 환경에서 돌릴 때 확인할 항목을 정리합니다. 웹훅과 롱폴링 선택, 업데이트 유실과 중복 방지, 429 응답과 재시도 간격, 새 Bot API 타입으로 인한 업데이트 처리 중단, t.me 장애 대비 도메인 설정을 다룹니다. 재시도 정책 스크립트와 단위 테스트도 함께 제공됩니다.",
+        "runs_external_code": false,
+        "subcategory": "infrastructure",
+        "summary_ko": "텔레그램 봇을 운영 환경에서 안정적으로 돌리기 위한 점검 항목을 정리합니다. 웹훅과 롱 폴링 선택, 업데이트 유실 방지, 429 응답에 따른 재시도 처리, 대량 발송 한도, t.me 도메인 장애 대비를 다룹니다. 봇 설정을 코드에서 바꾸는 방법과 로컬 Bot API 서버로 옮기는 절차도 안내합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Telegram 봇 운영",
+            "텔레그램 봇 운영",
             "웹훅 설정",
-            "429 재시도 처리",
+            "발송 재시도 처리",
             "업데이트 유실 방지"
           ]
         },
-        "use_when": "Telegram 봇을 실서비스로 운영하면서 메시지 유실이나 429 제한, 업데이트 처리 중단 문제를 막아야 할 때"
+        "use_when": "운영 중인 텔레그램 봇이 업데이트를 놓치거나 429 응답으로 메시지 발송이 멈출 때"
       }
     },
     "sergebulaev/x-skills:.codex-marketplace/x-skills/skills/x-hook-extractor/SKILL.md": {
@@ -38169,6 +38198,35 @@
           ]
         },
         "use_when": "짧은 영상을 내일 오후 7시에 인스타그램 릴스와 유튜브 쇼츠에 올려 두고 싶을 때"
+      }
+    },
+    "takeworks/takeworks:skills/chalkboard/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "9e80e703fb2e0e1712948c738ce750c63938c8c1",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "video",
+        "summary_ko": "shorts-kit의 칠판 스타일 영상 연출 방식입니다. 검은 칠판 위에 흰 분필 선이 내레이션에 맞춰 하나씩 그려지고, 노랑·주황·분홍으로 강조하며 빗금으로 음영을 넣습니다. 장면이 끝나면 지우개 자국이 화면을 가로지르며 다음 장면이 그려지고, 자막은 분필 질감 없이 굵고 선명하게 유지됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "숏폼 영상 연출",
+            "칠판 드로잉 애니메이션",
+            "설명형 영상 스타일"
+          ]
+        },
+        "use_when": "설명 내용을 칠판에 분필로 그려 가는 손그림 느낌의 숏폼 영상으로 만들어야 할 때"
       }
     },
     "tamtom/gplay-cli-skills:skills/gplay-preflight/SKILL.md": {
@@ -42089,31 +42147,30 @@
     "workersio/skills:plugins/wio/skills/wio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6d817a4baa61c71d3785e51de653687edb1c0ccb",
+      "skill_md_hash": "aee7ec86209c46ae08ce305bae17e9be458345ec",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Workers 계정과 프로젝트 연결이 필요합니다",
         "category": "testing",
-        "code_evidence": "6. Validate with the smallest relevant command.",
-        "network_evidence": "- Load [Test Feedback Loops](references/test-feedback-loops/overview.md) when choosing local, PR CI, nightly, release, canary, synthetic, or production-monitoring placement.",
-        "requires_external_account": false,
+        "code_evidence": "wio run start wallet --branch main --limit 15m",
+        "network_evidence": "wio issue list --status all",
+        "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "test-writing",
-        "summary_ko": "테스트가 실제로 막아야 할 결함을 기준으로 다음에 테스트할 대상을 찾고, 필요한 테스트 하나를 골라 작성한 뒤 검증합니다. 현실적인 부하 시나리오 설계, 테스트 가치 리뷰(KEEP·REDO·REMOVE 판정), 테스트 스위트 상태 진단도 같은 흐름에서 다룹니다. 커버리지 수치보다 실제 회귀를 잡을 수 있는 테스트를 우선합니다.",
+        "subcategory": "qa",
+        "summary_ko": "Workers 플랫폼에서 제품이 지켜야 할 약속을 Python 모델 폴더로 정의하고, 실행 결과를 읽어 실패를 재현하고 이슈로 등록하거나 수정 여부를 확인하는 과정을 안내합니다. 약속, 흐름, 입력, 검사, 장애 설정을 차례로 만들고 실행 결과의 실패 목록과 재생 결과를 보며 원인을 좁힙니다. 예시는 지갑 제품입니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "테스트 설계",
-            "테스트 작성",
-            "테스트 리뷰",
-            "테스트 스위트 진단",
-            "부하 시나리오 설계"
+            "제품 검증 모델 작성",
+            "실행 실패 분석",
+            "버그 이슈 등록",
+            "수정 확인"
           ]
         },
-        "use_when": "기존 테스트가 많은데 무엇을 더 테스트해야 할지 정하거나, 신뢰하기 어려운 테스트를 다시 검토해야 할 때"
+        "use_when": "우리 제품의 약속을 Workers 모델로 만들거나 실행 실패를 재현해 버그 이슈로 등록하려 할 때"
       }
     },
     "worldflowai/everything-claude-code:skills/strategic-compact/SKILL.md": {
@@ -43514,6 +43571,34 @@
         "use_when": "논문 본문의 연구 방법이나 시스템 구조를 편집 가능한 Visio 그림으로 바꿔 제출용 그림을 만들어야 할 때"
       }
     },
+    "yyexee/prompt-injection:skills/skill-inspector/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d23397f214bc4a8cf9d7a581cf6271f46d755a83",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "prompt_injection scan \"$TARGET\" --no-llm --format json --output \"$report_path\" || scan_exit=$?",
+        "network_evidence": "Or use `npm pack <pkg>@<version>` for a registry tarball.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "이 스킬은 설치 전의 AI 에이전트 스킬을 검토해 APPROVE, CAUTION, REJECT 중 하나의 판정을 내리고 근거를 정리해 줍니다. 자동 패턴 스캔 결과와 소스 코드의 목적 일치 여부, 요구 권한, 숨은 동작, 사용자 통제 여부를 함께 살펴 점수 하나에 기대지 않도록 설명합니다. 결과로 설치 가능 여부와 지켜야 할 조건이 담긴 간결한 점검 보고서를 받게 됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "스킬 설치 전 점검",
+            "스킬 신뢰도 판정",
+            "스킬 소스 코드 검토"
+          ]
+        },
+        "use_when": "외부에서 내려받은 AI 에이전트 스킬을 설치하기 전에 신뢰할 수 있는지 확인해야 할 때"
+      }
+    },
     "yzlnew/infra-skills:openai-dotcom-viz/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -44419,6 +44504,11 @@
       "prompt_version": "v6",
       "reason": "schema: 1 errors",
       "skill_md_hash": "17bd19d4f2585e327407b4a685479cc81bbe400f"
+    },
+    "eh-bitcoin/true-story-video:skills/true-story-video/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "reassurance in prose",
+      "skill_md_hash": "211788b95629e33701c2c8fb67d365bd41ca069a"
     },
     "etherfunlab/workflow:modules/checkup/agent/skills/rules-checkup/SKILL.md": {
       "prompt_version": "v6",

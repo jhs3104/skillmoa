@@ -364,29 +364,30 @@
     "57blocks/ai-security-audit:src/skills/sec-audit/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "15832a32632c127ef9d6c7e52712f56b5b69a402",
+      "skill_md_hash": "3d10d53aadd6ad5977fee8f5badc1ce41b647ee9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "Run per `run` in tools.yaml, writing results to `security-audit/raw/`.",
-        "network_evidence": "Run [deps_manifest.py](../sec-core/scripts/deps_manifest.py) (`python3 <path> <project root> --out security-audit/raw/deps-manifest.json`) in every audit",
+        "code_evidence": "Run [coverage.py](../sec-core/scripts/coverage.py) `inventory` over the scope",
+        "network_evidence": "Run per `run` in tools.yaml, writing results to `security-audit/raw/`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "프로젝트 전체를 대상으로 배포 전 보안 감사를 진행합니다. 필요한 스캐너를 실행하고, 여러 관점에서 코드를 검토한 뒤 발견 사항을 검증해 심각도별 보고서와 기계가 읽을 수 있는 findings.json으로 정리합니다. 보고서에는 P0·P1은 전체 내용, P2는 요약, P3은 한 줄씩 수정 방향이 담기며, 기존 코드는 수정하지 않습니다.",
+        "summary_ko": "프로젝트 전체의 배포 전 보안 점검을 진행합니다. 필요한 스캐너를 돌리고 여러 관점의 리뷰와 반증 검증을 거쳐, 확인된 취약점을 findings.json과 P0·P1은 자세히, P2는 간략히, P3는 한 줄씩 정리한 보고서로 만들어 줍니다. 각 항목에는 수정 방향이 함께 실립니다. 실제 업무 코드는 바꾸지 않고 읽기 전용으로 진행합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "배포 전 보안 감사",
-            "보안 취약점 점검",
-            "보안 보고서 작성"
+            "보안 감사",
+            "취약점 점검",
+            "배포 전 점검",
+            "보안 보고서"
           ]
         },
-        "use_when": "배포를 앞둔 프로젝트 전체의 보안 상태를 점검하고 수정 우선순위가 정리된 보고서가 필요할 때"
+        "use_when": "배포 전에 프로젝트 전체의 보안 감사 보고서가 필요할 때"
       }
     },
     "6eanut/llm-wiki:llm-wiki/SKILL.md": {
@@ -3338,30 +3339,29 @@
     "apiotrowski-afk/commercial-legal-pl:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "56c321c31629d1e29b093ee3f24c490afe108509",
+      "skill_md_hash": "be201518453b7e8292d7992d541b585d5c619999",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "legal",
-        "code_evidence": "verify_article(\"art. 474 KC\")           → dosłowny tekst art. 474 KC",
-        "network_evidence": "\"legal-cite\": { \"command\": \"uvx\", \"args\": [\"--from\", \"git+https://github.com/apiotrowski-afk/legal-cite-pl\", \"legal-cite\"] }",
+        "code_evidence": null,
+        "network_evidence": "verify_article(\"art. 474 KC\")           → dosłowny tekst art. 474 KC",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "contracts",
-        "summary_ko": "폴란드 법에 맞춰 B2B, IP, IT 계약을 분석하고 작성하는 스킬입니다. 계약서의 위험 조항을 등급별로 짚고, 조항 간 연결과 수치가 맞는지 확인하며, NDA나 SaaS 계약 같은 문서 초안과 개별 조항을 제안합니다. 폴란드어 계약을 다루는 법률 실무자를 위한 도구이며, 최종 판단은 현지 변호사가 해야 합니다.",
+        "summary_ko": "폴란드 법에 따라 계약서를 분석하고 새로 작성하는 스킬입니다. B2B, IP, IT 계약(인력 파견, NDA, 시스템 도입, SaaS, 저작권 양도, 합의서)을 대상으로 위험 등급(GREEN/YELLOW/RED)을 매기고, 조항 수정과 계약 간 조문 참조 점검을 돕습니다. 폴란드어 계약서를 다루며, 결과는 변호사가 검토해야 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "계약서 검토",
-            "계약서 작성",
-            "위험 조항 분석",
-            "폴란드 법 계약"
+            "계약서 분석",
+            "계약 조항 작성",
+            "계약 위험 점검"
           ]
         },
-        "use_when": "폴란드어 B2B·IT 계약서를 받아 위험 조항을 점검하거나 폴란드 법에 맞는 NDA·SaaS 계약 초안을 만들어야 할 때"
+        "use_when": "폴란드어로 된 IT나 B2B 계약서를 서명 전에 위험 요소를 점검해야 할 때"
       }
     },
     "appariciojunior/video-editor-skills:skills/music-and-sound/SKILL.md": {
@@ -5762,7 +5762,7 @@
     "billy-enrizky/openbrowser-ai:plugin/skills/setup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f12e288942ef7048dc5b7d85f91504966cc3380e",
+      "skill_md_hash": "377bd3cf41cc237f271e7ed1c0acd57e997a688b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -5772,7 +5772,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하고 설정하는 과정을 안내합니다. 설치 상태를 점검하고 브라우저 프로필과 설정 파일을 정리한 뒤, 실제 브라우저로 페이지를 열어 확인하고 설치 결과를 요약해 줍니다. 제공자 API 키는 선택 사항인 에이전트 실행에만 필요합니다.",
+        "summary_ko": "OpenBrowser CLI와 로컬 MCP 서버를 처음 설치하거나 설정, 복구하고 실제 브라우저가 뜨는지 확인하는 절차를 안내합니다. 설치 상태를 점검한 뒤 Chromium, 설정 파일, MCP 연결, 플러그인 스킬을 차례로 맞추고, 임시 프로필로 HTTP 경로와 브라우저 경로를 검증한 다음 결과 보고서를 정리합니다. 제공자 키는 선택 사항인 에이전트 실행에만 쓰이며 CLI와 MCP는 키 없이 동작합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -5782,11 +5782,11 @@
           "use_cases": [
             "OpenBrowser 설치",
             "MCP 서버 설정",
-            "브라우저 동작 확인",
+            "브라우저 동작 검증",
             "설치 복구"
           ]
         },
-        "use_when": "OpenBrowser를 새 컴퓨터에 처음 설치하거나 깨진 설치를 복구하고 브라우저가 정상 동작하는지 확인해야 할 때"
+        "use_when": "새 컴퓨터에 OpenBrowser를 처음 설치하고 MCP 서버와 브라우저 연결이 제대로 되는지 확인해야 할 때"
       }
     },
     "binance/binance-skills-hub:skills/binance-web3/binance-trading-signal/SKILL.md": {
@@ -7814,32 +7814,32 @@
     "chrisryugj/kordoc:plugins/chatgpt/kordoc-documents/skills/kordoc/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8758a674916e5bc9cfb52816c55b18a6290b13bb",
+      "skill_md_hash": "24ce1696b88c8d4cd3c73f3c95493d70c5ae531b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "documents",
-        "code_evidence": "npx -y kordoc@4.26.35",
-        "network_evidence": "Package installation requires network access.",
+        "code_evidence": "Run the pinned CLI as `npx -y kordoc@4.26.36` followed by the relevant arguments below.",
+        "network_evidence": "Send only the public excerpt as text, up to 2,000 characters.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "HWP, HWPX, PDF, Office 파일을 마크다운으로 추출하고, 보고서 생성, 양식 채우기, 두 문서 비교, 구조 검증을 KorDoc CLI로 수행합니다. 공문 날짜·금액 표기와 예산 표의 산술을 점검하는 텍스트 검사도 포함합니다. 파일 작업은 Node.js 20 이상과 npm 환경이 필요하고, 표 구조는 보존하며 불확실한 텍스트는 표시합니다.",
+        "summary_ko": "KorDoc 스킬은 HWP·HWPX 파일을 읽어 마크다운으로 옮기고, 보고서 문서를 새로 만들거나 서식의 빈칸을 채우며, 두 파일의 차이를 비교하고 구조를 검증하는 작업을 돕습니다. 공문의 날짜·금액 표기와 예산표의 산술 계산은 발췌문을 기준으로 점검하며, 결과에는 문제가 된 줄 번호와 수정 제안이 포함됩니다. 파일 작업은 원본을 보존한 채 새 파일로 저장합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "writer"
+            "writer",
+            "general"
           ],
           "use_cases": [
-            "HWP 문서 변환",
-            "HWPX 양식 채우기",
-            "문서 비교",
-            "공문 표기 점검",
-            "보고서 생성"
+            "HWP 파일 읽기",
+            "공문 날짜 점검",
+            "예산표 산술 검토",
+            "서식 자동 채우기",
+            "문서 비교"
           ]
         },
-        "use_when": "한글(HWPX) 보고서나 신청서 양식을 채우거나, 기존 HWP 문서를 텍스트로 옮겨 수정해야 할 때"
+        "use_when": "공문이나 예산표 초안을 점검하거나 HWP·HWPX 보고서를 읽고, 고치고, 서식을 채워야 할 때"
       }
     },
     "christitustech/titstack:.agents/skills/photocraft/SKILL.md": {
@@ -8600,6 +8600,36 @@
         "use_when": "로컬 Postgres 데이터베이스에 저장된 데이터의 개수나 내용을 빠르게 확인해야 할 때"
       }
     },
+    "coder-xieshijie/dev-skills:skills/core-grill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "d7dddccac4d92645a0c2a3b7ba3cd635005e388b",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "project-management",
+        "summary_ko": "요구사항을 시작할 때 사용자에게 라운드별로 질문해 사용자에게 보이는 결과를 바꾸는 결정을 정리하고, 용어를 CONTEXT.md에 기록한 뒤 확정된 결정 요약을 만듭니다. 작은 요구사항은 요약 확정 후 같은 세션에서 바로 구현하는 빠른 경로로 처리할 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "product"
+          ],
+          "use_cases": [
+            "요구사항 정리",
+            "결정 요약 작성",
+            "용어 정의",
+            "개발 경로 선택"
+          ]
+        },
+        "use_when": "기능 요구사항을 개발하기 전에 목표, 완료 기준, 범위가 정해지지 않아 사용자와 질문을 주고받으며 결정 요약을 만들어야 할 때"
+      }
+    },
     "coderabbitai/skills:skills/coderabbit-secure/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8749,7 +8779,7 @@
     "coipond/coi:skills/coi-profile/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b78453c7dbe1eacb78d2040394ad3275e95fdd8f",
+      "skill_md_hash": "4af697b460c527af71f93b897ab4be1d376f6ba2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -8759,19 +8789,19 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Coi(Code on Incus)의 샌드박스 설정 파일인 프로필의 config.toml을 작성하고 수정합니다. 이미지, AI 도구, CPU와 메모리 한도, 마운트, 네트워크 모드, 보안 옵션에 필요한 키와 값을 coi 스키마로 확인하고, 파일을 바꿀 때마다 검증해 오류 위치를 찾아 고칩니다. 기존 프로필을 상속받아 달라지는 부분만 적도록 구성하는 방법도 안내합니다.",
+        "summary_ko": "Coi(Code on Incus) 샌드박스의 프로필 config.toml을 새로 만들거나 고쳐 주는 스킬입니다. 이미지, AI 도구, CPU와 메모리 한도, 마운트, 네트워크 모드, 보안 설정을 부모 프로필과의 상속 관계에 맞춰 필요한 항목만 적고, 파일을 바꿀 때마다 Coi 스키마로 검증해 오류를 바로잡습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Coi 프로필 작성",
-            "샌드박스 설정",
-            "네트워크 허용 목록 구성"
+            "샌드박스 프로필 작성",
+            "config.toml 검증",
+            "네트워크 허용 목록 설정"
           ]
         },
-        "use_when": "Coi 샌드박스의 AI 도구, 자원 한도, 네트워크 허용 목록을 새 프로필로 정하거나 기존 config.toml을 고쳐야 할 때"
+        "use_when": "Coi 샌드박스에서 쓸 AI 도구, 이미지, 네트워크 허용 목록을 정하는 프로필을 새로 만들거나 바꿔야 할 때"
       }
     },
     "coleam00/custom-agent-with-skills:skills/weather/SKILL.md": {
@@ -9673,6 +9703,35 @@
           ]
         },
         "use_when": "혼자 디자인 방향을 고민하는데 첫 번째 떠오른 안만 보고 있을 때 여러 방향을 빠르게 펼쳐 보고 싶을 때"
+      }
+    },
+    "crystalevent/shokunin:.pack/skills/api-forge/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "83c9c6c881b8f8e1063419aff3f51cf15fe86bdf",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "backend",
+        "summary_ko": "REST이나 GraphQL API를 설계할 때 리소스 이름, HTTP 메서드, 응답 형식, 커서 기반 페이지네이션, 에러 코드를 정리하고 OpenAPI 3.1 명세 초안을 만들어 줍니다. 속도 제한, 웹훅 서명 검증, 멱등성 키 같은 운영 규칙도 함께 점검할 수 있습니다. 기존 라우트 코드에서 명세를 뽑거나 API를 감사하는 작업도 지원합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "API 설계",
+            "OpenAPI 명세 작성",
+            "엔드포인트 설계",
+            "웹훅 설계"
+          ]
+        },
+        "use_when": "새 백엔드 서비스의 엔드포인트 목록과 OpenAPI 명세를 팀이 검토할 수 있는 형태로 먼저 정리해야 할 때"
       }
     },
     "csmar432/finai-research:.agents/skills/fin-paper-convert/SKILL.md": {
@@ -10795,30 +10854,29 @@
     "decolua/9router:skills/9router-tts/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4a9536cb81cd46ba471ed8563633cd0a7b09a6a9",
+      "skill_md_hash": "e1890483a0e143876a01cb078ad98ef1ccb9d18f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Requires `NINEROUTER_URL` (and `NINEROUTER_KEY` if auth enabled).",
-        "category": "ai-agents",
+        "category": "audio",
         "code_evidence": "curl -X POST \"$NINEROUTER_URL/v1/audio/speech\" \\",
         "network_evidence": "curl $NINEROUTER_URL/v1/models/tts | jq '.data[].id'",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "9Router 서버에 연결해 텍스트를 음성 파일로 바꿔 줍니다. 사용 가능한 TTS 모델과 음성 목록을 조회한 뒤, 원하는 음성을 골라 입력한 글을 MP3 오디오로 저장하거나 base64 JSON으로 받을 수 있습니다. OpenAI, ElevenLabs, Edge TTS, Google TTS 등 여러 제공자의 음성을 같은 방식으로 호출하는 방법을 안내합니다.",
+        "subcategory": "speech",
+        "summary_ko": "9Router 서버를 통해 텍스트를 음성으로 바꿔 MP3 파일로 저장하거나 base64 JSON으로 받을 수 있게 해 줍니다. 먼저 사용 가능한 TTS 모델과 음성 목록을 조회한 뒤, 원하는 음성 ID를 지정해 입력 텍스트를 보내는 방식으로 진행합니다. OpenAI, ElevenLabs, Edge TTS, Google TTS, Deepgram 등 여러 제공자의 음성을 같은 형식으로 다룰 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "marketer"
+            "general"
           ],
           "use_cases": [
             "텍스트 음성 변환",
-            "내레이션 제작",
-            "오디오 파일 생성"
+            "나레이션 제작",
+            "보이스오버 생성"
           ]
         },
-        "use_when": "완성된 원고를 내레이션 음성 파일로 만들어야 할 때"
+        "use_when": "나레이션이나 보이스오버용 음성 파일을 만들어야 할 때"
       }
     },
     "delong-l/academic-paper-skills:paper-figures-tables/SKILL.md": {
@@ -13097,32 +13155,31 @@
     "eugeniughelbur/obsidian-second-brain:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3d499c7dceb712fbc8eec91a0cd0defd30570426",
+      "skill_md_hash": "328bc3541c583b3a8669a7b57367981143932e25",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "/research-deep and /x-read need API keys; the xAI Grok key is required for /x-read and /x-pulse",
         "category": "productivity",
-        "code_evidence": "uv run --directory \"SKILL_ROOT\" scripts/vault_health.py --path ~/path/to/vault",
-        "network_evidence": "**Method B - MCP server (optional, mainly for non-Claude-Code clients):**",
-        "requires_external_account": false,
+        "code_evidence": "python scripts/bootstrap_vault.py --path ~/path/to/vault --name \"Your Name\"",
+        "network_evidence": "Perplexity research commands are optional; calls go to external research APIs like Grok and Perplexity via scripts/research",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "notes-calendar",
-        "summary_ko": "Obsidian 볼트를 스스로 갱신되는 지식 베이스로 운영합니다. 대화에서 나온 결정, 사람, 프로젝트, 할 일을 관련 노트와 칸반 보드, 일일 노트에 함께 반영하고, 새 자료가 들어오면 기존 페이지를 고쳐 쓰며 모순을 정리합니다. 볼트 구조 설정, 상태 점검, 중복 노트 병합, 되돌리기 같은 관리 명령도 포함되어 있습니다.",
+        "summary_ko": "옵시디언 볼트를 스스로 갱신하는 지식 베이스처럼 다루도록 도와줍니다. 대화에서 나온 결정, 사람, 프로젝트, 할 일을 관련 노트와 칸반 보드, 일일 노트에 함께 반영하고, 새 자료를 넣으면 기존 페이지를 고쳐 씁니다. 볼트 상태를 점검하거나 주간 리뷰, 연구 자료 저장 같은 작업도 이어서 할 수 있습니다. 기능 범위가 넓어 명령마다 동작 방식이 다릅니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general",
-            "researcher"
+            "product"
           ],
           "use_cases": [
-            "Obsidian 볼트 관리",
+            "옵시디언 볼트 관리",
             "대화 내용 저장",
             "일일 노트 작성",
-            "지식 베이스 정리",
-            "노트 중복 점검"
+            "칸반 보드 갱신"
           ]
         },
-        "use_when": "Obsidian 볼트에 대화 내용과 결정 사항을 정리해 두고 여러 노트에 걸쳐 일관되게 관리하고 싶을 때"
+        "use_when": "대화에서 나온 결정과 할 일을 옵시디언 볼트의 여러 노트에 나눠 저장해야 할 때"
       }
     },
     "eust-w/open-robotics-plugin:skills/blender-creation/SKILL.md": {
@@ -24196,17 +24253,17 @@
     "lufox-digital/php-modernization-skill:skills/php-modernization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "838139509a429834fe670015326d4d713f5ad448",
+      "skill_md_hash": "de6e6773f34aa6e9ff38dc99036abf0a7d01f007",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "| Syntax | `php -l` / the project's lint, under the lowest supported PHP |",
+        "code_evidence": "PY=$(env -u VIRTUAL_ENV -u CONDA_PREFIX uv python find --system --directory \"${CLAUDE_SKILL_DIR}\" \">=3.11\")",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "PHP 8.1부터 8.5까지의 기능을 활용해 기존 PHP 코드를 현대적으로 고치는 방법을 안내합니다. enum, readonly, DTO, 속성 훅 같은 문법과 PSR 규칙, PHPStan 설정을 기준으로 바꿀 곳을 찾고, 기존 동작이 유지되는지 테스트로 확인하면서 단계별로 적용하도록 돕습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "PHP 프로젝트의 코드를 PHP 8.1~8.5 기능과 PSR, PER-CS 규칙에 맞게 현대화하도록 돕습니다. 에이전트가 프로젝트의 PHPStan, Rector, 코딩 표준 도구와 테스트를 실제로 실행해 변경 범위를 단계별로 적용하고, 타입과 DTO, enum, readonly 같은 개선이 동작을 바꾸지 않는지 확인하는 절차를 따릅니다. 엔티티와 같은 제약이 있는 영역은 예외로 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -24214,12 +24271,12 @@
           ],
           "use_cases": [
             "PHP 코드 현대화",
-            "타입 안전성 개선",
-            "PHPStan 설정",
-            "코딩 표준 정리"
+            "PHPStan 타입 점검",
+            "Rector 리팩터링",
+            "DTO와 enum 도입"
           ]
         },
-        "use_when": "오래된 PHP 프로젝트에 enum과 타입 선언을 도입하고 PHPStan 레벨을 올리려 할 때"
+        "use_when": "레거시 PHP 코드를 최신 타입 시스템과 PHPStan 기준에 맞춰 단계적으로 정리해야 할 때"
       }
     },
     "lulu-eva/eva-skill:skills/eva-shared/SKILL.md": {
@@ -31145,31 +31202,31 @@
     "openosint/openosint:skills/exposure/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "241372d54127d52642ac1e21ecde3227cd664f03",
+      "skill_md_hash": "0ed6192edb6f2bfa667d0b41cdff3bf76e5b13c6",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "security",
-        "code_evidence": "uvx --from openosint==2.44.0 openosint --json exposure DOMAIN --checks email,registration",
-        "network_evidence": "uvx --from openosint==2.44.0 openosint --json exposure DOMAIN --checks email,registration",
+        "code_evidence": "uvx --from openosint==2.44.1 openosint --json exposure DOMAIN --checks email,registration",
+        "network_evidence": "uvx --from openosint==2.44.1 openosint --json exposure DOMAIN --checks email,registration",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "도메인의 외부 노출 상태를 이메일 인증, 도메인 등록 정보, TLS, 보안 헤더 항목별로 점검하고 A부터 F까지 등급을 매겨 주는 스킬입니다. 이메일 인증과 등록 정보는 먼저 확인하고, 웹 서버 연결이 필요한 TLS와 헤더 점검은 사용자 동의를 받은 뒤 진행합니다. 결과는 항목별 발견 사항으로 정리되며, 각 항목은 확인이 필요한 단서로 제시됩니다.",
+        "summary_ko": "도메인의 이메일 인증(SPF, DKIM, DMARC), TLS, 도메인 등록 정보, 보안 헤더 상태를 점검해 A부터 F까지 등급을 매기고, 항목별 발견 사항을 정리해 줍니다. 등급 없이 이메일과 등록 정보만 먼저 확인할 수도 있습니다. 결과는 특정 시점의 요약이며 확인이 필요한 단서로 제시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "general"
           ],
           "use_cases": [
             "도메인 보안 점검",
-            "DMARC·SPF 점검",
-            "보안 헤더 점검",
-            "TLS 점검"
+            "이메일 스푸핑 점검",
+            "DMARC·SPF 확인",
+            "TLS·보안 헤더 점검"
           ]
         },
-        "use_when": "내가 관리하는 도메인의 스푸핑 위험이나 DMARC, SPF 설정을 점검해야 할 때"
+        "use_when": "내 도메인이 이메일 스푸핑에 노출되어 있는지 DMARC와 SPF 설정을 점검해야 할 때"
       }
     },
     "openraiser/nanoresearch:skills/nanoresearch-planning/SKILL.md": {
@@ -31495,30 +31552,30 @@
     "osaurus-ai/osaurus:Packages/OsaurusCore/BuiltInSkills/workspace-assistant/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f7da83e30cfbd8fa5706c7ad88f0eac7d45e5bf5",
+      "skill_md_hash": "a158f2d1a66b286f706b64a88a1df9a426a5ee8b",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "`shell_run` executes in the folder context — use it for builds, tests, and scripts",
+        "code_evidence": "shell_run executes in the folder context — use it for builds, tests, and scripts",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "마운트된 작업 폴더의 파일을 읽고 검색하며, 필요한 부분만 골라 수정하는 일을 돕습니다. 빌드나 테스트 명령을 실행해 결과를 보여 주고, 변경 내용을 확인한 뒤 사용자가 요청하면 커밋까지 진행합니다. 실수한 편집은 되돌릴 수 있도록 작업 기록을 활용합니다.",
+        "summary_ko": "마운트된 작업 폴더의 파일을 읽고, 검색하고, 필요한 부분만 고쳐 줍니다. 편집 전에 파일을 먼저 확인하고, 빌드나 테스트 명령을 실행해 실패 내용을 보여 주며, 요청이 있을 때만 커밋합니다. 실수는 되돌리기와 작업 이력으로 복구할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "코드 수정",
+            "코드 편집",
             "파일 검색",
-            "빌드와 테스트 실행",
+            "빌드 및 테스트 실행",
             "Git 커밋"
           ]
         },
-        "use_when": "프로젝트 폴더에서 여러 파일을 고쳐야 하고 테스트 실행과 커밋까지 한 번에 맡기고 싶을 때"
+        "use_when": "프로젝트 폴더에서 여러 파일을 찾아 작은 수정을 하고 테스트 결과를 확인해야 할 때"
       }
     },
     "osovv/grace-marketplace:skills/grace/grace-init/SKILL.md": {
@@ -31846,31 +31903,33 @@
     "paperclipai/paperclip:skills/paperclip/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c5eee43e1d9988dd7e3c6a4e259238cfa8d76336",
+      "skill_md_hash": "3245d7c0e61d575199a45f0f2f89c3f05483c9bd",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "For non-local adapters, your operator should set `PAPERCLIP_API_KEY` in adapter config.",
+        "account_evidence": "Authorization: Bearer $PAPERCLIP_API_KEY",
         "category": "ai-agents",
-        "code_evidence": "bash \"$paperclip_skill_dir/scripts/paperclip-issue-update.sh\" --issue-id \"$PAPERCLIP_TASK_ID\" --status done <<'MD'",
-        "network_evidence": "POST /api/issues/{issueId}/checkout",
+        "code_evidence": "scripts/paperclip-issue-update.sh",
+        "network_evidence": "PATCH /api/issues/{issueId}",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Paperclip 플랫폼에서 배정받은 작업을 처리할 때 따를 절차를 정리한 스킬입니다. 작업의 맥락과 최근 댓글을 확인하고, 착수와 진행 상황을 기록한 뒤 완료, 검토 대기, 차단 중 하나로 상태를 정리하도록 안내합니다. 작업 문서 저장, 승인 요청, 하위 작업 분리와 차단 관계 설정도 같은 흐름 안에서 다룹니다.",
+        "summary_ko": "Paperclip 플랫폼에서 할당받은 작업을 진행하고 결과를 정리하는 방법을 안내하는 스킬입니다. 작업 맥락을 읽고, 완료 상태나 막힌 지점을 이슈에 기록하며, 작업 문서와 산출물을 저장하고, 필요한 승인이나 사람 확인을 요청하는 흐름을 따릅니다. 하위 작업 위임, 반복 루틴 제안도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "product"
+            "product",
+            "general"
           ],
           "use_cases": [
-            "Paperclip 작업 처리",
+            "에이전트 작업 관리",
+            "이슈 상태 갱신",
             "작업 문서 저장",
             "승인 요청",
-            "작업 상태 업데이트"
+            "하위 작업 위임"
           ]
         },
-        "use_when": "Paperclip에서 배정받은 작업을 처리하며 완료 여부, 차단 사유, 제출 문서를 이슈에 남겨야 할 때"
+        "use_when": "Paperclip에서 배정받은 작업의 진행 상황과 결과 문서를 이슈에 정리하고 완료 상태를 갱신해야 할 때"
       }
     },
     "paperclipai/paperclip:skills/para-memory-files/SKILL.md": {
@@ -32047,17 +32106,17 @@
     "paulrberg/agent-skills:skills/1password-cli/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "222bc88602d2ec27c320b979fd7526187516bda3",
+      "skill_md_hash": "04edef530ef10eef11a5477a0cacbd4e8962da36",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Requires 1Password CLI v2 (op) and access to the intended account.",
         "category": "security",
-        "code_evidence": "Use `op` from any directory. User instructions take precedence over skill defaults.",
+        "code_evidence": "op read --no-newline 'op://VAULT_ID/ITEM_ID/password'",
         "network_evidence": "Requires 1Password CLI v2 (op) and access to the intended account.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "auth",
-        "summary_ko": "1Password 계정의 볼트와 항목을 찾고, 비밀번호나 보안 노트 같은 필요한 필드만 읽어 쓰거나 새 항목을 만들고 기존 항목을 수정합니다. 수정 후에는 항목을 다시 읽어 변경 내용이 반영됐는지 확인합니다. 웹사이트 로그인과 패스키는 다루지 않습니다.",
+        "summary_ko": "1Password CLI(op)로 볼트와 항목을 찾고, 필요한 비밀번호나 보안 노트 필드를 읽거나 새 항목을 만들고 수정합니다. 계정을 먼저 확인한 뒤 해당 계정에서만 작업하며, 결과는 확인된 최소 정보로 보고합니다. 웹사이트 로그인과 패스키는 다루지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -32066,12 +32125,12 @@
           ],
           "use_cases": [
             "비밀번호 조회",
-            "1Password 항목 관리",
-            "op:// 참조 사용",
-            "보안 노트 작성"
+            "보안 노트 관리",
+            "1Password 항목 생성",
+            "op:// 참조 사용"
           ]
         },
-        "use_when": "1Password에 저장된 API 키나 비밀번호를 터미널 작업에 쓰거나 새 로그인 항목을 만들어야 할 때"
+        "use_when": "팀 볼트에 있는 서비스 비밀번호를 개발 스크립트에 넣기 위해 op:// 참조 경로를 찾아야 할 때"
       }
     },
     "pavel-molyanov/visual-review-page:visual-review-page/SKILL.md": {
@@ -32486,32 +32545,30 @@
     "pexoai/pexo-skills:skills/explainer-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6ed74c625ec2940c6981d3fe89f5afe5ced999c5",
+      "skill_md_hash": "900fb835c321eb2db7a7c84083b185db3c767a9e",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "**Pexo:** https://pexo.ai — get an API key, watch your project render, and buy credits there.",
-        "category": "documents",
-        "code_evidence": "pid=$(pexo-project-create.sh \"budgeting app explainer\")",
-        "network_evidence": "Create a project, send the user's request **verbatim**, poll, deliver.",
+        "account_evidence": "Save credentials safely via `scripts/pexo-configure.sh` (`~/.pexo/config`, owner-only `0600`; get a setup message or API key at `https://pexo.ai/home?account=agents`):",
+        "category": "ai-agents",
+        "code_evidence": "bash \"$SKILL_ROOT/scripts/pexo-configure.sh\" --prompt",
+        "network_evidence": "Pexo's backend handles all creative work",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "presentation",
-        "summary_ko": "사용자가 설명하려는 제품, 개념, 과정을 말해 주면 Pexo가 설명 대본을 쓰고 장면별 영상을 만든 뒤 내레이션과 자막을 더해 완성된 해설 영상을 만들어 줍니다. 요청 내용은 그대로 전달하며, 완성되면 영상 링크를 받아 전달합니다. 수정은 같은 프로젝트에서 이어서 진행합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "설명하고 싶은 제품, 개념, 과정을 말해 주면 Pexo가 대본을 쓰고 장면별 영상을 만들고 나레이션과 자막을 붙여 설명형 영상을 완성합니다. 사용자의 요청을 그대로 전달하고 진행 상태를 확인한 뒤 완성된 영상 링크를 받습니다. 수정 요청은 같은 프로젝트에서 이어서 처리합니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "product",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "해설 영상 제작",
+            "설명 영상 제작",
             "튜토리얼 영상",
-            "내레이션과 자막 추가",
-            "제품 소개 영상"
+            "나레이션 영상"
           ]
         },
-        "use_when": "제품 사용법이나 업무 흐름을 설명하는 60초 내외의 내레이션 튜토리얼 영상이 필요할 때"
+        "use_when": "우리 앱이나 서비스의 작동 방식을 60초짜리 나레이션 영상으로 설명해야 할 때"
       }
     },
     "phamcuong21478/rtl-skills:skills/vsynth/SKILL.md": {
@@ -34622,17 +34679,17 @@
     "reticlehq/reticle:skills/fix-what-i-pointed-at/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4049e5f59fb9953f903efe680c42525262830a4d",
+      "skill_md_hash": "5274431956c863e38e77a251b83feeb90a04ad7a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "reticle_session({ action: \"review\", sessionId })",
-        "network_evidence": "Everything else: `curl https://docs.reticle.sh/llms.txt`. If a mark arrived without a usable source pointer, that is worth a `reticle_session { action: \"feedback\" }` with `kind: \"gap\"`.",
+        "network_evidence": "reticle_session({ action: \"review\", sessionId })",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "실행 중인 앱에서 사용자가 요소를 가리키며 남긴 메모를 모아, 각 메모가 가리키는 요소와 소스 파일 및 줄 번호를 함께 확인하고 수정하는 스킬입니다. 수정 후 앱에서 직접 동작을 확인하고, 확인된 항목만 해결 처리해 사용자에게 화면 기준 언어로 결과를 보고합니다. Reticle 도구를 사용하는 앱에서 쓰입니다.",
+        "summary_ko": "실행 중인 앱에서 사람이 메모와 함께 표시해 둔 문제 목록을 가져와, 각 항목의 요소와 소스 파일 위치를 따라 수정하도록 돕습니다. 수정 후 앱에서 다시 확인하고 해결 표시까지 마치는 흐름입니다. Reticle HUD의 메모 기능을 쓰는 앱에서 동작합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34642,10 +34699,10 @@
           "use_cases": [
             "UI 피드백 반영",
             "버그 수정",
-            "화면 검수 결과 처리"
+            "화면 검증"
           ]
         },
-        "use_when": "디자이너나 기획자가 앱 화면에 남긴 표시와 메모를 코드에서 찾아 고쳐야 할 때"
+        "use_when": "디자이너나 기획자가 앱 화면에 남긴 피드백 표시를 소스 코드에서 찾아 고쳐야 할 때"
       }
     },
     "revfactory/harness:skills/evolve/SKILL.md": {
@@ -35380,7 +35437,7 @@
     "runkids/skillshare:skills/skillshare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "afcabc0acb711eed56dbb8e8c36a3b264ed9408f",
+      "skill_md_hash": "b578f7d7f2a1a9499f0e268e61defbe8c4cdfe24",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -35390,7 +35447,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "skillshare CLI로 스킬, 에이전트, 추가 파일, 훅, 플러그인, MCP 연결 설정을 한 곳에서 관리하고 여러 AI 도구에 맞춰 동기화하는 방법을 안내합니다. 설치와 동기화, 프로젝트별 설정, 공유 메모 관리, 백업 복구, 감사 점검 절차를 명령 예시와 함께 정리해 줍니다.",
+        "summary_ko": "Skillshare CLI로 스킬, 에이전트, 추가 파일, 훅, 플러그인, MCP 연결 설정을 한 곳의 원본에서 관리해 여러 AI 도구에 나눠 배포합니다. 설치와 동기화, 상태 점검, 백업 복원, 공유 메모 정리까지 명령 단위로 안내하며, 미리보기 후 승인받는 방식으로 변경을 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35398,13 +35455,14 @@
             "general"
           ],
           "use_cases": [
-            "AI 도구 설정 동기화",
+            "스킬 동기화",
             "MCP 설정 관리",
-            "스킬 설치와 감사",
-            "백업과 복구"
+            "플러그인 설치",
+            "공유 메모 관리",
+            "설정 문제 해결"
           ]
         },
-        "use_when": "여러 AI 도구에 쓰는 스킬과 MCP 설정을 한 번에 동기화하거나 프로젝트별로 나눠 관리해야 할 때"
+        "use_when": "여러 AI 도구에 같은 스킬과 에이전트 설정을 맞춰 배포하고 동기화 문제를 해결해야 할 때"
       }
     },
     "ruslanlap/cavemenko:skills/cavemenko-commit/SKILL.md": {
@@ -42386,29 +42444,29 @@
     "voygr-tech/placecall:copilot/skills/add-placecall-to-your-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "13f9dd0f90a210992617c6d29f528612c7f67c36",
+      "skill_md_hash": "a315ba483c0a35050be47750ed660dfe9eb54e45",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "3. Read the key from `PLACECALL_API_KEY`.",
+        "account_evidence": "Read the key from `PLACECALL_API_KEY`.",
         "category": "development",
         "code_evidence": "Run them and show the result.",
         "network_evidence": "3. Send `POST /signup` with their `email`, `delivery: \"email_key\"` and `terms_presented: true`.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "PlaceCall 전화 API를 호출하는 클라이언트를 저장소 안에 작성해, 앱이 사업체에 전화를 걸고 통화 결과를 읽을 수 있게 합니다. 재시도할 때 같은 멱등성 키를 재사용하고, 결과가 나올 때까지 주기적으로 조회하며, 이 과정을 확인하는 테스트 코드도 함께 만듭니다. 저장소의 언어와 기존 HTTP 라이브러리에 맞춰 옮깁니다.",
+        "summary_ko": "PlaceCall 전화 걸기 API를 개발 중인 앱에 연결하는 클라이언트 코드를 저장소의 언어와 구조에 맞춰 작성합니다. 요청이 실패하면 같은 멱등성 키로 안전하게 재시도하고, 통화가 끝나 결과가 나올 때까지 상태를 조회하는 흐름을 포함합니다. 키 없이 실행되는 테스트도 함께 넣어 연결 코드를 점검할 수 있게 합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "사업체 전화 발신",
+            "전화 걸기 API 연동",
             "통화 결과 조회",
             "API 클라이언트 작성"
           ]
         },
-        "use_when": "앱이 사업체에 전화를 걸고 통화 결과를 코드에서 받아 처리해야 하며, 한 번만 거는 것이 아닐 때"
+        "use_when": "앱 코드에서 업체에 전화를 걸고 통화 결과를 받아 다음 처리에 활용해야 할 때"
       }
     },
     "vstorm-co/pydantic-deepagents:pydantic_deep/bundled_skills/skill-creator/SKILL.md": {
@@ -43024,30 +43082,29 @@
     "wondelai/skills:architecture-optimization/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a94e0b8f6daf051c9961dafffe62fbb1799511b4",
+      "skill_md_hash": "7ec2f78833c0b0074598d2646956503769f5e3de",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "4. **Skill invocation and fallback.** Load the phase's skill and use it: each phase's Invoke line names the skill by slug — use that skill to run the phase. If it is not available, offer: `npx skills ",
+        "code_evidence": "Then capture profiler or APM baselines for those flows.",
         "network_evidence": "If it is not available, offer: `npx skills add wondelai/skills/<slug> --global`.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "느린 API나 쿼리를 빠르게 만들거나, 얽힌 앱 코드를 정리하거나, 부하 상황을 견디는지 검토할 때 쓰는 스킬입니다. 특정 질문 하나에는 바로 답을 주고, 전체 코드베이스를 다룰 때는 8단계 진행표를 따라 각 단계마다 결정을 확인하며 진행합니다. 진행 상황은 docs 폴더의 계획 파일에 기록되어 중간에 멈췄다가 이어서 할 수 있습니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "동작하는 코드베이스를 구조, 코드 품질, 성능의 세 축에서 기능을 깨뜨리지 않고 개선하는 방법을 안내합니다. 특정 질문이면 계획이나 코드에 대한 답을 바로 정리하고, 전체 코드베이스를 다룰 때는 단계별로 결정을 확인하며 진행하고 기록을 docs 폴더에 남깁니다. 측정으로 병목을 확인하고 변경 전후 수치를 비교해, 수치가 개선되지 않은 변경은 되돌립니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "API 성능 개선",
-            "쿼리 최적화",
-            "레거시 코드 정리",
-            "부하 대응 검토"
+            "성능 병목 개선",
+            "레거시 코드 구조 개선",
+            "기술 부채 정리"
           ]
         },
-        "use_when": "피크 시간에 사이트가 무너지거나 데이터가 늘수록 페이지가 시간 초과로 멈춰 성능을 개선해야 할 때"
+        "use_when": "느린 API나 쿼리를 개선하거나, 부하가 몰리는 기능의 수정안을 검토해야 할 때"
       }
     },
     "workos/skills:plugins/workos/skills/workos-widgets/SKILL.md": {
@@ -43436,17 +43493,17 @@
     "xberg-io/xberg:skills/xberg-extracting-keywords/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "af76f2e84c330ca4e84de242f119b026c9d89210",
+      "skill_md_hash": "0bd0188dd5e11d4aa431039e174fccd7d046869a",
       "summary": {
-        "accesses_network": true,
-        "account_evidence": "--api-key-file openai.key",
+        "accesses_network": false,
+        "account_evidence": null,
         "category": "data",
         "code_evidence": "xberg extract paper.pdf --format json",
-        "network_evidence": "xberg cache warm --all-embeddings",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "문서에서 핵심 키워드를 통계 방식(YAKE)이나 구문 기반 방식(RAKE)으로 뽑고, 문서 언어를 감지하며, 텍스트를 벡터 임베딩으로 바꿔 검색이나 RAG에 쓸 수 있게 합니다. 키워드는 설정으로 개수와 최소 점수, 불용어 언어를 조정하고, 임베딩은 로컬 모델 프리셋이나 LLM 제공자 중에서 고를 수 있습니다.",
+        "summary_ko": "PDF나 문서에서 YAKE 또는 RAKE 방식으로 핵심 키워드를 뽑아 추출 결과에 함께 담아 줍니다. 키워드 개수와 최소 점수, 불용어 언어를 설정으로 조절할 수 있고, 언어 감지 옵션으로 문서의 언어를 확인하거나 텍스트를 임베딩 벡터로 바꾸는 embed 명령도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43456,41 +43513,40 @@
           "use_cases": [
             "키워드 추출",
             "언어 감지",
-            "문서 임베딩",
-            "RAG 검색 준비"
+            "임베딩 생성"
           ]
         },
-        "use_when": "논문이나 보고서에서 주요 키워드를 뽑아 정리하거나, 여러 문서를 검색용 벡터로 바꿔야 할 때"
+        "use_when": "논문이나 보고서에서 주요 키워드를 자동으로 뽑아 검색이나 분류에 써야 할 때"
       }
     },
     "xberg-io/xberg:skills/xberg-extracting-tables/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05ae3bff0a245450e81445c4a8263fccf3dfa868",
+      "skill_md_hash": "8a7c177edf733f77617936c50779c091e7baeb70",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "data",
+        "category": "documents",
         "code_evidence": "xberg extract report.pdf --layout --content-format markdown",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "data-analysis",
-        "summary_ko": "PDF, 스프레드시트, 이미지에서 표 데이터를 찾아 셀 단위 구조로 꺼내고, 마크다운 표나 JSON 셀 배열로 받을 수 있게 해 줍니다. 표가 많은 문서는 레이아웃 인식을 켜고, 선이 있는 표와 없는 표에 맞춰 표 모델을 고르면 됩니다. 병합 셀과 중첩 표는 원래 구조로 복원되지 않으므로 결과를 확인해야 합니다.",
+        "subcategory": "pdf",
+        "summary_ko": "PDF, 스프레드시트, 이미지에 담긴 표를 찾아 셀 단위 데이터로 꺼내는 방법을 안내합니다. 레이아웃 인식으로 표 영역을 찾고, 결과를 마크다운 표나 셀 배열이 담긴 JSON으로 받을 수 있습니다. 표 모델을 골라 복잡한 표와 테두리 없는 표를 각각 다르게 처리할 수 있으며, 병합 셀과 중첩 표 같은 한계도 함께 설명합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "data",
-            "researcher"
+            "general"
           ],
           "use_cases": [
-            "표 데이터 추출",
-            "PDF 표 변환",
-            "재무제표 분석",
-            "마크다운 표 생성"
+            "PDF 표 추출",
+            "스프레드시트 변환",
+            "재무제표 데이터화",
+            "청구서 표 파싱"
           ]
         },
-        "use_when": "재무제표 PDF나 은행 거래내역에서 표를 뽑아 분석하기 좋은 형태로 바꿔야 할 때"
+        "use_when": "재무제표나 청구서 PDF의 표를 셀 단위로 꺼내 엑셀이나 분석 코드에 넘겨야 할 때"
       }
     },
     "xiangruiai/xiangruiai-toolkit:skills/知识管理/knowledge-system-maintainer/SKILL.md": {
@@ -44930,6 +44986,34 @@
         "use_when": "논문 제목 목록을 GB/T 7714 계열 중국어 참고문헌과 BibTeX로 정리해야 할 때"
       }
     },
+    "zeeekh35k/firecrawl:skills/firecrawl-build-search/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "54fe7da40b6ed9fc2b97f4e2e540390a61bd0736",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "    description: Firecrawl API key for hosted Firecrawl requests.",
+        "category": "development",
+        "code_evidence": null,
+        "network_evidence": "Read the source-of-truth page for your project language before writing integration code:",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "dev-tools",
+        "summary_ko": "Firecrawl의 /search 엔드포인트를 앱 코드나 에이전트 흐름에 연결해, 검색어로 웹 페이지 후보 목록을 얻는 방법을 정리합니다. 검색 결과에서 필요한 URL이나 스니펫만 고를지, 본문까지 가져올지 정하고 질의 형식을 일정하게 유지해 뒤이은 스크래핑 단계가 예측 가능하도록 돕습니다. 이미 URL이 있다면 스크래핑 스킬로 넘어가도록 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "웹 검색 기능 연동",
+            "검색 결과 URL 수집",
+            "쿼리 기반 소스 선별"
+          ]
+        },
+        "use_when": "질문에 답하려고 웹에서 최신 출처를 먼저 찾아야 하는 기능을 앱에 넣을 때"
+      }
+    },
     "zeejay0/gathered-scenes-zine-skill:skills/morandi-cinematic-poster-zeejay/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -45753,7 +45837,7 @@
     "vanillagreencom/kendex:skills/agent-runtime/SKILL.md": {
       "prompt_version": "v6",
       "reason": "copied from source",
-      "skill_md_hash": "9a4cc8cfff8d66dec27b12ec4a140861e539945b"
+      "skill_md_hash": "d111c36bb522cfccb0299dccd2c95752cd0634ce"
     },
     "warpdotdev/oz-skills:.agents/skills/dbt-model-index/SKILL.md": {
       "prompt_version": "v6",
