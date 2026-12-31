@@ -506,17 +506,17 @@
     "aaronontheweb/dotnet-skills:skills/aspire-configuration/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8b3e68ab21744692b313383efbcaf9c35f517673",
+      "skill_md_hash": "92ed76c0ac11c3cb9742dd7d266cd8576eca668a",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": null,
+        "code_evidence": "builder.Services",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "dev-tools",
-        "summary_ko": "Aspire AppHost에서 데이터베이스와 Blob 저장소 같은 리소스 정보를 환경 변수 설정 키로 명시적으로 내보내도록 구성하는 방법을 안내합니다. 앱 코드는 IOptions와 Configuration만 읽고 Aspire 클라이언트나 서비스 디스커버리 패키지를 참조하지 않도록 정리됩니다. 테스트와 개발용 기능 토글도 설정 값으로 조정하는 패턴을 다룹니다.",
+        "summary_ko": "Aspire AppHost에서 데이터베이스와 블롭 스토리지 같은 리소스 정보를 환경 변수로 명시적으로 내보내도록 설정하는 방법을 정리합니다. 앱 코드는 IOptions와 Configuration만 읽게 되어, 같은 설정을 운영 환경에서도 Aspire 없이 그대로 적용할 수 있습니다. 테스트와 개발 환경에서 기능 토글을 설정 값으로 바꾸는 패턴도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -525,11 +525,11 @@
           "use_cases": [
             "Aspire 설정",
             "환경 변수 구성",
-            "AppHost 연결 정보",
-            "설정 바인딩"
+            "AppHost 연결",
+            "기능 토글"
           ]
         },
-        "use_when": "Aspire 기반 저장소에서 AppHost 리소스 연결 정보를 운영 환경에서도 그대로 쓸 수 있는 환경 변수로 옮겨야 할 때"
+        "use_when": "Aspire 기반 .NET 저장소에서 앱이 쓰는 연결 문자열과 외부 서비스 설정을 운영 환경에서도 재현 가능한 환경 변수로 정리해야 할 때"
       }
     },
     "ab604/claude-code-r-skills:.claude/skills/project-environments/SKILL.md": {
@@ -1122,17 +1122,17 @@
     "agentic-os-org/anolisa:src/os-skills/ai/install-openclaw/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ee8a8b0a501fd5c89f177030339743754c428736",
+      "skill_md_hash": "408f09749143601835bc319576f5abb0da383085",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If the user gives no API key and no usable environment variable, ask for the key and include the matching source URL:",
         "category": "ai-agents",
         "code_evidence": "python3 /home/ecs-user/.copilot-shell/skills/install-openclaw/scripts/install_openclaw.py \\",
-        "network_evidence": "Install and configure OpenClaw non-interactively with Alibaba Cloud Model Studio.",
+        "network_evidence": "Run exactly this script from the installed skill directory for full install:",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "알리바바 클라우드 Model Studio API 키와 요금제(按量付费, Coding Plan, Token Plan)를 고르면, OpenClaw 설치부터 모델 설정, 로컬 게이트웨이 실행까지 한 번의 스크립트 실행으로 끝낼 수 있게 돕습니다. 설치 전에 Node.js와 npm을 확인하고, 입력한 키와 Base URL, 모델 조합이 실제로 응답하는지 점검한 뒤 설정 파일을 작성합니다. 마지막에는 로컬 에이전트에 테스트 메시지를 보내 동작을 확인합니다. DingTalk 연동은 관련 정보를 주었을 때만 설정합니다.",
+        "summary_ko": "알리바바 클라우드 Model Studio(百炼) API 키와 요금제를 골라 OpenClaw를 비대화식으로 설치하고 로컬 게이트웨이까지 띄워 줍니다. 키와 Base URL, 모델 조합을 먼저 검증하고, 설치 후 실제 로컬 메시지 전송으로 동작을 확인합니다. 설정이 끝나면 첫 실행 시 BOOTSTRAP 안내를 건너뛰는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1143,10 +1143,10 @@
             "OpenClaw 설치",
             "알리바바 클라우드 모델 설정",
             "로컬 게이트웨이 구성",
-            "DingTalk 연동"
+            "설정 문제 해결"
           ]
         },
-        "use_when": "알리바바 클라우드 API 키를 가지고 로컬 PC에 OpenClaw를 빠르게 설치하고 모델 연결까지 확인해야 할 때"
+        "use_when": "알리바바 클라우드 API 키로 OpenClaw를 빠르게 설치하고 로컬에서 바로 사용할 설정을 끝내야 할 때"
       }
     },
     "agenticresourceregistry/agenticresourceregistry:observal_cli/skills/observal-agents/SKILL.md": {
@@ -15782,20 +15782,49 @@
         "use_when": "정렬 문서가 준비된 개발 작업을 이제 실행에 옮기고 결과 검증과 전달까지 맡기고 싶을 때"
       }
     },
+    "hany202507/finance-ai-skills:skills/DSD초안/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "15e1f03fba9b259bd1f96e55494a353c05f182d6",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "finance",
+        "code_evidence": "python scripts/run.py draft \"<전기.dsd>\" [--out <폴더>]",
+        "network_evidence": "- 의존성: `pip install -r requirements.txt`(openpyxl · pyyaml).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "finance",
+        "summary_ko": "작년 감사보고서나 연결감사보고서 dsd 파일 하나로 당기 초안 dsd를 만듭니다. 당기 숫자를 전기 칸으로 옮기고 당기 칸은 비우며, 기수와 해를 한 해 올리고 변동표의 새 당기 기초를 작년 기말로 채웁니다. 원고 엑셀과 초안 검산, 안내 파일도 함께 만들어 DART 편집기에서 열 수 있는 초안을 제공합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "감사보고서 초안",
+            "dsd 롤포워드",
+            "원고 엑셀 생성",
+            "재무제표 초안"
+          ]
+        },
+        "use_when": "회사가 준 작년 감사보고서 dsd로 올해 당기 초안 dsd를 만들어야 할 때"
+      }
+    },
     "haow-tao/alongdesk:HeadlessSession/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5b5759657354f9781f623365c0dd0bbb885b4ac9",
+      "skill_md_hash": "e4175d1b13b1db80ed834e65b7acdafc4dfea942",
       "summary": {
         "accesses_network": false,
-        "account_evidence": null,
+        "account_evidence": "Full 경로는 반드시 비어 있지 않은 Windows 계정 비밀번호가 필요합니다",
         "category": "ai-agents",
-        "code_evidence": "diagnostic.check --params '{\"route\":\"full\"}'",
+        "code_evidence": "HeadlessSession\\build.cmd --native-only",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AlongDesk의 Full 세션 경로(헤드리스 대화형 세션)를 설정하고 진단하는 방법을 안내합니다. 프리셋이나 사용자 지정 고주사율 GPU 디스플레이 모드를 맞추고, 프로그램별이 아니라 데스크톱별로 소리를 나누어 보내는 오디오 라우팅과 문제 진단 절차를 다룹니다. 일반적인 백그라운드 GUI 자동화는 기본 alongdesk 스킬을 먼저 보라고 안내합니다.",
+        "summary_ko": "AlongDesk의 선택 기능인 Full 헤드리스 세션 경로를 설정하고 점검하는 방법을 안내합니다. 고주사율 GPU 디스플레이 모드를 조정하고 미리보기 상태를 확인하며, 데스크톱별 오디오 라우팅과 진단 절차를 다룹니다. 일반적인 백그라운드 GUI 자동화는 기본 alongdesk 스킬을 사용해야 합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -15805,11 +15834,11 @@
           "use_cases": [
             "Full 세션 설정",
             "디스플레이 모드 조정",
-            "데스크톱별 오디오 라우팅",
-            "Full 세션 진단"
+            "오디오 라우팅 진단",
+            "백그라운드 GUI 자동화 설정"
           ]
         },
-        "use_when": "Windows에서 AlongDesk의 Full 세션으로 디스플레이 주사율이나 데스크톱별 오디오 출력을 설정하거나 문제를 진단해야 할 때"
+        "use_when": "AlongDesk Full 세션의 디스플레이 주사율이나 오디오 분리 설정을 바꾸거나 연결 문제를 진단해야 할 때"
       }
     },
     "harishwarrior/flutter-claude-skills:mobile-toolchain-unifier/SKILL.md": {
@@ -19702,17 +19731,17 @@
     "kajisho5/ffmpeg-skill:skills/ffmpeg-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c3b43018b544e9130c576d3a2932e0f657766c01",
+      "skill_md_hash": "92fa73c01e45683c6388f1011244d304beaeb90a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Run `ffmpeg-skill` (or `npx -y ffmpeg-skill`).",
-        "network_evidence": "Run `ffmpeg-skill` (or `npx -y ffmpeg-skill`).",
+        "code_evidence": "ffmpeg-skill edit IN... -o OUT [wishes]",
+        "network_evidence": "Run `ffmpeg-skill` (or `npx -y ffmpeg-skill`). For a specified edit, put the changes in **one** call. The answer gives",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "영상과 음성 파일을 한 번의 명령으로 자르고 이어 붙이며, 자막과 텍스트, 음악을 넣고 세로 9:16 화면이나 음량 조정도 처리합니다. 결과물의 크기, 길이, 점검 결과를 함께 알려줍니다. 강연 영상을 넣으면 침묵과 군더더기 말을 줄이고 핵심 문장을 골라 짧은 클립으로 만드는 기능도 있습니다.",
+        "summary_ko": "영상과 소리 파일을 한 번의 명령으로 자르고 이어 붙이며, 크기와 화면 비율을 바꾸고 자막과 음량까지 맞춥니다. 세로 9:16 화면에서는 얼굴을 따라가며 잘라 주고, 대화 영상에서는 쉼과 군더더기 말을 빼고 짧은 클립을 만들 수 있습니다. 결과물의 크기, 길이, 점검 결과를 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -19721,12 +19750,12 @@
           ],
           "use_cases": [
             "영상 편집",
-            "자막 생성",
-            "숏폼 클립 제작",
-            "음량 조정"
+            "자막 추가",
+            "세로 영상 변환",
+            "음량 조절"
           ]
         },
-        "use_when": "강연 녹화본에서 핵심 구간만 골라 세로 화면의 숏폼 영상으로 만들어야 할 때"
+        "use_when": "인터뷰 영상을 세로 쇼츠로 잘라 자막과 음량을 맞춰야 할 때"
       }
     },
     "kamranbekirovyz/skills:flutter-improve-design/SKILL.md": {
@@ -21100,17 +21129,17 @@
     "laststance/skills-desktop:.claude/skills/skills-cli-sync/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9ad73162ec1af1ad34d038bfd82fa71785c2eddd",
+      "skill_md_hash": "8df5a0ef6523aabb5ae9f6f341e7fe8908e6a890",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "NEW=1.12.2   # the upstream version you are syncing to",
+        "category": "development",
+        "code_evidence": "node .claude/skills/skills-cli-sync/reconcile-agents.mjs   # constants ↔ SPEC drift gate",
         "network_evidence": "curl -fsSL \"$BASE/src/agents/definitions.ts\" -o /tmp/agents.ts",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "skills-desktop 앱의 에이전트 목록(AGENT_DEFINITIONS)과 범용 에이전트 집합(UNIVERSAL_AGENT_IDS)을 상위 skills CLI 릴리스에 맞춰 갱신하고, 관련 문서를 고친 뒤 검증 게이트를 다시 돌리는 절차를 안내합니다. 상위 소스 파일을 받아 추가·제거·ID 변경을 비교하고, 설치 경로와 스캔 경로 규칙을 적용합니다. 마지막에는 동기화 불일치를 잡는 reconcile-agents.mjs 스크립트로 확인하고 단일 커밋으로 정리합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "skills-desktop 앱이 쓰는 에이전트 목록(AGENT_DEFINITIONS, UNIVERSAL_AGENT_IDS)을 상위 vercel-labs/skills CLI 릴리스에 맞춰 갱신하는 절차입니다. 업스트림 정의 파일을 가져와 추가·삭제·ID 변경과 설치 경로를 비교하고, 상수 파일과 README, SPEC, 웹사이트 문서의 에이전트 수를 고친 뒤 드리프트 검사와 검증 명령을 순서대로 돌립니다. 마지막에는 변경 내용을 담은 커밋 하나를 만듭니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -21118,11 +21147,12 @@
           ],
           "use_cases": [
             "에이전트 목록 동기화",
-            "skills CLI 버전 맞추기",
-            "문서 갱신 및 검증"
+            "CLI 버전 업데이트",
+            "문서 수치 갱신",
+            "드리프트 검사"
           ]
         },
-        "use_when": "skills CLI 새 버전이 나와 앱의 에이전트 목록을 같은 버전으로 맞춰야 할 때"
+        "use_when": "vercel-labs/skills CLI에 새 버전이 나와 skills-desktop의 에이전트 목록과 문서를 맞춰야 할 때"
       }
     },
     "lathe-cli/lathe:internal/latheskill/lathe/SKILL.md": {
@@ -27272,7 +27302,7 @@
     "nocobase/nocobase:packages/app/app-skills/skills/nocobase-app-development/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9a9d2afd0e7b40660480b036114d606831729453",
+      "skill_md_hash": "3ba46a18e23f7fef10921520b7aed5d21dad0a6c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -27282,21 +27312,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "NocoBase 3 애플리케이션 안에서 업무 화면, 관리 페이지, API, 데이터 모델, 권한, 번역, 테스트를 한 흐름으로 구현하도록 안내합니다. 필요한 플러그인과 시스템 설정 메뉴를 확인하고, 화면이 실제 엔드포인트와 연결되는지 검증하는 순서로 진행합니다. 애플리케이션 전용 기능과 플러그인으로 분리할 기능을 나누어 다룹니다.",
+        "summary_ko": "NocoBase 3 애플리케이션 안에서 업무 페이지, 관리 화면, API 엔드포인트, 데이터 모델, 권한, 테스트까지 기능 단위로 구현하는 방법을 안내합니다. 요구사항을 화면과 데이터, 권한 흐름으로 나누어 계획하고, 프런트엔드와 백엔드를 함께 연결해 실제 사용자 작업이 끝까지 동작하도록 정리합니다. 설치된 플러그인과 시스템 설정 메뉴를 먼저 확인해 중복 구현을 줄입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "product"
           ],
           "use_cases": [
-            "NocoBase 앱 개발",
-            "업무 화면 구현",
+            "업무 페이지 구현",
             "API 엔드포인트 작성",
             "권한 설정",
-            "테스트 작성"
+            "관리자 화면 구성"
           ]
         },
-        "use_when": "NocoBase 3 앱에 업무 페이지, 관리 기능, API, 권한을 추가하거나 기존 앱의 기능을 완성해야 할 때"
+        "use_when": "NocoBase 3 앱에 주문이나 승인 같은 업무 화면과 API를 새로 추가하고 권한과 관리 메뉴까지 함께 구현해야 할 때"
       }
     },
     "nocodehack/make-short:SKILL.md": {
@@ -28670,32 +28700,31 @@
     "openartifactsai/open-artifacts:artifact-types/page/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5a4c6be83104ca21a29b81713ccd4150a3c9cd30",
+      "skill_md_hash": "3ef70c1cc95e41b8097f767ec923df75d7c761e3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Artifact {\"action\": \"call\", \"url\": \"<url>\", \"name\": \"snapshot\", \"args\": {\"width\": 400, \"height\": 900, \"scheme\": \"dark\"}}",
-        "network_evidence": "Artifact {\"action\": \"call\", \"url\": \"<url>\", \"name\": \"capture\", \"args\": {\"source\": \"https://…\"}}",
+        "category": "ai-agents",
+        "code_evidence": "Artifact {\"action\": \"publish\", \"type_url\": \"open-artifacts://type/page\", \"title\": \"Team lunch poll\",",
+        "network_evidence": "Artifact {\"action\": \"publish\", \"url\": \"<url>\", \"files\": {\"index.html\": \"<!doctype html>…\"}}",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "frontend",
-        "summary_ko": "Open Artifacts에서 계산기, 투표 페이지, 체크리스트처럼 사람이 직접 조작하는 작은 웹 페이지를 HTML로 작성해 바로 열 수 있게 해 줍니다. 페이지는 간단한 공유 데이터베이스에 응답을 남기고, 사용자가 올린 파일을 받거나 저장 파일을 내려받게 할 수 있습니다. 기존 웹 페이지를 주소로 받으면 구조, 이미지, 스타일을 그대로 옮겨 번역하거나 수정하는 데도 쓸 수 있습니다. 완성 후에는 화면을 캡처해 깨진 부분을 확인하고 고칩니다.",
+        "subcategory": "skill-authoring",
+        "summary_ko": "Open Artifacts에서 HTML 문서 하나를 직접 작성해 실시간 로컬 페이지로 여는 스킬입니다. 위젯, 계산기, 미니 게임, 설명 페이지, 투표나 신청 명단처럼 작은 대화형 도구를 만들고, 필요하면 공유 데이터베이스와 파일 저장 기능을 선언해 응답을 쌓을 수 있습니다. 웹 페이지 URL을 주면 구조와 자원을 살려 번역이나 재구성용 사본을 만드는 데도 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer",
-            "designer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "웹 페이지 제작",
+            "대화형 웹 페이지 제작",
+            "투표·신청 페이지",
             "간단한 도구 만들기",
-            "설문과 신청 페이지",
-            "웹 페이지 복제"
+            "웹 페이지 복제·번역"
           ]
         },
-        "use_when": "팀 점심 메뉴 투표나 신청 명단처럼 사람들이 직접 누르고 응답을 남기는 작은 페이지가 필요할 때"
+        "use_when": "답변을 모으는 간단한 투표나 신청 명단을 브라우저에서 바로 열어 보여 줘야 할 때"
       }
     },
     "openclaudia/openclaudia-skills:skills/apollo-outreach/SKILL.md": {
@@ -39195,17 +39224,17 @@
     "tubeagentkit/youtube-transcript-skills:skills/youtube-transcript/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "61b7930439631adcf0d825fbe49612f4eb56efba",
+      "skill_md_hash": "584fd0d3d082e23339faafe515ea4a44048ab89c",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Needs an API key; the skill can create the account in the conversation from the user's email and a 6-digit code.",
         "category": "research",
-        "code_evidence": "scripts/fetch_transcript.sh <video> [language] [timestamps|plain] [translate] [mode]",
-        "network_evidence": "curl -s \"https://getyoutubetranscript.com/api/v1/transcript?v=<VIDEO_ID_OR_URL>&language=en\" \\",
+        "code_evidence": "scripts/fetch_transcript.sh \"<VIDEO_ID_OR_URL>\" en",
+        "network_evidence": "Calls the getyoutubetranscript.com API, which is metered - 1 credit per successful request",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "YouTube 영상의 자막을 가져와 내용을 요약하거나 인용하고 분석할 수 있게 해 줍니다. 타임스탬프를 포함하거나 다른 언어로 번역해 받을 수 있고, 자막이 없는 영상은 AI 음성 인식 전사를 선택할 수 있습니다. 영상 검색, 채널 정보와 영상 목록, 재생목록, 댓글 등도 함께 조회할 수 있으며 조회 건수만큼 크레딧이 차감됩니다.",
+        "summary_ko": "YouTube 영상의 자막을 가져와 내용을 요약하거나 인용할 수 있게 해 줍니다. 타임스탬프를 함께 받으면 특정 장면이 나온 시점도 확인할 수 있고, 자막이 없는 영상은 AI 음성 인식으로 전사할 수 있습니다. 영상 검색, 채널 정보와 영상 목록, 댓글 등 YouTube 데이터도 같은 API로 조회합니다. 처음 사용할 때는 대화 안에서 이메일 인증으로 API 키를 만들고 저장합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -39216,12 +39245,12 @@
           "use_cases": [
             "유튜브 자막 추출",
             "영상 내용 요약",
-            "영상 발언 인용",
             "유튜브 검색",
-            "채널 데이터 조회"
+            "채널 데이터 조회",
+            "AI 음성 전사"
           ]
         },
-        "use_when": "유튜브 강의나 인터뷰 영상의 발언 내용을 요약하거나 특정 구절을 인용해야 할 때"
+        "use_when": "유튜브 강의나 인터뷰 영상의 내용을 글로 정리하거나 특정 발언을 인용해야 할 때"
       }
     },
     "tubelabhq/youtube-research-skills:skills/niche-watchlist/SKILL.md": {
@@ -41661,31 +41690,31 @@
     "xixihhhh/ai-short-drama-skill:skills/dramake-delivery-qa/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d20984d57750385890ad5fa043591c307e70f46a",
+      "skill_md_hash": "99522d263a266a1b012d53e55bfed28817a929cf",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "documents",
+        "category": "design",
         "code_evidence": "python3 scripts/render_roughcut.py --timeline edit-timeline.csv --out-dir dist-review/",
-        "network_evidence": "npx -y --package https://github.com/xixihhhh/clipforge/releases/download/v0.13.2/clipforge-mcp-0.3.2.tgz clipforge-mcp",
+        "network_evidence": "npx skills add xixihhhh/ai-short-drama-skill --skill dramake-en",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "office",
-        "summary_ko": "승인된 클립과 매니페스트를 바탕으로 가편집 미리보기 영상, 휴대폰 화면 크기의 스토리보드 HTML, EDL, 편집 가능한 Jianying 초안, shot-manifest.json 패키지를 만들어 줍니다. 내보낸 최종 영상에 대해서는 오디오, 자막 시간, 세로 화면 안전 영역을 점검하고 장면 전환 지점의 차이도 확인합니다. 이 과정은 Python 3와 FFmpeg가 있는 로컬 환경에서 진행하며, ClipForge나 HotClip 같은 연계 도구로 넘기는 단계도 포함합니다.",
+        "subcategory": "video",
+        "summary_ko": "드라메이크(Dramake) 패키지의 납품 검수 스킬로, 검수를 마친 클립과 편집 계획을 러프컷 영상으로 묶어 줍니다. 세로 화면 자막 안전영역을 확인할 수 있는 휴대폰 크기 HTML 스토리보드, 편집 프로그램에서 열 수 있는 EDL과 젠잉(剪映) 초안, 여러 도구가 함께 읽는 shot-manifest.json을 한 번에 만듭니다. 최종 영상은 크기, 음성, 자막 시간, 장면 전환을 점검받습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "designer",
-            "developer"
+            "marketer"
           ],
           "use_cases": [
-            "가편집 영상 생성",
-            "NLE 프로젝트 내보내기",
-            "숏폼 내보내기 점검",
-            "장면 전환 검사"
+            "러프컷 생성",
+            "NLE 편집 파일 내보내기",
+            "영상 납품 검수",
+            "숏폼 자막 안전영역 점검"
           ]
         },
-        "use_when": "승인된 AI 숏폼 클립을 편집 프로그램에서 손볼 수 있는 가편집본과 최종 내보내기 점검 결과로 정리해야 할 때"
+        "use_when": "AI로 만든 숏드라마 클립을 편집본으로 묶고 납품 전에 자막 안전영역과 장면 전환을 검수해야 할 때"
       }
     },
     "xopoko/build-swift-apps:skills/app-icon-studio/SKILL.md": {
