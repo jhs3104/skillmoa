@@ -88,7 +88,7 @@ Claude Code / Codex / Cursor 등에서 쓰는 SKILL.md 기반 스킬을 한국�
 - 한국 밖 한 나라의 법률·세금·행정에만 맞춘 스킬은 싣지 않는다. 분류 호출이 판단한다 (ADR-0021).
 - 본문이 없는 안내 페이지와 그 자체로 쓸 일이 없는 예제는 싣지 않는다. 분류 호출이 판단하고, 사람이 정할 때는 `collector/config.toml`의 `[exclude]`를 쓴다 (ADR-0020).
 - 원본 링크·라이선스를 항상 표시한다. 독점 라이선스 스킬은 설치 명령을 보여 주지 않는다 (ADR-0006).
-- SEO: 저장소 스타 50개 이상 또는 `site/src/data/reviewed-skills.json`에 있는 스킬만 index, 나머지는 noindex. 사이트맵에는 index 대상만 넣는다.
+- SEO: `site/src/lib/search-skills.json`에 있는 스킬만 index, 나머지는 noindex. 사이트맵에는 index 대상만 넣는다. 목록은 운영자가 확인하고 고친다 (ADR-0045).
 
 ## 환경
 
