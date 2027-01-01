@@ -7521,6 +7521,35 @@
         "use_when": "기술 연동이나 리셀러 계약을 맺을지 자체 개발할지 판단해야 하거나, 서명한 제휴가 진행되지 않을 때"
       }
     },
+    "ccoalm/ccl-skills:skills/code-review/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b4645ad0c88fd9b7379905ae6f8a92b6dd4ddd04",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 \"$R\" --cwd \"$PWD\" --mode review --implementer-family claude --base origin/main \\",
+        "network_evidence": "- `--host orca` shows the reviewer in Orca, but the pull-request reminder counts only a `--host local` result.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "코드나 실행 가능한 테스트를 바꾼 뒤, 작성자와 다른 계열의 AI 모델이 변경분(diff)을 리뷰하고 이어서 실패 경로를 찾아 공격하는 도전 단계를 진행합니다. 발견된 문제는 실제 호출 경로를 따라 확인하고 수정, 반박, 보류 중 하나로 정리해 보고합니다. 리뷰 결과는 머지나 배포 승인을 대신하지 않습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "코드 리뷰",
+            "변경분 검토",
+            "테스트 변경 점검",
+            "머지 전 점검"
+          ]
+        },
+        "use_when": "코드를 수정한 뒤 완료나 머지 전에 다른 AI 모델의 두 번째 의견을 받아 변경분의 문제를 찾아야 할 때"
+      }
+    },
     "ccusage/ccusage:.agents/skills/agent-sources/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -14914,29 +14943,30 @@
     "gal-a/qikly:.claude/skills/qikly/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e2897aa085436660c4aaf3c1be72b8371a40c143",
+      "skill_md_hash": "63d3da781cd275e4a31b1e9bb7e65b76c88c161e",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "- In the target project, check `--version` with the same command you will",
-        "network_evidence": "For separate provider calls, confirm authorization for the provider,",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "test-writing",
-        "summary_ko": "qikly 도구로 Python 모듈의 테스트를 명세에서 직접 작성하는 스킬입니다. 코드를 짜는 에이전트에게는 인수 기준을 숨긴 채 진행해, 코드에 맞춰 통과하는 테스트가 아니라 실패할 수 있는 테스트를 만들도록 돕습니다. 기존 pytest 스위트에 결함을 일부러 넣어 얼마나 잡아내는지 채점하거나, 버그 수정에 붙은 회귀 테스트가 그 버그를 실제로 잡는지도 확인합니다.",
+        "summary_ko": "qikly는 명세를 테스트 작성용과 코딩용으로 나누어, 코드를 쓰는 에이전트가 인수 기준을 보지 못한 채 명세만으로 실패할 수 있는 테스트를 만들게 도와주는 도구입니다. 기존 pytest 테스트 묶음은 코드에 결함을 심어 얼마나 잡아내는지 점수로 확인하고, 회귀 테스트가 보고된 버그를 실제로 잡는지도 검토합니다. 대상은 Python 모듈입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "스펙 기반 테스트 작성",
-            "회귀 테스트 검증",
-            "테스트 스위트 채점"
+            "테스트 작성",
+            "테스트 채점",
+            "회귀 테스트 검토",
+            "명세 검증"
           ]
         },
-        "use_when": "통과하는 테스트 스위트를 믿기 어려워 명세를 기준으로 테스트를 새로 짜야 할 때"
+        "use_when": "기존 pytest 테스트가 통과하는데도 믿기 어려워 명세 기준으로 다시 검증하고 싶을 때"
       }
     },
     "galaxy-dawn/claude-scholar:skills/claude-mem/SKILL.md": {
@@ -23523,31 +23553,29 @@
     "lymvista/deskdive:skills/deskdive/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ac2cee8f60d793dcbade45ddf0ee0e3b251468b4",
+      "skill_md_hash": "4bcfce1ec69da56edecf2e1dc710a89db5161b52",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "deskdive doctor --json",
-        "network_evidence": "Download the archive matching the user's platform along with `SHA256SUMS` from the pinned release tag",
+        "code_evidence": "curl -fsSL https://deskdive.dev/install.sh | sh",
+        "network_evidence": "curl -fsSL https://deskdive.dev/install.sh | sh",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "mcp",
-        "summary_ko": "DeskDive 바이너리를 설치하고 실행 준비 상태를 점검한 뒤, 사용자 확인을 거쳐 Claude Code, Codex, Cursor 같은 코딩 에이전트에 데스크톱 도구를 MCP로 연결합니다. 기존 호스트 설정과 제공자 정보는 건드리지 않고 DeskDive 항목만 추가하며, 모델 역할과 단축 명령 설정 방법도 안내합니다.",
+        "summary_ko": "DeskDive를 설치해 Claude Code, Codex, Cursor 등 코딩 에이전트가 데스크톱 화면을 보고 조작하도록 연결해 줍니다. 설치 후 기기 점검 결과를 확인하고, 연결 설정을 미리 보거나 되돌릴 수 있습니다. 기존 모델 제공자와 환경 변수는 건드리지 않습니다. 마우스를 직접 움직이거나 중지 명령을 내리면 자동화가 즉시 멈춥니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "general"
+            "developer"
           ],
           "use_cases": [
-            "DeskDive 설치",
-            "MCP 도구 연결",
-            "데스크톱 자동화 설정",
-            "에이전트 호스트 연동"
+            "데스크톱 자동화",
+            "에이전트 도구 연결",
+            "MCP 설정"
           ]
         },
-        "use_when": "화면 조작 도구를 Claude Code나 Codex 같은 코딩 에이전트에 연결해 데스크톱 작업을 맡기고 싶을 때"
+        "use_when": "데스크톱 앱을 코딩 에이전트가 직접 조작하도록 DeskDive를 설치하고 연결해야 할 때"
       }
     },
     "lyndonkl/claude:skills/adr-architecture/SKILL.md": {
@@ -23896,6 +23924,36 @@
           ]
         },
         "use_when": "문서 수십 개 페이지 이상이 현재 코드와 맞지 않는 내용을 찾아야 할 때"
+      }
+    },
+    "marcelinobudiman/make-disney-animation:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "1b553f84013ac6a00a54fd708135646129715424",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Verify rendered MP4 with `ffprobe` (`width`, `height`, `r_frame_rate`, `nb_frames`, `duration`) and inspect keyframes.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Blender와 Remotion으로 디즈니 애니메이션 원칙을 적용한 고품질 3D 애니메이션과 사운드를 만드는 절차를 안내합니다. PBR 에셋 선택, 조명과 안개 설정, 예비 동작 타이밍, 여러 층의 효과음 합성과 정렬, 정지 화면 점검 후 영상 출력까지 순서대로 다룹니다. 크리처나 메카의 움직임과 폭발 장면을 영상으로 만들 때 쓸 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "developer"
+          ],
+          "use_cases": [
+            "3D 애니메이션 제작",
+            "Blender 룩디브",
+            "효과음 합성",
+            "영상 출력"
+          ]
+        },
+        "use_when": "로봇이나 크리처가 등장하는 폭발 장면의 시네마틱 애니메이션을 Blender와 Remotion으로 만들어야 할 때"
       }
     },
     "marcelocruzrpa/uipath-ai-skills:uipath-tasks/SKILL.md": {
@@ -24394,7 +24452,7 @@
     "maxritter/qualitylayer:docs/site/skills/website-screenshots/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "10a461608c6293c743a3168c82c7c257cf9a6e3f",
+      "skill_md_hash": "e26de9d424aee14d3b6a909debc66c202c70bf0c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -24404,7 +24462,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "presentation",
-        "summary_ko": "QualityLayer 웹사이트의 스토리 데모 화면을 다시 캡처해 라이트·다크 테마와 데스크톱·휴대폰 크기의 WebP 이미지로 만들어 줍니다. 청구 작업 하나가 요청부터 병합된 PR까지 이어지는 흐름을 실제 UI로 담고, 이미지와 대체 텍스트가 같은 이야기를 보여 주도록 맞춥니다. 캡처 결과는 사람이 직접 확인하며, 실패한 장면은 이전 이미지를 유지합니다.",
+        "summary_ko": "QualityLayer 웹사이트와 README에 들어갈 스크린샷을 앱 실제 화면에서 다시 찍어 줍니다. 결제 기능 하나가 요청부터 병합된 PR까지 이어지는 데모 시나리오를 라이트와 다크, 데스크톱과 휴대폰 화면으로 각각 렌더링해 무손실 WebP 파일로 저장하며, 찍힌 그림을 확인하고 갤러리와 전체 크기 이미지 대화상자를 점검하는 절차까지 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -24412,12 +24470,12 @@
             "designer"
           ],
           "use_cases": [
-            "스크린샷 재생성",
-            "웹사이트 이미지 갱신",
-            "README 이미지 관리"
+            "스크린샷 갱신",
+            "웹사이트 이미지 관리",
+            "README 이미지 교체"
           ]
         },
-        "use_when": "QualityLayer 앱의 UI가 바뀌어 웹사이트와 README의 스크린샷을 새로 만들어야 할 때"
+        "use_when": "QualityLayer 앱 UI가 바뀌어 웹사이트와 README의 스크린샷을 새로 찍어 교체해야 할 때"
       }
     },
     "maxvaega/skillkit:examples/skills/markdown-formatter/SKILL.md": {
@@ -35310,30 +35368,30 @@
     "skilltoai/skillto-ai-studio:skills/skillto-ai-studio-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3ec1bf07addabc79db3963b4d75dab7230fc8922",
+      "skill_md_hash": "6505e62aa43d68fca709c1686e1a52ee4faada81",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Public Feishu research requires an available document connector or browser capable of reading the complete page",
+        "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "stass upload-asset --profile <verified-profile> --arguments <metadata.json> --video <selected-mp4>",
-        "network_evidence": "Public Feishu research requires an available document connector or browser capable of reading the complete page",
+        "code_evidence": "Use `dryRun:true` for preflight and read back committed changes with the appropriate scope.",
+        "network_evidence": "Public Feishu research requires an available document connector or browser capable of reading the complete page, including lazy-loaded blocks.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "skillto-ai-studio의 개인 AI 자산 라이브러리를 관리하는 하위 스킬입니다. 레드·화이트 모델, 캐릭터 라이브러리 등의 주제(Topic)와 항목을 만들고 정리하며, 로컬 MP4를 인스턴스에 올려 카드로 등록하고 재생과 커버 설정을 확인할 수 있습니다. 공식 상품과 이미 구매한 자산의 목록과 권한도 조회합니다. 쓰기 작업은 모두 MCP 도구를 거쳐 처리됩니다.",
+        "summary_ko": "STASS 자산 라이브러리에서 개인 자산 Topic과 항목을 만들고 정리하며, 공식 및 서버 카탈로그를 읽고 권한이 확인된 MP4를 업로드하는 스킬입니다. 역할극 캐릭터 라이브러리에는 삼면도, 표정 이미지, 음성 참조를 함께 등록할 수 있습니다. 공개된 피슈 문서의 영상 참조도 검증된 범위에서 가져올 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "AI 자산 관리",
+            "자산 라이브러리 관리",
             "MP4 업로드",
-            "주제 정리",
-            "캐릭터 등록"
+            "캐릭터 자산 등록",
+            "참조 영상 수집"
           ]
         },
-        "use_when": "개인 AI 영상 템플릿 폴더를 정리하거나 로컬 MP4를 주제별 카드로 등록해야 할 때"
+        "use_when": "개인 AI 영상 자산을 Topic별로 정리하거나 권한 있는 MP4를 로컬 STASS 인스턴스에 올려야 할 때"
       }
     },
     "skmtc/skmtc:deno/docs/skills/skmtc-architecture/SKILL.md": {
@@ -36179,29 +36237,29 @@
     "spacering-net/codeg:src-tauri/genui/codeg-extension-authoring/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fb0b128176adf672e9461948b86986e34472d608",
+      "skill_md_hash": "720114e79e5c267f5a32a6b26ed7bc7b5a0f0356",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npm install",
-        "network_evidence": "- Installs: `codeg-cli extension install npm:@scope/pkg[@version]`,",
+        "code_evidence": "codeg-cli extension validate dist   # fix every error it reports",
+        "network_evidence": "npm install",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "Codeg 확장을 처음부터 만드는 절차를 안내합니다. 매니페스트와 Node.js 프로세스를 갖춘 확장 폴더를 구성하고, 훅, 이벤트, 명령, 패널, 모델 도구를 구현합니다. 빌드, 검증, 테스트를 거쳐 Codeg에서 동작을 확인한 뒤 설치하거나 배포하도록 정리하며, 화면은 Codeg의 선언형 패널이나 UI 키트로 맞춥니다.",
+        "summary_ko": "Codeg 확장을 처음부터 만들거나 고칠 수 있도록 codeg-extension.json 매니페스트, 훅과 이벤트, 명령, 패널, 모델 도구, 설정을 구성하는 방법을 안내합니다. 폴더 구조 작성부터 UI 패널 제작, 테스트, 검증까지 순서대로 따라갈 수 있습니다. 완성한 확장이 Codeg에서 실제로 동작하는지 확인하는 절차도 담겨 있습니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "Codeg 확장 개발",
-            "훅과 패널 구현",
-            "확장 검증과 배포"
+            "패널과 훅 구현",
+            "확장 검증과 테스트"
           ]
         },
-        "use_when": "Codeg에 훅이나 패널 같은 기능을 더하는 확장을 새로 만들거나 고쳐서 패키징해야 할 때"
+        "use_when": "Codeg에 넣을 패널, 훅, 모델 도구가 포함된 확장을 새로 만들거나 기존 확장을 고쳐야 할 때"
       }
     },
     "specterops/skills:plugins/bloodhound/skills/openhound-github/SKILL.md": {
@@ -39057,63 +39115,6 @@
         "use_when": "여러 모듈로 나뉜 프로젝트의 구조와 설계 지식을 링크된 문서로 정리하고 최신 상태로 유지해야 할 때"
       }
     },
-    "tryatlas/atlas:vendor/atlas-engine/skills/src/assets/samples/review-agent/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "c694020c1c5de0e8fee4e933f55e0f6b3d055d8a",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "`git merge-base HEAD <comparison-ref>`, then inspect `git diff <merge-base-sha>`. If the local",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "code-quality",
-        "summary_ko": "지정한 미커밋 변경, 베이스 브랜치 대비 diff, 특정 커밋을 읽기 전용으로 검토해 실제로 고쳐야 할 결함을 심각도 순으로 정리합니다. 각 결함에는 파일 경로와 줄 범위, 문제가 드러나는 시나리오를 함께 제시합니다. 결함이 없으면 없다고 밝히고, 마지막에 전체 평가와 테스트 공백, 남는 위험을 짧게 덧붙입니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "코드 리뷰",
-            "브랜치 diff 검토",
-            "머지 전 결함 점검"
-          ]
-        },
-        "use_when": "다른 에이전트가 맡긴 미커밋 변경이나 브랜치 diff를 머지 전에 결함 위주로 검토해야 할 때"
-      }
-    },
-    "tryatlas/atlas:vendor/atlas-engine/skills/src/assets/samples/skill-creator/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "ebe0122846a9226e799e27b47a2c408713ed93dc",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "scripts/init_skill.py <skill-name> --path <output-directory> [--resources scripts,references,assets] [--examples]",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "Atlas Agent용 새 스킬을 만들거나 기존 스킬을 고칠 때, 필요한 지시문과 보조 파일의 범위를 정하고 구조를 잡아 줍니다. 스킬 설명은 짧고 구분되게 쓰고, 상세 절차는 참고 문서로 나눕니다. 초기 파일 생성과 검증 스크립트 실행까지 안내하며, 사용자가 요청한 범위를 넘지 않도록 맞춥니다. 이 스킬은 Atlas Agent 환경의 구성 요소로 쓰이는 스킬 작성 도구입니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "스킬 만들기",
-            "스킬 수정",
-            "SKILL.md 작성",
-            "스킬 검증"
-          ]
-        },
-        "use_when": "Atlas Agent에서 특정 작업을 맡길 새 스킬을 만들거나 기존 스킬의 지시문과 보조 파일을 고쳐야 할 때"
-      }
-    },
     "trycarlos/carlos:.claude/skills/software-blueprint/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -40384,36 +40385,36 @@
     "voygr-tech/placecall:copilot/skills/place-a-call/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5a7c2149e2ada2e88b841ead28542a7dc1bbbb24",
+      "skill_md_hash": "3ff828155585f27c7998e817829288dc157fb6d7",
       "summary": {
         "accesses_network": true,
         "account_evidence": "If a tool answers that the server needs authentication, tell the user to sign in to the `placecall` MCP server in Copilot, then try again.",
         "category": "productivity",
-        "code_evidence": null,
-        "network_evidence": "Use `suggest_places` only when the user asks PlaceCall to choose the places.",
+        "code_evidence": "Run `check_call` with the same arguments you plan to give `place_call`. Nothing is dialed.",
+        "network_evidence": "Run `check_call` with the same arguments you plan to give `place_call`. Nothing is dialed.",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "communication",
-        "summary_ko": "사용자가 지정한 업체에 PlaceCall을 통해 AI 전화를 한 번 걸어 예약, 변경, 취소나 영업시간, 가격, 재고 문의, 견적 요청을 처리합니다. 통화 전에 전화번호와 요청 내용을 사용자에게 확인받고, 통화가 끝나면 결과와 요약, 문항별 답변, 녹취록을 정리해 보고합니다.",
+        "subcategory": "automation",
+        "summary_ko": "사용자가 지정한 업체에 PlaceCall로 AI 전화를 한 번 걸어 예약, 변경, 취소를 요청하거나 영업시간, 가격, 재고를 묻고 견적을 받습니다. 통화 전에 전화번호와 요청 내용을 사용자가 확인하도록 하고, 통화가 끝나면 결과와 대화 기록을 정리해 보고합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "general"
           ],
           "use_cases": [
-            "전화 예약",
-            "영업시간 문의",
-            "견적 요청",
-            "통화 결과 정리"
+            "업체 전화 예약",
+            "영업시간 확인",
+            "가격 및 재고 문의",
+            "견적 요청"
           ]
         },
-        "use_when": "식당 예약이나 병원 진료 예약을 직접 전화로 잡거나 바꿔야 할 때"
+        "use_when": "식당 예약이나 병원 진료 일정을 직접 전화로 잡거나 바꿔야 할 때"
       }
     },
     "voygr-tech/placecall:skills/placecall/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d80472443ab2d7b95dab502b2d935890618272c1",
+      "skill_md_hash": "9817c9af7039c8d5edf612f6f13ce8308dd3663f",
       "summary": {
         "accesses_network": true,
         "account_evidence": "Get a free key at https://api.voygr.tech/checkout?src=claude-plugin: sign in and",
@@ -40422,8 +40423,8 @@
         "network_evidence": "curl -s -X POST https://api.voygr.tech/calls \\",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "communication",
-        "summary_ko": "사용자를 대신해 미국, 영국, 캐나다 등 여러 나라의 업체에 AI가 전화를 걸어 예약, 변경, 취소, 문의, 견적 요청을 처리합니다. 통화 결과와 전체 대화 기록을 돌려받으며, 업체가 사용자의 직접 응대를 요구하면 통화를 사용자에게 연결할 수 있습니다. 전화번호가 없으면 먼저 장소를 찾아 후보를 고른 뒤 통화를 진행합니다.",
+        "subcategory": "automation",
+        "summary_ko": "전화 한 통으로 매장이나 업체에 예약, 변경, 취소를 요청하거나 영업시간, 가격, 재고, 견적을 확인합니다. 업체 번호를 모르면 원하는 조건을 설명해 후보 업체를 찾고, 통화 요약과 전체 대화 기록을 돌려받습니다. 업체가 사용자의 직접 응답을 요구하면 통화를 사용자에게 연결할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40431,13 +40432,12 @@
           ],
           "use_cases": [
             "전화 예약",
-            "예약 변경과 취소",
-            "업체 문의",
-            "견적 요청",
-            "주문 확인"
+            "전화 문의",
+            "견적 받기",
+            "예약 변경 및 취소"
           ]
         },
-        "use_when": "미용실이나 병원 예약을 전화로 잡거나 바꿔야 할 때, 여러 업체에 가격이나 재고를 한꺼번에 물어봐야 할 때"
+        "use_when": "식당 예약이나 병원 진료 일정을 전화로 바꾸거나 취소해야 할 때"
       }
     },
     "vshulcz/deja-vu:claude-plugin/skills/deja-history/SKILL.md": {
@@ -43807,6 +43807,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "4c45c11f933ba4ec15dd056f8e5048eb2fd0fd0b"
+    },
+    "youngjunning/joystack:skills/joy-spotlight/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "schema: 1 errors",
+      "skill_md_hash": "c76ce9e5dd1f77a7971674a6a1a1bddb3a161b28"
     }
   },
   "summary_redo": {}

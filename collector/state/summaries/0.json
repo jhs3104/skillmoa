@@ -1020,29 +1020,30 @@
     "agent-sh/agent-workspace-linux:skills/agent-workspace-linux/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "681598ba88b22aafe1efa3a04471db7dd5103d00",
+      "skill_md_hash": "57ee753adf88239e06042f6f47aeb6c09a64e5c3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "testing",
-        "code_evidence": "5. Act: launch apps, run commands, click/type/paste/key only inside the workspace.",
-        "network_evidence": "Prepare a missing runtime with `agent-workspace-linux runtime prepare --backend gnome --version 46`.",
+        "category": "ai-agents",
+        "code_evidence": "Drive an agent-owned Linux desktop and workspace-owned browser in the",
+        "network_evidence": "Browser tools require a Chrome launched with `--user-data-dir` and loopback",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "qa",
-        "summary_ko": "agent-workspace-linux 기능으로 사용자 화면과 분리된 숨김 리눅스 데스크톱에서 GUI 앱을 실행하고, 전용 브라우저로 웹 페이지를 조작합니다. 화면을 보고 클릭과 입력을 나눠 진행하며, 스크린샷과 앱 로그로 결과를 확인합니다. 끝나면 작업 공간을 중지하고 남은 실행 환경을 정리합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "숨겨진 리눅스 데스크톱과 작업 공간 전용 브라우저를 띄워, 실제 화면과 호스트 Chrome을 건드리지 않고 GUI 앱 점검이나 웹 작업을 진행합니다. 앱을 실행하고 화면과 창을 관찰한 뒤 클릭과 입력을 나눠 수행하고, 끝나면 작업 공간을 정리합니다. 작업 공간 안의 실행은 사용자 권한으로 이루어지므로 외부 행동은 사용자 승인을 받은 뒤 진행합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "GUI 앱 QA",
             "브라우저 자동화",
-            "백그라운드 데스크톱 관찰"
+            "작업 공간 정리"
           ]
         },
-        "use_when": "배포 전 설정 대화상자처럼 GUI 앱의 화면 흐름을 실제로 눌러 보며 검수해야 할 때"
+        "use_when": "실제 화면을 건드리지 않고 GUI 앱을 띄워 기능 점검을 해야 할 때"
       }
     },
     "agentic-os-org/anolisa:src/os-skills/devops/docker-admin/SKILL.md": {
@@ -9122,30 +9123,31 @@
     "dailydotdev/daily:.claude/skills/daily-dev-growth-routine/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "15ac3ae69c1d04a3f9c3c03507339d9572e89e53",
+      "skill_md_hash": "dc237118b25f2366a211b6d7ae4757b115988f60",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Otherwise call `https://api.daily.dev/public/v1` with the API token, as the daily.dev skill describes (`DAILY_DEV_TOKEN`, or the token stored in the OS secure storage).",
+        "account_evidence": "Otherwise call `https://api.daily.dev/public/v1` with the API token, as the daily-dev skill describes (`DAILY_DEV_TOKEN`, or the token stored in the OS secure storage).",
         "category": "marketing",
-        "code_evidence": "Bash 도구를 허용하며, 예약 실행을 설정하는 명령(cron, launchd, Task Scheduler)과 스킬 호출 명령을 안내합니다.",
-        "network_evidence": "Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available.",
+        "code_evidence": "allowed-tools: Bash",
+        "network_evidence": "Use the daily.dev MCP server (`https://api.daily.dev/mcp`) if its tools are available. Otherwise call `https://api.daily.dev/public/v1` with the API token",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "social-media",
-        "summary_ko": "daily.dev 회사 페이지의 어제 노출과 최근 7일 평균을 비교하고, 최고 성과 글, 진행 중인 부스트, 다음 글 게시 시점을 매일 몇 줄로 정리해 줍니다. 게시 주기를 정해 두면 글을 올릴 때가 되었을 때 알려 주고, 주간 또는 월간 검토도 함께 제공합니다. 글과 부스트는 사용자가 승인한 뒤에만 진행합니다.",
+        "summary_ko": "daily.dev 회사 페이지의 하루 성과를 매일 정리해 주는 루틴입니다. 페이지 노출과 최근 글 반응, 부스트 진행 상황, 다음 글 게시 시점을 몇 줄로 보고하고, 정해 둔 주기에 맞춰 글을 올릴 때가 되면 알려 줍니다. 글 작성과 게시, 부스트는 사용자 승인 후에만 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "product"
+            "general"
           ],
           "use_cases": [
-            "SNS 게시 주기 관리",
-            "게시물 성과 리포트",
-            "부스트 관리"
+            "daily.dev 성과 리포트",
+            "콘텐츠 게시 주기 관리",
+            "부스트 점검",
+            "정기 실행 설정"
           ]
         },
-        "use_when": "daily.dev 회사 페이지의 게시물 반응을 매일 확인하고 글 게시 주기를 지키고 싶을 때"
+        "use_when": "daily.dev 회사 페이지의 일일 성과를 매일 받아보고 주간 글 게시 주기를 지키고 싶을 때"
       }
     },
     "danielroe/empathy:SKILL.md": {
@@ -11386,35 +11388,6 @@
           ]
         },
         "use_when": "Mixamo나 BVH 모캡 데이터를 게임 캐릭터의 본에 옮기고 걷기 루프가 자연스러운지 확인해야 할 때"
-      }
-    },
-    "el4cteo/fast-anything:skills/fast-verify/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "5e910c1a5c499746682ea1baabfc8e5d3e504c1b",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "Run no workload.",
-        "network_evidence": "Use [Git and PR review](references/pull-requests.md) for revisions.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Fast Anything로 만든 결과를 검토하고, 격리된 사본에서 시험 적용안을 검증하며, Git 회귀나 풀 리퀘스트를 점검하는 절차를 안내합니다. 변경 내역을 먼저 읽고 근거 체크리스트에 따라 판정을 정리하며, 사용자가 승인한 경우에만 적용하거나 되돌립니다. 보고서에는 시도별 판정, 검증 범위, 전후 비교, 남은 불확실성과 현재 채택안을 따로 적습니다.",
-        "tags": {
-          "difficulty": "advanced",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "변경 검증",
-            "회귀 점검",
-            "풀 리퀘스트 검토",
-            "변경 롤백"
-          ]
-        },
-        "use_when": "AI가 수정한 코드를 실제 적용 전에 검증하거나 풀 리퀘스트의 회귀 여부를 확인해야 할 때"
       }
     },
     "elayadesign/redesign-skill:skills/redesign-existing-projects/SKILL.md": {
@@ -23280,30 +23253,30 @@
     "loverain1997/h3-autovideo-skillpack:skills/h3-shot-continuity/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "461bb62cae9daac9e500b1ff5b2a1d0167b94f85",
+      "skill_md_hash": "3f417173119a794cc9cd5ac23708f48d8ae100ba",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": null,
+        "category": "design",
+        "code_evidence": "- While writing, inspect actual design, physical state, timeline, references, prompt and execution binding. Scripts check facts;",
         "network_evidence": null,
         "requires_external_account": false,
-        "runs_external_code": false,
-        "subcategory": "agent-operations",
-        "summary_ko": "H3 영상에서 샷과 작업(Job)이 바뀌는 지점의 연속성을 설계하고 점검합니다. 샷 사이의 전환이 어색하지 않도록 장면 변화, 동작 방향, 카메라 위치, 참조 이미지의 역할을 확인하고, 같은 Job 안에서 이어 붙일지 별도 Job으로 나눌지 판단하는 기준을 제시합니다. 음악 분석, 안무 동작, 편집 컷의 시점을 맞추는 방법도 다룹니다.",
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "H3 영상 생성에서 샷 사이의 연결을 설계하고 점검하는 스킬입니다. 한 번의 생성 안에서는 컷마다 크기, 앵글, 피사체 관계처럼 눈에 보이는 변화를 두도록 하고, 독립된 작업 사이에서는 실제로 이어주는 수단이 없으면 일반 영상 편집의 전환 기법을 쓰도록 안내합니다. 음악 분석, 안무 구절, 편집 컷을 서로 맞추는 기준도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
+            "designer",
             "general"
           ],
           "use_cases": [
-            "영상 샷 연속성 설계",
-            "컷 전환 점검",
-            "영상 Job 이어 붙이기",
-            "참조 이미지 역할 정리"
+            "AI 영상 컷 연결",
+            "댄스 영상 편집",
+            "샷 연속성 점검"
           ]
         },
-        "use_when": "H3로 만든 댄스나 드라마 영상에서 샷을 나누거나 Job을 이어 붙일 때 컷이 튀거나 동작이 끊겨 보이는 지점을 고쳐야 할 때"
+        "use_when": "댄스나 드라마 영상을 H3로 여러 샷에 나눠 만들면서 컷 사이의 동작과 카메라 위치가 끊기지 않게 설계해야 할 때"
       }
     },
     "lucheremisina/marketing-skills:skills/che-daily-ai-news-digest/SKILL.md": {
@@ -41843,7 +41816,7 @@
     "xberg-io/xberg:skills/xberg-extracting-with-ocr/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b8d26e9f0591b38f80b2025e028b8d4525efbf9b",
+      "skill_md_hash": "c73f9fb066fac829aa3ceba5bd985aba530636be",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -41853,7 +41826,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "pdf",
-        "summary_ko": "이미지로만 된 PDF, 사진 페이지, 스크린샷에서 글자를 읽어 텍스트로 뽑아 줍니다. 텍스트 층이 비어 있거나 깨진 파일은 모든 페이지를 강제로 OCR 처리할 수 있고, 언어 팩을 지정해 한국어·영어·일본어 등 여러 언어를 인식할 수 있습니다. 기본 엔진은 Tesseract이며, 정확도가 부족하면 다른 OCR 백엔드로 바꾸는 방법도 안내합니다.",
+        "summary_ko": "텍스트 층이 없는 스캔 PDF, 사진으로 찍은 페이지, 이미지 파일에서 글자를 인식해 내용을 꺼내 줍니다. 기본 엔진인 Tesseract로 먼저 처리하고, 언어 팩 지정, 모든 페이지 강제 OCR, 회전 보정, 배치 처리와 캐시 설정을 다룹니다. 추출 결과가 비어 있거나 깨졌을 때 원인을 좁히는 방법도 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -41862,11 +41835,12 @@
           ],
           "use_cases": [
             "스캔 PDF 텍스트 추출",
-            "이미지 문서 OCR",
-            "다국어 문서 인식"
+            "이미지 문자 인식",
+            "OCR 언어 설정",
+            "OCR 성능 조정"
           ]
         },
-        "use_when": "스캔한 PDF나 사진으로 찍은 계약서에서 글자를 꺼내 검색 가능한 텍스트로 바꿔야 할 때"
+        "use_when": "스캔한 계약서나 사진으로 찍은 영수증에서 글자가 추출되지 않아 텍스트로 바꿔야 할 때"
       }
     },
     "xhtoken/spark-ace-harness:resources/skills/edge-files/SKILL.md": {
