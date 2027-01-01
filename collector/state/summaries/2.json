@@ -1941,17 +1941,17 @@
     "ai-evals-course/evals-skills:skills/error-discovery/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fb7cb2b41b8c1b4a6cecefc69c105e8b0998b84b",
+      "skill_md_hash": "2081793d8fefbc7a9d8a9f100dd08f8a2af942ca",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "2. Cluster using KMeans or similar on normalized features. Target 6 to 10 clusters.",
-        "network_evidence": "- Use syntax highlighting (highlight.js or Prism via CDN).",
+        "code_evidence": "Then run the ... ",
+        "network_evidence": "Study the [Tau teaching app](https://github.com/ai-evals-course/tau-error-analysis) when available.",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "LLM 출력이나 에이전트 트레이스가 담긴 데이터셋을 읽고, 사용자가 실패 유형을 직접 찾아낼 수 있도록 검토 화면과 대표 샘플을 준비합니다. 다양한 샘플을 검토하며 메모를 남기면, 발견한 실패 유형을 정리한 분류 체계와 에이전트 제안을 함께 확인할 수 있습니다.",
+        "summary_ko": "AI 에이전트 실행 기록이나 출력 데이터를 샘플링해 검토하고, 반복되는 실패 유형을 찾아 범주로 묶는 과정을 돕습니다. 데이터 구조를 파악해 검토 화면을 설계하고, 사용자가 남긴 메모를 바탕으로 실패 범주를 정리합니다. 검토 결과는 메모와 범주별 건수, 근거 링크로 정리되어 고칠 문제나 평가 항목을 고르는 데 쓸 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1959,12 +1959,13 @@
             "data"
           ],
           "use_cases": [
-            "LLM 출력 오류 분석",
-            "에이전트 트레이스 검토",
-            "실패 유형 분류"
+            "AI 에이전트 오류 분석",
+            "모델 출력 검토",
+            "실패 범주 분류",
+            "평가 항목 도출"
           ]
         },
-        "use_when": "LLM 응답이나 에이전트 실행 로그를 모아 어떤 유형의 실패가 반복되는지 찾아야 할 때"
+        "use_when": "AI 에이전트 로그나 모델 출력을 여러 건 검토해 반복되는 실패 유형을 범주로 정리해야 할 때"
       }
     },
     "ai-ksk/aiksk-minimax-h3-local-prompt:SKILL.md": {
@@ -25133,17 +25134,17 @@
     "lufox-digital/jira-skill:skills/jira-communication/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "fe586523ff69843e333c9b79f23a8b7b41ad5240",
+      "skill_md_hash": "d183f8cf675929d7cbdcec43f844e29f11179619",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Jira Server/DC: JIRA_URL + JIRA_PERSONAL_TOKEN. Cloud: JIRA_URL + JIRA_USERNAME + JIRA_API_TOKEN",
+        "account_evidence": "Cloud: `JIRA_URL` + `JIRA_USERNAME` + `JIRA_API_TOKEN`. Server/DC: `JIRA_URL` + `JIRA_PERSONAL_TOKEN`.",
         "category": "productivity",
         "code_evidence": "uv run --python \"$PY\" \"${CLAUDE_SKILL_DIR}/scripts/core/jira-issue.py\" get PROJ-123",
-        "network_evidence": "jira-issue.py get PROJ-123 와 같은 명령으로 Jira 인스턴스에서 이슈 정보를 조회합니다",
+        "network_evidence": "Requires python 3.11+, uv. Jira Server/DC or Cloud instance with API access.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Jira 이슈를 이어서 작업할 때 필요한 조회, 상태 변경, 댓글과 작업 시간 기록, 첨부, 링크, 스프린트 관리를 CLI 스크립트로 처리하도록 돕습니다. 이슈 키나 URL이 나오면 작업, QA, 결함 후속처럼 의도에 맞는 명령을 고르고, 쓰기 작업 뒤에는 티켓의 현재 상태와 주의할 점을 함께 보여 줍니다. Jira 위키 마크업으로 올리는 댓글과 설명은 게시 전에 취소선 오인, 문법 오류, 렌더링 결과를 점검합니다.",
+        "summary_ko": "Jira 이슈, 스프린트, 보드, 링크, 필드, 작업 시간, 첨부, 사용자를 명령줄에서 다루도록 돕습니다. 이슈 키나 URL을 주면 담당 작업, QA 검토, 상태 변경 같은 의도에 맞는 명령을 고르고, 댓글이나 설명은 게시 전에 Jira 위키 마크업 문법과 오타 여부를 점검합니다. 쓰기 작업이 끝나면 티켓의 현재 상태와 주의 사항을 함께 보여 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25152,12 +25153,13 @@
           ],
           "use_cases": [
             "Jira 이슈 관리",
-            "댓글과 작업 시간 기록",
+            "댓글 작성",
             "상태 전환",
-            "QA 검수 진행"
+            "작업 시간 기록",
+            "QA 검토"
           ]
         },
-        "use_when": "Jira 이슈 키나 링크를 받아 담당자 지정, 상태 변경, 댓글 게시, 작업 시간 기록을 한 번에 처리해야 할 때"
+        "use_when": "Jira 티켓을 담당하거나 상태를 바꾸거나 댓글과 작업 시간을 남겨야 할 때"
       }
     },
     "lukapiskorec/craftbot:skills/draft-fabrication-plans/SKILL.md": {
@@ -26205,6 +26207,36 @@
           ]
         },
         "use_when": "Rails 앱에 웹훅 발송이나 수신 기능을 추가하거나 실패한 전달의 재시도 구조를 정해야 할 때"
+      }
+    },
+    "marginsystems/threejs-game-rendering:skills/threejs-cad-machinery/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "b4bd0e085cf8b18663af4eaeb12e0a2c4a0881ac",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "For two rigid bars in one plane, run `python3 scripts/check_linkage.py bogie.json` from this skill folder.",
+        "network_evidence": "Open the silent [CR-07 suspension lab](https://marginsystems.github.io/threejs-game-rendering/example/suspension/).",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "game-dev",
+        "summary_ko": "Three.js 게임에 들어가는 서스펜션, 피스톤, 게이트 같은 움직이는 기계 부품을 매개변수 CAD 기준으로 설계하도록 안내합니다. 부품 치수와 회전축, 가동 범위를 하나의 매니페스트로 관리하고, 움직임 경로에서 부품끼리 부딪히거나 틈이 부족해지는지 샘플링으로 확인하는 절차를 담고 있습니다. 검사를 통과한 관절 구조를 Blender에서 GLB로 내보내고, 물리 상태와 맞춰 렌더링하는 방법까지 다룹니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "Three.js 게임 기계 설계",
+            "CAD 관절 간섭 검사",
+            "Blender GLB 내보내기",
+            "물리 엔진 연동"
+          ]
+        },
+        "use_when": "게임 속 서스펜션이나 게이트처럼 실제 맞물림과 움직임이 중요한 기계 부품을 설계할 때"
       }
     },
     "marimo-team/skills:skills/implement-paper/SKILL.md": {
@@ -30421,6 +30453,34 @@
           ]
         },
         "use_when": "TileGym에 새로운 cuTile 커널 연산자를 추가하거나 기존 연산자를 cuTile 백엔드로 구현해야 할 때"
+      }
+    },
+    "nvlabs/nanolize:nanolize/skills/nanolize/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "188c3043bbbd027e468f34458d0cc86fa4a77a71",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "folder is below the repository's top level (`git rev-parse --show-toplevel` names",
+        "network_evidence": "(one tool call: nanolize downloads the pinned codegraph",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "code-quality",
+        "summary_ko": "nanolize는 지정한 Git 폴더의 현재 동작을 테스트로 먼저 고정한 뒤, 같은 동작을 지키면서 코드를 더 작은 구현으로 다시 쓰는 작업을 진행합니다. 여섯 단계의 진행 화면에서 범위를 고르고 제출할 수 있으며, 끝나면 원본과 비교한 결과와 남은 차이를 보고합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "코드 재작성",
+            "레거시 코드 정리",
+            "테스트 자동 생성"
+          ]
+        },
+        "use_when": "기존 Git 프로젝트의 동작을 유지한 채 코드를 더 작게 다시 쓰고 싶을 때"
       }
     },
     "nyldn/claude-octopus:codex-skills/octopus-quick/SKILL.md": {
@@ -40577,29 +40637,30 @@
     "therandomsecurityguy/signet:.cursor/skills/signet-registry/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "4563b076e0b7c33a143724d68215346d68fbfe6d",
+      "skill_md_hash": "984031dba762b8f7532f6a1522c82f164a7885ac",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "with `Authorization: Bearer <token>`.",
+        "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
         "network_evidence": "All reads go through the MCP gateway (`service/mcp`) at `http://localhost:3000/mcp`",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "agent-operations",
-        "summary_ko": "Signet 레지스트리에서 이미 만들어진 스킬과 에이전트를 찾아 실제 구현을 불러오고, 인증과 출처를 확인한 뒤 작업에 적용하도록 안내합니다. 새 스킬을 만들기 전에 기존 기능이 있는지 먼저 검색하는 순서로 진행합니다. 레지스트리 읽기는 MCP 게이트웨이를 통해 이루어지며, 사용한 스킬의 키와 버전을 남겨 추적할 수 있게 합니다.",
+        "summary_ko": "Signet 레지스트리에서 이미 존재하는 스킬과 에이전트를 검색하고, 세부 정보를 확인한 뒤 실제 구현 파일을 불러옵니다. 인증 상태와 출처를 검증한 다음에만 작업에 적용하도록 순서를 안내하며, 조회는 읽기 전용 MCP 게이트웨이를 통해 이루어집니다. 같은 기능을 중복으로 만들지 않도록 먼저 레지스트리를 확인하는 방식으로 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "스킬 검색",
-            "스킬 인증 확인",
-            "에이전트 레지스트리 사용"
+            "에이전트 레지스트리 조회",
+            "스킬 검증"
           ]
         },
-        "use_when": "새 기능을 직접 만들기 전에 Signet 레지스트리에 이미 있는 스킬을 찾고 검증해서 써야 할 때"
+        "use_when": "새로운 기능을 직접 작성하기 전에 Signet 레지스트리에 같은 스킬이 있는지 확인하고 검증된 구현을 써야 할 때"
       }
     },
     "thinkflowlab/agentdescent:agentdescent/integrations/SKILL.md": {
@@ -44237,7 +44298,7 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9295f53016bb3633769294f6642c8a3f451508da",
+      "skill_md_hash": "b6dd9b8510afc0dd8f025eabde951e3203d8b238",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -44247,7 +44308,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Word, 스프레드시트, 이미지, HTML, 이메일, 압축 파일 등 여러 문서 형식에서 텍스트, 표, 메타데이터, 이미지를 추출하는 코드를 Python, Node.js, Rust, CLI로 작성하는 방법을 안내합니다. OCR 설정, 청킹, 출력 형식 지정, 여러 파일을 한 번에 처리하는 배치 추출, 오류 처리 방식을 다룹니다. 추출 결과는 문서별로 내용과 표, 메타데이터를 담은 형태로 돌려받게 됩니다.",
+        "summary_ko": "PDF, 오피스 문서, 이미지, HTML, 이메일, 압축 파일 등 여러 형식의 문서에서 본문 텍스트, 표, 메타데이터, 이미지를 뽑아냅니다. 파이썬, Node.js, Rust, CLI에서 호출하는 코드를 작성할 때 설치, 단일 추출과 일괄 처리, OCR과 청크 나누기 같은 설정, 오류 처리 방법을 안내합니다. 결과는 기본적으로 마크다운 형식으로 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -44257,12 +44318,11 @@
           "use_cases": [
             "문서 텍스트 추출",
             "표 추출",
-            "OCR 처리",
-            "배치 문서 처리",
-            "문서 청킹"
+            "OCR 설정",
+            "일괄 문서 처리"
           ]
         },
-        "use_when": "여러 형식의 문서에서 본문과 표를 뽑아 RAG나 분석용 데이터로 바꾸는 코드를 작성해야 할 때"
+        "use_when": "여러 형식의 문서에서 텍스트와 표를 뽑아 코드로 처리하는 프로그램을 만들어야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {

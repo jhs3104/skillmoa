@@ -4826,29 +4826,29 @@
     "backplaneworks/kistack:skills/gerbers/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1e1885f2b93bd5c4e49af4bed6bc8ad635f06312",
+      "skill_md_hash": "602b9d3aaf1a915fd7c78df65beffd74a8ea1e01",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "pygerber gerber convert png source.gbr -o output.png -d 600 -s copper_alpha'''",
-        "network_evidence": "uv pip install pygerber",
+        "code_evidence": "Generate GERBERs per layer with kicad-cli and then use pygerber in a venv to view them, rendered as images.",
+        "network_evidence": "uv pip install 'pygerber>=2' (1.x has no raster-2d command)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "KiCad 회로기판 설계에서 레이어별 거버(Gerber) 파일을 만들고 이미지로 렌더링해, 예상치 못한 단락(쇼트)이 있는지, 비아가 서로 겹치지 않는지, 보드가 실제로 제작 가능한 상태인지 확인하게 해 줍니다. 제조 파일을 발주하기 전 마지막으로 살펴볼 점검 단계이며, 거버 파일이 없으면 검토용 별도 폴더에 새로 생성합니다.",
+        "summary_ko": "KiCad으로 만든 회로 기판의 거버(Gerber) 레이어를 생성하고 이미지로 렌더링해, 제조 전에 단락이나 비아 겹침 같은 문제가 없는지 눈으로 검토하게 해 줍니다. 거버 파일이 없으면 검토용으로 별도 폴더에 새로 생성할 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "PCB 제조 파일 검토",
-            "거버 파일 렌더링",
-            "쇼트와 비아 점검"
+            "PCB 거버 검토",
+            "KiCad 출력 점검",
+            "제조 전 검사"
           ]
         },
-        "use_when": "KiCad 기판 설계를 제작 업체에 보내기 전에 거버 파일에서 쇼트와 비아 겹침을 확인해야 할 때"
+        "use_when": "PCB 제조사에 보내기 전에 생성된 거버 파일에 예상치 못한 단락이나 비아 겹침이 없는지 확인해야 할 때"
       }
     },
     "badlogic/pi-skills:vscode/SKILL.md": {
@@ -5736,29 +5736,30 @@
     "blotato/contentskills:skills/automate-facebook/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "5503d596020d809e7af720d670ad33a8f4fbd33f",
+      "skill_md_hash": "b2b37cf28727793a24ea97485bda041908a98439",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Blotato is the service that publishes to Facebook at the time they choose.",
         "category": "marketing",
-        "code_evidence": "Then read `make-video` and `video-rules` and follow them.",
-        "network_evidence": "Blotato is the service that publishes to Facebook at the time they choose. Follow `post-scheduler`. What matters here:",
-        "requires_external_account": false,
+        "code_evidence": "Call `contentskills_get_brand_brief`.",
+        "network_evidence": "blotato_create_automation({",
+        "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "social-media",
-        "summary_ko": "블로토와 콘텐츠스킬즈를 이용해 페이스북 페이지를 자동화하는 초보자용 안내입니다. 사업 정보를 한 번 정리한 뒤 게시할 첫 문장을 고르고, 그 내용으로 릴스 영상과 캡션을 만들어 예약합니다. 특정 키워드를 댓글로 남긴 사람에게 자동 메시지를 보내는 설정까지 한 단계씩 질문에 답하며 진행합니다.",
+        "summary_ko": "페이스북 페이지를 처음 쓰는 사람을 위해 브랜드 설명부터 영상 제작, 캡션 작성, 예약 발행까지 단계별로 진행합니다. 사용자는 한 번에 하나씩 묻는 질문에 예나 아니오로 답하고, 키워드 댓글에 자동으로 메시지를 보내는 설정도 마칠 수 있습니다. 각 단계 결과는 저장되며 다음에 이어서 진행할 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
-            "페이스북 자동화",
-            "릴스 예약 게시",
-            "댓글 자동 메시지"
+            "페이스북 페이지 자동화",
+            "릴스 영상 예약 발행",
+            "키워드 댓글 자동 응답"
           ]
         },
-        "use_when": "페이스북 페이지에 릴스를 올리고 싶은데 도구 사용법을 잘 모를 때"
+        "use_when": "페이스북 페이지에 홍보 영상을 올리고 싶지만 어떻게 시작해야 할지 모를 때"
       }
     },
     "bobmatnyc/claude-mpm-skills:toolchains/databases/mongodb/SKILL.md": {
@@ -10110,6 +10111,35 @@
           ]
         },
         "use_when": "프로덕션에 배포하거나 버전 태그를 붙이기 전에 최종 품질 점검이 필요할 때"
+      }
+    },
+    "david-roberts-94/shareable-marketing-skills:instagram-influencer-finder/skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "89229cf90b2a2ad8f2cb02c0d9d2b03591fab9f8",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "The creator search needs the Klint connector; the brand research works without it.",
+        "category": "marketing",
+        "code_evidence": "Start all 3 agents in the same turn with `klint_start_agent`. Do not wait for one before you start the next.",
+        "network_evidence": "The creator search needs the Klint connector; the brand research works without it.",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "social-media",
+        "summary_ko": "브랜드 웹사이트와 후기, 웹 자료를 조사해 짧은 브랜드 요약을 만든 뒤, 그 내용을 바탕으로 Klint 에이전트가 맞는 인스타그램 크리에이터를 찾아 근거 게시물과 함께 순위를 매긴 후보 목록을 정리해 줍니다. 결과는 웹 페이지와 CSV 파일로 받을 수 있고, 조사 단계에서 브랜드 요약을 먼저 확인하고 국가와 팔로워 규모를 정할 수 있습니다. 크리에이터 검색에는 Klint 연결이 필요하며, 브랜드 조사 단계는 연결 없이도 진행됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "marketer",
+            "product"
+          ],
+          "use_cases": [
+            "인플루언서 발굴",
+            "인스타그램 마케팅",
+            "크리에이터 후보 정리"
+          ]
+        },
+        "use_when": "신제품 홍보를 위해 우리 브랜드에 맞는 인스타그램 인플루언서 후보를 순위와 근거 게시물로 정리해야 할 때"
       }
     },
     "davidalecrim1/chameleon:.claude/skills/chameleon/SKILL.md": {
@@ -20105,7 +20135,7 @@
     "jstanden/cerb:features/cerberusweb.core/assets/agent_filesystems/cerb-docs/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "2d54c792052821dd15dba921783c8a9ef386e138",
+      "skill_md_hash": "f9b52a3ac447d4197513e74a8e14342ebd7048ab",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -20115,7 +20145,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "web-research",
-        "summary_ko": "Cerb 제품의 기능, 설정, 자동화, API, 연동에 관한 질문에 답할 수 있도록 로컬에 저장된 문서 1,059쪽을 키워드로 검색해 관련 페이지를 찾아 읽어 줍니다. 문서에서 답을 찾지 못하면 그 사실을 알리고, 같은 주제의 공개 이슈가 있는지 확인한 뒤 문서 개선 제안 이슈를 등록하는 절차를 안내합니다.",
+        "summary_ko": "Cerb 기능, 설정, 자동화, API, 연동에 대한 질문이 들어오면 로컬에 저장된 1089개 문서 페이지에서 관련 내용을 찾아 답을 정리합니다. 키워드로 문서를 검색한 뒤 해당 페이지 전체를 읽어 근거를 확인하며, 문서에 답이 없는 부분도 구분해 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -20124,11 +20154,11 @@
           ],
           "use_cases": [
             "Cerb 문서 검색",
-            "API 설정 확인",
-            "자동화 작성 참고"
+            "API 연동 확인",
+            "자동화 설정 확인"
           ]
         },
-        "use_when": "Cerb의 자동화나 API 설정을 확인해야 하는데 공식 문서에서 관련 내용을 찾기 어려울 때"
+        "use_when": "Cerb의 자동화 작성, API 인증, 검색 조건 등 정확한 설정 방법을 문서에서 확인해야 할 때"
       }
     },
     "juew/skill-routing-kit:skills/skill-router/SKILL.md": {
@@ -41311,6 +41341,36 @@
         "use_when": "배포한 AI 서비스 주소나 GitHub의 MCP·스킬 저장소에 취약점이 있는지 점검하고 싶을 때"
       }
     },
+    "usmanmahfooz/claude-3d-animator:3d-animator/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "3011f2e526082fb0aee5b0d6c596bd9c16526d2e",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "bash ../../scripts/build.sh film.cpp     # -> film(.exe)",
+        "network_evidence": "Ask before downloading anything, publishing, or using a person's likeness or voice.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "C++로 3D 장면을 직접 짜서 조명, 애니메이션, 렌더링까지 거친 오리지널 3D 영상을 만드는 스킬입니다. 나레이션 타이밍에 맞춰 컷과 자막을 배치하고, 내장 스타일 30개 중 하나를 고르거나 확장 카탈로그에서 스타일을 참고할 수 있습니다. 마지막에는 프레임별 검수 자료로 자막 잘림과 컷 위치를 확인합니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "designer",
+            "marketer"
+          ],
+          "use_cases": [
+            "3D 애니메이션 제작",
+            "설명 영상 제작",
+            "숏폼 영상 제작",
+            "모션 그래픽 자막"
+          ]
+        },
+        "use_when": "설명용 3D 애니메이션, 3D 지도, 책상 위 제품 장면을 만들어 쇼츠나 릴스용 영상으로 내보내야 할 때"
+      }
+    },
     "v0lka/skills:agentic/prompts-review/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -45621,8 +45681,8 @@
     },
     "nejib1/free-llm:skills/free-llm-apis/SKILL.md": {
       "prompt_version": "v6",
-      "reason": "reassurance in prose",
-      "skill_md_hash": "b4b1a065856f14e39a5688e81f2a8c0b6e55ef30"
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "1e8620d8d4e26b7f307b895f5517460cd4a3daf1"
     },
     "nexu-io/openmotion:skills/openmotion-media/SKILL.md": {
       "prompt_version": "v6",

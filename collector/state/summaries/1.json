@@ -1226,17 +1226,17 @@
     "agentic-os-org/anolisa:benchmark/claweval-runner/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "248a77c3d380a68310756e70fe4c9b5c42355efe",
+      "skill_md_hash": "4fedc1c8c7e99f55c47795da1579bc8136fea9e6",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Requires API keys and base URLs for model credentials",
-        "category": "testing",
-        "code_evidence": "python -m pytest",
-        "network_evidence": "Accesses external endpoints via JUDGE_BASE_URL for vision checks",
-        "requires_external_account": true,
+        "account_evidence": "Keep API keys, base URLs and model IDs on one line.",
+        "category": "ai-agents",
+        "code_evidence": "scripts/analyze.py reports malformed task metadata that prevents loading a selected task YAML",
+        "network_evidence": "# ce-runner MCP server names",
+        "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "test-writing",
-        "summary_ko": "ClawEval 벤치마크 과제를 실행하고 채점 결과를 모으는 도구입니다. 과제별 MCP 서버 이름을 안정적으로 만들고, 세션 기록 파일을 정확히 찾아 채점하며, 과제 메타데이터 오류와 컨테이너 정지 실패를 진단해 리포트에 남깁니다. 점수 범위와 소요 시간 합계도 검증해 잘못된 값이 결과에 반영되지 않게 합니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "ClawEval 벤치마크 작업을 실행하고 결과를 보고서로 정리하는 도구입니다. 작업별 MCP 서버 이름 규칙, 세션 기록 파일 매칭, 배치 점수와 소요 시간 검증, CSV 내보내기 안전 처리를 다룹니다. 실행 결과가 잘못 기록되거나 보고서가 깨지는 상황을 줄이도록 설계되었습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -1244,12 +1244,12 @@
             "researcher"
           ],
           "use_cases": [
-            "ClawEval 벤치마크 실행",
-            "에이전트 평가 리포트",
-            "배치 채점 검증"
+            "벤치마크 실행",
+            "에이전트 평가 결과 집계",
+            "평가 보고서 생성"
           ]
         },
-        "use_when": "ClawEval 벤치마크를 여러 과제에 걸쳐 돌리고 점수와 리포트를 검증해야 할 때"
+        "use_when": "ClawEval 벤치마크 결과를 배치 단위로 집계하고 보고서와 CSV 요약을 만들어야 할 때"
       }
     },
     "agentic-os-org/anolisa:src/os-skills/ai/install-claude-code/SKILL.md": {
@@ -6081,29 +6081,31 @@
     "blotato/contentskills:skills/automate-linkedin/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0b7f8b5789808d2d8c95b1c09f800e8ec03962af",
+      "skill_md_hash": "bb76e315646179651a5f7fa715350d67fe062fd5",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
-        "category": "marketing",
-        "code_evidence": "follow the `setup` skill (`skills/setup/SKILL.md`) first, running every command for them.",
-        "network_evidence": "fetch it with `contentskills_get_skill` `{ id }` when you reach its step and follow it.",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "social-media",
-        "summary_ko": "ContentSkills로 링크드인 영상 게시물을 한 단계씩 준비해 주는 스킬입니다. 사업 소개 정리, 첫 문장 고르기, 브랜드 정보를 바탕으로 한 영상 만들기, 본문 캡션 작성 순으로 진행하며, 사용자는 질문에 답하고 예 또는 아니요로 응답하면 됩니다. 마지막에는 Blotato로 링크드인 게시 시간을 예약합니다.",
+        "account_evidence": "Not connected yet (its account check fails, or no LinkedIn account is connected): this is the one part where the user clicks through a few screens.",
+        "category": "productivity",
+        "code_evidence": "Never ask them to type a command, open a file, or paste a password or a key into the chat.",
+        "network_evidence": "Blotato is the service that publishes to LinkedIn at the time they choose. Follow `post-scheduler`.",
+        "requires_external_account": true,
+        "runs_external_code": false,
+        "subcategory": "automation",
+        "summary_ko": "링크드인 계정을 처음 운영하는 사람이 브랜드 설명을 저장하고, 첫 글의 도입 문장을 고른 뒤, 그 내용으로 영상과 게시글 본문을 만들어 Blotato로 예약 게시까지 한 단계씩 안내받을 수 있게 돕습니다. 각 단계마다 사용자가 예 또는 아니오로 답하면 진행되며, 영상 승인과 게시 예약은 사용자가 확인한 뒤에만 이루어집니다. 처음 설정 뒤에는 다음 글도 같은 순서로 이어서 만들 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
-            "marketer"
+            "marketer",
+            "general"
           ],
           "use_cases": [
-            "링크드인 게시물 제작",
-            "영상 게시물 만들기",
-            "게시 예약"
+            "링크드인 게시",
+            "영상 제작",
+            "게시글 작성",
+            "예약 게시"
           ]
         },
-        "use_when": "링크드인을 처음 써 보는데 영상 게시물을 만들고 예약하는 방법을 모를 때"
+        "use_when": "링크드인을 자동으로 운영하고 싶은데 도구를 다뤄 본 적이 없어, 영상 한 편을 예약 게시까지 단계별로 끝내고 싶을 때"
       }
     },
     "blotato/contentskills:skills/personal-brand-os/SKILL.md": {
@@ -8831,17 +8833,17 @@
     "cloudishai/skills:skills/cloudish/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "f447894facb2cc42d5d3a5d3cda1ac32789940c4",
+      "skill_md_hash": "6fab5a85f7d8330fe5c45f20c8a736bb335406d8",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "devops",
-        "code_evidence": "tar --exclude='.env*' --exclude='.git' -czf context.tar.gz .",
-        "network_evidence": "curl https://cloudish.ai/api/v1/docker/YOUR_ALIAS/my-app/logs -H \"Authorization: Bearer $CLOUDISH_API_KEY\"",
+        "code_evidence": "curl -X POST https://cloudish.ai/api/v1/keys -H \"content-type: application/json\" \\",
+        "network_evidence": "curl -X POST https://cloudish.ai/api/v1/keys -H \"content-type: application/json\" \\",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "deployment",
-        "summary_ko": "Cloudish에 웹사이트, API, 봇, 워커 같은 앱을 컨테이너로 배포해 추측하기 어려운 무작위 주소로 접속하게 해 줍니다. Dockerfile이나 소스 폴더로 빌드하거나 기존 이미지를 그대로 실행할 수 있고, 필요하면 데이터를 유지하는 볼륨과 환경 변수, 비밀값을 설정합니다. 배포 후에는 빌드 상태와 로그를 확인해 앱이 요청을 받는지 점검하는 절차까지 안내합니다.",
+        "summary_ko": "Cloudish 플랫폼에 웹사이트, API, 봇, 워커, MCP 서버 같은 앱을 컨테이너로 배포하는 스킬입니다. 로컬 Docker 없이 Dockerfile이나 소스 폴더로 이미지를 만들거나 기존 이미지를 띄울 수 있고, 영구 저장소와 환경 변수, 비밀값도 설정합니다. 배포 후에는 추측하기 어려운 무작위 주소로 앱에 접속하며, 항상 켜 두거나 요청이 없을 때 재우는 방식 중에서 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -8849,12 +8851,11 @@
           ],
           "use_cases": [
             "앱 배포",
-            "웹 호스팅",
-            "컨테이너 실행",
-            "API 서버 배포"
+            "컨테이너 호스팅",
+            "API 서버 운영"
           ]
         },
-        "use_when": "웹사이트나 API, 봇을 인터넷에 올려 공유 링크로 접속하게 해야 할 때"
+        "use_when": "웹사이트나 API, 봇을 외부에서 접속 가능한 주소로 올려야 하는데 내 컴퓨터에 Docker가 없을 때"
       }
     },
     "cocacola-lab/recursia:recursia/sim/rsi/debugging/SKILL.md": {
@@ -22000,31 +22001,32 @@
     "kkmookhey/outpace:skills/dfir-investigation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7087198f06a9faff0bea0b8dbdf35ff80280b15f",
+      "skill_md_hash": "11de61d26b23c7c732ee169530e4c61536562ed6",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
-        "category": "research",
+        "category": "security",
         "code_evidence": "python3 -I scripts/cite_check.py <report> <sources> --min-citations 1 --require-join",
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "academic",
-        "summary_ko": "보안 사고나 침해 시도가 의심될 때 EDR, WAF, 웹·앱·데이터베이스, 신원 및 클라우드 감사 로그를 분석해 공격 경로와 각 시도의 결과를 시간순으로 재구성하는 절차를 안내합니다. 영향 범위, 데이터 노출과 통지 시한, 격리와 복구 게이트, 보고서 작성과 발행 전 점검까지 증거에 근거해 정리하도록 돕습니다.",
+        "subcategory": "vulnerability",
+        "summary_ko": "보안 사고나 침해 의심 상황에서 EDR, WAF, 웹 서버, 데이터베이스, 클라우드와 신원 인증 로그를 분석해 공격 경로와 각 시도의 결과를 재구성합니다. 노출된 데이터, 비즈니스 영향, 격리와 복구 단계를 근거와 함께 정리하고, 고객에게 보내기 전 주장과 수치를 검증하는 절차를 따릅니다. 로그 출처별 한계와 시각 기준을 먼저 확인하고, 인증된 점검과 실제 공격을 구분하는 질문부터 시작합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer",
-            "general"
+            "product"
           ],
           "use_cases": [
-            "보안 사고 조사",
+            "보안 사고 분석",
             "침해 경로 재구성",
             "로그 분석",
-            "사고 보고서 작성"
+            "사고 보고서 작성",
+            "노출 범위 산정"
           ]
         },
-        "use_when": "웹 서버와 WAF 로그로 침해 의심 사건의 공격 시도를 시간순으로 정리하고 어떤 시도가 성공했는지 확인해야 할 때"
+        "use_when": "의심스러운 침해 사고의 로그를 받아 공격 경로와 시도별 성공 여부를 확인하고 고객 보고서를 준비해야 할 때"
       }
     },
     "knowifylab/understand-anything:understand-anything-plugin/skills/understand-dashboard/SKILL.md": {
@@ -22117,32 +22119,32 @@
     "koreal6803/finlab-ai:skills/finlab/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "3cf1f4c9a560168625238406f236e06974e64fc6",
+      "skill_md_hash": "67b70aabc77ff0ec2d7cccba1428a8b7df33bba5",
       "summary": {
         "accesses_network": true,
         "account_evidence": "3. **Logged in to FinLab** (finlab >= 2.0; no legacy API token required):",
         "category": "finance",
-        "code_evidence": "uv --version",
-        "network_evidence": "close = data.get(\"price:收盤價\")",
+        "code_evidence": "uv run --with \"finlab\" python3 script.py",
+        "network_evidence": "uv pip install --system \"finlab>=2.2.15\" 2>/dev/null || uv pip install \"finlab>=2.2.15\"",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "finance",
-        "summary_ko": "FinLab 패키지로 대만 주식(台股)의 가격, 월 매출, 재무제표, 기관 매매 데이터를 불러와 선정 조건을 만들고 과거 성과를 백테스트합니다. 수익률, 샤프 지수, 최대 낙폭 같은 지표와 벤치마크 비교를 확인할 수 있으며, 결과는 FinLab이 생성한 HTML 리포트로 정리됩니다. 미국 주식과 ETF도 같은 흐름으로 다룰 수 있습니다.",
+        "summary_ko": "FinLab 파이썬 패키지로 대만 주식(台股)을 중심으로 한 실제 시장 데이터를 불러와 주식 전략을 백테스트하고 종목을 선별합니다. 수정주가, 월 매출, 재무제표, 기관 투자자 매매 동향 데이터를 조건식으로 조합해 포지션을 만들고, 수익률과 낙폭 지표를 담은 HTML 보고서를 받을 수 있습니다. 미국 주식과 ETF 전략의 백테스트도 지원합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "developer",
             "data",
-            "researcher",
-            "developer"
+            "researcher"
           ],
           "use_cases": [
-            "주식 백테스트",
-            "종목 선정 전략 검증",
+            "주식 전략 백테스트",
+            "종목 선별",
             "대만 주식 데이터 조회",
             "팩터 분석"
           ]
         },
-        "use_when": "대만 주식 데이터로 만든 선정 전략이 과거에 어떤 성과를 냈는지 HTML 리포트로 검증해야 할 때"
+        "use_when": "대만 주식이나 미국 ETF 투자 아이디어를 과거 데이터로 검증하고 수익률과 낙폭을 비교하고 싶을 때"
       }
     },
     "kortix-ai/companyos:.agents/skills/compliance/SKILL.md": {
@@ -23022,30 +23024,30 @@
     "learnprompt/awesome-seedance:agents/skills/seedance-horror-suspense/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "663df39070a9dfb3f21f00c9cae81385ae25ac6d",
+      "skill_md_hash": "24c2c5bf3c145fe543ca10eb4424538907d5b17c",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "Read references/cases.md before drafting.",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "skill-authoring",
-        "summary_ko": "좀비 감염이나 빙의처럼 한 사람의 몸이 시간에 따라 변하는 공포 단편의 Seedance 영상 프롬프트를 만들어 줍니다. 타임코드가 붙은 각 샷에 눈에 보이는 변화를 하나씩 넣고, 감염이 다음 사람에게 옮겨 가는 흐름과 결말이 해결되지 않은 장면을 구성합니다. 참고 사례 하나를 골라 그 구조를 바탕으로 초안을 작성합니다.",
+        "summary_ko": "좀비나 감염이 퍼지는 공포 장면을 Seedance 영상 프롬프트로 만들 때 쓰는 구조입니다. 모든 컷에 타임코드를 붙이고 한 컷마다 몸에 보이는 변화 하나만 담아, 첫 감염자에서 다음 사람으로 번지는 흐름과 문이 닫히며 끝나는 결말을 짜 줍니다. 먼저 참고 사례 하나를 고르고 그 구조에 맞춰 초안을 쓰며, 마지막에는 생성된 영상에서 확인할 점 세 가지를 정리해 줍니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
+            "marketer",
             "general"
           ],
           "use_cases": [
-            "공포 영상 프롬프트",
-            "Seedance 프롬프트 작성",
-            "타임코드 샷 구성",
-            "공포 단편 기획"
+            "Seedance 영상 프롬프트",
+            "공포 단편 영상",
+            "프롬프트 구조 설계"
           ]
         },
-        "use_when": "깊은 밤 지하 주차장에서 변해 가는 보안요원을 한 샷씩 나눠 Seedance 공포 영상 프롬프트로 만들고 싶을 때"
+        "use_when": "감염자가 시간이 지나며 변하는 과정을 쪼개 보여 주는 공포 단편을 Seedance 프롬프트로 만들어야 할 때"
       }
     },
     "learnprompt/cc-harness-skills:skills/verification-gate/SKILL.md": {
@@ -30193,6 +30195,65 @@
           ]
         },
         "use_when": "성능이 낮은 로봇 조작 과제에 대해 단일 수정 루프로는 개선되지 않아 여러 후보 전략을 비교 탐색해야 할 때"
+      }
+    },
+    "nvlabs/nanolize:nano-code2video/skill/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "97579dfa89880113ec0178e7715288c111c1d958",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "5. **One low-poll full render**: Run `bash render.sh` **once end-to-end** from a clean output directory.",
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "video",
+        "summary_ko": "Blender, Three.js, moderngl, Python 2D, C++ 중 고른 환경에서 코드로 만든 절차적 영상을 정해진 해상도·프레임률·길이에 맞춰 렌더링합니다. 장면 순서와 카메라, 자막, 오디오 큐를 하나의 표로 관리하고, 필요하면 같은 코드로 동기화된 절차적 오디오도 만듭니다. 대표 프레임을 한 장의 이미지로 모아 화면을 점검한 뒤 최종 영상을 한 번에 렌더링하고 결과를 확인하는 순서로 진행됩니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "절차적 영상 제작",
+            "모션 그래픽",
+            "셰이더 영상",
+            "동기화 오디오 생성"
+          ]
+        },
+        "use_when": "코드로 애니메이션, 모션 그래픽, 설명 영상을 만들어 고정된 해상도와 길이의 영상 파일로 뽑아야 할 때"
+      }
+    },
+    "nvlabs/nanolize:nanolize/skills/simplify-code/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bb7a8afb07e8f13d95fcc3862be75e3a925aab6e",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "npx, npm install, pip install, curl, git clone, gh가 보이면 code와 network를 둘 다 검토합니다.",
+        "network_evidence": "Live jobs and standalone verification/report entrypoints default to repairing completed behavior failures against the same",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "원본 코드의 기능 구조를 먼저 정리해 보여 주고, 사용자가 고른 기능 범위 안에서 더 작은 구현을 새로 작성합니다. 원본 테스트로 동작을 고정한 뒤 작성본을 검증하고, 실패하면 같은 기준으로 고쳐 결과를 보고합니다. 기능 범위와 코드 크기 목표는 검토 화면에서 정하며, 목표를 바꿔도 선택한 기능은 달라지지 않습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "코드 축소",
+            "기능 범위 선택",
+            "리팩터링",
+            "동작 검증"
+          ]
+        },
+        "use_when": "기존 Python 프로젝트에서 일부 기능만 남기고 코드를 줄여 다시 구현해야 할 때"
       }
     },
     "nvlabs/skill2env:SkillHub/skills/ab-test-stats/SKILL.md": {
@@ -43182,7 +43243,7 @@
     "xberg-io/xberg:skills/xberg-chunking/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9609acecd4bd95fdb1d9087deb4982f266d863fb",
+      "skill_md_hash": "086342ff3a08fc3076e0e584f5718da26c7592f2",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -43192,7 +43253,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "추출한 텍스트를 LLM 문맥 창이나 벡터 저장소에 넣기 좋은 조각으로 나눠 줍니다. 문서 추출 과정에서 바로 청크를 만들거나, 이미 가진 텍스트를 따로 넣어 나눌 수 있습니다. 글자 수 기준이 기본이며, 토크나이저 모델을 지정하면 토큰 수 기준으로 크기를 맞춥니다. 마크다운 구조를 살리거나 주제 경계로 나누는 방식도 고를 수 있습니다.",
+        "summary_ko": "문서에서 추출한 텍스트를 LLM 컨텍스트 창이나 벡터 저장소에 넣기 좋은 조각으로 나누어 줍니다. 추출 과정에서 함께 나누거나, 이미 가진 텍스트를 별도 명령으로 나눌 수 있습니다. 조각 크기와 겹침을 문자 또는 토크나이저 토큰 단위로 정하고, 마크다운·YAML·주제 경계 방식 중 하나를 고를 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43201,11 +43262,11 @@
           ],
           "use_cases": [
             "텍스트 청크 분할",
-            "RAG 문서 준비",
-            "LLM 문맥 창 맞춤"
+            "RAG 색인 준비",
+            "LLM 입력 크기 조절"
           ]
         },
-        "use_when": "RAG 검색용 벡터 저장소에 넣을 문서를 적절한 크기의 조각으로 나눠야 할 때"
+        "use_when": "PDF나 문서에서 뽑은 긴 텍스트를 RAG 색인이나 LLM 입력에 맞는 크기로 잘라야 할 때"
       }
     },
     "xcl2005/academic-paper-writing-skill:SKILL.md": {
