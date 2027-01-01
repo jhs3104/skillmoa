@@ -3430,32 +3430,32 @@
     "ardia-browser/ardia:plugins/cli/ts/assets/skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "101933d8364cd7bd52e324f3ebf22199e6968251",
+      "skill_md_hash": "4e7c71c8e3ce02232e9e63a0e80471e34bc36de9",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "productivity",
+        "category": "development",
         "code_evidence": "ardia browse script --close <<'EOF'",
         "network_evidence": "return await withTabs(urls, pages => Promise.all(pages.map(async p => ({",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "automation",
-        "summary_ko": "사용자가 열어 둔 Ardia 브라우저의 탭과 로그인 상태를 그대로 이용해 여러 페이지의 제목과 제목 목록을 한 번에 읽어 줍니다. 여러 탭을 병렬로 열고 필요한 결과만 정리해 보여 주며, 작업이 끝나면 쓰지 않은 탭은 닫습니다. 폼 입력, 클릭, 데이터 추출, 스크린샷도 같은 브라우저에서 진행합니다.",
+        "subcategory": "dev-tools",
+        "summary_ko": "사용자가 직접 연 Ardia 브라우저의 탭과 로그인 상태를 그대로 이용해 웹 페이지를 읽고, 폼을 채우고, 클릭하고, 데이터를 추출하고, 스크린샷을 찍는 작업을 셸 명령으로 수행합니다. 여러 페이지의 제목과 제목 태그를 한 번에 모아 비교하는 스크립트 실행, 여러 URL 읽기, 탭 정리처럼 브라우저 작업 전반을 다룹니다. 여러 단계 작업은 ardia repl로, 읽기 위주 작업은 스크립트 한 번 실행으로 나눠 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "general",
-            "researcher"
+            "developer",
+            "general"
           ],
           "use_cases": [
             "웹 페이지 읽기",
-            "폼 입력",
+            "폼 입력 자동화",
             "데이터 추출",
             "스크린샷",
-            "탭 관리"
+            "브라우저 탭 관리"
           ]
         },
-        "use_when": "로그인된 사이트 여러 곳에서 제목이나 표 데이터를 모아 한 번에 비교해야 할 때"
+        "use_when": "로그인해 둔 사이트에서 여러 페이지의 표나 제목을 모아 하나의 결과로 정리해야 할 때"
       }
     },
     "arjitj2/open-pstack:.agents/skills/verify-open-pstack/SKILL.md": {
@@ -25391,17 +25391,17 @@
     "michael-denyer/pstack-claude:plugins/pstack/skills/automate-me/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "98aeb3a90b7bb108aa5570fcadc4383dbdac3628",
+      "skill_md_hash": "4b600ba27f49cfa736c0e9f051e19a0eceef9fae",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "Look recursively for `.claude/skills/**/*-mode/SKILL.md` and `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/*-mode/SKILL.md` matching the user's handle.",
+        "code_evidence": "- Step 1 mines only history since the skill was last edited (`git log -1 --format=%cI <path>`).",
         "network_evidence": "- Process conventions (worktrees, commits, PRs, review/merge tooling)",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "skill-authoring",
-        "summary_ko": "사용자의 대화 기록에서 반복되는 작업 선호와 방식을 찾아, 에이전트가 그 사람의 방식을 따르도록 개인용 모드 스킬의 초안을 만들고 다듬는 과정을 안내합니다. 기록 분석과 질문을 거쳐 섹션을 정리하고, 수정본을 워크트리에서 브랜치로 작업해 PR로 올리는 순서까지 다룹니다. 기존 모드 스킬이 있으면 마지막 수정 이후의 기록만 보고 그 파일을 고칩니다.",
+        "summary_ko": "사용자가 평소 일하는 방식과 선호를 과거 대화 기록에서 찾아 정리하고, 그 내용을 에이전트가 따르도록 개인용 모드 스킬 하나로 만들어 줍니다. 기록에서 반복되는 패턴을 여러 구간에 걸쳐 확인한 뒤 사용자에게 질문해 빠진 부분을 채우고, 초안을 다듬어 수정 사항을 담은 풀 리퀘스트를 엽니다. 이미 있는 모드 스킬이 있으면 새로 만들지 않고 기존 파일을 고쳐 나갑니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -25409,13 +25409,12 @@
             "general"
           ],
           "use_cases": [
-            "개인 작업 방식 스킬 만들기",
-            "대화 기록 분석",
-            "모드 스킬 갱신",
-            "에이전트 응답 스타일 설정"
+            "개인 작업 방식 스킬화",
+            "에이전트 선호 설정",
+            "모드 스킬 갱신"
           ]
         },
-        "use_when": "내 응답 스타일과 작업 방식을 에이전트가 따르도록 개인용 -mode 스킬을 새로 만들거나 최신 기록으로 갱신해야 할 때"
+        "use_when": "내 응답 스타일과 작업 방식을 에이전트가 따르도록 개인 모드 스킬을 만들거나 갱신해야 할 때"
       }
     },
     "michael-denyer/pstack-claude:plugins/pstack/skills/figure-it-out/SKILL.md": {
@@ -33463,29 +33462,30 @@
     "reticlehq/reticle:skills/agentic-tdd/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "41816a05e5e9ea4f1dee86578bbebfd8bb2b1ca4",
+      "skill_md_hash": "06d49615e486479194597f21770d104812532e27",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
-        "network_evidence": "Reticle is driven against the running app; reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
+        "code_evidence": "reticle_run({ tool: \"reticle_record\", sessionId, args: { action: \"start\", name: \"deploy\" } })",
+        "network_evidence": "Predicate reference: `curl https://docs.reticle.sh/predicates.md`. Everything else: `curl https://docs.reticle.sh/llms.txt`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "실행 중인 앱을 대상으로 기대 동작을 먼저 정해 두고, 실패를 확인한 뒤 구현해 같은 검사가 통과하는지 보는 테스트 주도 개발 방식을 안내합니다. UI나 풀스택 기능에서 단위 테스트로 닿지 않는 결과, 예를 들어 버튼 클릭 후 요청과 상태 변화와 배너 표시가 함께 맞는지를 검증하는 데 쓸 수 있습니다. 검증이 끝난 흐름은 저장해 반복 실행하는 회귀 테스트로 남길 수 있습니다.",
+        "summary_ko": "실행 중인 앱을 대상으로 먼저 기대 결과를 정하고, 그 결과가 실패하는 것을 확인한 뒤 구현해 통과시키는 테스트 주도 개발 절차를 안내합니다. 버튼 클릭 뒤 네트워크 요청, 상태 변화, 화면 요소가 함께 맞는지 검증하며, 완성된 흐름은 이후 회귀 테스트로 저장해 다시 실행할 수 있습니다. 단위 테스트로 닿지 않는 UI와 풀스택 동작을 다룰 때 쓰기 좋습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "UI 테스트 주도 개발",
-            "풀스택 기능 검증",
-            "회귀 테스트 저장"
+            "UI 기능 테스트 주도 개발",
+            "E2E 회귀 테스트",
+            "실행 중인 앱 검증"
           ]
         },
-        "use_when": "버튼 클릭 뒤 서버 요청, 상태 변화, 화면 표시가 모두 맞는지 실제 앱에서 먼저 정해 두고 기능을 만들어야 할 때"
+        "use_when": "버튼 클릭 한 번으로 서버 요청, 상태 변화, 화면 표시가 함께 일어나야 하는 UI 기능을 테스트 주도 방식으로 만들어야 할 때"
       }
     },
     "retrocenterspark24/r11-qdhenry-claude-command-suite-seo:SKILL.md": {
@@ -35563,6 +35563,36 @@
           ]
         },
         "use_when": "광고나 레시피 숏폼처럼 여러 샷으로 이어지는 영상에서 등장인물이나 제품 모습을 장면마다 똑같이 유지해야 할 때"
+      }
+    },
+    "seraseraqqq/vfxsmith-skill:skills/pixel-scene-craft/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "286c21383a53401582a4a116a01548dcf0cf7d59",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "python3 \"$SKILL/tools/extract_v7_art_scene.py\" \"$SCENE\"",
+        "network_evidence": "> **Need ready-to-use scenes or combat VFX right away?** Browse pre-built, Strict Static-vs-GIF verified 2.5D playable scene packs (including a free starter scene) at **[vfxsmith.com/scenes/](https://",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "frontend",
+        "summary_ko": "픽셀아트 2.5D 게임 장면을 여러 층의 배경, 움직이는 요소, 가구 등으로 나눠 만들고 브라우저에서 플레이할 수 있는 패키지로 묶어 줍니다. 이동하는 물이나 나무, 불빛은 투명 배경의 반복 GIF로, 움직이지 않는 건물과 바닥은 정적 PNG로 분리되어 나옵니다. 캐릭터는 층 사이 계단을 오가며 길을 찾고, 편집 모드에서 가구를 끌어 배치할 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer",
+            "designer"
+          ],
+          "use_cases": [
+            "2.5D 픽셀 장면 제작",
+            "게임 배경 에셋 분리",
+            "움직이는 GIF 생성",
+            "브라우저 게임 장면 구현"
+          ]
+        },
+        "use_when": "직접 그린 2.5D 픽셀 마을이나 실내 단면도를 움직이는 게임 장면으로 바꿔 배포해야 할 때"
       }
     },
     "sergebulaev/facebook-skills:.codex-marketplace/facebook-skills/skills/fb-audience-insights/SKILL.md": {

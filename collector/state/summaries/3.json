@@ -3611,6 +3611,35 @@
         "use_when": "애니메이션이나 전환 효과가 들어간 UI 코드를 배포 전에 모션 품질 기준으로 점검해야 할 때"
       }
     },
+    "aw3703/batchin-public:skills/batch-jsonl-validator/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "e18f8ac094a07661a1941d22c726bf76b0843b22",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "development",
+        "code_evidence": "PYTHONPATH=packages/batch-tools-python/src python3 -m batchin_batch_tools.cli validate batch_input.jsonl --json",
+        "network_evidence": "Live rates and account entitlements are always read from `GET https://api.batchin.tech/v1/models`.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "dev-tools",
+        "summary_ko": "BatchIn 배치 API에 보낼 JSONL 파일을 제출 전에 검사하는 도구입니다. 잘못된 줄, 중복된 custom_id, 요청 수와 용량 제한 초과를 미리 찾아내고, 큰 파일은 제한에 맞는 조각으로 나눠 줍니다. 요청별 토큰 사용량도 미리 어림해 볼 수 있습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "data"
+          ],
+          "use_cases": [
+            "배치 JSONL 검증",
+            "대량 요청 파일 분할",
+            "토큰 사용량 사전 추정"
+          ]
+        },
+        "use_when": "배치 API에 올리기 전에 JSONL 요청 파일의 형식 오류와 용량 초과를 확인하고 나눠야 할 때"
+      }
+    },
     "awakecoding/openspecs:skills/windows-protocols/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -8000,7 +8029,7 @@
     "cuellarfr/design-skills:skills/design-critique/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "90aef3de8bc8eef0c53345929b0f6865d1616bec",
+      "skill_md_hash": "35c5c8b427fdb8096cd79ff77ca4550158d28781",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -8010,7 +8039,7 @@
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "ui-ux",
-        "summary_ko": "화면이나 디자인을 Nielsen의 10가지 사용성 휴리스틱, UX 법칙, 상호작용 디자인 원칙으로 점검해 문제를 심각도 순으로 정리합니다. 각 지적에는 어떤 원칙에 어긋나는지와 구체적인 개선안이 함께 붙어, 취향이 아닌 근거 있는 피드백을 얻을 수 있습니다. 정보 구조와 UX 라이팅 검토도 함께 다룹니다.",
+        "summary_ko": "화면, 흐름, 목업, 스크린샷이나 실제 페이지를 사용성 휴리스틱과 UX 법칙, 시각 위계 관점에서 점검해 우선순위가 매겨진 개선 사항을 정리해 줍니다. 각 지적에는 실제로 관찰한 내용, 그 원칙, 영향받는 사용자, 구체적인 수정안이 함께 담깁니다. 근거가 없는 부분은 추측하지 않고 확인이 필요한 질문으로 남겨 디자이너와 함께 검토할 수 있습니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -8019,12 +8048,43 @@
           ],
           "use_cases": [
             "UI 디자인 검토",
-            "휴리스틱 평가",
-            "UX 라이팅 점검",
-            "정보 구조 평가"
+            "사용성 휴리스틱 평가",
+            "화면 피드백 정리",
+            "UX 개선 우선순위"
           ]
         },
-        "use_when": "만든 화면의 사용성 문제를 근거와 함께 정리해 개선 우선순위를 정해야 할 때"
+        "use_when": "만든 화면이나 시안이 제대로 작동하는지 사용성 관점에서 검토하고, 우선순위가 있는 수정 목록을 받아야 할 때"
+      }
+    },
+    "cuellarfr/design-skills:skills/interaction-design/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "cd5181bb51e89f6cd1e89778d7a99ea64af9a1ff",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "ui-ux",
+        "summary_ko": "제품을 쓸 때 사용자가 무엇을 하고, 무엇을 보고, 문제가 생기면 어떻게 되는지 정하고 명세로 정리하는 방법을 안내합니다. 객체와 동작을 먼저 정리한 뒤 사용자 흐름, 로딩·빈 화면·오류 같은 상태 목록, 되돌리기와 확인 중 무엇을 고를지 판단하는 기준을 만들 수 있습니다. 이미 있는 화면을 직접 써 보며 불편한 지점을 찾고 심각도를 매기는 감사 절차도 포함합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "designer",
+            "product"
+          ],
+          "use_cases": [
+            "기능 명세 작성",
+            "상태 목록 점검",
+            "UX 감사",
+            "AI 기능 설계",
+            "마이크로인터랙션 설계"
+          ]
+        },
+        "use_when": "화면의 로딩, 실패, 빈 상태 동작이 정해지지 않아 개발 전에 명세를 채워야 할 때"
       }
     },
     "curiositech/some_claude_skills:.claude/skills/ai-engineer/SKILL.md": {
@@ -13570,17 +13630,17 @@
     "gokalpgecekusu/artcraft-skills:artcraft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ab6ac44bd4ffb37315e2adf5e2d07667286cf355",
+      "skill_md_hash": "72eaa47019e8cc10c996921a3709c85914e25426",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "other",
-        "code_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 22 skills",
-        "network_evidence": "npx skills add gokalpgecekusu/artcraft-skills              # all 22 skills",
+        "code_evidence": null,
+        "network_evidence": "- Every app follows the same route ladder: headless CLI (`<app>-cli`) → stdio MCP",
         "requires_external_account": false,
-        "runs_external_code": true,
+        "runs_external_code": false,
         "subcategory": "misc",
-        "summary_ko": "ArtCraft 스킬 모음에서 작업에 맞는 앱 스킬을 골라 불러오는 라우터입니다. 사진 편집, 문서, 표, 영상, 3D CAD 등 원하는 작업을 말하거나 파일 형식을 알려 주면 해당 앱의 스킬을 연결해 줍니다. 여러 앱이 겹칠 때는 어느 쪽이 맞는지 구분 기준을 짚어 주며, 실제 명령과 기능은 선택된 앱 스킬의 내용을 따릅니다.",
+        "summary_ko": "ArtCraft 스킬 모음의 라우터로, 하고 싶은 작업이나 파일 형식을 보고 사진 편집, 문서, 슬라이드, 영상, 3D CAD 등 21개 앱 스킬 중 알맞은 것을 골라 불러옵니다. 여러 앱이 얽힌 작업이면 각 앱 스킬을 따로 불러 파일을 넘기는 순서를 안내합니다. 설치와 업데이트 방법도 함께 다룹니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
@@ -13589,10 +13649,10 @@
           "use_cases": [
             "ArtCraft 앱 선택",
             "스킬 라우팅",
-            "스킬 설치"
+            "ArtCraft 설치와 업데이트"
           ]
         },
-        "use_when": "포토샵 파일, 워드 문서, 슬라이드, 엑셀 표 중 어떤 ArtCraft 앱으로 작업해야 할지 모를 때"
+        "use_when": "포토샵 파일이나 PDF, 엑셀, 슬라이드 등 여러 형식이 섞인 창작 작업에서 어느 ArtCraft 앱을 써야 할지 정해야 할 때"
       }
     },
     "gokapso/agent-skills:skills/integrate-whatsapp-calling/SKILL.md": {
@@ -28328,31 +28388,30 @@
     "openclips/skills:plugins/openclips/skills/add-captions-to-video/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "eb8c725d31acfbe566a485cbb35cea5ac89d9cf0",
+      "skill_md_hash": "451058891441a14a7ec7e457f23ad18e803b56cb",
       "summary": {
         "accesses_network": true,
         "account_evidence": "It needs a key in `OPENCLIPS_API_KEY`, shows its price first and waits for a yes.",
-        "category": "audio",
+        "category": "documents",
         "code_evidence": "openclips add-captions-to-video --input clip.mp4 --names \"OpenClips\"",
         "network_evidence": "The first use fetches an open speech model and the program that runs it, about 520 MB, once.",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "speech",
-        "summary_ko": "말소리가 있는 완성된 영상에 말하는 단어를 화면에 순서대로 띄우고, 같은 시각 정보를 담은 SRT 자막 파일을 함께 만들어 줍니다. 자막이 없는 피드에서 소리 없이 보는 시청자를 위해 쓰이며, 이름이나 숫자가 틀린 곳은 SRT 파일을 고쳐 다시 실행해 바로잡을 수 있습니다. 결과 영상과 SRT는 원본 옆에 저장됩니다.",
+        "subcategory": "presentation",
+        "summary_ko": "말하는 영상을 넣으면 같은 영상에 말소리에 맞춰 단어가 화면에 그려지고, 자막 시간이 담긴 SRT 파일도 함께 만들어집니다. 이름과 숫자가 틀리지 않았는지 SRT 파일에서 먼저 확인한 뒤 배포하라고 안내합니다. 틀린 단어는 SRT 파일을 고쳐 다시 실행하면 새 영상이 만들어집니다. 말하는 언어로만 자막을 쓰며 번역은 하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "marketer",
-            "designer",
-            "general"
+            "designer"
           ],
           "use_cases": [
-            "영상 자막 입히기",
+            "영상 자막 추가",
             "SRT 자막 파일 만들기",
             "숏폼 영상 편집"
           ]
         },
-        "use_when": "말하는 영상을 소리 없이 보는 피드에 올리기 전에 자막을 입히고 SRT 파일도 함께 받아야 할 때"
+        "use_when": "소리 없이 보는 릴스나 숏폼 영상에 말소리를 자막으로 넣어야 할 때"
       }
     },
     "opendcai/datamind:.claude/skills/workspace-retrieve/SKILL.md": {
@@ -31844,17 +31903,17 @@
     "reticlehq/reticle:skills/audit-my-app/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7a80f3e362f28b481034705411c848731bb73ea2",
+      "skill_md_hash": "af954646fadbd063d3d9414ca510f95cd8dfcd9d",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "reticle_run({ tool: \"reticle_verify\", sessionId, args: { action: \"crawl\", maxSteps: 25 } })",
-        "network_evidence": "Full capability reference: `curl https://docs.reticle.sh/capabilities.md`.",
+        "network_evidence": "Reticle drives every reachable control in the running app",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "Reticle로 실행 중인 웹 앱의 화면 요소를 가능한 범위까지 모두 눌러 보고, 반응하지 않는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면 표시가 어긋난 곳을 찾아 정리합니다. 테스트 흐름이 실제로 검사하는 범위도 함께 보여 주어, 아무것도 확인하지 않는 흐름이 얼마나 있는지 알 수 있습니다.",
+        "summary_ko": "실행 중인 웹 앱의 화면 요소를 모두 눌러 보며 동작하지 않는 버튼, 콘솔 오류, 실패한 요청, API 응답과 화면 표시가 어긋난 곳을 찾아 보고합니다. 결과는 문제 있는 항목, 검증되지 않은 항목, 이전부터 있던 오류로 나누어 정리합니다. 코드 구조를 몰라도 점검할 수 있고, 일부만 확인했을 때는 그 사실도 함께 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -31863,12 +31922,12 @@
           ],
           "use_cases": [
             "앱 전체 점검",
-            "릴리스 전 점검",
-            "반응 없는 버튼 찾기",
+            "출시 전 검수",
+            "죽은 버튼 찾기",
             "API와 화면 불일치 확인"
           ]
         },
-        "use_when": "코드 구조를 잘 모르는 웹 앱을 릴리스 전이나 큰 병합 후에 전체적으로 점검해야 할 때"
+        "use_when": "코드를 잘 모르는 앱을 출시 전에 전체 점검하거나, 큰 병합이나 의존성 업데이트 뒤에 정상 동작을 확인해야 할 때"
       }
     },
     "rfxlamia/skillkit:skills/skillkit-help/SKILL.md": {
@@ -43413,6 +43472,11 @@
       "prompt_version": "v6",
       "reason": "reassurance in prose",
       "skill_md_hash": "d61e7a93f4db4e9da90140c97b2369e8583fb80b"
+    },
+    "josuazxz/ricks-clip-skill:skills/brain-snack-animation/SKILL.md": {
+      "prompt_version": "v6",
+      "reason": "stop_reason: max_tokens",
+      "skill_md_hash": "2a8565d349808a7d8f8f091c7ee22531608c5465"
     },
     "langchain-ai/skills-benchmarks:skills/benchmarks/ecosystem-primer/SKILL.md": {
       "prompt_version": "v6",

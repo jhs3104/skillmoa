@@ -14448,6 +14448,35 @@
         "use_when": "기존 Astro 사이트를 v7으로 올리면서 바뀐 설정과 깨지는 코드를 확인해야 할 때"
       }
     },
+    "fahimalmas/sanad-pre-ship-doctor:SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "fab5bf42420d90f69354171e073bc1c63242da76",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "security",
+        "code_evidence": "python scripts/doctor.py \"<TARGET_PATH>\" --format json --html-out \"<OUTPUT_DIR>/pre_ship_report.html\" --svg-out \"<OUTPUT_DIR>/scorecard.svg\" --exit-zero",
+        "network_evidence": "repositories, `.env` setups, MCP configs, third-party `SKILL.md` bundles, and bilingual",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "security-review",
+        "summary_ko": "저장소나 설정 파일을 배포 전에 점검해 비밀값 노출, 보이지 않는 유니코드 문자, 프롬프트 주입 위험, 배포 설정 누락을 찾아 PASS, WARN, BLOCK 판정과 0~100점 점수로 정리합니다. 발견 내용은 값을 가린 상태로 파일과 줄 번호와 함께 보여 주고, 원본 파일은 수정하지 않습니다. 필요하면 SVG 점수표, HTML 대시보드, Markdown 표를 따로 만들어 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "배포 전 보안 점검",
+            "비밀값 노출 검사",
+            "프롬프트 주입 점검",
+            "배포 설정 점검"
+          ]
+        },
+        "use_when": "커밋이나 배포 전에 저장소에 비밀값이나 위험한 설정이 남아 있는지 확인해야 할 때"
+      }
+    },
     "failproofai/failproofai:.agents/skills/mintlify/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -17674,59 +17703,60 @@
     "hermes-labs-ai/lintlang:.agents/skills/lintlang/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d114f83fb1336525557ca32c1bb8029a4ed212d7",
+      "skill_md_hash": "63de179b35c1deb303d28887ece5618843b24477",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
-        "code_evidence": "uvx --from lintlang==1.0.0 lintlang scan --format json -- 'path/to/AGENTS.md'",
-        "network_evidence": "uvx --from lintlang==1.0.0 lintlang --version",
+        "code_evidence": "uvx --from lintlang==1.0.1 lintlang scan --format json -- 'path/to/AGENTS.md'",
+        "network_evidence": "Requires Python 3.10+ and lintlang 1.0.1 on PATH or uvx to fetch that release.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md, 시스템 프롬프트, 도구 설명 등 에이전트 지침 파일을 정적 규칙으로 점검해 모호한 설명, 종료 조건 누락, 출력 형식 혼용, 스키마 불일치를 찾아 줍니다. 여러 지침 파일 사이의 직접적인 충돌도 함께 확인할 수 있습니다. 결과는 PASS, REVIEW, FAIL 판정과 항목별 위치 및 수정 제안으로 정리되며, 검사 과정에서 네트워크 호출이나 모델 호출은 하지 않습니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer",
-            "product"
-          ],
-          "use_cases": [
-            "에이전트 지침 점검",
-            "프롬프트 린팅",
-            "지침 파일 충돌 확인",
-            "MCP 도구 설명 점검"
-          ]
-        },
-        "use_when": "에이전트 지침 파일이 서로 모순되는지 확인하거나, 재시도 제한이 없는 SKILL.md를 배포 전에 점검해야 할 때"
-      }
-    },
-    "hermes-labs-ai/lintlang:integrations/claude-code/skills/lintlang-audit/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "343d7ab5124db6895639a31ad9fcdd01405cf081",
-      "summary": {
-        "accesses_network": true,
-        "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "lintlang scan --format json -- <file> [<file> ...]",
-        "network_evidence": "uvx --from lintlang==1.0.0 lintlang --version",
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "지정한 AI 에이전트 설정, 시스템 프롬프트, 도구 정의 파일을 점검해 모호한 도구 설명, 중단 조건 누락, 스키마와 설명의 불일치, 파일 사이의 직접적인 모순을 찾아 줍니다. 결과는 판정과 심각도별 건수로 먼저 보여 주고, 각 항목의 코드와 위치를 파일별로 정리합니다. 구조와 문장을 기준으로 한 점검이므로 통과 결과를 에이전트의 안전성 보증으로 읽지 않도록 안내합니다.",
+        "summary_ko": "AGENTS.md, CLAUDE.md, GEMINI.md, SKILL.md, 시스템 프롬프트, 에이전트 설정과 MCP 도구 정의를 정적 규칙으로 검사해 모호한 설명, 중단 조건 누락, 출력 형식 혼용, 스키마 불일치를 찾아 줍니다. 지시 파일끼리 정반대되는 문장이 있는지 비교하는 기능도 있으며, 결과는 심각도별 판정과 발견 항목 위치로 정리됩니다. 한 파일씩 또는 지정한 폴더 범위에서 실행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "에이전트 설정 점검",
-            "시스템 프롬프트 린트",
-            "도구 정의 검토"
+            "에이전트 지시 파일 점검",
+            "시스템 프롬프트 검사",
+            "MCP 도구 설명 검사",
+            "지시 파일 충돌 확인"
           ]
         },
-        "use_when": "에이전트 시스템 프롬프트나 도구 정의 파일에서 모호한 도구 설명이나 파일 간 모순이 있는지 확인해야 할 때"
+        "use_when": "에이전트 지시 파일이나 도구 설명이 서로 충돌하거나 재시도 상한과 중단 조건이 빠졌는지 확인해야 할 때"
+      }
+    },
+    "hermes-labs-ai/lintlang:integrations/claude-code/skills/lintlang-audit/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "516a4bf33fa72c141bb4098334311052350c11e0",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "ai-agents",
+        "code_evidence": "lintlang scan --format json -- <file> [<file> ...]",
+        "network_evidence": "uvx --from lintlang==1.0.1 lintlang --version",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "agent-operations",
+        "summary_ko": "AI 에이전트의 시스템 프롬프트, 도구 정의, 설정 파일을 지정하면 LintLang으로 모호한 도구 설명, 멈춤 조건 누락, 스키마와 설명 불일치, 파이썬 안의 프롬프트, 파일 간 직접 모순을 점검해 심각도별 판정과 항목별 위치를 정리해 줍니다. 결과는 규칙 기반 정적 분석으로 나오며, 통과(PASS)가 에이전트의 안전이나 실제 동작을 보장하지는 않는다는 점도 함께 알려 줍니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer",
+            "general"
+          ],
+          "use_cases": [
+            "에이전트 설정 점검",
+            "시스템 프롬프트 검토",
+            "도구 정의 검사",
+            "파일 간 모순 확인"
+          ]
+        },
+        "use_when": "에이전트 설정 YAML이나 시스템 프롬프트 파일을 지정해 도구 설명과 멈춤 조건이 빠지지 않았는지 검사받고 싶을 때"
       }
     },
     "heygen-com/hyperframes-community-skills:skills/p5-paint-animation/SKILL.md": {
@@ -30369,17 +30399,17 @@
     "openclips/skills:plugins/openclips/skills/ad-variants/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b90f8514883d84f0ed5743fe75d5244d0507773a",
+      "skill_md_hash": "e466f1cb3ec7559e5e3c95f6dfd35d752e940ed0",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "A shell, and a key in `OPENCLIPS_API_KEY`: use the command. A key spends top-up credits only.",
+        "account_evidence": "A key in OPENCLIPS_API_KEY is needed for the command, or a hosted server account is needed; the hosted route spends plan and sign-up credits.",
         "category": "marketing",
         "code_evidence": "openclips ad-variants --input bakery.mp4 --until 3.5 --sound new --shots",
-        "network_evidence": "use the hosted server at `https://mcp.openclips.ai`. It also spends plan and sign-up credits.",
+        "network_evidence": "The hosted route at https://mcp.openclips.ai is used when there is no shell or no key.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "advertising",
-        "summary_ko": "완성된 영상 광고 하나를 받아, 처음 몇 초만 새로 만든 오프닝 최대 5개 버전을 돌려줍니다. 오프닝 뒤의 화면과 소리는 원본 그대로 두어, 같은 광고의 도입부만 비교 테스트할 수 있습니다. 각 오프닝은 원본 길이와 같게 맞춰지고, 결과마다 차이점을 드러내는 이름과 간단한 테스트 계획이 붙습니다. 새 화면은 모델이 원본 프레임을 바탕으로 그리므로, 생성된 장면이 제품과 광고 내용에 맞는지 직접 확인해야 합니다.",
+        "summary_ko": "완성된 영상 광고 하나를 받아, 처음 몇 초만 새로 만든 오프닝 최대 5가지 버전을 돌려줍니다. 오프닝 뒤의 장면과 소리는 원래 그대로 유지됩니다. 오프닝마다 새 장면이 따로 생성되므로 전후 비교 테스트에 쓸 수 있고, 결과물을 넘기기 전에 제품이 광고의 주장대로 보이는지 직접 확인하는 절차가 함께 안내됩니다. 먼저 가격이 표시되고 사용자가 승인해야 진행됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -30387,12 +30417,12 @@
             "designer"
           ],
           "use_cases": [
-            "광고 오프닝 A/B 테스트",
-            "영상 광고 첫 장면 교체",
-            "광고 크리에이티브 변형"
+            "광고 영상 오프닝 변형",
+            "A/B 테스트",
+            "영상 도입부 교체"
           ]
         },
-        "use_when": "광고 효과가 떨어져 첫 몇 초만 바꿔 여러 시작 장면을 비교하고 싶을 때"
+        "use_when": "효과가 떨어진 광고의 도입부만 바꿔 여러 오프닝을 비교 테스트하고 싶을 때"
       }
     },
     "openfilm/openfilm:plugins/canvas/skills/canvas/SKILL.md": {
@@ -44535,7 +44565,7 @@
     "zhoy0409-debug/polish-sci-figures:adapters/portable-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "0a0b925e3f66b98d156ffb809075547fc2596337",
+      "skill_md_hash": "eca62aaf17d9a0a730ad4e59ba231595b86a32fd",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -44545,21 +44575,21 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "academic",
-        "summary_ko": "수치 데이터, 보정된 이미지, 편집 가능한 벡터 그림을 받아 과학 논문용 차트와 다패널 도판을 만들고 다듬습니다. 원본 데이터에서 후보 차트를 제안하고, 필요하면 Figure Studio에서 글꼴·색·배치를 편집할 수 있는 프로젝트 파일을 만들어 줍니다. 이미지가 중복 사용되었는지 검사하는 기능도 포함됩니다.",
+        "summary_ko": "데이터 차트, 보정된 이미지, 다중 패널 구성을 받아 출판용 과학 figure를 만들고 다듬는 도구 모음입니다. 표에서 적합한 차트 후보 2~3개를 미리보기로 제시하고, 이미지 중복 여부를 검사하며, 수정 가능한 Figure Studio 프로젝트와 HTML 편집 페이지를 만들어 줍니다. 실행에는 Python 환경과 파일 접근이 필요합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "data"
           ],
           "use_cases": [
-            "과학 논문 그래프 제작",
-            "다패널 도판 구성",
-            "현미경 이미지 보정",
-            "이미지 중복 검사"
+            "과학 그래프 제작",
+            "논문 figure 구성",
+            "이미지 중복 검사",
+            "데이터 차트 생성"
           ]
         },
-        "use_when": "연구 데이터 표를 논문 제출용 그래프와 다패널 도판으로 정리해야 할 때"
+        "use_when": "원시 데이터 표를 논문용 그림으로 바꾸거나, 여러 패널을 한 figure로 조합하고 편집 가능한 파일을 받아야 할 때"
       }
     },
     "zhtyyx/codex-seo:skills/seo-cluster/SKILL.md": {

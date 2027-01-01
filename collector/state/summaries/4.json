@@ -1241,7 +1241,7 @@
     "agent-sh/agnix:skills/agnix/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "1643372c873c7b3544e8bc45200eb3540b24a5d9",
+      "skill_md_hash": "f3cc3f9f16210d259b2ef043cf61dff051b4c5c0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -1251,7 +1251,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude Code, Codex CLI, Cursor 등 여러 AI 코딩 도구의 설정 파일을 점검해 문제를 찾아 줍니다. SKILL.md, CLAUDE.md, 훅, MCP 설정 등을 789개 규칙으로 검사하고, 각 문제의 원인과 해결 방법을 함께 보여 줍니다. 요청하면 안전하게 고칠 수 있는 항목을 자동으로 수정하며, 수정 전에 어떤 내용이 바뀔지 미리 확인할 수도 있습니다.",
+        "summary_ko": "CLAUDE.md, SKILL.md, 훅 설정, MCP 설정 같은 에이전트 설정 파일을 검사해 규칙에 어긋나는 부분을 오류와 경고로 찾아 줍니다. 자동 수정이 가능한 항목은 미리보기로 먼저 확인한 뒤 적용할 수 있고, 수정 후 남은 문제도 다시 점검합니다. 검사 대상 도구를 골라 결과를 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -1261,10 +1261,10 @@
             "에이전트 설정 검사",
             "SKILL.md 검증",
             "CLAUDE.md 점검",
-            "훅 설정 확인"
+            "MCP 설정 검사"
           ]
         },
-        "use_when": "작성한 스킬이나 CLAUDE.md, 훅 설정이 에이전트에서 제대로 동작할지 배포 전에 점검하고 싶을 때"
+        "use_when": "에이전트 설정 파일을 배포하거나 커밋하기 전에 규칙 위반이 없는지 확인해야 할 때"
       }
     },
     "agent37-platform/agent37-skills-collection:plugins/yc-advisor/skills/yc-advisor/SKILL.md": {
@@ -18768,20 +18768,49 @@
         "use_when": "네덜란드 주소 아래의 토양 종류나 지하수위가 궁금하고, 가까운 시추 자료와 건물 높이까지 한 번에 확인해야 할 때"
       }
     },
+    "jaakla/openmapstack-skills:skills/accessibility-analysis/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "11bef10555bee3070954d43ea1e9a0e83c27759b",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "Build the network as `references/walking-access.md` shows.",
+        "network_evidence": "Pin the extract per `references/data-sources.md`. Record the URL, date and",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "market-research",
+        "summary_ko": "OSM 추출본으로 만든 보행 네트워크에서 여러 출발지가 제한 시간 안에 목적지에 걸어서 닿는지 계산합니다. 도달 가능한 목적지 수, 도달 비율, 스냅되지 않은 출발지 수를 보고하며, 결과마다 사용한 추출본, 보행 조건, 속도와 제한 시간을 함께 적습니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "researcher",
+            "data"
+          ],
+          "use_cases": [
+            "보행 접근성 분석",
+            "도달 가능 시설 계산",
+            "OSM 도로망 분석"
+          ]
+        },
+        "use_when": "도시 안에서 주민이 걸어서 공원이나 병원 같은 시설까지 제한 시간 안에 닿는 비율을 계산해야 할 때"
+      }
+    },
     "jaakla/openmapstack-skills:skills/osm-data-analysis/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "316a0471ff7ed078f2ab5c61e6216cff84163627",
+      "skill_md_hash": "a66bc741c8bdd5aade55368e25a12fd6ad92cb4a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "data",
-        "code_evidence": "Write only the outputs the user asks for. Write them at the path the user names, or else into one new directory that you name in the answer.",
-        "network_evidence": "Pin a dated extract. Read the OpenStreetMap section of `references/data-sources.md`, and its part on pinning a dated extract.",
+        "code_evidence": "Run snippets with that directory as the working directory.",
+        "network_evidence": "Record the source URL, the extract date and the SHA-256 of the file.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "data-analysis",
-        "summary_ko": "OpenStreetMap 데이터에서 고정된 날짜의 추출본을 만들고, 태그 기준으로 원하는 지물을 골라 개수를 세어 줍니다. 노드, 닫힌 선, 다중 폴리곤을 조립하고 중복을 제거한 전후 개수를 함께 보고하며, 모든 결과에 추출 날짜와 출처 기록, ODbL 저작자 표시를 남깁니다. 결과는 해당 추출본에만 유효합니다.",
+        "summary_ko": "OpenStreetMap 데이터에서 원하는 지형지물을 추출하고 개수를 세는 작업을 돕습니다. 날짜가 고정된 추출본을 기준으로 태그를 의미에 맞게 매핑하고, 노드·폐곡선·다중다각형을 조립한 뒤 중복을 제거해 결과를 냅니다. 결과에는 사용한 추출본의 출처, 날짜, SHA-256과 ODbL 저작자 표시가 함께 정리됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -18789,14 +18818,14 @@
             "researcher"
           ],
           "use_cases": [
-            "OSM 지물 추출",
-            "지물 개수 집계",
+            "OSM 지형지물 추출",
+            "지형지물 개수 집계",
             "중복 제거",
-            "출처 기록 작성",
+            "출처 기록",
             "ODbL 저작자 표시"
           ]
         },
-        "use_when": "OSM에서 받은 특정 지역의 편의시설이나 건물을 태그 기준으로 세고 출처가 남은 추출본을 만들어야 할 때"
+        "use_when": "OSM에서 편의시설이나 건물 같은 지형지물을 뽑아 중복 없이 개수를 세고, 출처가 기록된 결과를 받아야 할 때"
       }
     },
     "jabrena/plinth:skills/021-problem-framing/SKILL.md": {
@@ -26179,32 +26208,32 @@
     "meowa-ai/meowa-skills:skills/game-assets/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "449263a60b0286f1acaa8350509a906308392e86",
+      "skill_md_hash": "c4fc08522bb237874a414a4d1f989a94e84e3a51",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Cloud AIGC uses `MEOWA_API_KEY` (new meowa.ai accounts include free trial credits).",
-        "category": "development",
+        "account_evidence": null,
+        "category": "design",
         "code_evidence": "python3 <skill-dir>/meowa.py check",
-        "network_evidence": "Cloud AIGC tasks: verifies deps, package integrity, API reachability",
+        "network_evidence": "# Cloud AIGC tasks: verifies deps, package integrity, API reachability, skill version freshness, and API key + balance",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "dev-tools",
-        "summary_ko": "게임 에셋을 만드는 종합 도구 모음입니다. 픽셀 아트와 HD 캐릭터, 프레임 애니메이션, Spine 2D, UI, 타일셋과 텍스처, 이펙트(VFX), 효과음(SFX), 음악과 음성을 다루며 Godot 엔진용 결과물을 내보내는 방식을 안내합니다. 무료 오프라인 도구와 가이드는 계정 없이 쓸 수 있고, 클라우드 생성 기능은 별도 준비가 필요합니다.",
+        "subcategory": "image",
+        "summary_ko": "게임에 쓸 픽셀 아트와 캐릭터 그림, 걷기나 공격 같은 프레임 애니메이션, 타일맵과 질감, UI 요소를 엔진에서 바로 불러올 수 있는 형태로 만들어 줍니다. 효과(VFX)와 효과음을 직접 만들거나 고르는 도구도 들어 있고, 배경 제거와 이미지 나누기 같은 후처리도 함께 다룹니다. 픽셀 아트와 캐릭터 애니메이션 작업에 특히 맞춰져 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
-            "게임 에셋 제작",
-            "픽셀 아트",
-            "프레임 애니메이션",
-            "효과음 생성",
-            "Godot 에셋 내보내기"
+            "픽셀 아트 제작",
+            "캐릭터 프레임 애니메이션",
+            "게임 타일맵 제작",
+            "게임 UI 요소",
+            "게임 효과음"
           ]
         },
-        "use_when": "픽셀 캐릭터의 걸음 애니메이션을 만들어 Godot 프로젝트에 넣어야 할 때"
+        "use_when": "게임에 들어갈 캐릭터 스프라이트나 애니메이션 프레임을 여러 방향과 동작으로 한꺼번에 만들어야 할 때"
       }
     },
     "metalbear-co/mirrord:skills/skills/mirrord-beyond/SKILL.md": {
@@ -27518,6 +27547,63 @@
           ]
         },
         "use_when": "새 기능이나 작은 UX 개선을 개발 전에 문서로 정리하고 작업 목록까지 만들어야 할 때"
+      }
+    },
+    "miron-tech/wholesaler-claude-skills:.claude/skills/comp-analyzer/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "97899e906b801e6d42762097c62f8103b779b7cc",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "research",
+        "code_evidence": "Perplexity MCP — for searching recent sales, market data, and property values",
+        "network_evidence": "Firecrawl MCP — for scraping Zillow, Redfin, Realtor.com, and county assessor sites for detailed comp data",
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "market-research",
+        "summary_ko": "대상 주택 주변의 최근 매매 사례를 찾아 비교 표와 조정 내역을 정리하고, 그 결과로 ARV(수리 후 예상 가치)와 70% 규칙에 따른 최대 매입 가격을 계산해 줍니다. 신뢰도 등급과 한계를 함께 적은 보고서를 만들어, 부동산 도매 거래에서 매입가를 정하거나 매수자에게 설명할 자료로 쓸 수 있습니다. 검색 도구가 없으면 기본 웹 검색과 페이지 읽기로 대신 진행합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "부동산 비교 매매 사례 분석",
+            "ARV 산정",
+            "최대 매입가 계산"
+          ]
+        },
+        "use_when": "도매로 나온 주택의 매입 제안 가격을 정하거나 매수자에게 보여 줄 수리 후 가치 근거가 필요할 때"
+      }
+    },
+    "miron-tech/wholesaler-claude-skills:.claude/skills/conversation-coach/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "bd20134cb46295fe1db53e6aec13c7b333e7811e",
+      "summary": {
+        "accesses_network": false,
+        "account_evidence": null,
+        "category": "marketing",
+        "code_evidence": null,
+        "network_evidence": null,
+        "requires_external_account": false,
+        "runs_external_code": false,
+        "subcategory": "sales",
+        "summary_ko": "판매자와 주고받은 문자, 이메일, 통화 메모를 읽고 판매자의 동기와 감정 상태, 이의 제기 지점을 파악한 뒤 다음에 보낼 메시지를 제안합니다. 왜 그 메시지가 효과적인지 설명하고, 판매자의 예상 답변별 대응과 하지 말아야 할 말도 함께 정리합니다. 부동산 시세나 비교 매물 정보가 있으면 그 자료를 반영해 가격과 접근 방식을 조정합니다.",
+        "tags": {
+          "difficulty": "beginner",
+          "roles": [
+            "general"
+          ],
+          "use_cases": [
+            "판매자 협상 코칭",
+            "부동산 매입 대화",
+            "다음 메시지 작성",
+            "판매자 이의 대응"
+          ]
+        },
+        "use_when": "부동산 매입 판매자와의 대화가 진전되지 않아 다음 메시지를 어떻게 보낼지 고민될 때"
       }
     },
     "mirzaaghazadeh/iphone-duo-skills:skills/iphone-duo-dual-pane-patterns/SKILL.md": {
@@ -34163,17 +34249,17 @@
     "reticlehq/reticle:skills/design-system-compliance/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "811eac64186eb46ae558ea1e70f9f33460549d27",
+      "skill_md_hash": "e7524a7c09f285a92f36c6d228d6bec9341b12a3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "reticle_run({ tool: \"reticle_animations\", args: { sessionId } })",
-        "network_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`.",
+        "code_evidence": "reticle_look({ action: \"page\", sessionId, mode: \"interactive\" })",
+        "network_evidence": "Everything else, one page at a time: `curl https://docs.reticle.sh/llms.txt`. Design token check missing something you needed? `reticle_session { action: \"feedback\" }` with `kind: \"gap\"`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "ui-ux",
-        "summary_ko": "Reticle로 실행 중인 앱의 화면을 읽어, 실제로 적용된 색상과 스타일이 프로젝트의 디자인 토큰과 맞는지 점검합니다. 토큰에 없는 색, 가려져 클릭할 수 없는 컨트롤, 0×0 크기로 보이지 않는 요소, 실행되지 않은 애니메이션을 소스 위치와 함께 찾아 줍니다. 프로젝트에 토큰이 하나도 선언되어 있지 않으면 준수 여부를 판정하지 않고 그 사실을 알려 줍니다.",
+        "summary_ko": "실행 중인 앱에서 실제로 적용된 스타일을 읽어, 프로젝트가 선언한 디자인 토큰과 색상이 맞는지 확인합니다. 토큰에 없는 하드코딩 색상, 클릭할 수 없는 가려진 컨트롤, 실행되지 않은 애니메이션을 찾아 파일과 줄 번호와 함께 보고합니다. 토큰이 하나도 없으면 검사할 대상이 없다는 사실을 먼저 알려줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -34181,42 +34267,41 @@
             "developer"
           ],
           "use_cases": [
-            "디자인 시스템 준수 점검",
-            "UI 스타일 검토",
-            "애니메이션 동작 확인"
+            "디자인 토큰 준수 검사",
+            "하드코딩 색상 찾기",
+            "디자인 리뷰"
           ]
         },
-        "use_when": "컴포넌트를 만들거나 스타일을 바꾼 뒤 디자인 시스템 토큰을 따랐는지 확인해야 할 때"
+        "use_when": "방금 만든 컴포넌트가 디자인 시스템 색상을 따르는지 실제 화면에서 검사해야 할 때"
       }
     },
     "reticlehq/reticle:skills/false-green-tests/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "aa6c1dcb2d21a8c3baf23dc03607e4194d2a793f",
+      "skill_md_hash": "9e2f51d0a3fff1b1e01683a020faa94ad297e9fb",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "reticle_act_and_wait({ sessionId, ref, action: \"click\", until: { kind: \"allOf\", predicates: [",
-        "network_evidence": "Follow the [`reticle`](https://github.com/reticlehq/reticle/blob/main/skills/reticle/SKILL.md) skill: it installs Reticle",
+        "network_evidence": "reticle_observe({ action: \"network\", sessionId, since })",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "Reticle로 실행 중인 앱을 직접 관찰해, 테스트는 통과하지만 실제로는 동작하지 않는 기능을 찾아냅니다. 항상 통과하는 검증, 실제 API 대신 쓰인 목, 화면과 어긋난 상태, 읽히지 않은 응답, 한 번도 실행되지 않은 화면 영역을 차례로 확인합니다. 거짓 초록 테스트가 확인되면 실패 조건을 드러내도록 단언을 고치는 방향을 안내합니다.",
+        "summary_ko": "테스트는 모두 통과하는데 앱은 동작하지 않는 상황을 찾아내는 스킬입니다. 실행 중인 앱에서 버튼 클릭 후 실제 요청, 상태 저장소, 응답 소비 여부를 확인해 테스트 주장과 대조하고, 거짓 통과로 확인된 경우 실패를 놓친 단언을 결과를 검사하는 방식으로 고치도록 안내합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer",
             "data"
           ],
           "use_cases": [
             "거짓 통과 테스트 찾기",
-            "테스트 단언 점검",
-            "UI와 상태 불일치 확인",
-            "테스트 커버리지 점검"
+            "테스트 단언 보강",
+            "E2E 검수"
           ]
         },
-        "use_when": "테스트는 모두 통과하는데 사용자는 기능이 깨졌다고 말하고, 그 테스트를 믿어도 되는지 확인해야 할 때"
+        "use_when": "테스트는 전부 초록인데 사용자가 기능이 깨졌다고 말하거나 버그가 계속 배포될 때"
       }
     },
     "revylai/revyl-cli:examples/omnara/SKILL.md": {
@@ -36386,6 +36471,34 @@
           ]
         },
         "use_when": "SAP BTP 위에서 생성형 AI 모델을 배포하고 사내 문서를 검색해 답하는 RAG 기능을 붙여야 할 때"
+      }
+    },
+    "seeed-projects/seeed-jetson-developtool:skills/openclaw/allxon-setup/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "98c4c5cd4d6c185af59a5746bb9ba94c1d20fe46",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "Allxon DMS 계정을 만들고 인증 메일로 활성화해야 합니다.",
+        "category": "devops",
+        "code_evidence": "sudo wget -qO - \"https://get.allxon.net/linux/standard\" | sudo bash -s",
+        "network_evidence": "ping -c 2 get.allxon.net",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "infrastructure",
+        "summary_ko": "Allxon DMS 에이전트를 NVIDIA Jetson 장치에 설치하고 클라우드 포털에 연결해 원격으로 장치를 모니터링하고 관리할 수 있게 합니다. JetPack 버전과 인터넷 연결을 확인한 뒤, 계정 준비, 에이전트 설치, 페어링 코드 발급, 포털 등록 순서로 단계별로 진행합니다. 실패 시 증상별 대응 방법도 안내합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "Jetson 원격 관리",
+            "에이전트 설치",
+            "장치 페어링"
+          ]
+        },
+        "use_when": "Jetson 장치를 여러 대 원격으로 모니터링하고 관리하기 위해 Allxon 포털에 등록해야 할 때"
       }
     },
     "seekskyworld/open-browser:skills/open-browser/SKILL.md": {
@@ -42056,32 +42169,33 @@
     "wapsyed/aesthetic-science:styles/nature/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "93c475c103fc585b191982ccf7e8a48ae92c8ebb",
+      "skill_md_hash": "2cd11bc2040432fa258e9613c9bcd5e7e9fb01d0",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "Python matplotlib / R ggplot2 code is delivered with every W3 chart; the agent renders figures, videos and HTML pages with headless Chrome and ffmpeg",
-        "network_evidence": "Official GitHub Repository: https://github.com/wapsyed/aesthetic-science",
+        "code_evidence": "G2 (Code-Only) or G3 (Mixed, for schematic/molecular panels), render the Nature News & Views figure purely in Python using this verified architecture:",
+        "network_evidence": "Live Visual Decision Guide & ColorBrewer: https://wapsyed.github.io/aesthetic-science/",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "visual-design",
-        "summary_ko": "논문이나 연구 내용을 Nature News & Views 스타일의 과학 삽화, 차트, 슬라이드, 포스터, 캐러셀, 짧은 설명 영상, 스크롤형 웹 페이지 등으로 바꿔 줍니다. 결과물에는 브랜드나 출처 표기를 넣지 않고, 사용자가 원하면 편집 가능한 PDF 레이어 파일도 만들 수 있습니다. 진행 전에 몇 가지 선택지를 물어 형식과 구성을 정합니다.",
+        "summary_ko": "논문 내용을 Nature News & Views 풍의 과학 삽화, 발표 슬라이드, 카루셀, 포스터, 설명 영상, 인터랙티브 웹페이지로 바꿔 주는 스킬입니다. 생성 방식(AI 이미지 또는 Python 도식)과 편집 가능 여부를 먼저 선택한 뒤 결과물을 만듭니다. 결과물에는 저널이나 스킬 이름을 넣지 않으며, 그림 안에는 과학적 라벨만 남깁니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "designer",
-            "researcher"
+            "researcher",
+            "writer"
           ],
           "use_cases": [
             "과학 삽화 제작",
-            "데이터 차트 제작",
-            "슬라이드 및 포스터 제작",
-            "SNS 캐러셀 제작",
-            "설명 영상 제작"
+            "논문 포스터",
+            "발표 슬라이드",
+            "과학 카루셀",
+            "설명 영상"
           ]
         },
-        "use_when": "연구 논문의 핵심 내용을 학회 발표나 소셜 미디어용 과학 시각 자료로 만들어야 할 때"
+        "use_when": "논문 핵심 내용을 한 장짜리 과학 삽화나 포스터로 정리해 발표 자료에 넣어야 할 때"
       }
     },
     "warpdotdev/oz-for-oss:.agents/skills/dedupe-issue/SKILL.md": {
@@ -43110,7 +43224,7 @@
     "xberg-io/xberg:skills/xberg-batch-extraction/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "74d21402e73eeefcd894df4cda9595dc4ceda748",
+      "skill_md_hash": "68972285e4b1b2a79bfb2194df189efdf01c6e71",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -43120,7 +43234,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "office",
-        "summary_ko": "여러 문서를 한 번에 처리할 때 쓰는 일괄 추출 방법을 설명합니다. 모든 파일에 같은 설정을 적용하고, 동시 처리 수를 제한하며, 파일마다 다른 설정을 덮어쓸 수 있습니다. 일부 파일이 실패해도 나머지는 계속 처리되고, 결과는 JSON 묶음으로 받을 수 있습니다.",
+        "summary_ko": "여러 문서를 한 번에 같은 설정으로 추출하고, 파일마다 다른 옵션을 줄 수 있습니다. 동시에 처리할 파일 수를 제한할 수 있고, 일부 파일이 실패해도 나머지 결과는 JSON 결과 묶음으로 받을 수 있습니다. 결과는 파일과 순서를 맞춰 대응하지 않고 결과 목록에서 확인합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -43129,11 +43243,12 @@
           ],
           "use_cases": [
             "문서 일괄 추출",
-            "PDF 일괄 변환",
-            "JSON 결과 생성"
+            "PDF 텍스트 변환",
+            "OCR 일괄 처리",
+            "문서 자동 변환"
           ]
         },
-        "use_when": "폴더나 글롭으로 지정한 여러 PDF와 문서를 같은 설정으로 한꺼번에 변환해야 할 때"
+        "use_when": "폴더나 glob으로 지정한 수십 개의 PDF, DOCX, XLSX 문서를 같은 OCR·표 추출 설정으로 한꺼번에 텍스트로 바꿔야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/dired/SKILL.md": {

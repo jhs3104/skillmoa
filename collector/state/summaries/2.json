@@ -32,47 +32,46 @@
     "0x0funky/agent-sprite-forge:skills/generate2dmedia/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "8ee39c5f07ac506263ab14c75e0dc64a70192fb3",
+      "skill_md_hash": "04b1ee761619613db56b8097466b373050621b88",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Each provider reads only its own key: `OPENAI_API_KEY`, `GOOGLE_API_KEY` or `GEMINI_API_KEY` (`GOOGLE_API_KEY` wins), `XAI_API_KEY`, `ARK_API_KEY` (BytePlus ModelArk) and `FAL_KEY` (fal.ai)",
-        "category": "ai-agents",
-        "code_evidence": "python \"<skill-dir>/scripts/route_media.py\" image --prompt-file <txt> --reference <png> --size 1024x1024 --out-dir <new>",
-        "network_evidence": "python \"<skill-dir>/scripts/route_media.py\" image --prompt-file <txt> --reference <png> --size 1024x1024 --out-dir <new>",
+        "account_evidence": null,
+        "category": "design",
+        "code_evidence": "Run each tool as one line from the user's project root: `python \"<skill-dir>/scripts/<tool>.py\" ...`.",
+        "network_evidence": "| Poll or download a video or fal.ai job without paying again | `generate_media.py resume --job <out>/job.json` |",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "스프라이트나 2D 게임 자산에 쓸 이미지와 이미지 기반 짧은 영상을 생성합니다. 설정된 API 키가 있으면 해당 서비스를 먼저 쓰고, 없으면 로그인된 로컬 CLI로 대체하며, 실행 경로와 결과 파일의 해시, 비용 추정치를 한 줄로 알려 줍니다. 생성 전에 사용할 경로를 미리 확인하는 옵션과 지출 기록도 제공합니다.",
+        "subcategory": "image",
+        "summary_ko": "Forge 스킬들이 넘겨준 요청에 따라 이미지나 이미지 기반의 짧은 영상 클립을 생성해 주는 생성 계층입니다. 어떤 경로로 만들었는지와 결과 파일의 해시를 함께 알려 주며, 사용할 수 있는 생성 경로가 없으면 그 사실을 돌려줍니다. 기획과 검수는 이 스킬이 하지 않고 호출한 스킬이 맡습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "designer"
+            "designer",
+            "developer"
           ],
           "use_cases": [
             "이미지 생성",
             "이미지 기반 영상 생성",
-            "API 키 설정",
-            "생성 비용 기록"
+            "스프라이트 소재 제작"
           ]
         },
-        "use_when": "2D 게임 스프라이트에 쓸 이미지를 생성하거나 정지 이미지를 짧은 영상으로 만들어야 할 때"
+        "use_when": "Forge 스킬이 스프라이트나 맵에 쓸 이미지를 생성하거나, 승인된 정지 이미지를 영상으로 움직여야 할 때"
       }
     },
     "0x0funky/agent-sprite-forge:skills/video2dsprite/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "ecbb3874dc14379bdb6f6af026705a3bc2fd26ee",
+      "skill_md_hash": "92fe4666a8041a81d038fcdaa452f3df33517e36",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "The configured key is the owner's consent, so there is no per-call question.",
+        "account_evidence": "The configured key is the owner's consent, so there is no per-call question. `--last-frame <still>` pins idle and attack clips to end on their first pose.",
         "category": "design",
         "code_evidence": "python \"<skill-dir>/scripts/sprite_set.py\" run --plan <set>/set_plan.json",
         "network_evidence": "Clips come from generate2dmedia `route_media.py`, then:",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "image",
-        "summary_ko": "하나의 승인된 원본 캐릭터 이미지에서 idle, walk, run, attack 등 동작별 영상 클립을 만들고, 배경을 제거하고 프레임을 정렬해 게임에 쓸 스프라이트 세트로 묶어 줍니다. 각 동작은 수치 검사와 육안 검토를 거쳐 승인하거나 다시 생성할 수 있으며, 결과는 PNG, 투명 WebM, 패킹된 MP4와 엔진용 메타데이터로 나옵니다. 이미 가진 영상 클립을 스프라이트로 바꾸는 작업도 할 수 있습니다.",
+        "summary_ko": "하나의 승인된 마스터 이미지로 캐릭터의 대기, 걷기, 달리기, 공격, 점프, 피격 같은 동작별 영상을 만들고, 배경을 따내고 프레임을 정렬해 게임에 쓸 스프라이트 세트로 묶어 줍니다. 각 동작은 검수와 재생성을 거쳐 고정 캔버스 프레임, 투명 WebM, iPhone용 패킹 MP4, PNG 대체본과 엔진 메타데이터로 내보내며, 기존 영상 클립도 같은 방식으로 처리합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -80,13 +79,13 @@
             "designer"
           ],
           "use_cases": [
-            "캐릭터 스프라이트 애니메이션",
-            "2D 게임 애니메이션",
+            "캐릭터 애니메이션",
+            "스프라이트 시트",
             "영상에서 스프라이트 추출",
-            "투명 WebM 제작"
+            "게임 에셋 제작"
           ]
         },
-        "use_when": "승인한 캐릭터 한 장으로 걷기, 공격, 피격 등 게임용 애니메이션 세트를 만들어야 할 때"
+        "use_when": "한 캐릭터의 승인된 그림으로 걷기, 공격 등 여러 동작을 게임용 애니메이션 스프라이트로 만들어야 할 때"
       }
     },
     "0xe1337/thesis-figure-skill:skills/thesis-figure-grill/SKILL.md": {
@@ -11627,31 +11626,31 @@
     "denissergeevitch/ex-ussr-kinship-research:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "7b89d3cd619450dbceccd6545f8cfd5086824166",
+      "skill_md_hash": "a3b41b90e0836082f25870e65ffe7537dee80d21",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "research",
-        "code_evidence": "python3 \"/path/to/installed-skill/scripts/hash_artifact.py\" \"/path/to/file\"",
-        "network_evidence": "Check the [canonical repository](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) once at research start.",
+        "code_evidence": "Run `python3 \"/path/to/installed-skill/scripts/init_case.py\"` with --case-dir to initialize the case, as in Step 2 of the workflow.",
+        "network_evidence": "Use web search, catalogues/APIs and browser as permitted (for regional histories/vanished settlements see `references/field-lessons.md` §5).",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "web-research",
-        "summary_ko": "구소련 지역과 러시아 제국의 교회 기록, 호적, 군 기록, 이주와 강제이주 기록을 찾아 가계를 조사하는 스킬입니다. 동명이인을 구분하고 자료마다 출처와 신뢰도를 나누어 기록하며, 결론에는 확정, 단일 근거, 가설 같은 상태를 붙여 최종 보고서를 만듭니다. 기존 가계도는 단서로 검토하고, 요청하면 출처가 달린 GEDCOM 파일을 내보냅니다.",
+        "subcategory": "academic",
+        "summary_ko": "구소련과 러시아제국 지역의 가족사를 조사하고 친척 관계 주장을 검증하는 스킬입니다. 교회 기록, 민적, 군 기록, 이주와 강제이주 기록, 미색인 스캔 등을 찾아 동명이인을 구별하고, 출처가 남은 근거 사슬을 만들어 결과를 정리합니다. 요청하면 출처가 표시된 GEDCOM 가계도 파일도 만듭니다. 살아 있는 사람의 현재 연락처 추적과 독립 확인 없는 생물학적 혈연 단정은 다루지 않습니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "researcher",
             "general"
           ],
           "use_cases": [
-            "가계 조사",
-            "구소련 기록 검색",
-            "족보 관계 검증",
+            "가족사 조사",
+            "친척 관계 검증",
+            "교회 기록 검색",
             "GEDCOM 내보내기"
           ]
         },
-        "use_when": "구소련이나 러시아 제국 지역 출신 조상의 교회 기록과 호적을 찾아 동명이인을 구분하고 족보 관계를 검증해야 할 때"
+        "use_when": "구소련 지역 출신 조상의 기록을 찾아 친척 관계가 실제로 맞는지 증거와 함께 확인하고 싶을 때"
       }
     },
     "denysdovhan/home-assistant-developer:skills/home-assistant-card/SKILL.md": {
@@ -17992,29 +17991,30 @@
     "hashgraph-online/awesome-codex-plugins:.agents/skills/list-my-plugin/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "41f5533f9b85da69ff17f809614668748588fc0e",
+      "skill_md_hash": "a96e2ef5d3a6836c0db27929e13fbd2a1aab625c",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "python3 scripts/check-alphabetical.py README.md --base-ref origin/main",
+        "code_evidence": "pipx run --spec \"plugin-scanner==3.63.0\" plugin-scanner scan . --format text",
         "network_evidence": "pipx run --spec \"plugin-scanner==3.63.0\" plugin-scanner scan . --format text",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "project-management",
-        "summary_ko": "Codex 플러그인을 awesome-codex-plugins 목록의 README에 한 줄로 추가하는 절차를 안내합니다. 중복 등록 여부를 확인하고, 플러그인 저장소의 매니페스트와 필수 파일을 점검한 뒤, 알파벳 순서에 맞는 위치에 항목을 넣고 로컬 검사를 돌립니다. 마지막에 커밋과 풀 리퀘스트 제출, 소유자가 이어서 할 일을 정리해 줍니다.",
+        "summary_ko": "Codex 플러그인 저장소의 README 목록에 플러그인 한 줄을 추가하는 절차를 안내합니다. 중복 등록 여부를 확인하고, 플러그인 저장소의 필수 파일과 보안 점검 항목을 살핀 뒤, 알파벳 순서에 맞는 위치에 한 문장짜리 항목을 넣고 순서 검사를 돌립니다. 마지막에 PR에 필요한 브랜치와 제목을 정리해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Codex 플러그인 목록 등록",
-            "README 항목 추가",
-            "풀 리퀘스트 준비"
+            "플러그인 목록 등록",
+            "README 수정",
+            "PR 준비",
+            "보안 점검"
           ]
         },
-        "use_when": "내 Codex 플러그인을 awesome-codex-plugins 디렉터리 README에 등록하고 싶을 때"
+        "use_when": "내가 만든 Codex 플러그인을 awesome-codex-plugins 목록에 올리고 싶을 때"
       }
     },
     "hashicorp/agent-skills:plugins/packer/skills/aws-ami-builder/SKILL.md": {
@@ -26732,6 +26732,35 @@
         "use_when": "여러 AI 코딩 도구가 같은 저장소 규칙을 읽도록 CLAUDE.md를 AGENTS.md로 옮기고 싶을 때"
       }
     },
+    "mcollina/skills:skills/npm-trusted-publishing/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "675241ec429215534b04a83512e0d0b1c29b6a1c",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": "registering a trusted publisher needs an interactive npm login and a 2FA code",
+        "category": "devops",
+        "code_evidence": "./scripts/setup-trusted-publishing.sh --run -f version=0.1.0",
+        "network_evidence": "gh workflow run publish.yml -f version=0.1.0",
+        "requires_external_account": true,
+        "runs_external_code": true,
+        "subcategory": "deployment",
+        "summary_ko": "npm 패키지를 GitHub Actions에서 토큰 없이 배포하도록 trusted publishing(OIDC)을 설정해 줍니다. 배포 워크플로 작성, 새 패키지용 placeholder 생성, 신뢰 publisher 등록 절차를 안내하고, 배포 전 tarball 검증과 dry run 입력도 함께 구성합니다. npm 2FA 로그인은 사용자가 직접 진행합니다.",
+        "tags": {
+          "difficulty": "intermediate",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "npm 배포 자동화",
+            "NPM_TOKEN 제거",
+            "GitHub Actions 릴리스 워크플로",
+            "OIDC 배포 설정"
+          ]
+        },
+        "use_when": "npm 패키지 배포에서 NPM_TOKEN 시크릿을 없애고 GitHub Actions에서 토큰 없이 릴리스하고 싶을 때"
+      }
+    },
     "mcp-use/mcp-use:skills/mcp-builder/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -27232,30 +27261,29 @@
     "michael-denyer/pstack-claude:plugins/pstack/skills/create-verification-skill/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "efa0302858b235e0ae271faf6a9da64025a58440",
+      "skill_md_hash": "896f1c8dafc8c67e8c6dfe666b537f51918d3fac",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
         "code_evidence": "Run its own instructions end to end once: launch, doctor, drive ONE mapped feature",
-        "network_evidence": "Launch must reach a usable state from an empty data dir, including any migrations and seed data.",
+        "network_evidence": "launch means build the binary (or install deps) once,",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "qa",
-        "summary_ko": "프로젝트 저장소를 살펴 앱을 실제 사용자처럼 실행하고 기능을 검증하는 프로젝트 전용 검증 스킬을 만듭니다. 앱 시작, 상태 점검, 기능 조작, 증거 수집, 정리 절차를 저장소에 맞춰 적고, 주요 기능 목록도 함께 만들어 이후 실행이 기능을 이어서 검증할 수 있게 합니다. 만든 스킬은 한 기능을 끝까지 실행해 증거가 정리 후에도 남는지 확인한 뒤 전달합니다.",
+        "summary_ko": "프로젝트 저장소를 읽어 앱을 실행하고 사용자처럼 기능을 조작해 결과를 확인하는 검증 스킬을 만들어 줍니다. 실행 준비 상태 점검, 기능별 조작 절차, 증거 캡처, 정리 단계를 갖추며, 주요 기능 3~5개의 사용자 경로 지도도 함께 만듭니다. 생성한 스킬은 한 번 끝까지 실행해 본 뒤 넘겨줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "앱 동작 검증",
-            "기능 검수 절차 생성",
-            "검증 증거 수집",
-            "프로젝트 전용 스킬 작성"
+            "기능 검증 스킬 생성",
+            "E2E 동작 증명",
+            "검증 절차 문서화"
           ]
         },
-        "use_when": "프로젝트에 UI, CLI, 서비스 동작을 스크립트로 증명할 방법이 없어 저장소 전용 검증 스킬이 필요할 때"
+        "use_when": "앱이나 CLI의 기능이 실제로 동작하는지 사용자처럼 실행해 증명할 스킬이 프로젝트에 없어서 새로 만들어야 할 때"
       }
     },
     "michaelshimeles/eveclaw:.agents/skills/testing-eve-web/SKILL.md": {
@@ -29316,31 +29344,31 @@
     "neondatabase/agent-skills:plugins/antigravity/skills/neon-functions/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "05bac50ba8d597e6eb523b9c3447a8cc0a77eccd",
+      "skill_md_hash": "6028fa4bb00bce896dcbf0ed130337b6c21dbf67",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Neon Functions is currently available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`. Confirm the user's Neon project is in one of these regions.",
+        "account_evidence": "Needs a project in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, or `aws-ap-southeast-1`.",
         "category": "development",
-        "code_evidence": "neon dev      # serves every function in neon.ts with hot reload; injects DATABASE_URL & friends",
-        "network_evidence": "Neon Functions is currently available in `aws-us-east-2`, `aws-us-east-1`, `aws-eu-central-1`, and `aws-ap-southeast-1`.",
+        "code_evidence": "neon dev                    # serves every Function in neon.ts with hot reload and the branch's variables",
+        "network_evidence": "Neon Functions ... It gets a public HTTPS URL, scales out under load, and scales to zero when idle.",
         "requires_external_account": true,
         "runs_external_code": true,
         "subcategory": "backend",
-        "summary_ko": "Neon 브랜치에서 JavaScript·TypeScript로 작성한 HTTP 엔드포인트나 풀스택 앱을 실행하도록 도와줍니다. 함수마다 공개 HTTPS 주소가 생기고, 데이터베이스 옆에서 요청을 처리하며, neon.ts에 함수와 환경 변수를 선언해 로컬 개발과 배포까지 안내합니다. 인증, 웹소켓, SSE, 예약 실행 트리거, MCP 서버 구성 방법도 함께 다룹니다.",
+        "summary_ko": "Neon 데이터베이스 옆에서 동작하는 JavaScript·TypeScript 백엔드를 만들고 배포하는 방법을 안내합니다. Hono로 REST API와 Postgres 연결을 구성하고, 웹훅, 예약 작업, 스트리밍 에이전트, WebSocket, SSE 같은 서버 기능을 다룹니다. 배포 후에는 공개 URL을 확인하고 로그를 조회하는 절차까지 포함합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "서버리스 API 배포",
-            "백엔드 구축",
-            "Postgres 연동 API",
-            "예약 실행 함수",
-            "MCP 서버 구축"
+            "REST API 구축",
+            "Postgres 연결 백엔드",
+            "웹훅 처리",
+            "예약 작업 실행",
+            "서버리스 배포"
           ]
         },
-        "use_when": "Neon 데이터베이스와 함께 쓸 REST API나 백엔드를 서버리스로 만들고 배포해야 할 때"
+        "use_when": "Neon 데이터베이스와 함께 쓸 API나 웹훅, 예약 작업을 서버 쪽에 새로 만들어야 할 때"
       }
     },
     "nesbo/dotnet-claude-code-skills:bdd-dotnet/SKILL.md": {
@@ -34438,7 +34466,7 @@
     "reticlehq/reticle:skills/debug-broken-ui/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "94949a9d27c93da22c8bc724c8b4de0ea1ac17bf",
+      "skill_md_hash": "604c6c9e24c714f0eac3e404060ac6eb21b3e036",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -34448,19 +34476,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "Reticle로 실행 중인 웹 앱에서 버튼 클릭이나 폼 제출 한 번의 결과를 재현해, 요청, 콘솔, 상태 저장소, 화면 요소의 변화를 함께 살펴보고 원인이 있을 만한 파일과 줄 번호를 찾아 줍니다. 콘솔에 오류가 없고 코드도 맞아 보일 때 어디를 열어 봐야 하는지 알려 주는 것이 목적이며, 수정 후에는 같은 조건으로 다시 검증하도록 안내합니다.",
+        "summary_ko": "동작 중인 웹 앱에서 버튼이 반응하지 않거나 폼이 제출되지 않고 데이터가 나오지 않는 문제의 원인을 좁혀 줍니다. 클릭, 요청, 상태 저장소, 콘솔을 함께 살펴 무엇이 어긋났는지 확인하고, 코드를 다시 읽는 대신 열어볼 파일과 줄 위치를 알려 줍니다. 수정 후에는 같은 흐름을 다시 검증해 문제가 실제로 해결됐는지 확인하도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "웹 앱 버그 원인 찾기",
-            "버튼 무반응 진단",
-            "상태 불일치 확인"
+            "웹 앱 버그 추적",
+            "UI 무반응 원인 찾기",
+            "상태 불일치 디버깅",
+            "API 실패 확인"
           ]
         },
-        "use_when": "콘솔에는 오류가 없는데 버튼이 반응하지 않거나 데이터가 로드되지 않아 코드 리뷰로는 원인을 찾지 못할 때"
+        "use_when": "버튼을 눌러도 반응이 없거나 폼 제출과 데이터 로딩이 실패하는데 코드 리뷰에서는 문제가 없다고 나올 때"
       }
     },
     "reymerekar7/rm-skills:skills/gmail-triage/SKILL.md": {
@@ -40374,17 +40403,17 @@
     "thedotmack/claude-mem:claude-mem-cursor/skills/agent-cost-report/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "acad72fb914e6434c8d9f73b18867be65870e22e",
+      "skill_md_hash": "ee151b053da004b2b04af0ef286ab02d104864a3",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "ai-agents",
         "code_evidence": "python3 \"${CLAUDE_SKILL_DIR}/scripts/acr.py\" …",
-        "network_evidence": "python3 scripts/acr.py prices --out $OUT",
+        "network_evidence": "Prices are OpenRouter public list prices per million tokens, fetched at run time",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Claude Code 대화 기록의 토큰 사용량을 OpenRouter 공개 단가로 환산해, 기본적으로 오늘을 제외한 최근 7일 동안 에이전트 작업의 예상 비용을 보고서로 만듭니다. 작업 항목별 비용과 낭비된 비용, 완료된 결과를 정리하고 HTML과 JSON, CSV 파일을 함께 만들며, 비용은 추정치로 표시됩니다. 작업 제목과 실패 유형은 검토 단계에서 확인하고 고칩니다.",
+        "summary_ko": "Claude Code 대화 기록의 토큰 사용량을 OpenRouter 공개 단가로 환산해, 지정한 기간(기본은 오늘 전 최근 7일, 태평양 시간 기준)의 에이전트 작업별 비용과 낭비 내역을 정리합니다. 결과는 HTML·PDF 보고서와 JSON, CSV, 근거 파일로 나오며, 비용은 추정치로 표시됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -40392,12 +40421,12 @@
             "product"
           ],
           "use_cases": [
-            "에이전트 비용 보고서",
-            "작업 결과당 비용 분석",
-            "실패 및 낭비 분석"
+            "에이전트 비용 보고",
+            "작업별 비용 분석",
+            "낭비 원인 파악"
           ]
         },
-        "use_when": "팀 에이전트 작업에 비용이 얼마나 들었고 결과물 하나당 얼마였는지 관리자에게 보고해야 할 때"
+        "use_when": "지난 한 주 동안 에이전트가 작업별로 얼마를 썼고 어디서 낭비됐는지 관리자에게 보고해야 할 때"
       }
     },
     "thedotmack/claude-mem:claude-mem-cursor/skills/install/SKILL.md": {
@@ -44208,17 +44237,17 @@
     "xberg-io/xberg:skills/xberg/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "6335bacf91bb4321d3266c87553ae6e59ddfb240",
+      "skill_md_hash": "9295f53016bb3633769294f6642c8a3f451508da",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "npm install @xberg-io/xberg",
+        "code_evidence": "pip install xberg",
         "network_evidence": "npm install @xberg-io/xberg",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "PDF, Office 문서, 이미지, HTML, 이메일, 압축 파일, 논문 등 여러 형식의 문서에서 본문 텍스트, 표, 메타데이터, 이미지를 뽑아내는 코드를 Python, Node.js, Rust, CLI로 작성하도록 도와줍니다. 설치 방법, 동기·비동기 추출, OCR과 청킹 같은 설정, 여러 파일 일괄 처리, 오류 처리 방식을 각 언어 예시와 함께 안내합니다. 결과는 ExtractionResult 구조로 받는다는 점과 언어별 설정 이름 차이도 정리해 줍니다.",
+        "summary_ko": "PDF, Word, 스프레드시트, 이미지, HTML, 이메일, 압축 파일 등 여러 문서 형식에서 텍스트, 표, 메타데이터, 이미지를 추출하는 코드를 Python, Node.js, Rust, CLI로 작성하는 방법을 안내합니다. OCR 설정, 청킹, 출력 형식 지정, 여러 파일을 한 번에 처리하는 배치 추출, 오류 처리 방식을 다룹니다. 추출 결과는 문서별로 내용과 표, 메타데이터를 담은 형태로 돌려받게 됩니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -44228,11 +44257,12 @@
           "use_cases": [
             "문서 텍스트 추출",
             "표 추출",
-            "OCR 설정",
-            "일괄 문서 처리"
+            "OCR 처리",
+            "배치 문서 처리",
+            "문서 청킹"
           ]
         },
-        "use_when": "여러 형식의 문서에서 텍스트와 표를 뽑아 Python이나 Node.js 프로그램에 넣어야 할 때"
+        "use_when": "여러 형식의 문서에서 본문과 표를 뽑아 RAG나 분석용 데이터로 바꾸는 코드를 작성해야 할 때"
       }
     },
     "xenodium/emacs-skills:skills/describe/SKILL.md": {
