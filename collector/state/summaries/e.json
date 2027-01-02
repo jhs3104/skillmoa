@@ -12481,31 +12481,30 @@
     "e2e-inc/e2e:skills/e2e/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "66ea181c91331e1e1f4d97399cc3ca4c71aadf29",
+      "skill_md_hash": "2b9d93d77f835076390765297b99c630a81b0c29",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "testing",
-        "code_evidence": "rerun only the failing test with `npx e2e run tests/<file>.e2e.ts:<line> --action-timeout 5000 --retries 0`",
-        "network_evidence": "online at https://e2e.com/docs when e2e is not installed yet",
+        "code_evidence": "Commands in this skill use `npx --no-install e2e`, which stops instead of downloading a missing e2e.",
+        "network_evidence": "Agent steps can send page text and screenshots to the configured model provider.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "browser-testing",
-        "summary_ko": "e2e 도구로 웹, 모바일, 데스크톱, Electron 앱의 end-to-end 테스트를 작성하고 실행하며 실패 원인을 추적합니다. 에이전트 단계와 정확한 요소 검증을 섞어 화면 흐름을 검사하고, 기존 Playwright나 Cypress 테스트를 단계적으로 옮기는 일도 다룹니다. 실행 중인 앱을 MCP로 직접 조작하거나 탐색형 버그 점검을 진행할 수도 있습니다.",
+        "summary_ko": "e2e로 웹, 모바일, 데스크톱, Electron 앱의 종단간 테스트를 작성하고 실행하며 실패 원인을 찾아 고칩니다. 에이전트 단계(agent.act 등)와 locator 검증을 섞어 사용자 흐름을 테스트하고, 기존 테스트 스위트를 e2e로 옮기는 작업도 다룹니다. 또한 e2e MCP로 실행 중인 앱을 직접 조작해 점검하고, e2e explore로 영역별 버그 탐색을 진행합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "developer",
-            "product"
+            "developer"
           ],
           "use_cases": [
             "E2E 테스트 작성",
             "테스트 스위트 마이그레이션",
-            "탐색형 버그 점검",
-            "실패 테스트 디버깅"
+            "라이브 앱 점검",
+            "버그 탐색"
           ]
         },
-        "use_when": "기존 테스트 스위트를 e2e로 옮기거나 웹·모바일 화면의 주요 흐름을 자동 테스트로 만들어야 할 때"
+        "use_when": "웹이나 모바일 앱의 UI 테스트를 e2e로 새로 작성하거나 기존 Playwright, Cypress 스위트를 옮겨야 할 때"
       }
     },
     "eachlabs/skills:skills/eachlabs-face-swap/SKILL.md": {
@@ -13304,17 +13303,17 @@
     "everyinc/compound-engineering-plugin:skills/ce-debug/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "558fc07acf44a9d9909d2c51d3d46266b567e0ad",
+      "skill_md_hash": "a5475e0ba810da5b837f85f5722ffc93c64b5686",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "Check `git status`; if the user has unstaged work in files that need modification, confirm before editing.",
-        "network_evidence": "**invoke the `ce-commit-push-pr` skill with `branding:on`.**",
+        "network_evidence": "invoke the `ce-commit-push-pr` skill with `branding:on`.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "debugging",
-        "summary_ko": "Compound Engineering 플러그인의 디버깅 스킬로, 실패하거나 느려진 동작의 근본 원인을 트리거부터 증상까지 파일과 줄 번호를 붙인 인과 사슬로 정리합니다. 원인이 확인되면 사용자가 고른 경우에 한해 테스트를 먼저 작성하는 방식으로 수정하고, 수정 내용과 검증 결과를 요약하거나 PR로 넘깁니다. 가설이 계속 빗나가면 무작정 고치지 않고 왜 원인을 찾지 못하는지부터 진단합니다.",
+        "summary_ko": "compound-engineering 플러그인의 디버깅 스킬입니다. 실패하거나 느려진 동작을 트리거부터 증상까지 이어지는 인과 사슬로 추적해 근본 원인을 file:line 근거와 함께 정리합니다. 원인이 확정되면 테스트를 먼저 작성한 뒤 수정하고, 수정 내용과 검증 결과, 남은 한계를 요약해 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -13322,12 +13321,11 @@
           ],
           "use_cases": [
             "버그 원인 분석",
-            "실패 테스트 수정",
-            "성능 저하 진단",
-            "회귀 테스트 작성"
+            "회귀 테스트 작성",
+            "실패 동작 수정"
           ]
         },
-        "use_when": "재현되는 오류나 느려진 기능의 원인을 찾고, 필요하면 회귀 테스트와 함께 고쳐야 할 때"
+        "use_when": "실패하는 테스트나 느려진 기능의 원인을 찾아 회귀 테스트와 함께 고쳐야 할 때"
       }
     },
     "everyinc/product-launch-video:.claude/skills/product-launch-video/SKILL.md": {
@@ -13480,7 +13478,7 @@
     "ezrover/esp32-ai-agent-skill:skills/esp32/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "a06433b664cfd6ad368f4c12493a1287f299ecb9",
+      "skill_md_hash": "017cfeac9cdb4c21b8454bbb7fb7d3c53bcfcf45",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -13490,20 +13488,20 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "ESP32 계열 칩의 핀 배치를 점검해 부팅 실패나 플래시·PSRAM 충돌을 막고, ESP-IDF, Arduino-ESP32, PlatformIO, Rust esp-hal 중 맞는 환경에 맞춘 초기화 코드와 핀 배정표를 정리해 줍니다. 빌드, 플래시, 부팅 오류가 났을 때는 관련 자료를 바탕으로 원인을 좁히는 순서도 안내합니다.",
+        "summary_ko": "ESP32 계열 칩의 핀 배치, 펌웨어 설정, 빌드와 플래시 문제를 ESP-IDF, Arduino-ESP32, PlatformIO, Rust esp-hal 환경에 맞춰 안내하는 에이전트 스킬입니다. 핀 설정을 검사해 부트 핀이나 PSRAM 점유 같은 충돌을 찾고, 별도 부품 없이 칩 내장 기능으로 대체할 수 있는지도 확인합니다. 결과로 핀 할당표와 초기화 코드, 설정 조각을 받을 수 있습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "ESP32 핀 배치",
-            "펌웨어 초기화 코드",
-            "부팅 오류 진단",
-            "LVGL 디스플레이 연동"
+            "ESP32 펌웨어 개발",
+            "핀 배치 검증",
+            "부품 절감 설계",
+            "빌드 오류 진단"
           ]
         },
-        "use_when": "ESP32 보드에 센서와 디스플레이를 연결할 핀을 정해야 하거나 부팅·플래시 오류를 고쳐야 할 때"
+        "use_when": "ESP32 보드에 센서와 디스플레이를 연결하면서 핀 충돌과 부트 문제를 미리 확인해야 할 때"
       }
     },
     "f/family-migration-story:skills/family-migration-story/SKILL.md": {
@@ -17429,36 +17427,35 @@
     "haowjy/creative-writing-skills:skills/arc-loop/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "017fefae81a3342c725b64261c88dbe5fa1fcd39",
+      "skill_md_hash": "fa0e7958e22f87ab5fb8136ba0b17ce4e8aef7c7",
       "summary": {
-        "accesses_network": false,
+        "accesses_network": true,
         "account_evidence": null,
         "category": "writing",
         "code_evidence": null,
-        "network_evidence": null,
+        "network_evidence": "handled the same kind of arc (one `web-researcher` each, loading",
         "requires_external_account": false,
         "runs_external_code": false,
         "subcategory": "drafting",
-        "summary_ko": "작가가 승인한 아크의 기준선을 먼저 정한 뒤, 여러 장에 걸친 전체 이야기를 빠르게 초고로 쓰고 마지막에 한꺼번에 점검하는 스킬입니다. 1장으로 문체를 먼저 확정하고, 이후 장은 순서대로 초고를 쓰면서 중간중간 흐름과 설정의 모순을 살펴봅니다. 결과물은 아크 전체를 훑어본 뒤 작가가 손볼 결정 지도로 정리됩니다.",
+        "summary_ko": "작가와 먼저 설계도(Blueprint)를 정하고 1장의 문체를 확인한 뒤, 이후 장들을 순서대로 빠르게 초고로 써서 한 권 분량 이야기의 전체 흐름을 찾아갑니다. 초고가 끝나면 전체 호를 비평과 독자 시뮬레이션으로 점검하고, 작가가 직접 판단할 결정 지도를 정리합니다. 장마다 다듬기를 반복하지 않고 설정 변경은 기록해 두었다가 나중에 반영합니다.",
         "tags": {
-          "difficulty": "advanced",
+          "difficulty": "intermediate",
           "roles": [
-            "writer",
-            "general"
+            "writer"
           ],
           "use_cases": [
             "장편 초고 작성",
-            "연재 구성 설계",
-            "전체 아크 점검"
+            "이야기 구조 설계",
+            "연재 소설 기획"
           ]
         },
-        "use_when": "여러 장짜리 연재나 책의 전체 구조를 잡고 초고를 한 번에 뽑아 보고 싶을 때"
+        "use_when": "여러 장으로 이루어진 이야기 한 권을 설계부터 초고까지 빠르게 끝내 보고 싶은데, 1장 문체가 마음에 드는지 먼저 확인하고 싶을 때"
       }
     },
     "haowjy/creative-writing-skills:skills/creative-writing-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "265bd2eee3922caf1af1d1560aee9a0905a8ab92",
+      "skill_md_hash": "83e273234140a7a23118dc7d8b4436a09c46efdf",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -17467,22 +17464,23 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "drafting",
-        "summary_ko": "소설 장면을 쓰거나 평가할 때 독자가 몰입하고 문장을 즐기고 인물을 이해하고 다음을 궁금해하도록 돕는 기준을 제공합니다. 시점과 산문, 대사, 인물 심리, 도입부와 장면 전환, 속도, 코미디와 어조, 액션 연출, 장르별 보충 기준을 필요한 부분만 골라 적용하는 방식입니다. 작가가 정한 문체와 원고의 기존 설정을 먼저 따르고, 별도 지정이 없으면 절제된 3인칭 근접 시점을 기본으로 삼습니다.",
+        "subcategory": "editing",
+        "summary_ko": "소설 장면을 쓰거나 평가할 때 시점과 문장, 대화, 인물 심리, 도입부, 속도, 코미디와 어조, 액션 묘사를 점검하는 기준을 제공합니다. 작가의 설정과 프로젝트 스타일 파일을 먼저 따르고, 장르별 보충 자료를 필요한 부분만 열어 봅니다. 글의 어느 한 층을 중심에 두고 나머지는 배경으로 두는 방식을 권합니다.",
         "tags": {
           "difficulty": "beginner",
           "roles": [
             "writer",
-            "general"
+            "researcher"
           ],
           "use_cases": [
-            "소설 집필",
-            "장면 점검",
-            "문체 다듬기",
-            "장르 소설 작법"
+            "소설 퇴고",
+            "시점과 문장 점검",
+            "대화 다듬기",
+            "장면 구성",
+            "장르별 글쓰기"
           ]
         },
-        "use_when": "소설 초고를 쓰거나 고칠 때 장면의 시점과 대사, 속도가 독자에게 잘 전달되는지 점검해야 할 때"
+        "use_when": "완성된 장면 초안의 시점과 대화가 어색해서 고치거나 연재 소설의 첫 화 도입부를 점검해야 할 때"
       }
     },
     "happycapy-ai/happycapy-skills:skills/360-panorama-viewer/SKILL.md": {
@@ -22790,29 +22788,29 @@
     "kyegomez/swarms:SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c21db4ee175668c75ba612c9cdecfab0c46c8e89",
+      "skill_md_hash": "ffc15c6928876fa92c0ea01f44075e6a9d6c1882",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "export OPENAI_API_KEY=\"sk-...\"",
+        "account_evidence": "Marketplace MCP server, Swarms API key for calls: `https://swarms.world/mcp`",
         "category": "ai-agents",
-        "code_evidence": "agent.run(\"Summarize the state of the semiconductor market.\")",
-        "network_evidence": "pip install -U swarms",
-        "requires_external_account": true,
+        "code_evidence": "pip install -U swarms",
+        "network_evidence": "Docs MCP server, no key: `https://docs.swarms.world/mcp` (`claude mcp add --transport http swarms-docs https://docs.swarms.world/mcp`)",
+        "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "Swarms 프레임워크로 하나의 Agent를 만들고, 도구 호출과 자율 루프, 메모리를 붙인 뒤 SequentialWorkflow나 GraphWorkflow 같은 여러 에이전트 구조로 묶어 파이썬 코드로 실행하는 방법을 정리합니다. 에이전트 설정 항목, 구조 선택 기준, 자주 틀리는 호출 방식과 해결법을 함께 다룹니다. 여러 에이전트를 조합하는 파이썬 코드를 작성하거나 점검하고 디버깅할 때 참고할 수 있습니다.",
+        "summary_ko": "Swarms 프레임워크로 단일 에이전트와 여러 에이전트가 협업하는 구조를 파이썬 코드로 만드는 방법을 정리한 스킬입니다. Agent 클래스의 주요 설정, 도구 연결, 자율 실행 모드, 메모리, 순차·병렬·그래프·계층형 등 멀티에이전트 구성 방식과 흔한 실수를 다룹니다. swarms를 import하는 코드를 작성하거나 검토하고 디버깅할 때 참고합니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "멀티 에이전트 구축",
-            "에이전트 오케스트레이션",
-            "swarms 코드 디버깅"
+            "멀티에이전트 시스템 구축",
+            "에이전트 설정",
+            "파이썬 코드 디버깅"
           ]
         },
-        "use_when": "여러 에이전트가 역할을 나눠 협업하는 파이썬 시스템을 만들거나 기존 swarms 코드의 오류를 고쳐야 할 때"
+        "use_when": "swarms 라이브러리로 여러 에이전트를 조합한 파이썬 프로그램을 만들거나 기존 코드의 오류를 고쳐야 할 때"
       }
     },
     "kylesnowschwartz/claude-code-hero:skills/level-0-the-threshold/SKILL.md": {
@@ -35434,7 +35432,7 @@
     "runkids/skillshare:skills/skillshare/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "c85bf3db31b5b996d0fe9aeab6eeb2b2a3b5705a",
+      "skill_md_hash": "dbba9b89121840a8447aa979cf4e5d718fddec46",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -35444,7 +35442,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "여러 AI 도구에 흩어진 스킬, 에이전트, 부가 파일, 훅, MCP 연결 설정을 하나의 원본에서 관리하고 각 도구에 동기화합니다. 설치와 제거, 프로젝트별 설정, 공유 메모 정리와 인수인계, 백업 복구, 설정 문제 진단까지 CLI 명령을 통해 단계별로 진행합니다. 실제 변경 전에는 미리보기를 보여 주고, 삭제는 휴지통을 거칩니다.",
+        "summary_ko": "Skillshare CLI로 스킬, 에이전트, 추가 파일, 훅, 플러그인, MCP 연결 설정을 한곳에서 관리하고 여러 AI 도구에 동기화하는 방법을 안내합니다. 설치와 제거, 프로젝트별 설정, 백업 복구, 공유 메모리 노트 정리까지 필요한 명령과 주의점을 단계별로 알려 줍니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -35453,12 +35451,12 @@
           ],
           "use_cases": [
             "스킬 동기화",
-            "MCP 설정 관리",
             "에이전트 설정 관리",
-            "백업 복구"
+            "MCP 설정 관리",
+            "프로젝트별 스킬 배포"
           ]
         },
-        "use_when": "여러 AI 코딩 도구에 같은 스킬을 나눠 주고 싶은데 설치나 동기화 설정이 꼬였을 때"
+        "use_when": "여러 AI 코딩 도구에 같은 스킬과 에이전트 설정을 맞춰 배포하고 싶을 때"
       }
     },
     "ruslanlap/cavemenko:skills/cavemenko-commit/SKILL.md": {
@@ -45708,11 +45706,6 @@
       "prompt_version": "v6",
       "reason": "stray letters",
       "skill_md_hash": "e50e0619b32f7aa616abc899bfec3dc288c9e1de"
-    },
-    "e2e-inc/e2e:skills/e2e/SKILL.md": {
-      "prompt_version": "v6",
-      "reason": "stop_reason: max_tokens",
-      "skill_md_hash": "36e14665870bd3c4cc14f595c5da7e5c3f9054ee"
     },
     "elvisun/newsjack:skills/ai-visibility-writing/SKILL.md": {
       "prompt_version": "v6",
