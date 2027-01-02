@@ -3085,30 +3085,30 @@
     "alibaba/skill-up:skills/skill-upper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "b01b140a94134c433913a5bddba32c7d7510bfaf",
+      "skill_md_hash": "fdde50d480ce45817f976b8ed0e5649c50588dab",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Set `OPENSANDBOX_API_KEY` (and related env) as needed.",
+        "account_evidence": "- `opensandbox` without `OPENSANDBOX_API_KEY` — auth failures.",
         "category": "ai-agents",
         "code_evidence": "skill-up run <skill-root>/evals/eval.yaml",
         "network_evidence": "curl -fsSL https://raw.githubusercontent.com/alibaba/skill-up/main/install.sh | bash",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "skill-authoring",
-        "summary_ko": "스킬의 동작을 평가 케이스로 정의하고 skill-up CLI로 실행해 통과율과 실패 원인을 보고 받을 수 있습니다. 평가 파일 초안 작성, 설정 검증, 실패 진단과 개선 절차를 단계별로 안내하며, 관찰 기록과 검토 기능은 호스트 플러그인이 있을 때만 쓸 수 있습니다.",
+        "subcategory": "agent-operations",
+        "summary_ko": "이 스킬을 쓰면 Agent Skill의 동작을 skill-up CLI로 평가하고, 실패 원인을 진단해 스킬을 개선하는 흐름을 따라갈 수 있습니다. eval.yaml과 case.yaml을 만들거나 고치고, 실행 결과 리포트를 읽으며, 기존 Anthropic evals.json을 skill-up 형식으로 옮기는 작업도 안내합니다. 실행 전에는 설정 검증을 거치고, 평가 결과를 근거로 스킬 수정 여부를 판단합니다.",
         "tags": {
-          "difficulty": "intermediate",
+          "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
             "스킬 평가",
-            "eval 케이스 작성",
-            "회귀 테스트",
-            "스킬 개선"
+            "eval.yaml 작성",
+            "회귀 테스트 케이스 추가",
+            "Anthropic evals.json 이전"
           ]
         },
-        "use_when": "내가 만든 에이전트 스킬이 제대로 동작하는지 eval.yaml과 케이스로 검증하고 실패 항목을 고치고 싶을 때"
+        "use_when": "Agent Skill의 테스트 케이스를 만들거나 실행 결과를 보고 스킬을 고쳐야 할 때"
       }
     },
     "alice-dot-io/caterpillar:example_skills/code-reviewer/SKILL.md": {
@@ -7905,31 +7905,31 @@
     "cayden970207/nb3-pixel-craft:skills/nb3-pixel-scene-craft/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "713dad376c100acecce0a348be21b079babc3dbb",
+      "skill_md_hash": "5c20bc1166540cdaee56a4111821d51a040b0576",
       "summary": {
         "accesses_network": true,
-        "account_evidence": null,
+        "account_evidence": "Road 2와 Road 3에서 이미지 생성을 쓰려면 ToAPIs 키 또는 이미지 모델 접근 수단이 필요합니다",
         "category": "development",
-        "code_evidence": "$PY $SKILL/scripts/check_scene.py ../live/1_heron_mill --runs work/run",
-        "network_evidence": "or `scripts/toapis_nb3.py` with a ToAPIs key, or by hand through a web page.",
+        "code_evidence": "./make.sh solo:stall=Stall",
+        "network_evidence": "scripts/toapis_nb3.py 스크립트로 이미지 모델에 그림을 주문할 수 있습니다",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "game-dev",
-        "summary_ko": "게임에 넣을 2:1 등각 픽셀아트 장소 전체를 만듭니다. 3D 모델을 바탕으로 아침, 석양, 밤의 빛을 각각 그려 내고, 물과 연기, 바람에 흔들리는 식물, 걸어 다닐 수 있는 바닥과 뒤에 숨는 사물까지 갖춘 살아 있는 장면을 얻을 수 있습니다. 이미지 생성 모델로 넓은 장면을 한 장으로 그리거나, 손으로 그린 듯한 장소를 만드는 방식도 함께 안내합니다.",
+        "summary_ko": "3D 모델을 코드로 만들어 2:1 아이소메트릭 픽셀아트 장면을 완성하는 스킬입니다. 아침, 노을, 밤의 빛을 실제로 다시 비추고 물결, 연기, 새, 등불, 바람에 흔들리는 식물을 움직이게 하며, 걸을 수 있는 바닥과 뒤로 숨는 사물, 앉을 자리를 함께 만듭니다. 이미지 모델 없이도 동작하고, 동봉된 헤론 밀(Heron Mill) 예제를 먼저 실행해 본 뒤 자신의 장소로 바꿔 쓸 수 있습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "픽셀아트 배경",
-            "게임 맵 제작",
+            "픽셀아트 장면 제작",
+            "게임 맵 배경",
             "시간대별 조명",
-            "움직이는 장면"
+            "3D 모델 픽셀화"
           ]
         },
-        "use_when": "게임 배경으로 쓸 새 마을, 골목, 항구, 방 같은 장소를 픽셀아트로 만들거나 기존 장면에 시간대 변화와 움직임을 넣어야 할 때"
+        "use_when": "게임 맵에 들어갈 새 마을 광장이나 항구 배경을 픽셀아트로 만들고, 시간대별 조명과 움직임을 넣어야 할 때"
       }
     },
     "cbrock84/headcount:claude-directory/headcount-go-to-market/skills/activation/SKILL.md": {
@@ -9158,30 +9158,30 @@
     "clipy-recorder/clipy:plugins/watch/skills/watch/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "d049dcb7d55d1d2808126bb66484920379f518ea",
+      "skill_md_hash": "e3e0e4e35cd681d36104e5b032f5df24a3a1202f",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "productivity",
-        "code_evidence": "Run `command -v clipy`. If it prints a path, go on.",
-        "network_evidence": "clipy context import '<url>' --json",
+        "code_evidence": "yt-dlp --ignore-config --no-plugin-dirs --no-update --no-playlist --print title --print duration_string --print language '<link>'",
+        "network_evidence": "yt-dlp --ignore-config --no-plugin-dirs --no-update --no-playlist --print title --print duration_string --print language '<link>'",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "learning",
-        "summary_ko": "YouTube 영상, Loom 링크, X 게시물의 영상, 또는 로컬 영상 파일을 가져와 내용을 읽고 질문에 답합니다. 대화 내용과 주요 장면을 타임스탬프와 함께 정리한 AREC 파일을 만들어 그 안에서 근거를 찾아 답하며, 필요하면 화면 캡처도 확인합니다. 질문이 없으면 핵심 내용과 단계, 결정 사항을 요약해 줍니다.",
+        "summary_ko": "유튜브, 루프(Loom), X 게시물의 동영상 또는 로컬 동영상 파일을 받아 자막과 화면 캡처로 내용을 파악하고, 질문에 답하면서 근거가 되는 시점을 타임스탬프로 알려 줍니다. 원하면 자막과 캡처를 하나의 AREC 파일로 묶어 다시 쓸 수 있게 저장합니다. 자막이 없으면 캡처만으로 답하거나 음성 인식을 먼저 물어봅니다.",
         "tags": {
-          "difficulty": "beginner",
+          "difficulty": "intermediate",
           "roles": [
             "general"
           ],
           "use_cases": [
             "영상 요약",
-            "영상 내용 질문",
-            "타임스탬프 정리",
-            "영상 노트 작성"
+            "영상 질의응답",
+            "자막 추출",
+            "화면 캡처"
           ]
         },
-        "use_when": "유튜브나 Loom 영상의 내용을 타임스탬프와 함께 정리해 질문에 답을 얻고 싶을 때"
+        "use_when": "유튜브 강의나 회의 영상에서 특정 부분이 어떻게 설명되는지 시점과 함께 확인해야 할 때"
       }
     },
     "cloudai-x/claude-workflow-v2:skills/database-design/SKILL.md": {
@@ -26598,29 +26598,29 @@
     "max-sixty/worktrunk:.claude/skills/running-tend/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "12322d2b5fd92442f2b78b59b7942131f3f46ebf",
+      "skill_md_hash": "bc31b25d4cd588b34ee74da9046912a0110a2432",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
-        "category": "ai-agents",
-        "code_evidence": "for i in $(seq 1 5); do",
-        "network_evidence": "CODECOV=$(gh pr checks <number> 2>&1 | grep 'codecov/patch' || true)",
+        "category": "devops",
+        "code_evidence": "cargo run -- hook pre-merge --yes   # full suite + lints",
+        "network_evidence": "gh pr checks <number> 2>&1 | grep 'codecov/patch' || true",
         "requires_external_account": false,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "worktrunk 저장소의 tend CI 워크플로에서 에이전트가 따를 프로젝트 전용 규칙을 정리한 내부 스킬입니다. codecov/patch 상태 확인, Rust 테스트 명령, 라벨 사용, PR 리뷰 기준, 주간 점검 절차를 다룹니다. 사람이 직접 호출하는 용도가 아니라 이 저장소의 자동 점검 작업을 수행하는 에이전트를 위한 지침입니다.",
+        "subcategory": "monitoring",
+        "summary_ko": "Worktrunk 저장소에서 tend CI 워크플로를 돌릴 때 따라야 할 프로젝트 전용 지침을 정리한 스킬입니다. codecov/patch 상태를 확인하는 방법, 테스트 명령, 일시적 CI 실패를 재실행으로 처리하는 기준, 주간 점검 항목(Rust 툴체인, CI 고정 버전, 하위 프로젝트 추적)을 다룹니다. 에이전트가 자동 운영 과정에서 참고하는 내부 지침입니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "CI 워크플로 운영",
+            "CI 실패 분류",
             "codecov 확인",
-            "PR 검토 기준"
+            "주간 유지보수"
           ]
         },
-        "use_when": "worktrunk 저장소의 CI 자동 점검 작업을 운영하거나 그 워크플로를 따라 PR을 검토해야 할 때"
+        "use_when": "Worktrunk 저장소의 자동 CI 운영 에이전트가 PR 검증이나 주간 유지보수 작업을 맡을 때"
       }
     },
     "maximhq/bifrost:.claude/skills/e2e-test/SKILL.md": {
@@ -26743,7 +26743,7 @@
     "maxritter/qualitylayer:qualitylayer/src/skills/ql-quality/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "e03badc1de65a66abe0dec913a651429f22a04f5",
+      "skill_md_hash": "89fdf86e6f083b4cc5454541e3801a5499030297",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
@@ -26753,7 +26753,7 @@
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "security-review",
-        "summary_ko": "QualityLayer의 로컬 도구로 변경한 코드의 품질을 점검하고, 비밀값·의존성·GitHub 워크플로·위험한 코드 패턴을 로컬에서 스캔합니다. 발견 항목은 원본 코드를 확인해 실제 문제를 고치거나 이유를 짧게 남기도록 안내합니다. 기존 프로젝트의 허용 목록과 린터 설정은 그대로 유지합니다.",
+        "summary_ko": "QualityLayer의 로컬 도구로 저장소 코드 상태를 점검하고, 변경 파일의 새로 생긴 문제를 찾아 고치도록 도와줍니다. 비밀값, 의존성 취약점, GitHub 워크플로, 위험한 코드 패턴도 이 컴퓨터에서 검사하며, 계획이나 빌드 작업은 시작하지 않습니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -26761,12 +26761,12 @@
           ],
           "use_cases": [
             "코드 품질 점검",
-            "비밀값 스캔",
-            "의존성 취약점 확인",
-            "GitHub 워크플로 보안 점검"
+            "보안 스캔",
+            "비밀값 탐지",
+            "의존성 취약점 확인"
           ]
         },
-        "use_when": "에이전트가 수정한 코드에 중복, 복잡도 증가, 비밀값 노출 같은 문제가 없는지 커밋 전에 확인해야 할 때"
+        "use_when": "코드를 수정한 뒤 새로 생긴 코드 품질 문제나 보안 위험을 점검하고 싶을 때"
       }
     },
     "mblode/agent-skills:skills/agents-md/SKILL.md": {
@@ -32784,17 +32784,17 @@
     "phuryn/product-engineering:agent-teams/skills/delegation/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "9264a105fc2fc84290b5d2fbc2025188566be8b3",
+      "skill_md_hash": "7e27343a0b92db74a49bfa613f1aa7550e2a97b3",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Name the concrete limit and who runs it",
+        "account_evidence": "Its memory can't be switched off, so a release never rests on its round. On a subscription Meta may train on what you send, unless the run turns that off.",
         "category": "ai-agents",
         "code_evidence": "Read the selected CLI's reference before writing the brief or making the first call.",
-        "network_evidence": "Ask it to confirm or refute every consequential claim against primary sources.",
+        "network_evidence": "Any agent can start any other: `references/starting-an-agent.md` holds what every pair shares",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "agent-operations",
-        "summary_ko": "목표와 제약, 함정을 담은 브리프를 써서 Codex, Claude, Grok 같은 다른 에이전트에 구현이나 검토를 맡기는 방법을 안내합니다. 어떤 도구로 에이전트를 띄울지 고르고, 위임 결과물을 디스크와 테스트 로그로 확인하는 순서를 정리합니다. 여러 에이전트를 병렬로 돌릴 때 작업 트리와 마이그레이션을 나누는 규칙도 함께 다룹니다.",
+        "summary_ko": "목표와 제약, 검증 기준을 담은 브리프로 Codex, Claude, Grok 같은 다른 AI 에이전트에게 빌드, 리뷰, 조사를 맡기는 절차를 안내합니다. 위임 대상 선택, 결과물 검증, 테스트 로그 확인, 편집자가 직접 처리할 일의 구분까지 정리해 위임 결과를 그대로 믿지 않고 확인할 수 있게 돕습니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
@@ -32802,12 +32802,12 @@
           ],
           "use_cases": [
             "에이전트 위임",
+            "코드 리뷰 위임",
             "브리프 작성",
-            "코드 검토 위임",
-            "병렬 작업 관리"
+            "위임 결과 검증"
           ]
         },
-        "use_when": "기능 구현이나 코드 검토를 다른 AI 에이전트에 맡기기 전에 브리프를 써야 하고, 돌아온 결과를 믿을 수 있는지 확인해야 할 때"
+        "use_when": "코드 빌드나 리뷰를 다른 AI 에이전트에게 맡기기 전에 브리프를 쓰고 결과를 검증해야 할 때"
       }
     },
     "phy041/claude-skill-citation-checker:SKILL.md": {
@@ -34504,29 +34504,29 @@
     "repowise-dev/repowise:plugins/claude-code/skills/dead-code-cleanup/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "59da4edbce1ddbaa8ef7617e696e8e81182f4b4e",
+      "skill_md_hash": "36c17360c562f0ca6093d37a084c21a77acb63ef",
       "summary": {
-        "accesses_network": true,
+        "accesses_network": false,
         "account_evidence": null,
         "category": "development",
-        "code_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier. Useful parameters:",
-        "network_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier. Useful parameters:",
+        "code_evidence": "Call `get_dead_code()` to get findings sorted by confidence tier.",
+        "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "dev-tools",
-        "summary_ko": "프로젝트에서 아무도 쓰지 않는 파일, 내보내기, 메서드, 패키지를 찾아 신뢰도 순으로 정리해 줍니다. 삭제해도 안전한 항목만 바로 제안하고, 확실하지 않은 항목은 조사 대상으로 나눠 보여 줍니다. 삭제 전에는 사용자 확인과 의존성 점검을 거치며, 내보내기부터 시작해 파일은 가장 마지막에 정리하는 순서를 따릅니다.",
+        "summary_ko": "프로젝트에서 어디서도 쓰이지 않는 파일, 내보내기, 메서드, 패키지를 찾아 신뢰도 순으로 정리해 줍니다. 삭제해도 안전한 항목만 삭제를 제안하고, 나머지는 근거와 함께 검토용으로 보여 주며, 삭제 전에는 사용자 확인과 의존성 점검을 거치도록 안내합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "미사용 코드 정리",
-            "데드 코드 탐지",
-            "리팩터링"
+            "사용되지 않는 코드 정리",
+            "죽은 코드 탐지",
+            "불필요한 파일 삭제"
           ]
         },
-        "use_when": "프로젝트에서 사용하지 않는 코드를 안전하게 지우고 싶을 때"
+        "use_when": "프로젝트에서 더 이상 쓰지 않는 코드와 파일을 안전하게 찾아 정리하고 싶을 때"
       }
     },
     "respira-press/agent-skills-wordpress:skills/activity-report-composer/SKILL.md": {
@@ -37739,31 +37739,32 @@
     "shinyobjectz/raea:skills/raea/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "57d4d1edf08f791dbf175c4449b61486f3b05f76",
+      "skill_md_hash": "3f89d9a3dc0eaaee8ab0829399daccae8b29168b",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "design",
-        "code_evidence": "5. `raea check scene.tsx`, put right what's broken, then `raea render scene.tsx out.mp4`.",
-        "network_evidence": "A scene can be several files that import each other. Anything on npm goes in with `bun add NAME`, if it needs no browser.",
+        "code_evidence": "`raea check scene.tsx`, put right what's broken, then `raea render scene.tsx out.mp4`.",
+        "network_evidence": "Anything on npm goes in with `bun add NAME`, if it needs no browser.",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "video",
-        "summary_ko": "raea 명령으로 한 개의 .tsx 장면 파일을 영상, 그림, 게임으로 만드는 도구입니다. Solid와 Three.js로 화면 요소, SVG, 3D를 함께 그리고, 각 프레임을 프레임 번호만으로 계산합니다. 기존 영상은 말에 맞춰 자르고 자막과 그래픽을 붙일 수 있으며, Tone.js로 음악과 효과음도 만들 수 있습니다.",
+        "summary_ko": "raea로 코드에 적은 장면을 영상, 이미지, 게임으로 그려 낼 수 있습니다. 모션 그래픽, 애니메이션, 3D 장면을 Solid와 Three.js로 작성하고, 프레임 번호에 따라 화면을 만들어 냅니다. 음악 작곡, 효과음 작업, 말을 기준으로 한 영상 편집과 자막 작업도 함께 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
-            "designer",
-            "developer"
+            "developer",
+            "designer"
           ],
           "use_cases": [
-            "모션 그래픽 제작",
-            "3D 영상 제작",
+            "모션 그래픽",
+            "3D 애니메이션",
+            "영상 제작",
             "음악 작곡",
-            "영상 자르기와 자막"
+            "영상 자막 편집"
           ]
         },
-        "use_when": "짧은 모션 그래픽이나 3D 장면을 코드로 만들어 영상으로 내보내야 할 때"
+        "use_when": "코드로 만든 모션 그래픽이나 3D 장면을 MP4 영상으로 뽑아야 할 때"
       }
     },
     "shopify/agent-skills:shopify-customer/SKILL.md": {
@@ -38903,17 +38904,17 @@
     "srivarsank/glide:skills/glide/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "53d0d6d7b5c0b9f3f54e2ec3f4410b7f70adf502",
+      "skill_md_hash": "a150d21834d8beca0f223057cf3d5d65e9c9c51a",
       "summary": {
         "accesses_network": true,
         "account_evidence": null,
         "category": "development",
         "code_evidence": "node <this skill folder>/scripts/query-components.mjs --list",
-        "network_evidence": "Call `get_guide` once for conventions, and `inspect_element` for an element's tag, classes, box, computed styles, and child count.",
+        "network_evidence": "If your tool list includes Glide's MCP tools (`get_selection`, `get_source`, `update_styles`, …), prefer them: `get_selection` shows what the user selected, and edit tools keep edits in the project's ",
         "requires_external_account": false,
         "runs_external_code": true,
         "subcategory": "frontend",
-        "summary_ko": "Glide 비주얼 에디터가 설정된 프로젝트에서 캔버스에서 선택한 요소를 소스 파일에서 정확히 찾아 고치는 방법을 안내합니다. Tailwind 클래스처럼 바꿀 속성만 수정하고 md:, hover: 같은 나머지 클래스와 사용자가 옮겨 둔 보관용 요소는 그대로 남겨, Glide와 사용자의 캔버스 편집이 계속 호환되도록 돕습니다. Glide가 편집을 거부한 이유도 소스에서 찾아 설명합니다.",
+        "summary_ko": "Glide 비주얼 에디터가 적용된 프로젝트에서 화면 요소를 찾아 소스 파일을 수정하는 방법을 안내합니다. Glide가 저장하지 못한 편집의 원인을 파악하고 소스에서 고치는 방법도 설명해 줍니다. 편집기 사용자와 에이전트의 수정이 충돌하지 않도록 Tailwind 클래스, 정적 속성, 페이지 간 전환 이름 같은 규칙을 지키며 작업합니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
@@ -38921,12 +38922,13 @@
             "designer"
           ],
           "use_cases": [
-            "UI 수정",
-            "Tailwind 클래스 편집",
-            "비주얼 에디터 편집 충돌 해결"
+            "UI 편집",
+            "Tailwind 클래스 수정",
+            "Glide 편집 거부 원인 파악",
+            "비주얼 에디터 연동"
           ]
         },
-        "use_when": "Glide 에디터로 만든 React·Vite 화면에서 버튼 여백을 바꾸면서 캔버스 편집 기능이 깨지지 않게 해야 할 때"
+        "use_when": "Glide 편집기로 만든 React·Vite 프로젝트에서 특정 요소의 클래스나 스타일을 바꾸거나 Glide 편집이 거부된 이유를 알아야 할 때"
       }
     },
     "ssbun/csl-agent-kit:skills/meta/agent-guard/SKILL.md": {
@@ -44625,31 +44627,32 @@
     "xquik-dev/x-twitter-scraper:skills/x-twitter-scraper/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "67cc446d203c9599dd017e859b5e2cc6e8c3cb45",
+      "skill_md_hash": "117aa686d945560fdb0cee4aa7aa6f28dc4adae2",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "Public reads need no X developer account and no connected X account.",
-        "category": "research",
-        "code_evidence": "Run no shell command and install no package. The user runs code in their",
-        "network_evidence": "Send credentials only to `https://xquik.com/api/v1` or `/mcp` on that host.",
+        "account_evidence": "Auth | Lowercase `x-api-key` header, read from `XQUIK_API_KEY` or the client's secret store",
+        "category": "data",
+        "code_evidence": "Run no shell command and install no package.",
+        "network_evidence": "Base URL | `https://xquik.com/api/v1`. Route tables omit `/api/v1`, and full URLs include it",
         "requires_external_account": true,
         "runs_external_code": false,
-        "subcategory": "market-research",
-        "summary_ko": "Xquik 서비스를 통해 X(트위터)의 게시글 검색, 프로필, 팔로워, 답글, 타임라인, 미디어, 트렌드 데이터를 가져오고, 대량 내보내기와 게시물 감성·브랜드 언급 분석도 할 수 있습니다. 모니터와 서명된 웹훅으로 새 글을 알림받는 설정도 다룹니다. 계정을 연결하면 게시, 좋아요, 팔로우, DM 같은 작업도 실행하되 작업마다 사용자 확인을 거칩니다. Xquik 독립 서비스이며 X Corp와 무관합니다.",
+        "subcategory": "data-analysis",
+        "summary_ko": "Xquik API를 통해 X(트위터)의 게시물, 프로필, 팔로워, 답글, 타임라인, 트렌드를 검색하고 조회합니다. 대량 데이터는 파일로 내보낼 수 있고, 키워드나 계정을 감시하는 모니터와 서명된 웹훅 알림도 설정할 수 있습니다. 연결된 X 계정이 있으면 게시, 좋아요, 팔로우, DM 같은 작업도 사용자 확인을 거쳐 실행합니다. Xquik은 X Corp과 무관한 제3자 서비스입니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
+            "data",
             "marketer",
             "researcher"
           ],
           "use_cases": [
-            "X 게시글 검색",
             "X 데이터 수집",
-            "브랜드 언급 분석",
-            "키워드 모니터링"
+            "트위터 검색",
+            "게시물 모니터링",
+            "대량 데이터 내보내기"
           ]
         },
-        "use_when": "X에서 특정 키워드나 해시태그 게시글을 모아 분석용 파일로 내보내야 할 때"
+        "use_when": "특정 해시태그나 계정의 최근 게시물을 모아 분석 자료가 필요할 때"
       }
     },
     "xwtro0tk1t-cloud/harness:bundled-skills/harness-cleanup/SKILL.md": {

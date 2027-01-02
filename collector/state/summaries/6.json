@@ -291,34 +291,6 @@
         "use_when": "팀의 여러 개발자가 Claude Code나 Codex를 같은 규칙으로 쓰게 하고 싶은데 Spring Boot 프로젝트에 AGENTS.md와 빌드 검사를 도입해야 할 때"
       }
     },
-    "a-pavithraa/springboot-skills-marketplace:plugins/springboot-architecture/skills/spring-boot-team-harness/assets/project-skills/add-module/SKILL.md": {
-      "model": "claude-haiku-5-5",
-      "prompt_version": "v6",
-      "skill_md_hash": "0a072437017fd5c9ac32a5f505d420dcd436de7d",
-      "summary": {
-        "accesses_network": false,
-        "account_evidence": null,
-        "category": "development",
-        "code_evidence": "Run `{{VERIFY}}`.",
-        "network_evidence": null,
-        "requires_external_account": false,
-        "runs_external_code": true,
-        "subcategory": "backend",
-        "summary_ko": "Spring Modulith 프로젝트에 새 모듈을 추가할 때 쓰는 절차입니다. 도메인 용어로 모듈 이름을 정하고, 외부에 공개할 패키지와 내부 구현 패키지를 나누며, 허용된 모듈 간 의존성을 선언합니다. 또한 해당 모듈만 띄우는 통합 테스트를 만들고 AGENTS.md의 모듈 목록에 한 줄을 추가합니다. 마지막에는 검증 명령을 실행해 경계 규칙을 확인합니다.",
-        "tags": {
-          "difficulty": "intermediate",
-          "roles": [
-            "developer"
-          ],
-          "use_cases": [
-            "Spring Modulith 모듈 추가",
-            "모듈 경계 설계",
-            "모듈 단위 통합 테스트"
-          ]
-        },
-        "use_when": "기존 모듈에 속하지 않는 새 기능 영역이나 바운디드 컨텍스트를 Spring Modulith 프로젝트에 추가해야 할 때"
-      }
-    },
     "aaddrick/claude-pipeline:.claude/skills/handle-issues/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
@@ -25342,7 +25314,7 @@
     "melonjs/melonjs:packages/melonjs/skills/melonjs-camera-and-drawing/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "604df79c634366f9cca167def347fa9dd9d704da",
+      "skill_md_hash": "7a651fb73cc182d3b9e641c299a6b404a91fd01e",
       "summary": {
         "accesses_network": false,
         "account_evidence": null,
@@ -25351,22 +25323,22 @@
         "network_evidence": null,
         "requires_external_account": false,
         "runs_external_code": false,
-        "subcategory": "frontend",
-        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가고, 흔들림과 페이드, 줌, 기울임 같은 효과를 주는 방법을 정리합니다. 화면 좌표와 월드 좌표를 서로 바꾸고, 여러 카메라가 각자 무엇을 그릴지 나누는 법도 다룹니다. 또 draw() 안에서 도형, 선, 그라디언트를 직접 그리고, 자주 그리는 장면을 한 번 구워 재사용하는 방법을 설명합니다.",
+        "subcategory": "game-dev",
+        "summary_ko": "melonJS 게임에서 카메라가 대상을 따라가거나 흔들리고 페이드되게 만들고, 미니맵처럼 보조 카메라가 무엇을 그릴지 정하는 방법을 설명합니다. 또 draw() 안에서 도형, 선, 그라데이션을 직접 그리고, 화면 좌표와 월드 좌표를 서로 바꾸고, 그린 결과를 픽셀로 읽어 내는 방법도 다룹니다.",
         "tags": {
           "difficulty": "intermediate",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "카메라 제어",
+            "카메라 추적",
             "게임 화면 효과",
             "미니맵 구현",
-            "커스텀 도형 그리기",
+            "직접 그리기",
             "좌표 변환"
           ]
         },
-        "use_when": "2D 게임에서 플레이어를 따라가는 카메라를 만들거나 미니맵을 추가해야 할 때"
+        "use_when": "2D 게임에서 플레이어를 따라가는 카메라나 미니맵을 만들고 화면 흔들림과 페이드 효과를 넣어야 할 때"
       }
     },
     "melvynx/video-agent-skills:skills/codex-images/SKILL.md": {
@@ -28172,6 +28144,35 @@
           ]
         },
         "use_when": "이번 세션에서 정한 결정을 팀 위키에 남겨야 할 때"
+      }
+    },
+    "ninehills/skills:.plugins/t3-workflows/skills/t3-workflows/SKILL.md": {
+      "model": "claude-haiku-5-5",
+      "prompt_version": "v6",
+      "skill_md_hash": "55c15e28955b1e55b011268ad7640f40ef4f282d",
+      "summary": {
+        "accesses_network": true,
+        "account_evidence": null,
+        "category": "productivity",
+        "code_evidence": "t3 workflow list [--status paused] [--tag <tag>] [--subject <url or id>]",
+        "network_evidence": "`pullRequests.wait` polls about once a minute.",
+        "requires_external_account": false,
+        "runs_external_code": true,
+        "subcategory": "automation",
+        "summary_ko": "T3 Code에서 여러 단계로 이어지는 자동화 워크플로를 TypeScript 파일로 작성하고 고치는 스킬입니다. 각 단계의 결과가 저장되어 재시작 후에도 멈춘 지점부터 이어지고, 실패한 단계는 실행을 잃지 않고 일시 정지됩니다. 에이전트 스레드 실행, 일정과 웹훅 트리거, 이슈와 PR 대기, 사람의 승인 요청을 하나의 흐름으로 묶을 수 있습니다.",
+        "tags": {
+          "difficulty": "advanced",
+          "roles": [
+            "developer"
+          ],
+          "use_cases": [
+            "워크플로 자동화",
+            "에이전트 작업 연계",
+            "웹훅 트리거 설정",
+            "실행 상태 점검"
+          ]
+        },
+        "use_when": "여러 단계 작업이 중간에 유실되거나 중복되면 안 되는 자동화를 T3 Code 워크플로로 만들거나 고쳐야 할 때"
       }
     },
     "ning2978/codex-omics-skills:skills/render-scrna-dotplot/SKILL.md": {
@@ -42268,30 +42269,29 @@
     "workersio/skills:plugins/wio/skills/wio/SKILL.md": {
       "model": "claude-haiku-5-5",
       "prompt_version": "v6",
-      "skill_md_hash": "32f3e3288eba697061e70d31a976e2d58ae67cb4",
+      "skill_md_hash": "c6aa7a03d26eca188a54673d0d2dd1f39733a8f5",
       "summary": {
         "accesses_network": true,
-        "account_evidence": "wio run start wallet --branch main --limit 15m",
-        "category": "ai-agents",
-        "code_evidence": "wio run start wallet --branch main --limit 15m",
+        "account_evidence": "**2. Start:** `wio run start wallet --branch main --limit 15m`",
+        "category": "testing",
+        "code_evidence": "npm install -g @workersio/cli@latest",
         "network_evidence": "git clone --depth 1 https://github.com/workersio/skills",
         "requires_external_account": true,
         "runs_external_code": true,
-        "subcategory": "agent-operations",
-        "summary_ko": "Workers 플랫폼에서 제품이 지켜야 할 약속을 Python 모델 폴더로 정의하고, 실행 결과를 읽고 실패를 재생하며 이슈로 등록하거나 수정 여부를 확인하는 방법을 안내합니다. 모델 작성과 수정, 실행 결과 해석, 버그 보고와 수정 검증의 순서로 진행됩니다.",
+        "subcategory": "qa",
+        "summary_ko": "제품이 지켜야 할 약속을 Python 모델 폴더로 적어 두면, 그 약속을 어기는 호출 순서를 찾아 실패 경로를 보여 줍니다. 실패가 나오면 같은 경로를 다시 재생해 재현되는지 확인하고, 재현된 버그를 이슈로 정리하는 순서를 안내합니다. 기존 모델에 약속이나 검사를 추가하는 절차도 함께 다룹니다.",
         "tags": {
           "difficulty": "advanced",
           "roles": [
             "developer"
           ],
           "use_cases": [
-            "Workers 모델 작성",
-            "실패 재현",
-            "버그 이슈 등록",
-            "수정 검증"
+            "제품 약속 검증 모델",
+            "실패 경로 재현",
+            "버그 이슈 등록"
           ]
         },
-        "use_when": "제품의 핵심 약속을 검사하는 Workers 모델을 새로 만들거나 고치고, 실행 결과의 실패를 재생해 버그 이슈로 등록하려 할 때"
+        "use_when": "제품의 잔액이나 결제처럼 지켜야 할 약속이 깨지는 경로를 자동으로 찾고 버그를 재현해 이슈로 남기고 싶을 때"
       }
     },
     "worldflowai/everything-claude-code:skills/strategic-compact/SKILL.md": {
